@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14116b030
 namespace f4m_14116b030 {
@@ -891,10 +892,6 @@ namespace f4m_14116ba90 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14116ba90(void*, CombatObjectBase* product)

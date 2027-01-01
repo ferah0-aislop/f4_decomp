@@ -8,6 +8,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141bae120
 namespace f4m_141bae120 {
@@ -461,15 +462,10 @@ bool NiGeometryData::FUN_141bae650(NiStream* stream)
 // @f4 0x141bae6b0
 namespace f4m_141bae6b0 {
 class NiBound;
-class NiColorA;
 class NiGeometryData;
 class NiBound {
 public:
     void SaveBinary(NiStream &);
-};
-class NiColorA {
-public:
-    static void SaveBinary(NiStream &, NiColorA *, unsigned int);
 };
 class NiGeometryData {
 public:

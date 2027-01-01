@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x140ddc1f0
 namespace f4m_140ddc1f0 {
@@ -182,11 +183,6 @@ extern unsigned char DAT_142d411a8[];
 __declspec(noalias) char FUN_140ddd680(Object5*, void*, int, void*, void*, void*);
 void* FUN_140ddea40(void*, Object*);
 void* FUN_140df1a70(Object5*);
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apName);
-};
 
 extern unsigned int DAT_145ac67f4;
 extern unsigned int DAT_145ac67f0;

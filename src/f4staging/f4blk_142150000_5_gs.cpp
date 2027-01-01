@@ -3,6 +3,13 @@
 #include "f4_common.h"
 #include <d3d11_1.h>
 #include <intrin.h>
+#include "Scaleform_Render_CacheType.h"
+#include "Scaleform_Render_DisplayPass.h"
+#include "Scaleform_Render_PrimitiveFillFlags.h"
+#include "Scaleform_Render_ProfilerModes.h"
+#include "Scaleform_Render_StereoDisplay.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1421554a0
 namespace f4m_1421554a0 {
@@ -22,35 +29,11 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-  StatGroup_Default              = 0,
-  StatGroup_Core                 = 16,
-  Stat_Mem                       = StatGroup_Default + 1,
-  Stat_Default_Mem               = Stat_Mem + 1,
-  StatHeap_Start                 =  StatGroup_Core,
-  Stat_MaxId         = 64 << 6,
-  Stat_EntryCount    = 512,
-  HeapId_Default     = 1
-};
-enum StatGroup
-{
-  StatGroup_Renderer             = 1 << 6,
-  StatGroup_RenderGen            = 2 << 6,
-  StatGroup_GFxFontCache         = 3 << 6,
-  StatGroup_GFxMovieData         = 4 << 6,
-  StatGroup_GFxMovieView         = 5 << 6,
-  StatGroup_GFxRenderCache       = 6 << 6,
-  StatGroup_GFxPlayer            = 7 << 6,
-  StatGroup_GFxIME               = 8 << 6,
-  StatGroup_GFxAmp               = 9 << 6,
-  Stat_Image_Mem = Stat_Default_Mem + 1,
-  Stat_String_Mem,
-  Stat_Debug_Mem,
-    Stat_DebugHUD_Mem,
-    Stat_DebugTracker_Mem,
-    Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -661,16 +644,13 @@ enum PrimitiveFillType
   PrimFill_UVTextureDFAlpha_VColor,
   PrimFill_Type_Count
 };
-enum PrimitiveFillFlags
-{
-  FF_Multiply     = 0x01,
-  FF_Invert       = 0x02,
-  FF_AlphaWrite   = 0x04,
-  FF_Cxform       = 0x08,
-  FF_3DProjection = 0x10,
-  FF_Blending     = 0x20,
-  FF_BlendMask    = FF_Multiply | FF_Invert,
-};
+using ::Scaleform::Render::PrimitiveFillFlags;
+using ::Scaleform::Render::FF_Multiply;
+using ::Scaleform::Render::FF_Invert;
+using ::Scaleform::Render::FF_AlphaWrite;
+using ::Scaleform::Render::FF_Cxform;
+using ::Scaleform::Render::FF_3DProjection;
+using ::Scaleform::Render::FF_BlendMask;
 struct PrimitiveFillData
 {
 };
@@ -684,12 +664,8 @@ class CacheBase
 {
 public:
 };
-enum CacheType
-{
-  Cache_Mesh  = 0,
-  Cache_Glyph = 1,
-  Cache_Count
-};
+using ::Scaleform::Render::CacheType;
+using ::Scaleform::Render::Cache_Count;
 class RQCacheInterface
 {
 public:
@@ -992,16 +968,9 @@ enum ProfilerUniform
   ProfileUniform_TextureSize,
   ProfileUniform_TextureMips
 };
-enum ProfilerModes
-{
-  Profile_None,
-  Profile_Overdraw,
-  Profile_Batch,
-  Profile_Blending,
-  Profile_TextureDensity,
-  Profile_Count,
-  Profile_All = 0xFFFFFFFF,
-};
+using ::Scaleform::Render::ProfilerModes;
+using ::Scaleform::Render::Profile_None;
+using ::Scaleform::Render::Profile_TextureDensity;
 class ProfileModifier : public NewOverrideBase<StatRender_Mem>
 {
 public:
@@ -1030,21 +999,11 @@ protected:
 };
 }}
 namespace Scaleform { namespace Render {
-enum DisplayPass
-{
-  Display_Prepass =   0x0001,
-  Display_Final   =   0x0002,
-  Display_All     =   0x0003
-};
+using ::Scaleform::Render::DisplayPass;
 }}
 namespace Scaleform { namespace Render {
 typedef Matrix2F Matrix;
-enum StereoDisplay
-{
-  StereoCenter,
-  StereoLeft,
-  StereoRight
-};
+using ::Scaleform::Render::StereoDisplay;
 struct StereoParams
 {
 };

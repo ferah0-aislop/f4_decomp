@@ -3,15 +3,11 @@
 #include <functional>
 #include <new>
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-};
 
 extern void* FUN_141473080(void* self, unsigned int flags) throw();
 extern void FUN_141474650(void* self, unsigned int aiIndex, unsigned int aiHowMany) throw();

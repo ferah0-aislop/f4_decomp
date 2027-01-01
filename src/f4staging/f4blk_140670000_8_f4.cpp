@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140678580
 namespace f4m_140678580 {
@@ -138,9 +140,6 @@ BSFaceGenManager::BSFaceGenManager()
 
 // @f4 0x1406788d0
 namespace f4m_1406788d0 {
-enum MEM_CONTEXT
-{
-};
 class AutoMemContext
 {
 public:
@@ -234,12 +233,6 @@ namespace f4m_140678e40 {
 class BSFixedString;
 class NiPoint3;
 class BSDynamicTriShape;
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* block);
-};
 
 class MemoryManager
 {

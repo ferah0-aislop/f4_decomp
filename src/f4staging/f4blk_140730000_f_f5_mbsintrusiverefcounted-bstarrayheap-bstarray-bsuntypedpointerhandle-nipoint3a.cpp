@@ -23,6 +23,7 @@
 #include <xmmintrin.h>
 #include <utility>
 #include "TESFullName.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14073f830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -159,7 +160,6 @@ struct BSNavmeshCoverEdge;
 struct BSNavmeshWaypoint;
 class BSNavmeshInfo;
 class TESObjectCELL;
-struct BSNavmeshVertex { NiPoint3 Location; };
 class BSNavmeshObstacleUndoData;
 class BSPathingCell;
 

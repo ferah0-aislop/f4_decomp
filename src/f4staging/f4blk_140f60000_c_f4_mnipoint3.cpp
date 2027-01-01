@@ -15,6 +15,7 @@
 #include "HandleManager.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "CFilter.h"
 
 // @f4 0x140f6c690
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -145,11 +146,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefrHandles;
 
-class CFilter {
-public:
-    unsigned uiFilter;
-    unsigned GetGroup() const { return uiFilter >> 16; }
-};
 class Actor : public TESObjectREFR {
 public:
     CFilter GetCollisionFilter() const;

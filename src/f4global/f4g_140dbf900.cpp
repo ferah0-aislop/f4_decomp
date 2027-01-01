@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "MagicSystem_CastingSource.h"
+#include "TESEnchantableForm.h"
 
 class Actor;
 class ActorValueInfo;
@@ -30,9 +32,6 @@ namespace BSContainer
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 
 enum EXTRA_DATA_TYPE
@@ -381,12 +380,6 @@ class EnchantmentItem : public MagicItem
 {
 };
 
-// src: PC_PDB_2019 (TESEnchantableForm)
-class TESEnchantableForm
-{
-public:
-    static EnchantmentItem* GetFormEnchanting(TESForm* apForm, const ExtraDataList* apExtra);
-};
 
 // src: PC_PDB_2019 (MagicTarget, 0x18 bytes)
 class MagicTarget

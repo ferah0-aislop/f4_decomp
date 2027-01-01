@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define BSNAVMESHVERTEX_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -21,6 +22,7 @@
 #include <new>
 #define NDEBUG   // the release build leaves out the library's argument checks
 #include <DirectXMath.h>
+#include "BSNavmeshVertex.h"
 
 using namespace DirectX;
 
@@ -355,12 +357,6 @@ class ObstacleMap : public ObstacleMapTraits, public ObstacleTable
 {
 };
 
-struct BSNavmeshVertex
-{
-    BSNavmeshVertex(const NiPoint3& arLocation) : Location(arLocation) {}   // Q14: stand-in constructor
-
-    NiPoint3 Location;   // 0x0
-};
 
 struct BSNavmeshTriangle
 {

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "TESModel.h"
 
 // @f4 0x141297120
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -28,12 +29,6 @@ public:
     float y;
 };
 
-class TESModel : public BaseFormComponent {
-public:
-    virtual ~TESModel();
-    virtual const char *GetModel() const;
-    char modelState[0x28];
-};
 
 class BGSTransform : public TESForm {
 public:

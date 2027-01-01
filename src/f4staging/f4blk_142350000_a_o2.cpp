@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142350000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "XML_Error.h"
 
 
 // @f4 0x14235a2a0
@@ -18,11 +19,6 @@ struct STRING_POOL {
   char *ptr;
   char *start;
   const XML_Memory_Handling_Suite *mem;
-};
-
-enum XML_Error {
-  XML_ERROR_NONE = 0,
-  XML_ERROR_NO_MEMORY = 1
 };
 
 unsigned int FUN_142358c20(void *parser, const ENCODING *enc, unsigned char isCdata, const char *ptr, const char *end, STRING_POOL *pool);

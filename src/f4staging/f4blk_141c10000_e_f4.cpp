@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x141c1e750
 namespace f4m_141c1e750 {
@@ -225,10 +226,6 @@ private:
     unsigned char m_padding[24 - 16];
 };
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 extern const NiColorA DAT_14384aa70;
 

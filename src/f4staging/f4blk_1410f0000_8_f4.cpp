@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -15,6 +16,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1410f8580
 namespace f4m_1410f8580 {
@@ -566,11 +568,6 @@ public:
     BSPathingSearchParameters SearchParameters;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    CombatPathingGoalPolicy() : pSearch(nullptr) {}
-    CombatNavmeshSearch* pSearch;
-};
 
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:

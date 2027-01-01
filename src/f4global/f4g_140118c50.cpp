@@ -25,6 +25,7 @@
 #include "OBJ_REFR.h"
 #include "BSScript_IVirtualMachine.h"
 #include "FORM.h"
+#include "MEM_CONTEXT.h"
 
 // Thread-local flags and context (DAT_146a8c9c0 declared in Setting.h)
 extern __declspec(thread) bool DAT_146a8c6f8;     // TESDataHandler::bHotLoading
@@ -77,19 +78,6 @@ enum CHUNK_ID
     EDID_ID = 0x44494445,
     ONAM_ID = 0x4d414e4f,
     TNAM_ID = 0x4d414e54
-};
-
-enum MEM_CONTEXT
-{
-    MC_NM_DATA       = 0x48,
-    MC_NM_METADATA   = 0x49,
-    MC_GAME_FORMS    = 0x62,
-    MC_GAME_SETTINGS = 0x63,
-    MC_GAME_REF      = 0x64,
-    MC_GAME_ACTOR    = 0x65,
-    MC_GAME_CELL     = 0x67,
-    MC_GAME_TERRAIN  = 0x69,
-    MC_AI_DIALOGUE   = 0x72
 };
 
 enum DIALOGUE_TYPE

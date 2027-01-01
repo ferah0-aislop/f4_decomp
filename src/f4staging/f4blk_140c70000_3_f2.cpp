@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Actor.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c73730
 namespace f4m_140c73730 {
@@ -19,10 +20,9 @@ enum CastingType {
     CASTING_TYPE_FIRE_AND_FORGET = 1
 };
 
-enum CastingSource {
-    CASTING_SOURCE_LEFT_HAND = 0,
-    CASTING_SOURCE_INSTANT = 3
-};
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::CASTING_SOURCE_LEFT_HAND;
+using ::MagicSystem::CASTING_SOURCE_INSTANT;
 }  // namespace MagicSystem
 
 class ActorValueInfo;
@@ -278,10 +278,9 @@ enum CastingType {
     CASTING_TYPE_FIRE_AND_FORGET = 1
 };
 
-enum CastingSource {
-    CASTING_SOURCE_LEFT_HAND = 0,
-    CASTING_SOURCE_INSTANT = 3
-};
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::CASTING_SOURCE_LEFT_HAND;
+using ::MagicSystem::CASTING_SOURCE_INSTANT;
 }  // namespace MagicSystem
 
 class ActorValueInfo;

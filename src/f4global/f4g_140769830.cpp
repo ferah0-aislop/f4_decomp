@@ -10,6 +10,7 @@
 #include "NiPoint3A.h"
 #include "BSPathingLocation.h"
 #include "Actor.h"
+#include "BSFastNavmeshTriHandle.h"
 
 class BSNavmeshInfo;
 class BSPathingCell {
@@ -173,10 +174,6 @@ public:
   ~ExpiredNavmeshesAutoReadLock();
 };
 struct BSFastNavmeshEdgeHandle;
-struct BSFastNavmeshTriHandle {
-  BSNavmesh *mesh;
-  unsigned short triangle;
-};
 static inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
   dest.x = src.x;
   dest.y = src.y;
@@ -185,8 +182,8 @@ static inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 position;
   BSFastNavmeshTriLocation(BSNavmesh *m, unsigned short t, const NiPoint3 &p) {
-    mesh = m;
-    triangle = t;
+    pNavMesh = m;
+    usTriangle = t;
     CopyPoint(position, p);
   }
 };

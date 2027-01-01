@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140df2020
 namespace f4m_140df2020 {
@@ -419,18 +420,12 @@ void FUN_140df2660(NodeQueue* queue, bool release)
 
 // @f4 0x140df26e0
 namespace f4m_140df26e0 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void FUN_141b14580(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
 class BSTObjectArenaScrapAlignAlloc {
 public:
-    void Deallocate(void* block) { heap->FUN_141b14580(block); }
+    void Deallocate(void* block) { heap->Deallocate(block); }
 
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };

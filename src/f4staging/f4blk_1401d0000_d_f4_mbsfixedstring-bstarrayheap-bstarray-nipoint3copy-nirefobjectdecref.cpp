@@ -5,11 +5,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1401dd040
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -209,10 +211,6 @@ inline TES* TES::GetSingleton() {
 }
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:

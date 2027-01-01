@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1410e6000
 namespace f4m_1410e6000 {
@@ -74,10 +75,6 @@ public:
     T Flags;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    unsigned __int64 uiUnknown00;   // meaning unknown
-};
 
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
 public:

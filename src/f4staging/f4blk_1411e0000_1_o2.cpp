@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1411e1130
 namespace f4m_1411e1130 {
@@ -782,10 +783,6 @@ namespace f4m_1411e1940 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1411e1940(void*, CombatObjectBase* product)

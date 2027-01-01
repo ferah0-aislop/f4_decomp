@@ -8,6 +8,8 @@
 // Note: 15 required same-TU .cpp sibling bodies tagged as second-body below (all 15 byte-exact at their own addresses).
 // Note: All 10 unions in this file (named and anonymous) are verbatim from Scaleform GFx 4.3.28.
 #include <emmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_StatBasicValues.h"
 typedef __int64 ptrdiff_t;
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -25,9 +27,6 @@ typedef unsigned long       UInt32;
 }
 namespace Scaleform { typedef double  Double; }
 namespace Scaleform {
-enum StatBasicValues { Stat_Default_Mem = 2 };
-enum StatGroup
-{};
 }
 namespace Scaleform { namespace GFx {
 enum StatMovieView {
@@ -804,7 +803,6 @@ private:
 class GASRefCountBase : public GASRefCountBaseType { };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
-enum MultinameKindBits { MN_NS_Multi = 0x2, MN_NameLate = 0x4, MN_Attr = 0x8 };
 enum MultinameKind { MN_QName = 0 };
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3 {

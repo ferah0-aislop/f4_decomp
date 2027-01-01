@@ -16,6 +16,7 @@
 #include "TESDescription.h"
 #include "BGSObjectInstance.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -58,13 +59,6 @@ protected:
     TESForm* menuDisplayObject;
 };
 
-// src: modding community
-class BGSEquipType {
-protected:
-    virtual ~BGSEquipType();
-
-    const void* equipSlot;
-};
 
 
 // src: RTTI

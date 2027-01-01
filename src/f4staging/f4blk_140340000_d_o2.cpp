@@ -10,6 +10,12 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "TBO_InstanceData.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MELEE_ATTACK_SPEED.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14034d040
 namespace f4m_14034d040 {
@@ -404,11 +410,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-enum MELEE_ATTACK_SPEED
-{
-    MELEE_ATTACK_SPEED_MEDIUM = 2
-};
-
 // TESForm, only the form ID.  src: modding community (layout)
 class TESForm
 {
@@ -624,11 +625,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-enum MELEE_ATTACK_SPEED
-{
-};
-
 typedef BSTScatterTableTraits<uint32_t, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<uint32_t>,
                               BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, MELEE_ATTACK_SPEED,
@@ -762,19 +758,6 @@ float TESObjectWEAP::FUN_14034de00(void* a_extra, Actor* a_actor)
 
 // @f4 0x14034de90
 namespace f4m_14034de90 {
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
-};
 
 enum ENUM_LOD_MULT
 {
@@ -815,7 +798,6 @@ class TESAmmo;
 class BGSProjectile;
 class BGSImpactDataSet;
 class BGSModelMaterialSwap;
-class TESModel;
 
 namespace BGSMod
 {
@@ -916,15 +898,6 @@ public:
 
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -939,24 +912,8 @@ public:
     uint64_t unk08;
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSPreloadable : public BaseFormComponent
 {

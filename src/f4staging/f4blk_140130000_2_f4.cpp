@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "TESFile.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140132430
 namespace f4m_140132430 {
@@ -187,7 +188,6 @@ void TESFile::DecompressCurrentForm()
 
 // @f4 0x140132b60
 namespace f4m_140132b60 {
-enum MEM_CONTEXT {};
 
 class AutoMemContext {
 public:

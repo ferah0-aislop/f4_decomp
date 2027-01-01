@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140510000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <stdlib.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "NiColor.h"
 
 // @f4 0x1405186b0
 namespace f4m_1405186b0 {
@@ -29,11 +31,6 @@ public:
     float x, y, z;
 };
 
-class NiColor {
-public:
-    NiColor(float ar, float ag, float ab) : r(ar), g(ag), b(ab) {}
-    float r, g, b;
-};
 
 class RenderTargetManager;
 

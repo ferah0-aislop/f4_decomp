@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142420000_c_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFilterConstants.h"
 
 
 // @f4 0x14242c4c0
@@ -17,21 +18,13 @@ typedef int16_t        SInt16;
 typedef size_t         UPInt;
 
 //------------------------------------------------------------------------
-enum ImageFilterConstants
-{
-    ImgSubpixelShift   = 8,
-    ImgSubpixelShift2  = ImgSubpixelShift * 2,
-    ImgSubpixelScale   = 1 << ImgSubpixelShift,
-    ImgSubpixelMask    = ImgSubpixelScale - 1,
-    ImgSubpixelOffset  = ImgSubpixelScale / 2,
-    ImgSubpixelInitial = ImgSubpixelScale * ImgSubpixelScale / 2,
-
-    ImgFilterShift = 14,
-    ImgFilterScale = 1 << ImgFilterShift,
-    ImgFilterMask  = ImgFilterScale - 1,
-
-    ImgMaxFilterRadius = 8
-};
+using ::Scaleform::Render::ImageFilterConstants;
+using ::Scaleform::Render::ImgSubpixelShift;
+using ::Scaleform::Render::ImgSubpixelScale;
+using ::Scaleform::Render::ImgSubpixelMask;
+using ::Scaleform::Render::ImgFilterShift;
+using ::Scaleform::Render::ImgFilterScale;
+using ::Scaleform::Render::ImgMaxFilterRadius;
 
 //------------------------------------------------------------------------
 // Lookup table with one row of integer weights per subpixel position.
@@ -202,19 +195,13 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators and their values)
-        enum ImageFilterConstants
-        {
-            ImgSubpixelShift = 8,
-            ImgSubpixelShift2 = 0x10,
-            ImgSubpixelScale = 0x100,
-            ImgSubpixelMask = 0xff,
-            ImgSubpixelOffset = 0x80,
-            ImgSubpixelInitial = 0x8000,
-            ImgFilterShift = 14,
-            ImgFilterScale = 0x4000,
-            ImgFilterMask = 0x3fff,
-            ImgMaxFilterRadius = 8
-        };
+        using ::Scaleform::Render::ImageFilterConstants;
+        using ::Scaleform::Render::ImgSubpixelShift;
+        using ::Scaleform::Render::ImgSubpixelScale;
+        using ::Scaleform::Render::ImgSubpixelMask;
+        using ::Scaleform::Render::ImgFilterShift;
+        using ::Scaleform::Render::ImgFilterScale;
+        using ::Scaleform::Render::ImgMaxFilterRadius;
 
         // src: PDB 1.10.155 (members, accessors)
         class ImageFilterLut
@@ -399,19 +386,13 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators and their values)
-        enum ImageFilterConstants
-        {
-            ImgSubpixelShift = 8,
-            ImgSubpixelShift2 = 0x10,
-            ImgSubpixelScale = 0x100,
-            ImgSubpixelMask = 0xff,
-            ImgSubpixelOffset = 0x80,
-            ImgSubpixelInitial = 0x8000,
-            ImgFilterShift = 14,
-            ImgFilterScale = 0x4000,
-            ImgFilterMask = 0x3fff,
-            ImgMaxFilterRadius = 8
-        };
+        using ::Scaleform::Render::ImageFilterConstants;
+        using ::Scaleform::Render::ImgSubpixelShift;
+        using ::Scaleform::Render::ImgSubpixelScale;
+        using ::Scaleform::Render::ImgSubpixelMask;
+        using ::Scaleform::Render::ImgFilterShift;
+        using ::Scaleform::Render::ImgFilterScale;
+        using ::Scaleform::Render::ImgMaxFilterRadius;
 
         // src: PDB 1.10.155 (members, accessors)
         class ImageFilterLut

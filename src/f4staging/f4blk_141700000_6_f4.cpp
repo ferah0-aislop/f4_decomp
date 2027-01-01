@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1417060b0
 namespace f4m_1417060b0 {
@@ -194,11 +195,6 @@ namespace BShkbUtils
 
 // @f4 0x1417069f0
 namespace f4m_1417069f0 {
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {

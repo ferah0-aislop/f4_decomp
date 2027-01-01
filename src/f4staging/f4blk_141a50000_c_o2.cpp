@@ -5,6 +5,7 @@
 #include <string.h>
 #include <setjmp.h>
 #include <intrin.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a5c000
 namespace f4m_141a5c000 {
@@ -370,13 +371,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
 	class IProfiler
@@ -1788,13 +1787,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal {
 	union HksValue

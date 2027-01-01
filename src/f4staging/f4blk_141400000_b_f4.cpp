@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESObjectCELL.h"
+#include "BSScript_ErrorLogger_Severity.h"
 
 // @f4 0x14140b360
 namespace f4m_14140b360 {
@@ -569,13 +570,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {

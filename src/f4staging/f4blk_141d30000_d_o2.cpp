@@ -6,6 +6,7 @@
 #include <dxgiformat.h>
 #include <wincodec.h>
 #include <algorithm>
+#include "DirectX_TEX_DIMENSION.h"
 
 // @f4 0x141d3d090
 namespace f4m_141d3d090 {
@@ -67,7 +68,8 @@ struct IWICImagingFactory : public IUnknownStandIn {
 };
 
 namespace DirectX {
-enum TEX_DIMENSION { TEX_DIMENSION_TEXTURE2D = 3 };
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 struct TexMetadata {
   size_t width;
   size_t height;
@@ -230,7 +232,8 @@ struct IWICImagingFactory : public IUnknownStandIn {
 };
 
 namespace DirectX {
-enum TEX_DIMENSION { TEX_DIMENSION_TEXTURE2D = 3 };
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 struct TexMetadata {
   size_t width;
   size_t height;
@@ -929,12 +932,8 @@ namespace f4m_141d3da80 {
 // DirectXTex (DirectXTexWIC.cpp, the version bundled with the engine): TexMetadata has no miscFlags2.
 namespace DirectX
 {
-	enum TEX_DIMENSION
-	{
-		TEX_DIMENSION_TEXTURE1D = 2,
-		TEX_DIMENSION_TEXTURE2D = 3,
-		TEX_DIMENSION_TEXTURE3D = 4
-	};
+	using ::DirectX::TEX_DIMENSION;
+	using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 
 	struct TexMetadata
 	{
@@ -1067,7 +1066,8 @@ struct IWICImagingFactory {
 extern const GUID DAT_142e39278;  // GUID_NULL // src: reasoned
 
 namespace DirectX {
-enum TEX_DIMENSION { TEX_DIMENSION_TEXTURE2D = 3 };
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 struct TexMetadata {
   size_t width;
   size_t height;

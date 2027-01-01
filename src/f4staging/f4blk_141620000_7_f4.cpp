@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141627080
 #pragma push_macro("VSLOT")
@@ -150,10 +151,6 @@ namespace f4m_1416271b0 {
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 class MemoryManager {
 public:

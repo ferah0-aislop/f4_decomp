@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <functional>
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiColorA.h"
 
 // @f4 0x140aea570
 namespace f4m_140aea570 {
@@ -231,15 +233,6 @@ public:
     char Pad008[0x110];
 };
 
-struct NiColorA
-{
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class RenderTargetSource
 {

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1428761e0
 namespace f4m_1428761e0 {
@@ -16,14 +17,6 @@ public:
     float y;
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSTriShape : public NiRefObject
 {

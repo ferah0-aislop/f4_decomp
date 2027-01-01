@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "HandleManager.h"
 #include "BGSKeyword.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c6d4f0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -27,7 +28,7 @@ class TaskQueueInterface;
 class TESObjectREFR;
 
 namespace MagicSystem {
-    enum CastingSource { };
+    using ::MagicSystem::CastingSource;
     enum CastingType { };
     enum SpellType { };
 }

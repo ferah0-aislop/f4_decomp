@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1401de6c0
 namespace f4m_1401de6c0 {
@@ -518,11 +519,6 @@ struct Unknown1401def90Lambda {
     Unknown1401def90Array* cells;
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

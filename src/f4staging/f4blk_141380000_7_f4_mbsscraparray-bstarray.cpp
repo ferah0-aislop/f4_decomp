@@ -12,6 +12,7 @@
 #include "BGSPreviewTransform.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSMod_Template_Items.h"
 
 // @f4 0x1413878b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -129,13 +130,7 @@ namespace BGSMod
 {
     namespace Template
     {
-        class Items : public BaseFormComponent
-        {
-        public:
-            uint64_t uiUnknown08;   // meaning unknown
-            uint64_t uiUnknown10;   // meaning unknown
-            uint64_t uiUnknown18;   // meaning unknown
-        };
+        using ::BGSMod::Template::Items;
     }
 }
 

@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_Math2D_SegmentType.h"
+#include "Scaleform_Render_StrokeStyleFlags.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1421d1080
 namespace f4m_1421d1080 {
@@ -191,35 +195,11 @@ class AtomicValueBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 class SysAllocBase
@@ -528,28 +508,24 @@ enum PathEdgeType
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
 };
-enum StrokeStyleFlags
-{
-    StrokeFlag_StrokeHinting  = 0x0001,
-    StrokeScaling_Normal      = 0x0000,
-    StrokeScaling_Horizontal  = 0x0002,
-    StrokeScaling_Vertical    = 0x0004,
-    StrokeScaling_None        = 0x0006,
-    StrokeScaling_Mask        = 0x0006,
-    StrokeFlag_ComplexFill    = 0x0008,
-    StrokeJoin_Round          = 0x0000,
-    StrokeJoin_Bevel          = 0x0010,
-    StrokeJoin_Miter          = 0x0020,
-    StrokeJoin_Mask           = 0x0030,
-    StrokeCap_Round           = 0x0000,
-    StrokeCap_None            = 0x0040,
-    StrokeCap_Square          = 0x0080,
-    StrokeCap_Mask            = 0x00C0,
-    StrokeEndCap_Round        = 0x0000,
-    StrokeEndCap_None         = 0x0100,
-    StrokeEndCap_Square       = 0x0200,
-    StrokeEndCap_Mask         = 0x0300
-};
+using ::Scaleform::Render::StrokeStyleFlags;
+using ::Scaleform::Render::StrokeScaling_Normal;
+using ::Scaleform::Render::StrokeScaling_Horizontal;
+using ::Scaleform::Render::StrokeScaling_Vertical;
+using ::Scaleform::Render::StrokeScaling_None;
+using ::Scaleform::Render::StrokeScaling_Mask;
+using ::Scaleform::Render::StrokeJoin_Round;
+using ::Scaleform::Render::StrokeJoin_Bevel;
+using ::Scaleform::Render::StrokeJoin_Miter;
+using ::Scaleform::Render::StrokeJoin_Mask;
+using ::Scaleform::Render::StrokeCap_Round;
+using ::Scaleform::Render::StrokeCap_None;
+using ::Scaleform::Render::StrokeCap_Square;
+using ::Scaleform::Render::StrokeCap_Mask;
+using ::Scaleform::Render::StrokeEndCap_Round;
+using ::Scaleform::Render::StrokeEndCap_None;
+using ::Scaleform::Render::StrokeEndCap_Square;
+using ::Scaleform::Render::StrokeEndCap_Mask;
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
 {
 };
@@ -592,14 +568,11 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
 {
-enum SegmentType
-{
-    Seg_MoveTo  = 0,
-    Seg_LineTo  = 1,
-    Seg_QuadTo  = 2,
-    Seg_CubicTo = 3,
-    Seg_EndPath = 4
-};
+using ::Scaleform::Render::Math2D::SegmentType;
+using ::Scaleform::Render::Math2D::Seg_MoveTo;
+using ::Scaleform::Render::Math2D::Seg_LineTo;
+using ::Scaleform::Render::Math2D::Seg_QuadTo;
+using ::Scaleform::Render::Math2D::Seg_CubicTo;
 }}}
 namespace Scaleform { namespace Render {
 struct MeshStagingNode : public ListNode<MeshStagingNode>

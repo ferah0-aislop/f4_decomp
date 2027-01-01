@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1416432a0
 namespace f4m_1416432a0 {
@@ -372,14 +373,6 @@ void HashTable::FUN_141643b90()
 namespace f4m_141643c60 {
 // Grows a scrap-heap scatter table to twice its size and moves every used entry into the new block.
 
-// A per-thread bump allocator for short-lived blocks.  src: PC_PDB_2019
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 0x141b13f70
-    void* Allocate(size_t size, size_t alignment);
-    // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

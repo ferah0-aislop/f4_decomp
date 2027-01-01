@@ -11,6 +11,8 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "MagicItem.h"
+#include "BGSEquipType.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14006a180
 namespace f4m_14006a180 {
@@ -134,17 +136,7 @@ public:
     uint64_t unk08;
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {

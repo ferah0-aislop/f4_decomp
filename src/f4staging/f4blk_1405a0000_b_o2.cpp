@@ -8,6 +8,7 @@
 #include "ENUM_FORM_ID.h"
 #include "BSTArray_inst.h"
 #include <stdint.h>
+#include "TESCondition.h"
 
 // @f4 0x1405ab170
 namespace f4m_1405ab170 {
@@ -234,10 +235,6 @@ public:
     TESForm* pDefaultObjects[0x150];
 };
 
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 struct ObjectEventFinder;
 extern "C" BSContainer::ForEachResult FUN_1405ad5a0(ObjectEventFinder* apThis, TESIdleForm* apIdle);

@@ -1,13 +1,9 @@
 #include "f4_common.h"
+#include "_NvAPI_Status.h"
 
 enum NVAPI_MODULE_ID : int32_t
 {
     NVAPI_MODULE_DEFAULT = 0
-};
-
-enum _NvAPI_Status : int32_t
-{
-    NVAPI_OK = 0
 };
 
 _NvAPI_Status FUN_142938300(NVAPI_MODULE_ID moduleId);

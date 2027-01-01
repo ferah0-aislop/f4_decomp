@@ -3,6 +3,8 @@
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on operator= (Kernel/SF_RefCount.h:457).
 #include "f4_common.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 namespace Scaleform {
 
@@ -10,19 +12,6 @@ typedef size_t         UPInt;
 typedef unsigned char  UInt8;
 typedef unsigned short UInt16;
 typedef unsigned long  UInt32;
-
-enum StatBasicValues
-{
-    StatGroup_Default  = 0,
-    StatGroup_Core     = 16,
-    Stat_Mem           = StatGroup_Default + 1,
-    Stat_Default_Mem   = Stat_Mem + 1
-};
-
-enum StatGroup
-{
-    StatGroup_Renderer = 1 << 6
-};
 
 enum GStatRenderer
 {

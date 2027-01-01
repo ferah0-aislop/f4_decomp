@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include <functional>
+#include "ScrapHeap.h"
 class TESQuest;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned) throw();
@@ -148,10 +149,6 @@ public:
 };
 
 } // namespace GameScript
-class ScrapHeap {
-public:
-  void Deallocate(void *);
-};
 extern void *FUN_141b13f70(ScrapHeap *, uint64_t, uint64_t);
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:

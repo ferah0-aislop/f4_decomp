@@ -2,16 +2,12 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <ctype.h>
+#include "ScrapHeap.h"
 class BSLog {
 public:
     char storage[0x58];
     BSLog(const char*,const char*,bool,unsigned,unsigned);
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-};
-class ScrapHeap {
-public:
-    void* Allocate(size_t, size_t);
-    void Deallocate(void*);
 };
 extern void FUN_141b41ca0(BSFixedString*);
 extern void FUN_141b41e60(BSFixedString*);

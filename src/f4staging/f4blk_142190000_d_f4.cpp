@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x14219d080
 namespace f4m_14219d080 {
@@ -37,35 +39,10 @@ template<int size>
 struct AtomicOpsRaw : public AtomicOpsRawBase { };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 }
 namespace Scaleform {
 template<class T>
@@ -995,35 +972,10 @@ struct AtomicOpsRawBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 }
 namespace Scaleform {
 template<class T>
@@ -1281,7 +1233,6 @@ template<class C, int Stat>
 class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat>
 {
 };
-enum PickType { PickValue };
 template <typename T>
 class Pickable
 {
@@ -1734,15 +1685,6 @@ class NamespaceInfo
 };
 class NamespaceSetInfo
 {
-};
-enum MultinameKindBits
-{
-    MN_NS_Mask      = 0x03,
-    MN_NS_Qualified = 0x00,
-    MN_NS_Runtime   = 0x01,
-    MN_NS_Multi     = 0x02,
-    MN_NameLate     = 0x04,
-    MN_Attr         = 0x08
 };
 class Multiname
 {

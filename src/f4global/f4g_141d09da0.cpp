@@ -5,6 +5,15 @@
 #include <dxgi.h>
 #include <windows.h>
 #include <new>
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
+#include "BSGraphics_DepthStencilExtraMode.h"
+#include "BSGraphics_DepthStencilStencilMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
+#include "BSGraphics_RasterStateDepthBiasMode.h"
+#include "BSGraphics_RasterStateFillMode.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the global allocation over the memory manager, with its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -20,12 +29,6 @@ inline void operator delete(void* apPtr)
 
 // Stand-in types. The kit ships MemoryManager; the pool, cache and renderer
 // types below follow the PDB layouts.
-
-// src: PDB 1.10.155 (enumeration, the enumerator used)
-enum MEM_CONTEXT
-{
-    MC_RENDER_SYSTEM = 0x18
-};
 
 // src: PDB 1.10.155 (global etMemContextS): the thread's memory context.
 extern __declspec(thread) int DAT_146a8c9c0;
@@ -184,90 +187,12 @@ namespace BSGraphics
         BSSmallBlockAllocatorUtil::TLockingUserPool<sizeof(T), ResourceCacheAllocator, BSNonReentrantSpinLock>* pAlloc;
     };
 
-    enum AlphaBlendMode
-    {
-        ALPHA_BLEND_MODE_DISABLED = 0,
-        ALPHA_BLEND_MODE_SRCALPHA_INVSRCALPHA = 1,
-        ALPHA_BLEND_MODE_SRCALPHA_ONE = 2,
-        ALPHA_BLEND_MODE_DEST_ZERO = 3,
-        ALPHA_BLEND_MODE_ONE_INVSRCALPHA = 4,
-        ALPHA_BLEND_MODE_ONE_ONE = 5,
-        ALPHA_BLEND_MODE_WEAPON_BLOOD = 6,
-        ALPHA_BLEND_MODE_COUNT = 7,
-        ALPHA_BLEND_MODE_DEFAULT = 0
-    };
     enum AlphaBlendAlphaToCoverage
     {
         ALPHA_BLEND_ALPHA_TO_COVERAGE_DISABLED = 0,
         ALPHA_BLEND_ALPHA_TO_COVERAGE_ENABLED = 1,
         ALPHA_BLEND_ALPHA_TO_COVERAGE_COUNT = 2,
         ALPHA_BLEND_ALPHA_TO_COVERAGE_DEFAULT = 0
-    };
-    enum AlphaBlendWriteMode
-    {
-        ALPHA_BLEND_WRITE_MODE_DISABLED = 0,
-        ALPHA_BLEND_WRITE_MODE_RGB = 1,
-        ALPHA_BLEND_WRITE_MODE_RGBA = 2,
-        ALPHA_BLEND_WRITE_MODE_RG = 3,
-        ALPHA_BLEND_WRITE_MODE_BA = 4,
-        ALPHA_BLEND_WRITE_MODE_R = 5,
-        ALPHA_BLEND_WRITE_MODE_G = 6,
-        ALPHA_BLEND_WRITE_MODE_B = 7,
-        ALPHA_BLEND_WRITE_MODE_A = 8,
-        ALPHA_BLEND_WRITE_MODE_A_TARGET0 = 9,
-        ALPHA_BLEND_WRITE_MODE_A_TARGET1 = 10,
-        ALPHA_BLEND_WRITE_MODE_A_TARGET2 = 11,
-        ALPHA_BLEND_WRITE_MODE_A_TARGET3 = 12,
-        ALPHA_BLEND_WRITE_MODE_COUNT = 13,
-        ALPHA_BLEND_WRITE_MODE_DEFAULT = 1
-    };
-    enum DepthStencilDepthMode
-    {
-        DEPTH_STENCIL_DEPTH_MODE_DISABLED = 0,
-        DEPTH_STENCIL_DEPTH_MODE_TEST = 1,
-        DEPTH_STENCIL_DEPTH_MODE_WRITE = 2,
-        DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE = 3,
-        DEPTH_STENCIL_DEPTH_MODE_TESTEQUAL = 4,
-        DEPTH_STENCIL_DEPTH_MODE_TESTGREATEREQUAL = 5,
-        DEPTH_STENCIL_DEPTH_MODE_TESTGREATER = 6,
-        DEPTH_STENCIL_DEPTH_MODE_COUNT = 7,
-        DEPTH_STENCIL_DEPTH_MODE_DEFAULT = 3
-    };
-    enum DepthStencilStencilMode
-    {
-        DEPTH_STENCIL_STENCIL_MODE_DISABLED = 0,
-        DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE = 1,
-        DEPTH_STENCIL_STENCIL_MODE_COUNT = 0x27,
-        DEPTH_STENCIL_STENCIL_MODE_DEFAULT = 0
-    };
-    enum DepthStencilExtraMode
-    {
-        DEPTH_STENCIL_EX_DISABLED = 0,
-        DEPTH_STENCIL_EX_DFLIGHT_STEP0 = 1,
-        DEPTH_STENCIL_EX_DFLIGHT_STEP1 = 2,
-        DEPTH_STENCIL_EX_COUNT = 15
-    };
-    enum RasterStateFillMode
-    {
-        RASTER_STATE_FILL_MODE_SOLID = 0,
-        RASTER_STATE_FILL_MODE_WIREFRAME = 1,
-        RASTER_STATE_FILL_MODE_COUNT = 2,
-        RASTER_STATE_FILL_MODE_DEFAULT = 0
-    };
-    enum RasterStateCullMode
-    {
-        RASTER_STATE_CULL_MODE_NONE = 0,
-        RASTER_STATE_CULL_MODE_BACK = 1,
-        RASTER_STATE_CULL_MODE_FRONT = 2,
-        RASTER_STATE_CULL_MODE_COUNT = 3,
-        RASTER_STATE_CULL_MODE_DEFAULT = 1
-    };
-    enum RasterStateDepthBiasMode
-    {
-        RASTER_STATE_DEPTHBIAS_MODE_NONE = 0,
-        RASTER_STATE_DEPTHBIAS_MODE_ONE = 1,
-        RASTER_STATE_DEPTHBIAS_MODE_COUNT = 9,
-        RASTER_STATE_DEPTHBIAS_MODE_DEFAULT = 0
     };
     enum RasterStateScissorMode
     {

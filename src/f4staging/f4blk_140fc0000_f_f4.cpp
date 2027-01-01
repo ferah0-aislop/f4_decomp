@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fc0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -10,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CFilter.h"
 
 // @f4 0x140fcf690
 namespace f4m_140fcf690 {
@@ -328,11 +330,6 @@ public:
   }
 };
 
-class CFilter {
-public:
-  unsigned value;
-  CFilter() : value(0) {}
-};
 class bhkPickData {
 public:
   hkVector4f npCastQuery[6];

@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiTransform.h"
+#include "CFilter.h"
 
 // @f4 0x140019170
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -28,10 +29,6 @@ public:
   };
   NiBound(const NiPoint3 &center, float radius)
       : m_kCenter(center), m_fRadius(radius) {}
-};
-class CFilter {
-public:
-  unsigned uiFilter;
 };
 
 // The two virtual calls use the actor as their first argument.

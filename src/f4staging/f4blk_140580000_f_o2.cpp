@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 // @f4 0x14058f050
 namespace f4m_14058f050 {
@@ -855,10 +856,6 @@ public:
 };
 
 
-class TESCondition
-{
-    TESConditionItem* head;
-};
 
 // src: PC_PDB_2019 0x14058f910
 class BGSScene : public TESForm, public IKeywordFormBase

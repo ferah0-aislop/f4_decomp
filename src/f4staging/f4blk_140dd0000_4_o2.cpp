@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140dd40f0
 namespace f4m_140dd40f0 {
@@ -929,8 +930,6 @@ namespace f4m_140dd47f0 {
 
 
 namespace { struct CalculateFactionFightReactionFunctor; }
-
-enum FIGHT_REACTION { FIGHT_REACTION_NONE };
 
 class ActorKnowledge
 {

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_PickType.h"
 
 // @f4 0x142098020
 namespace f4m_142098020 {
@@ -290,10 +291,8 @@ class ArrayPagedCC : public ArrayPagedBase<ElemT, Shift, Grow, AllocatorPagedCC<
 };
 
 // src: PDB 1.10.155 (enumeration and its enumerator)
-enum PickType
-{
-    PickValue = 0
-};
+using ::Scaleform::PickType;
+using ::Scaleform::PickValue;
 
 // src: PDB 1.10.155 (class template and members)
 template <class Held>

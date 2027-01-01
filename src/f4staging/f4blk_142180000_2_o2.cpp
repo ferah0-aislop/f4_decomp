@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x142182050
 namespace f4m_142182050 {
@@ -493,7 +494,8 @@ class Slots {
     ArrayLH<Pair, 332, ArrayDefaultPolicy> entries;
     NameIndexTable* nameIndex;
 };
-enum BuiltinTraitsType { traitsFunction = 9 };
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
+using ::Scaleform::GFx::AS3::traitsFunction;
 class Traits : public GASRefCountBase, public Slots {
     AbsoluteIndex firstOwnSlot;
     AbsoluteIndex nextValueSlot;

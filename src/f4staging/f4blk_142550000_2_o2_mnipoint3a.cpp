@@ -6,6 +6,7 @@
 #include "NiPoint3A.h"
 #include "IMovementInterface.h"
 #include "BSFixedString.h"
+#include "MovementLargeDelta_SPEED.h"
 
 // @f4 0x1425528f0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -160,12 +161,8 @@ public:
 
 namespace MovementLargeDelta // src: PDB 1.10.155
 {
-    enum SPEED // src: PDB 1.10.155
-    {
-        STANDING = 0,
-        WALKING = 1,
-        SPEED_COUNT = 3,
-    };
+    using ::MovementLargeDelta::SPEED;
+    using ::MovementLargeDelta::STANDING;
 
     enum FROM_DIRECTION // src: PDB 1.10.155
     {

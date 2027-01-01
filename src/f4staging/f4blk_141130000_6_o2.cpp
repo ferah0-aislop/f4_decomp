@@ -19,6 +19,8 @@
 #include "BSPointerHandle.h"
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411360f0
 namespace f4m_1411360f0 {
@@ -291,12 +293,6 @@ extern CombatPathManager* DAT_145a5c770;    // the combat path manager
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFlankDistant)
 class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy
@@ -584,19 +580,9 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
@@ -888,22 +874,12 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {

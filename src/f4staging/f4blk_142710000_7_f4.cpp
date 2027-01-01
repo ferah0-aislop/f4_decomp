@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1427174d0
 namespace f4m_1427174d0 {
@@ -78,12 +79,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PC_PDB_2019 (ScrapHeap)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

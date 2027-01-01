@@ -9,6 +9,7 @@
 #include <new>
 #include <utility>
 #include <windows.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1424d84c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -57,11 +58,6 @@ class BSTSet {
     const Entry* sentinel;
     uintptr_t unk20;
     Entry* entries;
-};
-
-// src: PC_PDB_2019, allocation context guard
-enum MEM_CONTEXT {
-    DynamicNavmeshBuild = 0x4a // src: reasoned name, allocation context used for navmesh builds
 };
 
 class AutoMemContext {

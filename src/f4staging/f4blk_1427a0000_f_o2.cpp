@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1427af3c0
 namespace f4m_1427af3c0 {
@@ -307,7 +308,6 @@ public:
     BSTArrayBase base;
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_3 = 3 };
 enum BS_TASK_STATE : long { TASK_QUEUED = 0, TASK_FINISHED = 5 };
 
 class IOTask {

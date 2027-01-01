@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14109ee10
 namespace f4m_14109ee10 {
@@ -187,10 +188,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
 };
 class CombatObject;
 class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy {

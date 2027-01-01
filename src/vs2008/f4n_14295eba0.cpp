@@ -1,8 +1,9 @@
 // twin propagate: copied from matched 0x1429391e0 (imm-masked-identical body), references renamed positionally; constants substituted
+#include "_NvAPI_Status.h"
+
 // src: PC_PDB_2019 0x14295eba0 (_NvAPI_Status NvAPI_D3D_GetDirectModePresentStats(_NV_DIRECT_MODE_DISPLAY_HANDLE* phDisplay, _NV_DIRECT_MODE_PRESENT_STATS_V1* pStatsInfo))
 // NVIDIA generated API entry stub: counts the call per module, validates the module, looks up the
 // interface by ID once, calls through it and reports the call to the optional tracing hooks.
-enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
 struct NvDisplayHandle__;

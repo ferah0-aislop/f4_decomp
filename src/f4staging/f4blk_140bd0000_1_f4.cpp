@@ -1,26 +1,16 @@
 // src/f4staging/f4blk_140bd0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140bd1260
 namespace f4m_140bd1260 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
 
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {

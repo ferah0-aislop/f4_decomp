@@ -1,4 +1,5 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
+#include "NiColorA.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -277,12 +279,6 @@ public:
 inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) {
   return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-class NiColorA {
-public:
-  float r, g, b, a;
-  NiColorA(float red, float green, float blue, float alpha)
-      : r(red), g(green), b(blue), a(alpha) {}
-};
 class BGSPrimitive {
 public:
   static BGSPrimitiveBox *CreateBox(const NiPoint3 &, const NiColorA &);

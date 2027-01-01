@@ -9,6 +9,7 @@
 #include "NiUpdateData.h"
 #include "TBO_InstanceData.h"
 #include "NiAVObject.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c7ded0
 namespace f4m_140c7ded0 {
@@ -17,7 +18,7 @@ class TESObjectWEAP;
 
 namespace MagicSystem
 {
-    enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
+    using ::MagicSystem::CastingSource;
 }
 
 

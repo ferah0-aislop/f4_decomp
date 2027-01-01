@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140650000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiColor.h"
 
 
 // @f4 0x140652b00
@@ -95,37 +96,6 @@ void FUN_140652b00(BlendOwner_140652b00* owner)
 
 // @f4 0x140652f40
 namespace f4m_140652f40 {
-class NiColor
-{
-  public:
-    float r, g, b;
-    NiColor& operator+=(const NiColor& rhs)
-    {
-        r += rhs.r;
-        g += rhs.g;
-        b += rhs.b;
-        return *this;
-    }
-    NiColor& operator*=(float fScalar)
-    {
-        r *= fScalar;
-        g *= fScalar;
-        b *= fScalar;
-        return *this;
-    }
-    NiColor operator+(const NiColor& rhs) const
-    {
-        NiColor out(*this);
-        out += rhs;
-        return out;
-    }
-    NiColor operator*(float fScalar) const
-    {
-        NiColor out(*this);
-        out *= fScalar;
-        return out;
-    }
-};
 
 class BGSDirectionalAmbientLightingColors
 {

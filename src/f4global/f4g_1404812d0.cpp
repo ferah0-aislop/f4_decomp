@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "ScrapHeap.h"
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -33,12 +34,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 struct REF_ACTIVATE_DATA
 {

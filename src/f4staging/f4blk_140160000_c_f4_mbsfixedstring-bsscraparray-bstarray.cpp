@@ -20,6 +20,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiAVObject.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -65,11 +66,6 @@ public:
     }
 
     TESObjectREFR* ptr;
-};
-
-enum MEM_CONTEXT
-{
-    MC_ANIM_SOUND = 0x2f
 };
 
 class AutoMemContext

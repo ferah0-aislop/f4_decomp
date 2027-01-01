@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiColorA.h"
 
 // @f4 0x141ce2a50
 namespace f4m_141ce2a50 {
@@ -141,14 +142,6 @@ void BSGeometryConstructor::AddDisk(float afRadius, const NiPoint3& arCenter, co
 
 // @f4 0x141ce2ee0
 namespace f4m_141ce2ee0 {
-class NiColorA
-{
-public:
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 class NiMatrix3;
 class ScrapHeap;

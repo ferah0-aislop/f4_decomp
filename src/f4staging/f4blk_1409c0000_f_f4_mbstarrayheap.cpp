@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "TESBoundObject.h"
 #include "BaseExtraList.h"
+#include "ContainerObject.h"
 
 // @f4 0x1409cf3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -191,14 +192,6 @@ public:
 
 class ContainerItemExtra;
 
-// src: PDB 1.10.155 (class ContainerObject: the members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 // src: PDB 1.10.155 (class TESContainer: the member template ForEachContainerObject)
 class TESContainer
@@ -235,7 +228,7 @@ public:
                         BSContainer::ForEachResult eResult = BSContainer::Continue;
                         if (apContObj)
                         {
-                            ritem.SetBaseObject(apContObj->pObj, BSMAX(1u, static_cast<unsigned int>(apContObj->i_count)));
+                            ritem.SetBaseObject(apContObj->pObj, BSMAX(1u, static_cast<unsigned int>(apContObj->uiCount)));
                             eResult = arFunctor(ritem);
                         }
                         return eResult;

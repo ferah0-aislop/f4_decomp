@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "TESCondition.h"
 struct BSReadWriteLock { uint32_t writerThread; uint32_t lockState; };
 
 class BGSBaseAlias;
@@ -132,9 +133,6 @@ struct QUEST_DATA {
     uint8_t type;
 };
 
-struct TESCondition {
-    class TESConditionItem* head;
-};
 
 // src: RTTI
 class BGSStoryManagerTreeForm : public TESForm {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiColorA.h"
 
 // @f4 0x1427d9ab0
 namespace f4m_1427d9ab0 {
@@ -31,7 +32,6 @@ struct ImageSpaceLUTData {
     void* spTextureA[4];
     void* pTextureA[4];
 };
-struct NiColorA { float r, g, b, a; };
 class ImageSpaceManager {
     int ScissorRect[4];
     NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140800000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
+#include "CFilter.h"
 
 // @f4 0x140807ab0
 namespace f4m_140807ab0 {
@@ -152,14 +154,6 @@ class hknpBSWorld : public hkReferencedObject
 {
 };
 
-// src: PDB 1.10.155 (the filter wrapper: its one word and the constructor)
-class CFilter
-{
-public:
-    CFilter(unsigned int iV) { uiFilter = iV; }
-
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (struct, presets)
 struct hknpMaterialId : public hkHandle<hkUint16, 0xffff, struct hknpMaterialIdBaseDiscriminant>

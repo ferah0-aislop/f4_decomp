@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_AS3_ConversionStatus.h"
 
 // @f4 0x1420e8320
 namespace f4m_1420e8320 {
@@ -626,11 +627,9 @@ public:
     ValueStack OpStack;
 };
 
-enum ConversionStatus
-{
-    ConversionFailed,
-    ConversionSucceeded
-};
+using ::Scaleform::GFx::AS3::ConversionStatus;
+using ::Scaleform::GFx::AS3::ConversionFailed;
+using ::Scaleform::GFx::AS3::ConversionSucceeded;
 
 inline bool IsConversionSuccessful(ConversionStatus status)
 {
@@ -809,11 +808,9 @@ public:
     ValueStack OpStack;
 };
 
-enum ConversionStatus
-{
-    ConversionFailed,
-    ConversionSucceeded
-};
+using ::Scaleform::GFx::AS3::ConversionStatus;
+using ::Scaleform::GFx::AS3::ConversionFailed;
+using ::Scaleform::GFx::AS3::ConversionSucceeded;
 
 inline bool IsConversionSuccessful(ConversionStatus status)
 {

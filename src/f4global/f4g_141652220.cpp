@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "hkAabb16.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 // src: Havok 2014.1.0 SDK, hkMonitorStream.h
 class hkMonitorStream
@@ -263,15 +264,6 @@ inline hkBool32 hkcdClosestPointLineLine(hkVector4fParameter A, hkVector4fParame
 
     return mask.anyIsSet();
 }
-
-// src: Havok 2014.1.0 SDK, hkcdRayCastCapsule.h
-enum hkcdRayCastCapsuleHitType
-{
-    HK_CD_RAY_CAPSULE_NONE = 0,
-    HK_CD_RAY_CAPSULE_CAP0,
-    HK_CD_RAY_CAPSULE_CAP1,
-    HK_CD_RAY_CAPSULE_BODY
-};
 
 // src: Havok 2014.1.0 SDK, hkcdRayCastCapsule.inl 0x1415e7870
 // Q14: forced inline for the capsule path. Ordinary inline in the individual control gave 2905 bytes and 875 differing target instructions versus 5204 and 97.

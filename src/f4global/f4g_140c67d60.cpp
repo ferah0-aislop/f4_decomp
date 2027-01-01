@@ -32,6 +32,7 @@
 #include "NiNode.h"
 #include "TESWorldSpace.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -347,10 +348,6 @@ namespace MagicSystem
         TARGET_ACTOR = 3,
         TARGET_LOCATION = 4,
         DELIVERY_COUNT = 5
-    };
-    enum CastingSource
-    {
-        SOURCE_NONE = 0
     };
 }
 // MagicItem's bases are gaps here: only its own slots matter to this function.

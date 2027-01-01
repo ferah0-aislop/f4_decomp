@@ -3,6 +3,7 @@
 #include <functional>
 #include <memory>
 #include <new>
+#include "MEM_CONTEXT.h"
 extern void FUN_141b41ca0(BSFixedString *) throw();
 extern void FUN_141b41e60(BSFixedString *) throw();
 class TESObjectREFR;
@@ -23,7 +24,6 @@ class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc30;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 

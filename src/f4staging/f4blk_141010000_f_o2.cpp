@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14101f4d0
 namespace f4m_14101f4d0 {
@@ -721,11 +722,6 @@ class CombatCoverSearch : public CombatObject {
 class CombatNavmeshSearch;
 class CombatPathingRequest;
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {

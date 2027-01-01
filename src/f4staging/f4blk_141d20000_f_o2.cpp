@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d20000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <emmintrin.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d2f000
 namespace f4m_141d2f000 {
@@ -187,10 +189,6 @@ namespace f4m_141d2f2a0 {
 class BSTriShape;
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase {
-    ~BSTObjectArenaScrapAllocBase();
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void Deallocate(void* storage) const;

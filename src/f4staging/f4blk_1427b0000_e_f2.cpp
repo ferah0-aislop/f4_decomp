@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiColor.h"
 
 // @f4 0x1427be6f0
 namespace f4m_1427be6f0 {
@@ -16,12 +17,6 @@ struct NiPoint2
     float y;
 };
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 void FUN_142825b50(void* material);
 

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "NiColor.h"
 
 // @f4 0x140bd3a50
 namespace f4m_140bd3a50 {
@@ -55,14 +56,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)

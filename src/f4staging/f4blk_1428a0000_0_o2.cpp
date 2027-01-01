@@ -5,6 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1428a0040
 namespace f4m_1428a0040 {
@@ -161,20 +162,6 @@ void BSLightingShader::MaterialSetupVertexConstant(BSGraphics::ConstantGroup* ap
 
 // @f4 0x1428a0490
 namespace f4m_1428a0490 {
-struct NiColorA {
-    __forceinline NiColorA& operator=(const NiColorA& other) {
-        r = other.r;
-        g = other.g;
-        b = other.b;
-        a = other.a;
-        return *this;
-    }
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct SlotMap {
     uint8_t unk00[0x68];

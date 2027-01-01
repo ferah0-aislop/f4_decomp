@@ -14,6 +14,7 @@
 #include <DirectXMath.h>
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140734770
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -143,7 +144,6 @@ namespace BSModelDB
 }
 
 // src: inferred from the task constructor, reference counting and virtual destructor
-enum IO_TASK_PRIORITY { kParticlePriority = 1 };
 class IOTask;
 struct IOTaskVirtuals
 {

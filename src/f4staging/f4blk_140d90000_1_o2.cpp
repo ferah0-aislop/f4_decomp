@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140d91080
 namespace f4m_140d91080 {
@@ -65,10 +66,6 @@ class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
     virtual float GetActorValue(const ActorValueInfo&) const;
-};
-
-enum FIGHT_REACTION : int {
-    kLastHostileReaction = 1
 };
 
 class ActorReferenceState {

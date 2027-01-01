@@ -5,6 +5,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "StreamContactSolver_FrictionType.h"
+#include "StreamContactSolver_JacHeaderFlags.h"
+#include "StreamContactSolver_JacHeaderType.h"
+#include "StreamContactSolver_ModifierType.h"
 
 // src: Havok 2014.1.0 SDK (hkBlockStreamBaseBlock.h), PC_PDB_2019
 struct hkBlockStreamBase::Block
@@ -452,20 +456,6 @@ namespace StreamContactSolver
 using namespace hknpStreamContactSolverTypes;
 
 // src: PDB 1.10.155
-enum JacHeaderType { JH_DYNAMIC_STATIC = 1, JH_NOT_CONTIG = 2, JH_PAIR = 4, JH_PURE = 8, JH_NOT_BRANCHING = 16 };
-enum JacHeaderFlags { JH_NO_FLAGS = 0, JH_IS_LINK_FLIPPED = 1, JH_CONVERGE = 2, JH_ENABLE_STICKY = 4 };
-enum FrictionType { JH_NO_FRICTION = 0, JH_FRICTION_3D = 3, JH_FRICTION_3D_ITER = 4 };
-enum ModifierType
-{
-    MODIFIER_NONE = 0,
-    MODIFIER_MASSCHANGER = 1,
-    MODIFIER_SURFACEVEL = 2,
-    MODIFIER_FUNC_BEGIN = 4,
-    MODIFIER_FUNC_POSTSOLVE = 4,
-    MODIFIER_FUNC_CLIPPED = 8,
-    MODIFIER_FUNC_TOI = 16,
-    MODIFIER_MFOLD_DATA = 0x1c
-};
 
 // src: PDB 1.10.155
 struct Stats

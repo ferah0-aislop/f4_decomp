@@ -14,6 +14,7 @@
 #include "BGSPreviewTransform.h"
 #include "TESObject.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -33,9 +34,6 @@ struct ActorValueChangedEvent;
 }
 
 void* AllocateDefaultAlignedBytes(size_t auiSize);
-
-// The memory context the thread allocates for (thread-local).  src: PC_PDB_2019 (enum key)
-enum MEM_CONTEXT { MEM_CONTEXT_FORM_ACTIVATE = 0x5f };
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

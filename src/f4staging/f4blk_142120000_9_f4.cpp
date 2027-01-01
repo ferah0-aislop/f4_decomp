@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142120000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_StatBasicValues.h"
 
 
 // @f4 0x142129750
@@ -258,17 +259,8 @@ namespace Scaleform {
 typedef unsigned char       UInt8;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>

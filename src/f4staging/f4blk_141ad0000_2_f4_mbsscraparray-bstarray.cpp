@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141ad2990
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -248,8 +249,6 @@ extern BSSpinLock DAT_145b0d380;
 extern BSAudio* DAT_145b0d210;
 extern volatile long DAT_145b0d218;
 extern BSResource::ID DAT_145b0d248;
-
-enum MEM_CONTEXT {};
 
 class AutoMemContext
 {

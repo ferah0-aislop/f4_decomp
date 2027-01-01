@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NINODE_CONSTRUCTOR
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -17,6 +18,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402b0030
 namespace f4m_1402b0030 {
@@ -385,11 +387,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   BSTObjectArenaScrapAlloc() : uiUsed(0), uiShift(6) {}
@@ -690,11 +687,6 @@ public:
   virtual void DetachChild(NiAVObject *pkChild);
   virtual void DetachChild(NiAVObject *pkChild,
                            NiPointer<NiAVObject> &aspAVObject);
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
 };
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:

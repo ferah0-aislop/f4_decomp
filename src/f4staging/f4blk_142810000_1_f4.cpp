@@ -6,15 +6,12 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiColor.h"
 
 // @f4 0x142811360
 namespace f4m_142811360 {
 // src: PC_PDB_2019 0x142811360
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 // The engine's allocation service. Its initialisation fence is the last datum of the block, so the service is
 // brought up the first time it is asked for and every later request only reads the fence.
@@ -156,7 +153,6 @@ union AlignedPoint {
     __m128 packed;
 };
 
-struct NiColor { float r, g, b; };
 
 class NiLight {
 public:

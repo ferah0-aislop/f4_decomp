@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "BGSLocation.h"
+#include "BSContainer_ForEachResult_140cf5760.h"
 
 // @f4 0x140cf5120
 namespace f4m_140cf5120 {
@@ -508,7 +509,8 @@ namespace f4m_140cf5760 {
 
 namespace BSContainer
 {
-enum ForEachResult_140cf5760 { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::kContinue;
 }
 
 struct LoadedCellLambda_140cf5760

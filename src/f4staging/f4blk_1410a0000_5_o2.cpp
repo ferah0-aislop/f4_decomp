@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x1410a5480
 namespace f4m_1410a5480 {
@@ -1530,10 +1531,6 @@ namespace f4m_1410a5f60 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410a5f60(void*, CombatObjectBase* product)
@@ -1550,10 +1547,6 @@ namespace f4m_1410a5f80 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410a5f80(void*, CombatObjectBase* product)
@@ -1570,10 +1563,6 @@ namespace f4m_1410a5fa0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410a5fa0(void*, CombatObjectBase* product)
@@ -1590,10 +1579,6 @@ namespace f4m_1410a5fc0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410a5fc0(void*, CombatObjectBase* product)

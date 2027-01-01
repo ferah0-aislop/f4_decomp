@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 namespace BSStringPool {
     class Entry;
@@ -73,10 +74,6 @@ public:
 
 class BSLog;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 extern uint64_t DAT_145b5b6b0;
 

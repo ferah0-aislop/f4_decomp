@@ -18,6 +18,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "BSFastNavmeshTriHandle.h"
 
 // src: PC_PDB_2019 0x140851e60 (function name, parameter and local names, the policy's layout)
 // Partial layouts use the PDB bases and fields needed here. Unused bases are folded into their derived types.
@@ -93,11 +94,6 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     unsigned char ucTraversalFlags;   // 0x10
 };
 
-struct BSFastNavmeshTriHandle
-{
-    const BSNavmeshInfo* pNavMesh;   // 0x00
-    unsigned short usTriangle;       // 0x08
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {

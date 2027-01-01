@@ -1,10 +1,6 @@
 #include "f4_common.h"
 #include "Setting.h"
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
+#include "MEM_CONTEXT.h"
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

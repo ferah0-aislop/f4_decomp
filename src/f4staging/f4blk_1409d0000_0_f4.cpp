@@ -18,6 +18,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "IKeywordFormBase.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1409d0050
 namespace f4m_1409d0050 {
@@ -36,11 +37,6 @@ enum PROCESS_TYPE
 {
     kProcessMiddleHigh = 1,  // the process levels below the highest start here
     kProcessValue4 = 4       // meaning unknown
-};
-
-enum IO_TASK_PRIORITY
-{
-    kIOPriority7 = 7  // meaning unknown
 };
 
 

@@ -4,6 +4,8 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include "IMemoryStore.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141b13030
 namespace f4m_141b13030 {
@@ -303,10 +305,6 @@ void FUN_141b13890()
 
 // @f4 0x141b138a0
 namespace f4m_141b138a0 {
-// The scrap heap that backs the allocation.  src: reasoned name
-struct ScrapHeap {
-    char pad00[0x08];
-};
 
 extern "C" void* FUN_141b13f70(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 
@@ -681,10 +679,7 @@ class IMemoryHeap;
 unsigned int FUN_141b0eb00(MemoryManager* apManager, IMemoryHeap* apHeap, int aState, bool* apRetry, unsigned __int64 aSize);
 
 // src: PC_PDB_2019 (base of ScrapHeap)
-class IMemoryStore {
-public:
-    virtual ~IMemoryStore();
-};
+
 
 // src: PC_PDB_2019 (ScrapHeap layout, 144 bytes)
 class ScrapHeap : public IMemoryStore {

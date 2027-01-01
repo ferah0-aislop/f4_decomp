@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140ff0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140ffa4a0
 namespace f4m_140ffa4a0 {
@@ -33,12 +35,6 @@ struct WeightedClipData {
 
 class ScrapHeap;
 
-// src: PC_PDB_2019 allocator and arena names, reasoned page and cursor names
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 

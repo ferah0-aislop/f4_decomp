@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "MagicItem.h"
+#include "TESCondition.h"
 
 // @f4 0x140c4e230
 namespace f4m_140c4e230 {
@@ -182,10 +183,6 @@ public:
     unsigned int duration;
 };
 
-class TESCondition {
-public:
-    TESConditionItem* head;
-};
 
 class EffectItem {
 public:
@@ -365,7 +362,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     hCaster.iBits = casterHandle;
 
     const TESCondition* conditions = &apEffect->Conditions;
-    if (conditions && conditions->head) {
+    if (conditions && conditions->pHead) {
         uiFlags |= kHasConditions;
     } else {
         uiFlags &= ~kHasConditions;

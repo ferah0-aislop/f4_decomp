@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403d4010
 namespace f4m_1403d4010 {
@@ -334,10 +336,7 @@ void FUN_1403d4200(ReferenceArray* array)
 // @f4 0x1403d42f0
 namespace f4m_1403d42f0 {
 // src: PC_PDB_2019 0x1403d42f0
-struct BSTObjectArenaScrapAllocBase {
-    void* m_heap;
-    ~BSTObjectArenaScrapAllocBase() throw();
-};
+
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void Deallocate(void*) const throw();
 };

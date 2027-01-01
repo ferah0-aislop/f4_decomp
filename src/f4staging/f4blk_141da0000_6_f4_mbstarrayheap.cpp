@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include "BSReadWriteLock.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141da6c30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,12 +23,6 @@ class hclSimClothInstance;
 class hclBuffer;
 class hclAction;
 struct hkContainerHeapAllocator;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_HAVOK_SYSTEM = 0x32
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -16,6 +17,8 @@
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140647ce0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -28,8 +31,6 @@ namespace f4m_140647ce0 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiColor;
-class NiColorA;
 
 extern float DAT_1459db908;
 extern float DAT_1459db90c;
@@ -44,24 +45,7 @@ extern SettingT<GameSettingCollection> DAT_143719220;   // Sun::fSunYExtreme
 extern const NiColor DAT_145c0a048;
 extern const NiRTTI DAT_146732b18;
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 

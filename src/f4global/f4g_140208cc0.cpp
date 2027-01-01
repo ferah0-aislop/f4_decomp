@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3.h"
@@ -9,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include <float.h>
 #include "LOADED_REF_DATA.h"
+#include "CFilter.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -117,11 +119,6 @@ public:
   const hknpShape *m_shape;
 };
 
-class CFilter {
-public:
-  unsigned value;
-  CFilter(unsigned mask) : value(mask) {}
-};
 
 class __declspec(align(16)) bhkPickData {
 public:

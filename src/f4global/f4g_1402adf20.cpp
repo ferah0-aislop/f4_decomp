@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 class BSFixedString {
 public:
@@ -28,9 +29,6 @@ extern float DAT_1437283e8;
 extern __declspec(thread) bool DAT_146a8d539;
 
 namespace BGSBodyPartDefs {
-    enum LIMB_ENUM {
-        kLimb_Torso = 0
-    };
 }
 
 enum COL_LAYER {

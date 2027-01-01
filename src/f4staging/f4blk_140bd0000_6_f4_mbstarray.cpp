@@ -13,6 +13,7 @@
 #include <memory>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x140bd69b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -322,13 +323,6 @@ public:
     T m_bottom;
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPoint2 {
 public:

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140dc0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include <math.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140dc25b0
 namespace f4m_140dc25b0 {
@@ -99,11 +101,6 @@ public:
   float GetFurnitureEntryFootstepDeltaTarget() const;
   BSPointerHandle<TESObjectREFR> FUN_140e75370() const;
   bool GetFurnitureEntryLeftFootFirst() const;
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
 };
 struct SyncPointArena;
 extern void FUN_140de4120(SyncPointArena *);

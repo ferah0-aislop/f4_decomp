@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 
 // @f4 0x14278abd0
@@ -23,11 +24,6 @@ struct AllocationContextScope
 };
 
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* memory);
-};
 
 class MemoryManager
 {

@@ -18,6 +18,7 @@
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "MEM_CONTEXT.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -54,11 +55,6 @@ enum Limb
 enum LODMultiplier
 {
     ActorLODMultiplier = 3
-};
-
-enum MEM_CONTEXT
-{
-    MC_GAME_PLAYER = 102
 };
 
 enum : unsigned __int64

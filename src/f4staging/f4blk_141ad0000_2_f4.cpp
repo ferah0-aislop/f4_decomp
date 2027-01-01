@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141ad2080
 namespace f4m_141ad2080 {
@@ -253,9 +254,6 @@ void BSAudioManager::StopAudioThread()
 
 // @f4 0x141ad2d50
 namespace f4m_141ad2d50 {
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

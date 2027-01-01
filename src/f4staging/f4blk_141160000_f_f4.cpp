@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -16,6 +17,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14116f0f0
 namespace f4m_14116f0f0 {
@@ -738,13 +740,6 @@ public:
 
 class CombatNavmeshSearch;
 
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy() : pSearch(0) {}
-
-    CombatNavmeshSearch* pSearch;  // name is a guess
-};
 
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy
 {

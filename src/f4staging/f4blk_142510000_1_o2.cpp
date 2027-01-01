@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x142511180
 namespace f4m_142511180 {
@@ -184,10 +185,6 @@ extern "C" {
     void FUN_141b10fc0(BSTArrayBase* base);
 }
 
-class ScrapHeap {
-public:
-    void Deallocate(void* ptr);
-};
 
 class MemoryManager {
 public:
@@ -364,7 +361,6 @@ void EditorNavMeshBounds::Simplify() {
 
 // @f4 0x142511cb0
 namespace f4m_142511cb0 {
-class ScrapHeap { public: void* FUN_141b13f70(size_t, unsigned); };
 class MemoryManager {
 public:
     ScrapHeap* GetThreadScrapHeap();
@@ -438,7 +434,7 @@ void EditorNavMeshBounds::ToNavMeshBounds(BSNavmeshBounds* apBounds) const
     apBounds->uiNumVertices = static_cast<unsigned short>(Vertices.count.size);
     const unsigned vertexCount = Vertices.count.size;
     MemoryManager& vertexMgr = GetMemoryManager();
-    apBounds->pVertices = static_cast<NiPoint3*>(vertexMgr.GetThreadScrapHeap()->FUN_141b13f70(vertexCount * sizeof(NiPoint3), 8));
+    apBounds->pVertices = static_cast<NiPoint3*>(vertexMgr.GetThreadScrapHeap()->Allocate(vertexCount * sizeof(NiPoint3), 8));
     for (unsigned i = 0; i < Vertices.count.size; ++i) {
         apBounds->pVertices[i] = Vertices.data[i]->position;
         Vertices.data[i]->index = static_cast<unsigned short>(i);
@@ -449,7 +445,7 @@ void EditorNavMeshBounds::ToNavMeshBounds(BSNavmeshBounds* apBounds) const
     const unsigned triangleCount = Triangles.count.size;
     MemoryManager& triangleMgr = GetMemoryManager();
     apBounds->pTriangles = static_cast<BSNavmeshBounds::NavMeshBoundsTriangle*>(
-        triangleMgr.GetThreadScrapHeap()->FUN_141b13f70(triangleCount * sizeof(BSNavmeshBounds::NavMeshBoundsTriangle), 8));
+        triangleMgr.GetThreadScrapHeap()->Allocate(triangleCount * sizeof(BSNavmeshBounds::NavMeshBoundsTriangle), 8));
     for (unsigned i = 0; i < Triangles.count.size; ++i) {
         BSNavmeshBounds::NavMeshBoundsTriangle& triangle = apBounds->pTriangles[i];
         triangle.indices[0] = Triangles.data[i]->vertices[0]->index;
@@ -465,12 +461,6 @@ namespace f4m_142511ec0 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown142511ec0Functor {

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c362f0
 namespace f4m_141c362f0 {
@@ -313,13 +314,6 @@ namespace f4m_141c366b0 {
 // Constructor of NiBSplineColorInterpolator from a default color: no spline data or basis yet, the default value
 // copied, and the control-point handle invalid.  src: RTTI (class and vtable name)
 
-struct NiColorA
-{
-	float r;  // 00
-	float g;  // 04
-	float b;  // 08
-	float a;  // 0C
-};
 
 class __declspec(novtable) NiBSplineInterpolator
 {

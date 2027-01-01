@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141cba640
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -20,10 +21,6 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, size
 // The thread's memory context (TLS 0x9c0), set for a scope.
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 // src: PC_PDB_2019 AutoMemContext (bscore/memorycontexttracker.h; the member, the constructor's parameters)
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_TEXTURE_STREAMER = 42   // the value is the game's; the enumerator's name is not known
-};
 class AutoMemContext
 {
 public:

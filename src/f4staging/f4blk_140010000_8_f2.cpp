@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140010000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140018920
 namespace f4m_140018920 {
@@ -148,13 +150,6 @@ public:
 
 class ScrapHeap;
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

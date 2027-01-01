@@ -3,12 +3,14 @@
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x140647620
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -26,11 +28,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = saved; }
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-    NiColorA(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
-};
 
 class NiGeometryData {
 public:

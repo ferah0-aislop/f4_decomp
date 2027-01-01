@@ -1,12 +1,8 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void* apMem);
-};
 
 static __forceinline bool AllocateBuffer(BSScrapArrayAllocator* apAllocator, uint32_t auiSizeInItems, uint32_t aElemSize)
 {

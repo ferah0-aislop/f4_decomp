@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1405d0000_a_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -11,6 +13,8 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include <new.h>
+#include "BSAutoWriteLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1405da140
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,13 +41,6 @@ struct AutoMemContext
 	unsigned int uiOld;
 };
 
-class BSAutoWriteLock
-{
-public:
-	explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-	~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-	BSReadWriteLock* pLock;
-};
 
 inline bool operator==(const BSFixedString& aLHS, const BSFixedString& aRHS) { return aLHS.pData == aRHS.pData; }
 
@@ -336,12 +333,6 @@ public:
 	virtual ~BSTHashMap();
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-	void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

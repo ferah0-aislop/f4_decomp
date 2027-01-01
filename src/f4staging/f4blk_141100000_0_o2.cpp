@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_141100000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x141100000
 namespace f4m_141100000 {
@@ -941,11 +943,6 @@ struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 
 struct BSNavmesh;
 
-// src: PDB 1.10.155
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // src: PDB 1.10.155
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140da6090
 namespace f4m_140da6090 {
@@ -725,7 +726,7 @@ void Actor::Recoil(bool abLargeRecoil)
 // @f4 0x140da6c90
 namespace f4m_140da6c90 {
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kNone = -1 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class NiNode;

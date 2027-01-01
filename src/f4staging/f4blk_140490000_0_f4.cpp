@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1404902c0
 namespace f4m_1404902c0 {
@@ -66,14 +67,6 @@ public:
 };
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
 };
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
@@ -398,11 +391,6 @@ inline MemoryManager& MemoryManager::Instance()
     }
     return DAT_1438cc980;
 }
-
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT {
-    MC_UNK_68 = 0x68
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext {

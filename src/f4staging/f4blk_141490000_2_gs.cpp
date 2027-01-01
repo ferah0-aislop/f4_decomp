@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Json_ValueType.h"
 
 // @f4 0x141492300
 namespace f4m_141492300 {
@@ -15,7 +16,11 @@ namespace f4m_141492300 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::decodeDouble)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value {
 public:
@@ -170,7 +175,11 @@ namespace f4m_141492780 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::decodeDouble(Token&, Value&))
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 class Value {
 public:
   Value(double value) {

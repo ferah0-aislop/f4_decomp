@@ -241,17 +241,6 @@ public:
 };
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;

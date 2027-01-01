@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESCondition.h"
 
 namespace BSStringPool {
     class Entry;
@@ -20,10 +21,6 @@ class NiFormArray;
 
 // src: PC_PDB_2019 class TESCondition (head pointer)
 class TESConditionItem;
-class TESCondition {
-public:
-    TESConditionItem* pHead;   // 0x0
-};
 
 // src: PC_PDB_2019 struct IDLE_DATA
 struct IDLE_DATA {

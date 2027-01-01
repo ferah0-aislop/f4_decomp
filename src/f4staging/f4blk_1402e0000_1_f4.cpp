@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "TESModel.h"
 
 // @f4 0x1402e12c0
 namespace f4m_1402e12c0 {
@@ -304,18 +305,6 @@ extern void FUN_141cd6540(BSParticleSystemManager* self, void* aHandle, bool abA
                           unsigned int auiParticleCap, BSValueNode* apValueNode);
 extern BSParticleSystemManager* DAT_14609a030;
 
-class TESModel {
-public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual const char* GetModel() const;
-  char modelState[0x28];
-};
 class BGSModelMaterialSwap : public TESModel {
 public:
   char swapState[0x10];

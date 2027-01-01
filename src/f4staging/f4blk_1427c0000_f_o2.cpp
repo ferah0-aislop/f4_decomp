@@ -3,18 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NiColor.h"
 
 // @f4 0x1427cf7c0
 namespace f4m_1427cf7c0 {
 // src: PC_PDB_2019 0x1427cf7c0
 
-class NiColor
-{
-public:
-    float r;    // 0x00
-    float g;    // 0x04
-    float b;    // 0x08
-};
 
 template <class T, class U>
 struct ArrayEqualFunctor

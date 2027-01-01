@@ -10,12 +10,8 @@
 #include <intrin.h>
 #include <new>
 #include <memory>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);   // 0x141b13f70
-    void Deallocate(void* memory);
-};
 
 // Allocates from the calling thread's scrap heap.
 template <class T>

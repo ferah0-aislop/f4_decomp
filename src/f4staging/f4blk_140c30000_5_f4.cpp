@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140c35640
 namespace f4m_140c35640 {
@@ -59,11 +61,6 @@ class PipboyArray {
 public:
   char header[24];
   PipboyObject **elements;
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
 };
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 

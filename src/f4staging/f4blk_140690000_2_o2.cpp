@@ -16,6 +16,7 @@
 #include "BSGeometry.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "TESModel.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -262,11 +263,6 @@ public:
 
 
 
-class TESModel : public BaseFormComponent
-{
-    BSFixedString model;
-    unsigned char modelData[0x20];
-};
 
 class TESModelTri : public TESModel {};
 

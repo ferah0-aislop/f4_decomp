@@ -2,6 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_FillType.h"
+#include "Scaleform_GFx_StatMovieView.h"
+#include "Scaleform_LogConstants.h"
+#include "Scaleform_Render_ImageUse.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x142265960
 #pragma push_macro("SF_INLINE")
@@ -155,35 +161,12 @@ class AtomicInt : public AtomicValueBase<T>
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::StatGroup_GFxMovieData;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -468,51 +451,8 @@ public:
 };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
 }}
 namespace Scaleform {
 template<int SID = Stat_Default_Mem>
@@ -666,18 +606,6 @@ enum LogMessageType
     LogMessage_Report  = 0x50000,
     LogMessage_Mask    = 0xF0000
 };
-enum LogChannel
-{
-    LogChannel_General  = 0x1000,
-    LogChannel_Debug    = 0x2000,
-    LogChannel_Render   = 0x3000,
-    LogChannel_Script   = 0x4000,
-    LogChannel_Parse    = 0x5000,
-    LogChannel_Action   = 0x6000,
-    LogChannel_Memory   = 0x7000,
-    LogChannel_Performance  = 0x8000,
-    LogChannel_Mask     = 0xF000,
-};
 class LogMessageId
 {
     int Id;
@@ -685,16 +613,8 @@ public:
     LogMessageId(int id = 0) : Id(id) { }
     LogMessageId(const LogMessageId& other) ;
 };
-enum LogConstants
-{
-    Log_Message      = LogChannel_General | LogMessage_Text,
-    Log_Warning      = LogChannel_General | LogMessage_Warning,
-    Log_Error        = LogChannel_General | LogMessage_Error,
-    Log_DebugMessage = LogChannel_Debug | LogMessage_Text,
-    Log_DebugWarning = LogChannel_Debug | LogMessage_Warning,
-    Log_DebugError   = LogChannel_Debug | LogMessage_Error,
-    Log_DebugAssert  = LogChannel_Debug | LogMessage_Assert
-};
+using ::Scaleform::LogConstants;
+using ::Scaleform::Log_Warning;
 class Log : public RefCountBase<Log, Stat_Default_Mem>
 {
 };
@@ -729,20 +649,8 @@ private:
 };
 }}}
 namespace Scaleform { namespace Render {
-enum ImageUse
-{
-    ImageUse_Wrap            = 0x0001,
-    ImageUse_GenMipmaps      = 0x0002,
-    ImageUse_Update          = 0x0010,
-    ImageUse_PartialUpdate   = 0x0020,
-    ImageUse_MapSimThread    = 0x0040,
-    ImageUse_MapRenderThread = 0x0080,
-    ImageUse_Map_Mask        = ImageUse_MapSimThread | ImageUse_MapRenderThread,
-    ImageUse_ReadOnly_Mask   = (ImageUse_Update|ImageUse_PartialUpdate|ImageUse_Map_Mask),
-    ImageUse_InitOnly       = 0x0100,
-    ImageUse_NoDataLoss     = ImageUse_InitOnly,
-    ImageUse_RenderTarget    = 0x0400
-};
+using ::Scaleform::Render::ImageUse;
+using ::Scaleform::Render::ImageUse_Wrap;
 class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
@@ -866,19 +774,11 @@ using namespace Render;
 namespace Scaleform {
 namespace GFx {
 class ImageCreator;
-enum FillType
-{
-    Fill_Solid              = 0x00,
-    Fill_LinearGradient     = 0x10,
-    Fill_RadialGradient     = 0x12,
-    Fill_FocalPointGradient = 0x13,
-    Fill_TiledSmoothImage   = 0x40,
-    Fill_ClippedSmoothImage = 0x41,
-    Fill_TiledImage         = 0x42,
-    Fill_ClippedImage       = 0x43,
-    Fill_Gradient_TestBit   = 0x10,
-    Fill_Image_TestBit      = 0x40,
-};
+using ::Scaleform::GFx::FillType;
+using ::Scaleform::GFx::Fill_TiledSmoothImage;
+using ::Scaleform::GFx::Fill_ClippedSmoothImage;
+using ::Scaleform::GFx::Fill_TiledImage;
+using ::Scaleform::GFx::Fill_ClippedImage;
 }}
 namespace Scaleform { namespace Render {
 template<class ContainerType> class ShapeDataPackedDecoder

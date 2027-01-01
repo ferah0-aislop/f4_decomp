@@ -11,6 +11,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "hknpBodySpuFlags.h"
 
 // @f4 0x14005c490
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
 };
 
 enum hknpBodyFlags { HKNP_BODY_FLAG_BOUND = 0x10 };
-enum hknpBodySpuFlags { HKNP_BODY_SPU_FLAG_NONE = 0 };
 
 class hknpBodyCinfo {
 public:

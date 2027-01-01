@@ -11,6 +11,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "TESModel.h"
 
 // @f4 0x140651570
 namespace f4m_140651570 {
@@ -232,15 +233,6 @@ public:
     BSFixedString textureName;   // 0x8
 };
 
-// src: modding community (TESModel: GetModel is its first new slot)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel() const;   // slot 7 (+0x38)
-
-    BSFixedString cModel;   // 0x8
-    unsigned char pad10[0x30 - 0x10];
-};
 
 // src: modding community (TESClimate: night sky model at 0x20, sun and glare textures at 0x60)
 class TESClimate : public TESForm

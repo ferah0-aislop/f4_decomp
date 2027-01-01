@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <new>
 #include <windows.h>
+#include "Scaleform_GFx_StatMovieData.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1422e80b0
 namespace f4m_1422e80b0 {
@@ -485,35 +488,10 @@ class Lock
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
 class Stat
 {
 };
@@ -823,21 +801,8 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
+using ::Scaleform::GFx::StatMovieData;
+using ::Scaleform::GFx::StatMD_Other_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class   LogState;

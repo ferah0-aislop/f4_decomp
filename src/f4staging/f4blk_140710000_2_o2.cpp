@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult_140d23300.h"
 
 // @f4 0x1407121d0
 namespace f4m_1407121d0 {
@@ -868,11 +869,8 @@ namespace f4m_140712f00 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-enum ForEachResult_140d23300 : __int32 {
-	Stop = 0x0,
-	Continue = 0x1,
-	SkipChildren = 0x2,
-};
+using ::BSContainer::ForEachResult_140d23300;
+using ::BSContainer::Continue;
 }
 
 struct AIProcess_140d23300;

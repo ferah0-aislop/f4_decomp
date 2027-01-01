@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include <float.h>
 #include <math.h>
+#include "MEM_CONTEXT.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b18a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -17,12 +19,6 @@ namespace f4m_1424b18a0 {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts; the grid helpers'
 //      bodies as the game's own kept copies of them have them)
 // Private stand-ins over include/ BSTArray.h until include/ has these types.
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_NM_DATA = 0x48
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code
@@ -71,11 +67,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (member)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (member; the range this function does not touch is a gap)
 struct BSNavmeshTriangle

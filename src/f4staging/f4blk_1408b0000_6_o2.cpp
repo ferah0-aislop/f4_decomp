@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1408b6290
 namespace f4m_1408b6290 {
@@ -182,12 +183,6 @@ public:
 
 class CombatCoverSearch;
 
-// src: PDB 1.10.155 (member)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (member, GetHeuristic)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -421,12 +416,6 @@ public:
 
 class CombatCoverSearch;
 
-// src: PDB 1.10.155 (member)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (member, GetHeuristic)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -651,12 +640,6 @@ public:
 
 class CombatCoverSearch;
 
-// src: PDB 1.10.155 (member)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (member, GetHeuristic)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy

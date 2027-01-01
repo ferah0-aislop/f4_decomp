@@ -17,6 +17,7 @@
 #include "HandleManager.h"
 #include "MagicItem.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -113,10 +114,7 @@ class BGSEquipSlot;
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CASTING_SOURCE_LEFT_HAND = 0
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 namespace MagicUtilities

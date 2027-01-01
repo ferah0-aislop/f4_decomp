@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // src: PC_PDB_2019 0x1420e0780 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -575,22 +576,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumeration and enumerators)
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
             }
 
             extern const TypeInfo DAT_142ebdf70;   // fl::TypeErrorTI (src: PDB 1.10.155)

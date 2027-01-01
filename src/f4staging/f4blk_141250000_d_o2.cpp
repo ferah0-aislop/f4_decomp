@@ -4,6 +4,7 @@
 #include <string.h>
 #include <type_traits>
 #include "BSTArray.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x14125d6c0
 namespace f4m_14125d6c0 {
@@ -153,8 +154,6 @@ public:
     uint16_t capacity;
     uint8_t  unknown00C[0x4];
 };
-
-enum INPUT_DEVICE {};   // src: PDB 1.10.155
 
 namespace {
 

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void __cdecl operator delete(void* p)
@@ -11,10 +12,6 @@ inline void __cdecl operator delete(void* p)
 #include <vector>
 
 void FUN_1429367b0(const char* file, unsigned int line);
-
-enum MEM_CONTEXT
-{
-};
 
 // src: PC_PDB_2019 0x1400078e0
 class AutoMemContext

@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
+#include "CFilter.h"
 
 // @f4 0x141e1b920
 namespace f4m_141e1b920 {
@@ -31,11 +32,6 @@ private:
     int eOldContext;
 };
 
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-    uint32_t uiFilter;
-};
 
 template <class T>
 class BSTArrayIterator {

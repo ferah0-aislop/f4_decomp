@@ -34,6 +34,7 @@
 #include "BGSEquipIndex.h"
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
+#include "CFilter.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -582,14 +583,6 @@ public:
     bool bMirrored;
 };
 
-// src: PDB 1.10.155 (the collision filter info word)
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    void SetSystemGroup(unsigned int auiGroup) { uiFilter = (uiFilter & 0xffff) | (auiGroup << 16); }
-    unsigned int uiFilter;
-};
 
 
 

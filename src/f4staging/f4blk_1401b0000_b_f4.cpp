@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1401bbe40
 namespace f4m_1401bbe40 {
@@ -22,7 +23,6 @@ public:float x,y,z;
  NiPoint3(){}NiPoint3(float ax,float ay,float az):x(ax),y(ay),z(az){}
  NiPoint3 operator*(float value)const{return NiPoint3(x*value,y*value,z*value);}
 };
-class NiColorA {public:float r,g,b,a;};
 class BSFadeNode;
 class BGSPrimitiveBox;
 class BGSPrimitive {

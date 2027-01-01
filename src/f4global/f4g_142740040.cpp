@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -86,12 +87,6 @@ namespace BSJobs
 {
     class JobList;
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator set here)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
 
 // etMemContextS (src: PDB 1.10.155): the thread-local memory context at TLS offset 0x9c0, which the
 // shared map does not name here

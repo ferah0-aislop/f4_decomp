@@ -6,12 +6,10 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14007a0e0
 namespace f4m_14007a0e0 {
-enum IO_TASK_PRIORITY
-{
-};
 
 // src: PC_PDB_2019 (QueuedFile, reduced: an IOTask, 0x60 bytes)
 class QueuedFile

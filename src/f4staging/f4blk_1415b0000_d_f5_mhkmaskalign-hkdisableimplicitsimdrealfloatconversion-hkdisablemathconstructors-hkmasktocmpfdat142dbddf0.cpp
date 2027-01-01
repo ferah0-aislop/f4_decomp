@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "hknpCollisionTypes.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 // @f4 0x1415bd100
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -802,14 +803,6 @@ struct hkcdRayCastResult
 	__forceinline hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
-	HK_CD_RAY_CAPSULE_BODY
 };
 
 typedef hkFlags<hkcdRayQueryFlags::Enum, hkUint32> hkcdRayQueryFlagsStorage;

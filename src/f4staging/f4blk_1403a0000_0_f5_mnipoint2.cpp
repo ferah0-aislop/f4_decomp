@@ -8,6 +8,7 @@
 #include <float.h>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1403a09e0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -28,8 +29,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = uiPrevious; }
 };
 
-// Our local enumerator name IO_TASK_PRIORITY_5 for priority 5.
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_5 = 5 };
 class QueuedFile {
 public:
     void IncRefCount();

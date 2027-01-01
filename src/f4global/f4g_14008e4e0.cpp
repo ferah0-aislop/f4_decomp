@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -27,12 +28,6 @@ inline void* operator new(unsigned __int64 aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_GAME_EXTRADATA = 0x5e
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

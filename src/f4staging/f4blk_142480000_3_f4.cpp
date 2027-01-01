@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142483c80
 namespace f4m_142483c80 {
@@ -28,11 +29,6 @@ public:
 protected:
     // src: PC_PDB_2019 0x141b0f450
     static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
-// src: PC_PDB_2019 0x1400078e0
-enum MEM_CONTEXT {
-    MEM_CONTEXT_MOVIE = 70 // src: reasoned memory context for movie allocations
 };
 
 class AutoMemContext {

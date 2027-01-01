@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1404a6020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1100,12 +1101,6 @@ public:
     const char* m_data;
 };
 
-class ScrapHeap
-{
-public:
-    void* FUN_141b13f70(size_t size, uint32_t alignment);         // Allocate
-    void FUN_141b14580(void* memory);                             // Deallocate
-};
 
 class MemoryManager
 {
@@ -1209,12 +1204,12 @@ bool BGSCollisionLayer::Load(TESFile* file)
             break;
         case CHUNK_CNAM:
             if (count) {
-                uint32_t* formIDs = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(count * sizeof(uint32_t), 8);
+                uint32_t* formIDs = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(uint32_t), 8);
                 file->FUN_1401317f0(formIDs, count * 4);
                 m_collidesWith.FUN_1404a86a0(count);
                 for (uint32_t i = 0; i < count; ++i)
                     m_collidesWith.data_()[i] = (BGSCollisionLayer*)(uintptr_t)formIDs[i];
-                GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(formIDs);
+                GetMemoryManager().GetThreadScrapHeap()->Deallocate(formIDs);
             }
             break;
         case CHUNK_OBTE:

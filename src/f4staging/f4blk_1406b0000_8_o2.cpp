@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1406b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TESCondition.h"
 
 // @f4 0x1406b82b0
 namespace f4m_1406b82b0 {
@@ -222,15 +224,6 @@ namespace f4m_1406b86c0 {
 void FUN_141b10fd0(void* apThis);
 void FUN_141b10d00(void* apThis);
 
-class TESCondition
-{
-public:
-    TESCondition();
-
-private:
-    uint32_t m_unk00; // +0x00
-    uint32_t m_unk04; // +0x04
-};
 
 class BGSProcedureTreeConditionalItem
 {

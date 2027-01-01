@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSGeometry.h"
+#include "NiColor.h"
 
 // @f4 0x1406459c0
 namespace f4m_1406459c0 {
@@ -154,7 +155,6 @@ public:
     virtual ~SkyObject();
     void* spRoot;
 };
-struct NiColor { float r, g, b; };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
     TextureHandle hTransTexture[32];

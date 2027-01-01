@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -29,7 +30,6 @@ class QueuedReference;
 class QueuedFile;
 class QueuedHead;
 
-enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
 
 class BipedAnim {

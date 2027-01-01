@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14047c180
 namespace f4m_14047c180 {
@@ -20,19 +22,6 @@ class Actor;
 
 
 
-// src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSExtraData)
 class BSExtraData

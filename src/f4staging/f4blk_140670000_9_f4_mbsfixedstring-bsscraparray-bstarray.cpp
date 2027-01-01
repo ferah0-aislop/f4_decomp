@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "TESModel.h"
 
 // @f4 0x1406795c0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -60,7 +62,6 @@ public:
   }
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
 extern void FUN_141ca7d50(QueuedFile *self);
 extern __declspec(thread) unsigned DAT_146a8c6d4;
 namespace BSTextureDB {
@@ -110,11 +111,6 @@ class QueuedHandles : public QueuedFile {};
 } // namespace TRI
 } // namespace BSFaceGenDB
 
-struct TESModel {
-  void *vtable;
-  BSFixedString model;
-  char modelData[0x20];
-};
 struct TESModelTri : TESModel {};
 struct BSTextureSet {
   struct Dispatch {
@@ -240,7 +236,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC *apNPC,
   FUN_1405b9050(apNPC, headparts);
   for (unsigned i = 0; i < headparts.size; ++i) {
     BGSHeadPart *part = headparts[i];
-    if (!part || !part->model.model.QLength())
+    if (!part || !part->model.cModel.QLength())
       continue;
     FUN_140160c40(&part->model, queuedTextures, loadLevel);
     if (queueMeshes)

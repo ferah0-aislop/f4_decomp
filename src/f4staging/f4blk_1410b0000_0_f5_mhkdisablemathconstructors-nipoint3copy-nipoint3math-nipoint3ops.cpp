@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "LOADED_REF_DATA.h"
+#include "CFilter.h"
 
 // @f4 0x1410b0dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -34,10 +35,7 @@ class hknpBSWorld;
 class NiAVObject;
 
 // src: PC_PDB_2019 0x1410b0dc0
-struct CFilter
-{
-    unsigned int uiFilter;
-};
+
 
 // src: PC_PDB_2019 0x1410b0dc0
 class bhkWorld

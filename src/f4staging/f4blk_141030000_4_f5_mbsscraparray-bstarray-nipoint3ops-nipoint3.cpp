@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "Setting.h"
 #include <float.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141034b00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -120,14 +122,6 @@ public:
     BSScrapArray(unsigned int auiReserveSize, unsigned int auiInitialSize, ItemArgument aP0) : BSTArray<T, BSScrapArrayAllocator>(auiReserveSize, auiInitialSize, aP0) {}
 };
 
-// src: PDB 1.10.155 (struct, base and member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct, base and members)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

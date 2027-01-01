@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140350000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -11,6 +12,8 @@
 #include "BSTSingletonImplicit.h"
 #include "BSAutoReadLock.h"
 #include "TESWorldSpace.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14035e120
 namespace f4m_14035e120 {
@@ -34,15 +37,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
-
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_CRITICAL,
-    IO_TASK_PRIORITY_VERY_HIGH,
-    IO_TASK_PRIORITY_HIGH,
-    IO_TASK_PRIORITY_MID,
-    IO_TASK_PRIORITY_LOW,
-    IO_TASK_PRIORITY_VERY_LOW
-};
 
 class IOTask {
 public:
@@ -250,7 +244,6 @@ bool BGSCombinedCellGeometryDB::CDX::BatchRequest(const CDXInfoKey& aCellKey, IO
 
 // @f4 0x14035e370
 namespace f4m_14035e370 {
-enum IO_TASK_PRIORITY {};
 
 // GetFile receives the cell directly through its TESForm base.
 extern TESFile *FUN_140153690(const TESObjectCELL *self, int aiIndex); // TESForm::GetFile
@@ -445,11 +438,6 @@ public:
 };
 } // namespace BSBTreeFile
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pScrapHeap;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   void *Allocate(unsigned int auiSize) const;

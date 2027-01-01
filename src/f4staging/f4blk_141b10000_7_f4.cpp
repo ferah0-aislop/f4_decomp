@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
+#include "IMemoryStoreBase.h"
 
 // @f4 0x141b17060
 namespace f4m_141b17060 {
@@ -11,10 +12,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 class IMemoryTracker;
 
-class IMemoryStoreBase {
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore {
     class MoveCallback;

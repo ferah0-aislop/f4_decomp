@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "TESFile.h"
 #include "BGSInventoryItem.h"
+#include "ContainerObject.h"
 
 // @f4 0x14030b020
 namespace f4m_14030b020 {
@@ -367,12 +368,6 @@ extern const void* DAT_142c496c8[];
 class ContainerItemExtra;
 
 
-// One entry of a container.  src: PC_PDB_2019 ContainerObject
-struct ContainerObject {
-    int32_t i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -445,7 +440,7 @@ struct Unknown14030b5a0 {
 
     BSContainer::ForEachResult operator()(const ContainerObject& arObject) const
     {
-        item.SetObject(arObject.pObj, arObject.i_count);
+        item.SetObject(arObject.pObj, arObject.uiCount);
         TESBoundObject* object = item.pObject;
         Unknown14030b5a0Keys& found = keys;
         if (object) {

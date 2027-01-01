@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_b_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -10,6 +11,8 @@
 #include <stdlib.h>
 #include "NiTObjectArray.h"
 #include "TESWorldSpace.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -204,32 +207,7 @@ TESWaterReflections::TESWaterReflections(const NiPlane& arPlane, BSWaterShaderMa
 namespace f4m_1407dba50 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
-// src: PC_PDB_2019 (NiColorA); member-wise assignment as in Gamebryo
-struct NiColorA
-{
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-    NiColorA& operator=(const NiColorA& kColor)
-    {
-        r = kColor.r;
-        g = kColor.g;
-        b = kColor.b;
-        a = kColor.a;
-        return *this;
-    }
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 (NiMatrix3: three 16-byte rows)
 struct __declspec(align(16)) NiMatrix3

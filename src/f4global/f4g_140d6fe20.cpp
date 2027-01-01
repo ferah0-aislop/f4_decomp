@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 typedef uint64_t vfunc_t(...);
 
 class Actor;
@@ -11,7 +12,6 @@ class NiNode;
 class TESObjectREFR;
 class TESRace;
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {};
 }
 class Actor {
 public:

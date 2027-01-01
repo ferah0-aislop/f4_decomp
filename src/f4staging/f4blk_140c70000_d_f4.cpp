@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BGSSaveGameBuffer.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140c7d2b0
 namespace f4m_140c7d2b0 {
@@ -274,7 +275,7 @@ public:
 
 class NiNode;
 
-namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM; }
 
 class AIProcess
 {

@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiNode.h"
+#include "NiColor.h"
 
 // @f4 0x1401dc830
 namespace f4m_1401dc830 {
@@ -303,7 +304,6 @@ public:
  float fZRotation;
  LocalMapCamera();virtual ~LocalMapCamera();
 };
-class NiColor { public:float r,g,b; };
 class NiColorA {
 public:
  float r,g,b,a;

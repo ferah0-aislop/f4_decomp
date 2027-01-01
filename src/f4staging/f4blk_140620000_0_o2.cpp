@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include <string.h>
+#include "TESCondition.h"
 
 // @f4 0x1406203b0
 namespace f4m_1406203b0 {
@@ -410,9 +411,6 @@ namespace f4m_140620920 {
 class TESTopicInfo;
 class TESTopic;
 class TESGlobal;
-struct TESCondition {
-  void *head;
-};
 struct ResponseListWrapper {
   void *responses;
 };

@@ -1,11 +1,7 @@
 #include "MemoryManager.h"
 #include <string.h>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-  void Deallocate(void *apMem);
-};
 
 extern __declspec(thread) unsigned DAT_146a8cb28;
 extern __declspec(thread) bool DAT_146a8d534;

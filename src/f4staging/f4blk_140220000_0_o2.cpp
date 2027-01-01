@@ -6,6 +6,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140220020
 namespace f4m_140220020 {
@@ -359,11 +360,6 @@ public:
     bhkNPCollisionObject*& operator[](uint32_t auiIndex) { return static_cast<bhkNPCollisionObject**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

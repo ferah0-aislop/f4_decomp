@@ -1,10 +1,12 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "Actor.h"
 #include "ActorValue.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
 #include "TBO_InstanceData.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 namespace BGSBodyPartDefs {
 enum CAUSE_OF_DEATH : int;
@@ -132,12 +134,6 @@ struct WeaponInstance {
     }
 };
 
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-
-  public:
-    BSTObjectArenaScrapAllocBase();
-};
 class ChunkQueue_140de4380 : private BSTObjectArenaScrapAllocBase {
   public:
     struct Page {

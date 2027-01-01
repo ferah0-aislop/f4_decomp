@@ -5,12 +5,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* ptr);
-};
 
 
 namespace CompactingStore {

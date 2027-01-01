@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "hkJobSpuType.h"
 
 #ifndef HK_FORCE_INLINE
 #define HK_FORCE_INLINE __forceinline
@@ -91,7 +92,6 @@ class hkbWorld;
 class hkaBoneAttachment;
 class hkbAnimationBindingSet;
 
-enum hkJobSpuType {};
 enum hkJobType {};
 
 // src: Havok 2013.2 hkbNode.h

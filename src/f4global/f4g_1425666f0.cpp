@@ -7,13 +7,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "BSNavmeshVertex.h"
+#include "ScrapHeap.h"
 
-// src: PC_PDB_2019 ScrapHeap (methods from the map)
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);   // parameter names src: reasoned
-    void Deallocate(void* apMem);                                                // parameter name src: reasoned
-};
 
 namespace BSContainer {
 // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; the visitor returns 1 to keep going)
@@ -25,10 +21,6 @@ struct BSIntrusiveRefCounted {
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 BSNavmeshVertex
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
 template <class T, class Allocator>

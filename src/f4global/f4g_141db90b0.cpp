@@ -6,6 +6,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 extern const char DAT_142e43708[];  // "HavokJobs"
 namespace BSStringPool { class Entry; }
@@ -62,9 +63,6 @@ public:
 };
 class hclWorld { public: static void registerWithJobQueue(hkJobQueue*); };
 class hkbBehaviorJobQueueUtils { public: static void registerWithJobQueue(hkJobQueue*); };
-enum MEM_CONTEXT
-{
-};
 class AutoMemContext
 {
 public:

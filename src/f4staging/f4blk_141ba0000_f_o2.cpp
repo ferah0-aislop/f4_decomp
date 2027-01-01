@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141baf060
 namespace f4m_141baf060 {
@@ -58,10 +59,6 @@ void FUN_141baf0c0(Object* apThis)
 
 // @f4 0x141baf120
 namespace f4m_141baf120 {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 extern "C" const NiColorA DAT_143848cb0;
 
@@ -432,13 +429,6 @@ struct NiPoint2 {
     float y;
 };
 
-// src: PDB 1.10.155
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155
 struct NiBound {

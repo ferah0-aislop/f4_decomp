@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140202b50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -42,10 +43,6 @@ public:
     static bool IsSwitch(const TESForm* apForm);
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

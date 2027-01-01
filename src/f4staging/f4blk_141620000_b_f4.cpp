@@ -4,16 +4,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14162bbb0
 namespace f4m_14162bbb0 {
 // src: reasoned name unknown; kept as the placeholder.
 
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 // The heap block of a scrap-heap array.
 class BSScrapArrayAllocator {

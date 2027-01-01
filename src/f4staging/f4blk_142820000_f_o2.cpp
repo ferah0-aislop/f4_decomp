@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
 
 // @f4 0x14282f020
 namespace f4m_14282f020 {
@@ -297,13 +298,8 @@ public:
 
 namespace BSGraphics
 {
-    enum DepthStencilDepthMode
-    {
-        DEPTH_STENCIL_DEPTH_MODE_DISABLED,
-        DEPTH_STENCIL_DEPTH_MODE_TEST,
-        DEPTH_STENCIL_DEPTH_MODE_WRITE,
-        DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE
-    };
+    using ::BSGraphics::DepthStencilDepthMode;
+    using ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST;
 
     // The renderer's pending pipeline state; changes are marked dirty and applied before the next draw.
     class RendererShadowState

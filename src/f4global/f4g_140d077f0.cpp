@@ -3,15 +3,11 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "BGSLoadFormData.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 class BGSSaveFormBuffer;
 class TESForm;
-
-// Memory context tag used while save/load buffers are allocated.
-enum MEM_CONTEXT
-{
-    MC_GAME_SAVELOAD = 0x58
-};
 
 // Sets the calling thread's allocation context for the lifetime of the object.
 class AutoMemContext
@@ -28,11 +24,6 @@ private:
     uint32_t iOldMemContext;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
 
 // Releases a block that came from the general heap.
 inline void BSFree(void* apMemory)

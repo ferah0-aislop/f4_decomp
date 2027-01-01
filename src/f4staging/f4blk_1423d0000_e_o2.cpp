@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <atomic>
+#include "Scaleform_Render_BlurFilterModeFlags.h"
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x1423de1f0
 namespace f4m_1423de1f0 {
@@ -77,16 +79,11 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_None
-        };
+        using ::Scaleform::Render::FilterType;
 
-        enum BlurFilterModeFlags
-        {
-            BlurFilterParams_Knockout = 0x10,
-            BlurFilterParams_Inner = 0x20
-        };
+        using ::Scaleform::Render::BlurFilterModeFlags;
+        using ::Scaleform::Render::BlurFilterParams_Knockout;
+        using ::Scaleform::Render::BlurFilterParams_Inner;
 
         struct BlurFilterParams
         {

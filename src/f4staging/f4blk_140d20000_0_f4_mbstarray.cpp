@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -129,7 +130,7 @@ public:
 class Actor;
 class BGSProjectile;
 class MagicItem;
-namespace MagicSystem { enum CastingSource { kLeftHand }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 class ChainExplosion : public Explosion, public BSTEventSink<BeamProjectileImpactEvent>
 {

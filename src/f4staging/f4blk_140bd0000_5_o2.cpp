@@ -18,6 +18,8 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "BGSInventoryItem.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140bd5190
 namespace f4m_140bd5190 {
@@ -492,10 +494,9 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource {};
+    using ::MagicSystem::CastingSource;
 }
 enum BIPED_OBJECT {};
-enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON {};
 enum RESET_3D_FLAGS {};
 template <class TObject> struct BSTSmartPointerIntrusiveRefCount;

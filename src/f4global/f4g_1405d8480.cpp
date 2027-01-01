@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x1405d8480
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -16,6 +17,7 @@
 #include <string.h>
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSAutoWriteLock.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -438,14 +440,6 @@ class BSTHashMap : public BSTHashMapHeader, public Table<Key, Value>::type
 {
 };
 
-// Q14: stand-in scope object for the write lock, released at scope exit.
-class BSAutoWriteLock
-{
-public:
-	explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-	~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-	BSReadWriteLock* pLock;
-};
 
 class BGSBaseAlias
 {

@@ -9,6 +9,10 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -76,10 +80,6 @@ namespace Template
 {
 class Item;
 
-class Items : public BaseFormComponent
-{
-    BSTArray<Item*, BSTArrayHeapAllocator> items;
-};
 }
 }
 
@@ -89,17 +89,6 @@ class TESBoundAnimObject : public TESBoundObject
 };
 
 
-class TESModel : public BaseFormComponent
-{
-    BSFixedString modelName;
-    const void* textures;
-    const void* materials;
-    const void* addons;
-    uint16_t numTextures;
-    uint16_t numMaterials;
-    uint16_t numAddons;
-    uint8_t modelFlags;
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -112,23 +101,8 @@ class TESIcon : public BaseFormComponent
     BSFixedString iconName;
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-    TESEnchantment* enchantment;
-    uint16_t enchantmentAmount;
-    unsigned int castingType;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    struct Data;
-    Data* destructibleData;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-    BGSEquipSlot* equipSlot;
-};
 
 class BGSPreloadable : public BaseFormComponent
 {

@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1427e0e70
 namespace f4m_1427e0e70 {
@@ -17,13 +18,6 @@ struct NiPoint2
     float y;
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // The white colour of the renderer (NiColorA::WHITE).  // src: PDB 1.10.155
 extern const NiColorA DAT_143848ca0;

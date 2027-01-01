@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "TESCondition.h"
 
 // @f4 0x1404a0420
 namespace f4m_1404a0420 {
@@ -59,7 +60,6 @@ public:
 };
 
 class TESObjectREFR;
-class TESCondition { void* head; };
 extern bool FUN_14072af80(TESCondition const*, TESObjectREFR*, TESObjectREFR*);
 extern unsigned FUN_141b12c80(unsigned);
 class NiFormArray {

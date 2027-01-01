@@ -10,6 +10,7 @@
 #include <math.h>
 #include <string.h>
 #include "NiPoint3.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141afd890
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -52,12 +53,6 @@ class BSISoundOutputModel;
 struct BSXAudio2StreamEvent;
 struct IXAudio2SourceVoice;
 struct X3DAUDIO_LISTENER;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_AUDIO_SOUND = 0x2f
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

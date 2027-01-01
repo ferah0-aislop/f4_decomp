@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_FillMergeFlags.h"
 
 // @f4 0x14232d2f0
 namespace f4m_14232d2f0 {
@@ -257,10 +258,8 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enumerator used here)
-        enum FillMergeFlags
-        {
-            FillMerge_Weight = 2
-        };
+        using ::Scaleform::Render::FillMergeFlags;
+        using ::Scaleform::Render::FillMerge_Weight;
 
         // src: PDB 1.10.155 (member, default constructor)
         struct ImageFillMode

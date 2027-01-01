@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -16,6 +17,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "CFilter.h"
 
 // @f4 0x140e941d0
 namespace f4m_140e941d0 {
@@ -440,13 +443,6 @@ enum ENUM_FORM_ID
     FORM_TYPE_ACHR = 0x41   // enumerator name is a guess
 };
 
-class CFilter
-{
-public:
-    CFilter(const CFilter& aRhs) : uiFilter(aRhs.uiFilter) {}
-
-    unsigned int uiFilter;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1041,10 +1037,8 @@ class NiNode;
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_19 = 19   // name unknown
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
+    using ::BGSBodyPartDefs::LIMB_19;
 }
 
 namespace ActorUtils

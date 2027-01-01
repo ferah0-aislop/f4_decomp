@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
 #include "TESTexture.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1404c3470
 namespace f4m_1404c3470 {
@@ -547,7 +548,6 @@ template <class T> struct BSTSmartPointer {
   }
 };
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT };
 class MemoryManager;
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *FUN_141b0efd0(MemoryManager *self, size_t aSize,

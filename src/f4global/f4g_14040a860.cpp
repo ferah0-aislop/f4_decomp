@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "OBJ_REFR.h"
 #include "hkPlanarPrelude.h"
@@ -13,6 +14,7 @@
 #include "TESObjectCELL.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiColor.h"
 extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
@@ -48,11 +50,6 @@ public:
     unsigned int uiFlags;
     unsigned int uiRenderObjects;
     unsigned int uiFadeNodeDepth;
-};
-class NiColor {
-public:
-    NiColor(float rr, float gg, float bb) : r(rr),g(gg),b(bb) {}
-    float r,g,b;
 };
 namespace BSProceduralGeometry
 {

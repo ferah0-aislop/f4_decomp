@@ -5,6 +5,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140b3b020
 namespace f4m_140b3b020 {
@@ -934,19 +935,6 @@ Handler_140b3bd80* FUN_140b3bd80(Handler_140b3bd80* handler)
 namespace f4m_140b3be60 {
 // src: PDB 1.10.155
 
-
-// src: PDB 1.10.155
-enum INPUT_EVENT_TYPE
-{
-    IET_BUTTON = 0,
-    IET_MOUSE_MOVE = 1,
-    IET_CURSOR_MOVE = 2,
-    IET_CHAR = 3,
-    IET_THUMBSTICK = 4,
-    IET_DEVICE_CONNECT = 5,
-    IET_KINECT = 6,
-    IET_NONE = 7
-};
 
 // src: PDB 1.10.155
 class InputEvent

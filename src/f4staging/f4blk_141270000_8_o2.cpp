@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141270000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "NiColor.h"
 
 // @f4 0x141278080
 namespace f4m_141278080 {
@@ -206,12 +208,6 @@ Float3 FUN_1412784c0() {
 
 // @f4 0x141278520
 namespace f4m_141278520 {
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 extern float DAT_1438ca488;
 extern float DAT_1438ca4a0;
 extern float DAT_1438ca4b8;
@@ -245,15 +241,6 @@ namespace f4m_1412785b0 {
 // src: PC_PDB_2019 0x1412785b0
 // HUDMenuUtils::GetGameplayHUDColor
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-
-    NiColor(float afR = 0.0f, float afG = 0.0f, float afB = 0.0f) : r(afR), g(afG), b(afB) {}
-};
 
 class Actor;
 
@@ -353,21 +340,6 @@ namespace f4m_141278790 {
 extern SettingT<INIPrefSettingCollection> DAT_143806730, DAT_143806748, DAT_143806760;
 extern SettingT<INISettingCollection> fShadedBackgroundDimFactor;
 
-class NiColor
-{
-public:
-    float r, g, b;
-    NiColor() {}
-    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-    NiColor& operator/=(float divisor)
-    {
-        const float inverse = 1.0f / divisor;
-        r *= inverse;
-        g *= inverse;
-        b *= inverse;
-        return *this;
-    }
-};
 
 namespace HUDMenuUtils
 {
@@ -394,21 +366,6 @@ namespace f4m_141278820 {
 extern SettingT<INISettingCollection> DAT_1438ca480, fPAEffectColorG, fPAEffectColorB;
 extern SettingT<INISettingCollection> fShadedBackgroundDimFactor;
 
-class NiColor
-{
-public:
-    float r, g, b;
-    NiColor() {}
-    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-    NiColor& operator/=(float divisor)
-    {
-        const float inverse = 1.0f / divisor;
-        r *= inverse;
-        g *= inverse;
-        b *= inverse;
-        return *this;
-    }
-};
 
 namespace HUDMenuUtils
 {

@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x141118870
 namespace f4m_141118870 {
@@ -82,11 +83,6 @@ public:
     const BSPathingLocation& GetPathingLocation() const { return *reinterpret_cast<const BSPathingLocation*>(kPathingLocation); }
 };
 
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apName);
-};
 
 class CombatPathController
 {

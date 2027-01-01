@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "BSPathingLocation.h"
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14111c2e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,10 +42,6 @@ bool FUN_140023740(ActorHandle &handle, NiPointer<Actor> &out) {
 }
 
 extern const float DAT_145c08da0, DAT_145c08da4, DAT_145c08da8;
-struct BSFastNavmeshTriHandle {
-    void *pNavMesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };

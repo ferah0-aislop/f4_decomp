@@ -4,6 +4,8 @@
 // src: PC_PDB_2019 0x1421443e0
 
 #include <string.h>
+#include "D3D11_MAP.h"
+#include "D3D11_USAGE.h"
 
 // Direct3D 11 interfaces, declared locally with their vtable slot order.
 // Q14: methods this function does not call are VirtualSlotNN placeholders; IUnknown's QueryInterface is one of them.
@@ -32,9 +34,7 @@ struct D3D11_MAPPED_SUBRESOURCE
     unsigned DepthPitch;
 };
 
-enum D3D11_USAGE      { D3D11_USAGE_STAGING = 3 };
 enum D3D11_CPU_ACCESS { D3D11_CPU_ACCESS_WRITE = 0x10000 };
-enum D3D11_MAP        { D3D11_MAP_WRITE = 2 };
 enum D3D_FEATURE_LEVEL { D3D_FEATURE_LEVEL_10_0 = 0xa000 };
 
 struct IUnknown

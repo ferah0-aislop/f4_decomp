@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x14282a020
 namespace f4m_14282a020 {
@@ -37,10 +38,6 @@ class NiTexture : public NiRefObject {
 };
 
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class BSShaderMaterial {
 public:
@@ -832,14 +829,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return DAT_1438cc980;
 }
 
-// src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern NiColorA DAT_143848ca0; // the default snow spark colour
 

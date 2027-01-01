@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d91480
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -24,13 +25,6 @@ struct hknpBodyCinfo;
 struct hknpShapeInstance;
 struct hkGeometry;
 
-// src: PC_PDB_2019 struct BSTObjectArenaScrapAllocBase (size 8, pScrapHeap at 0x0)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 struct BSTObjectArenaScrapAlignAlloc<16> (size 8)
 template <int Align>

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include <stdlib.h>
+#include "GameScript_FormOrInventoryObj.h"
 
 namespace BSScript {
 class Variable {
@@ -38,14 +39,6 @@ class InventoryReference : public TESObjectREFR {
 };
 
 namespace GameScript {
-class FormOrInventoryObj {
-  public:
-    TESForm *pFormOrContainer;
-    unsigned short usUniqueID;
-    TESForm *GetForm() const;
-    TESObjectREFR *GetContainer() const;
-    unsigned short GetUniqueID() const;
-};
 } // namespace GameScript
 
 extern BSScript::Variable DAT_145a69250;

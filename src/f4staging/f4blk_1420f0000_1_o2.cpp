@@ -3,17 +3,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "GFxValueType.h"
+#include "NiColor.h"
 
 // @f4 0x1420f1210
 namespace f4m_1420f1210 {
-enum GFxValueType : unsigned int
-{
-    kUndefined = 0,
-    kUInt = 4,
-    kDisplayObject = 10,
-    kManagedBit = 0x40,
-    kTypeMask = 0x8F,
-};
 
 struct GFxValue
 {
@@ -581,12 +575,6 @@ void SetDwordBitAt8CMask8(uint32_t* fields, bool enabled) {
 
 // @f4 0x1420f1fd0
 namespace f4m_1420f1fd0 {
-class NiColor
-{
-public:
-    NiColor() {}
-    float r, g, b;
-};
 
 class BSTEventSource;
 struct ShaderFXEvent;

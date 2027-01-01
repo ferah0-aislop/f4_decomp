@@ -14,6 +14,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include <math.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14111cb60
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -71,10 +72,6 @@ class BSPathingCell;
 class CombatPathingRequest;
 class BSPathingLocation;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     BSFastNavmeshEdgeHandle() {}

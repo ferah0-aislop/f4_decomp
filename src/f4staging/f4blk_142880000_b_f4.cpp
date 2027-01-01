@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTObjectArray.h"
+#include "NiColorA.h"
 
 // @f4 0x14288b290
 namespace f4m_14288b290 {
@@ -108,19 +109,6 @@ public:
     float x, y, z;
 };
 
-class NiColorA {
-public:
-    NiColorA& operator=(const NiColorA& kOther)
-    {
-        r = kOther.r;
-        g = kOther.g;
-        b = kOther.b;
-        a = kOther.a;
-        return *this;
-    }
-
-    float r, g, b, a;
-};
 
 
 

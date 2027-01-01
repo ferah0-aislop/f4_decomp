@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager)
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -31,12 +32,6 @@ class BGSPackageDataList;
 class BGSSceneAction;
 namespace BGSMod { namespace Template { class Item; } }
 struct TESConditionItem;
-class TESCondition
-{
-    TESConditionItem* pHead; // name inferred
-public:
-    bool IsTrue(struct ConditionCheckParams& arParams) const;
-};
 class BGSScenePhase;
 class BGSScene : public TESForm, public IKeywordFormBase
 {

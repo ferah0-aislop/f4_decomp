@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141490000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Json_ValueType.h"
 
 
 // @f4 0x141492c00
@@ -9,7 +10,9 @@ namespace f4m_141492c00 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::decodeNumber)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::intValue;
+using ::Json::uintValue;
 class Value {
 public:
   Value(long long value) { initBasic(intValue); value_.int_ = value; }
@@ -91,7 +94,9 @@ namespace f4m_141492f10 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::decodeNumber)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::intValue;
+using ::Json::uintValue;
 class Value {
 public:
   Value(long long value) { initBasic(intValue); value_.int_ = value; }

@@ -6,6 +6,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
@@ -19,6 +20,10 @@
 #include "TESObjectCELL.h"
 #include "HandleManager.h"
 #include "TBO_InstanceData.h"
+#include "PLAYER_ACTION.h"
+#include "CFilter.h"
+#include "NiColor.h"
+#include "TESModel.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -88,7 +93,6 @@ class bhkWorld;
 class hknpShape;
 
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1, LIMB_WEAPON = 19 }; }
-enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 
 
 // The handle manager, as the game's handle look-ups use it.
@@ -365,16 +369,6 @@ inline bool TestBit(unsigned int auiFlags, unsigned int auiBit)
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-// src: PC_PDB_2019 (CFilter: one collision filter word)
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    // Q14: the filter's system group, its high half
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-
-    unsigned int uiFilter;
-};
 
 // src: Havok 2014.1.0 SDK, hknpBodyId
 struct hknpBodyIdBaseDiscriminant;
@@ -769,16 +763,6 @@ public:
 
 extern TES* tes;
 
-// the engine's colour: red, green and blue
-class NiColor
-{
-public:
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-
-    float r;
-    float g;
-    float b;
-};
 
 // src: PC_PDB_2019 (DECAL_CREATION_DATA: members at their offsets, the out-of-line constructor)
 class DECAL_CREATION_DATA
@@ -849,14 +833,6 @@ struct DecalData
     unsigned char ucColorB;               // 0x22
 };
 
-// src: PC_PDB_2019 (TESModel: the model name accessor)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();   // slot 7 (+0x38)
-
-    uint64_t unk008, unk010, unk018, unk020, unk028;
-};
 
 // src: PC_PDB_2019 (BGSImpactData: the model, the duration, the texture sets and DData at their offsets)
 class BGSImpactData : public TESForm

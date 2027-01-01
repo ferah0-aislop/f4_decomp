@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141622430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -56,14 +58,6 @@ struct BSTTuple
     T2 second;
 };
 
-// src: PDB 1.10.155
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase() {}
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

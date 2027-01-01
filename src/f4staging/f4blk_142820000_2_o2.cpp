@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSGraphics_Format.h"
 
 // @f4 0x1428224b0
 namespace f4m_1428224b0 {
@@ -639,7 +640,8 @@ bool FUN_142822a20(Object_142822a20* object)
 namespace f4m_142822a60 {
 namespace BSGraphics {
 class Texture;
-enum Format { FORMAT_UNKNOWN = 0 };
+using ::BSGraphics::Format;
+using ::BSGraphics::FORMAT_UNKNOWN;
 
 class Renderer {
 public:

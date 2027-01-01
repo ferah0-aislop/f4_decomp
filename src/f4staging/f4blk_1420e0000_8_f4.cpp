@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // @f4 0x1420e80b0
 #pragma push_macro("SF_INLINE")
@@ -666,9 +667,7 @@ extern const TypeInfo DAT_142ebdf70;   // the AS3 error class thrown here
 
 namespace Abc {
 
-enum MultinameKind
-{
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
 // src: PC_PDB_2019 (Abc::Multiname)
 class Multiname

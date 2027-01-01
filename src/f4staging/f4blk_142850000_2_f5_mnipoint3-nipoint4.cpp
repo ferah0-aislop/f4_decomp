@@ -15,6 +15,12 @@
 #include <intrin.h>
 #include <string.h>
 #include <math.h>
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
+#include "BSGraphics_DepthStencilExtraMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
+#include "NiColor.h"
 
 // @f4 0x1428529b0
 #pragma push_macro("ClearComputeTexture")
@@ -43,10 +49,6 @@ class BSLight;
 class BSShadowLight;
 class ImageSpaceEffectParam;
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class NiBound {
 public:
@@ -324,13 +326,31 @@ class StructuredBuffer;
 enum SetRenderTargetMode { kClearTarget = 0, kKeepTarget = 3 };
 enum ClearDepthStencilTarget { kClearStencil = 2 };
 enum TextureFilterMode { kPointFilter = 0 };
-enum AlphaBlendMode { kBlendOff = 0, kBlendFocusedLighting = 3, kBlendAdditive = 5 };
-enum AlphaBlendWriteMode { kWriteNone = 0, kWriteColor = 1, kWriteSecondary = 2 };
-enum DepthStencilDepthMode { kDepthDefault = 3, kDepthReadOnly = 5 };
-enum DepthStencilExtraMode { kStencilOff = 0, kStencilVolumeFront = 1, kStencilVolumeBack = 2,
-    kStencilRegionFront = 3, kStencilRegionBack = 4, kStencilRegionLighting = 5, kStencilGlobalLighting = 6,
-    kStencilResolve = 11, kStencilClear = 14 };
-enum RasterStateCullMode { kCullNone = 0, kCullBack = 1, kCullFront = 2 };
+using ::BSGraphics::AlphaBlendMode;
+using ::BSGraphics::kBlendOff;
+using ::BSGraphics::kBlendFocusedLighting;
+using ::BSGraphics::kBlendAdditive;
+using ::BSGraphics::AlphaBlendWriteMode;
+using ::BSGraphics::kWriteNone;
+using ::BSGraphics::kWriteColor;
+using ::BSGraphics::kWriteSecondary;
+using ::BSGraphics::DepthStencilDepthMode;
+using ::BSGraphics::kDepthDefault;
+using ::BSGraphics::kDepthReadOnly;
+using ::BSGraphics::DepthStencilExtraMode;
+using ::BSGraphics::kStencilOff;
+using ::BSGraphics::kStencilVolumeFront;
+using ::BSGraphics::kStencilVolumeBack;
+using ::BSGraphics::kStencilRegionFront;
+using ::BSGraphics::kStencilRegionBack;
+using ::BSGraphics::kStencilRegionLighting;
+using ::BSGraphics::kStencilGlobalLighting;
+using ::BSGraphics::kStencilResolve;
+using ::BSGraphics::kStencilClear;
+using ::BSGraphics::RasterStateCullMode;
+using ::BSGraphics::kCullNone;
+using ::BSGraphics::kCullBack;
+using ::BSGraphics::kCullFront;
 
 class RenderTargetManager {
 public:

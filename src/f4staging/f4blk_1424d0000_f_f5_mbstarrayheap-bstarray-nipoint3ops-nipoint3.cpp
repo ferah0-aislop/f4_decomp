@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424df160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -88,11 +89,6 @@ struct BSNavmeshTriangle
     unsigned char unknown015[0x3];
 };
 
-// src: PDB 1.10.155 (member, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x30)
 struct BSNavmeshGrid

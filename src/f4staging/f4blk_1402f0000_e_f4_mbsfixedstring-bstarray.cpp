@@ -3,6 +3,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
@@ -19,6 +21,8 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "BSAutoWriteLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402fe090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -218,15 +222,7 @@ struct CreateBSXFlags
 extern BSFixedString DAT_145fff0f8;
 
 // Holds a BSReadWriteLock for writing while in scope
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
 
-private:
-    BSReadWriteLock* pLock;
-};
 
 class NiExtraDataContainer : public BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>
 {
@@ -295,12 +291,6 @@ NiExtraData* NiObjectNET::FUN_140301190(const BSFixedString& arKey, const Create
 }
 void FUN_141b97820(NiObjectNET* apObject, const BSFixedString& arName);   // NiObjectNET::SetName
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

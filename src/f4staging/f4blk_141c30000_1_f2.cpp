@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c315a0
 namespace f4m_141c315a0 {
@@ -339,15 +340,6 @@ namespace f4m_141c31e80 {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 class NiObjectNET;
 
-// src: PDB 1.10.155 (members)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // NiInterpolator::INVALID_COLORA and NiBlendInterpolator::INVALID_TIME (src: PDB 1.10.155), static members the
 // shared map does not name

@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "COMBAT_PATH_STATE.h"
 
 // @f4 0x14118c030
 namespace f4m_14118c030 {
@@ -1023,11 +1024,6 @@ public:
 
     ActorHandle hActor;                                 // +0x10
     unsigned int eState;                                // +0x14
-};
-
-enum COMBAT_PATH_STATE
-{
-    COMBAT_PATH_STATE_FAILED = 6
 };
 
 extern const float DAT_145ad9de8;

@@ -20,6 +20,7 @@
 #include "TESObject.h"
 #include "MagicItem.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
 
 class AIProcess;
 class Actor;
@@ -58,15 +59,6 @@ namespace PerkValueEvents {
 
 namespace MagicSystem
 {
-    // src: PC_PDB_2019 0x140e13a30
-    enum CastingSource
-    {
-        LEFT_HAND = 0,
-        RIGHT_HAND = 1,
-        OTHER = 2,
-        INSTANT = 3,
-        CASTING_SOURCE_COUNT = 4
-    };
 
     // src: PC_PDB_2019 0x140e13a30
     enum SpellType

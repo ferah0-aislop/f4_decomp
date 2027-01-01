@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "D3D11_USAGE.h"
+#include "DirectX_TEX_DIMENSION.h"
+#include "DirectX_TEX_MISC_FLAG.h"
+#include "TEX_DIMENSION.h"
 
 // @f4 0x141d47120
 namespace f4m_141d47120 {
@@ -11,7 +15,8 @@ namespace f4m_141d47120 {
 enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R32G32B32A32_FLOAT = 2 };
 
 namespace DirectX {
-enum TEX_DIMENSION { TEX_DIMENSION_TEXTURE2D = 3 };
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 struct TexMetadata {
   size_t width;
   size_t height;
@@ -317,15 +322,13 @@ struct ID3D11Device {
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
-enum TEX_MISC_FLAG {
-    TEX_MISC_TEXTURECUBE = 0x4
-};
+using ::DirectX::TEX_MISC_FLAG;
+using ::DirectX::TEX_MISC_TEXTURECUBE;
 
 struct TexMetadata {
     size_t width;
@@ -594,11 +597,10 @@ struct ID3D11Device {
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct Image {
     size_t width;
@@ -798,13 +800,6 @@ typedef unsigned int UINT;
 enum DXGI_FORMAT
 {
     DXGI_FORMAT_UNKNOWN = 0
-};
-
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
 };
 
 enum
@@ -1047,13 +1042,6 @@ enum D3D11_RESOURCE_DIMENSION {
     D3D11_RESOURCE_DIMENSION_TEXTURE3D = 4
 };
 
-enum D3D11_USAGE {
-    D3D11_USAGE_DEFAULT = 0,
-    D3D11_USAGE_IMMUTABLE = 1,
-    D3D11_USAGE_DYNAMIC = 2,
-    D3D11_USAGE_STAGING = 3
-};
-
 struct DXGI_SAMPLE_DESC {
     uint32_t Count;
     uint32_t Quality;
@@ -1208,11 +1196,10 @@ private:
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct TexMetadata {
     size_t width;

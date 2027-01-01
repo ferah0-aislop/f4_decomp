@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <stddef.h>
+#include "BSScript_Type.h"
 
 // @f4 0x14144d040
 namespace f4m_14144d040 {
@@ -560,14 +561,9 @@ enum Severity {
 };
 }  // namespace ErrorLogger
 
-enum Type {
-    kType_None,
-    kType_Object,
-    kType_String,
-    kType_Int,
-    kType_Float,
-    kType_Bool
-};
+using ::BSScript::Type;
+using ::BSScript::kType_None;
+using ::BSScript::kType_Bool;
 
 class TypeInfo {
 public:

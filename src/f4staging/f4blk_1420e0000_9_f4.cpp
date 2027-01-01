@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x1420e90b0
 #pragma push_macro("SF_INLINE")
@@ -2758,10 +2759,7 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration and the enumerator of the qualified-name traits)
-            enum BuiltinTraitsType
-            {
-                Traits_QName = 12
-            };
+            using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
             // src: PDB 1.10.155 (class, bases GASRefCountBase and Slots, members FirstOwnSlotInd, Flags, TraitsType and pVM, GetVM, Alloc);
             // the members between are gaps

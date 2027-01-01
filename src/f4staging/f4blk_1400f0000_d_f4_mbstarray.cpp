@@ -9,14 +9,14 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400fd390
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1400fd390 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-enum IO_TASK_PRIORITY {};
-enum MEM_CONTEXT {};
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;   // the thread's memory context
 

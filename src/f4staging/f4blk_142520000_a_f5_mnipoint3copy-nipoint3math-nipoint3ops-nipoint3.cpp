@@ -8,6 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14252a7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,15 +23,11 @@ namespace f4m_14252a7b0 {
 extern float DAT_1438a3330;
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh *pNavmesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdge;
     BSFastNavmeshEdgeHandle() {}
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &other) {
-        pNavmesh = other.pNavmesh;
+        pNavMesh = other.pNavMesh;
         usTriangle = other.usTriangle;
         iEdge = other.iEdge;
     }

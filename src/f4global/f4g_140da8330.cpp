@@ -1,6 +1,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiTransform.h"
@@ -9,6 +10,7 @@
 #include "havok_base.h"
 #include "BGSEquipIndex.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -92,7 +94,6 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 
 class hknpBSWorld : public hkReferencedObject {};
 
-class CFilter;
 class bhkPickData {
   public:
     hknpRayCastQuery npCastQuery;
@@ -111,13 +112,6 @@ class bhkPickData {
     }
 };
 
-class CFilter {
-  public:
-    CFilter(unsigned info) : uiFilter(info) {}
-    CFilter() : uiFilter(0) {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    unsigned uiFilter;
-};
 
 extern const __m128 DAT_145ac67d0;
 extern const __m128 DAT_142c49380;

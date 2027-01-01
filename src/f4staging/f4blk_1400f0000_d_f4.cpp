@@ -7,6 +7,7 @@
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400fd120
 namespace f4m_1400fd120 {
@@ -201,7 +202,6 @@ void TES::PreloadAddonNodes()
 
 // @f4 0x1400fd7b0
 namespace f4m_1400fd7b0 {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3, IO_TASK_PRIORITY_PRELOAD = 5 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;  // thread memory context
 

@@ -10,18 +10,10 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t uiSize, uint64_t uiAlignment);
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

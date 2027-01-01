@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x142497600
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -92,9 +93,6 @@ public:
 };
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
     bool IsTraversable(unsigned char aucActorTraversalFlags) const
     {

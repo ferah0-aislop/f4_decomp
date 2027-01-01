@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1407894c0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -14,11 +15,6 @@ namespace f4m_1407894c0 {
 
 class BSNavmesh;
 
-// src: PC_PDB_2019 (BSNavmeshVertex: its location)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes): the three vertex indices first
 struct BSNavmeshTriangle

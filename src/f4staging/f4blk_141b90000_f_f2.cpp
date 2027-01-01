@@ -6,15 +6,13 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <float.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b9f180
 namespace f4m_141b9f180 {
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
 class ScrapHeap;
-class BSTObjectArenaScrapAllocBase {
-    ScrapHeap* pScrapHeap;
-};
 template<unsigned Alignment>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase {};
 

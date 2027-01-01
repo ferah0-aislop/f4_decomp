@@ -50,7 +50,6 @@ struct TargetEntry;
 enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
 enum EQUIP_TYPE {};
-enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON
 {
     IRR_NONE = 0

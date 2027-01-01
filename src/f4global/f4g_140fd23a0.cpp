@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "TESBoundObject.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140fd23a0 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
@@ -17,12 +18,6 @@ class TESObjectWEAP;
 
 // fBS2HkScaleSC, the Havok scale constant (src: PDB 1.10.155); the shared map does not name it, so it is read through its placeholder
 extern const float DAT_145ad6ef8;
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_HAVOK_SHAPE = 0x37
-};
 
 // src: PDB 1.10.155 (member, constructor, destructor, Enter, Leave and their parameters)
 class AutoMemContext

@@ -16,6 +16,7 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
 #include "NiUpdateData.h"
+#include "BGSDestructibleObjectForm.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -196,12 +197,6 @@ public:
 class BGSPrimitive {
 public:
     void ClearGeometryData();
-};
-class BGSDestructibleObjectForm {
-public:
-    static BGSDestructibleObjectForm* GetDestructionForm(TESForm* apForm);
-    void UnloadReplacementModels();
-    void PreloadReplacementModels(TESBoundObject* apObject);
 };
 class DoorTeleportData {
 public:

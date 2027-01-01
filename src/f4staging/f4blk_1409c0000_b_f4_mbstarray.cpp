@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_b_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1409cb8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,19 +47,6 @@ enum ForEachResult
 
 
 
-// Holds a lock for writing for its scope.
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

@@ -2,6 +2,7 @@
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
 
 
 inline void* operator new(size_t aSize)
@@ -34,11 +35,6 @@ namespace BSAudioUtil
 
 template <class T> class BSTEventSource;
 
-
-enum MEM_CONTEXT
-{
-    MC_UI_MOVIE = 0x46
-};
 
 
 

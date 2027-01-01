@@ -22,6 +22,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiColor.h"
 
 using namespace DirectX;
 
@@ -60,12 +61,6 @@ class TESObjectREFR;
 struct SkinnedDecalCSData;
 
 
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
 
 

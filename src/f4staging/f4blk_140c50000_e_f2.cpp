@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "TESCondition.h"
 
 // @f4 0x140c5e600
 namespace f4m_140c5e600 {
@@ -48,11 +49,6 @@ public:
 };
 
 struct TESConditionItem;
-class TESCondition
-{
-public:
-    TESConditionItem* pHead;
-};
 
 // The field names below are inferred from construction, loading and use.
 class TESQuestTarget

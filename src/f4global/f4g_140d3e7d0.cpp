@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "MEM_CONTEXT.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (TA, IA, ...) are ours; bytes no
@@ -517,12 +518,6 @@ public:
     virtual void SetEnabled(bool abEnabled);
 
     uint8_t unknown008[0x1a8];
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_GAME_PLAYER = 0x66
 };
 
 // The thread-local current memory context (src: PDB 1.10.155, its name etMemContextS).

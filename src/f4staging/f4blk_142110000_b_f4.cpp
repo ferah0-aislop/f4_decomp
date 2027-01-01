@@ -6,13 +6,10 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "NiColorA.h"
 
 // @f4 0x14211b100
 namespace f4m_14211b100 {
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 struct DrawText {
   virtual void Destroy();
   virtual void AddRef();

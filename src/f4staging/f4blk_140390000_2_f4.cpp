@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_140390000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -7,6 +9,8 @@
 #include <new>
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
+#include "BSAutoWriteLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403922a0
 namespace f4m_1403922a0 {
@@ -550,11 +554,6 @@ struct Cursor : ScatterIteratorBase {
   }
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -971,17 +970,6 @@ public:
     EntryType* pEntries;
 };
 
-struct BSAutoWriteLock {
-    BSReadWriteLock* pLock;
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) {
-        pLock->LockForWrite();
-    }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-};
 
 // src: PC_PDB_2019 ExteriorCellLoader
 class ExteriorCellLoader {

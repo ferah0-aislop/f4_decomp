@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1424d75d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -26,12 +27,6 @@ namespace f4m_1424d75d0 {
 class BSNavmeshObstacleData;
 class NavMesh;
 class TESObjectREFR;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_NM_PATH = 0x4a
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter and Leave with their parameters): the thread's
 // memory context is set for the scope and the old one put back at its end; the other arguments do not change the code

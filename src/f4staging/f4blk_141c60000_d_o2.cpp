@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NICOLORA_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -14,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c6d040
 namespace f4m_141c6d040 {
@@ -1260,17 +1262,6 @@ NiPSysColorModifier::NiPSysColorModifier(const char* name, NiColorData* data) th
 
 // @f4 0x141c6dd90
 namespace f4m_141c6dd90 {
-class NiColorA
-{
-public:
-	NiColorA() {}
-	NiColorA(const NiColorA& a_rhs) : r(a_rhs.r), g(a_rhs.g), b(a_rhs.b), a(a_rhs.a) {}
-
-	float r;
-	float g;
-	float b;
-	float a;
-};
 
 class NiAnimationKey
 {

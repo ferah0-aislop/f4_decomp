@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x140bb20d0
 namespace f4m_140bb20d0 {
@@ -1404,10 +1405,6 @@ uint32_t FUN_140bb2ed0(RecordList* list, Holder* holder)
 
 // @f4 0x140bb2f90
 namespace f4m_140bb2f90 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
 
 struct Node {
     virtual void* slot_00();
@@ -1442,7 +1439,7 @@ void FUN_140bb2f90(TESForm* form, Owner* owner, Node* node, Output* output)
                 FUN_140bb2650(target, output);
             }
         }
-        void* value = enchantable->field_08;
+        void* value = enchantable->pFormEnchanting;
         if (!value && owner) {
             value = FUN_140098fd0(owner);
         }

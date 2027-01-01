@@ -4,6 +4,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -11,6 +12,7 @@
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
 #include "ActorValue.h"
+#include "CFilter.h"
 
 // @f4 0x140201610
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -104,10 +106,6 @@ struct hknpCollisionQuery {
 class hknpCollisionFilter : public hkReferencedObject {
 public:
   unsigned char m_type;
-};
-struct CFilter {
-  unsigned value;
-  CFilter() : value(0) {}
 };
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
@@ -288,7 +286,7 @@ void GatherPotentialConnectionsAroundRadiator(
     hknpBSCustomCollisionFilter customFilter;
     customFilter.CollideAgainstLayers = 6;
     customFilter.IgnoreNoCollisionFlag = false;
-    customFilter.CustomFilter.value = 6 << 16;
+    customFilter.CustomFilter.uiFilter = 6 << 16;
     query.m_filterData.m_collisionFilterInfo = DAT_142e3ec9c;
     query.m_filter = &customFilter;
     hkTransformf worldTransf;

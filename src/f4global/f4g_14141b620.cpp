@@ -3,14 +3,10 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 extern const void* const DAT_142db0ea8[];
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-};
 
 
 struct ExtraDataList;

@@ -7,6 +7,7 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x1404f1270
 namespace f4m_1404f1270 {
@@ -25,14 +26,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-
-enum STAGGER_MAGNITUDE {
-    STAGGER_NONE = 0,
-    STAGGER_SMALL = 1,
-    STAGGER_MEDIUM = 2,
-    STAGGER_LARGE = 3,
-    STAGGER_EXTRA_LARGE = 4
-};
 
 class ConsoleLog {
 public:

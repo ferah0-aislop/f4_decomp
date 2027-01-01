@@ -3,6 +3,8 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -18,14 +20,12 @@
 #include "NiMatrix3.h"
 #include <new>
 #include <xmmintrin.h>
+#include "BSAutoWriteLock.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // src: PC_PDB_2019 0x14080c450 (function name, parameters, locals and the instance layout)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 // Stand-in: the handle passed by value goes through a copy, as the game's copy constructor makes it do.
 template <class T, class Handle>
@@ -90,12 +90,6 @@ struct BSTTuple
     Second second;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 template <unsigned int ALIGN>
 struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase
@@ -481,20 +475,6 @@ struct CharacterData
     uint64_t uiUnk138, uiUnk140, uiUnk148;
 };
 
-// Q14: the write lock held for a scope
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 typedef BSTTuple<SubgraphIdentifier, BGSSynchronizedAnimationManager::SceneEventData> IdentifierAndScene;
 

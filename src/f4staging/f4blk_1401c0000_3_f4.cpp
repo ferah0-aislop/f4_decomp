@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401c0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "CFilter.h"
 
 // @f4 0x1401c3240
 #pragma push_macro("VSLOT")
@@ -133,15 +135,6 @@ enum BIPED_OBJECT
     BIPED_OBJECT_NONE = -1
 };
 
-class CFilter
-{
-public:
-    CFilter() {}
-    CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-    unsigned short GetSystemGroup() const { return (unsigned short)(uiFilter >> 16); }
-
-    unsigned int uiFilter;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

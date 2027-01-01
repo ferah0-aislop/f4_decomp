@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "Scaleform_Render_FillMergeFlags.h"
+#include "Scaleform_Render_TessStyleFlags.h"
 
 // @f4 0x1421dab10
 namespace f4m_1421dab10 {
@@ -876,24 +878,14 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enums TessStyleFlags and FillMergeFlags)
-        enum TessStyleFlags
-        {
-            TessStyleTranslucent = 1,
-            TessStyleOpaque = 2,
-            TessStyleFactorHalf = 4,
-            TessStyleFactorOne = 8,
-            TessStyleMixColors = 0x10,
-            TessStyleUseColor2 = 0x20,
-            TessStyleComplex = 0x8000
-        };
+        using ::Scaleform::Render::TessStyleFlags;
+        using ::Scaleform::Render::TessStyleMixColors;
+        using ::Scaleform::Render::TessStyleUseColor2;
+        using ::Scaleform::Render::TessStyleComplex;
 
-        enum FillMergeFlags
-        {
-            FillMerge_None = 0,
-            FillMerge_EAlpha = 1,
-            FillMerge_Weight = 2,
-            FillMerge_EAlpha_Weight = 3
-        };
+        using ::Scaleform::Render::FillMergeFlags;
+        using ::Scaleform::Render::FillMerge_EAlpha;
+        using ::Scaleform::Render::FillMerge_Weight;
 
         // The tessellator's vertex flags, read as the library's header reads them.
         inline unsigned TessGetAlpha(unsigned bits) { return bits & 3; }

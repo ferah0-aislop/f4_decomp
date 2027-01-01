@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140d744b0
 namespace f4m_140d744b0 {
@@ -409,7 +410,6 @@ enum RESET_3D_FLAGS : unsigned {
     kResetModel = 0x01,
     kResetSkin = 0x80
 };
-enum IO_TASK_PRIORITY : int {};
 enum ITEM_REMOVE_REASON : int { kRemoveForFarSkin = 0 };
 
 class AIProcess {

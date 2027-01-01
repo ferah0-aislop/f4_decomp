@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 class TESObjectREFR;
 
@@ -256,7 +257,6 @@ public:
 // member names are gaps named by their offset)
 enum ACTOR_LIFE_STATE;
 enum ACTOR_LOS_LOCATION;
-class CFilter;
 class AIProcess;
 class ActiveEffectList;
 class Actor;
@@ -575,7 +575,6 @@ struct MiddleHighProcessData;
 struct MiddleLowProcessData;
 struct ObjectstoAcquire;
 class ActorKnowledge;
-enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL, FIGHT_REACTION_ENEMY, FIGHT_REACTION_ALLY, FIGHT_REACTION_FRIEND, FIGHT_REACTION_COUNT };
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0xe8; GetCommandingActor, GetEndAlarm and
 // CreateActorKnowledge with their parameters); a private copy because the shared header declares no methods
@@ -898,16 +897,6 @@ public:
 #include <algorithm>
 #include <DirectXMath.h>
 
-// src: PDB 1.10.155 (class CFilter: the member, the size, 0x4)
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-
-    unsigned int uiFilter;
-};
 
 // the detection data an actor's knowledge points to (members as far as this function reads them)
 struct ActorKnowledgeData

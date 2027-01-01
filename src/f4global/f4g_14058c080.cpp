@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 extern char DAT_1438cc980[];       // MemoryManager cbuffer
 extern unsigned DAT_1438cce00;     // MemoryManager uiinitFence
@@ -209,12 +210,6 @@ template <class T, class Owner> struct NiTFlags
 };
 
 struct TESConditionItem;
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-    TESConditionItem* pHead; // name is a guess
-};
 
 class BGSScenePhase
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c7d020
 namespace f4m_140c7d020 {
@@ -1785,7 +1786,7 @@ class TESObjectWEAP;
 class BGSEquipSlot;
 class NiAVObject;
 
-namespace MagicSystem { enum CastingSource { kCastingSource_Default = 0 }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 
 class RefObj {

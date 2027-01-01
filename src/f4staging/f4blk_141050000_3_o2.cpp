@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "ActorValueInfo.h"
 #include "MagicItem.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141053020
 namespace f4m_141053020 {
@@ -718,10 +719,6 @@ namespace f4m_1410536f0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410536f0(void*, CombatObjectBase* product)
@@ -738,10 +735,6 @@ namespace f4m_141053710 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141053710(void*, CombatObjectBase* product)
@@ -758,10 +751,6 @@ namespace f4m_141053730 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141053730(void*, CombatObjectBase* product)
@@ -778,10 +767,6 @@ namespace f4m_141053750 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141053750(void*, CombatObjectBase* product)
@@ -798,10 +783,6 @@ namespace f4m_141053770 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141053770(void*, CombatObjectBase* product)
@@ -818,10 +799,6 @@ namespace f4m_141053790 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141053790(void*, CombatObjectBase* product)
@@ -838,10 +815,6 @@ namespace f4m_1410537b0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410537b0(void*, CombatObjectBase* product)

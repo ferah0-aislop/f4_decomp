@@ -15,6 +15,8 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -31,24 +33,9 @@ class TESAmmo;
 class TESObjectARMO;
 
 // src: PDB 1.10.155
-enum STAGGER_MAGNITUDE : int
-{
-    STAGGER_NONE = 0x0,
-    STAGGER_SMALL = 0x1,
-    STAGGER_MEDIUM = 0x2,
-    STAGGER_LARGE = 0x3,
-    STAGGER_EXTRA_LARGE = 0x4,
-};
-
-// src: PDB 1.10.155
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM : int
-{
-    LIMB_NONE = -1,
-    LIMB_TORSO = 0x0,
-    LIMB_HEAD_1 = 0x1,
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 // src: PDB 1.10.155

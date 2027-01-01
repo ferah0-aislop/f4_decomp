@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424944e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -33,9 +34,6 @@ template<class T> static __forceinline T& item(const BSTArray<T,BSTArrayHeapAllo
     return static_cast<T*>(a.data)[index];
 }
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3], Triangles[3];
   float fHeight;

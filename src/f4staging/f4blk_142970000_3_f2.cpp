@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x142973890
 namespace f4m_142973890 {
@@ -148,9 +150,6 @@ extern char *FUN_142975070(const char *);
 extern void FUN_141b3d920(void *) throw();
 
 extern const char DAT_1430a305c[6]; // Space, tab, parentheses and comma.
-struct NiColor {
-  float r, g, b;
-};
 
 class NiString {
   char *handle;
@@ -265,9 +264,6 @@ extern char *FUN_142975070(const char *);
 extern void FUN_141b3d920(void *) throw();
 
 extern const char DAT_1430a305c[6]; // Space, tab, parentheses and comma.
-struct NiColorA {
-  float r, g, b, a;
-};
 
 class NiString {
   char *handle;

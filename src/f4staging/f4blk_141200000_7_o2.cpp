@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141200000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatObjectBase.h"
 
 
 // @f4 0x141207020
@@ -958,7 +959,6 @@ class CombatPathingSearchPolicyStandard {};
 class CombatPathDestinationNone {};
 template <class Goal, class Search> class CombatPathRequestGeneric {};
 template <class Path, class Request, class Destination> class CombatPathT {};
-class CombatObjectBase {};
 template <class T, class Base> struct BSTDerivedCreator {};
 template <class Key, class T, unsigned int Capacity> class BSTCreateFactoryManager {};
 

@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
+#include "BSGraphics_AlphaBlendMode.h"
 
 // @f4 0x142890030
 namespace f4m_142890030 {
@@ -722,7 +723,12 @@ public:
     float fAlpha;
 };
 namespace BSGraphics {
-    enum AlphaBlendMode { BlendDisabled, BlendStandard, BlendAdditive, BlendMultiply, BlendPremultiplied };
+    using ::BSGraphics::AlphaBlendMode;
+    using ::BSGraphics::BlendDisabled;
+    using ::BSGraphics::BlendStandard;
+    using ::BSGraphics::BlendAdditive;
+    using ::BSGraphics::BlendMultiply;
+    using ::BSGraphics::BlendPremultiplied;
 }
 class BSShader {
 public:

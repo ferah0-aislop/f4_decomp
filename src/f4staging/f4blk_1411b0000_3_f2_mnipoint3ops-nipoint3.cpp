@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSTSingletonSDM.h"
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411b3980
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -98,17 +99,6 @@ public:
     static CombatPositionMap* QInstance() { return QInstancePtr(); }
 };
 
-class BSFastNavmeshTriHandle
-{
-public:
-    BSNavmesh* pNavMesh;                    // +0x00
-    uint16_t usTriangle;                    // +0x08
-
-    bool operator==(const BSFastNavmeshTriHandle& arOther) const
-    {
-        return pNavMesh == arOther.pNavMesh && usTriangle == arOther.usTriangle;
-    }
-};
 
 class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {

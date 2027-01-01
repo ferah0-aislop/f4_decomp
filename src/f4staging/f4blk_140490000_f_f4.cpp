@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140490000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "NiTArray.h"
+#include "TESCondition.h"
 
 // @f4 0x14049f030
 namespace f4m_14049f030 {
@@ -70,11 +72,6 @@ public:
     virtual ~NiFormArray();
     char storage[12];
     unsigned size;
-};
-class TESCondition {
-public:
-    void* head;
-    ~TESCondition();
 };
 class BGSCameraShot;
 class TESDataHandler {
@@ -175,10 +172,6 @@ struct PATH_DATA {
     unsigned char cFlags;
 };
 
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 class BGSCameraPath : public TESForm {
 public:

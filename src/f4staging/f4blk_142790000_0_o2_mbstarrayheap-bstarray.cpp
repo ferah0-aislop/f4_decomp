@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142790640
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -30,14 +31,6 @@ namespace BSStringPool
 // declares no destructor, so this private stand-in carries the PDB's members.
 
 
-// src: PC_PDB_2019 0x141b14580; src: PDB 1.10.155 (class ScrapHeap: Deallocate with its parameter; the size, 0x90)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-
-    uint8_t unknown000[0x90];
-};
 
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)

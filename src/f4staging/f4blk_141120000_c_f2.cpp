@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <type_traits>
+#include "NodeUpdate.h"
 
 // @f4 0x14112c7e0
 namespace f4m_14112c7e0 {
@@ -506,7 +507,6 @@ extern const float DAT_142c48d68;
 extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;

@@ -7,26 +7,12 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141711380
 namespace f4m_141711380 {
 // src: PC_PDB_2019 0x141711380 (function name, parameter and the iterator local)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset; template parameter and typedef names are ours)
-
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
-};
 
 // src: PDB 1.10.155 (enumeration BS_TASK_STATE)
 enum BS_TASK_STATE

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140610000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESFullName.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14061b080
 namespace f4m_14061b080 {
@@ -19,10 +21,6 @@ class TESTopic;
 class TESTopicInfo;
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned int auiSize) const;
@@ -344,11 +342,6 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 namespace f4m_14061ba30 {
 class TESObjectREFR;
 class TESTopicInfo;
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

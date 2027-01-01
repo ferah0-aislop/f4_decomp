@@ -13,6 +13,7 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include <emmintrin.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1412cb080
 namespace f4m_1412cb080 {
@@ -286,11 +287,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

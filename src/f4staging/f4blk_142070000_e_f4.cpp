@@ -5,6 +5,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <emmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_PickType.h"
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x14207e100
 namespace f4m_14207e100 {
@@ -1364,9 +1368,8 @@ namespace Scaleform { typedef double  Double; }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-enum StatBasicValues { Stat_Default_Mem = 2 };
-enum StatGroup
-{};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T> struct ListNode { };
@@ -1690,7 +1693,8 @@ class RefCountNTSImpl : public RefCountNTSImplCore { };
 class RefCountWeakSupportImpl : public RefCountNTSImpl { };
 template<class Base, int StatType> class RefCountBaseStatImpl : public Base { };
 template<class C, int Stat> class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat> { };
-enum PickType { PickValue };
+using ::Scaleform::PickType;
+using ::Scaleform::PickValue;
 template <typename T> class Pickable {
 public:
   Pickable(T* p, PickType) : pV(p) {
@@ -2121,10 +2125,7 @@ private:
   StringDataPtr   NameURI;
 };
 class NamespaceSetInfo { };
-enum MultinameKindBits
-{};
-enum MultinameKind
-{};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 class Multiname {
 public:
   SInd GetNameInd() const { return NameIndex; }
@@ -2359,8 +2360,7 @@ private:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 class NamespaceSet : public GASRefCountBase { };
-enum BuiltinTraitsType
-{};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 class Object : public GASRefCountBase { };
 inline void Value::AddRefObject() const {
   if (value.VS._1.VObj)

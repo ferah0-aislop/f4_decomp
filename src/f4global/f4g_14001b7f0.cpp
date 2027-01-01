@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSPathingLocation.h"
+#include "BSFastNavmeshTriHandle.h"
 
 class BSNavmesh;
 
@@ -13,12 +14,6 @@ public:
     BSNavmesh* pNavMesh;       // 0x40
 };
 
-// src: PDB 1.10.155
-struct __declspec(align(8)) BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;       // 0x00
-    unsigned short usTriangle; // 0x08
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(8)) BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle

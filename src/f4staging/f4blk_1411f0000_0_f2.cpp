@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411f0ab0
 namespace f4m_1411f0ab0 {
@@ -17,10 +18,6 @@ public:
 };
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;

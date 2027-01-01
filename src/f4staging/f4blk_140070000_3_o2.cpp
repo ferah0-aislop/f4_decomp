@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <new>
 #include "TESForm.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140073010
 namespace f4m_140073010 {
@@ -925,11 +926,6 @@ public:
 
 } // namespace Property
 } // namespace BGSMod
-
-// src: PC_PDB_2019 0x1400078e0
-enum MEM_CONTEXT {
-    kEnchantmentMemoryContext = 87
-};
 
 class AutoMemContext {
 public:

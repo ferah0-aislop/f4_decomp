@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411ee870
 namespace f4m_1411ee870 {
@@ -240,10 +241,6 @@ public:
     float fCost;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    virtual ~CombatPathingGoalPolicy();
-};
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "TESBoundObject.h"
+#include "ContainerObject.h"
 
 // @f4 0x14041e040
 namespace f4m_14041e040 {
@@ -16,12 +17,6 @@ namespace BSContainer
 }
 
 
-struct ContainerObject
-{
-    uint32_t count;
-    uint32_t pad04;
-    TESBoundObject* obj;
-};
 
 struct InventoryStack
 {
@@ -60,9 +55,9 @@ struct ContainerVisitor
 
     BSContainer::ForEachResult operator()(ContainerObject* entry) const
     {
-        uint32_t count = entry->count;
+        uint32_t count = entry->uiCount;
         BGSInventoryItem* localItem = item;
-        localItem->object = entry->obj;
+        localItem->object = entry->pObj;
         if (localItem->stackData)
         {
             localItem->stackData->count = count < 1 ? 1 : count;
@@ -213,12 +208,6 @@ namespace BSContainer
 
 
 
-// src: PC_PDB_2019 (ContainerObject)
-struct ContainerObject
-{
-    int32_t count;              // 00
-    TESBoundObject* pObject;    // 08
-};
 
 class FindFormIDFunctor;
 
@@ -274,7 +263,7 @@ struct ForEachContainerObjectFindFormID
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
-            rItem.SetFromContainerObject(apObject->pObject, apObject->count);
+            rItem.SetFromContainerObject(apObject->pObj, apObject->uiCount);
             eResult = rFunctor(rItem);
         }
         return eResult;
@@ -801,11 +790,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class ContainerObject {
-public:
-    unsigned int uiCount;
-    TESBoundObject* pObject;
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -825,7 +809,7 @@ struct lambda_78193e8b5be37364e6f477ea2835835e {
         if (entry) {
             unsigned int count = entry->uiCount;
             BGSInventoryItem& current = item;
-            current.pObject = entry->pObject;
+            current.pObject = entry->pObj;
             if (current.pStackData)
                 current.pStackData->uiCount = count < 1 ? 1 : count;
             result = functor(item);
@@ -1169,18 +1153,14 @@ public:
 };
 
 // src: PC_PDB_2019 (TESContainer::ContainerObject, reduced)
-struct ContainerObject
-{
-    unsigned int iCount;            // 00
-    TESBoundObject* pObj;           // 08
-};
+
 
 // The worn-item lambda: its captures, by reference.
 struct InitWornContainerObject
 {
     BSContainer::ForEachResult operator()(ContainerObject* apObject) const
     {
-        rItem.SetObject(apObject->pObj, apObject->iCount);
+        rItem.SetObject(apObject->pObj, apObject->uiCount);
         rFunctor(rItem);
         return BSContainer::kContinue;
     }

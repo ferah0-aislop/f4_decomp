@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <map>
 #include <windows.h>
+#include "BSPlatform_EnvironmentType.h"
 
 // @f4 0x142576940
 namespace f4m_142576940 {
@@ -68,7 +69,7 @@ public:
     virtual void UnknownVirtual0();
 };
 
-enum EnvironmentType { ENV_UNKNOWN };
+using ::BSPlatform::EnvironmentType;
 
 class BSBNetEnvironment
 {

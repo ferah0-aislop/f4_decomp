@@ -19,6 +19,12 @@
 #include "NiTObjectArray.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BGSBipedObjectForm.h"
+#include "NiColor.h"
+#include "NiColorA.h"
+#include "TESCondition.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
@@ -542,19 +548,6 @@ public:
     char pad00[0x28];
 };
 
-class TESModel {
-public:
-    virtual ~TESModel();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual const char* GetModel() const;
-
-    char pad08[0x28];
-};
 
 class TESModelTri : public TESModel {
 };
@@ -719,10 +712,6 @@ struct NiPoint4 {
     float x, y, z, w;
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class NiMatrix3 {
 public:
@@ -870,10 +859,6 @@ public:
     unsigned int uiUniqueCode;
 };
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial {
 public:
@@ -979,19 +964,6 @@ public:
 
 
 
-class TESModel : public BaseFormComponent {
-public:
-    virtual const char* GetModel() const;
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 class BGSModelMaterialSwap : public TESModel {
 public:
@@ -1001,10 +973,6 @@ public:
 
 class TESModelTri : public TESModel {};
 
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 
 class BGSColorForm : public TESForm, public TESFullName {
@@ -1075,10 +1043,6 @@ namespace BGSMod {
 namespace Template {
 class Item;
 
-class Items : public BaseFormComponent {
-public:
-    BSTArray<Item*, BSTArrayHeapAllocator> ItemA;
-};
 }
 }
 
@@ -1146,10 +1110,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    DestructibleObjectData* pData;
-};
 
 class BGSSkinForm : public BaseFormComponent {
 public:
@@ -1257,10 +1217,6 @@ public:
 };
 
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    unsigned int iBipedObjectSlots;
-};
 
 class BGSPreloadable : public BaseFormComponent {};
 class BGSTextureModel : public TESModel {};

@@ -1,4 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x1421dec80
 namespace Scaleform {
@@ -40,35 +43,6 @@ class AtomicPtr : public AtomicValueBase<T*>
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 class SysAllocBase

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140390000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESMODEL_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -9,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
+#include "TESModel.h"
 
 // @f4 0x140398880
 namespace f4m_140398880 {
@@ -47,14 +49,6 @@ public:
 };
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
 };
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
@@ -99,14 +93,6 @@ public:
     TESTexture();
     virtual ~TESTexture();
     uint8_t pad08[0x8];
-};
-// A form's model.  src: PC_PDB_2019 (class name)
-class TESModel : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESModel();
-    virtual ~TESModel();
-    uint8_t pad08[0x28];
 };
 // The weathers a climate picks from.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESWeatherList : public BaseFormComponent {
@@ -193,14 +179,6 @@ struct TESTexture : BaseFormComponent {
 namespace BSResource {
 struct ID;
 }
-struct TESModel : BaseFormComponent {
-    virtual const char *GetModel() const;
-    virtual void SetModel(const char *);
-    BSFixedString cModel;
-    BSResource::ID *pTexturesA, *pMaterialsA;
-    unsigned *pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class TESGlobal;
 struct WeatherEntry {
     TESWeather *weather;

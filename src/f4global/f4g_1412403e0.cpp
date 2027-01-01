@@ -21,6 +21,10 @@
 #include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 #include "BGSKeywordForm.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -74,27 +78,11 @@ struct NiNPShortPoint3 {
     short z;   // 0x4
 };
 namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent {
-public:
-    BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator> ItemA;   // 0x8
-};
 }}
 
 class BGSLocalizedStringDL {
 public:
     unsigned int uiID;   // 0x0
-};
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString cModel;   // 0x8
-    BSResource::ID* pTexturesA;   // 0x10
-    BSResource::ID* pMaterialsA;   // 0x18
-    unsigned int* pAddonsA;   // 0x20
-    unsigned char uiNumTextures;   // 0x28
-    unsigned char uiNumTexturesSRGB;   // 0x29
-    unsigned char uiNumAddons;   // 0x2a
-    unsigned char NumMaterials;   // 0x2b
-    unsigned char cFlags;   // 0x2c
 };
 class BGSModelMaterialSwap : public TESModel {
 public:
@@ -102,20 +90,6 @@ public:
     float fColorRemappingIndex;   // 0x38
 };
 class TESIcon : public TESTexture {
-};
-class TESEnchantableForm : public BaseFormComponent {
-public:
-    EnchantmentItem* pFormEnchanting;   // 0x8
-    unsigned short eCastingType;   // 0x10
-    unsigned short iAmountofEnchantment;   // 0x12
-};
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    DestructibleObjectData* pData;   // 0x8
-};
-class BGSEquipType : public BaseFormComponent {
-public:
-    BGSEquipSlot* pEquipSlot;   // 0x8
 };
 class BGSPreloadable : public BaseFormComponent {
 };

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x141c62270
 namespace f4m_141c62270 {
@@ -180,13 +181,6 @@ void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
 namespace f4m_141c624b0 {
 class NiAVObject;
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern uint8_t DAT_142e26f38[];
 
@@ -715,10 +709,6 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 
 void FUN_141bb9fe0(NiStream* stream);
 void FUN_141b8f960(NiPoint3* point, NiStream* stream);
-struct NiColorA
-{
-	float r, g, b, a;
-};
 
 struct NiPSysEmitter
 {

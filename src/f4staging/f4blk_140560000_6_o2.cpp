@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "TESCondition.h"
+#include "TESModel.h"
 
 // @f4 0x140566000
 namespace f4m_140566000 {
@@ -84,11 +86,6 @@ extern "C" void FUN_140052c90(void* swap);
 extern "C" void FUN_141b427e0(void* fullName);
 extern "C" void FUN_140152030(void* self);
 
-// One TESModel subobject.  src: reasoned name
-struct TESModel
-{
-    uint8_t m_auBytes[0x30];
-};
 
 // A BGSHeadPart object.  src: RTTI (??_7BGSHeadPart@@6B@)
 struct BGSHeadPart
@@ -190,17 +187,7 @@ public:
     virtual void ClearDataComponent();
 };
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures,uiNumTexturesSRGB,uiNumAddons,NumMaterials,cFlags;
-    virtual void ClearDataComponent();
-};
 class TESModelTri : public TESModel {};
-class TESCondition { public: void* head; void ClearAllConditionItems(); };
 template<class T,class A=BSTArrayHeapAllocator> class BSTArray : public A,public BSTArrayBase {
 public:
     void Clear() { if(this->data) { this->Deallocate(); this->size=0; } }
@@ -237,15 +224,6 @@ class TESFile;
 
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();                 // slot 7 (+0x38), src: reasoned name (unnamed in the map)
-    virtual void SetModel(const char* apModel);     // slot 8 (+0x40)
-
-    BSFixedString cModel;   // 0x08
-    uint8_t pad10[0x30 - 0x10];
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -269,13 +247,6 @@ class BGSListForm : public TESForm
 {
 };
 
-class TESCondition
-{
-public:
-    void InitItem(TESForm* apForm);   // 0x14072aae0
-
-    void* pHead;
-};
 
 class TESNPC
 {

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESModel.h"
 
 // @f4 0x1405b3000
 namespace f4m_1405b3000 {
@@ -22,18 +23,6 @@ public:
       data = 0;
   }
   const char *c_str() const { return data ? data : ""; }
-};
-class TESModel {
-public:
-  virtual ~TESModel();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual const char *GetModel() const;
-  char pad[0x28];
 };
 class TESRace {
 public:

@@ -24,6 +24,12 @@
 #include "BGSKeywordForm.h"
 #include "TESTexture.h"
 #include "TESDescription.h"
+#include "BGSEquipType.h"
+#include "BGSMod_Template_Items.h"
+#include "ContainerObject.h"
+#include "ScrapHeap.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -251,7 +257,7 @@ public:
 class TESObject : public TESForm {};
 namespace BGSMod { namespace Template {
 class Item;
-class Items : public BaseFormComponent { BSTArray<Item*> items; };
+using ::BGSMod::Template::Items;
 } }
 class BGSTransform;
 class TESBoundObject : public TESObject {
@@ -263,14 +269,6 @@ class TESBoundObject : public TESObject {
 class TESBoundAnimObject : public TESBoundObject {};
 
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString model;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    uint32_t* addons;
-    uint8_t textureCount, alternateTextureCount, addonCount, materialCount;
-    uint8_t flags;
-};
 class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* materialSwap;
@@ -282,9 +280,7 @@ class TESWeightForm : public BaseFormComponent { float weight; };
 class TESValueForm : public BaseFormComponent { int value; };
 class BGSPreloadable : public BaseFormComponent {};
 struct DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent { DestructibleObjectData* data; };
 class BGSEquipSlot;
-class BGSEquipType : public BaseFormComponent { BGSEquipSlot* equipSlot; };
 template <class K, class V> struct BSTTuple { K first; V second; };
 namespace BGSTypedFormValuePair { union SharedVal { uint32_t integer; float real; }; }
 class BGSPropertySheet : public BaseFormComponent {
@@ -421,13 +417,6 @@ public:
     }
 };
 
-// One entry of a container.  src: PC_PDB_2019 ContainerObject
-class ContainerObject {
-public:
-    int32_t i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 // src: PC_PDB_2019 BaseFormComponent
 class BaseFormComponent {
@@ -929,11 +918,6 @@ bool FUN_14014ff10(void* const& item)
 
 // @f4 0x14014ff40
 namespace f4m_14014ff40 {
-class ScrapHeap {
-public:
-  void *FUN_141b13f70(uint64_t aSize, uint64_t aAlignment);
-  void FUN_141b14580(void *apMem);
-};
 class MemoryManager {
 public:
   static void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -994,7 +978,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
   if (!strchr(aInOutText.c_str(), '<'))
     return;
   unsigned size = aInOutText.length() + 1;
-  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(size, 8);
+  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
   strcpy_s(copy, size, aInOutText.c_str());
   aInOutText.FUN_140044040("", 0);
   char *cursor = copy;
@@ -1042,7 +1026,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.FUN_14006e150(cursor);
-  GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(copy);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(copy);
 }
 
 template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);

@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a06020
 namespace f4m_141a06020 {
@@ -1078,13 +1079,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
 	class StringTable

@@ -1,8 +1,10 @@
+#define CFILTER_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "havok_base.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 class bhkWorld;
 class bhkCharacterController;
@@ -14,16 +16,6 @@ public:
     static bool RunExplosionLOSPick(NiPoint3 const& arLocation, Actor* apTarget);
 };
 
-// The collision filter info of a Havok body: the collision layer in the low 16 bits, the collision group in the high
-// 16 bits. It has a constructor and a destructor, so it is returned through the hidden pointer and passed by value.
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    ~CFilter() {}
-
-    unsigned int uiFilter;
-};
 
 // Actor members the shared header does not declare yet
 // Q14: noalias stands in for what the game's whole-program build knew about GetHeight (it does not touch the caller's locals)

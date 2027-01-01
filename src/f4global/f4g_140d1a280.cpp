@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
@@ -13,6 +14,9 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
+#include "NiColor.h"
+#include "TESModel.h"
 
 // Gamebryo math
 extern const __m128 DAT_142c4a520;   // infinity in every lane
@@ -151,14 +155,6 @@ inline NiMatrix3 Multiply(const NiMatrix3& lhs, const NiMatrix3& mat) {
     return prod;
 }
 
-class NiColor {
-public:
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    float r;
-    float g;
-    float b;
-};
 
 // ---- scene graph ----
 class BSTriShape;
@@ -253,11 +249,6 @@ class hknpBSWorld : public hknpWorld {};
 extern float DAT_145a73a98;   // world-to-Havok scale
 extern bool DAT_146542c15;    // bhkWorld's pick count override
 
-class CFilter {
-public:
-    unsigned int GetSystemGroup() const { return uiFilter >> 16; }
-    unsigned int uiFilter;
-};
 class bhkPickData {
 public:
     bhkPickData();
@@ -411,18 +402,6 @@ extern TESObjectREFR* DAT_1459d6fd0;   // the player reference
 extern TESObjectREFR* DAT_145aa4388;   // PlayerCharacter singleton
 extern const AlignedPoint DAT_145c08e30;  // first-person offset added to the node position
 
-class TESModel {
-public:
-    virtual void ModelVirtual0();
-    virtual void ModelVirtual1();
-    virtual void ModelVirtual2();
-    virtual void ModelVirtual3();
-    virtual void ModelVirtual4();
-    virtual void ModelVirtual5();
-    virtual void ModelVirtual6();
-    virtual const char* GetModel() const;
-    unsigned char pad_0008[0x28];
-};
 class BGSMaterialType {
 public:
     static BGSMaterialType* GetMaterialFromID(unsigned int auiID);

@@ -55,7 +55,6 @@ class NiAVObject;
 class DismemberedLimb;
 namespace BGSBodyPartDefs {
     enum CAUSE_OF_DEATH {};
-    enum LIMB_ENUM {};
 }
 
 // src: PC_PDB_2019 class BGSChangeFlags (4 bytes)

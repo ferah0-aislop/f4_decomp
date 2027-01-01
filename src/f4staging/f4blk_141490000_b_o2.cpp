@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141490000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Json_CommentPlacement.h"
 
 
 // @f4 0x14149bb70
@@ -9,7 +10,9 @@ namespace f4m_14149bb70 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (OurReader::readComment)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter };
+using ::Json::CommentPlacement;
+using ::Json::commentBefore;
+using ::Json::commentAfterOnSameLine;
 class OurReader {
 public:
   typedef char Char;
@@ -89,7 +92,9 @@ namespace f4m_14149bcb0 {
 // src: jsoncpp 1.6.2 src/lib_json/json_reader.cpp (Reader::readComment)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter };
+using ::Json::CommentPlacement;
+using ::Json::commentBefore;
+using ::Json::commentAfterOnSameLine;
 class Reader {
 public:
   typedef char Char;

@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140c8f5b0
 namespace f4m_140c8f5b0 {
@@ -21,12 +22,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_AUDIO_SOUND = 0x2f
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

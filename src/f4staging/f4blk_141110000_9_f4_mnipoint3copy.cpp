@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141110000_9_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -10,6 +12,8 @@
 #include "NiPointer.h"
 #include <float.h>
 #include <new>
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x141119290
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -174,10 +178,6 @@ public:
   explicit CombatPathDestinationLocation(const BGSWorldLocation &l,
                                          float radius = DAT_142d79a04)
       : Destination(l), fRadius(radius) {}
-};
-struct CombatPathingGoalPolicy {
-  class CombatPathingSearch *pSearch;
-  CombatPathingGoalPolicy() : pSearch(0) {}
 };
 class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy {
 public:
@@ -535,22 +535,10 @@ public:
 };
 
 class BSNavmeshInfo;
-struct BSFastNavmeshTriHandle {
-  BSNavmeshInfo *pNavmeshInfo;
-  unsigned short iTriangle;
-  BSFastNavmeshTriHandle() {}
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &o)
-      : pNavmeshInfo(o.pNavmeshInfo), iTriangle(o.iTriangle) {}
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };
 class CombatNavmeshSearch;
-class CombatPathingGoalPolicy {
-public:
-  CombatNavmeshSearch *pSearch;
-  CombatPathingGoalPolicy() : pSearch(0) {}
-};
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:
   BSFastNavmeshTriLocation Goal;

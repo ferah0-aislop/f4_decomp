@@ -5,6 +5,7 @@
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 extern const hkUint32 DAT_142dbe8c0[];
 extern const hkSimdFloat32 DAT_145b06dd0;
@@ -996,14 +997,6 @@ struct hkcdRayCastResult
 	__forceinline hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
-	HK_CD_RAY_CAPSULE_BODY
 };
 
 typedef hkFlags<hkcdRayQueryFlags::Enum, hkUint32> hkcdRayQueryFlagsStorage;

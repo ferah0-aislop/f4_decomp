@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140fb0000_a_f4_mnipoint3a.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3A.h"
 #include "OBJ_REFR.h"
+#include "CFilter.h"
 
 // @f4 0x140fba040
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -19,12 +21,6 @@ namespace f4m_140fba040 {
 class bhkWorld;
 class hknpBSWorld : public hkReferencedObject {};
 
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    unsigned int uiFilter;
-};
 
 struct hknpBodyIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};

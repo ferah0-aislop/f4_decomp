@@ -31,6 +31,7 @@
 #include "BSPointerHandleManager.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -179,12 +180,6 @@ template <class T0> class SettingT;
 class IMovementState;
 class MovementHandlerOutputDataSmallDelta;
 class MovementTweenerOutputData;
-
-// src: PDB 1.10.155 (enumerator, with its value)
-enum MEM_CONTEXT
-{
-    MC_AI_DIALOGUE = 0x72
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 // DAT_146a8c9c0 is declared by the shared Setting header (src: PDB 1.10.155)

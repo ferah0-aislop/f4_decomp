@@ -5,6 +5,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x141d2c2a0
 namespace f4m_141d2c2a0 {
@@ -168,24 +169,6 @@ void BSGraphics::Utility::UndoCombinations(NiNode* apNode)
 
 // @f4 0x141d2cc70
 namespace f4m_141d2cc70 {
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-
-    void GetRGBA(unsigned int *puiRGBA) const
-    {
-        unsigned int auiColor[4];
-        auiColor[1] = static_cast<unsigned int>(g * 255.0f);
-        auiColor[2] = static_cast<unsigned int>(b * 255.0f);
-        auiColor[3] = static_cast<unsigned int>(a * 255.0f);
-        *puiRGBA = (((((auiColor[3] << 8) | (auiColor[2] & 255)) << 8) | (auiColor[1] & 255)) << 8)
-            | (static_cast<unsigned int>(r * 255.0f) & 255);
-    }
-};
 
 namespace BSGraphics {
 namespace Utility {
@@ -223,24 +206,6 @@ unsigned __int64 InsertVertexColors(const unsigned char *apSource, unsigned __in
 
 // @f4 0x141d2cdb0
 namespace f4m_141d2cdb0 {
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-
-    void GetRGBA(unsigned int* puiRGBA) const
-    {
-        unsigned int auiColor[4];
-        auiColor[1] = static_cast<unsigned int>(g * 255.0f);
-        auiColor[2] = static_cast<unsigned int>(b * 255.0f);
-        auiColor[3] = static_cast<unsigned int>(a * 255.0f);
-        *puiRGBA = (((((auiColor[3] << 8) | (auiColor[2] & 255)) << 8) | (auiColor[1] & 255)) << 8)
-            | (static_cast<unsigned int>(r * 255.0f) & 255);
-    }
-};
 
 namespace BSGraphics {
 namespace Utility {

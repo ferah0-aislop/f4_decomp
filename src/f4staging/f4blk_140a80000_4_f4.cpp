@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <new>
 #include "Setting.h"
+#include "NiColorA.h"
 
 // @f4 0x140a84330
 namespace f4m_140a84330 {
@@ -141,7 +142,6 @@ public:
     enum InitialDisplayState { INITIAL_DEFAULT=0 } InitialState;
 };
 template<class T> class NiRect { public: T m_left,m_right,m_top,m_bottom; };
-class NiColorA { public: float r,g,b,a; };
 struct UIShaderColors {
     NiRect<float> BackgroundQuad;
     NiColorA BackgroundColor;

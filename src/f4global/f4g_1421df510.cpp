@@ -3,6 +3,9 @@
 // src: PC_PDB_2019 0x1421df510
 #include <math.h>
 #include <stddef.h>
+#include "Scaleform_Render_StrokeStyleFlags.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 }
@@ -42,35 +45,6 @@ class AtomicPtr : public AtomicValueBase<T*>
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 class SysAllocBase
@@ -454,28 +428,6 @@ struct Scale9GridInfo : public RefCountBase<Scale9GridInfo, StatRender_TreeCache
 }}
 namespace Scaleform { namespace Render {
 // src: Render/Render_ShapeDataDefs.h:74
-enum StrokeStyleFlags
-{
-    StrokeFlag_StrokeHinting  = 0x0001,
-    StrokeScaling_Normal      = 0x0000,
-    StrokeScaling_Horizontal  = 0x0002,
-    StrokeScaling_Vertical    = 0x0004,
-    StrokeScaling_None        = 0x0006,
-    StrokeScaling_Mask        = 0x0006,
-    StrokeFlag_ComplexFill    = 0x0008,
-    StrokeJoin_Round          = 0x0000,
-    StrokeJoin_Bevel          = 0x0010,
-    StrokeJoin_Miter          = 0x0020,
-    StrokeJoin_Mask           = 0x0030,
-    StrokeCap_Round           = 0x0000,
-    StrokeCap_None            = 0x0040,
-    StrokeCap_Square          = 0x0080,
-    StrokeCap_Mask            = 0x00C0,
-    StrokeEndCap_Round        = 0x0000,
-    StrokeEndCap_None         = 0x0100,
-    StrokeEndCap_Square       = 0x0200,
-    StrokeEndCap_Mask         = 0x0300
-};
 class Image;
 class GradientData;
 // src: Render/Render_ShapeDataDefs.h:111

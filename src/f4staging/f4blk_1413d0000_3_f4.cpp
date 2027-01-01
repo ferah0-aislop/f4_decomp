@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413d3410
 namespace f4m_1413d3410 {
@@ -353,12 +354,7 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

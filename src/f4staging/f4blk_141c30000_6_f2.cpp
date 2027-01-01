@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x141c36530
 namespace f4m_141c36530 {
-// src: modding community (NiColorA)
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiBSplineColorInterpolator {

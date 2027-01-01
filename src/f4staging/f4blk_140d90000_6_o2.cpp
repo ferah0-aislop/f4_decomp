@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140d90000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "TESFaction.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CFilter.h"
 
 // @f4 0x140d96030
 namespace f4m_140d96030 {
@@ -46,14 +48,6 @@ unsigned char FUN_140d96030(Object* apThis)
 
 // @f4 0x140d961b0
 namespace f4m_140d961b0 {
-class CFilter
-{
-public:
-    explicit CFilter(uint32_t filter = 0) : uiFilter(filter) {}
-
-private:
-    uint32_t uiFilter;
-};
 
 class bhkNPCollisionObject
 {

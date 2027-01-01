@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x1422adea0
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 namespace Scaleform {
 
@@ -150,8 +151,6 @@ struct CheckResult {
     operator bool() const { return Result; }
     bool Result;
 };
-
-enum BuiltinTraitsType {};
 
 namespace InstanceTraits {
 class Traits;

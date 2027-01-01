@@ -8,6 +8,7 @@
 #include <map>
 #include <sstream>
 #include <stdlib.h>
+#include "Json_ValueType.h"
 
 // @f4 0x1414964a0
 namespace f4m_1414964a0 {
@@ -139,7 +140,9 @@ extern wchar_t DAT_142db8db0[];
 extern void (__cdecl* DAT_142c17b18)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::objectValue;
 class Value {
 public:
   class CZString {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x142511550
 namespace f4m_142511550 {
@@ -169,11 +170,6 @@ public:
     float z;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class MemoryManager
 {

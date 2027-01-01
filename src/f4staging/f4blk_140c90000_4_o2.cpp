@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TESAudio_CategoryDuckingType.h"
 
 // @f4 0x140c94100
 namespace f4m_140c94100 {
@@ -476,9 +477,7 @@ namespace BSContainer
 namespace TESAudio
 {
     // src: PC_PDB_2019 (TESAudio::CategoryDuckingType; values not needed here)
-    enum CategoryDuckingType
-    {
-    };
+    using ::TESAudio::CategoryDuckingType;
 }
 
 // src: PC_PDB_2019 (BSTScatterTable<CategoryDuckingType, CategoryDuckingType, BSTSetKeyValuePolicy, ...>: the capacity at

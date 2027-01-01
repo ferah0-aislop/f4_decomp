@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "MagicSystem_CastingSource.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -35,13 +36,6 @@ inline void __cdecl operator delete[](void* pMemory)
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CS_LEFT_HAND,
-        CS_RIGHT_HAND,
-        CS_OTHER,
-        CS_INSTANT
-    };
 }
 
 // Small-buffer allocator: bit 31 of the capacity word set = the elements are stored in place.

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b28080
 namespace f4m_141b28080 {
@@ -443,7 +444,6 @@ public:
   bool operator==(const BSFixedString &aRhs) const { return pData == aRhs.pData; }
   const char *pData;
 };
-enum INPUT_DEVICE {};
 namespace UserEvents {
 enum INPUT_CONTEXT_ID {};
 }

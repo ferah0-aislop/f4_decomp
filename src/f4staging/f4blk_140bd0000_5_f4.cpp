@@ -13,6 +13,9 @@
 #include "BSPointerHandle.h"
 #include "TESDescription.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140bd5720
 namespace f4m_140bd5720 {
@@ -52,21 +55,8 @@ class TESIcon : public BaseFormComponent
     uint64_t uiUnknown8; // meaning unknown
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
 class BGSPreloadable : public BaseFormComponent
 {

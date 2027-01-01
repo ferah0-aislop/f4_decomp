@@ -21,6 +21,7 @@
 #include "NiAVObject.h"
 #include "NiBound.h"
 #include "BSGeometry.h"
+#include "NiColorA.h"
 
 
 template<class T, class Owner> class NiTFlags { public: T Flags; };
@@ -51,7 +52,6 @@ public:
     NiParticleSystem* m_pkTarget;
     bool m_bActive;
 };
-class NiColorA { public: float r, g, b, a; };
 class NiPSysEmitter : public NiPSysModifier
 {
 public:

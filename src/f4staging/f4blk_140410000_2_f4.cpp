@@ -15,6 +15,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140412130
 namespace f4m_140412130 {
@@ -34,11 +35,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

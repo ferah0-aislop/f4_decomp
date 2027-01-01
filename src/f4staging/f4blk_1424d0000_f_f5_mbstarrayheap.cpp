@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424dfe70
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -145,11 +146,6 @@ struct BSNavmeshGrid
     BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
 };
 
-// src: PDB 1.10.155 (member at its offset, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (static member, members at their offsets, GetFlag with its parameter, the size, 0x18)
 struct BSNavmeshTriangle

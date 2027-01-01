@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "ForEachResult_1405e77c0.h"
 
 // @f4 0x1405e7000
 namespace f4m_1405e7000 {
@@ -703,12 +704,6 @@ struct TESTopic_1405e77c0
     uint32_t uiInfoCount;       // 0x60
 };
 
-enum ForEachResult_1405e77c0
-{
-    kStop_1405e77c0 = 0,
-    kContinue_1405e77c0 = 1
-};
-
 // captures of the lambda: the result of the enclosing iteration
 struct ReloadInfosLambda_1405e77c0
 {
@@ -1002,12 +997,6 @@ struct TESTopic_1405e77c0
     TESTopicInfo_1405e77c0** ppTopicInfos;     // 0x50
     char pad58[0x8];
     uint32_t uiInfoCount;       // 0x60
-};
-
-enum ForEachResult_1405e77c0
-{
-    kStop_1405e77c0 = 0,
-    kContinue_1405e77c0 = 1
 };
 
 // captures of the lambda: the result of the enclosing iteration

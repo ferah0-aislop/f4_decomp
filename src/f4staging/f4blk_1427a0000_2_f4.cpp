@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1427a2120
 namespace f4m_1427a2120 {
@@ -23,10 +24,6 @@ class Entry;
 }
 
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

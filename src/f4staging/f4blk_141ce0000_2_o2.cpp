@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x141ce2000
 namespace f4m_141ce2000 {
@@ -119,13 +120,6 @@ uint64_t FUN_141ce2130(uint64_t arg1, float arg2, float arg3, float arg4, uint64
 
 // @f4 0x141ce24c0
 namespace f4m_141ce24c0 {
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiMatrix3 {
 public:

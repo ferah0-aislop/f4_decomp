@@ -3,16 +3,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 
 // @f4 0x140819430
 namespace f4m_140819430 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>

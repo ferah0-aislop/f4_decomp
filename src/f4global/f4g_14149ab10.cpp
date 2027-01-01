@@ -1,4 +1,8 @@
 #define JSON_USE_EXCEPTION 0
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
+#include "Json_PathArgument.h"
+
 #ifndef JSON_JSON_H_INCLUDED
 #define JSON_JSON_H_INCLUDED
 #ifndef JSON_AUTOLINK_H_INCLUDED
@@ -93,7 +97,6 @@ class Features;
 typedef unsigned int ArrayIndex;
 class StaticString;
 class Path;
-class PathArgument;
 class Value;
 class ValueIteratorBase;
 class ValueIterator;
@@ -120,22 +123,6 @@ class JSON_API RuntimeError;
 class JSON_API LogicError;
 void throwRuntimeError(std::string const& msg);
 void throwLogicError(std::string const& msg);
-enum ValueType {
-  nullValue = 0, ///< 'null' value
-  intValue,      ///< signed integer value
-  uintValue,     ///< unsigned integer value
-  realValue,     ///< double value
-  stringValue,   ///< UTF-8 string value
-  booleanValue,  ///< bool value
-  arrayValue,    ///< array value (ordered list)
-  objectValue    ///< object value (collection of name/value pairs).
-};
-enum CommentPlacement {
-  commentBefore = 0,      ///< a comment placed on the line before a value
-  commentAfterOnSameLine, ///< a comment just after a value on the same line
-  commentAfter, ///< a comment on the line after a value (only make sense for
-  numberOfCommentPlacement
-};
 class JSON_API StaticString {
 public:
   explicit StaticString(const char* czstring) : c_str_(czstring) {}
@@ -351,23 +338,6 @@ private:
   CommentInfo* comments_;
   size_t start_;
   size_t limit_;
-};
-class JSON_API PathArgument {
-public:
-  friend class Path;
-  PathArgument();
-  PathArgument(ArrayIndex index);
-  PathArgument(const char* key);
-  PathArgument(const std::string& key);
-private:
-  enum Kind {
-    kindNone = 0,
-    kindIndex,
-    kindKey
-  };
-  std::string key_;
-  ArrayIndex index_;
-  Kind kind_;
 };
 class JSON_API Path {
 public:
@@ -754,34 +724,6 @@ private:
   int rightMargin_;
   int indentSize_;
   bool addChildValues_;
-};
-class JSON_API StyledStreamWriter {
-public:
-  StyledStreamWriter(std::string indentation = "\t");
-  ~StyledStreamWriter() {}
-public:
-  void write(std::ostream& out, const Value& root);
-private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::ostream* document_;
-  std::string indentString_;
-  int rightMargin_;
-  std::string indentation_;
-  bool addChildValues_ : 1;
-  bool indented_ : 1;
 };
 #if defined(JSON_HAS_INT64)
 std::string JSON_API valueToString(Int value);

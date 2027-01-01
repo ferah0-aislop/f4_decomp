@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140d78200
 namespace f4m_140d78200 {
@@ -498,7 +499,6 @@ public:
     void QueueHavokMotionChange(NiAVObject* __restrict, hknpMotionPropertiesId::Preset, bool);
 };
 class ProcessLists { public: void RemoveAllCrimesforAnActor(Actor*); };
-enum IO_TASK_PRIORITY {};
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL*, bool);

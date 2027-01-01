@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include <new>
 #include "MemoryManager.h"
+#include "BSGraphics_Format.h"
 
 // @f4 0x142485b20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,7 +20,8 @@ namespace f4m_142485b20 {
 namespace BSGraphics {
 class Texture;
 enum Usage { USAGE_DEFAULT, USAGE_IMMUTABLE, USAGE_DYNAMIC };
-enum Format { FORMAT_R8G8B8A8_UNORM = 0x1c };
+using ::BSGraphics::Format;
+using ::BSGraphics::FORMAT_R8G8B8A8_UNORM;
 class Renderer {
 public:
   Texture *CreateTextureFromBuffer(unsigned int auiWidth, unsigned int auiHeight, char *apData, bool abSRGB,

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141ca31c0
 namespace f4m_141ca31c0 {
@@ -48,11 +49,6 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
 typedef volatile long InterlockedWord;
 extern InterlockedWord DAT_145fff094;
-
-enum IO_TASK_PRIORITY {
-    kImmediatePriority = 0,
-    kNoLoadingPriority = 6
-};
 
 enum BS_TASK_STATE {
     kTaskQueued = 1,
@@ -162,12 +158,6 @@ bool IOManager::AddTask(IOTask* apTask)
 
 // @f4 0x141ca3340
 namespace f4m_141ca3340 {
-enum IO_TASK_PRIORITY
-{
-    kPriorityLow = 0,
-    kPriorityNormal = 1,
-    kPriorityHigh = 2,
-};
 
 class IOTask
 {
@@ -409,7 +399,6 @@ struct IOManagerThread {
     char eventState[0x44];
     void *workEvent;
 };
-enum IO_TASK_PRIORITY { IO_PRIORITY_HIGH, IO_PRIORITY_NONE = 6, IO_PRIORITY_DISABLED };
 enum BSTaskManagerWaitAction { WAIT_BEGIN, WAIT_UPDATE };
 extern void FUN_141ca6d30(void *self, const BSTaskManagerWaitAction &arEvent);
 class IOManager;

@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
+#include "ScrapHeap.h"
 
 extern const char DAT_14307d120[]; // State name read failed.
 extern const char DAT_14307d148[]; // Function count read failed.
@@ -10,10 +11,6 @@ extern const char DAT_14307d488, DAT_14307d4a0;
 extern const BSFixedString DAT_14671e948; // Empty state name.
 extern const BSFixedString DAT_14671e970; // Display name for the empty state.
 
-class ScrapHeap {
-  public:
-    void Deallocate(void*);
-};
 namespace BSCRC32 {
 void GenerateCRC(unsigned&, unsigned __int64, unsigned);
 }

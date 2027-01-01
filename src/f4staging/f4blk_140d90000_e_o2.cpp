@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140d9e3b0
 namespace f4m_140d9e3b0 {
@@ -613,7 +614,7 @@ bool FUN_140d9ec00_Owner::FUN_140d9ec00(uint32_t id, bool notify)
 // @f4 0x140d9ecc0
 namespace f4m_140d9ecc0 {
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LIMB_DUMMY };
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class NiAVObject {

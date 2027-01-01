@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141b10000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b192e0
 namespace f4m_141b192e0 {
@@ -235,12 +237,7 @@ namespace f4m_141b19570 {
 // src: PC_PDB_2019 0x141b19570
 
 // Base allocator whose constructor is shared with the other arena types.
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
 
-    void* arenaStorage;  // +0x00
-};
 
 class CompactingStore;
 class IMemoryTracker;

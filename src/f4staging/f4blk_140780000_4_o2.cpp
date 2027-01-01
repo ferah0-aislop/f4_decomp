@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x140784060
 namespace f4m_140784060 {
@@ -214,14 +215,6 @@ TriEdgeNode* TriEdgeNodeHeap::FUN_140784230()
 
 // @f4 0x140784280
 namespace f4m_140784280 {
-// BSFastNavmeshTriHandle  // src: PDB 1.10.155
-struct BSFastNavmeshTriHandle
-{
-    const void* pNavMesh;
-    unsigned __int16 usTriangle;
-    unsigned __int16 pad0A;
-    unsigned int pad0C;
-};
 
 // BSFastNavmeshTriLocation  // src: PDB 1.10.155
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle

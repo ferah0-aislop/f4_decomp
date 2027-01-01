@@ -4,6 +4,7 @@
 #include <math.h>
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1405a26e0
 namespace f4m_1405a26e0 {
@@ -57,12 +58,6 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
-class BGSDestructibleObjectForm
-{
-public:
-    virtual ~BGSDestructibleObjectForm();
-    void* pData;
-};
 
 class BGSSkinForm
 {

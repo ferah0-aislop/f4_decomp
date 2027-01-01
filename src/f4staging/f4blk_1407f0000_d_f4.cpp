@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "TESCondition.h"
 
 // @f4 0x1407fd040
 namespace f4m_1407fd040 {
@@ -73,7 +74,6 @@ class TESTopic;
 class TESGlobal;
 class DialogueItem;
 struct TESConditionItem;
-class TESCondition { TESConditionItem* head; };
 
 // Partial layout. Private member names describe their observed uses.
 class TESTopicInfo : public TESForm {

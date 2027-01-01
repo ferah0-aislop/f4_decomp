@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "TESObjectCELL.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 class TESObjectREFR;
 
@@ -618,7 +619,6 @@ struct MiddleHighProcessData;
 struct MiddleLowProcessData;
 struct ObjectstoAcquire;
 class ActorKnowledge;
-enum FIGHT_REACTION { FIGHT_REACTION_NEUTRAL, FIGHT_REACTION_ENEMY, FIGHT_REACTION_ALLY, FIGHT_REACTION_FRIEND, FIGHT_REACTION_COUNT };
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0xe8; GetCommandingActor, GetEndAlarm and
 // CreateActorKnowledge with their parameters); a private copy because the shared header declares no methods
@@ -1314,11 +1314,6 @@ public:
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1,
-        LIMB_18 = 0x12
-    };
 }
 
 namespace ActorUtils

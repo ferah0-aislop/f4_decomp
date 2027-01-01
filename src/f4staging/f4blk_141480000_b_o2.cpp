@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <string.h>
 #include <stdint.h>
+#include "Json_ValueType.h"
 
 // @f4 0x14148b0f0
 namespace f4m_14148b0f0 {
@@ -79,7 +80,15 @@ extern void (__cdecl* DAT_142c17b18)(const wchar_t*, const wchar_t*, unsigned in
 
 namespace Json {
 char* duplicateStringValue(const char* value, size_t length);
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 class Value {
 public:
   class CZString {
@@ -273,17 +282,15 @@ namespace Json
 {
     typedef unsigned int ArrayIndex;
 
-    enum ValueType
-    {
-        nullValue = 0,
-        intValue,
-        uintValue,
-        realValue,
-        stringValue,
-        booleanValue,
-        arrayValue,
-        objectValue
-    };
+    using ::Json::ValueType;
+    using ::Json::nullValue;
+    using ::Json::intValue;
+    using ::Json::uintValue;
+    using ::Json::realValue;
+    using ::Json::stringValue;
+    using ::Json::booleanValue;
+    using ::Json::arrayValue;
+    using ::Json::objectValue;
 
     static inline void releaseStringValue(char* value) { free(value); }
 

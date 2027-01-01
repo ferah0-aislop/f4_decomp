@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkDisplayGeometryType.h"
 
 // @f4 0x1419d05c0
 namespace f4m_1419d05c0 {
@@ -13,24 +14,6 @@ struct hkGeometry
 		GEOMETRY_STATIC,
 		GEOMETRY_DYNAMIC_VERTICES
 	};
-};
-
-// Havok 2014.1 hkDisplayGeometryTypes.h
-enum hkDisplayGeometryType
-{
-	HK_DISPLAY_RECTANGLE = 0,
-	HK_DISPLAY_SPHERE,
-	HK_DISPLAY_BOX,
-	HK_DISPLAY_AABB,
-	HK_DISPLAY_CONE,
-	HK_DISPLAY_SEMICIRCLE,
-	HK_DISPLAY_CONVEX,
-	HK_DISPLAY_PLANE,
-	HK_DISPLAY_CAPSULE,
-	HK_DISPLAY_CYLINDER,
-	HK_DISPLAY_TAPERED_CAPSULE,
-	HK_DISPLAY_MESH,
-	HK_DISPLAY_WIREFRAME
 };
 
 // Havok 2014.1 hkDisplayGeometry.h

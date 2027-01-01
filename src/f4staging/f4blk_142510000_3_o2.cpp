@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142513070
 namespace f4m_142513070 {
@@ -114,10 +115,6 @@ void PointerSet::FUN_1425131b0(void* value) {
 
 // @f4 0x142513240
 namespace f4m_142513240 {
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 class MemoryManager;
 extern MemoryManager DAT_1438cc980;

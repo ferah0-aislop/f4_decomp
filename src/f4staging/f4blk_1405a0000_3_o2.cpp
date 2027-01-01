@@ -557,14 +557,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void FUN_1401600f0(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 
 class TESFullName

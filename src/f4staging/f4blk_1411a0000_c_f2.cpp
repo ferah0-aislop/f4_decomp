@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "NodeUpdate.h"
 
 // @f4 0x1411ac1e0
 namespace f4m_1411ac1e0 {
@@ -142,7 +143,6 @@ extern const float DAT_142c48d68;
 extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;
@@ -347,7 +347,6 @@ extern const float DAT_142c48d68;
 extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;
@@ -557,7 +556,6 @@ extern const float DAT_142c48d68;
 extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;
@@ -761,7 +759,6 @@ extern const float DAT_142c48d68;
 extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;

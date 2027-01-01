@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1427280e0
 namespace f4m_1427280e0 {
@@ -393,10 +394,6 @@ extern char DAT_1438cc980[];      // cbuffer
 extern uint32_t DAT_1438cce00;    // uiinitFence
 extern uint32_t DAT_1438be1a4;    // deadbeef sentinel
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment) throw();
-};
 
 class MemoryManager {
 public:

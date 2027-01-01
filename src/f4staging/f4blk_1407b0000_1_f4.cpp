@@ -6,17 +6,12 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1407b1290
 namespace f4m_1407b1290 {
 // src: PC_PDB_2019 0x1407b1290
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 extern "C" unsigned int DAT_1438cce00;
 extern "C" char DAT_1438cc980[];

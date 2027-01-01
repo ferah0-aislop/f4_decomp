@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140809020
 namespace f4m_140809020 {
@@ -203,10 +204,6 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 };
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionQueryCollector;
-class CFilter {
-public:
-    unsigned uiFilter;
-};
 class bhkPickData {
 public:
     hknpRayCastQuery npCastQuery;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_2_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,7 @@
 #include <new>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x142042430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,18 +28,6 @@ public:
 };
 namespace BSCRC32 { void GenerateCRC(unsigned& aiCRC, unsigned __int64 aiValue, unsigned aiSeed); }
 namespace InterfaceStrings { const BSFixedString& QTopMenu(); }
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& aLock) : pLock(&aLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-private:
-    BSReadWriteLock* pLock;
-};
 extern BSReadWriteLock DAT_1465774b0;     // the menu stack's lock
 extern BSReadWriteLock DAT_1465774b8;     // the menu map's lock
 extern BSSpinLock DAT_1465774c0;          // held while a menu changes its movie

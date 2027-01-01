@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14007c040
 namespace f4m_14007c040 {
@@ -642,12 +643,6 @@ public:
 	uint32_t unk3c;
 };
 
-class BGSDestructibleObjectForm
-{
-public:
-	virtual ~BGSDestructibleObjectForm();
-	void* data;
-};
 
 class ScrollItem : public ScrollItemBase, public TESModel, public BGSDestructibleObjectForm
 {

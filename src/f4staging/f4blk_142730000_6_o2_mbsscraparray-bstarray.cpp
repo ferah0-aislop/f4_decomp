@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142736470
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -22,8 +23,6 @@ void* AllocateDefaultAlignedBytes(size_t size);
 void FUN_141b41ca0(BSFixedString* string);
 void FUN_141b41d70(BSFixedString* string, const BSFixedString& source);
 void FUN_141b41e60(BSFixedString* string);
-
-enum MEM_CONTEXT { kScriptDispatch = 18 };
 
 extern "C" unsigned long _tls_index;
 extern "C" __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x141c7d930
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,10 +17,6 @@ namespace f4m_141c7d930 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 extern const float DAT_142c97370;
-class NiColorA {
-  public:
-    float r, g, b, a;
-};
 class NiParticleInfo {
   public:
     NiPoint3 m_kVelocity;

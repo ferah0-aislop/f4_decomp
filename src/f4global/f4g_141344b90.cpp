@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);   // src: PC_PDB_2019 0x141b13f70
-};
 
 class BSLog
 {

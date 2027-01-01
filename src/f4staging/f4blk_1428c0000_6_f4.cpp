@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1428c6b10
 namespace f4m_1428c6b10 {
@@ -61,12 +62,6 @@ public:
 
 class NiCloningProcess;
 
-struct NiColorA
-{
-    float r, g, b, a;
-
-    NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
 class NiPSysModifier : public NiObject
 {

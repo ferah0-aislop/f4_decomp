@@ -1,41 +1,17 @@
 // src/f4staging/f4blk_140680000_f_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiColor.h"
 
 // @f4 0x14068fe40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14068fe40 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (NiColor: r, g, b)
-class NiColor
-{
-public:
-    NiColor(float fR = 0.0f, float fG = 0.0f, float fB = 0.0f) { r = fR; g = fG; b = fB; }
-    NiColor operator*(float fScalar) const
-    {
-        NiColor result = *this;
-        result.r *= fScalar;
-        result.g *= fScalar;
-        result.b *= fScalar;
-        return result;
-    }
-    NiColor operator+(const NiColor& c) const
-    {
-        NiColor result = *this;
-        result.r += c.r;
-        result.g += c.g;
-        result.b += c.b;
-        return result;
-    }
-
-    float r;
-    float g;
-    float b;
-};
 
 class TESNPC;
 

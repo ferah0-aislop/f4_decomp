@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include <cstdint>
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1401c7c10
 namespace f4m_1401c7c10 {
@@ -91,14 +92,6 @@ public:
     NiProperty* spProperties[2];                    // +0x130
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSLightingShaderMaterialBase
 {

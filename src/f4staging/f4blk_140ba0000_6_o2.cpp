@@ -7,6 +7,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "ContainerObject.h"
 
 // @f4 0x140ba6040
 namespace f4m_140ba6040 {
@@ -432,11 +433,6 @@ enum ForEachResult {
 
  // src: reasoned
 
-struct ContainerObject // src: PDB 1.10.155
-{
-    int i_count; // offset 0
-    TESForm* pObj; // offset 8
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(8)) BaseFormComponent
@@ -485,7 +481,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
         ForEachResult result = kContinue;
         if (apContObj != nullptr)
         {
-            unsigned int i_count = (unsigned int)apContObj->i_count;
+            unsigned int i_count = (unsigned int)apContObj->uiCount;
             BGSInventoryItem* ritem = this->ritem;
             ritem->pObject = apContObj->pObj;
             BGSInventoryItem_Stack* pPtr = ritem->spStackData.pPtr;
@@ -586,11 +582,6 @@ enum ForEachResult {
 
  // src: reasoned
 
-struct ContainerObject // src: PDB 1.10.155
-{
-    int i_count; // offset 0
-    TESForm* pObj; // offset 8
-};
 
 // src: PDB 1.10.155
 struct __declspec(align(8)) BaseFormComponent
@@ -639,7 +630,7 @@ struct lambda_6651f1b074625757a25a06ba8226ff6c
         ForEachResult result = kContinue;
         if (apContObj != nullptr)
         {
-            unsigned int i_count = (unsigned int)apContObj->i_count;
+            unsigned int i_count = (unsigned int)apContObj->uiCount;
             BGSInventoryItem* ritem = this->ritem;
             ritem->pObject = apContObj->pObj;
             BGSInventoryItem_Stack* pPtr = ritem->spStackData.pPtr;

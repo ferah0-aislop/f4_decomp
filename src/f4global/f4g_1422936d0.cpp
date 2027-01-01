@@ -1,5 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp:2812, TextField::GetFilters
 #include <stddef.h>
+#include "Scaleform_Render_FilterType.h"
+#include "Scaleform_StatBasicValues.h"
 
 #define SF_MATH_PI (double(3.14159265358979323846)) // src: Kernel/SF_Math.h:43
 #define SF_DEGTORAD(d) (double(d)*(SF_MATH_PI)/(double(180.0))) // src: Kernel/SF_Math.h:57
@@ -10,14 +12,6 @@ typedef unsigned char       UInt8;
 typedef unsigned short      UInt16;
 typedef unsigned int        UInt32;
 typedef unsigned __int64    UPInt;
-
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-};
 
 class MemoryHeap
 {
@@ -171,22 +165,6 @@ typedef Point<float> PointF;
 
 // src: Render/Render_Twips.h:25
 template<typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
-
-// src: Render/Render_FilterParams.h:38
-enum FilterType
-{
-    Filter_Blur             = 0,
-    Filter_Shadow           = 1,
-    Filter_Glow             = 2,
-    Filter_Bevel            = 3,
-    Filter_GradientGlow     = 4,
-    Filter_GradientBevel    = 5,
-    Filter_Blur_End         = Filter_GradientBevel,
-    Filter_ColorMatrix      = 8,
-    Filter_Convolution      = 9,
-    Filter_DisplacementMap  = 10,
-    Filter_CacheAsBitmap,
-};
 
 struct BlurFilterParams
 {

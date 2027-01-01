@@ -2,14 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141c946d0
 namespace f4m_141c946d0 {
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 template <class T> class BSTPointDefaultOps {};
 

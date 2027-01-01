@@ -1,15 +1,12 @@
 // src/f4staging/f4blk_142110000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "NiColorA.h"
 
 // @f4 0x14211bb10
 namespace f4m_14211bb10 {
-class NiColorA {
-public:
-    NiColorA(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
-    float r, g, b, a;
-};
 
 union PackedRGBA {
     struct {

@@ -13,6 +13,7 @@
 // and ascends.
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -25,6 +26,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -425,14 +427,6 @@ public:
 
 class CombatNavmeshSearch;
 
-// src: PC_PDB_2019 CombatPathingGoalPolicy  (game/ai/combat/combatpathingpolicies.h)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy() : pSearch(0) { }
-
-    CombatNavmeshSearch* pSearch;                       // +0x00
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyFindCover  (game/ai/combat/combatcoverutilities.h)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy

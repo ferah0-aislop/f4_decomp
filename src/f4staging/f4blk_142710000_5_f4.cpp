@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142715290
 namespace f4m_142715290 {
@@ -14,11 +15,6 @@ namespace f4m_142715290 {
 // (freeing it from the scrap heap when the last reference goes) and then the key string.
 
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 class BSScrapArrayAllocator
 {
@@ -123,11 +119,6 @@ struct BSTArrayBaseOwner : BSTArrayBase
     ~BSTArrayBaseOwner() { FUN_141b10fc0(this); }
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 class BSScrapArrayAllocator
 {
@@ -315,10 +306,6 @@ ReadableTypeTable::SaveTypeInfo::~SaveTypeInfo()
 
 // @f4 0x1427159f0
 namespace f4m_1427159f0 {
-class ScrapHeap {
-public:
-    void FUN_141b14580(void*);
-};
 extern void FUN_141b10fc0(BSTArrayBase*);
 
 template<class T> class BSScrapArray {
@@ -349,7 +336,7 @@ public:
     public:
         static void operator delete(void* object) {
             ScrapHeap** header = static_cast<ScrapHeap**>(object) - 1;
-            (*header)->FUN_141b14580(header);
+            (*header)->Deallocate(header);
         }
     };
 };

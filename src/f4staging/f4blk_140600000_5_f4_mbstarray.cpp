@@ -11,6 +11,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "Json_ValueType.h"
 
 // @f4 0x140605ad0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,7 +19,8 @@ namespace f4m_140605ad0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace Json {
-enum ValueType { nullValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
 // The 40-byte JsonCpp value.
 class Value {
   unsigned __int64 value;

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObjectNET.h"
+#include "NiColor.h"
 
 // @f4 0x142857480
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -16,12 +17,6 @@ namespace f4m_142857480 {
 
 // src: PC_PDB_2019 0x142857480
 
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiColorA : public NiColor {
 public:

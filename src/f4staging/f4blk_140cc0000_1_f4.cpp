@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140cc10d0
 namespace f4m_140cc10d0 {
@@ -226,10 +227,6 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
 
 // @f4 0x140cc14c0
 namespace f4m_140cc14c0 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -538,7 +535,6 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
 
 // @f4 0x140cc1720
 namespace f4m_140cc1720 {
-enum MEM_CONTEXT { kRadioContext = 47 };
 extern "C" __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 
 class AutoMemContext {
@@ -659,7 +655,6 @@ void UnregisterRadioReceiver(TESObjectREFR& receiverRef) {
 
 // @f4 0x140cc1b90
 namespace f4m_140cc1b90 {
-enum MEM_CONTEXT { kRadioContext = 47 };
 extern "C" __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 
 class AutoMemContext {

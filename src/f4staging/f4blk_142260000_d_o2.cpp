@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_PlayState.h"
 
 // @f4 0x14226d1a0
 namespace f4m_14226d1a0 {
@@ -779,11 +780,8 @@ namespace Scaleform { namespace GFx {
         virtual AvmSpriteBase* ToAvmSpriteBase();
     };
 
-    enum PlayState
-    {
-        State_Playing,
-        State_Stopped
-    };
+    using ::Scaleform::GFx::PlayState;
+    using ::Scaleform::GFx::State_Playing;
 
     // src: PC_PDB_2019 (Scaleform::GFx::DisplayObjectBase, reduced)
     class DisplayObjectBase

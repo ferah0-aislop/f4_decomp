@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -171,7 +172,6 @@ public:
   static bool CalculateAnticipatedMeleeAttackResult(Actor *apAttacker, Actor *apTarget) throw();
   static bool IsTargetWithinStrikeAngle(Actor *apAttacker, TESObjectREFR *apTarget, BGSAttackData *apAttackData, float afAngleMult, float *afDelta, bool abStriking) throw();
 };
-enum STAGGER_MAGNITUDE {};
 class CombatFormulas {
 public:
   static STAGGER_MAGNITUDE CalcAttackStagger(ActorValueOwner *apAttacker, ActorValueOwner *apTarget, const BGSObjectInstance &arItem) throw();

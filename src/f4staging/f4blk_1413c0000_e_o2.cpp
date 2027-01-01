@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413ce130
 namespace f4m_1413ce130 {
@@ -21,20 +22,8 @@ class TESObjectREFR;
 
 namespace GameScript {
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 }  // namespace GameScript
 
@@ -394,20 +383,8 @@ class TESObjectREFR;
 
 namespace GameScript {
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 }  // namespace GameScript
 

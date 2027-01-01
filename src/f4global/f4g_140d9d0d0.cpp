@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // A filler virtual named by its slot number: the slots the function does not use, so the called slots sit at the game's positions.
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -224,10 +225,6 @@ public:
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_TORSO = 0
-    };
 }
 
 // src: PDB 1.10.155 (the body part data record: the explosion special debris scale at its offset)

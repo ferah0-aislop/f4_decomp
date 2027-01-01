@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140d7c920 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -145,12 +146,6 @@ template <class T0> class SettingT;
 class IMovementState;
 class MovementHandlerOutputDataSmallDelta;
 class MovementTweenerOutputData;
-
-// src: PDB 1.10.155 (enumerator, with its value)
-enum MEM_CONTEXT
-{
-    MC_NM_MOVEMENT = 0x4c
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

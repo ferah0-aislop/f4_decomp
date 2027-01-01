@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141370000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include <typeinfo>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1413726e0
 namespace f4m_1413726e0 {
@@ -642,15 +644,6 @@ private:
     T* pointer;
 };
 
-// src: PC_PDB_2019, scrap allocator used by the arena.
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase() throw(); // Q14: The constructor acquires the thread scrap allocator.
-    ~BSTObjectArenaScrapAllocBase() throw(); // Q14: Scrap allocator teardown.
-
-protected:
-    ScrapHeap* scrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int size) const;

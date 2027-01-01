@@ -10,6 +10,8 @@
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -110,11 +112,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
 };
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList,
@@ -176,11 +173,6 @@ public:
     virtual void UnknownVirtual0();   // slots are not used here
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-};
 
 class BGSPerkRankArray : public BaseFormComponent
 {

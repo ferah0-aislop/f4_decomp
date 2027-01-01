@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "NiColorA.h"
 
 // @f4 0x141d089b0
 namespace f4m_141d089b0 {
@@ -133,13 +134,6 @@ void FUN_141d08ae0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141d08be0
 namespace f4m_141d08be0 {
-// NiColorA
-struct NiColorA {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-};
 class ScrapHeap;
 
 // BSTArray<NiColorA, BSScrapArrayAllocator>

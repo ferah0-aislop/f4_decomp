@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiColor.h"
 
 // @f4 0x1404b23c0
 namespace f4m_1404b23c0 {
@@ -142,11 +143,6 @@ public:
     unsigned char cFormType;       // 1a
 };
 
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r, g, b;
-};
 
 class BGSImpactDataSet;
 

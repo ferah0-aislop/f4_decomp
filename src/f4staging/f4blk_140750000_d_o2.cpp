@@ -17,6 +17,7 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "CFilter.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -334,14 +335,6 @@ template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 
 
-// src: Reasoned name for the packed collision filter.
-class CFilter {
-public:
-    uint32_t GetLayer() const { return filterInfo & 0x7f; }
-
-private:
-    uint32_t filterInfo;
-};
 
 // src: PC_PDB_2019 0x141d7f370
 class bhkNPCollisionObject {
@@ -593,13 +586,6 @@ namespace f4m_14075d910 {
 // src: PC_PDB_2019 0x14075d910
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class CFilter
-{
-public:
-    CFilter() {}
-    unsigned int uiFilter;
-    unsigned int GetLayer() const { return uiFilter & 0x7f; }
-};
 
 class BGSCollisionLayer
 {

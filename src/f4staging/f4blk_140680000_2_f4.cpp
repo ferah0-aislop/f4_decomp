@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x140682290
 namespace f4m_140682290 {
@@ -46,12 +47,6 @@ public:
     void UpdateDynamicPositionsEyeData(NiPoint3* positions, float* eyeData, bool updateBounds);
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* buffer);
-};
 
 extern "C" char DAT_1438cc980[];
 extern "C" unsigned int DAT_1438cce00;

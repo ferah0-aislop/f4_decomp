@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424d8740
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,10 +48,6 @@ struct BSNavmeshTriangle {
     uint32_t coverFlags;
 };
 
-// src: reasoned (a navmesh vertex is its position)
-struct BSNavmeshVertex {
-    NiPoint3 location;
-};
 
 // src: reasoned (only the fields this function reads: the vertex and triangle arrays)
 class NavMesh {
@@ -100,9 +97,9 @@ void DynamicNavmesh::PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BST
         bool excluded = (triangle.flags & 0x20) != 0;  // src: reasoned (flag bit 5 skips the triangle)
         if (excluded)
             continue;
-        const NiPoint3& a = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[0]].location;
-        const NiPoint3& b = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[1]].location;
-        const NiPoint3& c = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[2]].location;
+        const NiPoint3& a = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[0]].Location;
+        const NiPoint3& b = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[1]].Location;
+        const NiPoint3& c = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[2]].Location;
         BSNavmeshMath::CalculateTriangleNormalAndArea(a, b, c, normal);
 
         bool found = false;

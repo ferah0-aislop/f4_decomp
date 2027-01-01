@@ -1,11 +1,12 @@
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer_NiTexture.h"
+#include "NiColorA.h"
 
 class TESWaterForm;
 class NiTexture;
 class BSWaterShaderMaterial;
-struct NiColorA;
 
 // Callers test the low 32 bits of the result before requesting the name.
 extern int FUN_14048a740(TESWaterForm *self, unsigned int auiWhich);
@@ -68,10 +69,6 @@ extern NiPointer<NiTexture> DAT_146541ff8;
 extern float DAT_146721b9c;
 static const float degreesToRadians = 0.017453292519943295f;
 
-struct NiColorA {
-  float r, g, b, a;
-  NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-};
 class TESWaterForm {
 public:
   char baseAndUpdateFlags[0x34];

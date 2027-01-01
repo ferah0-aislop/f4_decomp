@@ -2,8 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14112a770
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -25,22 +27,6 @@ class CombatTargetLocationSearch;
 template <class T0> class BSScrapArray;
 template <class T0, int I1> class BSTSmallArray;
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle)
-        : pNavMesh(aTriHandle.pNavMesh), usTriangle(aTriHandle.usTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle)
-        : pNavMesh(apNavMesh), usTriangle(ausTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle();
-
-    BSNavmesh* pNavMesh;            // 0x00
-    unsigned short usTriangle;      // 0x08
-    uint8_t unk0a[6];
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {
@@ -316,22 +302,6 @@ class CombatTargetLocationSearch;
 template <class T0> class BSScrapArray;
 template <class T0, int I1> class BSTSmallArray;
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle)
-        : pNavMesh(aTriHandle.pNavMesh), usTriangle(aTriHandle.usTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle)
-        : pNavMesh(apNavMesh), usTriangle(ausTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle();
-
-    BSNavmesh* pNavMesh;            // 0x00
-    unsigned short usTriangle;      // 0x08
-    uint8_t unk0a[6];
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {
@@ -589,22 +559,6 @@ class CombatTargetLocationSearch;
 template <class T0> class BSScrapArray;
 template <class T0, int I1> class BSTSmallArray;
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle)
-        : pNavMesh(aTriHandle.pNavMesh), usTriangle(aTriHandle.usTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle)
-        : pNavMesh(apNavMesh), usTriangle(ausTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle();
-
-    BSNavmesh* pNavMesh;            // 0x00
-    unsigned short usTriangle;      // 0x08
-    uint8_t unk0a[6];
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {
@@ -863,22 +817,6 @@ class CombatTargetLocationSearch;
 template <class T0> class BSScrapArray;
 template <class T0, int I1> class BSTSmallArray;
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle)
-        : pNavMesh(aTriHandle.pNavMesh), usTriangle(aTriHandle.usTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle)
-        : pNavMesh(apNavMesh), usTriangle(ausTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle();
-
-    BSNavmesh* pNavMesh;            // 0x00
-    unsigned short usTriangle;      // 0x08
-    uint8_t unk0a[6];
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {

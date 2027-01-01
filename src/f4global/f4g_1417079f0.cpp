@@ -1,5 +1,6 @@
 // LoadClipsHelper: builds the animation name to filename map from the character string data, then walks the
 // behaviour graph and loads a binding for every clip generator whose animation is not already indexed.
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "hkPlanarPrelude.h"
@@ -7,13 +8,9 @@
 #include "havok_base.h"
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
-class ScrapHeap
-{
-public:
-	void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-	void Deallocate(void* apMemory);
-};
 
 namespace BSCRC32
 {
@@ -487,13 +484,6 @@ public:
 	void* unknown028;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-
-	void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "CFilter.h"
 
 // @f4 0x140fd1da0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -22,12 +23,6 @@ namespace BGSBodyPartDefs
     };
 }
 
-// src: PC_PDB_2019 (CFilter: the collision filter info, 4 bytes)
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 // src: Havok SDK (hknpBodyId)
 struct hknpBodyId

@@ -8,6 +8,8 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #endif
 #include "hkPlanarPrelude.h"
+#include "StreamContactSolver_FrictionType.h"
+#include "StreamContactSolver_ModifierType.h"
 
 extern const int DAT_142dc0c58[];
 
@@ -98,25 +100,6 @@ class hknpSolverVelocity;
 // src: PC_PDB_2019 0x1416c9560
 namespace StreamContactSolver
 {
-	enum FrictionType
-	{
-		JH_NO_FRICTION = 0,
-		JH_FRICTION_3D = 3,
-		JH_FRICTION_3D_ITER = 4,
-		JH_NUM_FRICTION_TYPES = 5
-	};
-
-	enum ModifierType
-	{
-		MODIFIER_NONE = 0x0,
-		MODIFIER_MASSCHANGER = 0x1,
-		MODIFIER_SURFACEVEL = 0x2,
-		MODIFIER_FUNC_BEGIN = 0x4,
-		MODIFIER_FUNC_POSTSOLVE = 0x4,
-		MODIFIER_FUNC_CLIPPED = 0x8,
-		MODIFIER_FUNC_TOI = 0x10,
-		MODIFIER_MFOLD_DATA = 0x1c
-	};
 
 	struct Jac3dFriction
 	{

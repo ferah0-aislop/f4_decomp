@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "ScrapHeap.h"
 
 typedef unsigned __int64 VMHandle;
 enum BSEventNotifyControl { kContinue, kStop };
@@ -15,10 +16,6 @@ public:
 };
 class BSFixedString;
 class GameVM;
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t size, uint64_t alignment);
-};
 struct HolotapePlayEvent;
 struct TESEquipEvent;
 struct TESContainerChangedEvent;

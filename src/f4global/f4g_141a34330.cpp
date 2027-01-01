@@ -37,6 +37,9 @@
 // Every field below is at its PDB offset; the checks at the end generate no code.
 
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksBytecodeEndianness.h"
+#include "hkbInternal_HksBytecodeSharingMode.h"
+#include "hkbInternal_HksError.h"
 
 namespace hkbInternal {
     struct HksCompilerSettings;
@@ -147,13 +150,10 @@ namespace hkbInternal {
     struct lua_State;
 }
 namespace hkbInternal {
-    enum HksBytecodeEndianness {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksBytecodeSharingMode {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksError {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal { namespace hks {
     // Havok/script/vm/virtualmachine/serialization/serializer.h:20  (size 0x48)

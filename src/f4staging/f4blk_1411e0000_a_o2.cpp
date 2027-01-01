@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411ea020
 namespace f4m_1411ea020 {
@@ -235,10 +236,6 @@ char* FUN_1411ea280(char* object)
 namespace f4m_1411ea2b0 {
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;

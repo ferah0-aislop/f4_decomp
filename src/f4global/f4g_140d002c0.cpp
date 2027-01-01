@@ -10,6 +10,7 @@
 #include "TESFile.h"
 #include "TESWorldSpace.h"
 #include "BGSSaveGameBuffer.h"
+#include "ScrapHeap.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -99,11 +100,6 @@ struct FORM_ENUM_STRING {
     unsigned int uiFormCode;
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 struct BSTScatterTableSentinel;
 extern BSTScatterTableSentinel DAT_14378a010;

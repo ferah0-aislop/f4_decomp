@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <algorithm>
 #include "BSTArray.h"
+#include "NiColorA.h"
 
 // @f4 0x14211a5d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -88,14 +89,6 @@ private:
     unsigned short sMaxLen;
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct DebugTextData
 {

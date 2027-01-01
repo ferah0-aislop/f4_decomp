@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140803b40
 namespace f4m_140803b40 {
@@ -72,11 +73,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 struct SubgraphHandle
 {
     uint64_t uiHandle;
-};
-
-// src: PC_PDB_2019 (IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
 };
 
 // The sub-behaviour "loaded" query (anonymous namespace in the original).

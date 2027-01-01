@@ -7,6 +7,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1410afa50
 namespace f4m_1410afa50 {
@@ -99,29 +101,11 @@ public:
 
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    const char* cModel;             // 0x08 a BSFixedString in the game
-    void* pTexturesA;               // 0x10
-    void* pMaterialsA;              // 0x18
-    uint32_t* pAddonsA;             // 0x20
-    uint8_t uiNumTextures;          // 0x28
-    uint8_t uiNumTexturesSRGB;      // 0x29
-    uint8_t uiNumAddons;            // 0x2A
-    uint8_t NumMaterials;           // 0x2B
-    uint8_t cFlags;                 // 0x2C
-};
 
 class BGSPreloadable : public BaseFormComponent
 {
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    void* pData;  // 0x08 DestructibleObjectData*
-};
 
 class BGSProjectile : public TESBoundObject, public TESFullName, public TESModel, public BGSPreloadable,
                       public BGSDestructibleObjectForm

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b7020
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,10 +40,6 @@ struct BSNavmeshTriangle
     char pad0C[12];
 };
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

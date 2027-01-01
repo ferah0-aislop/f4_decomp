@@ -2,6 +2,7 @@
 #include "Setting.h"
 #include <string>
 #include <stdio.h>
+#include "MEM_CONTEXT.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -20,9 +21,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

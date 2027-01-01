@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "NiPoint3A.h"
 #include "Workshop_ContextData.h"
 #include "Workshop_PlacementItemData.h"
@@ -16,6 +17,8 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "TESObjectCELL.h"
+#include "CFilter.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class NiAVObject;
 class hknpBSWorld;
@@ -24,7 +27,6 @@ struct hknpBodyId;
 // Collision object and transform declarations used by Workshop::CastSelection.
 #include "NiTransform.h"
 
-class CFilter;
 class bhkNPCollisionObject
 {
 public:
@@ -789,11 +791,6 @@ static_assert(offsetof(ForwardRayCollectorState, world) == 0x90, "collector worl
 class TESObjectREFR;
 
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
@@ -1008,12 +1005,6 @@ extern const TESObjectREFR* DAT_145aa4388;
 
 
 
-class CFilter
-{
-public:
-    CFilter() : flags(0) {}
-    unsigned int flags;
-};
 
 
 
@@ -1659,7 +1650,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         hkVector4f castEnd;
                         castEnd.setAdd(castStart, arCastVector);
                         hknpShapeCastQuery query(*shape, castStart, castEnd);
-                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().flags;
+                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().uiFilter;
                         // Read default world query filter under read access lock.
                         const void* queryFilter;
                         {

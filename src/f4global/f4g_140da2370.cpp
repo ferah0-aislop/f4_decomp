@@ -1,15 +1,12 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "AIProcess.h"
 #include "hkPlanarPrelude.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 class TESWaterForm : public TESForm {};
-class CFilter {
-public:
-  unsigned uiFilter;
-  CFilter(unsigned filter = 0) : uiFilter(filter) {}
-};
 class bhkNPCollisionObject {
 public:
   CFilter GetCollisionFilterInfo() const;

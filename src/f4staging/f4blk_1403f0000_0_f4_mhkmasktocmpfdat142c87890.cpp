@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1403f0000_0_f4_mhkmasktocmpfdat142c87890.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142c87890
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142c87890[16 * 4]; }
 
 // @f4 0x1403f05d0
@@ -114,10 +116,6 @@ public:
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>

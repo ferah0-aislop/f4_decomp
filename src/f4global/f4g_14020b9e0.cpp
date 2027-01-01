@@ -10,6 +10,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "BGSLocation.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 extern const float DAT_142c66a48;
 extern const float DAT_142c66a4c;
 extern const float DAT_142c66a5c;
@@ -114,7 +115,6 @@ struct BSTHashMap_unsigned_int_BSTSet_PowerUtils__GridConnection_BSTScatterTable
 struct BSTHashMap_unsigned_int_NiPointer_BSNavmeshReferenceObstacleArray__BSTDefaultScatterTable_;
 struct BSTHashMap_unsigned_int_ObstacleTaskData___BSTDefaultScatterTable_;
 struct BSTLocklessQueue__ObjMultiProdCons_BGSDecalManager__PendingSkinnedDecal_128_0_;
-struct BSTObjectArenaScrapAllocBase;
 struct BSTScatterTableEntry_BSTSmartPointer_BGSWaterCollisionManager__BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount__BSTSmartPointer_BGSWaterCollisionManager__BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount__BSTSetKeyValuePolicy_;
 struct BSTScatterTableEntry_bhkCharProxyController___unsigned_int_BSTScatterTableDefaultKVStorage_;
 struct BSTScatterTableEntry_bhkCharRigidBodyController___unsigned_int_BSTScatterTableDefaultKVStorage_;
@@ -611,9 +611,6 @@ struct BSTHashMap_unsigned_int_ObstacleTaskData___BSTDefaultScatterTable_ {
     BSTScatterTableEntry_unsigned_int_ObstacleTaskData___BSTScatterTableDefaultKVStorage_ *pTerminator;
     uint8_t pad_20[8];
     BSTScatterTableEntry_unsigned_int_ObstacleTaskData___BSTScatterTableDefaultKVStorage_ *pTable;
-};
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap *pScrapHeap;
 };
 static_assert(sizeof(BSTObjectArenaScrapAllocBase) == 8, "size of BSTObjectArenaScrapAllocBase");
 struct BSTSet_BSTSmartPointer_BGSWaterCollisionManager__BGSWaterUpdateI_BSTSmartPointerIntrusiveRefCount__BSTScatterTableDefaultHashPolicy_ {

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSScript_ErrorLogger_Severity.h"
 
 // @f4 0x141403b10
 namespace f4m_141403b10 {
@@ -35,13 +36,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {

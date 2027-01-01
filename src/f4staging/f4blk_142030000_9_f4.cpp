@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x1420392e0
 namespace f4m_1420392e0 {
@@ -1195,17 +1196,8 @@ protected:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::StatHeap_Start;
 class Stat
 {
 public:

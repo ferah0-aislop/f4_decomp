@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <DirectXMath.h>
 #include <math.h>
+#include "NiColorA.h"
 
 // @f4 0x142887ca0
 namespace f4m_142887ca0 {
@@ -249,24 +250,6 @@ static void SetAlphaBlendMode(uint32_t aeMode)
     }
 }
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-
-    NiColorA operator*(float afScalar) const
-    {
-        NiColorA result = *this;
-        result.r *= afScalar;
-        result.g *= afScalar;
-        result.b *= afScalar;
-        result.a *= afScalar;
-        return result;
-    }
-};
 
 // Converts an sRGB/gamma color to linear space, preserving alpha.
 static NiColorA LinearizeColor(const NiColorA& arColor)

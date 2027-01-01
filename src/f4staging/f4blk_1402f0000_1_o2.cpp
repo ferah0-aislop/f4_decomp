@@ -19,6 +19,8 @@
 #include "TESDescription.h"
 #include "ExtraDataList.h"
 #include "BSExtraData.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1402f1160
 namespace f4m_1402f1160 {
@@ -74,11 +76,6 @@ public:
     uint64_t unk08, unk10, unk18;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 
 // The first part of the class: up to the components this function returns.
@@ -1270,17 +1267,6 @@ namespace BSResource {
 
 class BGSMaterialSwap;
 
-// src: reasoned from the model child resource and material swap members
-class TESModel : public BaseFormComponent {
-    BSFixedString modelName;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    unsigned int* addons;
-    unsigned char textureCount;
-    unsigned char materialCount;
-    unsigned char addonCount;
-    unsigned char flags;
-};
 
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* materialSwap;

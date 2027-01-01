@@ -1,3 +1,4 @@
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
@@ -6,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "MEM_CONTEXT.h"
+#include "CFilter.h"
 
 // bhkCollisionQuery::Process: runs the queued physics query batches (ray casts, shape casts and
 // closest-point queries) against the Havok world, under the query buffer write lock and a
@@ -21,12 +24,6 @@
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;   // the thread-local memory context
 extern const uint32_t DAT_142e3ec9c;
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
-enum MEM_CONTEXT
-{
-    MC_COLLISION_QUERY = 0x33
-};
 
 // src: Havok 2014.1.0 SDK, the memory-context guard (Enter stores the new
 // context and keeps the old one, Leave restores it)
@@ -74,11 +71,6 @@ private:
     int m_initialCapacity;
 };
 
-class CFilter {
-public:
-    CFilter(uint32_t value = 0) : uiFilter(value) {}
-    uint32_t uiFilter;
-};
 
 class hknpCollisionFilter : public hkReferencedObject {
 public:

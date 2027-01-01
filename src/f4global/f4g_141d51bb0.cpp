@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "DirectX_TEX_DIMENSION.h"
 
 extern char DAT_1438cc980[];          // the memory manager's storage
 extern unsigned int DAT_1438cce00;    // its initialisation fence
@@ -127,13 +128,6 @@ namespace DirectX
         unsigned __int64 rowPitch;
         unsigned __int64 slicePitch;
         unsigned char* pixels;
-    };
-
-    enum TEX_DIMENSION
-    {
-        TEX_DIMENSION_TEXTURE1D = 2,
-        TEX_DIMENSION_TEXTURE2D = 3,
-        TEX_DIMENSION_TEXTURE3D = 4,
     };
 
     struct TexMetadata

@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x14068e000
 namespace f4m_14068e000 {
@@ -406,7 +407,8 @@ public:
 };
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kHead = 1 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::kHead;
 }
 
 namespace ActorUtils {

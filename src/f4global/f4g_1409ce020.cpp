@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BGSInventoryItem.h"
-enum IO_TASK_PRIORITY { Immediate = 0 };
+#include "IO_TASK_PRIORITY.h"
 struct EngineAllocated {
     static void *operator new(size_t size) throw() {
         return MemoryManager::Instance().Allocate(size, 0, false);

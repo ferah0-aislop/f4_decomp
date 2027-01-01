@@ -10,6 +10,7 @@
 #include "ScriptLocals.h"
 #include "BSFixedString.h"
 #include "NiNode.h"
+#include "NiColor.h"
 
 // @f4 0x14052e0f0
 namespace f4m_14052e0f0 {
@@ -680,12 +681,6 @@ class BSTextureSet;
 class TESObjectREFR;
 class Script;
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 
 NiNode* FUN_141b98920(NiNode* apObject, unsigned int auiFlags);   // NiNode::NiNode

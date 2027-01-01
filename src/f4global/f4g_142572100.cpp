@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <map>
 #include <windows.h>
+#include "BSPlatform_EnvironmentType.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -69,8 +70,6 @@ class BSTerminatedCallback
 public:
     virtual ~BSTerminatedCallback();
 };
-
-enum EnvironmentType { ENV_UNKNOWN };
 
 class BSBNetEnvironment
 {

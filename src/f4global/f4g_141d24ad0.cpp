@@ -27,6 +27,7 @@
 #include "NiAVObject.h"
 #include "NiBound.h"
 #include "BSGeometry.h"
+#include "NiColorA.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -46,11 +47,6 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiColorA
-{
-  public:
-    float r, g, b, a;
-};
 template <class T, class Owner> class NiTFlags
 {
   public:

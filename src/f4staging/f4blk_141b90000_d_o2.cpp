@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b90000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b9d0a0
 namespace f4m_141b9d0a0 {
@@ -1215,15 +1217,6 @@ float RowLookup::FUN_141b9dbc0(unsigned int a_slot, unsigned int a_sub, unsigned
 
 // @f4 0x141b9dc40
 namespace f4m_141b9dc40 {
-// src: symbol ??0BSTObjectArenaScrapAllocBase@@QEAA@XZ: grabs the calling thread's scrap heap.
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;  // +0x00
-};
 
 struct QueueChunk;
 

@@ -5,6 +5,7 @@
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "ContainerObject.h"
 
 // @f4 0x14014e010
 namespace f4m_14014e010 {
@@ -478,11 +479,6 @@ extern "C" void FUN_14007e940(void* extra);                                // Co
 extern "C" void FUN_141b0f450(void* cbuffer, void* fence);                  // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern "C" void FUN_141b0f2e0(void* cbuffer, void* object, int zero);       // MemoryManager::Deallocate  // src: PDB 1.10.155
 
-struct ContainerObject {       // src: PDB 1.10.155
-    void* vtable;
-    void* pObj;                 // 0x8
-    void* pItemExtra;           // 0x10
-};
 
 // Saves the thread-local allocation tag when constructed.
 struct AllocationTagScope {

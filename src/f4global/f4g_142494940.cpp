@@ -5,11 +5,8 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-};
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
   static T *GetPtr(BSScrapArray &array, unsigned i) { return &array[i]; }

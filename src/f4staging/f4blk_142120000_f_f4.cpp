@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_GFx_StatMovieData.h"
+#include "Scaleform_Render_ImageStorage.h"
+#include "Scaleform_Render_ImageTarget.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x14212f2c0
 namespace f4m_14212f2c0 {
@@ -258,35 +263,11 @@ enum TagType
 };
 }}
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -530,27 +511,17 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform { namespace Render {
-enum ImageTarget
-{
-    ImageTarget_Any       = 0,
-    ImageTarget_X360      = 0x2000,
-    ImageTarget_PS3       = 0x3000,
-    ImageTarget_Wii       = 0x4000,
-    ImageTarget_3DS       = 0x5000,
-    ImageTarget_PSVita    = 0x6000,
-    ImageTarget_WiiU      = 0x7000,
-    ImageTarget_Adreno    = 0x8000,
-    ImageTarget_DX11      = 0x9000,
-    ImageTarget_Orbis     = 0xA000,
-    ImageTarget_Mask      = 0xF000
-};
-enum ImageStorage
-{
-    ImageStorage_Linear   = 0,
-    ImageStorage_Swizzle  = 0x10000,
-    ImageStorage_Tile     = 0x20000,
-    ImageStorage_Mask     = 0x30000
-};
+using ::Scaleform::Render::ImageTarget;
+using ::Scaleform::Render::ImageTarget_X360;
+using ::Scaleform::Render::ImageTarget_PS3;
+using ::Scaleform::Render::ImageTarget_Wii;
+using ::Scaleform::Render::ImageTarget_3DS;
+using ::Scaleform::Render::ImageTarget_PSVita;
+using ::Scaleform::Render::ImageTarget_WiiU;
+using ::Scaleform::Render::ImageTarget_Orbis;
+using ::Scaleform::Render::ImageStorage;
+using ::Scaleform::Render::ImageStorage_Swizzle;
+using ::Scaleform::Render::ImageStorage_Tile;
 enum ImageFormat
 {
     Image_None          = 0,
@@ -716,66 +687,8 @@ class ResourceReport
 };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieData;
+using ::Scaleform::GFx::StatMD_Other_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class   LogState;
@@ -1338,35 +1251,11 @@ struct AtomicOpsRawBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -1609,27 +1498,17 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform { namespace Render {
-enum ImageTarget
-{
-    ImageTarget_Any       = 0,
-    ImageTarget_X360      = 0x2000,
-    ImageTarget_PS3       = 0x3000,
-    ImageTarget_Wii       = 0x4000,
-    ImageTarget_3DS       = 0x5000,
-    ImageTarget_PSVita    = 0x6000,
-    ImageTarget_WiiU      = 0x7000,
-    ImageTarget_Adreno    = 0x8000,
-    ImageTarget_DX11      = 0x9000,
-    ImageTarget_Orbis     = 0xA000,
-    ImageTarget_Mask      = 0xF000
-};
-enum ImageStorage
-{
-    ImageStorage_Linear   = 0,
-    ImageStorage_Swizzle  = 0x10000,
-    ImageStorage_Tile     = 0x20000,
-    ImageStorage_Mask     = 0x30000
-};
+using ::Scaleform::Render::ImageTarget;
+using ::Scaleform::Render::ImageTarget_X360;
+using ::Scaleform::Render::ImageTarget_PS3;
+using ::Scaleform::Render::ImageTarget_Wii;
+using ::Scaleform::Render::ImageTarget_3DS;
+using ::Scaleform::Render::ImageTarget_PSVita;
+using ::Scaleform::Render::ImageTarget_WiiU;
+using ::Scaleform::Render::ImageTarget_Orbis;
+using ::Scaleform::Render::ImageStorage;
+using ::Scaleform::Render::ImageStorage_Swizzle;
+using ::Scaleform::Render::ImageStorage_Tile;
 enum ImageFormat
 {
     Image_None          = 0,
@@ -1804,66 +1683,8 @@ class ResourceReport
 };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieData;
+using ::Scaleform::GFx::StatMD_Other_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class   LogState;

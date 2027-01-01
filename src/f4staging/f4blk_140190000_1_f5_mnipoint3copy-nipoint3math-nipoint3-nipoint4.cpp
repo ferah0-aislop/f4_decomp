@@ -10,6 +10,7 @@
 #include "NiPoint2.h"
 #include "NiMatrix3.h"
 #include "BSTSingletonSDM.h"
+#include "NiColorA.h"
 
 // @f4 0x140191e10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -36,10 +37,6 @@ struct COORD_DATA {
     bool bTriright, bTriupper;
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 static inline void MakeZero(NiMatrix3 &rot)
 {

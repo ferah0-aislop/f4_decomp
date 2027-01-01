@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c52070
 namespace f4m_140c52070 {
@@ -451,7 +452,7 @@ void FUN_140c526a0(ActorMagicCaster* self)
 // @f4 0x140c52780
 namespace f4m_140c52780 {
 class MagicItem;class NiNode;class TESRace;class bhkWorld;class BGSArtObject;class WeaponEnchantmentController;class BGSArtObjectCloneTask;class BSLight;
-namespace MagicSystem{enum CannotCastReason{UnknownReason};enum CastingSource{SourceUnknown=-1};}
+namespace MagicSystem{enum CannotCastReason{UnknownReason};using ::MagicSystem::CastingSource;}
 enum DEFAULT_OBJECT{NoDefaultObject=394};
 namespace SourceActionMap{bool DoAction(TESObjectREFR*,DEFAULT_OBJECT);}
 extern DEFAULT_OBJECT DAT_143786488[][4];

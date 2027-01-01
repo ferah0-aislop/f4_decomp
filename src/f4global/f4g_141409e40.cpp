@@ -11,6 +11,7 @@
 #include <new>
 #include <stdlib.h>
 #include <xmmintrin.h>
+#include "GameScript_RefrOrInventoryObj.h"
 
 typedef BSScript::IVirtualMachine VirtualMachine;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
@@ -53,12 +54,6 @@ static __forceinline ReferenceMethods *Methods(TESObjectREFR *reference) {
   return *reinterpret_cast<ReferenceMethods **>(reference);
 }
 namespace GameScript {
-class RefrOrInventoryObj {
-public:
-  TESObjectREFR *pRef;
-  TESObjectREFR *pContainer;
-  unsigned short usUniqueID;
-};
 } // namespace GameScript
 using GameScript::RefrOrInventoryObj;
 extern BSScript::Variable DAT_145a69250;

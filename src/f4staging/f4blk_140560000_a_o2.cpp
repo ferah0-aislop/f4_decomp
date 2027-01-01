@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "TESCondition.h"
 
 // @f4 0x14056a030
 namespace f4m_14056a030 {
@@ -638,10 +639,6 @@ struct TESQuest;
 struct BGSLocation;
 struct BGSKeyword;
 
-// TESCondition  // src: PDB 1.10.155
-struct TESCondition {
-    void* head; // +0x00
-};
 
 // Callee declarations
 extern "C" BSFixedString* FUN_141b41d40(BSFixedString* a_string, const char* a_init); // BSFixedString::BSFixedString  src: PDB 1.10.155

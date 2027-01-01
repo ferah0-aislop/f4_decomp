@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142117910
 namespace f4m_142117910 {
@@ -144,11 +145,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

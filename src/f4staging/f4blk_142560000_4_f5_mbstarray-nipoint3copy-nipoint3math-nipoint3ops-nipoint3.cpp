@@ -14,6 +14,7 @@
 #include <math.h>
 #include <new>
 #include <string.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1425648e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,11 +43,6 @@ struct BSIntrusiveRefCounted
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 BSNavmeshVertex, a containing structure, not a Point3 base.
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 actual primary base and virtual destructor.
 // Existing-object prefix only; never constructed, copied, destroyed or claimed520B.

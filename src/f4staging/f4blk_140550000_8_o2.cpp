@@ -7,6 +7,7 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "BGSEquipType.h"
 
 // @f4 0x140558030
 namespace f4m_140558030 {
@@ -476,14 +477,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void FUN_1401600f0(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 
 class TESFullName
@@ -680,10 +673,6 @@ public:
     TESBoundObject* pMenuDisplayObject;
 };
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    BGSEquipSlot* pEquipSlot;
-};
 
 
 class TESShout : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSEquipType, public TESDescription {

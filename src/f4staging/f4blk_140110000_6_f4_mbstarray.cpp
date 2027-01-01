@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <stdint.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140116c20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,7 +14,6 @@ namespace f4m_140116c20 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 enum TES_RETURN_CODE : int;
-enum MEM_CONTEXT : int { MC_GAME_MASTERFILE = 0x61 };
 
 class TESObjectCELL;
 class TESWorldSpace;

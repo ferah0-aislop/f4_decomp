@@ -4,6 +4,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "GFxValueType.h"
 
 // @f4 0x140bf18c0
 namespace f4m_140bf18c0 {
@@ -198,15 +199,6 @@ extern "C" void FUN_141b41e60(void* pStorage);
 extern "C" void FUN_14081d410(void* pHolder, const void* pName, float afValue);
 extern "C" void FUN_1420d05e0(void* pObjectInterface, void* pData, const char* pName, const void* pValue, bool bIsDisplayObject);
 extern "C" void FUN_1420b9c80(void* pObjectInterface, void* pValue, void* pData);
-
-enum GFxValueType : unsigned int
-{
-    kUndefined = 0,
-    kUInt = 4,
-    kDisplayObject = 10,
-    kManagedBit = 0x40,
-    kTypeMask = 0x8F,
-};
 
 struct GFxValue
 {

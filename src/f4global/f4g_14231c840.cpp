@@ -1,4 +1,10 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_GFx_FillType.h"
+#include "Scaleform_GFx_StatMovieData.h"
+#include "Scaleform_LogConstants.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x14231c840
 namespace Scaleform {
@@ -25,35 +31,6 @@ class AtomicInt : public AtomicValueBase<T>
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 template<class T>
@@ -183,21 +160,6 @@ public:
 };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
 }}
 namespace Scaleform {
 template<int SID = Stat_Default_Mem>
@@ -476,32 +438,10 @@ enum LogMessageType
     LogMessage_Report  = 0x50000,
     LogMessage_Mask    = 0xF0000
 };
-enum LogChannel
-{
-    LogChannel_General  = 0x1000,
-    LogChannel_Debug    = 0x2000,
-    LogChannel_Render   = 0x3000,
-    LogChannel_Script   = 0x4000,
-    LogChannel_Parse    = 0x5000,
-    LogChannel_Action   = 0x6000,
-    LogChannel_Memory   = 0x7000,
-    LogChannel_Performance  = 0x8000,
-    LogChannel_Mask     = 0xF000,
-};
 class LogMessageId
 {
 public:
     LogMessageId(int id = 0) ;
-};
-enum LogConstants
-{
-    Log_Message      = LogChannel_General | LogMessage_Text,
-    Log_Warning      = LogChannel_General | LogMessage_Warning,
-    Log_Error        = LogChannel_General | LogMessage_Error,
-    Log_DebugMessage = LogChannel_Debug | LogMessage_Text,
-    Log_DebugWarning = LogChannel_Debug | LogMessage_Warning,
-    Log_DebugError   = LogChannel_Debug | LogMessage_Error,
-    Log_DebugAssert  = LogChannel_Debug | LogMessage_Assert
 };
 class Log : public RefCountBase<Log, Stat_Default_Mem>
 {
@@ -676,19 +616,6 @@ enum TagType
 namespace Scaleform {
 namespace GFx {
 typedef Array<FillStyleType, StatMD_ShapeData_Mem> FillStyleArrayTemp;
-enum FillType
-{
-    Fill_Solid              = 0x00,
-    Fill_LinearGradient     = 0x10,
-    Fill_RadialGradient     = 0x12,
-    Fill_FocalPointGradient = 0x13,
-    Fill_TiledSmoothImage   = 0x40,
-    Fill_ClippedSmoothImage = 0x41,
-    Fill_TiledImage         = 0x42,
-    Fill_ClippedImage       = 0x43,
-    Fill_Gradient_TestBit   = 0x10,
-    Fill_Image_TestBit      = 0x40,
-};
 class ShapeDataBase : public ShapeDataInterface
 {
     friend class ShapeSwfReader;

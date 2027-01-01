@@ -11,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "TESModel.h"
 
 // @f4 0x1406901a0
 namespace f4m_1406901a0 {
@@ -21,18 +22,6 @@ struct ID;
 class BGSMaterialSwap;
 
 
-// src: RTTI and modding community
-class TESModel : public BaseFormComponent {
-public:
-    BSFixedString model;
-    BSResource::ID* textures;
-    BSResource::ID* materials;
-    BSResource::ID* addons;
-    uint16_t numTextures;
-    uint16_t numMaterials;
-    uint16_t numAddons;
-    uint8_t flags;
-};
 
 // src: RTTI and modding community
 class BGSModelMaterialSwap : public TESModel {

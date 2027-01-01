@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140240000_4_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
 #include <new>
 #include "TESForm.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140244150
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -189,13 +191,6 @@ class TESObjectREFR;
 class TESFile;
 
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

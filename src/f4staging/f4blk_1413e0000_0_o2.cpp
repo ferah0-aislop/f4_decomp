@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "ScriptType.h"
 
 // @f4 0x1413e04c0
 namespace f4m_1413e04c0 {
@@ -53,7 +54,6 @@ struct VirtualMachine {
   VMMethods *methods;
 };
 enum FormType { GenericForm = 0 };
-enum ScriptType { None = 0, Object = 1, Integer = 3, Boolean = 5 };
 
 template <FormType Form> inline TypeInfo formType(VirtualMachine *vm) {
   TypeInfo resolved;

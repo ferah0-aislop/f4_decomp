@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142410000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 
 // @f4 0x14241b370
@@ -240,7 +241,7 @@ class Value {
     Object *GetObject() const { return value.VS.VObj; }
 };
 namespace Abc {
-enum MultinameKind { Multiname_Unknown = 0 };
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 }
 class Multiname {
   public:

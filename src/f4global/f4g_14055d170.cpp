@@ -1,11 +1,8 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMem);
-};
 
 class Actor;
 class BGSArtObject;

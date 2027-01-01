@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1407fecd0
 namespace f4m_1407fecd0 {
@@ -116,7 +117,6 @@ public:
     LocalFixedString() { FUN_141b41ca0(this); }
     ~LocalFixedString() { FUN_141b41e60(this); }
 };
-enum IO_TASK_PRIORITY {};
 class QueuedFile {
 public:
     virtual ~QueuedFile();

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141c20000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLORA_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <float.h>
+#include "NiColorA.h"
 
 // @f4 0x141c2d170
 namespace f4m_141c2d170 {
@@ -126,22 +128,6 @@ protected:
     static bool Equal(NiAnimationKey const& key0, NiAnimationKey const& key1);
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-
-    bool operator==(const NiColorA& q) const
-    {
-        return r == q.r &&
-               g == q.g &&
-               b == q.b &&
-               a == q.a;
-    }
-};
 
 class NiColorKey : public NiAnimationKey
 {
@@ -244,17 +230,6 @@ public:
     float m_fTime;
 };
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern NiColorA DAT_145c0b840;
 

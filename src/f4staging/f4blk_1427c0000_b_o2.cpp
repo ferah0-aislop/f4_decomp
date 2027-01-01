@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x1427cb450
 namespace f4m_1427cb450 {
@@ -420,11 +421,6 @@ public:
     NiBinaryStream* output;
 };
 
-// class key unknown (no RTTI)
-class NiColorA {
-public:
-    uint8_t bytes[0x10];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -533,11 +529,6 @@ public:
     NiBinaryStream* output;
 };
 
-// class key unknown (no RTTI)
-class NiColorA {
-public:
-    uint8_t bytes[0x10];
-};
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -608,14 +599,6 @@ struct NiStream
     NiBinaryWriter* writer;  // 0x3a0
 };
 
-// Four-float colour.
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Writes the colour's 16 bytes to the stream.
 void FUN_1427cbc60(NiStream& stream, const NiColorA& color)

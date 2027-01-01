@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b5180
 namespace f4m_1424b5180 {
@@ -149,10 +150,6 @@ public:
     float y;
 };
 
-struct BSNavmeshVertex
-{
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle
 {
@@ -208,8 +205,8 @@ bool BSNavmesh::DoesSegmentCrossEdge(unsigned short aiTriangle, int aiEdge,
     const BSNavmeshEdge edge = GetEdge(aiTriangle, aiEdge);
     const BSNavmeshVertex& start = Vertices[edge.first];
     const BSNavmeshVertex& end = Vertices[edge.second];
-    NiPoint2 vert1(start.x, start.y);
-    NiPoint2 vert2(end.x, end.y);
+    NiPoint2 vert1(start.Location.x, start.Location.y);
+    NiPoint2 vert2(end.Location.x, end.Location.y);
     return BSNavmeshMath::Find2DIntersection(vert1, vert2, aSegmentStart, aSegmentEnd);
 }
 }   // namespace f4m_1424b5450

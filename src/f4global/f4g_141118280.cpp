@@ -1,5 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
@@ -10,6 +12,8 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "AITimer.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -201,22 +205,10 @@ public:
 };
 
 class BSNavmeshInfo;
-struct BSFastNavmeshTriHandle {
-  BSNavmeshInfo *pNavmeshInfo;
-  unsigned short iTriangle;
-  BSFastNavmeshTriHandle() {}
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &o)
-      : pNavmeshInfo(o.pNavmeshInfo), iTriangle(o.iTriangle) {}
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };
 class CombatPathingSearch;
-class CombatPathingGoalPolicy {
-public:
-  CombatPathingSearch *pSearch;
-  CombatPathingGoalPolicy() : pSearch(0) {}
-};
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:
   BSFastNavmeshTriLocation Goal;

@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14119b7a0
 namespace f4m_14119b7a0 {
@@ -122,10 +123,6 @@ public:
   T *entries() const { return static_cast<T *>(this->data); }
 };
 
-class CombatPathingGoalPolicy {
-public:
-  virtual ~CombatPathingGoalPolicy();
-};
 
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy {
 public:
@@ -382,12 +379,6 @@ struct BSTSmartPointerIntrusiveRefCount
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8)
-class CombatPathingGoalPolicy
-{
-public:
-    virtual ~CombatPathingGoalPolicy();
-};
 
 // src: PDB 1.10.155 (base, members, SaveGame; the size, 0x30)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy

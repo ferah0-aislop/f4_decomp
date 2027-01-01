@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x14230a4f0
 namespace f4m_14230a4f0 {
@@ -18,31 +20,10 @@ typedef unsigned short UInt16;
 typedef unsigned long  UInt32;
 typedef long           SInt32;
 
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    Stat_Mem = StatGroup_Default + 1,
-    Stat_Default_Mem = Stat_Mem + 1,
-    StatGroup_Core = 16
-};
-enum StatGroup
-{
-    StatGroup_Renderer = 1 << 6,
-    StatGroup_RenderGen = 2 << 6,
-    StatGroup_GFxFontCache = 3 << 6,
-    StatGroup_GFxMovieData = 4 << 6,
-    StatGroup_GFxMovieView = 5 << 6,
-    StatGroup_GFxRenderCache = 6 << 6,
-    StatGroup_GFxPlayer = 7 << 6,
-    StatGroup_GFxIME = 8 << 6,
-    StatGroup_GFxAmp = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-    Stat_DebugHUD_Mem,
-    Stat_DebugTracker_Mem,
-    Stat_StatBag_Mem
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieData;
 
 // GFx MovieData stat ids (StatMD_Fonts_Mem = 261 in the game's numbering).
 namespace GFx {

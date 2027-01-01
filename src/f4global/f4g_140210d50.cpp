@@ -1,6 +1,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "TESObjectREFR.h"
@@ -8,6 +9,7 @@
 #include "NiTransform.h"
 #include "ActorValue.h"
 #include "TESObjectCELL.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 extern const __m128 DAT_142c49380;
 extern const __m128 DAT_142c48f50;
@@ -230,10 +232,6 @@ public:
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  BSTObjectArenaScrapAllocBase();
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {

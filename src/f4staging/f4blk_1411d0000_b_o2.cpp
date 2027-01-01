@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1411dbe20
 namespace f4m_1411dbe20 {
@@ -50,7 +51,6 @@ bool Self_1411dbe20::FUN_1411dbe20()
 
 // @f4 0x1411dbea0
 namespace f4m_1411dbea0 {
-class CombatObjectBase : public NiRefObject {};
 class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;

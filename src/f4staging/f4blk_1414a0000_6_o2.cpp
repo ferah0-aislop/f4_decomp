@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1414a61c0
 namespace f4m_1414a61c0 {
@@ -821,9 +822,6 @@ void FUN_1414a6f00(uint8_t value)
 
 // @f4 0x1414a6f20
 namespace f4m_1414a6f20 {
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 0
-};
 
 struct QueuedFile;
 

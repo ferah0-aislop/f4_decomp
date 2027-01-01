@@ -4,17 +4,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "TESModel.h"
 
 // @f4 0x1405fe3f0
 namespace f4m_1405fe3f0 {
 
-class TESModel
-{
-public:
-    virtual void Slot00();
-    BSFixedString name;             // 0x08
-    char pad10[0x30 - 0x10];
-};
 
 enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
 
@@ -31,10 +25,10 @@ public:
 unsigned int TESRace::GetModelLength(SEX aeSex) const
 {
     const TESModel* model = &pSkeletonModel[aeSex];
-    if (model->name.QLength() == 0)
+    if (model->cModel.QLength() == 0)
         model = &pSkeletonModel[0];
     if (model)
-        return model->name.QLength();
+        return model->cModel.QLength();
     return 0;
 }
 }   // namespace f4m_1405fe3f0

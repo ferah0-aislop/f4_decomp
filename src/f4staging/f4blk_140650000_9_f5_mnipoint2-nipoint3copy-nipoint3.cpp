@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -12,6 +13,8 @@
 #include "Setting.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140659d00
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -28,17 +31,7 @@ namespace f4m_140659d00 {
 // Local stand-ins for classes the kit does not have yet (Q5). Layouts from PC_PDB_2019; virtual slots checked against the
 // executable's vftables (??_7NiBillboardNode@@6B@ +0x1d0 AttachChild, ??_7BSTriShape@@6B@ +0x168 SetAppCulled).
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
-class NiColorA {
-public:
-    NiColorA(float fR, float fG, float fB, float fA) { r = fR; g = fG; b = fB; a = fA; }
-
-    float r, g, b, a;
-};
 
 
 class NiNode;

@@ -15,11 +15,12 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
+#include "BGSDestructibleObjectForm.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
-enum MEM_CONTEXT {};
-enum IO_TASK_PRIORITY {};
 enum ENUM_LOD_MULT {};
 enum SEX {};
 
@@ -41,7 +42,6 @@ class TES;
 class BGSKeyword;
 class BGSTextureSet;
 class BGSMaterialSwap;
-class BGSDestructibleObjectForm;
 class TESRace;
 struct QueueData;
 class QueuedReference;
@@ -187,11 +187,6 @@ public:
 };
 
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    void* pData;
-};
 
 class BGSOpenCloseForm : public BaseFormComponent
 {

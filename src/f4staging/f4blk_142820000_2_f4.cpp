@@ -6,12 +6,10 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "NiColor.h"
 
 // @f4 0x142822030
 namespace f4m_142822030 {
-struct NiColor {
-  float r, g, b;
-};
 class NiColorA {
 public:
   float r, g, b, a;

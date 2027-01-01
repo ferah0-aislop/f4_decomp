@@ -11,6 +11,8 @@
 #include "BSTArray_inst.h"
 #include <float.h>
 #include <new>
+#include "CFilter.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // Local declarations of the engine and hknp types the drop proxy touches (incomplete layouts inferred from their uses).
 class hknpBody;
@@ -787,11 +789,6 @@ public:
     int m_initialCapacity;
 };
 
-class CFilter
-{
-public:
-    unsigned int filter;
-};
 
 class bhkNPCollisionObject
 {
@@ -847,11 +844,7 @@ public:
 class ScrapHeap;
 
 // Object arena of pointers: pages of N entries followed by the link to the next page.
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    ScrapHeap* heap;
-};
+
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
@@ -983,7 +976,7 @@ void CreateDropProxy(const DropBodyArena& arDropBodyA, bool abCastUpward, float 
                         castEnd.set(fX, fY, aabb.m_max(2) + fRadius * 4.0f, 0.0f);
 
                         hknpShapeCastQuery query(*spSphere, abCastUpward ? castEnd : castStart, abCastUpward ? castStart : castEnd);
-                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().filter;
+                        query.m_filterData.m_collisionFilterInfo = pBody->GetCollisionFilterInfo().uiFilter;
 
                         hknpClosestHitCollector collector;
                         hknpCollisionQueryContext queryContext;

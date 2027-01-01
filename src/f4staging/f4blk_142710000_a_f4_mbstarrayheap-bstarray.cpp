@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14271a270
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -115,12 +116,6 @@ protected:
     const T* pCurrent;
 };
 
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator set here)
-enum MEM_CONTEXT
-{
-    MC_VM_OBJECT = 0x14
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter and Leave with their parameters): the
 // thread's memory context (the kit header's thread-local word at TLS offset 0x9c0) is saved and set for the

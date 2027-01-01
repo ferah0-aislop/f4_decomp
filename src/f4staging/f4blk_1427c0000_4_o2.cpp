@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiColor.h"
 
 // @f4 0x1427c43c0
 namespace f4m_1427c43c0 {
@@ -557,14 +558,6 @@ float FUN_1427c4da0(const uint8_t* text)
 
 // @f4 0x1427c4e00
 namespace f4m_1427c4e00 {
-// src: RTTI
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 extern NiColor DAT_143848c20; // white
 extern NiColor DAT_145c0a048; // black

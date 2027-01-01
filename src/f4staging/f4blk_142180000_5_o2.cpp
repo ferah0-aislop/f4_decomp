@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142180000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 
 // @f4 0x142185080
@@ -73,10 +74,7 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum value)
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             // src: PDB 1.10.155 (member, constructor, destructor)

@@ -1,18 +1,17 @@
 // src/f4staging/f4blk_1403d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403d30b0
 namespace f4m_1403d30b0 {
 // The per-thread scrap heap.  src: RTTI (class key from GetThreadScrapHeap's mangled name)
-class ScrapHeap
-{
-public:
-	void* FUN_141b13f70(size_t a_size, uint32_t a_alignment);  // allocates a block
-};
+
 
 // The engine's memory manager.  src: modding community (GetThreadScrapHeap is bound in the shared symbol map)
 class MemoryManager
@@ -81,7 +80,7 @@ ScrapHashMap_1403d30b0* ScrapHashMap_1403d30b0::FUN_1403d30b0(uint32_t a_count)
 	m_good = capacity;
 	m_sentinel = &DAT_1436e9e10;
 	m_allocator = GetMemoryManager_1403d30b0().GetThreadScrapHeap();
-	ScrapHashMapEntry_1403d30b0* entries = a_count ? static_cast<ScrapHashMapEntry_1403d30b0*>(m_allocator->FUN_141b13f70(m_capacity * sizeof(ScrapHashMapEntry_1403d30b0), 16)) : 0;
+	ScrapHashMapEntry_1403d30b0* entries = a_count ? static_cast<ScrapHashMapEntry_1403d30b0*>(m_allocator->Allocate(m_capacity * sizeof(ScrapHashMapEntry_1403d30b0), 16)) : 0;
 	m_entries = entries;
 	if (a_count && entries)
 	{
@@ -310,10 +309,7 @@ ConcreteFormFactory<TESObjectCELL, 63>::ConcreteFormFactory(const char* name)
 // @f4 0x1403d3970
 namespace f4m_1403d3970 {
 // src: PC_PDB_2019 0x1403d3970
-struct BSTObjectArenaScrapAllocBase {
-    void* m_heap;
-    BSTObjectArenaScrapAllocBase();
-};
+
 namespace {
     struct Arena : BSTObjectArenaScrapAllocBase {
         void* m_head;

@@ -5,18 +5,12 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14135c100
 namespace f4m_14135c100 {
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory contexts allocations are filed under. Only the one this function uses is listed; its enumerator name
-// is reasoned.
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_SCRIPT_UTILS = 0x12
-};
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 // src: shared symbol map ??0AutoMemContext@@QEAA@W4MEM_CONTEXT@@_NPEBDH@Z (the constructor, which the game inlines
@@ -155,12 +149,6 @@ void FormObjectNameCallback::operator()(BSFixedString& arName) const
 namespace f4m_14135c250 {
 // The thread's current memory context (the TLS slot AutoMemContext switches).
 extern __declspec(thread) int DAT_146a8c9c0;
-
-// Memory contexts; only the one this lambda switches to is known here.
-enum MEM_CONTEXT
-{
-    MC_14135c250 = 0x12
-};
 
 // Switches the thread's memory context for the lifetime of the object.  src: PC_PDB_2019 (constructor 0x1400078e0)
 class AutoMemContext

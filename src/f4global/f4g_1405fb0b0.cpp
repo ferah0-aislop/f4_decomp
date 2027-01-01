@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "TESCondition.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -203,13 +204,6 @@ struct ConditionCheckParams
     TESObjectREFR* pActionRef;   // 0x00
 };
 
-class TESCondition
-{
-public:
-    bool IsTrue(ConditionCheckParams& arParams) const;
-
-    void* pHead;   // 0x00
-};
 
 class TeleportPath
 {

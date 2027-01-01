@@ -11,6 +11,10 @@
 #include "TESFile.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BGSMod_Template_Items.h"
+#include "TESCondition.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1403071f0
 namespace f4m_1403071f0 {
@@ -121,9 +125,6 @@ void FUN_140169a30();TESValueForm(){FUN_140169a30();}};
 struct __declspec(novtable) BGSDestructibleObjectForm:BaseFormComponent {virtual ~BGSDestructibleObjectForm();
 unsigned __int64 field8;
 void FUN_140139560();BGSDestructibleObjectForm(){FUN_140139560();}};
-struct __declspec(novtable) BGSEquipType:BaseFormComponent {virtual ~BGSEquipType();
-unsigned __int64 field8;
-void FUN_14013f3b0();BGSEquipType(){FUN_14013f3b0();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 struct BGSOpenCloseForm:BaseFormComponent {virtual ~BGSOpenCloseForm();BGSOpenCloseForm(){}};
 struct __declspec(novtable) IKeywordFormBase {virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const;virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>&,const TBO_InstanceData*)const;};
@@ -208,10 +209,7 @@ enum CHUNK_ID : int {};
 
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-    void Load(TESFile*);
-};
+using ::BGSMod::Template::Items;
 }
 }
 
@@ -298,11 +296,6 @@ class TESBoundAnimObject : public TESForm {
 };
 
 
-class TESModel {
-public:
-    static void LoadModelChunk(TESModel*, TESFile*);
-    char modelData[0x30];
-};
 
 class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
@@ -312,12 +305,6 @@ public:
     unsigned int modelFlags;
 };
 
-class BGSDestructibleObjectForm {
-public:
-    static void LoadChunk(BGSDestructibleObjectForm*, TESFile*);
-    void* componentVtable;
-    void* destructibleData;
-};
 
 class TESFurniture : public TESBoundAnimObject, public TESFullName,
                      public BGSModelMaterialSwap, public BGSDestructibleObjectForm {
@@ -327,11 +314,6 @@ public:
 };
 
 
-class TESCondition {
-public:
-    void Load(TESFile*);
-    void* head;
-};
 
 class TESTexture {
 public:

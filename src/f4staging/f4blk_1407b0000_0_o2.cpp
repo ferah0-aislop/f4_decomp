@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x1407b0040
 namespace f4m_1407b0040 {
@@ -526,10 +527,6 @@ extern "C" void FUN_1407b0b50(Cls_1407b0b50* self, uint8_t flag)
 // @f4 0x1407b0fd0
 namespace f4m_1407b0fd0 {
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-struct ScrapHeap {
-  void *FUN_141b13f70(size_t bytes, size_t alignment);
-  void FUN_141b14580(void *);
-};
 struct MemoryManager {
   void FUN_141b0f450(unsigned *);
   ScrapHeap *FUN_141b0e470();
@@ -603,10 +600,10 @@ void FUN_1407b0fd0(CrossedQuads *quads) {
   if (DAT_1438cce00 != 2)
     DAT_1438cc980.FUN_141b0f450(&DAT_1438cce00);
   ScrapHeap *heap = DAT_1438cc980.FUN_141b0e470();
-  positions = static_cast<Point *>(heap->FUN_141b13f70(8 * sizeof(Point), 8));
-  uv = static_cast<TexCoord *>(heap->FUN_141b13f70(8 * sizeof(TexCoord), 8));
+  positions = static_cast<Point *>(heap->Allocate(8 * sizeof(Point), 8));
+  uv = static_cast<TexCoord *>(heap->Allocate(8 * sizeof(TexCoord), 8));
   indices = static_cast<unsigned short *>(
-      heap->FUN_141b13f70(12 * sizeof(unsigned short), 8));
+      heap->Allocate(12 * sizeof(unsigned short), 8));
   float half = quads->width * .5f, height = quads->height;
   float left = quads->left, top = quads->top, right = quads->right,
         bottom = quads->bottom;
@@ -639,9 +636,9 @@ void FUN_1407b0fd0(CrossedQuads *quads) {
   Geometry *mesh = FUN_141d26960(4, indices, 8, positions, uv, 0, 0, 0, 0, 0, 0,
                                  0, 0, 0, 0, false);
   quads->geometry = mesh;
-  heap->FUN_141b14580(indices);
-  heap->FUN_141b14580(uv);
-  heap->FUN_141b14580(positions);
+  heap->Deallocate(indices);
+  heap->Deallocate(uv);
+  heap->Deallocate(positions);
   context.restore();
 }
 }   // namespace f4m_1407b0fd0

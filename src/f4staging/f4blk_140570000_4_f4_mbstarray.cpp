@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,11 +16,6 @@ namespace BSContainer
 {
     enum ForEachResult { kStop = 0, kContinue = 1 };
 }
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

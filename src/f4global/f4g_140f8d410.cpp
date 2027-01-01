@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -68,12 +69,6 @@ public:
     T* getPtr() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator set here)
-enum MEM_CONTEXT
-{
-    MC_GAME_ACTOR = 0x65
 };
 
 // etMemContextS (src: PDB 1.10.155): the thread-local memory context at TLS offset 0x9c0, which the

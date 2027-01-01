@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1421a6030
 namespace f4m_1421a6030 {
@@ -57,35 +60,10 @@ public:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 }
 namespace Scaleform {
 template<class T>
@@ -757,15 +735,6 @@ private:
 class NamespaceSetInfo
 {
 };
-enum MultinameKindBits
-{
-    MN_NS_Mask      = 0x03,
-    MN_NS_Qualified = 0x00,
-    MN_NS_Runtime   = 0x01,
-    MN_NS_Multi     = 0x02,
-    MN_NameLate     = 0x04,
-    MN_Attr         = 0x08
-};
 class Multiname
 {
 };
@@ -931,40 +900,7 @@ private:
 }
 namespace Scaleform { namespace GFx { namespace AS3
 {
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End, Traits_ByteArray, Traits_Vector_int, Traits_Vector_uint, Traits_Vector_double, Traits_Vector_String
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 class Object : public GASRefCountBase
 {
 public:

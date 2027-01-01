@@ -5,6 +5,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include <limits.h>
+#include "ScrapHeap.h"
 
 // @f4 0x1416a1090
 namespace f4m_1416a1090 {
@@ -231,15 +232,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 // The TLS slot holding this thread's scrap heap.  src: reasoned name
 extern unsigned long DAT_145b02960;
 
-// A per-thread bump allocator: blocks grow up from base; top is the next free byte.  src: reasoned name
-struct ScrapHeap {
-    char pad0[0x10];
-    int limit;
-    char pad14[0x4];
-    char* top;
-    char pad20[0x8];
-    char* base;
-};
 
 void FUN_141507190(ScrapHeap* heap, void* block, int size);
 

@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <memory>
 #include <dxgiformat.h>
+#include "DirectX_CP_FLAGS.h"
 
 // the game's array delete goes to its memory manager
 inline void operator delete[](void* apMemory) {
@@ -72,7 +73,6 @@ private:
 
 
 enum CONVERSION_FLAGS { CONV_FLAGS_SWIZZLE = 0x10000, CONV_FLAGS_888 = 0x20000 };
-enum CP_FLAGS { CP_FLAGS_NONE = 0x0 };
 enum TEXP_SCANLINE_FLAGS { TEXP_SCANLINE_NONE = 0 };
 
 struct handle_closer {

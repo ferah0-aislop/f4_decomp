@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141db0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -10,6 +11,7 @@
 #include "Setting.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141db5430
 namespace f4m_141db5430 {
@@ -77,10 +79,6 @@ public:
   unsigned QSize() const { return size; }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

@@ -9,6 +9,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "hknpSolverInfo.h"
+#include "StreamContactSolver_JacHeaderFlags.h"
+#include "StreamContactSolver_JacHeaderType.h"
+#include "StreamContactSolver_ModifierType.h"
 
 extern const float DAT_142dba61c;
 
@@ -382,26 +385,6 @@ class hkThreadLocalBlockStreamAllocator;
 
 namespace StreamContactSolver
 {
-    // Header flags follow the sibling writer specialization. MODIFIER_FUNC_MASK is our combined mask.
-    enum JacHeaderType
-    {
-        JH_DYNAMIC_STATIC = 1,
-        JH_PURE = 8
-    };
-
-    enum JacHeaderFlags
-    {
-        JH_IS_LINK_FLIPPED = 1,
-        JH_CONVERGE = 2,
-        JH_ENABLE_STICKY = 4
-    };
-
-    enum ModifierType
-    {
-        MODIFIER_MASSCHANGER = 1,
-        MODIFIER_SURFACEVEL = 2,
-        MODIFIER_FUNC_MASK = 0x1c
-    };
 
     struct JacAngular
     {

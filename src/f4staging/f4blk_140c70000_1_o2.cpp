@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "MagicItem.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x140c71070
 namespace f4m_140c71070 {
@@ -1847,10 +1848,6 @@ void FUN_140c71d00(Source* source, Arg* arg)
 
 // @f4 0x140c71d40
 namespace f4m_140c71d40 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
 
 struct Node {
     virtual void* slot_00();
@@ -1885,7 +1882,7 @@ void FUN_140c71d40(TESForm* form, Owner* owner, Node* node, Output* output)
                 FUN_140c706b0(target, output);
             }
         }
-        void* value = enchantable->field_08;
+        void* value = enchantable->pFormEnchanting;
         if (!value && owner) {
             value = FUN_140098fd0(owner);
         }

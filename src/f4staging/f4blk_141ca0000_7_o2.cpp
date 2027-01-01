@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <Windows.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141ca70e0
 namespace f4m_141ca70e0 {
@@ -379,9 +380,6 @@ void QueuedFile_141ca7d50::FUN_141ca7d50() {
 
 // @f4 0x141ca7db0
 namespace f4m_141ca7db0 {
-enum MEM_CONTEXT {
-    MEM_CONTEXT_DEFAULT = 0
-};
 
 class IOTask {
 public:

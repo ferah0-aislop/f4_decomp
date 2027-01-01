@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x14242a6b0
 namespace f4m_14242a6b0 {
@@ -106,13 +107,11 @@ public:
 
 namespace Render {
 
-enum FilterType {
-    Filter_Blur = 0,
-    Filter_Shadow = 1,
-    Filter_Glow = 2,
-    Filter_Bevel = 3,
-    Filter_ColorMatrix = 4
-};
+using ::Scaleform::Render::FilterType;
+using ::Scaleform::Render::Filter_Blur;
+using ::Scaleform::Render::Filter_Shadow;
+using ::Scaleform::Render::Filter_Glow;
+using ::Scaleform::Render::Filter_Bevel;
 
 struct Color {
     struct Channels {

@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "NiColorA.h"
 
 // @f4 0x140ae9020
 namespace f4m_140ae9020 {
@@ -25,10 +26,6 @@ public:
     float r, g, b;
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class NiAVObject {
 public:

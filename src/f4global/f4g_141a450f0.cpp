@@ -3,6 +3,7 @@
 // unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -Gd -TP
 // source: Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksError.h"
 namespace hkbInternal {
 	struct HksCompilerSettings;
 }
@@ -109,13 +110,10 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
 }
 namespace hkbInternal { namespace hks {
 	class CallStack

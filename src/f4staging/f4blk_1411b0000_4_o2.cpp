@@ -9,6 +9,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411b4080
 namespace f4m_1411b4080 {
@@ -820,12 +821,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1407,12 +1402,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -1685,12 +1674,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy

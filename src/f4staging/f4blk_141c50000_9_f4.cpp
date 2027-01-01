@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x141c59160
 namespace f4m_141c59160 {
@@ -208,9 +209,6 @@ class NiPSysModifier : public NiObject {
     bool m_bActive;
 };
 
-class NiColorA {
-    float r, g, b, a;
-};
 
 class NiPSysEmitter : public NiPSysModifier {
 public:

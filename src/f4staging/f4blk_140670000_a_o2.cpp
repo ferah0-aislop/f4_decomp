@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140670000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x14067a350
 namespace f4m_14067a350 {
@@ -412,14 +414,6 @@ namespace f4m_14067aaf0 {
 
 class NiAVObject;
 
-class NiColorA {
-public:
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BGSCharacterTint {
 public:

@@ -10,6 +10,7 @@
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -376,10 +377,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& a_rhs) : value(a_rhs.value) {}
 
 	Handle value;
-};
-
-enum IO_TASK_PRIORITY
-{
 };
 
 namespace BSResource

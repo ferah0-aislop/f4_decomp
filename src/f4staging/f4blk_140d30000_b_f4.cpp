@@ -6,6 +6,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140d3b600
 namespace f4m_140d3b600 {
@@ -287,11 +288,6 @@ public:
 	char unk00[0x48];
 	int iCurrentGridX;
 	int iCurrentGridY;
-};
-
-enum IO_TASK_PRIORITY
-{
-	IO_TASK_PRIORITY_5 = 5
 };
 
 class IOManager

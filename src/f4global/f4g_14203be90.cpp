@@ -3,6 +3,7 @@
 // Note: volatile is copied from the library's own declaration: ExchangeAdd_NoSync (Kernel/SF_Atomic.h:171), ExchangeAdd_NoSync (Kernel/SF_Atomic.h:713), Value (Kernel/SF_Atomic.h:733), RefCount (Kernel/SF_RefCount.h:70), State (Kernel/SF_Threads.h:521), Temporary (Kernel/SF_Threads.h:522).
 // src: PC_PDB_2019 0x14203be90
 #include <windows.h>
+#include "Scaleform_StatBasicValues.h"
 extern "C" void* __cdecl FUN_142936d6e(void*, const void*, size_t);
 namespace Scaleform {
 typedef size_t              UPInt;
@@ -87,17 +88,6 @@ public:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
 }
 namespace Scaleform {
 template<class T>

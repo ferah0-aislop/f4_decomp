@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BGSMod_Template_Items.h"
 
 // TESObjectREFR::InitFromLeveledItemBase: resolves a reference placed from a leveled item into one concrete item.
 
@@ -313,12 +314,6 @@ struct INSTANCE_FILTER
 
 namespace BGSMod {
 namespace Template {
-class Items
-{
-public:
-    static bool CreateInstanceDataForReference(::TESObjectREFR* reference, const ::INSTANCE_FILTER* filter,
-                                               bool useDefault);
-};
 }  // namespace Template
 }  // namespace BGSMod
 

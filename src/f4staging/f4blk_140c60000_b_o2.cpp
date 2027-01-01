@@ -11,6 +11,7 @@
 #include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c6b080
 namespace f4m_140c6b080 {
@@ -97,7 +98,7 @@ class TESBoundObject;
 class EffectSetting;
 class ActiveEffect;
 
-namespace MagicSystem { enum CastingSource { kCastingSourceNone = 0 }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 // The target mangling is ?Activate@ActiveEffectFactory@@YA... -> 'YA' is a
 // namespace-scope free function, not a static member ('SA').
@@ -405,7 +406,8 @@ public:
 };
 class TESBoundObject;
 namespace MagicSystem {
-enum CastingSource { kAny = 4 };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::kAny;
 }
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class MagicTarget {

@@ -10,6 +10,7 @@
 #include "MagicItem.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140075040
 namespace f4m_140075040 {
@@ -1112,9 +1113,6 @@ struct BGSEquipType : BaseFormComponent {
   virtual void componentMethod7();
   virtual void setSlot(unsigned);
   void *slot;
-};
-struct BGSDestructibleObjectForm : BaseFormComponent {
-  void *destructionData;
 };
 struct BGSPickupPutdownSounds : BaseFormComponent {
   void *pickupSound, *dropSound;

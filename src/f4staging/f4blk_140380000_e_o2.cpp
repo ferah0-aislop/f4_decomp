@@ -1057,14 +1057,6 @@ public:
 
 TESForm* FUN_140152c90(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void FUN_1401600f0(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 class BSFixedString
 {

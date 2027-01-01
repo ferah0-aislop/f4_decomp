@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140c60000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "NiColor.h"
 
 
 // @f4 0x140c6a410
@@ -18,37 +20,6 @@ class NiNode;
 class TESObjectREFR;
 
 
-// src: PDB 1.10.155 (the constructor, the members at their offsets, static members, the size, 0xc)
-class NiColor
-{
-public:
-    NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
-
-    void ExtractRGB(unsigned int auiValue);
-    void ExtractRGB(unsigned char auiR, unsigned char auiG, unsigned char auiB);
-
-    NiColor& operator*=(float fScalar)
-    {
-        r *= fScalar;
-        g *= fScalar;
-        b *= fScalar;
-        return *this;
-    }
-
-    static const NiColor WHITE;
-    static const NiColor BLACK;
-    static const NiColor GREY;
-    static const NiColor RED;
-    static const NiColor GREEN;
-    static const NiColor BLUE;
-    static const NiColor YELLOW;
-    static const NiColor PURPLE;
-    static const NiColor CYAN;
-
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x18)
 struct REFR_LIGHT

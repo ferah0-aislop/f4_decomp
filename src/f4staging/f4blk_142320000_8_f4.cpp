@@ -4,6 +4,7 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x1423284b0
 namespace f4m_1423284b0 {
@@ -137,13 +138,9 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_Blur,
-            Filter_Shadow,
-            Filter_Glow,
-            Filter_Bevel
-        };
+        using ::Scaleform::Render::FilterType;
+        using ::Scaleform::Render::Filter_Blur;
+        using ::Scaleform::Render::Filter_Glow;
 
         enum
         {
@@ -298,9 +295,7 @@ public:
     };
 };
 
-enum FilterType {
-    Filter_DisplacementMap = 0
-};
+using ::Scaleform::Render::FilterType;
 
 class Filter : public RefCountBase<Filter, 2> {
 public:
@@ -622,13 +617,9 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_Blur,
-            Filter_Shadow,
-            Filter_Glow,
-            Filter_Bevel
-        };
+        using ::Scaleform::Render::FilterType;
+        using ::Scaleform::Render::Filter_Blur;
+        using ::Scaleform::Render::Filter_Glow;
 
         enum
         {

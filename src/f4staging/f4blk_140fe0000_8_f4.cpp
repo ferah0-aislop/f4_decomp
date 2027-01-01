@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140fe85b0
 namespace f4m_140fe85b0 {
@@ -394,11 +395,7 @@ namespace ActionPoints
 // src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        // src: reasoned name (no limb)
-        LIMB_NONE = -1
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class NiAVObject;

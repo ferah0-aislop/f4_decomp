@@ -22,6 +22,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "TESCondition.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager (declared only here).
 
@@ -232,14 +233,6 @@ public:
     uint8_t unknown00[0x50];
 };
 
-// src: PDB 1.10.155 (base, the member, IsTrue with its parameter aParamData)
-class TESCondition
-{
-public:
-    bool IsTrue(ConditionCheckParams& aParamData) const;
-
-    TESConditionItem* pHead;
-};
 
 // src: PDB 1.10.155 (the members, the constructor, the size, 0x38)
 class TESQuestTarget

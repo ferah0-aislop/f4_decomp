@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "TESObjectREFR.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1401f7440
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -110,11 +112,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int size) const;

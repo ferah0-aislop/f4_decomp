@@ -7,16 +7,11 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14287c1b0
 namespace f4m_14287c1b0 {
 class NiStream;
-
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT
-{
-    MC_UNK_5A = 0x5A
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext

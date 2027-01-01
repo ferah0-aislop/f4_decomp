@@ -4,14 +4,10 @@
 #include <utility>
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 class ExtraDataList;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 namespace BSStringPool
 {

@@ -4,14 +4,11 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14111c190
 namespace f4m_14111c190 {
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;

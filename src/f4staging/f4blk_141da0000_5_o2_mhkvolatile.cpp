@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3A.h"
 #include "NiPoint3.h"
+#include "CFilter.h"
 
 // @f4 0x141da5870
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -128,11 +129,6 @@ public:
     unsigned char m_type;            // 0x10
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;   // 0x00
-};
 
 // src: PC_PDB_2019 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter

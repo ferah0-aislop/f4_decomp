@@ -10,6 +10,7 @@
 #include "TESFullName.h"
 #include "TESTexture.h"
 #include "TESWorldSpace.h"
+#include "NiColor.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -199,12 +200,6 @@ struct TESWeather;
 
 
 
-// NiColor: an RGB triple.
-struct NiColor {
-    float red;
-    float green;
-    float blue;
-};
 
 // The form-state bits of TESForm::flags, read one at a time.
 struct TESFormFlagBits {

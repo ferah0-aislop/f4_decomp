@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -10,6 +11,8 @@
 #include "ENUM_FORM_ID.h"
 #include <string.h>
 #include "TESWorldSpace.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -28,10 +31,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class ScrapHeap {
-public:
-    void Deallocate(void* memory);
-};
 
 template <class T>
 class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -467,13 +466,6 @@ inline int Floor(float value)
 
 // ---- the expired-cell tree (BSTBTree<__int64, int>, nodes of 128 bytes from an object arena)
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    uint64_t unk00;
-};
 
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:

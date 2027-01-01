@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 extern "C" __declspec(align(16)) const int DAT_142d53de0[16 * 4];
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -30,12 +31,6 @@ enum LIMB_ENUM {
 };
 }
 
-class CFilter {
-public:
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-
-    unsigned int uiFilter;
-};
 
 class hknpShape : public hkReferencedObject {
 public:

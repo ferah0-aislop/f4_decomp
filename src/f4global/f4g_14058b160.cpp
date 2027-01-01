@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESFile.h"
+#include "TESCondition.h"
 
 static inline void *HeapAllocate(size_t size) {
   return MemoryManager::Instance().Allocate(size, 0, false);
@@ -36,10 +37,6 @@ class BGSSceneAction {
 public:
   virtual ~BGSSceneAction();
   virtual bool Load(TESFile *apFile);
-};
-class TESCondition {
-public:
-  void *pHead;
 };
 class TESQuest;
 

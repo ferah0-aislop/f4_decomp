@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -33,12 +34,6 @@ inline void operator delete(void* apPtr)
 }
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here, its value)
-enum MEM_CONTEXT
-{
-    MC_HAVOK_BEHAVIOR = 0x73
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext

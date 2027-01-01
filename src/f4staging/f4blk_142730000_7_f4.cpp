@@ -5,13 +5,10 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142737720
 namespace f4m_142737720 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

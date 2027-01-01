@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
+#include "RequestAction.h"
 
 namespace BSResource {
 struct ID {
@@ -109,7 +110,6 @@ struct CursorInitializer {
   Reader &reader;
 };
 extern EntryBase *FUN_141c987d0(void *, const ID &, const CursorInitializer &);
-enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode FUN_141b6d750(void *, EntryBase *, RequestAction &, unsigned);
 // The streamer reads the load level followed by five one-byte options.
 struct TextureArgs {

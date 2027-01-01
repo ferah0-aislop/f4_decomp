@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -12,6 +13,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141132760
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -143,10 +145,6 @@ public:
     AStarNode<TNode, TEdge>* pNextNode;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };
@@ -597,11 +595,6 @@ public:
     T* pPtr;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

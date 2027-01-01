@@ -1,21 +1,18 @@
 // src/f4staging/f4blk_141620000_7_f5_mhkdisablemathconstructors.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141627370
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace f4m_141627370 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {

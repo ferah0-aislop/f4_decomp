@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140590000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include <memory>
 #include <string.h>
 #include "TESFile.h"
+#include "TESCondition.h"
 
 // @f4 0x14059e010
 namespace f4m_14059e010 {
@@ -1182,12 +1184,7 @@ struct MemoryContextScope {
 };
 
 // A list of conditions.  src: PC_PDB_2019 0x14059ed30
-class TESCondition {
-public:
-    TESCondition();
 
-    void* head;
-};
 
 // A scene phase.  src: PC_PDB_2019 0x14059ed30
 class BGSScenePhase {
@@ -1244,14 +1241,6 @@ enum CHUNK_ID {
 };
 
 
-// src: PC_PDB_2019 (class name)
-class TESCondition {
-public:
-    // src: PC_PDB_2019 0x14072aa30
-    void Load(TESFile* apFile);
-
-    void* head;  // 00  src: reasoned name
-};
 
 // src: PC_PDB_2019 (struct name)
 struct SCENE_QUESTSTAGEDATA {

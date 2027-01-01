@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESFile.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140042ee0 (the parameter aSize)
 inline void* operator new[](size_t aSize)
@@ -16,12 +17,6 @@ inline void operator delete[](void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_GAME_FORMS = 0x62
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

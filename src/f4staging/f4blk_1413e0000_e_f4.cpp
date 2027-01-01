@@ -2,11 +2,15 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define TESFORM_HELPERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSScript_ErrorLogger_Severity.h"
+#include "GameScript_FormOrInventoryObj.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1413ee0d0
 namespace f4m_1413ee0d0 {
@@ -15,14 +19,6 @@ class TESForm;
 class BGSKeyword;
 class BGSListForm;
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -75,13 +71,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {
@@ -377,12 +368,7 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

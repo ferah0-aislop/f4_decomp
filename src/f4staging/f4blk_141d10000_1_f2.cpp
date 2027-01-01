@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_141d10000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <emmintrin.h>
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
+#include "D3D11_MAP.h"
+#include "NiColor.h"
 
 // @f4 0x141d11160
 namespace f4m_141d11160 {
@@ -50,7 +53,6 @@ struct D3D11_MAPPED_SUBRESOURCE {
 };
 struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
-enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext {
     virtual void QueryInterface();
     virtual void AddRef();
@@ -71,17 +73,6 @@ struct ID3D11DeviceContext {
     virtual void Unmap(ID3D11Resource *pResource, unsigned Subresource);
 };
 
-struct NiColor {
-    float r, g, b;
-    NiColor& operator=(const NiColor& c) {
-        r = c.r;
-        g = c.g;
-        b = c.b;
-        return *this;
-    }
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-};
 
 namespace BSGraphics {
 struct ViewData {

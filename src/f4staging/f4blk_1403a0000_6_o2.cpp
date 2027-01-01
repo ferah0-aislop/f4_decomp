@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <cstdint>
 #include "NiAVObject.h"
+#include "CFilter.h"
 
 // @f4 0x1403a60e0
 namespace f4m_1403a60e0 {
@@ -162,7 +163,6 @@ public:
     unsigned short m_usMaxSize, m_usSize;
 };
 struct NiPoint2 { float x, y; };
-struct CFilter { unsigned uiFilter; };
 struct hknpBSMaterialProperties;
 class CellHfCollision {
 public:

@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "BGSInventoryItem.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class BipedAnim;
 struct BipedPtr {
@@ -104,11 +106,6 @@ public:
   template <class F> void ForEach(const F &collect) const;
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  class ScrapHeap *pScrapHeap;
-};
 
 class ArmorQueue : public BSTObjectArenaScrapAllocBase {
 public:

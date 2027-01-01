@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -35,12 +36,6 @@ class BSGameSound;
 struct BSXAudio2StreamEvent;
 struct IXAudio2SourceVoice;
 struct X3DAUDIO_LISTENER;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_AUDIO_SOUND = 0x2f
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "TESDescription.h"
+#include "TESCondition.h"
 
 // @f4 0x1402e8020
 namespace f4m_1402e8020 {
@@ -372,10 +373,6 @@ public:
 };
 
 
-class TESCondition {
-public:
-    void* pHead;
-};
 
 template <int Type>
 class BGSTypedKeywordValue {

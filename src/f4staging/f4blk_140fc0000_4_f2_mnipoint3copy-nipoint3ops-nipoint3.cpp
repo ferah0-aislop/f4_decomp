@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "LOADED_REF_DATA.h"
 #include "NiUpdateData.h"
+#include "CFilter.h"
 
 // @f4 0x140fc4b80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -78,13 +79,6 @@ public:
     unsigned short m_uFlags;   // +0x18
 };
 
-class CFilter  // src: PDB 1.10.155
-{
-public:
-    CFilter();   // user-declared: CFilter is returned through a hidden pointer
-
-    unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject;
 

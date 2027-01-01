@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141293010
 namespace f4m_141293010 {
@@ -85,10 +86,6 @@ void** FUN_1412930f0(void** apThis, void** apOther, void* apArg)
 namespace f4m_141293140 {
 extern "C" void FUN_141b10d00(BSTArrayBase* apBase);
 extern "C" void FUN_141b10fd0(BSTArrayHeapAllocator* apAllocator);
-
-enum IO_TASK_PRIORITY {
-    kPriority_3 = 3
-};
 
 class QueuedFile {
 public:

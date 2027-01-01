@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142700000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -8,6 +9,7 @@
 #include "Setting.h"
 #include <windows.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14270a430
 namespace f4m_14270a430 {
@@ -551,10 +553,6 @@ void ErrorLogger::PostCachedError(const ICachedErrorMessage& aErrorFunctor, Seve
 // @f4 0x14270ac20
 namespace f4m_14270ac20 {
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

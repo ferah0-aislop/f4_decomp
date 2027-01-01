@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c1e030
 namespace f4m_141c1e030 {
@@ -1354,10 +1355,6 @@ private:
 
 static_assert(sizeof(NiKeyBasedInterpolator) == 24, "layout");
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 extern const NiColorA DAT_14384aa70;
 

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include <math.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x1410e1810
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -93,10 +94,6 @@ public:
   CombatFlagsT(T f) : Flags(f) {}
 };
 
-class CombatObjectBase {
-public:
-  static unsigned int GenerateClassType(const char *apClassName);
-};
 
 class CombatObject : public NiRefObject {
 public:

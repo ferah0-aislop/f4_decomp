@@ -7,6 +7,7 @@
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 // src: PDB 1.10.155 (struct and members); the shared header has no getDirection()
 struct hkcdRay
@@ -170,15 +171,6 @@ struct hkcdRayCastResult
 	hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-// src: PDB 1.10.155
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE = 0,
-	HK_CD_RAY_CAPSULE_CAP0 = 1,
-	HK_CD_RAY_CAPSULE_CAP1 = 2,
-	HK_CD_RAY_CAPSULE_BODY = 3
 };
 
 namespace hkcdRayCastTriangle

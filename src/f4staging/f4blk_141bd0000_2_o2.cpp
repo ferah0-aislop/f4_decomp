@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141bd2030
 namespace f4m_141bd2030 {
@@ -542,7 +543,6 @@ struct NiStream {
 
 struct NiPoint4 { float x, y, z, w; };
 struct NiBound { NiPoint3 center; float radius; };
-struct NiColorA { float r, g, b, a; };
 
 void FUN_141b94a80(NiObject*, NiStream&);
 void FUN_141bb2570(const NiBound*, NiStream&);

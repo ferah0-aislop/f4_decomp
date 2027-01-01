@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "TESFile.h"
+#include "BGSMod_Template_Items.h"
 
 
 extern unsigned char FUN_1401312a0(TESFile*);
@@ -18,10 +19,6 @@ extern void FUN_141b107a0(unsigned&, unsigned, unsigned);
 
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-    void Load(TESFile*);
-};
 }
 }
 

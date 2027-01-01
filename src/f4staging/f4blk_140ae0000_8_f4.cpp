@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NiColorA.h"
 
 // @f4 0x140ae8110
 namespace f4m_140ae8110 {
@@ -20,9 +21,6 @@ struct RenderTargetManager;
 struct GraphicsRenderer;
 
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 
 namespace Interface3D {

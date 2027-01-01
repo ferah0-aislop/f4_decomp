@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "COMBAT_PATH_STATE.h"
 
 // @f4 0x1411bcf40
 namespace f4m_1411bcf40 {
@@ -234,14 +235,6 @@ public:
     AITimer WaitTimer;                             // +0x028
     NiPointer<CombatPathController> spPathController;   // +0x030
     CombatFlagsT<int> Flags;                       // +0x038
-};
-
-// The states a combat path moves through.
-enum COMBAT_PATH_STATE
-{
-    COMBAT_PATH_STATE_SPENT = 5,
-    COMBAT_PATH_STATE_FAILED = 6,
-    COMBAT_PATH_STATE_SUPPRESSED = 8
 };
 
 class CombatCoverEdge;

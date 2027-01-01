@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkcdRay.h"
+#include "CFilter.h"
 
 // @f4 0x140822d90
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -110,11 +111,6 @@ struct hknpRayCastQuery : public hknpCollisionQuery
     hkFlags<hkcdRayQueryFlags::Enum, unsigned int> m_flags;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (bhkCollisionFilter)
 class bhkCollisionFilter

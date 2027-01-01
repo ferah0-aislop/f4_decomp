@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x142974410
 namespace f4m_142974410 {
@@ -209,14 +210,6 @@ TextString TextString::FUN_142974740(RGBColor& color)
 namespace f4m_142974810 {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiString
 {

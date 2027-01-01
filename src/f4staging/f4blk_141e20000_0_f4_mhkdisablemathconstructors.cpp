@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkJobSpuType.h"
 
 // @f4 0x141e20360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -33,13 +34,6 @@ enum hkJobType
     HK_JOB_TYPE_HAVOK_MAX,
     HK_JOB_TYPE_USER_0 = HK_JOB_TYPE_HAVOK_MAX,
     HK_JOB_TYPE_MAX
-};
-
-enum hkJobSpuType
-{
-    HK_JOB_SPU_TYPE_INVALID,
-    HK_JOB_SPU_TYPE_ENABLED,
-    HK_JOB_SPU_TYPE_DISABLED
 };
 
 struct hkJob

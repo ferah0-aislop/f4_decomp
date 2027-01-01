@@ -2,6 +2,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 // src: PC_PDB_2019 0x14207b4a0 (function name, parameter names, the locals markedForRemove, ccinfo, resBindData and newPos)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -810,13 +811,6 @@ inline void Value::AddRefClosure() const
 bool IsQNameObject(const Value& v);
 namespace Abc
 {
-// src: PDB 1.10.155 (enumerations and the enumerators this text uses)
-enum MultinameKindBits
-{
-    MN_NS_Multi = 2,
-    MN_NameLate = 4,
-    MN_Attr = 8
-};
 enum MultinameKind
 {
     MN_QName = 0

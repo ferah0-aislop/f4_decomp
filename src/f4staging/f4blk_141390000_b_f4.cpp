@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141390000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <utility>
 #include "BSFixedString.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x14139b610
 namespace f4m_14139b610 {
@@ -386,20 +388,8 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 bool IsInContainer(const RefrOrInventoryObj& arObj);
 

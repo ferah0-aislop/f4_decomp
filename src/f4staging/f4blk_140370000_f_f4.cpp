@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14037f800
 namespace f4m_14037f800 {
@@ -180,8 +181,6 @@ void BGSLocation::HandleLocationLoad()
 // @f4 0x14037f900
 namespace f4m_14037f900 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { MEM_CONTEXT_LOCATION = 0x68 };
 
 class AutoMemContext
 {
@@ -412,13 +411,6 @@ void BGSLocation::UnloadLocation()
 // @f4 0x14037fb30
 namespace f4m_14037fb30 {
 class BGSLocation;
-
-// Files the allocations made in a scope under one memory context and restores the previous one afterwards.
-// The thread's current context is DAT_146a8c9c0 (declared with the settings).
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_LOCATION = 0x68
-};
 
 class AutoMemContext
 {

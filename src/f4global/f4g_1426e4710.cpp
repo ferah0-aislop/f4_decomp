@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -23,12 +24,6 @@ enum ErrorCode {
 // src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 (class name)
 class BSStorage {

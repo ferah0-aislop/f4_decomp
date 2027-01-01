@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "BGSSaveLoadScrapBuffer.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x14064c030
 namespace f4m_14064c030 {
@@ -30,22 +32,7 @@ class TESObjectREFR;
 class TESRegion;
 
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Sets the thread's memory context (declared in Setting.h) for its scope and puts the earlier one back.
 class MemoryContextScope

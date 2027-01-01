@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14170c100
 namespace f4m_14170c100 {
@@ -14,12 +15,6 @@ namespace f4m_14170c100 {
 // src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 (symbol name)
-    void Deallocate(void* block);
-};
 
 // src: PC_PDB_2019 (class name)
 struct BSTScatterTableDefaultKVStorage {

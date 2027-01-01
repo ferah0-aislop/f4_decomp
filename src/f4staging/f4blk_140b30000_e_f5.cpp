@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140b3e300
 namespace f4m_140b3e300 {
@@ -158,30 +160,6 @@ protected:
 };
 }
 }
-
-// src: PDB 1.10.155 (enumeration INPUT_DEVICE and its enumerators)
-enum INPUT_DEVICE
-{
-    ID_NONE = -1,
-    ID_KEYBOARD = 0,
-    ID_MOUSE = 1,
-    ID_GAMEPAD = 2,
-    ID_KINECT = 3,
-    ID_VIRTUAL_KEYBOARD = 4
-};
-
-// src: PDB 1.10.155 (enumeration INPUT_EVENT_TYPE and its enumerators)
-enum INPUT_EVENT_TYPE
-{
-    IET_BUTTON = 0,
-    IET_MOUSE_MOVE = 1,
-    IET_CURSOR_MOVE = 2,
-    IET_CHAR = 3,
-    IET_THUMBSTICK = 4,
-    IET_DEVICE_CONNECT = 5,
-    IET_KINECT = 6,
-    IET_NONE = 7
-};
 
 // src: PDB 1.10.155 (class, the virtual destructor, HasIDCode, QUserEvent, SetHandled_Stop, the constructor and members)
 class InputEvent

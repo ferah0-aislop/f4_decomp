@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141390000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSScript_Type.h"
 
 
 // @f4 0x1413977f0
@@ -17,14 +18,8 @@ extern "C" char DAT_142d98508;
 
 namespace BSScript {
 
-enum Type {
-    kType_None,
-    kType_Object,
-    kType_String,
-    kType_Int,
-    kType_Float,
-    kType_Bool
-};
+using ::BSScript::Type;
+using ::BSScript::kType_Bool;
 
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeDesc {

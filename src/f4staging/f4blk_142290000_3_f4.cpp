@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x142293aa0
 namespace f4m_142293aa0 {
@@ -282,13 +283,8 @@ typedef unsigned short      UInt16;
 typedef unsigned int        UInt32;
 typedef unsigned __int64    UPInt;
 
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 
 enum GStatRenderer
 {

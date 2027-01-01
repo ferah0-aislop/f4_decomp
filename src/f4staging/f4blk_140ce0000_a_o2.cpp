@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140cea030
 namespace f4m_140cea030 {
@@ -853,11 +854,6 @@ public:
 	unsigned __int64 Read(void* apBuffer, unsigned __int64 auiSize);
 };
 
-class ScrapHeap {
-public:
-	void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-	void Deallocate(void* apMem);
-};
 
 class BGSSaveLoadInitialData;
 

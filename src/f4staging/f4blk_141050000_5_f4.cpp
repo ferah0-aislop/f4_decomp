@@ -16,6 +16,8 @@
 #include "MagicItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141055050
 namespace f4m_141055050 {
@@ -29,10 +31,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 namespace MagicSystem {
-    enum CastingSource {
-        CASTING_SOURCE_0,
-        CASTING_SOURCE_1
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 class Actor : public TESObjectREFR {
@@ -399,7 +398,6 @@ public:
     NiPointer<Actor> spCachedAttacker;
 };
 
-class CombatObjectBase : public NiRefObject {};
 
 class CombatMagicCaster : public CombatObjectBase
 {
@@ -589,7 +587,6 @@ public:
 class MagicItem;
 class CombatInventoryItemMagic;
 
-class CombatObjectBase : public NiRefObject {};
 
 class CombatMagicCaster : public CombatObjectBase
 {

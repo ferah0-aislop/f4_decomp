@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141bca2e0
 namespace f4m_141bca2e0 {
@@ -112,12 +113,6 @@ public:
 extern "C" char DAT_1438cc980[];
 extern "C" unsigned int DAT_1438cce00;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t, size_t);
-    void Deallocate(void*);
-};
 class MemoryManager
 {
 public:

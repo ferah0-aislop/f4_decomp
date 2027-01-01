@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 // @f4 0x140fc4410
 namespace f4m_140fc4410 {
@@ -28,11 +29,6 @@ public:
 
 ObjectRefHandle* FUN_140411410(TESObjectREFR* refr, ObjectRefHandle* handle);
 
-class CFilter
-{
-public:
-    unsigned int uiFilterInfo;
-};
 
 struct hknpBodyId
 {

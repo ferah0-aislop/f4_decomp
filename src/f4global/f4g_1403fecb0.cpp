@@ -10,6 +10,7 @@
 #include "LOADED_REF_DATA.h"
 #include "NiTObjectArray.h"
 #include "BGSInventoryItem.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 class AIProcess;
 class BGSBodyPart;
@@ -195,7 +196,6 @@ public:
 } // namespace HeadPart
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kHead = 1 };
 }
 class BGSBodyPart {
 public:

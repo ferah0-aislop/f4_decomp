@@ -1,11 +1,11 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 extern uint8_t DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 
-class ScrapHeap;
 class MemoryManager;
 
 void FUN_141b0f450(void* buffer, uint32_t* initFence);
@@ -13,12 +13,6 @@ ScrapHeap* FUN_141b0e470(MemoryManager* mgr);
 void* FUN_141b13f70(ScrapHeap* heap, size_t size, size_t align);
 void FUN_141b10d00(BSTArrayBase* base) throw();
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t align) {
-        return FUN_141b13f70(this, size, align);
-    }
-};
 
 class MemoryManager {
 public:

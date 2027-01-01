@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1424cf300
 namespace f4m_1424cf300 {
@@ -29,10 +30,6 @@ struct AngleSinCosArc {
 
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* uiUnknown00;  // meaning unknown
-    uint16_t uiUnknown08;  // meaning unknown
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;

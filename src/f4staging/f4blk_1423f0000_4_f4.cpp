@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_Render_DICommandSetType.h"
 
 // @f4 0x1423f4250
 namespace f4m_1423f4250 {
@@ -802,11 +803,8 @@ struct DICommandContext
     }
 };
 
-enum DICommandSetType
-{
-    DICommand_All,
-    DICommand_Displaying
-};
+using ::Scaleform::Render::DICommandSetType;
+using ::Scaleform::Render::DICommand_All;
 
 class DICommandQueue;
 

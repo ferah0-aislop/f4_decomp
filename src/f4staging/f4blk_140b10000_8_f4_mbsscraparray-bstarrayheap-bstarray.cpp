@@ -22,6 +22,7 @@
 #include "BGSInventoryList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -363,8 +364,6 @@ class TESIcon : public BaseFormComponent { public: uint64_t unk008; };
 class TESValueForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESWeightForm : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSDestructibleObjectForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class BGSMessageIcon : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; };
 // src: PDB 1.10.155 (class, base, size)

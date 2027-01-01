@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140770000_c_f5_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
 #include "TESObjectREFR.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14077cb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -81,10 +83,6 @@ public:
 typedef BSTSmallArray<Node *, 1> Connections;
 
 struct BSTObjectArenaHeapAlloc {};
-struct BSTObjectArenaScrapAllocBase {
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned PageSize>

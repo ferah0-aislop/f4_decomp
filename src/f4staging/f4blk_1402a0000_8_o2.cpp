@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "TESCondition.h"
 
 // @f4 0x1402a8140
 namespace f4m_1402a8140 {
@@ -582,9 +583,6 @@ enum EntrySlot {
 }
 
 
-struct TESCondition {
-    void* pHead;
-};
 
 namespace BGSCharacterTint {
 namespace Template {

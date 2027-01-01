@@ -6,11 +6,8 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
 #include <stddef.h>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, uint64_t data, unsigned int seed);

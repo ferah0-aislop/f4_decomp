@@ -1,9 +1,13 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 extern "C" {
 extern __declspec(thread) int DAT_146a8c9c0;
@@ -18,11 +22,6 @@ class hkbStateMachine;
 class hkbGenerator;
 
 extern BSSubBehaviorGraphSingleton* DAT_145b03590; // src: PC_PDB_2019 pinstanceS
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -83,10 +82,6 @@ struct BehaviorGraphSwapData {
     bool IsInUse() const { return ucUseCount > 0 || bWaitingForRemove; } // src: reasoned (inline test the code repeats)
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int Count>
@@ -165,11 +160,6 @@ void FUN_1416f5a50(const BShkbAnimationGraph& arGraph, BehaviorGraphSwapData& ar
 void FUN_1416f5dd0(const BShkbAnimationGraph& arGraph, const SharedBehaviorGraphData* apSharedData);
 void FUN_1416f56f0(const BShkbAnimationGraph& arGraph, const BShkbAnimationGraphSwapData& arSwapData, hkRefPtr<hkbStateMachine>& arStateMachine);
 void FUN_14189b350(hkbStateMachine* apStateMachine, int aiStateId, hkbGenerator* apGenerator, const char* apName);
-
-// Priorities of the game's IO tasks; their names are not known here.
-enum IO_TASK_PRIORITY
-{
-};
 
 const SharedBehaviorGraphData* FUN_141710fa0(BSSubBehaviorGraphSingleton* apSingleton, const SubgraphHandle& arHandle, const IO_TASK_PRIORITY& arPriority);
 

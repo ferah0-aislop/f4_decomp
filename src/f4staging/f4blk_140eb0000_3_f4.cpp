@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140eb3540
 namespace f4m_140eb3540 {
@@ -44,12 +45,6 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(BSPointerHandle<TESObjectREFR>& 
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spRefr);
     return spRefr;
 }
-
-// src: PC_PDB_2019 (PLAYER_ACTION; only the count is used here)
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_COUNT = 15
-};
 
 // src: PC_PDB_2019 (PlayerCharacter, 3600 bytes: PlayerActionObjectsA at 0xa64, eMostRecentAction at 0xb18)
 class PlayerCharacter

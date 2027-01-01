@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <float.h>
 #include <math.h>
+#include "BSNavmeshVertex.h"
 
 typedef __declspec(align(16)) NiPoint3A AlignedPoint;
 
@@ -78,9 +79,6 @@ struct UShortScrapSet : BSTObjectArenaScrapAlloc {
   void Add(const unsigned short &key) { FUN_1424c15d0(this, key, key); }
 };
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];

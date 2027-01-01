@@ -5,6 +5,7 @@
 #include <deque>
 #include <map>
 #include <algorithm>
+#include "Json_ValueType.h"
 
 // @f4 0x14149b190
 namespace f4m_14149b190 {
@@ -13,16 +14,15 @@ namespace f4m_14149b190 {
 
 namespace Json {
 
-enum ValueType {
-  nullValue = 0,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value {
 public:
@@ -249,16 +249,15 @@ namespace f4m_14149b620 {
 
 namespace Json {
 
-enum ValueType {
-  nullValue = 0,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value {
 public:

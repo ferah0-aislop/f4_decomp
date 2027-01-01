@@ -4,12 +4,11 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BGSSaveGameBuffer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140cde4f0
 namespace f4m_140cde4f0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { MEM_CONTEXT_SAVELOAD = 0x58 };
 
 class AutoMemContext
 {

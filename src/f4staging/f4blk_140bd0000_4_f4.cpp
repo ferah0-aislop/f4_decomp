@@ -21,6 +21,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140bd4740
 namespace f4m_140bd4740 {
@@ -338,10 +339,6 @@ namespace VATSMenuPrivate
 
 // @f4 0x140bd49e0
 namespace f4m_140bd49e0 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

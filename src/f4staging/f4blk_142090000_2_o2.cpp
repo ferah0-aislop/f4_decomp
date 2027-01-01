@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142090000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 
 // @f4 0x142092ba0
@@ -217,19 +219,14 @@ class Value
 namespace Abc {
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Abc/AS3_Abc_Type.h (MultinameKindBits)
-enum MultinameKindBits
-{
-    MN_NS_Mask = 0x03,
-    MN_NS_Qualified = 0x00,
-    MN_NS_Runtime = 0x01,
-    MN_NS_Multi = 0x02,
-    MN_NameLate = 0x04,
-    MN_Attr = 0x08
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
+using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
-enum MultinameKind
-{
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Abc/AS3_Abc_Code.h (opcodes used here)
 namespace Code {

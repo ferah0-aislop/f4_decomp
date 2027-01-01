@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d50000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "D3D11_COMPARISON_FUNC.h"
 
 
 // @f4 0x141d50340
@@ -19,19 +20,6 @@ enum D3D11_DEPTH_WRITE_MASK
 {
     D3D11_DEPTH_WRITE_MASK_ZERO = 0,
     D3D11_DEPTH_WRITE_MASK_ALL = 1,
-};
-
-// src: Windows SDK (d3d11.h)
-enum D3D11_COMPARISON_FUNC
-{
-    D3D11_COMPARISON_NEVER = 1,
-    D3D11_COMPARISON_LESS = 2,
-    D3D11_COMPARISON_EQUAL = 3,
-    D3D11_COMPARISON_LESS_EQUAL = 4,
-    D3D11_COMPARISON_GREATER = 5,
-    D3D11_COMPARISON_NOT_EQUAL = 6,
-    D3D11_COMPARISON_GREATER_EQUAL = 7,
-    D3D11_COMPARISON_ALWAYS = 8,
 };
 
 // src: Windows SDK (d3d11.h)

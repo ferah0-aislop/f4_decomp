@@ -2,11 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x141099a60
 namespace f4m_141099a60 {
@@ -60,9 +63,6 @@ public:
  STATE eState;
  CombatNavmeshSearch(CombatPathBuilder*,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 };
-class CombatPathingGoalPolicy {
-public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
-};
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(DAT_145c08da0),fMinDistance(0) {}
 };
@@ -75,7 +75,6 @@ public:
  void Setup(CombatNavmeshSearch*);
 };
 class BSNavmesh;
-struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};

@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -1489,8 +1490,7 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
 };
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class TESObjectREFR {

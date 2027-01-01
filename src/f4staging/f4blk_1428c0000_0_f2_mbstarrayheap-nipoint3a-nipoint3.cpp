@@ -15,6 +15,9 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
+#include "D3D11_MAP.h"
 
 // @f4 0x1428c0780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -43,7 +46,6 @@ struct D3D11_MAPPED_SUBRESOURCE {
 };
 struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
-enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext {
     virtual void QueryInterface();
     virtual void AddRef();
@@ -346,8 +348,8 @@ class VertexShader {
     unsigned char ConstantTable[32];
 };
 enum class ConstantGroupLevel : int { Geometry = 2 };
-enum class RasterStateCullMode : int {};
-enum class DepthStencilDepthMode : int {};
+using ::BSGraphics::RasterStateCullMode;
+using ::BSGraphics::DepthStencilDepthMode;
 class Renderer {
   public:
     static Renderer &GetSingleton();

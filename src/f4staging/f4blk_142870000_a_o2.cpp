@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142870000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiColorA.h"
 
 
 // @f4 0x14287a450
@@ -84,13 +85,6 @@ bool FUN_14287aa90(void* apArg)
 
 // @f4 0x14287abf0
 namespace f4m_14287abf0 {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSSkyShader;
 

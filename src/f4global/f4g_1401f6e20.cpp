@@ -1,10 +1,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "TESObjectREFR.h"
 #include "Workshop_ExtraData.h"
 #include "MemoryManager.h"
 #include <functional>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 typedef BSTArray<unsigned, BSTArrayHeapAllocator> FormArray;
 struct RefSet;
@@ -84,11 +86,6 @@ static inline FormIterator begin(const FormArray &grids) {
 static inline FormIterator end(const FormArray &grids) {
   return Empty(grids) ? 0 : static_cast<unsigned *>(grids.data) + grids.size;
 }
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *FUN_141b138a0(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *FUN_140152c90(unsigned int aiSearchID);

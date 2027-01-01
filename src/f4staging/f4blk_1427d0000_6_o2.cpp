@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1427d60b0
 namespace f4m_1427d60b0 {
@@ -161,14 +163,6 @@ void FUN_1427d63c0(uint32_t index)
 
 // @f4 0x1427d6420
 namespace f4m_1427d6420 {
-class NiColor {
-public:
-    float r, g, b;
-};
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 class NiPoint4 {
 public:
     float x, y, z, w;

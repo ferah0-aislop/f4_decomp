@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -43,10 +44,6 @@ class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
 
-// src: PC_PDB_2019 (BSNavmeshVertex, 12 bytes)
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes)
 struct BSNavmeshTriangle {

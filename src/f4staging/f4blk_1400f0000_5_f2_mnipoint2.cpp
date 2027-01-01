@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSTArray_inst.h"
+#include "MODEL_COUNT_TYPE.h"
 
 // @f4 0x1400f5d60
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -140,8 +141,6 @@ public:
 namespace BSTextureDB {
     void PurgeUnusedTextures(bool abFullFlush);
 }
-
-enum MODEL_COUNT_TYPE {};
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>: the heap block, then the count)
 

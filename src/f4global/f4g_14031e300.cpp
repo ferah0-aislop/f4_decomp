@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "FORM.h"
+#include "MEM_CONTEXT.h"
+#include "BGSMod_Template_Items.h"
 
 // src: PC_PDB_2019 0x14031e300 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method and enumerator names, the function-local static's name, slots, bases,
@@ -40,12 +42,6 @@ enum CHUNK_ID
     STCP_ID = 0x50435453,
     OBLT_ID = 0x544C424F,
     LLCT_ID = 0x54434C4C
-};
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_GAME_FORMS = 0x62
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
@@ -179,11 +175,6 @@ namespace BGSMod
 {
     namespace Template
     {
-        class Items
-        {
-        public:
-            void Load(TESFile*);
-        };
     }
 }
 

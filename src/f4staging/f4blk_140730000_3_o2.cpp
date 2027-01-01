@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1407332b0
 namespace f4m_1407332b0 {
@@ -507,7 +508,6 @@ Holder_140733a80* FUN_140733a80(Holder_140733a80* self, uint32_t size)
 // @f4 0x140733ae0
 namespace f4m_140733ae0 {
 class MemoryManager;
-class ScrapHeap;
 uint8_t * FUN_140733ae0(uint8_t *self,uint32_t a1);
 class MemoryManager {
     friend uint8_t * FUN_140733ae0(uint8_t *self,uint32_t a1);
@@ -515,10 +515,6 @@ public:
     ScrapHeap * GetThreadScrapHeap();
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class ScrapHeap {
-public:
-    void * Allocate(unsigned __int64, unsigned __int64);
 };
 
 extern uint8_t DAT_1438cc980;

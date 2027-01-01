@@ -2293,7 +2293,7 @@
 "?FUN_141ad8920@@YAHPEBUSoundNode@@AEBURefreshEach@@@Z":"0x141ad8920",
 "?FUN_141add8c0@@YAXPEAUSoundSet@@@Z":"0x141add8c0",
 "?FUN_141aee560@@YAXPEAVSoundMessageList@@@Z":"0x141aee560",
-"?FUN_141b13830@@YAXPEAUBSTObjectArenaScrapAllocBase@@@Z":"0x141b13830",
+"?FUN_141b13830@@YAXPEAVBSTObjectArenaScrapAllocBase@@@Z":"0x141b13830",
 "?FreeMessage@BSAudioManager@@IEAAXPEAVBSSoundMessage@@@Z":"0x141ad1f60",
 "?IsEmpty@SoundMessageList@@QEBA_NXZ":"0x141ae5480",
 "?Pop@SoundMessageStack@@QEAAPEAVBSSoundMessage@@XZ":"0x141aee890",
@@ -9442,7 +9442,7 @@
 ],
 "symbols":{
 "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z":"0x141b13f70",
-"?DAT_143848c20@@3UNiColor@@B":"0x143848c20",
+"?DAT_143848c20@@3VNiColor@@B":"0x143848c20",
 "?DAT_145c08f08@@3PEAVIRendererResourceManager@@EA":"0x145c08f08",
 "?DAT_146565420@@3PEAUColorQueryI@bhkVisualDebugger@@EA":"0x146565420",
 "?Deallocate@ScrapHeap@@QEAAXPEAX@Z":"0x141b14580",
@@ -40945,7 +40945,7 @@
 "?FUN_141b0e470@@YAPEAVScrapHeap@@PEAVMemoryManager@@@Z":"0x141b0e470",
 "?FUN_141b0f450@@YAXPEAXPEAI@Z":"0x141b0f450",
 "?FUN_141b10d00@@YAXPEAUBSTArrayBase@@@Z":"0x141b10d00",
-"?FUN_141b13f70@@YAPEAXPEAVScrapHeap@@_K1@Z":"0x141b13f70"
+"?Allocate@ScrapHeap@@QEAAPEAX_K0@Z":"0x141b13f70"
 }
 },
 {

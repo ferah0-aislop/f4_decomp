@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // src: PC_PDB_2019 0x14224f7a0 (function name, parameter names, the locals matrix, matF, r, color and a)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -584,12 +585,6 @@ private:
     unsigned long Flags;
     Extra Bonus;
     VU value;
-};
-
-// src: PDB 1.10.155 (enumeration and the enumerator of the array type)
-enum BuiltinTraitsType
-{
-    Traits_Array = 7
 };
 
 // src: PDB 1.10.155 (class, base, members Flags, TraitsType and pVM, GetTraitsType, IsClassTraits, GetVM); the members

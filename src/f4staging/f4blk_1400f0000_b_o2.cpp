@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "MODEL_COUNT_TYPE.h"
 
 // @f4 0x1400fb020
 namespace f4m_1400fb020 {
@@ -32,13 +33,6 @@ public:
 
 extern TESDataHandler* DAT_1458cf080;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
-
-// src: PC_PDB_2019 (MODEL_COUNT_TYPE)
-enum MODEL_COUNT_TYPE
-{
-    MODEL_COUNT_ATTACHED,
-    MODEL_COUNT_GRID
-};
 
 // src: PC_PDB_2019 (TES)
 class TES

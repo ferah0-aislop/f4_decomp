@@ -12,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
 
 // @f4 0x1412b7070
 namespace f4m_1412b7070 {
@@ -475,10 +476,6 @@ namespace f4m_1412b7610 {
 // src: PC_PDB_2019 0x1412b7610
 
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 class NiAVObject;
 class NiNode;

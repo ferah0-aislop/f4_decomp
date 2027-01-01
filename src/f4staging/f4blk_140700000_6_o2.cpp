@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "TESFile.h"
 #include "BGSLoadGameBuffer.h"
+#include "TESCondition.h"
 
 // @f4 0x140706260
 namespace f4m_140706260 {
@@ -32,13 +33,6 @@ enum CHUNK_ID {
 
 class TESConditionItem;
 
-// A list of conditions.  src: PC_PDB_2019 0x140706260 (callee TESCondition::LoadCompact)
-class TESCondition {
-public:
-    void LoadCompact(TESFile* apFile);
-
-    TESConditionItem* pHead;
-};
 
 class IProcedureTreeItem;
 

@@ -13,6 +13,8 @@
 #include <cstdint>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1410a0030
 namespace f4m_1410a0030 {
@@ -346,11 +348,6 @@ class CombatTargetLocationSearch : public CombatObject {
 
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
@@ -360,11 +357,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
 class CombatNavmeshSearch;
 class CombatPathingRequest;
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
@@ -630,19 +622,9 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140310000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x140312270
 namespace f4m_140312270 {
@@ -160,30 +162,6 @@ float FUN_140312500(Bounds140312500* bounds)
 
 // @f4 0x140312530
 namespace f4m_140312530 {
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-
-    NiColorA() {}
-
-    NiColorA(float afR, float afG, float afB, float afA)
-        : r(afR), g(afG), b(afB), a(afA)
-    {
-    }
-
-    NiColorA& operator*=(float afScalar)
-    {
-        r *= afScalar;
-        g *= afScalar;
-        b *= afScalar;
-        a *= afScalar;
-        return *this;
-    }
-};
 
 // src: PC_PDB_2019 0x140312530
 NiColorA CreateNiColorA(unsigned int auiPackedRGB)

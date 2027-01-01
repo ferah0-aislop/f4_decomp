@@ -5,6 +5,8 @@
 #include <string.h>
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_DisplayTraitsType.h"
 
 // @f4 0x1420bd320
 namespace f4m_1420bd320 {
@@ -918,15 +920,10 @@ inline bool IsQNameObject(const Value& v)
 namespace Abc
 {
 // src: PDB 1.10.155 (enumerations and enumerators)
-enum MultinameKindBits
-{
-    MN_NS_Mask = 3,
-    MN_NS_Qualified = 0,
-    MN_NS_Runtime = 1,
-    MN_NS_Multi = 2,
-    MN_NameLate = 4,
-    MN_Attr = 8
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Multi;
+using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 enum MultinameKind
 {
     MN_QName = 0,
@@ -1211,11 +1208,9 @@ public:
     unsigned char unknown040[0x18];
 };
 // src: PDB 1.10.155 (enumeration, the display object container and end enumerators)
-enum DisplayTraitsType
-{
-    Traits_DisplayObjectContainer = 24,
-    Traits_DisplayObject_End = 29
-};
+using ::Scaleform::GFx::AS3::DisplayTraitsType;
+using ::Scaleform::GFx::AS3::Traits_DisplayObjectContainer;
+using ::Scaleform::GFx::AS3::Traits_DisplayObject_End;
 // Whether an object is an instance of a display object container class
 inline bool AreDisplayObjectContainerTraits(Object* obj)
 {

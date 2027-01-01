@@ -22,6 +22,8 @@
 #include "IKeywordFormBase.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -500,11 +502,6 @@ void TESObjectCELL::UpdateTrees() {
 namespace f4m_1403b99d0 {
 extern __declspec(thread) int32_t DAT_146a8c9c0;
 
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
-
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
 {
@@ -745,10 +742,6 @@ bool FUN_1403f40e0(TESObjectREFR* apRef);
 extern TESBoundObject* DAT_1459d6f00;   // three base objects the first pass handles first (meaning unknown)
 extern TESBoundObject* DAT_1459d6ef0;
 extern TESBoundObject* DAT_1459d6f08;
-
-enum IO_TASK_PRIORITY
-{
-};
 
 class ModelLoader
 {

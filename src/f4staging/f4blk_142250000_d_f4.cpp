@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_PlayState.h"
 
 
 // @f4 0x14225d810
@@ -291,11 +292,8 @@ namespace Scaleform
     namespace GFx
     {
         // src: PDB 1.10.155 (enum values)
-        enum PlayState
-        {
-            State_Playing = 0,
-            State_Stopped = 1
-        };
+        using ::Scaleform::GFx::PlayState;
+        using ::Scaleform::GFx::State_Stopped;
 
         // src: PDB 1.10.155 (members)
         struct ASStringNode

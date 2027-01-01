@@ -12,6 +12,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142733220
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,14 +38,6 @@ inline void* operator new(size_t aSize)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types)
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12,
-    MC_VM_OBJECT = 0x14,
-    MC_VM_TYPES = 0x15
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext
@@ -527,10 +521,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: the member)
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: the base, Deallocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

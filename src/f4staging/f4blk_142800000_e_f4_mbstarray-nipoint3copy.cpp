@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiColor.h"
 
 // @f4 0x14280e5b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,10 +24,6 @@ namespace f4m_14280e5b0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;   // the thread's memory context
 extern uint32_t DAT_1438c99a8;
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 extern NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 extern NiColor DAT_145c0a048;    // NiColor::WHITE

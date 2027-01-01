@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140410000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140418140
 namespace f4m_140418140 {
@@ -27,12 +29,6 @@ protected:
 
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& arLock) : m_pLock(&arLock) { m_pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (m_pLock) m_pLock->UnlockWrite(); }
-    BSReadWriteLock* m_pLock;
-};
 
 class BSExtraData {
 public:

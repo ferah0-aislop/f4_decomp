@@ -8,23 +8,13 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "IO_TASK_PRIORITY.h"
 
 template <class T> inline T PassValue(T value) { return value; }
 
 
 // The thread's memory-context id (.tls + 0x9c0).
 extern "C" __declspec(thread) unsigned int DAT_146a8c9c0;
-
-// src: PC_PDB_2019 IO_TASK_PRIORITY
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL,
-    IO_TASK_PRIORITY_VERY_HIGH,
-    IO_TASK_PRIORITY_HIGH,
-    IO_TASK_PRIORITY_MID,
-    IO_TASK_PRIORITY_LOW,
-    IO_TASK_PRIORITY_VERY_LOW
-};
 
 // src: PC_PDB_2019 SubgraphIdentifier
 struct SubgraphIdentifier

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x14063e170
 namespace f4m_14063e170 {
@@ -449,12 +450,6 @@ struct hknpCollisionQueryContext
 };
 
 
-class CFilter
-{
-  public:
-    CFilter() : m_filter(0) {}
-    unsigned m_filter;
-};
 struct hknpBodyId
 {
     hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
@@ -556,10 +551,10 @@ static __forceinline void FindClosestPoint(const lambda_f5df66dfe4da355a45664a0b
 int lambda_f5df66dfe4da355a45664a0b453908c5::operator()(bhkNPCollisionObject *apColObj) const
 {
     CFilter ifilter = apColObj->GetCollisionFilterInfo();
-    unsigned type = ifilter.m_filter & 0x7f;
+    unsigned type = ifilter.uiFilter & 0x7f;
     if (type == 8 || type - 0x20 <= 1)
     {
-        unsigned layer = (ifilter.m_filter >> 8) & 0x1f;
+        unsigned layer = (ifilter.uiFilter >> 8) & 0x1f;
         bool ok;
         switch (layer)
         {

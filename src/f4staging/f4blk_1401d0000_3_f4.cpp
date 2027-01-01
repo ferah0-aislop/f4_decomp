@@ -8,14 +8,10 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1401d3230
 namespace f4m_1401d3230 {
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT
-{
-    MC_LAND = 105  // src: reasoned name
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext

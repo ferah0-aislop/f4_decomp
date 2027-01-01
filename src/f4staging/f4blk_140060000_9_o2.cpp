@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "TESFile.h"
 #include "BGSLocalizedString.h"
+#include "TESModel.h"
 
 // @f4 0x140069000
 namespace f4m_140069000 {
@@ -920,17 +921,6 @@ public:
 };
 class MagicItem : public TESForm {
   char formState[200];
-};
-class TESModel {
-public:
-  static void LoadModelChunk(TESModel *, TESFile *);
-  void *methods;
-  const char *cModel;
-  void *pTexturesA;
-  void *pMaterialsA;
-  unsigned *pAddonsA;
-  unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials,
-      cFlags;
 };
 class BGSModelMaterialSwap : public TESModel {
 public:

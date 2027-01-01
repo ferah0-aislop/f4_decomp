@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x141054cc0
 namespace f4m_141054cc0 {
@@ -90,13 +91,7 @@ class MagicItem;
 
 namespace MagicSystem
 {
-enum CastingSource
-{
-    CS_LEFT_HAND,
-    CS_RIGHT_HAND,
-    CS_VOICE,
-    CS_INSTANT
-};
+using ::MagicSystem::CastingSource;
 }
 
 namespace MagicUtilities

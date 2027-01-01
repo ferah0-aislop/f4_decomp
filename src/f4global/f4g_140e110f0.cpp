@@ -9,6 +9,7 @@
 #include <new>
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 PACKAGE_OBJECT_TYPE, MagicSystem and MEM_CONTEXT
 enum PACKAGE_OBJECT_TYPE {
@@ -29,7 +30,6 @@ namespace MagicSystem {
     };
 }
 
-enum MEM_CONTEXT { MC_GAME_EFFECTS = 0x5c };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 
 // src: PC_PDB_2019 AutoMemContext, scope entry 0x1400078e0 and leave 0x140007bd0

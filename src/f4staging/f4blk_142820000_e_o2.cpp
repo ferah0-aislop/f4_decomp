@@ -2,23 +2,22 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
+#include "NiColorA.h"
 
 // @f4 0x14282e190
 namespace f4m_14282e190 {
 namespace BSGraphics
 {
     // src: PC_PDB_2019, DepthStencilStateSetDepthMode and AlphaBlendStateSetMode
-    enum DepthStencilDepthMode
-    {
-        kDepthTestAndWrite = 3 // src: reasoned from the opaque decal depth state
-    };
+    using ::BSGraphics::DepthStencilDepthMode;
+    using ::BSGraphics::kDepthTestAndWrite;
 
-    enum AlphaBlendMode
-    {
-        kBlendDisabled = 0,
-        kBlendDecals = 1,
-        kBlendOpaqueDecals = 2
-    }; // src: reasoned from the opaque decal passes
+    using ::BSGraphics::AlphaBlendMode;
+    using ::BSGraphics::kBlendDisabled;
+    using ::BSGraphics::kBlendDecals;
+    using ::BSGraphics::kBlendOpaqueDecals; // src: reasoned from the opaque decal passes
 
     struct RendererShadowState // src: PC_PDB_2019, RendererShadowState
     {
@@ -120,7 +119,7 @@ namespace f4m_14282e300 {
 class BSDFPrePassShader;
 class BSShaderAccumulator;
 namespace BSGraphics {
-enum DepthStencilDepthMode {};
+using ::BSGraphics::DepthStencilDepthMode;
 }
 class BSDFPrePassShader {
 public:
@@ -512,9 +511,6 @@ extern bool DAT_146733409;
 class NiCamera;
 class BSShaderAccumulator;
 
-struct NiColorA {
-    float r, g, b, a;
-};
 extern NiColorA DAT_146723050;
 extern unsigned int DAT_146723060;
 

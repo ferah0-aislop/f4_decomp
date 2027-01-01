@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1410bc0c0
 namespace f4m_1410bc0c0 {
@@ -776,12 +777,6 @@ public:
 };
 
 
-struct BSFastNavmeshTriHandle
-{
-    void* m_pData;                          // +0x00
-    unsigned short m_usIndex;               // +0x08
-    unsigned char m_pad_000a[6];            // +0x0a
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {
@@ -792,7 +787,7 @@ struct FindEdgePredicateB
 {
     bool operator()(const BSFastNavmeshEdgeHandle& arEntry, const BSFastNavmeshEdgeHandle& arValue) const
     {
-        return arEntry.m_pData == arValue.m_pData && arEntry.m_usIndex == arValue.m_usIndex;
+        return arEntry.pNavMesh == arValue.pNavMesh && arEntry.usTriangle == arValue.usTriangle;
     }
 };
 
@@ -829,12 +824,6 @@ public:
 };
 
 
-struct BSFastNavmeshTriHandle
-{
-    void* m_pData;                          // +0x00
-    unsigned short m_usIndex;               // +0x08
-    unsigned char m_pad_000a[6];            // +0x0a
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {
@@ -845,7 +834,7 @@ struct FindEdgeFunctor
 {
     bool operator()(const BSFastNavmeshEdgeHandle& arEntry, const BSFastNavmeshEdgeHandle& arValue) const
     {
-        return arEntry.m_pData == arValue.m_pData && arEntry.m_usIndex == arValue.m_usIndex;
+        return arEntry.pNavMesh == arValue.pNavMesh && arEntry.usTriangle == arValue.usTriangle;
     }
 };
 

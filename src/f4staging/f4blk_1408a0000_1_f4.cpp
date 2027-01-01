@@ -17,6 +17,7 @@
 #include "BSPointerHandleManager.h"
 #include "MagicItem.h"
 #include "BGSObjectInstance.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1408a1210
 namespace f4m_1408a1210 {
@@ -282,9 +283,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: PDB 1.10.155 (the projectile: its base and members at their offsets)

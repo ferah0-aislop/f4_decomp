@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "SubrecordType.h"
 
 // @f4 0x14033b110
 namespace f4m_14033b110 {
@@ -145,36 +146,6 @@ void FUN_141b0ed40(ScratchChunk*);
 void FUN_140159870(FullNameComponent*, PluginFile*);
 void FUN_140051400(void*, PluginFile*);
 void FUN_1401544d0(Door*, PluginFile*);
-enum SubrecordType
-{
-    kMODC = 0x43444f4d,
-    kMODD = 0x44444f4d,
-    kMODL = 0x4c444f4d,
-    kMODS = 0x53444f4d,
-    kMODT = 0x54444f4d,
-    kMOSD = 0x44534f4d,
-    kDAMC = 0x434d4144,
-    kVMAD = 0x44414d56,
-    kEDID = 0x44494445,
-    kOBND = 0x444e424f,
-    kDSTD = 0x44545344,
-    kOBTE = 0x4554424f,
-    kFULL = 0x4c4c5546,
-    kOBML = 0x4c4d424f,
-    kANAM = 0x4d414e41,
-    kBNAM = 0x4d414e42,
-    kCNAM = 0x4d414e43,
-    kFNAM = 0x4d414e46,
-    kONAM = 0x4d414e4f,
-    kSNAM = 0x4d414e53,
-    kTNAM = 0x4d414e54,
-    kNTRM = 0x4d52544e,
-    kPTRN = 0x4e525450,
-    kOBLT = 0x544c424f,
-    kSTCP = 0x50435453,
-    kDEST = 0x54534544,
-    kKSIZ = 0x5a49534b
-};
 struct AllocationContext
 {
     int32_t previous;

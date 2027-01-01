@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142700000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142700150
 namespace f4m_142700150 {
@@ -565,11 +567,6 @@ public:
     };
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    ~BSTObjectArenaScrapAllocBase() throw();
-
-    void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* pBlock) const throw();

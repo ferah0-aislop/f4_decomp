@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 
 // @f4 0x140fd1d60
@@ -14,9 +15,7 @@ class NiPoint3;
 class NiNode;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-    LIMB_NONE = 0
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 struct hknpCollisionResult {

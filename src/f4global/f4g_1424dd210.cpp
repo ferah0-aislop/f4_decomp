@@ -16,6 +16,8 @@
 #include "NiTransform.h"
 #include <float.h>
 #include <math.h>
+#include "BSFastNavmeshTriHandle.h"
+#include "BSNavmeshVertex.h"
 
 extern const float DAT_1438a65a8;
 extern const float DAT_14302ea60;
@@ -24,10 +26,6 @@ extern const float DAT_142c52e94;
 
 extern const float DAT_142c48d60;
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 class BSNavmeshTriangle
 {
@@ -253,12 +251,6 @@ class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 };
 
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* navmesh;
-    unsigned short triIndex;
-    unsigned char gap_0x000a[6];
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {
@@ -538,7 +530,7 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
     for (int i = 0; i < (unsigned short)openEdgesA.size; ++i)
     {
         BSFastNavmeshEdgeHandle& handleA = openEdgesA[i];
-        BSNavmeshTriangle& triA = arspDestNavmesh.pPtr->Triangles[handleA.triIndex];
+        BSNavmeshTriangle& triA = arspDestNavmesh.pPtr->Triangles[handleA.usTriangle];
         if (triA.IsDeleted())
             continue;
 
@@ -558,10 +550,10 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
         for (int j = 0; j < (unsigned short)openEdgesB.size; ++j)
         {
             BSFastNavmeshEdgeHandle& handleB = openEdgesB[j];
-            if (handleA.triIndex == handleB.triIndex)
+            if (handleA.usTriangle == handleB.usTriangle)
                 continue;
 
-            BSNavmeshTriangle& triB = arspDestNavmesh.pPtr->Triangles[handleB.triIndex];
+            BSNavmeshTriangle& triB = arspDestNavmesh.pPtr->Triangles[handleB.usTriangle];
             if (triB.IsDeleted())
                 continue;
 
@@ -592,7 +584,7 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
                 {
                     NiPoint3& destVert = arspDestNavmesh.pPtr->Vertices[vB0].Location;
                     destVert.z = destVert.z > closestPoint.z ? destVert.z : closestPoint.z;
-                    BreakEdgeAndUpdateOpenEdgeList(handleA.navmesh, i, vB0, openEdgesA);
+                    BreakEdgeAndUpdateOpenEdgeList(handleA.pNavMesh, i, vB0, openEdgesA);
                     break;
                 }
             }
@@ -610,7 +602,7 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
                     {
                         NiPoint3& destVert = arspDestNavmesh.pPtr->Vertices[vB1].Location;
                         destVert.z = destVert.z > closestPoint.z ? destVert.z : closestPoint.z;
-                        BreakEdgeAndUpdateOpenEdgeList(handleA.navmesh, i, vB1, openEdgesA);
+                        BreakEdgeAndUpdateOpenEdgeList(handleA.pNavMesh, i, vB1, openEdgesA);
                         break;
                     }
                 }
@@ -625,7 +617,7 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
                 {
                     NiPoint3& destVert = arspDestNavmesh.pPtr->Vertices[vA0].Location;
                     destVert.z = destVert.z > closestPoint.z ? destVert.z : closestPoint.z;
-                    BreakEdgeAndUpdateOpenEdgeList(handleB.navmesh, j, vA0, openEdgesB);
+                    BreakEdgeAndUpdateOpenEdgeList(handleB.pNavMesh, j, vA0, openEdgesB);
                     continue;
                 }
             }
@@ -639,7 +631,7 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
                 {
                     NiPoint3& destVert = arspDestNavmesh.pPtr->Vertices[vA1].Location;
                     destVert.z = destVert.z > closestPoint.z ? destVert.z : closestPoint.z;
-                    BreakEdgeAndUpdateOpenEdgeList(handleB.navmesh, j, vA1, openEdgesB);
+                    BreakEdgeAndUpdateOpenEdgeList(handleB.pNavMesh, j, vA1, openEdgesB);
                 }
             }
         }
@@ -647,11 +639,11 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
 
     for (const BSFastNavmeshEdgeHandle& edgeA : openEdgesA)
     {
-        unsigned short triIndexA = edgeA.triIndex;
+        unsigned short triIndexA = edgeA.usTriangle;
         if (triIndexA < oldDestTriCount)
             continue;
 
-        BSNavmeshTriangle& triA = edgeA.navmesh->Triangles[triIndexA];
+        BSNavmeshTriangle& triA = edgeA.pNavMesh->Triangles[triIndexA];
         if (triA.IsDeleted())
             continue;
 
@@ -661,11 +653,11 @@ void DynamicNavmesh::BuildThread::AppendNavmeshToNavmesh(const BSTSmartPointer<N
 
         for (const BSFastNavmeshEdgeHandle& edgeB : openEdgesB)
         {
-            unsigned short triIndexB = edgeB.triIndex;
+            unsigned short triIndexB = edgeB.usTriangle;
             if (triIndexA == triIndexB)
                 continue;
 
-            BSNavmeshTriangle& triB = edgeB.navmesh->Triangles[triIndexB];
+            BSNavmeshTriangle& triB = edgeB.pNavMesh->Triangles[triIndexB];
             if (triB.IsDeleted())
                 continue;
 

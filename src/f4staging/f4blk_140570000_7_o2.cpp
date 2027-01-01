@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140570000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <windows.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140577150
 namespace f4m_140577150 {
@@ -627,12 +629,6 @@ void BGSQuestObjective::UpdateCurrentTargetList(BSScrapArray<TESQuestTarget*>& a
 
 // @f4 0x140577a40
 namespace f4m_140577a40 {
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>

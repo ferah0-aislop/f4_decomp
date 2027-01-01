@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <math.h>
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x1423270f0
 namespace f4m_1423270f0 {
@@ -1188,13 +1189,9 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_Blur,
-            Filter_Shadow,
-            Filter_Glow,
-            Filter_Bevel
-        };
+        using ::Scaleform::Render::FilterType;
+        using ::Scaleform::Render::Filter_Blur;
+        using ::Scaleform::Render::Filter_Shadow;
 
         enum
         {

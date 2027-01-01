@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1402fd9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -12,9 +14,7 @@ namespace f4m_1402fd9d0 {
 
 // src: PC_PDB_2019 0x1402fd9d0
 
-enum IO_TASK_PRIORITY {};
 enum ENUM_LOD_MULT {};
-enum MEM_CONTEXT {};
 
 extern "C" __declspec(thread) unsigned int DAT_146a8c6d4;
 extern unsigned char DAT_1436e25a0;

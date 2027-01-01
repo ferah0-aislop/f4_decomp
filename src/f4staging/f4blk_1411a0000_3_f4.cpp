@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1411a0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411a3ca0
 namespace f4m_1411a3ca0 {
@@ -13,11 +15,6 @@ public:
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
 class CombatNavmeshSearch;
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-    CombatPathingGoalPolicy() : pSearch(0) {}
-};
 class Actor;
 struct BSTSmartPointerIntrusiveRefCount {};
 class BSPathingLOSGridMap {

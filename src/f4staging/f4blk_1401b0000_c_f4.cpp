@@ -10,6 +10,8 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
+#include "NiColorA.h"
 
 // @f4 0x1401bc060
 namespace f4m_1401bc060 {
@@ -34,11 +36,6 @@ public:
 };
 
 class BSFadeNode : public NiRefObject {};
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BGSPrimitive
 {
@@ -103,12 +100,6 @@ struct ContextGuard {
     ~ContextGuard() { DAT_146a8c9c0 = saved; }
 };
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BGSPrimitive {
     void** vtable;
@@ -167,11 +158,6 @@ public:
     void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
 protected:
     static void UpdateInitState(char*, unsigned int*);
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

@@ -25,6 +25,7 @@
 #include "NiMatrix3.h"
 #include "NiNode.h"
 #include "NiTransform.h"
+#include "MagicSystem_CastingSource.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -52,12 +53,6 @@ class ExtraDataList;
 struct LOADED_REF_DATA;
 
 namespace MagicSystem {
-    enum CastingSource {
-        kLeftHand = 0,
-        kRightHand = 1,
-        kOther = 2,
-        kInstant = 3
-    };
 }
 
 

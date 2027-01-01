@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1418b52f0
 namespace f4m_1418b52f0 {
@@ -341,15 +342,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 // The TLS slot holding this thread's scrap heap.  src: reasoned name
 extern unsigned long DAT_145b02960;
 
-// A per-thread bump allocator: blocks grow up from base; top is the next free byte.  src: reasoned name
-struct ScrapHeap {
-    char pad0[0x10];
-    int limit;
-    char pad14[0x4];
-    char* top;
-    char pad20[0x8];
-    char* base;
-};
 
 void FUN_141507190(ScrapHeap* heap, void* block, int size);
 

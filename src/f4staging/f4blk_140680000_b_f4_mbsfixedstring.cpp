@@ -8,18 +8,13 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "TESTexture.h"
+#include "TESModel.h"
 
 // @f4 0x14068b6e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_14068b6e0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class TESModel : public BaseFormComponent {
-public:
-    virtual const char *GetModel() const;
-    BSFixedString cModel;
-    char resources[32];
-};
 class TESModelTri : public TESModel {};
 class BSLightingShaderProperty;
 class BSShaderData {

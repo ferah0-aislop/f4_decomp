@@ -6,6 +6,7 @@
 #include <new>
 #include <cstddef>
 #include <cstdint>
+#include "NiColor.h"
 
 // @f4 0x141bd1080
 namespace f4m_141bd1080 {
@@ -52,14 +53,6 @@ namespace f4m_141bd10e0 {
 // src: PC_PDB_2019 0x141bd10e0 (declaration types; members are read and written at byte offsets)
 // NiColorExtraData::NiColorExtraData(class NiColor) (symbols file)
 
-// src: RTTI
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI
 class NiColorA

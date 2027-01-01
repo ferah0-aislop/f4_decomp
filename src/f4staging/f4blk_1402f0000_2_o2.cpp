@@ -15,6 +15,8 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "TESDescription.h"
+#include "SubrecordType.h"
+#include "TESModel.h"
 
 // @f4 0x1402f2030
 namespace f4m_1402f2030 {
@@ -34,22 +36,6 @@ struct BaseFormComponent
 
 
 
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
-};
 
 struct BGSModelMaterialSwap : TESModel
 {
@@ -147,22 +133,6 @@ struct BaseFormComponent
 
 
 
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;             // 08
-    void* pTexturesA;                 // 10
-    void* pMaterialsA;                // 18
-    void* pAddonsA;                   // 20
-    unsigned char uiNumTextures;      // 28
-    unsigned char uiNumTexturesSRGB;  // 29
-    unsigned char uiNumAddons;        // 2A
-    unsigned char NumMaterials;       // 2B
-    unsigned char cFlags;             // 2C
-
-    virtual const char* GetModel() const;        // 07
-    virtual void SetModel(const char* a_model);  // 08
-    virtual void* GetAsModelMaterialSwap();      // 09
-};
 
 struct BGSModelMaterialSwap : TESModel
 {
@@ -553,33 +523,6 @@ void FUN_140047620(AttachParentData*, PluginFile*, LoadableObject*);
 void FUN_140051400(void*, PluginFile*);
 void FUN_1401544d0(LoadableObject*, PluginFile*);
 
-enum SubrecordType
-{
-    kVMAD = 0x44414d56,
-    kDESC = 0x43534544,
-    kMODC = 0x43444f4d,
-    kDATA = 0x41544144,
-    kNAM1 = 0x314d414e,
-    kMODD = 0x44444f4d,
-    kMODL = 0x4c444f4d,
-    kMODT = 0x54444f4d,
-    kMOSD = 0x44534f4d,
-    kOBND = 0x444e424f,
-    kEDID = 0x44494445,
-    kFULL = 0x4c4c5546,
-    kMNAM = 0x4d414e4d,
-    kLNAM = 0x4d414e4c,
-    kFNAM = 0x4d414e46,
-    kANAM = 0x4d414e41,
-    kPNAM = 0x4d414e50,
-    kOBTE = 0x4554424f,
-    kOBLT = 0x544c424f,
-    kOBML = 0x4c4d424f,
-    kMODS = 0x53444f4d,
-    kSTCP = 0x50435453,
-    kPTRN = 0x4e525450
-};
-
 struct AllocationContext
 {
     int32_t previous;
@@ -838,10 +781,6 @@ public:
 
 namespace BGSMod {
     namespace Template {
-        class Items : public BaseFormComponent {
-        public:
-            void* aData[3];
-        };
     }
 
     class Container {

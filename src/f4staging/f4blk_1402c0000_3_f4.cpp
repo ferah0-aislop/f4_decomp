@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESCondition.h"
 
 // @f4 0x1402c31a0
 namespace f4m_1402c31a0 {
@@ -533,11 +534,6 @@ template <class T>
 struct Unknown1402c3700Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
-};
 
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)

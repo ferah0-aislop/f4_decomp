@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkSerializeUtil_SaveOptionBits.h"
 
 // @f4 0x141db9050
 namespace f4m_141db9050 {
@@ -1140,14 +1141,8 @@ public:
 
 namespace hkSerializeUtil
 {
-    enum SaveOptionBits
-    {
-        SAVE_DEFAULT = 0x00,
-        SAVE_TEXT_FORMAT = 0x01,
-        SAVE_SERIALIZE_IGNORED_MEMBERS = 0x02,
-        SAVE_WRITE_ATTRIBUTES = 0x04,
-        SAVE_CONCISE = 0x08
-    };
+    using ::hkSerializeUtil::SaveOptionBits;
+    using ::hkSerializeUtil::SAVE_DEFAULT;
     struct SaveOptions : public hkFlags<SaveOptionBits, int>
     {
         SaveOptions(SaveOptionBits b = SAVE_DEFAULT) : hkFlags<SaveOptionBits, int>(b) {}

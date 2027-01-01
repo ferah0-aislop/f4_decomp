@@ -1,4 +1,5 @@
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -30,21 +31,13 @@
 #include <DirectXMath.h>
 #include "TESFullName.h"
 #include "NiUpdateData.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-    void Deallocate(void* ptr);
-};
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
-    void* Allocate(size_t size, size_t alignment) { return heap->Allocate(size, alignment); }
+    void* Allocate(size_t size, size_t alignment) { return pScrapHeap->Allocate(size, alignment); }
 };
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {

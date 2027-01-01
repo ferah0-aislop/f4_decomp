@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include <cmath>
 #include <new>
+#include "CombatObjectBase.h"
 
 // @f4 0x141094f60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -30,7 +31,7 @@ public:
 };
 
 // src: RTTI base classes
-class CombatObjectBase : public NiRefObject {};
+
 class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;

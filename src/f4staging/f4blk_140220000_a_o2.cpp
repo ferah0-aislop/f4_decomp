@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14022a020
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -664,10 +665,6 @@ public:
     };
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

@@ -14,6 +14,8 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x140878000
 namespace f4m_140878000 {
@@ -808,22 +810,12 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
@@ -1154,10 +1146,6 @@ void FUN_140878e70(void* obj)
 // @f4 0x140878e80
 namespace f4m_140878e80 {
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;

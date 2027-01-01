@@ -9,6 +9,8 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1412710d0
 namespace f4m_1412710d0 {
@@ -389,14 +391,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
@@ -852,13 +846,6 @@ struct Unknown141271a20Rect {
     float m_bottom;
 };
 
-// src: PC_PDB_2019 NiColorA
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 UIShaderColors (layout)
 struct UIShaderColors {

@@ -1,6 +1,8 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
@@ -47,11 +49,6 @@ public:
     BSTSmartPointer<BShkbGlobalTransitionData, BSTSmartPointerHavokRefCount> spGlobalTransitionData;   // 0x110
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;   // 0x0
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

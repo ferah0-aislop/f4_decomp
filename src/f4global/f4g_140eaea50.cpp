@@ -8,6 +8,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142d43650
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
@@ -28,6 +29,8 @@
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
 #include "NiNode.h"
+#include "PLAYER_ACTION.h"
+#include "CFilter.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
@@ -279,17 +282,6 @@ public:
     bool QFlag(unsigned int auiBit) const { return ((uiProjectileFlags >> auiBit) & 1) != 0; }
 };
 
-// stand-in for the collision filter word
-class CFilter
-{
-public:
-    CFilter() {}
-    CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    unsigned int GetLayer() const { return uiFilter & 0x7f; }
-
-    unsigned int uiFilter;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -699,11 +691,6 @@ hknpActionManager* FUN_141d6d880(hknpBSWorld* apWorld);
 void FUN_141d6d890(hknpBSWorld* apWorld);
 void FUN_141d6d8b0(hknpBSWorld* apWorld);
 void FUN_141d6d8f0(hknpBSWorld* apWorld);
-
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_GRAB = 4
-};
 
 class PlayerCharacter : public Actor
 {

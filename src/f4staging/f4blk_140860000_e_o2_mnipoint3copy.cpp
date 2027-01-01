@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140860000_e_o2_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14086e710
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -51,16 +53,6 @@ public:
     CombatPathingRequest* pPtr; // src: shared smart pointer layout
 };
 
-struct BSFastNavmeshTriHandle // src: PC_PDB_2019, base of BSFastNavmeshTriLocation
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle)
-        : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle)
-    {
-    }
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-};
 
 struct BSFastNavmeshTriLocation // src: PC_PDB_2019
     : public BSFastNavmeshTriHandle

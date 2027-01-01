@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x141134000
 namespace f4m_141134000 {
@@ -356,11 +358,6 @@ extern "C" uint32_t FUN_141134530(Cls_141134530* self)
 
 // @f4 0x141134590
 namespace f4m_141134590 {
-struct BSFastNavmeshTriHandle
-{
-    const void* pNavmesh;
-    uint16_t usTriangleIndex;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {
@@ -377,11 +374,6 @@ public:
     uint8_t Flags;
 };
 
-class CombatPathingGoalPolicy
-{
-public:
-    uint64_t unk00;
-};
 
 class CombatPathingGoalPolicyFlankDistant : public CombatPathingGoalPolicy
 {
@@ -947,22 +939,12 @@ class CombatNavmeshSearch;
 class CombatPathingRequest;
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: a goal location.  src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {

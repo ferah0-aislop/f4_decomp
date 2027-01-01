@@ -8,16 +8,13 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 enum BSEventNotifyControl
 {
     kContinue = 0,
     kStop = 1
-};
-
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
 };
 
 // Sets the thread's memory context for the scope and restores it on exit.
@@ -83,12 +80,6 @@ public:
     BSScrapArray() {}
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 struct TESContainerChangedEvent
 {

@@ -5,6 +5,7 @@
 #include <cstring>
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // @f4 0x1422aa310
 namespace f4m_1422aa310 {
@@ -966,7 +967,7 @@ class FlashUI;
 class ASRefCountCollector;
 class XMLSupport;
 
-namespace Abc { enum MultinameKind { MN_QName = 0 }; }
+namespace Abc { using ::Scaleform::GFx::AS3::Abc::MultinameKind; }
 
 class Multiname
 {
@@ -1350,10 +1351,7 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum value)
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             // src: PDB 1.10.155 (members, constructor)

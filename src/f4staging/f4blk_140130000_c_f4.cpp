@@ -7,6 +7,7 @@
 #include "BaseFormComponent.h"
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14013c3d0
 namespace f4m_14013c3d0 {
@@ -174,15 +175,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_CRITICAL,
-    IO_TASK_PRIORITY_VERY_HIGH,
-    IO_TASK_PRIORITY_HIGH,
-    IO_TASK_PRIORITY_MID,
-    IO_TASK_PRIORITY_LOW,
-    IO_TASK_PRIORITY_VERY_LOW
-};
 
 class IOTask {
 public:

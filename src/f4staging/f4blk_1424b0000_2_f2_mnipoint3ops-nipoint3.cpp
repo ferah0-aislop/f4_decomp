@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b2d30
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -15,9 +16,6 @@ namespace f4m_1424b2d30 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct BSNavmeshVertex {
-  NiPoint3 location;
-};
 
 struct EdgeEndpoints {
   unsigned short start, end;
@@ -40,7 +38,7 @@ public:
     return static_cast<const BSNavmeshTriangle *>(Triangles.data)[index];
   }
   const NiPoint3 &getVertex(unsigned short index) const {
-    return static_cast<const BSNavmeshVertex *>(Vertices.data)[index].location;
+    return static_cast<const BSNavmeshVertex *>(Vertices.data)[index].Location;
   }
 
   EdgeEndpoints endpoints(unsigned short triangle, int edge) const {

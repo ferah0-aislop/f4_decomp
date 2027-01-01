@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult_140cf5760.h"
 
 // @f4 0x1403cf4e0
 namespace f4m_1403cf4e0 {
@@ -932,7 +933,8 @@ namespace f4m_1403cfe40 {
 
 namespace BSContainer
 {
-enum ForEachResult_140cf5760 { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::kContinue;
 }
 
 struct LoadedCellLambda_140cf5760

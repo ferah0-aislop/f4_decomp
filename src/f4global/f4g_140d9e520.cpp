@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "IKeywordFormBase.h"
+#include "TESModel.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -241,14 +242,6 @@ namespace BGSBodyPartDefs
 // src: PC_PDB_2019 BGSBodyPart member layout
 
 
-class TESModel : public BaseFormComponent
-{
-    BSFixedString model;
-    uint64_t unresolved10;
-    uint64_t unresolved18;
-    uint64_t unresolved20;
-    uint64_t unresolved28;
-};
 
 // src: PC_PDB_2019 member layout and the body part actor value lookup
 class BGSBodyPart

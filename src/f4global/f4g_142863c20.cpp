@@ -16,6 +16,8 @@
 #include "NiPoint3A.h"
 #include "NiTransform.h"
 #include "NiRTTI.h"
+#include "D3D11_MAP.h"
+#include "NiColor.h"
 struct ID3D11Buffer;
 struct ID3D11DomainShader;
 struct ID3D11HullShader;
@@ -24,8 +26,6 @@ struct ID3D11ShaderResourceView;
 struct ID3D11Texture2D;
 struct ID3D11UnorderedAccessView;
 struct ID3D11VertexShader;
-
-enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 
 struct D3D11_MAPPED_SUBRESOURCE {
     void* pData;
@@ -282,9 +282,7 @@ XMMATRIX FUN_14064bb00(CXMMATRIX left, CXMMATRIX right)
 
 // Short field names, stand-in types and inline helper names are ours unless identified by the symbols.
 // These layouts describe the members used by the geometry pass.
-struct NiColor {
-    float red, green, blue;
-};
+
 struct NiBound {
     NiPoint3 center;
     float radius;
@@ -1656,9 +1654,9 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         }
     }
     float* emittance = PS(pixel, 2);
-    emittance[0] = powf(property->Emittance().red * property->emitColorScale, 2.2f);
-    emittance[1] = powf(property->Emittance().green * property->emitColorScale, 2.2f);
-    emittance[2] = powf(property->Emittance().blue * property->emitColorScale, 2.2f);
+    emittance[0] = powf(property->Emittance().r * property->emitColorScale, 2.2f);
+    emittance[1] = powf(property->Emittance().g * property->emitColorScale, 2.2f);
+    emittance[2] = powf(property->Emittance().b * property->emitColorScale, 2.2f);
     if (features & (1u << 14)) {
         const BSLightingShaderMaterialGlowmap* glowmap =
             static_cast<const BSLightingShaderMaterialGlowmap*>(property->material);

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14004a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -187,13 +189,6 @@ public:
     uint32_t uiSize;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

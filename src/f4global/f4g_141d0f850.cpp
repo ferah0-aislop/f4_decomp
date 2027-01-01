@@ -2,12 +2,8 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void* memory);
-};
 
 template<class TElement, class TAllocator> class BSTArray;
 

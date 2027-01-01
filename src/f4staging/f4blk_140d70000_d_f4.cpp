@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140d70000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "CFilter.h"
 
 // @f4 0x140d7d580
 namespace f4m_140d7d580 {
@@ -50,12 +52,6 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle) {
     return M;
 }
 
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    unsigned uiFilter;
-};
 
 class bhkNPCollisionObject {
 public:

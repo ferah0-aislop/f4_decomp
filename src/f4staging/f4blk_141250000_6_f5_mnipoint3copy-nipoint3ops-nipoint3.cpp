@@ -20,6 +20,7 @@
 #include <emmintrin.h>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "CFilter.h"
 
 // @f4 0x1412565e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -275,12 +276,6 @@ namespace BSSpring {
     };
 }
 
-class CFilter {
-public:
-    uint32_t QSystemGroup() const { return uiFilter >> 16; }
-
-    uint32_t uiFilter;   // 0x0
-};
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;

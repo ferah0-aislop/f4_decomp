@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 
 // @f4 0x1420d5960
 namespace f4m_1420d5960 {
@@ -173,7 +174,8 @@ protected:
     SPInt Index;
 };
 
-enum ValueKind { CONSTANT_Undefined = 0 };
+using ::Scaleform::GFx::AS3::Abc::ValueKind;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Undefined;
 
 class ValueDetail
 {

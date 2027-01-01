@@ -1,9 +1,11 @@
 // Workshop::ExtraData::AddItem: if the reference's radiation power value is positive, gathers the
 // potential power connections around it and makes them.
 
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "TESObjectREFR.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 namespace Workshop
 {
@@ -46,13 +48,6 @@ public:
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (class and member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (base, Allocate and its parameter)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

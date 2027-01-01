@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <new>
 #include <intrin.h>
+#include "hkJobSpuType.h"
 
 // @f4 0x141f540f0
 namespace f4m_141f540f0 {
@@ -1232,7 +1233,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
 enum hkbNodeType {};   // enumerators are not in the PDB facts
 // Havok/behavior/utilities/variables/hkvariabletweakinghelper.h:31  (size 0x88)

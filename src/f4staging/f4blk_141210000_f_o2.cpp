@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <float.h>
@@ -10,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14121f000
 namespace f4m_14121f000 {
@@ -123,11 +125,6 @@ public:
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
 extern const NiPoint3 DAT_145c08da0;
-class CombatPathingGoalPolicy {
-    CombatPathingRequest* pRequest;
-public:
-    CombatPathingGoalPolicy() : pRequest(0) {}
-};
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
     NiPoint3 Location;
     float fMinDistance;

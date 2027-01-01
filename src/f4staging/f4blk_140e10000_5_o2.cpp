@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "BGSInventoryList.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e151d0
 namespace f4m_140e151d0 {
@@ -767,7 +768,7 @@ class MagicItem;
 class ActorValueInfo;
 class Actor;
 
-namespace MagicSystem { enum CastingSource { kLeftHand = 0, kRightHand = 1 }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 enum SOUL_LEVEL { kSoulNone = 0, kSoulPetty = 1, kSoulLesser = 2,
                   kSoulCommon = 3, kSoulGreater = 4, kSoulGrand = 5 };

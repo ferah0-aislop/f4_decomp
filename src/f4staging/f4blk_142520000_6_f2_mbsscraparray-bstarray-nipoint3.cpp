@@ -9,6 +9,7 @@
 #include <float.h>
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x142526190
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,22 +67,19 @@ struct BSNavmeshTriangle {
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
 };
-struct BSNavmeshVertex {
-  NiPoint3 location;
-};
 class BSNavmesh {
 public:
   __forceinline void GetCenter(unsigned short index, NiPoint3 &center) const {
     const BSNavmeshTriangle &triangle = Triangles[index];
-    const NiPoint3 &first = Vertices[triangle.Vertices[0]].location;
+    const NiPoint3 &first = Vertices[triangle.Vertices[0]].Location;
     center.x = first.x;
     center.y = first.y;
     center.z = first.z;
-    const NiPoint3 &second = Vertices[triangle.Vertices[1]].location;
+    const NiPoint3 &second = Vertices[triangle.Vertices[1]].Location;
     center.x += second.x;
     center.y += second.y;
     center.z += second.z;
-    const NiPoint3 &third = Vertices[triangle.Vertices[2]].location;
+    const NiPoint3 &third = Vertices[triangle.Vertices[2]].Location;
     center.x += third.x;
     center.y += third.y;
     center.z += third.z;

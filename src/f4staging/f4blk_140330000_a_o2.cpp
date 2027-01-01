@@ -8,6 +8,7 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14033a020
 namespace f4m_14033a020 {
@@ -91,11 +92,6 @@ public:
     uint64_t unk08;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSOpenCloseForm
 {

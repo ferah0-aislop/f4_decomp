@@ -17,6 +17,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -64,11 +66,9 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource {};
 }
 enum BIPED_OBJECT {};
 enum EQUIP_TYPE {};
-enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
 enum RESET_3D_FLAGS {};
 enum UI_MESSAGE_RESULTS {};

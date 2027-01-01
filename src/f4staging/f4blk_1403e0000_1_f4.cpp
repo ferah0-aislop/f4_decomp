@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "NiColor.h"
 
 // @f4 0x1403e1000
 namespace f4m_1403e1000 {
@@ -719,11 +720,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
 };
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor() {}
-};
 
 
 class TESObjectREFR;

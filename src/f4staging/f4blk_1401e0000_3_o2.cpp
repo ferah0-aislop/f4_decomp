@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "NiUpdateData.h"
+#include "CFilter.h"
 
 // @f4 0x1401e3110
 namespace f4m_1401e3110 {
@@ -469,11 +470,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 namespace hknpMotionPropertiesId {
     enum Preset {

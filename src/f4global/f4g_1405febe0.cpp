@@ -15,6 +15,7 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "TESModel.h"
 
 // src: PC_PDB_2019 0x1405febe0, Shared/TESForms/Character/TESRace.cpp (names, layouts, local names).
 
@@ -320,14 +321,6 @@ public:
 protected:
     void AllocateNewSpellList(unsigned count);
     void* storage[2];
-};
-class TESModel : public BaseFormComponent
-{
-public:
-    static void LoadModelChunk(TESModel* model, TESFile* file);
-    virtual const char* GetModel() const;
-    virtual void SetModel(const char* path);
-    unsigned char storage[0x28];
 };
 class BGSVoiceType { public: static BGSVoiceType* QDefaultVoiceType(SEX sex); };
 namespace BGSMod { namespace Template { class Items { public: void Load(TESFile* file); }; } }

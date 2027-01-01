@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_Render_PrimitiveFillFlags.h"
+#include "Scaleform_Render_SampleMode.h"
 
 // @f4 0x142151290
 namespace f4m_142151290 {
@@ -71,10 +73,7 @@ namespace Scaleform
         {
             Wrap_Clamp = 1
         };
-        enum SampleMode
-        {
-            Sample_Linear = 2
-        };
+        using ::Scaleform::Render::SampleMode;
 
         // src: PDB 1.10.155 (enum PrimitiveFillType)
         enum PrimitiveFillType
@@ -96,15 +95,9 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum PrimitiveFillFlags)
-        enum PrimitiveFillFlags
-        {
-            FF_Multiply = 1,
-            FF_Invert = 2,
-            FF_AlphaWrite = 4,
-            FF_Cxform = 8,
-            FF_3DProjection = 0x10,
-            FF_Blending = 0x20
-        };
+        using ::Scaleform::Render::PrimitiveFillFlags;
+        using ::Scaleform::Render::FF_Cxform;
+        using ::Scaleform::Render::FF_Blending;
 
         // src: PDB 1.10.155 (class template Size)
         template <class T>

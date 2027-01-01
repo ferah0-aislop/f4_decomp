@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
@@ -13,6 +14,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1412cb710
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -433,12 +435,6 @@ public:
 
 extern BSFixedString DAT_1458d5030;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    uint64_t unk00;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const;

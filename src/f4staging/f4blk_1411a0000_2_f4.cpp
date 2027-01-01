@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1411a0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411a2050
 namespace f4m_1411a2050 {
@@ -57,9 +59,6 @@ public:
  const AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>* pAlternateGoalNode;
  STATE eState;
  CombatNavmeshSearch(CombatPathBuilder*,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
-};
-class CombatPathingGoalPolicy {
-public: CombatNavmeshSearch* pSearch;CombatPathingGoalPolicy():pSearch(0) {} void Setup(CombatNavmeshSearch* search) { pSearch=search; }
 };
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public: NiPoint3 Location;float fMinDistance;CombatPathingGoalPolicyRetreat():Location(DAT_145c08da0),fMinDistance(0) {}

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140d586f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -18,12 +19,6 @@ namespace f4m_140d586f0 {
 
 // src: PC_PDB_2019 0x140d586f0
 // src: PDB 1.10.155 (class layouts, members and template arguments; untouched ranges are gaps named by their offset)
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT)
-enum MEM_CONTEXT
-{
-    MC_GAME_SYSTEM = 0x56
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext

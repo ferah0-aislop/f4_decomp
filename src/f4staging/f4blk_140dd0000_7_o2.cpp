@@ -7,6 +7,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult_140d23300.h"
 
 // @f4 0x140dd7100
 namespace f4m_140dd7100 {
@@ -108,11 +109,8 @@ namespace f4m_140dd7280 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-enum ForEachResult_140d23300 : __int32 {
-	Stop = 0x0,
-	Continue = 0x1,
-	SkipChildren = 0x2,
-};
+using ::BSContainer::ForEachResult_140d23300;
+using ::BSContainer::Continue;
 }
 
 struct AIProcess_140d23300;
@@ -716,11 +714,8 @@ namespace f4m_140dd7a10 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-enum ForEachResult_140d23300 : __int32 {
-	Stop = 0x0,
-	Continue = 0x1,
-	SkipChildren = 0x2,
-};
+using ::BSContainer::ForEachResult_140d23300;
+using ::BSContainer::Continue;
 }
 
 struct AIProcess_140d23300;
@@ -870,11 +865,8 @@ namespace f4m_140dd7d30 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-enum ForEachResult_140d23300 : __int32 {
-	Stop = 0x0,
-	Continue = 0x1,
-	SkipChildren = 0x2,
-};
+using ::BSContainer::ForEachResult_140d23300;
+using ::BSContainer::Continue;
 }
 
 struct AIProcess_140d23300;

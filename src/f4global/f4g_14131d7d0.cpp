@@ -4,16 +4,13 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // Converts a merged bound script's saved property values into script variables for a game object.
 
 // The current thread's memory context id.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
-enum MEM_CONTEXT {
-    MC_VM_OBJECT = 0x14
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext {
@@ -36,11 +33,6 @@ public:
 // src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSContainer {
 // src: PC_PDB_2019 (enum name)

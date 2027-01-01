@@ -1,4 +1,5 @@
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -10,6 +11,7 @@
 #include "NiTObjectArray.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -41,12 +43,6 @@ class AddCellGrassTask {
 
 extern bool FUN_140153cc0(const TESForm *self);
 
-class BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-
-  public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
     struct Page {

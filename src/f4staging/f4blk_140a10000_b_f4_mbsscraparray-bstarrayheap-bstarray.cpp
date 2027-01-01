@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -13,6 +14,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -105,10 +107,6 @@ return iterator(!size ? 0 : GetData() + size);
 };
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  BSTObjectArenaScrapAllocBase();
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 struct BSTObjectArenaHeapAlloc {};
 

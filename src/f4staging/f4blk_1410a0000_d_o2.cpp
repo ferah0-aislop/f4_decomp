@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1410ad040
 namespace f4m_1410ad040 {
@@ -319,10 +320,6 @@ namespace f4m_1410ad2c0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410ad2c0(void*, CombatObjectBase* product)
@@ -339,10 +336,6 @@ namespace f4m_1410ad2e0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410ad2e0(void*, CombatObjectBase* product)
@@ -359,10 +352,6 @@ namespace f4m_1410ad300 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410ad300(void*, CombatObjectBase* product)
@@ -379,10 +368,6 @@ namespace f4m_1410ad320 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410ad320(void*, CombatObjectBase* product)

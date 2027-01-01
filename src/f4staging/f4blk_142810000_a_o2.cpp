@@ -14,14 +14,22 @@
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
 #include "NiNode.h"
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
+#include "D3D11_MAP.h"
+#include "NiColorA.h"
 
 // @f4 0x14281a010
 namespace f4m_14281a010 {
 namespace BSGraphics {
 enum SetRenderTargetMode { kRestoreTarget = 3 };
-enum AlphaBlendWriteMode { kDefaultColorWrites = 1 };
-enum RasterStateCullMode { kDefaultCullMode = 1 };
-enum AlphaBlendMode { kNoBlending = 0 };
+using ::BSGraphics::AlphaBlendWriteMode;
+using ::BSGraphics::kDefaultColorWrites;
+using ::BSGraphics::RasterStateCullMode;
+using ::BSGraphics::kDefaultCullMode;
+using ::BSGraphics::AlphaBlendMode;
+using ::BSGraphics::kNoBlending;
 enum ShadowStateDirtyFlags { kRasterStateDirty = 8, kAlphaBlendStateDirty = 16 };
 
 class RenderTargetManager {
@@ -174,7 +182,6 @@ struct D3D11_MAPPED_SUBRESOURCE {
   void *pData;
   unsigned RowPitch, DepthPitch;
 };
-enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct ID3D11DeviceContext : ID3D11DeviceChild {
   virtual void VSSetConstantBuffers(unsigned, unsigned,
                                     ID3D11Buffer *const *) throw() = 0;
@@ -282,9 +289,6 @@ extern unsigned DAT_146722be8, DAT_1438cb3e8;
 extern __declspec(thread) ID3D11DeviceContext *DAT_146a8cb18;
 extern __declspec(thread) BSGraphics::Context *DAT_146a8cb20;
 extern BSGraphics::Context *DAT_1461ddc68;
-struct NiColorA {
-  float r, g, b, a;
-};
 extern NiColorA DAT_146722c20[16];
 // src: PC_PDB_2019 0x14281a180
 void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
@@ -1053,10 +1057,6 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& ak
 
 // @f4 0x14281acb0
 namespace f4m_14281acb0 {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 struct NiFrustumPlanes {
     char data[112];

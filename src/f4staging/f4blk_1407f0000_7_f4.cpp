@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1407f0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
+#include "TESCondition.h"
 
 // @f4 0x1407f7080
 namespace f4m_1407f7080 {
@@ -43,14 +45,6 @@ public:
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
 };
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
-};
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
 public:
@@ -87,14 +81,6 @@ public:
     void* data;
 };
 
-// A list of conditions.  src: PC_PDB_2019 (class name)
-class TESCondition {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESCondition();
-    ~TESCondition();
-    void* head;
-};
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10d00(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

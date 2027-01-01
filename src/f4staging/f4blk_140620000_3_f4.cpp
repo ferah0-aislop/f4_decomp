@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESCondition.h"
 
 // @f4 0x140623250
 namespace f4m_140623250 {
@@ -383,11 +384,6 @@ class TESConditionItem;
 class TESResponse;
 class BGSScene;
 
-// src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    TESConditionItem* pHead;
-};
 
 // src: PC_PDB_2019 TOPIC_INFO_DATA
 struct TOPIC_INFO_DATA {

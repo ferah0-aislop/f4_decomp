@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <math.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1425581f0
 namespace f4m_1425581f0 {
@@ -79,11 +80,6 @@ public:
 
 class BSNavmesh;
 
-// Field names guessed.
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavmesh;
-    uint16_t usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
@@ -272,10 +268,6 @@ struct GenerateNodeForArcParameters;
 
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavmesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;

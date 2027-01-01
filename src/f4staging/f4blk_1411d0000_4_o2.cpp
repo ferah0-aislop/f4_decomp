@@ -15,6 +15,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411d4010
 namespace f4m_1411d4010 {
@@ -519,11 +520,6 @@ class CombatCoverSearch;
 class CombatNavmeshSearch;
 class CombatPathingRequest;
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {
@@ -788,12 +784,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1073,12 +1063,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1356,12 +1340,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1626,12 +1604,6 @@ public:
 extern CombatPathManager* DAT_145a5c770;    // the combat path manager
 
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1917,11 +1889,6 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // Goal policy: find cover.  src: PC_PDB_2019 CombatPathingGoalPolicyFindCover
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy {

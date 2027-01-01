@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x14109e270
 namespace f4m_14109e270 {
@@ -154,10 +155,6 @@ namespace f4m_14109e380 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e380(void*, CombatObjectBase* product)
@@ -174,10 +171,6 @@ namespace f4m_14109e3a0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e3a0(void*, CombatObjectBase* product)
@@ -194,10 +187,6 @@ namespace f4m_14109e3c0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e3c0(void*, CombatObjectBase* product)
@@ -214,10 +203,6 @@ namespace f4m_14109e3e0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e3e0(void*, CombatObjectBase* product)
@@ -254,10 +239,6 @@ namespace f4m_14109e420 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e420(void*, CombatObjectBase* product)
@@ -274,10 +255,6 @@ namespace f4m_14109e440 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e440(void*, CombatObjectBase* product)
@@ -294,10 +271,6 @@ namespace f4m_14109e460 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14109e460(void*, CombatObjectBase* product)

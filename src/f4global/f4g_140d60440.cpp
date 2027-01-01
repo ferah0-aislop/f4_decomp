@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include "BGSEquipIndex.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 // src: PC_PDB_2019 bsmain/bspointerhandle.h: the handle constructors and the handle smart pointer.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21,5> > : public BSUntypedPointerHandle<21,5>
 {
@@ -179,8 +181,6 @@ extern U32 DAT_1438cce00;
 extern char DAT_1438cc980[];
 extern const Obj DAT_142d3e268[];
 
-class NiColor { public: float r, g, b; };
-class NiColorA { public: float r, g, b, a; };
 void FUN_1427d6130(Obj, const NiColor&);
 void FUN_1428108a0(Obj, Obj, bool, bool);  // RemoveObject@ShadowSceneNode
 bool FUN_141ba5830(const NiPointer<NiRefObject>&);  // Add@NiObjectGarbage

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CFilter.h"
 
 // @f4 0x141da2030
 namespace f4m_141da2030 {
@@ -725,12 +726,6 @@ public:
     T* pObject;
 };
 
-class CFilter
-{
-public:
-    CFilter();
-    unsigned int uiFilterInfo;
-};
 
 template <class T, class Allocator>
 class BSTArray
@@ -785,7 +780,7 @@ public:
 
 BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionObject* apColObj)
 {
-    if ((apColObj->GetCollisionFilterInfo().uiFilterInfo & 0x7F) != 0x1E)
+    if ((apColObj->GetCollisionFilterInfo().uiFilter & 0x7F) != 0x1E)
         return BSVisit::BSVC_Continue;
 
     const hknpShape* pShape = apColObj->GetShape();

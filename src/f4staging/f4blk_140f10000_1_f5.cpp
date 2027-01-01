@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140f11a30
 namespace f4m_140f11a30 {
@@ -111,7 +112,6 @@ struct NearbyActor {
   float distanceSquared;
 };
 extern NearbyActor DAT_145ac8ef0[][64];
-enum PLAYER_ACTION : int { kNoAction = 0 };
 class BGSDialogueBranch;
 class BGSKeyword;
 class TESIdleForm;

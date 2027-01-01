@@ -10,17 +10,12 @@
 #include "TESWorldSpace.h"
 #include "BGSSaveGameBuffer.h"
 #include "BSScrapArray.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1404968a0
 namespace f4m_1404968a0 {
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory contexts allocations are filed under. Only the one this function uses is listed; its name is reasoned.
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_SKY_CELL = 0x67
-};
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 // src: shared symbol map ??0AutoMemContext@@QEAA@W4MEM_CONTEXT@@_NPEBDH@Z (the constructor, which the game inlines

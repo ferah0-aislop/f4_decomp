@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_5_f5_mnipoint2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT2_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
@@ -9,6 +10,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "NiNode.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140645e20
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -21,24 +24,7 @@ class BSGeometry;
 class TESWeather;
 class Sky;
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 class NiTexture : public NiRefObject

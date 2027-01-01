@@ -3,6 +3,9 @@
 // this one function needs; type text after the verified addEventListener donor 0x142225860 in the same unit)
 // src: PC_PDB_2019 0x142220bc0
 #include <new.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 typedef __int64 ptrdiff_t;
 namespace Scaleform {
 typedef size_t UPInt;
@@ -17,25 +20,7 @@ typedef unsigned __int64 UInt64; }
 namespace Scaleform {
 typedef double Double; }
 namespace Scaleform {
-enum StatBasicValues {
-StatGroup_Default = 0,
-StatGroup_Core = 16,
-Stat_Mem = StatGroup_Default + 1,
-Stat_Default_Mem = Stat_Mem + 1,
-StatHeap_Start = StatGroup_Core,
-Stat_MaxId = 64 << 6,
-Stat_EntryCount = 512, HeapId_Default = 1 }; enum StatGroup {
-StatGroup_Renderer = 1 << 6,
-StatGroup_RenderGen = 2 << 6,
-StatGroup_GFxFontCache = 3 << 6,
-StatGroup_GFxMovieData = 4 << 6,
-StatGroup_GFxMovieView = 5 << 6,
-StatGroup_GFxRenderCache = 6 << 6,
-StatGroup_GFxPlayer = 7 << 6,
-StatGroup_GFxIME = 8 << 6,
-StatGroup_GFxAmp = 9 << 6,
-Stat_Image_Mem = Stat_Default_Mem + 1, Stat_String_Mem, Stat_Debug_Mem, Stat_DebugHUD_Mem,
-Stat_DebugTracker_Mem, Stat_StatBag_Mem, }; }
+  }
 namespace Scaleform { template<class T> struct ListNode { union { T* pPrev; void* pVoidPrev; }; union { T* pNext; void* pVoidNext; }; };
 template<class T, class B = T> class List { private: ListNode<B> Root; }; }
 namespace Scaleform { class SysAllocBase { };
@@ -397,17 +382,7 @@ static const unsigned Rows = 2; T M[Rows][4]; };
 template <typename T>
 class Matrix2x4 : public Matrix2x4Data<T> { };
 typedef Matrix2x4<float> Matrix2F; }}
-namespace Scaleform { enum GStatRenderer {
-StatRender_Default = StatGroup_Renderer, StatRender_Mem,
-StatRender_MeshStaging_Mem,
-StatRender_RenderPipeline_Mem,
-StatRender_MeshCacheMgmt_Mem,
-StatRender_Context_Mem,
-StatRender_NodeData_Mem,
-StatRender_TreeCache_Mem,
-StatRender_TextureManager_Mem,
-StatRender_MatrixPool_Mem,
-StatRender_Text_Mem, StatRender_Font_Mem }; }
+namespace Scaleform {  }
 namespace Scaleform { namespace Render {
 template <typename T> class Matrix3x4Data { public:
 static const unsigned Rows = 3; T M[Rows][4]; };
@@ -599,15 +574,7 @@ AutoPtr<T>& operator=(T* p);
 T* operator->() const { return pObject; }
 operator bool(void) const { return pObject != 0; } private: T* pObject; bool Owner; }; }
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinTraitsType { Traits_Unknown, Traits_Boolean, Traits_SInt, Traits_UInt, Traits_Number, Traits_String, Traits_Namespace, Traits_Array, Traits_Date,
-Traits_Function, Traits_Dictionary,
-Traits_Vector_object, Traits_QName, Traits_XML, Traits_XMLList, Traits_Activation, Traits_Catch,
-Traits_DisplayObject_Begin,
-Traits_DisplayObject = Traits_DisplayObject_Begin,
-Traits_InteractiveObject, Traits_Shape, Traits_MorphShape, Traits_AVM1Movie, Traits_Bitmap,
-Traits_SimpleButton,
-Traits_DisplayObjectContainer, Traits_Sprite, Traits_MovieClip, Traits_Stage, Traits_Loader,
-Traits_DisplayObject_End, Traits_ByteArray, Traits_Vector_int, Traits_Vector_uint, Traits_Vector_double, Traits_Vector_String }; namespace Instances {
+ namespace Instances {
 namespace fl {
 class GlobalObjectCPP; } }
 class Object : public GASRefCountBase { public: struct DynAttrsKey { struct HashFunctor { }; };

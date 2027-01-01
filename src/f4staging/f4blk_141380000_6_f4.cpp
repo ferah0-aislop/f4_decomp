@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSScript_ErrorLogger_Severity.h"
 
 // @f4 0x141386080
 namespace f4m_141386080 {
@@ -182,13 +183,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {

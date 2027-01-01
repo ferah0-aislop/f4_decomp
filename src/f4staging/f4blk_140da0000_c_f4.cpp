@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140dac560
 namespace f4m_140dac560 {
@@ -455,17 +457,6 @@ inline NiPointer<TESObjectREFR> LookUpRef(const unsigned int& ahHandle)
 	return sp;
 }
 
-// Collision filter info: layer in the low bits, system group in the high 16 bits.
-class CFilter
-{
-public:
-	CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-
-	unsigned int GetSystemGroup() const { return reinterpret_cast<const unsigned short*>(&uiFilter)[1]; }
-	void SetSystemGroup(unsigned int auiGroup) { uiFilter = (uiFilter & 0xffff) | (auiGroup << 16); }
-
-	unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject
 {

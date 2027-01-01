@@ -12,6 +12,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSAutoReadLock.h"
+#include "ScrapHeap.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
@@ -468,13 +469,6 @@ public:
     NiAVObject* m_pkSceneObject;   // 10
 };
 
-// src: PDB 1.10.155 (the members, Allocate and Deallocate with their parameters)
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void* apMem);
-};
 
 namespace BSGraphics
 {

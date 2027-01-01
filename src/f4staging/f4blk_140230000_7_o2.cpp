@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140230000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <new>
 #include "havok_base.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140237840
 namespace f4m_140237840 {
@@ -891,11 +893,6 @@ protected:
 class hknpAnyHitCollector : public hknpClosestHitCollector {
 public:
     __forceinline hknpAnyHitCollector(const CollectorMethods *finalMethods) { reset(); m_hints |= 1; methods = finalMethods; }
-};
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned) const;

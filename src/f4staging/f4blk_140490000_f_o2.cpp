@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
+#include "TESCondition.h"
 
 // @f4 0x14049f000
 namespace f4m_14049f000 {
@@ -510,12 +511,6 @@ public:
     int GetIndexForForm(TESForm* form);
 };
 
-class TESCondition
-{
-public:
-    void ClearAllConditionItems();
-    void* head;
-};
 
 class BGSCameraPath : public TESForm
 {
@@ -826,14 +821,6 @@ public:
 
 TESForm* FUN_140152c90(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void FUN_1401600f0(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 
 

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x142790020
 namespace f4m_142790020 {
@@ -165,7 +166,6 @@ public:
 extern char DAT_1438cc980[];          // MemoryManager cbuffer
 extern unsigned int DAT_1438cce00;    // MemoryManager uiinitFence
 
-class ScrapHeap;
 
 // src: PC_PDB_2019 (member names)
 class MemoryManager {
@@ -185,11 +185,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class ScrapHeap {
-public:
-    void Deallocate(void* pBlock);
-};
 
 // The scrap-heap block of a BSTArray: its heap, then the data and capacity.  src: PC_PDB_2019 (class name)
 class BSScrapArrayAllocator {

@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <cstring>
 #include "BSTArray_inst.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1408217b0
 namespace f4m_1408217b0 {
@@ -24,7 +26,6 @@ protected:
     static void UpdateInitState(char*, unsigned*);
 };
 
-enum MEM_CONTEXT {};
 class AutoMemContext
 {
 public:
@@ -38,7 +39,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
 class FixedLengthMemoryManagementPol;
 template<class T, int Capacity, class Policy> class BSStringT {

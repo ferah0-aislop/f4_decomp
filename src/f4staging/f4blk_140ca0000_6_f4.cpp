@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "Actor.h"
@@ -14,6 +15,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BGSInventoryItem.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140ca6040
 namespace f4m_140ca6040 {
@@ -46,11 +48,6 @@ public:
 };
 extern TESDataHandler* DAT_1458cf080;
 
-class BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class A, class B> struct BSTTuple {
     A first;

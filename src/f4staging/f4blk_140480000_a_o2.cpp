@@ -7,6 +7,7 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "NiColorA.h"
 
 // @f4 0x14048a400
 namespace f4m_14048a400 {
@@ -303,9 +304,6 @@ class TESFullName : public BaseFormComponent {
     BGSLocalizedString cFullName;
 };
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 
 class TESTexture : public BaseFormComponent {

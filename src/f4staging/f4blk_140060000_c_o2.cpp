@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140060000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
 #include <cstring>
+#include "TESCondition.h"
 
 // @f4 0x14006c010
 namespace f4m_14006c010 {
@@ -972,12 +974,6 @@ namespace f4m_14006cd60 {
 class EffectSetting;
 class TESConditionItem;
 
-class TESCondition {
-    TESConditionItem* head;
-
-public:
-    TESCondition();
-};
 
 struct EffectItem {
     struct Data {

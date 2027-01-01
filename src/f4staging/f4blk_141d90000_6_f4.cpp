@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -9,6 +10,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "SHAPE_TYPES.h"
+#include "CFilter.h"
 
 // @f4 0x141d96170
 #pragma push_macro("g_vectorfConstants")
@@ -29,14 +32,6 @@ template <class T> class NiPointer
     }
     ~NiPointer();
     T *m_pObject;
-};
-class CFilter
-{
-  public:
-    __forceinline CFilter() : uiFilter(0)
-    {
-    }
-    unsigned int uiFilter;
 };
 enum MEM_CONTEXT : int
 {
@@ -169,9 +164,6 @@ class bhkCollisionFilter : public hknpCollisionFilter,
             uiNextGroup = 10;
         return uiNextGroup;
     }
-};
-enum SHAPE_TYPES : int
-{
 };
 class bhkCharacterControllerCinfo
 {

@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
 #include "NiAVObject.h"
+#include "CFilter.h"
 
 // @f4 0x140f12200
 namespace f4m_140f12200 {
@@ -886,11 +887,6 @@ struct hkAabb
     hkVector4f m_max;
 };
 
-// Collision filter information of one rigid body.  src: PDB 1.10.155
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 struct bhkNPCollisionObject;
 

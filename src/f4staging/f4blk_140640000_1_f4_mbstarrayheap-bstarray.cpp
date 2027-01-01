@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140641c50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -204,11 +206,6 @@ uint32_t Find(const BSTArray<TArrayItem, TArrayAllocator>& array, const TItem& i
     return result;
 }
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    uint64_t unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

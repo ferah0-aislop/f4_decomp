@@ -10,6 +10,7 @@
 #include <utility>
 #include <xutility>
 #include <string.h>
+#include "Json_ValueType.h"
 
 // @f4 0x14148a020
 namespace f4m_14148a020 {
@@ -1093,7 +1094,15 @@ extern wchar_t DAT_142db8ee8[];
 extern void (__cdecl* DAT_142c17b18)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 class Value {
 public:
   class CZString {
@@ -1204,7 +1213,15 @@ extern wchar_t DAT_142db8898[];
 extern void (__cdecl* DAT_142c17b18)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 class Value {
 public:
   class CZString {

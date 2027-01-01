@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TESModel.h"
 
 // @f4 0x1404b1370
 namespace f4m_1404b1370 {
@@ -643,19 +644,6 @@ BSResource::ErrorCode Demand(const char* apName, NiPointer<NiNode>& arspModel, c
 }
 
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf28();
-    virtual void vf30();
-    virtual const char* GetModel();   // slot 7 (+0x38)
-    char pad08[0x30 - 0x08];
-};
 
 
 // src: reasoned layout (only the property list is used here)
@@ -725,21 +713,6 @@ public:
 
 enum { kMaterialObject = 0x82 };
 
-// The model initializer and cleanup distinguish three owned arrays and their counts.
-// The array names follow other TESModel declarations and are guesses.
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    BSFixedString strModel;
-    unsigned int* pTextures;
-    unsigned int* pMaterials;
-    unsigned int* pAddons;
-    uint16_t numTextures;
-    uint8_t numAddons;
-    uint8_t numMaterials;
-    uint8_t uiUnknown2C; // meaning unknown
-};
 
 class BSMaterialObject
 {

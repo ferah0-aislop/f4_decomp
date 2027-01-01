@@ -11,6 +11,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -19,12 +21,6 @@ namespace f4m_140db1730 {
 
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_GAME_ACTOR = 0x65
-};
 
 // src: PDB 1.10.155 (member, constructor and its parameters, destructor): files the thread's allocations under one
 // context while it lives (the thread's context is the shared Setting.h's placeholder)
@@ -57,12 +53,6 @@ enum BUMP_TYPE
     BUMP_TYPE_NONE = -1,
     BUMP_TYPE_SMALL = 0,
     BUMP_TYPE_LARGE = 1
-};
-
-// src: PDB 1.10.155 (enumerator)
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_ACTOR_COLLISION = 14
 };
 
 // src: PDB 1.10.155 (enumerator)

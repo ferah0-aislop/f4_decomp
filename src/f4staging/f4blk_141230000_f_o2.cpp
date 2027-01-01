@@ -17,6 +17,11 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -794,11 +799,6 @@ public:
     uint64_t uiUnknown8;  // meaning unknown
 };
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
 
 class BGSAttackDataForm : public BaseFormComponent
@@ -817,19 +817,6 @@ class BGSPreloadable : public BaseFormComponent
 {
 };
 
-class TESModel : public BaseFormComponent
-{
-public:
-    const char* cModel;         // 0x08 a BSFixedString in the game
-    void* pTexturesA;           // 0x10
-    void* pMaterialsA;          // 0x18
-    uint32_t* pAddonsA;         // 0x20
-    uint8_t uiNumTextures;      // 0x28
-    uint8_t uiNumTexturesSRGB;  // 0x29
-    uint8_t uiNumAddons;        // 0x2A
-    uint8_t NumMaterials;       // 0x2B
-    uint8_t cFlags;             // 0x2C
-};
 
 // Race record data; only the flags word is named (name is a guess).
 struct RACE_DATA
@@ -878,24 +865,8 @@ public:
     uint64_t uiUnknown8;  // meaning unknown
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {

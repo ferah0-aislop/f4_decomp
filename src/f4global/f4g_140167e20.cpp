@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "SpellAllocation.h"
 
 class TESForm {
 public:
@@ -42,7 +43,6 @@ enum FormAllocation { formArray };
 inline void *operator new[](size_t bytes, FormAllocation) {
   return FUN_140042ee0(bytes);
 }
-enum SpellAllocation { spellArray };
 inline void *operator new[](size_t bytes, SpellAllocation) {
   return FUN_141b0efd0(SpellMemory(), bytes, 0, false);
 }

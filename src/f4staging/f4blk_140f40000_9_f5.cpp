@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140f49160
 namespace f4m_140f49160 {
@@ -63,12 +64,6 @@ extern BSFixedString DAT_145b5cd80;   // IDEvent::DisabledEventSC, the user even
 enum INPUT_DEVICE_ID
 {
     ID_NONE = -1
-};
-
-enum INPUT_EVENT_TYPE
-{
-    IET_BUTTON = 0,
-    IET_NONE = 7
 };
 
 enum HANDLED_RESULT

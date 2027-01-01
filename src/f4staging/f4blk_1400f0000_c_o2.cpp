@@ -11,6 +11,7 @@
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
 #include "TESTexture.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400fc030
 namespace f4m_1400fc030 {
@@ -148,9 +149,6 @@ class TESDataHandler {
 public:
     void UnloadCell(TESObjectCELL* cell);
 };
-
-// src: reasoned name for the task priority used when preloading cells
-enum IO_TASK_PRIORITY { kCellPreloadPriority = 5 };
 
 // src: PC_PDB_2019 (member declaration)
 class ExteriorCellLoader {

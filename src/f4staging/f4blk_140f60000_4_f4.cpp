@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f60000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 
 // @f4 0x140f64360
@@ -12,14 +14,6 @@ namespace f4m_140f64360 {
 
 class ScrapHeap;
 
-// src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (class name)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

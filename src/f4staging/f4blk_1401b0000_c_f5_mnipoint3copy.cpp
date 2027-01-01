@@ -9,16 +9,12 @@
 #include "Setting.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1401bc720
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_1401bc720 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

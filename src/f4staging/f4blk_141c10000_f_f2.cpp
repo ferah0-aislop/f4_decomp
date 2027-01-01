@@ -1,30 +1,16 @@
 // src/f4staging/f4blk_141c10000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NICOLORA_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x141c1f0f0
 namespace f4m_141c1f0f0 {
-class NiColorA
-{
-public:
-    float r;  // +0x0
-    float g;  // +0x4
-    float b;  // +0x8
-    float a;  // +0xc
-
-    NiColorA(float fR = 0.0f, float fG = 0.0f, float fB = 0.0f, float fA = 0.0f) : r(fR), g(fG), b(fB), a(fA) {}
-
-    bool operator==(const NiColorA& c) const
-    {
-        return r == c.r && g == c.g && b == c.b && a == c.a;
-    }
-    bool operator!=(const NiColorA& c) const { return !(*this == c); }
-};
 
 class NiAnimationKey
 {
@@ -161,21 +147,6 @@ namespace f4m_141c1f3b0 {
 // src: PC_PDB_2019 0x141c1f3b0 (function name)
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, operator==, operator!=)
-class NiColorA
-{
-public:
-    bool operator==(const NiColorA& other) const
-    {
-        return r == other.r && g == other.g && b == other.b && a == other.a;
-    }
-    bool operator!=(const NiColorA& other) const { return !(*this == other); }
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // NiInterpolator::INVALID_COLORA (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiColorA DAT_14384aa70;

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140f6d030
 namespace f4m_140f6d030 {
@@ -189,14 +190,6 @@ class NiAVObject;
 class bhkWorld;
 class AIProcessData;
 
-// The collision filter word: layer in the low half, system group in the high half.
-class CFilter
-{
-public:
-    CFilter();
-    unsigned int QSystemGroup() const { return uiFilter >> 16; }
-    unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject
 {
@@ -938,14 +931,6 @@ public:
 class NiAVObject;
 class AIProcessData;
 
-// The collision filter word: layer in the low half, system group in the high half.
-class CFilter
-{
-public:
-    CFilter();
-    unsigned int QSystemGroup() const { return uiFilter >> 16; }
-    unsigned int uiFilter;
-};
 
 class hknpBSWorld;
 

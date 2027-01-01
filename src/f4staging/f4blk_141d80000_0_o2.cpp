@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141d80000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x141d80350
 namespace f4m_141d80350 {
@@ -347,14 +349,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (CFilter)
-class CFilter
-{
-public:
-    CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (bhkNPCollisionObject, reduced)
 class bhkNPCollisionObject
@@ -402,10 +396,6 @@ struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> {
     hknpBodyId() : hkHandle(InvalidValue) {}
 };
 
-class CFilter {
-public:
-    unsigned int uiFilter;
-};
 class hknpWorld {
 public:
     enum RebuildCachesMode { REBUILD_COLLISION_CACHES };

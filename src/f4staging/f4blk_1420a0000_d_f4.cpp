@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 
 // @f4 0x1420ad6c0
@@ -412,10 +413,7 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration, the one enumerator Traits_XML with the PDB's value)
-            enum BuiltinTraitsType
-            {
-                Traits_XML = 13
-            };
+            using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
             // src: PDB 1.10.155 (class, members Flags, TraitsType, pConstructor and pParent, the virtual slots up to InitOnDemand,
             // HasConstructorSetup, GetConstructor, GetParent, GetVT, GetTraitsType); the members between are gaps

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140750000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140754de0
 namespace f4m_140754de0 {
@@ -187,13 +189,6 @@ public:
     bool pObjectInitArray[394];
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase, f4decomp_symbols.json
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

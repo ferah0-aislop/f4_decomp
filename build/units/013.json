@@ -22042,7 +22042,7 @@
 "?DAT_146543e20@f4m_141e15890@@3VhkVector4f@@A":"0x146543e20",
 "?DAT_146577270@f4m_141e15890@@3MB":"0x146577270",
 "?GetBody@bhkPickData@f4m_141e15890@@QEBAPEBVhknpBody@2@XZ":"0x141d72c70",
-"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e15890@@QEBA?AVCFilter@2@XZ":"0x141d80640",
+"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e15890@@QEBA?AVCFilter@@XZ":"0x141d80640",
 "?GetGravity@bhkWorld@f4m_141e15890@@QEBAAEBVhkVector4f@@XZ":"0x141d6e840",
 "?GetHitFraction@bhkPickData@f4m_141e15890@@QEBAMXZ":"0x141d72ff0",
 "?HasHit@bhkPickData@f4m_141e15890@@QEBA_NXZ":"0x141d72fd0",
@@ -22445,7 +22445,7 @@
 "??_7hkBaseObject@@6B@":"0x142c4a7c0",
 "?DAT_1438532a8@f4m_141e173f0@@3MA":"0x1438532a8",
 "?DAT_1438637d8@f4m_141e173f0@@3VSetting@@A":"0x1438637d8",
-"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e173f0@@QEBA?AVCFilter@2@XZ":"0x141d80640",
+"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e173f0@@QEBA?AVCFilter@@XZ":"0x141d80640",
 "?PickObject@bhkWorld@f4m_141e173f0@@QEAA_NAEAVbhkPickData@2@@Z":"0x141d70640",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
 "?getState@hknpCharacterContext@f4m_141e173f0@@QEBA?AW4hknpCharacterStateType@hknpCharacterState@2@XZ":"0x1416a60d0",
@@ -23235,7 +23235,7 @@
 "symbols":{
 "?FUN_141d7f860@f4m_141e1b920@@YAPEBVhknpBSWorld@1@PEAVbhkNPCollisionObject@1@@Z":"0x141d7f860",
 "?FUN_141e1c940@f4m_141e1b920@@YAXPEAXII@Z":"0x141e1c940",
-"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e1b920@@QEBA?AVCFilter@2@XZ":"0x141d80640",
+"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e1b920@@QEBA?AVCFilter@@XZ":"0x141d80640",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
 "_tls_index":"0x1467347b4"
 }
@@ -23347,7 +23347,7 @@
 "?FUN_141d7f860@f4m_141e1be40@@YAPEAVhknpBSWorld@1@PEAVbhkNPCollisionObject@1@@Z":"0x141d7f860",
 "?FUN_141e1b0e0@f4m_141e1b0d0@@YAXPEAX0E@Z":"0x141e1b0e0",
 "?FUN_141e1c300@f4m_141e1bae0@@YAXPEAUMember@1@PEAPEAUArg@1@@Z":"0x141e1c300",
-"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e1be40@@QEBA?AVCFilter@2@XZ":"0x141d80640",
+"?GetCollisionFilterInfo@bhkNPCollisionObject@f4m_141e1be40@@QEBA?AVCFilter@@XZ":"0x141d80640",
 "DAT_143828670":"0x143828670"
 }
 },
@@ -33991,7 +33991,7 @@
 "?FUN_1414b01e0@f4m_141ec07a0@@YAXPEAXPEBD@Z":"0x1414b01e0",
 "?FUN_1414b01e0@f4m_141ec0f70@@YAPEAEPEAE0@Z":"0x1414b01e0",
 "?FUN_141506f20@hkLifoAllocator@f4m_141ec0100@@QEAAPEAXH@Z":"0x141506f20",
-"?FUN_141507190@f4m_141ec0080@@YAXPEAUScrapHeap@1@PEAXH@Z":"0x141507190",
+"?FUN_141507190@f4m_141ec0080@@YAXPEAVScrapHeap@@PEAXH@Z":"0x141507190",
 "?FUN_141507190@hkLifoAllocator@f4m_141ec0170@@QEAAXPEAXH@Z":"0x141507190",
 "?g_vectorfConstants@@3QBT__m128@@B":"0x143828450",
 "?hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
@@ -100365,7 +100365,7 @@
 },
 {
 "address":"0x1420b4510",
-"symbol":"?IsNulableType@AS3@GFx@Scaleform@f4m_1420b4510@@YA_NW4BuiltinTraitsType@1234@@Z",
+"symbol":"?IsNulableType@AS3@GFx@Scaleform@f4m_1420b4510@@YA_NW4BuiltinTraitsType@123@@Z",
 "size":9
 },
 {
@@ -111712,7 +111712,7 @@
 "?DAT_142c5b73c@f4m_1420f1e00@@3MA":"0x142c5b73c",
 "?DAT_146577df0@f4m_1420f16d0@@3PEAUApplyColorUpdateEventSource@1@EA":"0x146577df0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
-"?EnableColorMultipliers@BSGFxShaderFXTarget@f4m_1420f1fd0@@AEAAXAEBVNiColor@2@M@Z":"0x1420f2990",
+"?EnableColorMultipliers@BSGFxShaderFXTarget@f4m_1420f1fd0@@AEAAXAEBVNiColor@@M@Z":"0x1420f2990",
 "?FUN_141b10d00@f4m_1420f1690@@YAXPEAUBSTArrayBase@@@Z":"0x141b10d00",
 "?FUN_141b10fc0@f4m_1420f16d0@@YAXPEAUBSTArrayBase@@@Z":"0x141b10fc0",
 "?FUN_141b10fd0@f4m_1420f1690@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b10fd0",
@@ -111729,7 +111729,7 @@
 "?FUN_1420f2be0@FUN_1420f1cf0_Object@f4m_1420f1cf0@@QEAAXXZ":"0x1420f2be0",
 "?FUN_1420f2be0@f4m_1420f1c20@@YAXPEAUObj_1420f1c20@1@@Z":"0x1420f2be0",
 "?FUN_1420f2be0@f4m_1420f1d10@@YA_KXZ":"0x1420f2be0",
-"?FUN_1420f2c90@BSGFxShaderFXTarget@f4m_1420f1fd0@@QEAA?AVNiColor@2@XZ":"0x1420f2c90",
+"?FUN_1420f2c90@BSGFxShaderFXTarget@f4m_1420f1fd0@@QEAA?AVNiColor@@XZ":"0x1420f2c90",
 "?FUN_1420f2c90@f4m_1420f1d40@@YAXPEAUMotionController@1@PEAUVector3@1@@Z":"0x1420f2c90",
 "?FUN_1420f2c90@f4m_1420f1d90@@YAXPEAUObject@1@PEAX@Z":"0x1420f2c90",
 "?FUN_1420ff480@f4m_1420f1570@@YA_NPEAUMovie@1@PEAUMovieValue@1@PEBDPEBXI@Z":"0x1420ff480",
@@ -111760,7 +111760,7 @@
 }
 ],
 "symbols":{
-"??0BSTObjectArenaScrapAllocBase@f4m_1420f2360@@QEAA@XZ":"0x141b13830",
+"??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??1?$BSTObjectArena@UShaderFXBounds@BSGFxShaderFXTarget@f4m_1420f2360@@UBSTObjectArenaScrapAlloc@3@$0CA@@f4m_1420f2360@@QEAA@XZ":"0x1420f36a0",
 "??_7AllocatorFunctor@?$BSTAlignedHeapArrayAllocator@$0BA@@f4m_1420f2360@@6B@":"0x142c6b140",
 "??_7IAllocatorFunctor@BSTArrayBase@@6B@":"0x142c496c8",
@@ -111783,7 +111783,7 @@
 "functions":[
 {
 "address":"0x1420f2990",
-"symbol":"?EnableColorMultipliers@BSGFxShaderFXTarget@f4m_1420f2990@@AEAAXAEBVNiColor@2@M@Z",
+"symbol":"?EnableColorMultipliers@BSGFxShaderFXTarget@f4m_1420f2990@@AEAAXAEBVNiColor@@M@Z",
 "size":581
 }
 ],

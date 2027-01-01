@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiColor.h"
 
 // @f4 0x142811510
 namespace f4m_142811510 {
@@ -56,13 +57,6 @@ private:
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
 static_assert(sizeof(NiNode) == 0x140, "NiNode layout");
 
-// src: PDB 1.10.155 (light colors)
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155 (NiColor::BLACK)
 extern const NiColor DAT_145c0a048;

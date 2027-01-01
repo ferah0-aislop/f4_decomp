@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
 #include <string.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a33220
 namespace f4m_141a33220 {
@@ -997,13 +998,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
 	class Serializer
@@ -1531,17 +1530,7 @@ namespace hks
 struct HksClosure;
 class UpValue;
 }
-enum HksError
-{
-    HKS_NO_ERROR = 0,
-    LUA_ERRSYNTAX = -4,
-    LUA_ERRFILE = -5,
-    LUA_ERRRUN = -100,
-    LUA_ERRMEM = -200,
-    LUA_ERRERR = -300,
-    HKS_THROWING_ERROR = -500,
-    HKS_GC_YIELD = 1,
-};
+using ::hkbInternal::HksError;
 struct hksInstruction
 {
     unsigned int uiUnknown00;

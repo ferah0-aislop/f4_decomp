@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "D3D11_MAP.h"
 
 // @f4 0x141d1f020
 namespace f4m_141d1f020 {
@@ -783,14 +784,6 @@ struct D3D11_MAPPED_SUBRESOURCE {
     void* pData;
     uint32_t RowPitch;
     uint32_t DepthPitch;
-};
-
-enum D3D11_MAP {
-    D3D11_MAP_READ = 1,
-    D3D11_MAP_WRITE = 2,
-    D3D11_MAP_READ_WRITE = 3,
-    D3D11_MAP_WRITE_DISCARD = 4,
-    D3D11_MAP_WRITE_NO_OVERWRITE = 5
 };
 
 struct ID3D11DeviceContext {

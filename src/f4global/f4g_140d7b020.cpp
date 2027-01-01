@@ -1,6 +1,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include "NiPoint3.h"
@@ -16,6 +17,7 @@
 #include "HandleManager.h"
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
+#include "CFilter.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -410,25 +412,6 @@ class BSAudioManager
 };
 
 
-// src: PC_PDB_2019 (CFilter: a collision filter word, its system group in the high half)
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    CFilter(const CFilter& arOther) : uiFilter(arOther.uiFilter) {}
-
-    unsigned int GetSystemGroup() const { return usSystemGroup; }
-
-    union
-    {
-        unsigned int uiFilter;
-        struct
-        {
-            unsigned short usLayerAndFlags;
-            unsigned short usSystemGroup;
-        };
-    };
-};
 
 // src: PC_PDB_2019 (hknpCharacterState, hknpCharacterContext)
 class hknpCharacterState

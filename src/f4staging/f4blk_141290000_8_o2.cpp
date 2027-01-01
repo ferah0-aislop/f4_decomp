@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141290000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiColor.h"
 
 // @f4 0x141298030
 namespace f4m_141298030 {
@@ -18,10 +20,6 @@ struct NiPoint3 {
     NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
 
-struct NiColor {
-    float red, green, blue;
-    NiColor(float r, float g, float b) : red(r), green(g), blue(b) {}
-};
 
 extern bool DAT_145adbe10;
 extern MenuInterface* DAT_145a5f890;

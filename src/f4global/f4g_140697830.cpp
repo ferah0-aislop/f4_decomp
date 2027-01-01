@@ -29,6 +29,7 @@
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
 #include "NiUpdateData.h"
+#include "TESModel.h"
 
 class NiNode;
 class NiTimeController;
@@ -242,31 +243,12 @@ struct NiNPShortPoint3
 
 // src: PC_PDB_2019 BGSMod::Template::Items
 namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent
-{
-public:
-    BSTArray<Item*, BSTArrayHeapAllocator> ItemA;
-};
 } }
 
 
 
 
 
-// src: PC_PDB_2019 TESModel
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 // src: PC_PDB_2019 BGSModelMaterialSwap
 class BGSModelMaterialSwap : public TESModel

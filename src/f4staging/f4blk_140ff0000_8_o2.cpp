@@ -7,6 +7,7 @@
 #include <new>
 #include <float.h>
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x140ff8030
 namespace f4m_140ff8030 {
@@ -2143,11 +2144,6 @@ class CombatAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2168,11 +2164,6 @@ class CombatDisableAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2193,11 +2184,6 @@ class CombatMatchTargetAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2218,11 +2204,6 @@ class CombatMeleeAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2243,11 +2224,6 @@ class CombatProjectileAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2268,11 +2244,6 @@ class CombatProjectileDebugData;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -2293,11 +2264,6 @@ class CombatTrackTargetAimController;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

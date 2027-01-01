@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141343680
 namespace f4m_141343680 {
@@ -141,9 +142,6 @@ void TrackedObjectMap::FUN_141343680(const void* key)
 // @f4 0x141343a10
 namespace f4m_141343a10 {
 struct BSLog;
-struct ScrapHeap {
-  void FUN_141b14580(void *);
-};
 struct MemoryManager {
   void FUN_141b0f450(int *);
   ScrapHeap *FUN_141b0e470();
@@ -256,7 +254,7 @@ void Profiler::FUN_141343a10(bool paused) {
   if (buffer) {
     if (DAT_1438cce00 != 2)
       DAT_1438cc980.FUN_141b0f450(&DAT_1438cce00);
-    DAT_1438cc980.FUN_141b0e470()->FUN_141b14580(buffer);
+    DAT_1438cc980.FUN_141b0e470()->Deallocate(buffer);
   }
 }
 }   // namespace f4m_141343a10

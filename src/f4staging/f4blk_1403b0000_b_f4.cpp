@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "BGSLocation.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403bb660
 namespace f4m_1403bb660 {
@@ -549,12 +551,6 @@ extern BGSEncounterZone *DAT_1459d6470;
 extern TES *DAT_145aa4288;
 extern unsigned DAT_1436e9b40;
 
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

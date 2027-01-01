@@ -2,6 +2,7 @@
 // dialogue camera the two dialogue actors join it, and then every high actor within the focus distance is sorted
 // by distance (actors in front of the player first) and set as a focus target in that order.
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -16,6 +17,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 
 class BSFadeNode;
@@ -405,12 +407,6 @@ struct BSTTuple
     T2 Second;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

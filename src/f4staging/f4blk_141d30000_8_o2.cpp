@@ -7,6 +7,7 @@
 #include <dxgiformat.h>
 #include <ole2.h>
 #include <wincodec.h>
+#include "TEX_DIMENSION.h"
 
 // @f4 0x141d38070
 namespace f4m_141d38070 {
@@ -167,13 +168,6 @@ namespace f4m_141d382c0 {
 enum DXGI_FORMAT
 {
     DXGI_FORMAT_UNKNOWN = 0
-};
-
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
 };
 
 struct TexMetadata

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "Scaleform_Render_DICommandSetType.h"
 
 // @f4 0x1423f4070
 namespace f4m_1423f4070 {
@@ -1087,11 +1088,8 @@ struct DIQueuePage : public ListNode<DIQueuePage>
     static void operator delete(void* p) { DAT_146577eb0->Free(p); }
 };
 
-enum DICommandSetType
-{
-    DICommand_All,
-    DICommand_Displaying
-};
+using ::Scaleform::Render::DICommandSetType;
+using ::Scaleform::Render::DICommand_All;
 
 class DICommandQueue;
 

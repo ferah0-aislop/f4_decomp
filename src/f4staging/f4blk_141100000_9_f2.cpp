@@ -8,6 +8,7 @@
 #include <math.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141109620
 namespace f4m_141109620 {
@@ -164,11 +165,6 @@ public:
 	float fRange1dc;
 };
 
-class CombatObjectBase
-{
-public:
-	static uint32_t GenerateClassType(const char* apName) throw();
-};
 
 extern uint32_t DAT_145a5cce0;
 extern uint32_t DAT_145a5cce4;

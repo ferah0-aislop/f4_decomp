@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141401e70
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -202,10 +203,6 @@ inline Actor* AsActor_141401e70(TESObjectREFR* apRef)
 {
     return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
 }
-
-enum IO_TASK_PRIORITY
-{
-};
 
 class TES
 {

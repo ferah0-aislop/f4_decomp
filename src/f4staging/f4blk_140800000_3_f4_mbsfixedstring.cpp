@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140800000_3_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1408037f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -16,11 +18,6 @@ struct SubgraphIdentifier {
     unsigned __int64 ulIdentifier;
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pUnknown00;  // meaning unknown
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };

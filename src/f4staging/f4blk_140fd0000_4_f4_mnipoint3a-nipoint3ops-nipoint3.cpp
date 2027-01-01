@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include "NiPoint3A.h"
 #include "TESObjectREFR.h"
+#include "CFilter.h"
 
 // @f4 0x140fd4370
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -92,10 +93,6 @@ public:
   }
 };
 class NiAVObject;
-class CFilter {
-public:
-  unsigned value;
-};
 struct hknpRayCastQueryResult : public hknpCollisionResult {};
 class hknpBSWorld;
 class bhkPickData {
@@ -314,7 +311,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
         FUN_140fd1da0(this, target, impactHitLocation, impactFilter, hit->m_hitBodyInfo.m_bodyId,
                       hit->m_hitBodyInfo.m_shapeKey, bone, -1);
     unsigned materialID = material ? material->materialID : 0;
-    unsigned layer = impactFilter.value & 127;
+    unsigned layer = impactFilter.uiFilter & 127;
     bool spell = FUN_140fd4ad0(this, target, impactHitLocation, impactHitNormal, layer, materialID);
     ImpactCreation impactCData;
     FUN_140fc8210(&impactCData, target, *hit, spell);

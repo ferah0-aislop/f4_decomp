@@ -10,6 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3A.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b3ab0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -45,9 +46,6 @@ public:
 };
 extern BSPathing *DAT_1458ceb18;
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];

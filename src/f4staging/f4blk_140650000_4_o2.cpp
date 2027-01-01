@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiColor.h"
 
 // @f4 0x140654160
 namespace f4m_140654160 {
@@ -348,11 +349,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (NiColor)
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: RTTI (ReferenceEffect)
 class ReferenceEffect

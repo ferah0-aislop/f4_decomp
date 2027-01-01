@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "TESObject.h"
+#include "REMOVE_TYPE.h"
 
 // @f4 0x140eb7140
 namespace f4m_140eb7140 {
@@ -1215,11 +1216,6 @@ void FUN_140eb7de0(uint8_t* self, uint8_t* a1, float a2)
 // @f4 0x140eb7ec0
 namespace f4m_140eb7ec0 {
 // src: PC_PDB_2019 0x140eb7ec0
-
-enum REMOVE_TYPE {
-    REMOVE_TYPE_NONE = 0,
-    REMOVE_TYPE_CONSUME = 2
-};
 
 class MagicItem {
 public:

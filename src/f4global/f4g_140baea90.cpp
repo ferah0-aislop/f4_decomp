@@ -1,11 +1,11 @@
 #include "f4_common.h"
+#include "TESCondition.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSConstructibleObject;
 struct ConditionCheckParams;
 class ExtraDataList;
 class TESBoundObject;
-class TESCondition;
 class TESForm;
 namespace BGSMod {
 namespace Attachment {
@@ -26,10 +26,6 @@ public:
 class BGSConstructibleObject {
 public:
     static ::BGSConstructibleObject * FindRecipe(::TESForm const *);
-};
-class TESCondition {
-public:
-    bool IsTrueForAllButFunction(::ConditionCheckParams &, unsigned int) const;
 };
 
 extern int DAT_143759acc;

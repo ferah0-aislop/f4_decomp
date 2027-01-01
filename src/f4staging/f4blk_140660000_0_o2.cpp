@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "NiRefObject.h"
 #include "TBO_InstanceData.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x1406601f0
 namespace f4m_1406601f0 {
@@ -215,11 +216,6 @@ public:
         kModStaggerAttacker = 0x22
     };
     static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
-};
-
-enum STAGGER_MAGNITUDE {
-    kStaggerNone = 0,
-    kStaggerLarge = 4
 };
 
 class CombatFormulas {

@@ -2,6 +2,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSExtraData.h"
@@ -22,6 +23,10 @@
 #include "BSAutoReadLock.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "hknpBodySpuFlags.h"
+#include "BSAutoWriteLock.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* DAT_146a8d548;
@@ -55,9 +60,6 @@ extern void* FUN_141b138a0(const void* self, unsigned int auiSize);
 extern void FUN_141b138c0(const void* self, void* apBlock);
 extern void FUN_141b13890(void* self);
 
-struct BSTObjectArenaScrapAllocBase {
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
 };
@@ -122,10 +124,6 @@ public:
     }
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -303,7 +301,6 @@ struct hknpMaterialId {
     unsigned short m_value;
 };
 enum hknpBodyFlags { HKNP_BODY_FLAG_NONE = 0 };
-enum hknpBodySpuFlags { HKNP_BODY_SPU_FLAG_NONE = 0 };
 
 class hknpShape : public hkReferencedObject {};
 class hknpCompressedMeshShape : public hknpShape {};
@@ -395,11 +392,6 @@ extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acTyp
 extern BSExtraData* FUN_140080410(BaseExtraList* self, BSExtraData* apExtra);
 
 
-struct BSAutoWriteLock {
-    BSReadWriteLock* pLock;
-    explicit __forceinline BSAutoWriteLock(BSReadWriteLock& lock) : pLock(&lock) { pLock->LockForWrite(); }
-    __forceinline ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-};
 
 class ExtraDataList {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1409e89c0
 namespace f4m_1409e89c0 {
@@ -240,10 +242,6 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:

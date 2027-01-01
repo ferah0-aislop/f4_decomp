@@ -12,12 +12,7 @@
 #include "BSTSingletonSDM.h"
 #include <intrin.h>
 #include <new>
-
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42   // Q14: statement order, temporaries and loop/condition forms in this function were chosen to reproduce the original code.
-// src: reasoned (the UI system's allocations)
-};
+#include "MEM_CONTEXT.h"
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;   // the thread's memory context
 

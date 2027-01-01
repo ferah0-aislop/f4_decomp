@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142140000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_SampleMode.h"
 
 
 // @f4 0x142144d50
@@ -40,7 +41,8 @@ template<class T> struct List {
 
 namespace Render {
 enum WrapMode { Wrap_Repeat, Wrap_Clamp, Wrap_Count };
-enum SampleMode { Sample_Point, Sample_Linear, Sample_Count };
+using ::Scaleform::Render::SampleMode;
+using ::Scaleform::Render::Sample_Count;
 
 struct ImageFillMode {
     uint8_t Fill;

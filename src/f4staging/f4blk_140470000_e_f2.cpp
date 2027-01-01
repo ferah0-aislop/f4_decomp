@@ -6,6 +6,7 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x14047e410
 namespace f4m_14047e410 {
@@ -35,10 +36,6 @@ float FUN_14047e410(ValueHost* self)
 // @f4 0x14047e460
 namespace f4m_14047e460 {
 
-class TESEnchantableForm {
-public:
-    virtual ~TESEnchantableForm();
-};
 
 struct BSReadWriteLock {
     uint64_t pad;

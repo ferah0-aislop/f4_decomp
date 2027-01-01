@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14039ddc0
 namespace f4m_14039ddc0 {
@@ -10,11 +11,6 @@ class TESGrass;
 class TESLandTexture {
 public:
     BSSimpleList<TESGrass*>* GetGrassList();
-};
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* block);
 };
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;

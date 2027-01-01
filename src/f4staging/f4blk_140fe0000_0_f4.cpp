@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fe0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -9,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140fe03a0
 namespace f4m_140fe03a0 {
@@ -146,12 +148,6 @@ namespace f4m_140fe0e30 {
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

@@ -70,6 +70,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "hkSerializeUtil_SaveOptionBits.h"
 
 template<class T0, class T1> class hkStringMap;
 template<class T0, class T1> class hkCachedHashMap;
@@ -97,7 +98,6 @@ class hkTypeInfoRegistry;
 class hkTypeManager;
 class hkVtableClassRegistry;
 namespace hkSerializeUtil {
-    enum SaveOptionBits {};   // enumerators are not in the PDB facts
 }
 // Havok/common/base/reflection/hkclass.h:32  (size 0x50)
 class hkClass

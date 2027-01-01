@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x1421c9220
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 namespace Scaleform {
 
@@ -666,19 +667,6 @@ ASConstString::ASConstString(const ASString& other)
 }
 
 namespace AS3 {
-
-// src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:406-417 (BuiltinTraitsType, Traits_Array)
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array
-};
 
 class Traits;
 class Object;

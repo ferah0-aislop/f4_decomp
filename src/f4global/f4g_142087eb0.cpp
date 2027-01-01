@@ -2,6 +2,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // src: PC_PDB_2019 0x142087eb0 (function name, parameter names, the locals buffer and v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -732,15 +733,6 @@ namespace Scaleform
                 VU value;
             };
 
-            // src: PDB 1.10.155 (enumeration and the enumerators of the date, qualified-name, XML and XML list types)
-            enum BuiltinTraitsType
-            {
-                Traits_Date = 8,
-                Traits_QName = 12,
-                Traits_XML = 13,
-                Traits_XMLList = 14
-            };
-
             // src: PDB 1.10.155 (class, base, members Flags, TraitsType and pVM, GetTraitsType, IsInstanceTraits, GetVM);
             // the members between are gaps; the class-traits flag is bit 5 (a literal, the PDB lacks the enumerator)
             class Traits : public GASRefCountBase
@@ -822,21 +814,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")

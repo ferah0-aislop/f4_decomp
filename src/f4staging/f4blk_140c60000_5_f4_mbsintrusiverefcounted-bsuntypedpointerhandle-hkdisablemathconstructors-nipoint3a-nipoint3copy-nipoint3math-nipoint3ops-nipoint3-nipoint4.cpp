@@ -26,6 +26,7 @@
 #include "BSScrapArray.h"
 #include "OBJ_REFR.h"
 #include <new>
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c650e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -328,10 +329,7 @@ namespace MagicSystem
         TARGET_LOCATION = 4,
         DELIVERY_COUNT = 5
     };
-    enum CastingSource
-    {
-        SOURCE_NONE = 0
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: PDB 1.10.155 (namespace EffectArchetypes: the archetype enumerations, the flag test)

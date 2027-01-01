@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_141440000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "GameScript_FormOrInventoryObj.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x141441000
 namespace f4m_141441000 {
@@ -967,20 +970,9 @@ class TESObjectREFR;
 
 namespace GameScript {
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 }  // namespace GameScript
 

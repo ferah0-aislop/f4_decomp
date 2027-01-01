@@ -1,5 +1,6 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 namespace AnimationSpeedInformationTypes {
 struct AnimationStateAdjustment {
@@ -20,9 +21,6 @@ extern unsigned int FUN_140e6b980(
     const AnimationSpeedInformationTypes::AnimationStateAdjustment& value);
 
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, unsigned N>

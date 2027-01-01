@@ -163,17 +163,6 @@ private:
     T*          Array;
 };
 
-enum TessStyleFlags
-{
-    TessStyleTranslucent = 0x0001,
-    TessStyleOpaque      = 0x0002,
-    TessStyleFactorHalf  = 0x0004,
-    TessStyleFactorOne   = 0x0008,
-    TessStyleMixColors   = 0x0010,
-    TessStyleUseColor2   = 0x0020,
-    TessStyleComplex     = 0x8000
-};
-
 struct TessMesh
 {
     unsigned MeshIdx;

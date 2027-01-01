@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "BSIntrusiveRefCounted.h"
@@ -8,13 +9,8 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
-class BSTObjectArenaScrapAllocBase {
-  ScrapHeap *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc {
   struct Page {

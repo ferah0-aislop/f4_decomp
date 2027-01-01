@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14015c690
 namespace f4m_14015c690 {
@@ -243,11 +244,6 @@ private:
     unsigned char cChanceNone;
     unsigned char cLLFlags;
     unsigned char cMaxUseAllCount;
-};
-
-// src: PC_PDB_2019 0x1400078e0
-enum MEM_CONTEXT {
-    LeveledListContext = 98
 };
 
 class AutoMemContext {

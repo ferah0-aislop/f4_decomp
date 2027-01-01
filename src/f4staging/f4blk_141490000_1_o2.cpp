@@ -14,6 +14,8 @@
 #include <istream>
 #include <ostream>
 #include <memory>
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
 
 // @f4 0x141491070
 namespace f4m_141491070 {
@@ -21,17 +23,14 @@ namespace f4m_141491070 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::booleanValue;
+	using ::Json::arrayValue;
+	using ::Json::objectValue;
 
 	class Value
 	{
@@ -552,16 +551,14 @@ extern "C" void FUN_14148d480(void* tree, void* root);
 
 namespace Json {
 
-enum ValueType {
-  nullValue = 0,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value {
 public:
@@ -888,24 +885,16 @@ void throwLogicError(std::string const& msg);
 
 /** \brief Type of the value held by a Value object.
  */
-enum ValueType {
-  nullValue = 0, ///< 'null' value
-  intValue,      ///< signed integer value
-  uintValue,     ///< unsigned integer value
-  realValue,     ///< double value
-  stringValue,   ///< UTF-8 string value
-  booleanValue,  ///< bool value
-  arrayValue,    ///< array value (ordered list)
-  objectValue    ///< object value (collection of name/value pairs).
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
-enum CommentPlacement {
-  commentBefore = 0,      ///< a comment placed on the line before a value
-  commentAfterOnSameLine, ///< a comment just after a value on the same line
-  commentAfter, ///< a comment on the line after a value (only make sense for
-  /// root value)
-  numberOfCommentPlacement
-};
+using ::Json::CommentPlacement;
 
 //# ifdef JSON_USE_CPPTL
 //   typedef CppTL::AnyEnumerator<const char *> EnumMemberNames;

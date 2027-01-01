@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
 #include "ActorValueInfo.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140bde3c0
 namespace f4m_140bde3c0 {
@@ -139,7 +140,9 @@ void FUN_140bde410(void* apArg1, Object2* apArg2, Object* apArg3, unsigned char 
 
 // @f4 0x140bde4a0
 namespace f4m_140bde4a0 {
-namespace BGSBodyPartDefs { enum LIMB_ENUM { Torso, LimbCount = 26 }; }
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::Torso;
+using ::BGSBodyPartDefs::LimbCount; }
 class BGSBodyPart {
 public:
     char nodeAndPartData[0x100];

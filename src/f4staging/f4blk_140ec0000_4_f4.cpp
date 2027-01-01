@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "TESTexture.h"
+#include "TESModel.h"
 
 // @f4 0x140ec4a10
 namespace f4m_140ec4a10 {
@@ -45,7 +46,6 @@ enum ENUM_LOD_MULT
 enum MEM_CONTEXT : int;
 class QueuedFile;
 class QueuedChildren;
-class TESModel;
 class ActorValueInfo;
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -160,14 +160,6 @@ public:
     IO_TASK_PRIORITY ePriority;                                              // 18
 };
 
-// src: PDB 1.10.155 (size, 0x30)
-class TESModel
-{
-public:
-    virtual ~TESModel();
-
-    uint8_t unknown008[0x28];
-};
 
 // src: PDB 1.10.155 (base, the size, 0x40)
 class BGSModelMaterialSwap : public TESModel

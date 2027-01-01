@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiColorA.h"
 
 // @f4 0x141ce21a0
 namespace f4m_141ce21a0 {
@@ -30,13 +31,6 @@ public:
     float entry[3][3];
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSUtilities {
 public:
@@ -104,13 +98,6 @@ public:
     float entry[3][3];
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSUtilities {
 public:
@@ -178,13 +165,6 @@ public:
     float entry[3][3];
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSUtilities {
 public:

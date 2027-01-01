@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14278f290
 namespace f4m_14278f290 {
@@ -435,12 +436,6 @@ namespace BSContainer
     enum ForEachResult { kContinue = 1 }; // src: reasoned from the iteration callback
 }
 
-class ScrapHeap // src: PC_PDB_2019 0x141b13f70
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* block);
-};
 
 namespace BSScript
 {

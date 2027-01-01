@@ -31,6 +31,10 @@
 #include "ActorValueInfo.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiAVObject.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
+#include "MagicSystem_CastingSource.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -103,9 +107,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-enum IO_TASK_PRIORITY
-{
-};
 enum BIPED_OBJECT
 {
 };
@@ -119,9 +120,6 @@ template <class TObject> struct BSTSmartPointerIntrusiveRefCount;
 template <class TObject, template <class> class TRefCount> class BSTSmartPointer;
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 
 namespace Scaleform
@@ -864,13 +862,6 @@ class BGSPerk;
 
 namespace BGSBodyPartDefs
 {
-    // src: PDB 1.10.155 (enumeration LIMB_ENUM, the enumerators compared with)
-    enum LIMB_ENUM
-    {
-        LIMB_TORSO = 0,
-        LIMB_HEAD_1 = 1,
-        LIMB_HEAD_2 = 5
-    };
 }
 
 // src: PDB 1.10.155 (members, the nested PART_DATA with its members, GetPartType; the size, 0x150)
@@ -1121,12 +1112,6 @@ public:
 };
 
 extern BGSSynchronizedAnimationManager* DAT_1459d7608;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread memory
 // context (the shared header Setting.h thread-local DAT_146a8c9c0) is set for the scope and the old one put back at its

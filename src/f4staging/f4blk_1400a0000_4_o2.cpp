@@ -8,6 +8,7 @@
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1400a4090
 namespace f4m_1400a4090 {
@@ -719,11 +720,6 @@ public:
     NiAVObject*& operator[](uint32_t auiIndex) { return static_cast<NiAVObject**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

@@ -8,6 +8,7 @@
 #include <string.h>
 #include <atomic>
 #include <intrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1407820f0
 namespace f4m_1407820f0 {
@@ -40,12 +41,6 @@ struct EdgeHandleArray : BSScrapArrayAllocator, BSTArrayBase
 
 struct BSNavmesh;  // src: PDB 1.10.155
 
-// BSFastNavmeshTriHandle  // src: PDB 1.10.155
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // BSFastNavmeshTriLocation  // src: PDB 1.10.155
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle

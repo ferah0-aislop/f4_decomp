@@ -5,6 +5,8 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "Setting.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140fb1090
 namespace f4m_140fb1090 {
@@ -12,14 +14,8 @@ class ActorValueInfo;
 class TESObjectREFR;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-    LIMB_NONE = -1
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
-
-enum MEM_CONTEXT {
-    MEM_CONTEXT_EXPLOSION = 0x5d
-};
 
 class AutoMemContext {
 public:

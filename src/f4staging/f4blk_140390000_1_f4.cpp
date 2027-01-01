@@ -12,6 +12,7 @@
 #include "TESWorldSpace.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -192,17 +193,6 @@ bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
 namespace f4m_140391cc0 {
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -495,7 +485,6 @@ class QueuedFile;
 class TESFileArray;
 struct GridCell { TESObjectCELL *pCell; };
 
-enum IO_TASK_PRIORITY : int {};
 enum BS_TASK_STATE : int {};
 enum MEM_CONTEXT : int {};
 

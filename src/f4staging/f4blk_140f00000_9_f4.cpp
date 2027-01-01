@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140f09430
 namespace f4m_140f09430 {
@@ -705,9 +706,6 @@ private:
 };
 
 extern BSSpinLock DAT_145ac8ec8;  // src: PC_PDB_2019 (TempChangeListLock)
-
-// src: reasoned name for the memory context used by the temporary change list
-enum MEM_CONTEXT { TempChangeListMemoryContext = 0x70 };
 
 // src: PC_PDB_2019 (AutoMemContext)
 class AutoMemContext {

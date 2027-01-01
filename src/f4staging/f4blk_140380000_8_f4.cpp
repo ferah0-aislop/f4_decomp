@@ -62,17 +62,6 @@ struct BSTDefaultScatterTable;
 
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);

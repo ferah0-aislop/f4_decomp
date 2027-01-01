@@ -8,6 +8,7 @@
 #include <cstdint>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "TESAudio_CategoryDuckingType.h"
 
 // @f4 0x140c93210
 namespace f4m_140c93210 {
@@ -624,9 +625,7 @@ namespace BSContainer
 namespace TESAudio
 {
     // src: PC_PDB_2019 (TESAudio::CategoryDuckingType; values not needed here)
-    enum CategoryDuckingType
-    {
-    };
+    using ::TESAudio::CategoryDuckingType;
 }
 
 // src: PC_PDB_2019 (BSTScatterTable<CategoryDuckingType, CategoryDuckingType, BSTSetKeyValuePolicy, ...>: the capacity at

@@ -1,10 +1,5 @@
 #include "f4_common.h"
-
-enum _NvAPI_Status
-{
-    NVAPI_OK = 0,
-    NVAPI_NO_IMPLEMENTATION = -3
-};
+#include "_NvAPI_Status.h"
 
 enum _NVAPI_MODULE_ID
 {

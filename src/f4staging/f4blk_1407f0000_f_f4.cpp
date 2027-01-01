@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407f0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1407ff8f0
 namespace f4m_1407ff8f0 {
@@ -143,13 +145,6 @@ struct WeightedClipData {
 };
 }
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 };

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1405b0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1405ba2e0
 namespace f4m_1405ba2e0 {
@@ -56,13 +58,6 @@ typedef BSTScatterTableEntry<unsigned, float, FacePresetStorage> FacePresetEntry
 typedef BSTScatterTableTraits<unsigned, float, FacePresetStorage, BSTScatterTableDefaultHashPolicy<unsigned>,
                               BSTScatterTableHeapAllocator<FacePresetEntry>, 8> FacePresetTraits;
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-private:
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned bytes) const;

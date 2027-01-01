@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141d2a020
 namespace f4m_141d2a020 {
@@ -142,11 +143,6 @@ bool LoadSSFMetadata(const char* apSSFName, Json::Value& arOutJSONRoot)
 
 // @f4 0x141d2a7f0
 namespace f4m_141d2a7f0 {
-class ScrapHeap {
-public:
-  void *FUN_141b13f70(uint64_t aSize, uint64_t aAlignment);
-  void FUN_141b14580(void *apMem);
-};
 class MemoryManager {
 public:
   static void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -189,18 +185,18 @@ void BSGraphics::Utility::ApplySkinningToGeometry(BSTriShape *apTriShape, NiPoin
                                                   TriShapeDataAccess *apTriShapeDataAccess) {
   unsigned int uiVertexCount = apTriShape->usVertexCount;
   __m128 *pVertices = static_cast<__m128 *>(
-      GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(uiVertexCount * sizeof(__m128), 16));
+      GetMemoryManager().GetThreadScrapHeap()->Allocate(uiVertexCount * sizeof(__m128), 16));
   __m128 *pNormals = 0;
   if (apNormalsOut)
     pNormals = static_cast<__m128 *>(
-        GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(uiVertexCount * sizeof(__m128), 16));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(uiVertexCount * sizeof(__m128), 16));
   ApplySkinningToGeometry(apTriShape, pVertices, pNormals, apTriShapeDataAccess);
   for (unsigned int i = 0; i < uiVertexCount; ++i) {
     XMStoreFloat3(&apVerticesOut[i], pVertices[i]);
     if (apNormalsOut)
       XMStoreFloat3(&apNormalsOut[i], pNormals[i]);
   }
-  GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(pVertices);
-  GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(pNormals);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pVertices);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(pNormals);
 }
 }   // namespace f4m_141d2a7f0

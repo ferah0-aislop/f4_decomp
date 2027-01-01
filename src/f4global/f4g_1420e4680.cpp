@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // src: PC_PDB_2019 0x1420e4680 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -590,11 +591,6 @@ namespace Scaleform
                 void* Set;
             };
 
-            enum BuiltinTraitsType
-            {
-                Traits_QName = 12
-            };
-
             // src: PDB 1.10.155 (class, bases GASRefCountBase and Slots, members FirstOwnSlotInd, Flags, TraitsType and pVM, GetFirstOwnSlotIndex, GetSlotValueUnsafe, GetTraitsType, IsInstanceTraits, GetVM);
             // the members between are gaps; the class-traits flag is bit 5 (a literal, the PDB lacks the enumerator)
             class Traits : public GASRefCountBase, public Slots
@@ -679,32 +675,7 @@ namespace Scaleform
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumerations and enumerators)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1,
-                    MN_NS_Multi = 2,
-                    MN_NameLate = 4,
-                    MN_Attr = 8
-                };
 
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerator of the built-in string "valueOf")

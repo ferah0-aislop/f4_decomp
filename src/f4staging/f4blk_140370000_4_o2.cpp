@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiColor.h"
 
 // @f4 0x140374040
 namespace f4m_140374040 {
@@ -202,10 +203,6 @@ void* FUN_140374260(void** self, uint32_t flags) {
 namespace f4m_1403742d0 {
 extern "C" __declspec(dllimport) int memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 class BGSGodRays
 {

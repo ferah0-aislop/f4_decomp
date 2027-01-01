@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BGSSaveGameBuffer.h"
+#include "TESModel.h"
 
 // @f4 0x14083b040
 namespace f4m_14083b040 {
@@ -319,11 +320,6 @@ namespace f4m_14083b210 {
 // A counted pointer to a reference.
 
 
-class TESModel
-{
-public:
-    uint8_t aucUnk00[0x30];
-};
 
 class TESImageSpaceModifiableForm
 {

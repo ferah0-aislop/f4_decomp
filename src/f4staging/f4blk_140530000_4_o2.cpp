@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x140534180
 namespace f4m_140534180 {
@@ -755,13 +756,6 @@ struct PointLightData
 	float intensity;
 };
 
-struct NiColorA
-{
-	float r;
-	float g;
-	float b;
-	float a;
-};
 
 struct NiUpdateData
 {

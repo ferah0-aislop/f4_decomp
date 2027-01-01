@@ -1,6 +1,6 @@
 // Written from the game's code with the shared map's names; NVIDIA's NVAPI source was not used.
 
-enum _NvAPI_Status { };
+#include "_NvAPI_Status.h"
 
 struct HINSTANCE__;
 struct _RTL_CRITICAL_SECTION;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
@@ -229,20 +231,8 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 bool IsInContainer(const RefrOrInventoryObj& arObj);
 

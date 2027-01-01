@@ -2,20 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkDisplayGeometryType.h"
 
 // @f4 0x141a94300
 namespace f4m_141a94300 {
-// Havok 2014.1 hkDisplayGeometryTypes.h
-enum hkDisplayGeometryType
-{
-	HK_DISPLAY_RECTANGLE = 0,
-	HK_DISPLAY_SPHERE,
-	HK_DISPLAY_BOX,
-	HK_DISPLAY_AABB,
-	HK_DISPLAY_CONE,
-	HK_DISPLAY_SEMICIRCLE,
-	HK_DISPLAY_CONVEX,
-};
 
 // Havok 2014.1 hkDisplayGeometry.h
 class hkGeometry;

@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_PlayState.h"
+#include "Scaleform_GFx_StatMovieData.h"
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x142097590
 namespace f4m_142097590 {
@@ -24,7 +27,8 @@ typedef long SInt32;
 typedef unsigned long UInt32;
 typedef unsigned __int64 UInt64;
 }
-namespace Scaleform{typedef double Double;enum StatBasicValues{Stat_Default_Mem=2};
+namespace Scaleform{typedef double Double;using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 template<class T> struct ListNode{
  union{
  T*pPrev;
@@ -151,7 +155,8 @@ template<typename T> class Matrix2x4:public Matrix2x4Data<T>{};
 typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform{namespace GFx{
-enum StatMovieData{StatMD_Tags_Mem=260};
+using ::Scaleform::GFx::StatMovieData;
+using ::Scaleform::GFx::StatMD_Tags_Mem;
 enum StatMovieView{
  StatMV_MovieClip_Mem=322,StatMV_ActionScript_Mem=323,StatMV_ASString_Mem=324,
  StatMV_Other_Mem=327,StatMV_VM=328,StatMV_VM_VM_Mem=329,StatMV_VM_CallFrame_Mem=330,
@@ -354,10 +359,7 @@ using Render::PointF;
 using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::Matrix4F;
-enum PlayState{
- State_Playing,
- State_Stopped
-};
+using ::Scaleform::GFx::PlayState;
 enum FocusMovedType{
  GFx_FocusMovedByMouse=1,
  GFx_FocusMovedByKeyboard=2,

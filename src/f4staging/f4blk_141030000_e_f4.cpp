@@ -411,18 +411,6 @@ void FUN_141b10930(BSReadWriteLock* apLock);   // LockForRead
 void FUN_141b10bf0(BSReadWriteLock* apLock);   // UnlockRead
 void FUN_141b10c00(BSReadWriteLock* apLock);   // UnlockWrite
 
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { FUN_141b109b0(pLock); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            FUN_141b10c00(pLock);
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSAutoReadLock
 {

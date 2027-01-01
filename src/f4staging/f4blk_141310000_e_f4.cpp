@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14131e200
 namespace f4m_14131e200 {
@@ -678,12 +679,6 @@ struct BSIntrusiveRefCounted
     unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
 
     unsigned int uiRefCount;
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code passes)
-enum MEM_CONTEXT
-{
-    MC_VM_BINDING = 0x16
 };
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)

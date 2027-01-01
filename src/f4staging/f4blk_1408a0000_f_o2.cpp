@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408a0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -8,6 +9,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1408af1e0
 namespace f4m_1408af1e0 {
@@ -201,7 +204,6 @@ bool FUN_1408af6c0(ManagedObject* const& object)
 // @f4 0x1408af750
 namespace f4m_1408af750 {
 struct BSNavmesh;
-struct BSNavmeshVertex;
 struct BSNavmeshTriangle;
 
 // Element block of a BSTArray: only the data pointer is read here.
@@ -212,11 +214,6 @@ struct NavmeshArray
     char allocator[0x10];
 };
 
-// src: PDB 1.10.155 (layout of the 1.10.163 build)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155
 struct BSNavmeshTriangle
@@ -873,14 +870,6 @@ extern const unsigned char DAT_142c496c8[];
 
 class BSNavmesh;
 
-// src: PDB 1.10.155 (the navmesh triangle an edge belongs to)
-struct __declspec(align(8)) BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arOther) : pNavMesh(arOther.pNavMesh), usTriangle(arOther.usTriangle) {}
-
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 // src: PDB 1.10.155 (the triangle handle plus the edge's index in that triangle)
 struct __declspec(align(8)) BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle

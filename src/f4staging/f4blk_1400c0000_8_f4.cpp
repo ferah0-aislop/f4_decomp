@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400c86e0
 namespace f4m_1400c86e0 {
@@ -542,11 +543,6 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-};
-
-// src: PC_PDB_2019 (enum name)
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_3 = 3
 };
 
 // src: PC_PDB_2019 (class name)

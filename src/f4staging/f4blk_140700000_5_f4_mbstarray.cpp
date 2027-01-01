@@ -2,9 +2,11 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define TESCONDITION_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TESCondition.h"
 
 // @f4 0x140705ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,11 +18,6 @@ public:
     virtual ~IProcedureTreeItem() {}
 };
 
-class TESCondition {
-public:
-    ~TESCondition();
-    struct TESConditionItem* head;
-};
 
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 public:

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400f4420
 namespace f4m_1400f4420 {
@@ -67,8 +68,6 @@ class TESObjectLAND
 public:
     void PreloadGrassData(class QueuedFile* apTask);
 };
-
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_4 = 4 };
 
 class IOTask
 {

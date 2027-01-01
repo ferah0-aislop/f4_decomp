@@ -11,6 +11,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BGSDestructibleObjectForm.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -756,11 +758,6 @@ public:
     float fRadius;
 };
 
-class BGSDestructibleObjectForm
-{
-public:
-    static int GetModelSwapIndex(TESForm* apForm, TESModel* apModelSwap);
-};
 
 class ExtraModelSwap : public BSExtraData
 {
@@ -1107,9 +1104,6 @@ namespace BGSBodyPartDefs
     {
     };
 
-    enum LIMB_ENUM
-    {
-    };
 }
 
 class ExtraDismemberedLimbs : public BSExtraData

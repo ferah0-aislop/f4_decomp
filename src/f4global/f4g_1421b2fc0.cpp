@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 
 // src: PC_PDB_2019 0x1421b2fc0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, enum values)
@@ -33,10 +34,6 @@ namespace Scaleform
                 }
 
                 bool FUN_1421a9af0(unsigned char kind);   // Abc::IsValidValueKind (src: PDB 1.10.155)
-
-                enum ValueKind
-                {
-                };
 
                 // src: PDB 1.10.155 (members, constructor)
                 class ValueDetail

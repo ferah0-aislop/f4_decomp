@@ -4,6 +4,10 @@
 // recognized in your jurisdiction.
 // See file LICENSE for detail or copy at http://jsoncpp.sourceforge.net/LICENSE
 
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
+#include "Json_PathArgument.h"
+
 #ifndef JSON_JSON_H_INCLUDED
 #define JSON_JSON_H_INCLUDED
 
@@ -174,7 +178,6 @@ class Features;
 typedef unsigned int ArrayIndex;
 class StaticString;
 class Path;
-class PathArgument;
 class Value;
 class ValueIteratorBase;
 class ValueIterator;
@@ -235,24 +238,6 @@ void throwLogicError(std::string const& msg);
 
 /** \brief Type of the value held by a Value object.
  */
-enum ValueType {
-  nullValue = 0, ///< 'null' value
-  intValue,      ///< signed integer value
-  uintValue,     ///< unsigned integer value
-  realValue,     ///< double value
-  stringValue,   ///< UTF-8 string value
-  booleanValue,  ///< bool value
-  arrayValue,    ///< array value (ordered list)
-  objectValue    ///< object value (collection of name/value pairs).
-};
-
-enum CommentPlacement {
-  commentBefore = 0,      ///< a comment placed on the line before a value
-  commentAfterOnSameLine, ///< a comment just after a value on the same line
-  commentAfter, ///< a comment on the line after a value (only make sense for
-  /// root value)
-  numberOfCommentPlacement
-};
 
 //# ifdef JSON_USE_CPPTL
 //   typedef CppTL::AnyEnumerator<const char *> EnumMemberNames;
@@ -757,25 +742,6 @@ private:
 /** \brief Experimental and untested: represents an element of the "path" to
  * access a node.
  */
-class JSON_API PathArgument {
-public:
-  friend class Path;
-
-  PathArgument();
-  PathArgument(ArrayIndex index);
-  PathArgument(const char* key);
-  PathArgument(const std::string& key);
-
-private:
-  enum Kind {
-    kindNone = 0,
-    kindIndex,
-    kindKey
-  };
-  std::string key_;
-  ArrayIndex index_;
-  Kind kind_;
-};
 
 /** \brief Experimental and untested: represents a "path" to access a node.
  *

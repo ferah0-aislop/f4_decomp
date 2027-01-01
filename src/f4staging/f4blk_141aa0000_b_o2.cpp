@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 #include <new>
+#include "hkDisplayGeometryType.h"
 
 // @f4 0x141aab010
 namespace f4m_141aab010 {
@@ -670,7 +671,6 @@ public:
 };
 
 class hkGeometry;
-enum hkDisplayGeometryType { HK_DISPLAY_TAPERED_CAPSULE = 10 };
 
 class hkDisplayGeometry : public hkReferencedObject
 {

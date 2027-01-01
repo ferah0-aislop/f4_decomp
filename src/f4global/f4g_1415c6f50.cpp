@@ -10,6 +10,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "hkcdRayCastCapsuleHitType.h"
 // Q14: Read the shared ray direction through a reference accessor.
 // Our accessor for the shared ray layout.
 static __forceinline const hkVector4f& getDirection(const hkcdRay& ray) { return ray.m_direction; }
@@ -99,15 +100,6 @@ struct hkcdRayCastResult
 	__forceinline hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-// src: PDB 1.10.155
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE = 0,
-	HK_CD_RAY_CAPSULE_CAP0 = 1,
-	HK_CD_RAY_CAPSULE_CAP1 = 2,
-	HK_CD_RAY_CAPSULE_BODY = 3
 };
 
 namespace hkcdRayCastTriangle

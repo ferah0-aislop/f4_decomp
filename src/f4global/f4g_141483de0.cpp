@@ -1,9 +1,9 @@
 #include <map>
 #include <cstring>
 #include <cstdlib>
+#include "Json_ValueType.h"
 
 namespace Json {
-enum ValueType { nullValue, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
 
 class Value {
 public:

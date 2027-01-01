@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140290000_9_f4_mnipoint3a.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "NiPoint3A.h"
 #include "NiPoint2.h"
+#include "NiColorA.h"
 
 // @f4 0x140299a10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -132,13 +134,6 @@ static inline bool XMComparisonAnyFalse(unsigned CR) {
   return (CR & 0x80) != 0x80;
 }
 
-class NiColorA {
-public:
-  float r, g, b, a;
-  NiColorA() {}
-  NiColorA(float fR, float fG, float fB, float fA)
-      : r(fR), g(fG), b(fB), a(fA) {}
-};
 extern const NiColorA DAT_143848ca0;
 extern const NiPoint2 DAT_145c08fd8;
 

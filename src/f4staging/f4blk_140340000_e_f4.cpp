@@ -5,6 +5,9 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "TESDescription.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14034e150
 namespace f4m_14034e150 {
@@ -55,21 +58,6 @@ public:
 class TESIcon {
 public:
     virtual ~TESIcon();
-    uint8_t pad_008[0x10 - 0x8];
-};
-class TESEnchantableForm {
-public:
-    virtual ~TESEnchantableForm();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class BGSDestructibleObjectForm {
-public:
-    virtual ~BGSDestructibleObjectForm();
-    uint8_t pad_008[0x10 - 0x8];
-};
-class BGSEquipType {
-public:
-    virtual ~BGSEquipType();
     uint8_t pad_008[0x10 - 0x8];
 };
 class BGSPreloadable {

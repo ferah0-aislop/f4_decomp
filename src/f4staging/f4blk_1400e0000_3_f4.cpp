@@ -13,6 +13,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400e30a0
 namespace f4m_1400e30a0 {
@@ -33,11 +35,6 @@ public:
 
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
@@ -207,10 +204,6 @@ public:
     virtual const BSTSmartPointer<BipedAnim>& GetBiped(bool abFirstPerson) const;   // guess: parameter name
 
     bool GetEditorDead() const;
-};
-
-enum IO_TASK_PRIORITY
-{
 };
 
 namespace BShkbHkxDB
@@ -701,7 +694,6 @@ inline Actor *TESObjectREFR::AsActor() {
 extern Actor *DAT_1459d6fd0;
 extern bool DAT_143733ce0;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
 class TESNPC;
 
 class QueuedFile {

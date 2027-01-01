@@ -9,6 +9,7 @@
 #include <utility>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "RequestAction.h"
 
 // @f4 0x14035cbc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -348,7 +349,6 @@ struct Reader {
 // GetReader returns one cursor by value and its destructor releases that cursor.
 extern Reader FUN_141b71700();
 extern bool FUN_141b72000(Cursor &, const ID &);
-enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode FUN_141b6d750(EntryDBBase *, EntryBase *, RequestAction &, unsigned);
 extern ErrorCode FUN_14036de30(EntryDBBase *, const char *, ResourceEntry *, unsigned,
                                const DBTraits::ArgsType &);

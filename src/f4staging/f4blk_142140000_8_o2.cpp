@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142140000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_StereoDisplay.h"
 
 
 // @f4 0x1421480b0
@@ -896,9 +897,7 @@ class StereoImplBase : public RefCountVImpl {};
 
 class HAL;
 
-enum StereoDisplay {
-    StereoCenter = 0
-};
+using ::Scaleform::Render::StereoDisplay;
 
 template <typename T>
 struct __declspec(align(16)) Matrix2x4Data {

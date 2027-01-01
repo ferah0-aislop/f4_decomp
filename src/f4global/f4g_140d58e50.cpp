@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSObjectInstance.h"
+#include "MEM_CONTEXT.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -36,11 +37,6 @@ inline void* __cdecl operator new(size_t uiSize)
 {
     return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
 }
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

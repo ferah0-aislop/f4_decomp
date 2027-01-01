@@ -5,6 +5,7 @@
 #include <d3d11.h>
 #include <intrin.h>
 #include <string.h>
+#include "BSGraphics_Format.h"
 
 // @f4 0x141d16400
 namespace f4m_141d16400 {
@@ -232,10 +233,7 @@ namespace f4m_141d167e0 {
 namespace BSGraphics
 {
     // Texture/render-target format; values follow DXGI_FORMAT.
-    enum Format
-    {
-        FORMAT_UNKNOWN = 0
-    };
+    using ::BSGraphics::Format;
 
     unsigned int GetFormatBPP(Format aeFormat);
 }

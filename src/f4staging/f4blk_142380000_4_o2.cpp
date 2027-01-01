@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_TessStyleFlags.h"
 
 // @f4 0x142384160
 namespace f4m_142384160 {
@@ -293,16 +294,9 @@ private:
     T*          Array;
 };
 
-enum TessStyleFlags
-{
-    TessStyleTranslucent = 0x0001,
-    TessStyleOpaque      = 0x0002,
-    TessStyleFactorHalf  = 0x0004,
-    TessStyleFactorOne   = 0x0008,
-    TessStyleMixColors   = 0x0010,
-    TessStyleUseColor2   = 0x0020,
-    TessStyleComplex     = 0x8000
-};
+using ::Scaleform::Render::TessStyleFlags;
+using ::Scaleform::Render::TessStyleOpaque;
+using ::Scaleform::Render::TessStyleFactorOne;
 
 struct TessMesh
 {

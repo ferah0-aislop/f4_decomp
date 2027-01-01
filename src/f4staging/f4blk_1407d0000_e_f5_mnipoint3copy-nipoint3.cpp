@@ -24,6 +24,7 @@
 #include "TESWorldSpace.h"
 #include "NiRTTI.h"
 #include "NiUpdateData.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -602,8 +603,6 @@ extern BSFadeNode* DAT_146721a28;
 
 unsigned int FUN_1407e3040(BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>* apArray, TESWaterObject* apItem);
 bool FUN_1407e30b0(const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>* apArray, BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>& arOther);
-
-enum MEM_CONTEXT : int { MC_WATER_SYSTEM = 0x22 };
 
 // Sets the calling thread's memory context id for a scope and restores the previous id when the scope ends.
 // Q14: private stand-in for the engine's scoped memory context; the enumerator's real name is not known.

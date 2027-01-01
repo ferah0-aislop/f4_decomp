@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1409e9110
 namespace f4m_1409e9110 {
@@ -73,11 +74,6 @@ struct AllocatorFunctorStorage
     void* pAllocator;
 };
 
-// BSTObjectArenaScrapAllocBase  // src: PDB 1.10.155
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pScrapHeap;
-};
 
 // BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node  // src: PDB 1.10.155
 struct ModSetNode

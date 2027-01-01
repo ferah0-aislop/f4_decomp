@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x141cda9f0
 namespace f4m_141cda9f0 {
@@ -418,10 +419,6 @@ namespace f4m_141cdae80 {
 class NiPoint2 {
 public:
   float x, y;
-};
-class NiColorA {
-public:
-  float r, g, b, a;
 };
 template <class T> class TPtrAllocation {
 public:

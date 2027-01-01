@@ -4,13 +4,15 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "Json_ValueType.h"
 
 // @f4 0x1406054f0
 namespace f4m_1406054f0 {
 enum SEX { Male, Female, SexCount };
 
 namespace Json {
-enum ValueType { nullValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
 
 class Value {
 public:

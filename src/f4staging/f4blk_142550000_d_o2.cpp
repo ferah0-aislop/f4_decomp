@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14255d620
 namespace f4m_14255d620 {
@@ -226,7 +227,6 @@ void BSNavmeshObstacleCutter::SplitEdge(BSNavmesh &arNavmesh, TriangleIndex ausP
 
 // @f4 0x14255dae0
 namespace f4m_14255dae0 {
-struct BSNavmeshVertex { NiPoint3 Location; };
 class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
 template<class T> class NiPointer;

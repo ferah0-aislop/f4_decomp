@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -20,6 +21,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -38,15 +40,6 @@ inline float NiACos(float fValue)
     }
 }
 
-struct NiColor
-{
-    NiColor() {}
-    NiColor(float ar, float ag, float ab) : r(ar), g(ag), b(ab) {}
-    NiColor operator*(float afScalar) const { return NiColor(r * afScalar, g * afScalar, b * afScalar); }
-    float r;
-    float g;
-    float b;
-};
 
 template <class T>
 class NiRect

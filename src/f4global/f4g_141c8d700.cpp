@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "MEM_CONTEXT.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -40,12 +41,6 @@ inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_FILE_MODELDB = 0x10
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

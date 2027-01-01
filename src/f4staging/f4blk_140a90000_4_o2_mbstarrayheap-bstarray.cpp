@@ -21,6 +21,8 @@
 #include "ExtraDataList.h"
 #include "BGSInventoryItem.h"
 #include "IKeywordFormBase.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -69,10 +71,9 @@ template <int Length> class BSStaticStringT;
 template <class T> class BGSObjectInstanceT;
 enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
-enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
 enum ITEM_REMOVE_REASON {};
-namespace MagicSystem { enum CastingSource {}; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 class MagicCaster;
 namespace BGSInventoryListEvent { struct Event; }
 struct BSActiveGraphIfInactiveEvent;

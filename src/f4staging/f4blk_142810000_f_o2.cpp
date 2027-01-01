@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "NiColorA.h"
 
 // @f4 0x14281f670
 namespace f4m_14281f670 {
@@ -19,10 +20,6 @@ struct NiPoint3 {
     }
 };
 
-struct NiColorA {
-    float r, g, b, a;
-    NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
 struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
@@ -151,10 +148,6 @@ struct NiPoint3 {
   }
 };
 
-struct NiColorA {
-  float r, g, b, a;
-  NiColorA() : r(0), g(0), b(0), a(0) {}
-};
 
 struct MemoryManager;
 extern MemoryManager DAT_1438cc980;

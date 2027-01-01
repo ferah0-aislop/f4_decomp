@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "MEM_CONTEXT.h"
 
 class BSFixedString
 {
@@ -246,11 +247,6 @@ private:
     BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> pImpl;
     unsigned char padB8[0x368 - 0xb8];
     GameScript::FragmentSystem kFragmentSystem;
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

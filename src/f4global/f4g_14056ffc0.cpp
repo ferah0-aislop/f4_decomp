@@ -1,4 +1,6 @@
+#define TESCONDITION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "TESCondition.h"
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
@@ -150,16 +152,6 @@ public:
 
 class BGSPerk;
 
-// A list of conditions.  src: PC_PDB_2019 TESCondition, f4decomp_symbols.json (members)
-class TESCondition {
-public:
-    TESCondition();
-    ~TESCondition();
-
-    void Load(TESFile* apFile);
-
-    void* pHead;
-};
 
 // The kind of data an entry point function takes.  src: PC_PDB_2019 (BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA)
 // The values are not used here.

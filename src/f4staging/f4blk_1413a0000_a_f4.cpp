@@ -13,6 +13,7 @@
 #include "BGSKeyword.h"
 #include "BGSKeywordForm.h"
 #include "BGSLocation.h"
+#include "BSScript_ErrorLogger_Severity.h"
 
 // @f4 0x1413aa0a0
 namespace f4m_1413aa0a0 {
@@ -103,13 +104,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {

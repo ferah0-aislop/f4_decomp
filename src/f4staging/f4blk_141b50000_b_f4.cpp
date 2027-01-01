@@ -10,10 +10,10 @@
 #include "NiRefObject.h"
 #include <windows.h>
 #include "NiPointer.h"
+#include "ARCHIVE_TYPE.h"
 
 // @f4 0x141b5b130
 namespace f4m_141b5b130 {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
 public:
   unsigned char cLast, cLast2, cLength, cFirst;
@@ -157,7 +157,6 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
 
 // @f4 0x141b5b6a0
 namespace f4m_141b5b6a0 {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
 public:
   unsigned char cLast, cLast2, cLength, cFirst;
@@ -301,7 +300,6 @@ EnterCriticalSection(CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void __stdcall
 LeaveCriticalSection(CRITICAL_SECTION *);
 
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
 public:
   enum HASHPROCESS { DIRECTORY = 1 };
@@ -516,10 +514,6 @@ class BSTArray : public BlockAllocator, public BSTArrayBase
 public:
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data)); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
-
-enum ARCHIVE_TYPE
-{
 };
 
 // src: PC_PDB_2019 (member layout)

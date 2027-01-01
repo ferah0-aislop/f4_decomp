@@ -9,6 +9,7 @@
 #include "ExtraDataList.h"
 #include "TESWorldSpace.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -492,9 +493,7 @@ class Actor;
 class ActorValueInfo;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-	LIMB_NONE = -1
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class BGSBodyPart {

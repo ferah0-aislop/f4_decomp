@@ -4,6 +4,7 @@
 #include <math.h>
 #include <new>
 #include "NiPoint3.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x140869090
 namespace f4m_140869090 {
@@ -659,10 +660,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
 };
@@ -790,7 +787,7 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSea
                                                        arNode.Location.Distance(goalPosition));
     if (result) {
         result->pParentAStarNode = apParentNode;
-        result->ParentLink.pNavmesh = arLink.pNavmesh;
+        result->ParentLink.pNavMesh = arLink.pNavMesh;
         result->ParentLink.usTriangle = arLink.usTriangle;
         result->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }

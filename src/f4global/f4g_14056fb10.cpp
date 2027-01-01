@@ -21,6 +21,7 @@
 #include "TESForm.h"
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
+#include "TESCondition.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -280,14 +281,6 @@ struct ConditionCheckParams
 
 class TESConditionItem;
 
-// src: PC_PDB_2019 (TESCondition, size 0x8)
-class TESCondition
-{
-public:
-    bool IsTrue(ConditionCheckParams& arConditionParams) const; // 0x14072afe0
-
-    TESConditionItem* pHead; // 0x0
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance, size 0x10)
 class BGSObjectInstance

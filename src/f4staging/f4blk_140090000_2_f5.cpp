@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140090000_2_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140092690
 namespace f4m_140092690 {
@@ -19,14 +21,6 @@ struct ScopedMemoryContext
 };
 
 
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() throw() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 struct BSExtraData
 {
@@ -120,14 +114,6 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
 }
 
 
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() throw() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 struct BSExtraData
 {

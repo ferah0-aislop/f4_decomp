@@ -12,6 +12,7 @@
 #include "NiPoint3A.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
+#include "D3D11_MAP.h"
 
 // @f4 0x142886600
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ namespace f4m_142886600 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
-enum D3D11_MAP { D3D11_MAP_WRITE_DISCARD = 4 };
 struct D3D11_MAPPED_SUBRESOURCE { void* pData; unsigned int RowPitch; unsigned int DepthPitch; };
 struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};

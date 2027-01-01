@@ -2,11 +2,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 template <typename T> class hkFixedArray {
 public:

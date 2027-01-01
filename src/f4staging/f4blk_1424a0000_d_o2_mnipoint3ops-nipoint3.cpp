@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424ade10
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -20,9 +21,6 @@ template <class T> struct MeshArray : BSTArray<T, BSTArrayHeapAllocator> {
 
 static const unsigned short InvalidTriangle = 0xffff;
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3], Triangles[3];

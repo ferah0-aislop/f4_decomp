@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -13,13 +14,11 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
+#include "BSFastNavmeshTriHandle.h"
+#include "ScrapHeap.h"
 
 extern float DAT_1438a3e7c;
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -63,12 +62,6 @@ public:
   T *pPtr;
 };
 
-struct BSFastNavmeshTriHandle {
-  BSFastNavmeshTriHandle() {}
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &arOther) : pNavMesh(arOther.pNavMesh), usTriangle(arOther.usTriangle) {}
-  BSNavmesh *pNavMesh;
-  unsigned short usTriangle;
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };

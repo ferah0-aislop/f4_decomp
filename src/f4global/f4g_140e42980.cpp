@@ -17,20 +17,14 @@
 #include "NiPointer.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSObjectInstance.h"
+#include "MEM_CONTEXT.h"
+#include "PLAYER_ACTION.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
-
-// src: PDB 1.10.155 (enumeration, the memory contexts this function sets, with their values)
-enum MEM_CONTEXT
-{
-    MC_AI_HIGH = 0x6d,
-    MC_AI_MIDDLEHIGH = 0x6e,
-    MC_AI_LOW = 0x6f
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 
@@ -161,10 +155,6 @@ enum BUMP_TYPE
 };
 
 enum COMMAND_TYPE
-{
-};
-
-enum PLAYER_ACTION
 {
 };
 

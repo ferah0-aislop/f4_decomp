@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "NiColorA.h"
 
 // @f4 0x141ce2760
 namespace f4m_141ce2760 {
@@ -37,11 +38,6 @@ public:
     NiPoint3A(const NiPoint3& p) : NiPoint3(p) {}
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class __declspec(align(16)) NiMatrix3
 {

@@ -11,6 +11,11 @@
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSEquipType.h"
+#include "BGSMod_Template_Items.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140330020
 namespace f4m_140330020 {
@@ -846,11 +851,7 @@ public:
 };
 
 namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18;
-};
+using ::BGSMod::Template::Items;
 }}
 
 class TESBoundObject : public TESForm
@@ -868,17 +869,7 @@ public:
     uint64_t unk08;
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -895,17 +886,7 @@ public:
     uint64_t unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8, unk100;
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSBlockBashData : public BaseFormComponent
 {

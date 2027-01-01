@@ -7,6 +7,7 @@
 #include <ctype.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140c51010
 namespace f4m_140c51010 {
@@ -526,12 +527,6 @@ namespace f4m_140c51460 {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;

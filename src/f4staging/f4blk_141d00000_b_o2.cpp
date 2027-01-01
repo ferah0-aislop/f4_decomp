@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141d0b020
 namespace f4m_141d0b020 {
@@ -1581,12 +1582,6 @@ public:
     NiBinaryStream* m_pkIstr;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t, size_t);
-    void Deallocate(void*);
-};
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 

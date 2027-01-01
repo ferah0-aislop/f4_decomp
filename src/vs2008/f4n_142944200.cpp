@@ -1,6 +1,7 @@
 // Written from the game's code with the shared map's names; NVIDIA's NVAPI source was not used.
 
-enum _NvAPI_Status { };
+#include "_NvAPI_Status.h"
+
 enum _NVAPI_MODULE_ID { };
 enum NV_GPS_PS_STATUS { };
 

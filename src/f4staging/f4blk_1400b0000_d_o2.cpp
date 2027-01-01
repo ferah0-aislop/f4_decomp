@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
+#include "NiColorA.h"
 
 // @f4 0x1400bd080
 namespace f4m_1400bd080 {
@@ -909,11 +910,6 @@ public:
     TESForm* pForm;         // 28
 };
 
-// src: PC_PDB_2019 (NiColorA)
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 // the color saved with every primitive (real name unknown)
 extern const NiColorA DAT_1458d4ae8;

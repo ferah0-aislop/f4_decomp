@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x140741ab0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -29,10 +30,6 @@ struct BSNavmeshTriangle
     unsigned char ucTraversalFlags;
 };
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 class BSNavmesh
 {

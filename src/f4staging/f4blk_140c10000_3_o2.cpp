@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESCondition.h"
 
 // @f4 0x140c13880
 namespace f4m_140c13880 {
@@ -150,10 +151,6 @@ struct __declspec(align(8)) BSStringT : DynamicMemoryManagementPol  // src: PDB 
 
 struct TESConditionItem;  // src: PDB 1.10.155
 
-struct TESCondition  // src: PDB 1.10.155
-{
-	TESConditionItem* pHead;
-};
 
 struct EffectItemData  // src: PDB 1.10.155
 {

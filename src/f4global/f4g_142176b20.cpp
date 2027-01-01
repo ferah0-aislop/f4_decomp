@@ -1,4 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/AS3_Obj_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x142176b20
 typedef __int64 ptrdiff_t;
@@ -17,35 +21,6 @@ namespace Scaleform {
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 inline void    operator delete     (void *ptr, void *ptr2)           ;
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 template<class T>
@@ -837,45 +812,6 @@ class SlotInfo
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End
-};
 class Object : public GASRefCountBase
 {
 public:

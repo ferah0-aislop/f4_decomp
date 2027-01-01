@@ -4,6 +4,8 @@
 #include <string.h>
 #include <cstring>
 #include <intrin.h>
+#include "Scaleform_LogConstants.h"
+#include "Scaleform_Render_ImageUse.h"
 
 // @f4 0x142416070
 namespace f4m_142416070 {
@@ -1657,10 +1659,8 @@ public:
     LogMessageId(const LogMessageId& other) : Id(other.Id) { }
 };
 
-enum LogConstants
-{
-    Log_Warning = 0x21000   // LogChannel_General | LogMessage_Warning
-};
+using ::Scaleform::LogConstants;
+using ::Scaleform::Log_Warning;
 
 // src: Scaleform GFx 4.3.28 Src/Kernel/SF_Debug.h:28
 void LogDebugMessage(LogMessageId id, const char* fmt, ...);
@@ -1879,10 +1879,8 @@ class ImageSource : public ImageBase
 {
 };
 
-enum ImageUse
-{
-    ImageUse_Wrap = 0x0001
-};
+using ::Scaleform::Render::ImageUse;
+using ::Scaleform::Render::ImageUse_Wrap;
 
 namespace Text {
 

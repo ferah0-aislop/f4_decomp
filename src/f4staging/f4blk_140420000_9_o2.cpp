@@ -14,6 +14,7 @@
 #include "BGSPreviewTransform.h"
 #include "BaseExtraList.h"
 #include "IKeywordFormBase.h"
+#include "BGSMod_Template_Items.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -792,10 +793,7 @@ public:
 
 namespace BGSMod {
 namespace Template {
-class Items : public BaseFormComponent {
-    BSTArrayHeapAllocator itemAllocator;
-    BSTArrayBase items;
-};
+using ::BGSMod::Template::Items;
 }
 }
 

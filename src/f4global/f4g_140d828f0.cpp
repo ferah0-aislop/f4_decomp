@@ -14,6 +14,7 @@
 #include "BGSObjectInstance.h"
 #include "ExtraDataList.h"
 #include "TBO_InstanceData.h"
+#include "PLAYER_ACTION.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -39,7 +40,6 @@ namespace PackageNS {
 }
 
 enum DETECTION_PRIORITY { kDetectionPriority3 = 3 };
-enum PLAYER_ACTION { kPlayerAction4 = 4 };
 enum DIALOGUE_SUBTYPE { kDialogueSubtype2E = 0x2e, kDialogueSubtype37 = 0x37 };
 enum COMMAND_TYPE { kCommandType6 = 6 };
 

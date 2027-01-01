@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_RenderTargetStatus.h"
+#include "Scaleform_Render_RenderTargetUse.h"
 
 // @f4 0x14233d1b0
 namespace f4m_14233d1b0 {
@@ -264,7 +266,8 @@ public:
 
 enum ImageFormat { Image_None = 0 };
 enum RenderBufferType { RBuffer_None, RBuffer_Default, RBuffer_User, RBuffer_Temporary };
-enum RenderTargetUse { RTUse_Unused, RTUse_InUse };
+using ::Scaleform::Render::RenderTargetUse;
+using ::Scaleform::Render::RTUse_InUse;
 enum { ImageUse_RenderTarget = 0x0400 };
 
 class ImageData
@@ -617,10 +620,8 @@ namespace Scaleform
             RBuffer_Default
         };
 
-        enum RenderTargetStatus
-        {
-            RTS_Available
-        };
+        using ::Scaleform::Render::RenderTargetStatus;
+        using ::Scaleform::Render::RTS_Available;
 
         template <class T>
         class Size

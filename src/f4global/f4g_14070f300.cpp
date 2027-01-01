@@ -33,6 +33,11 @@
 #include "TESTexture.h"
 #include "BGSInventoryItem.h"
 #include "TBO_InstanceData.h"
+#include "STAGGER_MAGNITUDE.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 class TESRace;
 
@@ -47,10 +52,6 @@ public:
 };
 namespace BGSMod { namespace Template {
 class Item;
-class Items : public BaseFormComponent {
-public:
-  BSTArray<Item *, BSTArrayHeapAllocator> ItemA;
-};
 }}
 class BGSTransform;
 class TESIdleForm;
@@ -89,7 +90,6 @@ public:
 };
 
 enum WEAPON_TYPE {};
-enum STAGGER_MAGNITUDE {};
 enum SOUND_LEVEL {};
 enum WEAPONHITBEHAVIOR {};
 class BGSAimModel;
@@ -105,34 +105,13 @@ class TESLevItem;
 // src: PC_PDB_2019 TESObjectWEAP base classes through WeaponData
 
 namespace BSResource { class ID; }
-class TESModel : public BaseFormComponent {
-public:
-  BSFixedString cModel;
-  BSResource::ID *pTexturesA;
-  BSResource::ID *pMaterialsA;
-  unsigned int *pAddonsA;
-  unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class BGSModelMaterialSwap : public TESModel {
 public:
   BGSMaterialSwap *pSwapForm;
   float fColorRemappingIndex;
 };
 class TESIcon : public TESTexture {};
-class TESEnchantableForm : public BaseFormComponent {
-public:
-  EnchantmentItem *pFormEnchanting;
-  unsigned short eCastingType, iAmountofEnchantment;
-};
 class DestructibleObjectData;
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-  DestructibleObjectData *pData;
-};
-class BGSEquipType : public BaseFormComponent {
-public:
-  BGSEquipSlot *pEquipSlot;
-};
 class BGSPreloadable : public BaseFormComponent {};
 class BGSMessageIcon : public BaseFormComponent {
 public:

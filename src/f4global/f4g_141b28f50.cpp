@@ -1,6 +1,7 @@
 #include "BSTArray.h"
 #include <stdio.h>
 #include <string>
+#include "INPUT_DEVICE.h"
 
 struct MemoryManager;
 extern MemoryManager DAT_1438cc980;
@@ -33,8 +34,6 @@ struct KeyArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase base;
 };
-
-enum INPUT_DEVICE { kKeyboard };
 
 class ControlMap {
 public:

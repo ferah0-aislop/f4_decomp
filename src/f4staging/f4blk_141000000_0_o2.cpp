@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141000210
 namespace f4m_141000210 {
@@ -1764,11 +1765,6 @@ class CombatAreaHoldPosition;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AVCombatObjectBase@@)
-class CombatObjectBase : public NiRefObject {
-public:
-    virtual ~CombatObjectBase() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.
@@ -1785,10 +1781,6 @@ namespace f4m_141000f10 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141000f10(void*, CombatObjectBase* product)
@@ -1805,10 +1797,6 @@ namespace f4m_141000f30 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141000f30(void*, CombatObjectBase* product)
@@ -1825,10 +1813,6 @@ namespace f4m_141000f50 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141000f50(void*, CombatObjectBase* product)

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_DisplayPass.h"
 
 // @f4 0x142332730
 namespace f4m_142332730 {
@@ -298,12 +299,10 @@ namespace Scaleform
 namespace Render
 {
 
-enum DisplayPass
-{
-    Display_Prepass = 1,
-    Display_Final = 2,
-    Display_All = Display_Prepass | Display_Final
-};
+using ::Scaleform::Render::DisplayPass;
+using ::Scaleform::Render::Display_Prepass;
+using ::Scaleform::Render::Display_Final;
+using ::Scaleform::Render::Display_All;
 
 class Renderer2DImpl;
 struct BundleEntry;

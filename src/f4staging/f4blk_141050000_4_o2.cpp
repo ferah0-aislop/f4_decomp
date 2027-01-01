@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <stddef.h>
 #include "MagicItem.h"
+#include "TESCondition.h"
 
 // @f4 0x141054010
 namespace f4m_141054010 {
@@ -124,10 +125,6 @@ struct EffectItemData
     unsigned char pad00[0x10];
 };
 
-struct TESCondition
-{
-    unsigned char pad00[8];
-};
 
 struct MagicItem
 {

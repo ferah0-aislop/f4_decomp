@@ -1,4 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Abc/AS3_Abc_Read.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_GFx_AS3_Abc_ValueKind.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x1421b1d40
 namespace Scaleform {
@@ -10,35 +14,6 @@ typedef long                SInt32;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 template<class T>
@@ -269,24 +244,6 @@ int Read8(const T*& cp)
 template <typename T>
 inline
 int ReadU30(const T*& cp);
-enum ValueKind
-{
-    CONSTANT_Undefined = AbcKind_unused,
-    CONSTANT_Utf8 = AbcKind_Utf8,
-    CONSTANT_Int = AbcKind_Int,
-    CONSTANT_UInt = AbcKind_UInt,
-    CONSTANT_Double = AbcKind_Double,
-    CONSTANT_Namespace = AbcKind_Namespace,
-    CONSTANT_True = AbcKind_True,
-    CONSTANT_False = AbcKind_False,
-    CONSTANT_Null = AbcKind_Null,
-    CONSTANT_PackageNamespace = AbcKind_PackageNamespace,
-    CONSTANT_PackageInternalNs = AbcKind_PackageInternalNs,
-    CONSTANT_ProtectedNamespace = AbcKind_ProtectedNamespace,
-    CONSTANT_ExplicitNamespace = AbcKind_ExplicitNamespace,
-    CONSTANT_StaticProtectedNs = AbcKind_StaticProtectedNs,
-    CONSTANT_PrivateNs = AbcKind_PrivateNs
-};
 class MethodInfo;
 class ValueDetail
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142111000
 namespace f4m_142111000 {
@@ -602,7 +603,6 @@ private:
 
 extern "C" const float DAT_143866b98;
 extern "C" const char* DAT_143866bb0;
-enum MEM_CONTEXT { kScaleformTextContext = 0x42 };
 extern "C" __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 
 class AutoMemContext

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSGraphics_Format.h"
 
 // @f4 0x141d30e90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,9 +42,7 @@ private:
 
 namespace BSGraphics
 {
-enum Format
-{
-};
+using ::BSGraphics::Format;
 
 // src: PC_PDB_2019 (BSGraphics::RenderTargetProperties, 0x20 bytes)
 struct RenderTargetProperties

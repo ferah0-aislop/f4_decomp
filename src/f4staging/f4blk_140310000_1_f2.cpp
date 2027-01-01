@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140310000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLORA_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "NiColorA.h"
+#include "TESModel.h"
 
 // @f4 0x140311dd0
 namespace f4m_140311dd0 {
@@ -12,27 +15,6 @@ extern const float DAT_142c5b73c;
 static float DAT_1436e310c = 6.28318548f;
 extern SettingT<GameSettingCollection> fEffectShaderFillEdgeMinFadeRate;
 
-class NiColorA {
-  public:
-    float r, g, b, a;
-
-    NiColorA() {}
-    NiColorA(float red, float green, float blue, float alpha) : r(red), g(green), b(blue), a(alpha) {}
-    NiColorA(const NiColorA& value) : r(value.r), g(value.g), b(value.b), a(value.a) {}
-    NiColorA(unsigned color) {
-        r = static_cast<unsigned char>(color);
-        g = static_cast<unsigned char>(static_cast<unsigned short>(color) >> 8);
-        b = static_cast<unsigned char>(color >> 16);
-        a = 0.0f;
-    }
-    NiColorA& operator*=(float scale) {
-        r *= scale;
-        g *= scale;
-        b *= scale;
-        a *= scale;
-        return *this;
-    }
-};
 
 class BSEffectShaderData {
   public:
@@ -69,14 +51,6 @@ namespace BSResource {
 struct ID;
 }
 
-class TESModel : public BaseFormComponent {
-  public:
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 
 class TESEffectShader : public TESForm, public TESModel {
     EffectShaderData Data;

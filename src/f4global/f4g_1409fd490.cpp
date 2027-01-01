@@ -1,13 +1,13 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string>
+#include "Json_ValueType.h"
 
 inline void operator delete(void* memory) {
     MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace Json {
-enum ValueType { nullValue };
 class Value {
 public:
     Value(ValueType type = nullValue);

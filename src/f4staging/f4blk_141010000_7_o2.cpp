@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141017030
 namespace f4m_141017030 {
@@ -365,10 +366,6 @@ AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPat
 
 // @f4 0x141017550
 namespace f4m_141017550 {
-// Class and template names from RTTI (the two vtables this constructor stores).
-class CombatObjectBase
-{
-};
 
 class CombatPath
 {

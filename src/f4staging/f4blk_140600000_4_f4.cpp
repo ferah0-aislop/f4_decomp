@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "Json_ValueType.h"
 
 // @f4 0x140604040
 namespace f4m_140604040 {
@@ -470,7 +471,8 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
 // @f4 0x140604f90
 namespace f4m_140604f90 {
 namespace Json {
-enum ValueType { nullValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
 class Value {
   unsigned __int64 value;
   unsigned typeAndFlags;

@@ -1,5 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTEventSource.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,8 @@
 #include <intrin.h>
 #include <new>
 #include <functional>
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -62,12 +65,6 @@ void BSSpinLock::Lock(const char*)
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 extern unsigned int DAT_1438bec98;
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator the code passes)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext
@@ -370,15 +367,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: the member, the constructors and the destructor)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap);
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc: the base, the constructors, the destructor, Allocate and Deallocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

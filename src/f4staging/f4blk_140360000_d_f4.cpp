@@ -8,10 +8,10 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14036d950
 namespace f4m_14036d950 {
-enum IO_TASK_PRIORITY {};
 namespace BSResource {
 namespace Archive2 {
 struct ClearRegistryEvent;

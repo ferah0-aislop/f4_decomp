@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140f90000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f91420
 namespace f4m_140f91420 {
@@ -669,7 +672,6 @@ class IKeywordFormBase;
 class BSAnimationGraphManager;
 struct SubgraphHandle { unsigned __int64 value; };
 struct SubgraphIdentifier { unsigned __int64 value; };
-enum IO_TASK_PRIORITY {};
 namespace BGSAnimationSubGraphDataSingleton { enum Role {}; }
 
 extern const void *DAT_142c49db8[]; // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
@@ -748,11 +750,6 @@ template <class T, unsigned N> struct BSTSmallArray {
 
 template <class A, class B> struct BSTTuple { A first; B second; };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 class ChunkQueue_140f96e60 : private BSTObjectArenaScrapAllocBase {
 public:
   typedef BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> Value;
@@ -847,13 +844,6 @@ public:
 };
 
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    class ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
@@ -972,9 +962,6 @@ void GatherAnimationSubGraph(const Actor& actor, const BGSAnimationSubGraphDataS
 
 // @f4 0x140f91e50
 namespace f4m_140f91e50 {
-enum IO_TASK_PRIORITY
-{
-};
 
 struct SubgraphHandle;
 

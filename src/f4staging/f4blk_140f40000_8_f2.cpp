@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "MagicItem.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140f48930
 namespace f4m_140f48930 {
@@ -548,7 +550,9 @@ void AttackBlockHandler::DoRightAttack()
 // @f4 0x140f48e80
 namespace f4m_140f48e80 {
 namespace MagicSystem {
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::LEFT_HAND;
+using ::MagicSystem::RIGHT_HAND;
 }
 
 
@@ -583,7 +587,6 @@ public:
   bool HasCastableSpell(MagicSystem::CastingSource aeWhichHand) const;
   bool DualCastSpell(TESObjectREFR *apTarget);
 };
-enum PLAYER_ACTION { kPlayerActionNone, kCast = 2, kSelf = 12 };
 enum DEFAULT_OBJECT { kDefaultObjectNone };
 namespace ActionInput {
 enum ACTIONPRIORITY { kPriorityNone };

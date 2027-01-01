@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "BGSEquipIndex.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140f4a0c0
 namespace f4m_140f4a0c0 {
@@ -354,7 +355,8 @@ enum GUN_STATE {
 };
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::kLeftHand;
 }
 
 class IAnimationGraphManagerHolder {
@@ -646,7 +648,8 @@ void FUN_140f4a7b0(Object* apThis, Arg1* apArg1)
 // @f4 0x140f4a8d0
 namespace f4m_140f4a8d0 {
 namespace MagicSystem {
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::LEFT_HAND;
 }
 
 class MagicItem {

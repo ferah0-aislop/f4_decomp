@@ -8,6 +8,8 @@
 #include "BSNonReentrantSpinLock.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -38,8 +40,6 @@ public:
     T Value;   // 0x0
 };
 
-enum MEM_CONTEXT {};
-enum IO_TASK_PRIORITY {};
 enum BS_TASK_STATE {};
 
 

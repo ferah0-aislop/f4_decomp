@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "COMBAT_PATH_STATE.h"
 
 // @f4 0x1411c0d30
 namespace f4m_1411c0d30 {
@@ -286,13 +287,6 @@ public:
     AITimer WaitTimer;                                  // +0x28
     NiPointer<CombatPathController> spPathController;   // +0x30
     CombatFlagsT<int> Flags;                            // +0x38
-};
-
-// The states a combat path moves through: a path that is no longer searching or moving is spent,
-// and a failed one fails the action that created it.
-enum COMBAT_PATH_STATE
-{
-    COMBAT_PATH_STATE_FAILED = 6
 };
 
 class CombatUnreachableTarget;

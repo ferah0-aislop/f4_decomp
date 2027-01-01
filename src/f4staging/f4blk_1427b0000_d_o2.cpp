@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_1427b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1427bd000
 namespace f4m_1427bd000 {
@@ -583,24 +586,7 @@ struct BSIntrusiveRefCounted {
     uint32_t refCount;
 };
 
-struct NiColor {
-    NiColor() {}
-    NiColor(float rr, float gg, float bb) : r(rr), g(gg), b(bb) {}
 
-    float r;
-    float g;
-    float b;
-};
-
-struct NiColorA {
-    NiColorA() {}
-    NiColorA(float rr, float gg, float bb, float aa) : r(rr), g(gg), b(bb), a(aa) {}
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiPoint2 {
     NiPoint2() {}

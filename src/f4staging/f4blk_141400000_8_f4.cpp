@@ -1,12 +1,16 @@
 // src/f4staging/f4blk_141400000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSScript_ErrorLogger_Severity.h"
+#include "GameScript_RefrOrInventoryObj.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141408030
 namespace f4m_141408030 {
@@ -127,13 +131,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {
@@ -231,12 +230,6 @@ class BGSKeyword;
 class TBO_InstanceData;
 class TESContainer;
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -452,23 +445,9 @@ class BGSKeyword;
 
 namespace GameScript
 {
-// src: PC_PDB_2019 (GameScript::RefrOrInventoryObj)
-struct RefrOrInventoryObj
-{
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    unsigned short usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 } // namespace GameScript
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -558,13 +537,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {
@@ -667,14 +641,6 @@ struct RefrOrInventoryObj;
 class BGSKeyword;
 class BGSListForm;
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -727,13 +693,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {

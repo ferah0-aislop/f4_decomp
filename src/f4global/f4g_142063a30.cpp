@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -1180,26 +1181,6 @@ enum MultinameKind
     MN_MultinameLA = 14,
     MN_Typename = 0x10,
     MN_Invalid = 0x20
-};
-
-// src: PDB 1.10.155 (enumeration, the kinds of a constant value)
-enum ValueKind
-{
-    CONSTANT_Undefined = 0,
-    CONSTANT_Utf8 = 1,
-    CONSTANT_Int = 3,
-    CONSTANT_UInt = 4,
-    CONSTANT_Double = 6,
-    CONSTANT_Namespace = 8,
-    CONSTANT_True = 11,
-    CONSTANT_False = 10,
-    CONSTANT_Null = 12,
-    CONSTANT_PackageNamespace = 0x16,
-    CONSTANT_PackageInternalNs = 0x17,
-    CONSTANT_ProtectedNamespace = 0x18,
-    CONSTANT_ExplicitNamespace = 0x19,
-    CONSTANT_StaticProtectedNs = 0x1a,
-    CONSTANT_PrivateNs = 5
 };
 
 // src: PDB 1.10.155 (class, member Data, the constructor, ToStringDataPtr and the conversion to it)

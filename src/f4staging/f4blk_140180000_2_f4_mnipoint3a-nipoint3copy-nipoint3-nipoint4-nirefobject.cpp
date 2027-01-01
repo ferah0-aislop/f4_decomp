@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
@@ -23,6 +24,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <DirectXMath.h>
+#include "NiColor.h"
 
 // @f4 0x140182e10
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -357,16 +359,6 @@ public:
 	bool bPickFailed;                              // de
 };
 
-// the engine's colour: red, green and blue
-class NiColor
-{
-public:
-	NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-
-	float r;
-	float g;
-	float b;
-};
 
 // src: PC_PDB_2019 (DECAL_CREATION_DATA: members at their offsets, the out-of-line constructor)
 class DECAL_CREATION_DATA

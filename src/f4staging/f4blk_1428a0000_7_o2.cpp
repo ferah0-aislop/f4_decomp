@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <atomic>
+#include "Umbra_MatrixFormat.h"
 
 // @f4 0x1428a7050
 namespace f4m_1428a7050 {
@@ -402,11 +403,8 @@ class Matrix4x4
     float m[4][4];
 };
 
-enum MatrixFormat
-{
-    MF_COLUMN_MAJOR = 0,
-    MF_ROW_MAJOR = 1
-};
+using ::Umbra::MatrixFormat;
+using ::Umbra::MF_COLUMN_MAJOR;
 
 class Frustum
 {

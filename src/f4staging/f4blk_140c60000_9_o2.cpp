@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "CFilter.h"
 
 // @f4 0x140c69010
 namespace f4m_140c69010 {
@@ -774,15 +775,6 @@ void* FUN_140c69a60(void* apArg1, int apArg2)
 
 // @f4 0x140c69b30
 namespace f4m_140c69b30 {
-class CFilter
-{
-public:
-    CFilter();
-
-    unsigned int GetGroup() const { return uiFilter >> 16; }
-
-    unsigned int uiFilter;   // 0x0
-};
 
 class bhkNPCollisionObject
 {

@@ -4,12 +4,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:

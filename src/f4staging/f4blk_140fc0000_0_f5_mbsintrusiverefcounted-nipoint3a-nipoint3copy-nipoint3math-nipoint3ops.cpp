@@ -20,6 +20,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140fc0980
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -46,11 +47,9 @@ class bhkNPCollisionObject;
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        kLimb_Invalid = -1,
-        kLimb_Torso = 0
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
+    using ::BGSBodyPartDefs::kLimb_Invalid;
+    using ::BGSBodyPartDefs::kLimb_Torso;
 }
 
 

@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_Format.h"
 
 // @f4 0x141d0e000
 namespace f4m_141d0e000 {
@@ -1570,7 +1571,7 @@ namespace BSGraphics
         USAGE_STAGING = 3
     };
 
-    enum Format {};
+    using ::BSGraphics::Format;
 
     unsigned int GetFormatBPP(Format aeFormat);
     void RegisterD3DTexture(ID3D11Texture2D*);

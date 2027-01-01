@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1428b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NiColorA.h"
 
 // @f4 0x1428bd300
 namespace f4m_1428bd300 {
@@ -216,15 +218,6 @@ struct NiPoint3
     NiPoint3& operator=(const NiPoint3& rhs) { fX = rhs.fX; fY = rhs.fY; fZ = rhs.fZ; return *this; }
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-};
 
 struct XMFLOAT4X4
 {

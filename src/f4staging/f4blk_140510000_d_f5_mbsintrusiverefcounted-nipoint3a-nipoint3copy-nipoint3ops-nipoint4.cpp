@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 #include "BGSEquipIndex.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x14051d500
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -190,7 +191,8 @@ public:
   DECAL_CREATION_DATA();
 };
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { NoLimb = -1 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::NoLimb;
 }
 extern BGSMaterialType *FUN_1406039a0(const TESRace *, BGSBodyPartDefs::LIMB_ENUM);
 extern BGSImpactData *FUN_1404acde0(BGSImpactDataSet *, const BGSMaterialType *);

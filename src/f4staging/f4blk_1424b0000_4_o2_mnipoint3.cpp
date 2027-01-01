@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b4e90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -72,9 +73,6 @@ struct BSNavmeshMath {
     static bool CircleSegmentIntersection(const Sphere& aSphere, const Segment& aSegment, CSIResults& arResults);
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     uint16_t ausVertices[3];

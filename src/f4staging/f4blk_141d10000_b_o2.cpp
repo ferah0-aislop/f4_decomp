@@ -6,6 +6,7 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x141d1b0e0
 namespace f4m_141d1b0e0 {
@@ -625,9 +626,6 @@ struct NiAlphaProperty {
     char propertyState[0x28];
     unsigned short m_uFlags;
     unsigned char m_ucAlphaTestRef;
-};
-struct NiColorA {
-    float r, g, b, a;
 };
 
 struct MatrixRows {

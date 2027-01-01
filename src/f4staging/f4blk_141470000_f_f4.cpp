@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14147fa60
 namespace f4m_14147fa60 {
@@ -12,11 +13,6 @@ namespace f4m_14147fa60 {
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager
@@ -234,11 +230,6 @@ namespace f4m_14147fb50 {
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager

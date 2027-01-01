@@ -6,11 +6,10 @@
 #include "NiPoint3.h"
 #include <cmath>
 #include <math.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b3360
 namespace f4m_1424b3360 {
-// A navmesh vertex: its position, 12 bytes (index * 3, then * 4 in the code).
-struct BSNavmeshVertex { NiPoint3 Location; };
 
 // A navmesh triangle: its three vertices, its three neighbours, 24 bytes (index * 3, then * 8).
 struct BSNavmeshTriangle

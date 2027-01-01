@@ -11,6 +11,8 @@
 #include "BSTEventSink.h"
 #include "BSNonReentrantSpinLock.h"
 #include "Setting.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141ca3080
 namespace f4m_141ca3080 {
@@ -394,11 +396,6 @@ bool IOManager::TryCancelTask(IOTask* apTask, void* apTaskOwner)
 namespace f4m_141ca37d0 {
 // src: PC_PDB_2019 0x141ca37d0
 
-enum MEM_CONTEXT
-{
-    MC_FILE_DBOVERHEAD = 14
-};
-
 class AutoMemContext
 {
 public:
@@ -435,18 +432,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_CANCELED = 6,
     BS_TASK_STATE_POST_PROCESSING = 7,
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7
 };
 
 class IOTask
@@ -710,7 +695,6 @@ bool IOManager::UpdateQueue()
 
 // @f4 0x141ca3d20
 namespace f4m_141ca3d20 {
-enum IO_TASK_PRIORITY : int { IO_PRIORITY_DEFAULT = 0 };
 class IOTask {
 public:
     virtual ~IOTask();
@@ -863,16 +847,6 @@ void IOManager::RequeuePrioritiesToNewPriority(IO_TASK_PRIORITY aeOldPriority, I
 
 // @f4 0x141ca3f10
 namespace f4m_141ca3f10 {
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_0,
-    IO_TASK_PRIORITY_1,
-    IO_TASK_PRIORITY_2,
-    IO_TASK_PRIORITY_3,
-    IO_TASK_PRIORITY_4,
-    IO_TASK_PRIORITY_5,
-    IO_TASK_PRIORITY_6
-};
 
 enum BSTaskManagerWaitAction
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "ForEachResult_140b01300.h"
 
 // @f4 0x141268090
 namespace f4m_141268090 {
@@ -563,8 +564,6 @@ void FUN_1412688a0(BGSListForm *pListForm, TransferItemCheck *arFunc)
 namespace f4m_1412689e0 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];

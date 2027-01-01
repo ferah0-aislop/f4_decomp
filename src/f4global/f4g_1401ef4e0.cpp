@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include <string.h>
 #define NDEBUG
 #define NIPOINT3MATH_SPECIAL_MEMBERS
@@ -32,6 +33,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "TESObjectCELL.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 template <class T>
 class BSTArrayConstIterator
 {
@@ -1101,11 +1103,6 @@ inline bhkAutoWorldMark::~bhkAutoWorldMark()
   ChangeMark(Empty);
 }
 
-struct BSTObjectArenaScrapAllocBase
-{
-  BSTObjectArenaScrapAllocBase();
-  void* pHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

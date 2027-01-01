@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x1411480a0
 namespace f4m_1411480a0 {
@@ -279,9 +280,6 @@ public:
 
 extern NiPoint3 DAT_145c08da0;
 
-class CombatObjectBase
-{
-};
 
 class CombatPathingGoalPolicyFlee
 {
@@ -703,10 +701,6 @@ namespace f4m_141148cf0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141148cf0(void*, CombatObjectBase* product)
@@ -723,10 +717,6 @@ namespace f4m_141148d10 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141148d10(void*, CombatObjectBase* product)
@@ -743,10 +733,6 @@ namespace f4m_141148d30 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141148d30(void*, CombatObjectBase* product)
@@ -763,10 +749,6 @@ namespace f4m_141148d50 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141148d50(void*, CombatObjectBase* product)

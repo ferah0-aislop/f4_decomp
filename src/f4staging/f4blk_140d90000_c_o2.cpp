@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140d9c1c0
 namespace f4m_140d9c1c0 {
@@ -761,12 +762,11 @@ bool Actor::ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDelt
 // @f4 0x140d9cab0
 namespace f4m_140d9cab0 {
 namespace BGSBodyPartDefs {
-    enum LIMB_ENUM {
-        kNone = -1,
-        kTorso = 0,
-        kFirstLimb = 1,
-        kCount = 26
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
+    using ::BGSBodyPartDefs::kNone;
+    using ::BGSBodyPartDefs::kTorso;
+    using ::BGSBodyPartDefs::kFirstLimb;
+    using ::BGSBodyPartDefs::kCount;
 }
 
 using BGSBodyPartDefs::LIMB_ENUM;
@@ -997,7 +997,7 @@ bool Actor_140d9cd20::FUN_140d9cd20(unsigned char acSegmentIndex)
 
 // @f4 0x140d9ce10
 namespace f4m_140d9ce10 {
-namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM; }
 class BGSBodyPart;
 class BGSExplosion;
 class TESObjectCELL;

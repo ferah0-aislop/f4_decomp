@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESWorldSpace.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1407c0ec0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -148,10 +149,6 @@ public:
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(static_cast<BSTArrayHeapAllocator*>(this));
         InitialReserve(functor, auiReserve, sizeof(T));
     }
-};
-
-enum MEM_CONTEXT {
-    MC_51 = 0x51
 };
 
 class AutoMemContext {

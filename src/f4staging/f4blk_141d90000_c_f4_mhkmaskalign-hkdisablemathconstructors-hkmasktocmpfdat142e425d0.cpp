@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "SHAPE_TYPES.h"
 
 // @f4 0x141d9c8d0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -86,7 +87,6 @@ namespace bhkUtilFunctions {
     unsigned GetMaterialForShape(const hknpShape* apShape, unsigned aKey);
 }
 
-enum SHAPE_TYPES { kShapeCount = 2 };
 class bhkCharacterControllerCinfo {
 public:
     struct Methods {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x14270f8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,11 +25,6 @@ public:
     void* pData;
 };
 
-// src: PC_PDB_2019 (class name)
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);

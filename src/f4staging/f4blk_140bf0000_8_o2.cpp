@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "GFxValueType.h"
 
 // @f4 0x140bf82f0
 namespace f4m_140bf82f0 {
@@ -637,16 +638,6 @@ int WorkshopMenuConnectedItemVisitor::operator()(BSPointerHandle<TESObjectREFR>&
 
 // @f4 0x140bf8c50
 namespace f4m_140bf8c50 {
-// src: PDB 1.10.155 (Scaleform::GFx::Value)
-enum GFxValueType : unsigned int
-{
-    kUndefined = 0,
-    kBoolean = 2,
-    kUInt = 4,
-    kDisplayObject = 10,
-    kManagedBit = 0x40,
-    kTypeMask = 0x8F,
-};
 
 union GFxValueData
 {

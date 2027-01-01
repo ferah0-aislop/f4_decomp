@@ -6,13 +6,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1424b4400
 namespace f4m_1424b4400 {
-enum MEM_CONTEXT
-{
-    MC_NM_DATA = 0x48
-};
 
 struct BSNavmeshVertex;
 struct BSNavmeshEdgeExtraInfo;

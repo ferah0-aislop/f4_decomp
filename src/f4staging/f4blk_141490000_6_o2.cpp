@@ -8,6 +8,8 @@
 #include <assert.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
 
 // @f4 0x141496090
 #pragma push_macro("JSON_ASSERT_MESSAGE")
@@ -29,17 +31,15 @@ namespace Json
 {
     typedef unsigned int ArrayIndex;
 
-    enum ValueType
-    {
-        nullValue = 0,
-        intValue,
-        uintValue,
-        realValue,
-        stringValue,
-        booleanValue,
-        arrayValue,
-        objectValue
-    };
+    using ::Json::ValueType;
+    using ::Json::nullValue;
+    using ::Json::intValue;
+    using ::Json::uintValue;
+    using ::Json::realValue;
+    using ::Json::stringValue;
+    using ::Json::booleanValue;
+    using ::Json::arrayValue;
+    using ::Json::objectValue;
 
     static inline void releaseStringValue(char* value) { free(value); }
 
@@ -278,7 +278,7 @@ namespace f4m_1414963f0 {
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::getComment)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter, numberOfCommentPlacement };
+using ::Json::CommentPlacement;
 class Value {
 public:
   std::string getComment(CommentPlacement placement) const;

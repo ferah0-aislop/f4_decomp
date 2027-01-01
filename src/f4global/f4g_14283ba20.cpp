@@ -17,6 +17,8 @@
 // src: Microsoft DirectXMath (the SDK's own <DirectXPackedVector.h>: XMConvertHalfToFloatStream,
 //      XMConvertFloatToHalfStream; <DirectXMath.h>: XMVECTOR)
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLORA_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 // The game is a release build: the SDK's inline asserts are compiled out.
@@ -29,6 +31,8 @@
 #include <DirectXPackedVector.h>
 #include "BSTArray_inst.h"
 #include "NiUpdateData.h"
+#include "NiColorA.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -57,15 +61,6 @@ public:
     unsigned char pad_000c[0x4];
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-    ~NiColorA() {}
-};
 
 extern const NiColorA DAT_143848ca0;  // NiColorA::WHITE (src: PDB 1.10.155)
 
@@ -624,13 +619,6 @@ public:
     static BSPackedSharedGeometryBuilder* GetSharedExtraBuilder() { return DAT_146a8d548; }
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

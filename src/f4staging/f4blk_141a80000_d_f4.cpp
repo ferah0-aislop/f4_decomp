@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkVisualDebuggerProtocol_BidirectionalCommands.h"
 
 // @f4 0x141a8db60
 #pragma push_macro("HK_INSPECT_FLAG_AUTOUPDATE")
@@ -56,14 +57,9 @@ class hkProcess
 // Havok 2014.1 hkVisualDebuggerProtocol.h
 namespace hkVisualDebuggerProtocol
 {
-	enum BidirectionalCommands
-	{
-		HK_ADD_TOPLEVEL = 0x21,
-		HK_REMOVE_TOPLEVEL,
-		HK_REQUEST_OBJECT,
-		HK_ADD_OBJECT,
-		HK_UPDATE_MEMBER,
-	};
+	using ::hkVisualDebuggerProtocol::BidirectionalCommands;
+	using ::hkVisualDebuggerProtocol::HK_REQUEST_OBJECT;
+	using ::hkVisualDebuggerProtocol::HK_UPDATE_MEMBER;
 }
 
 // Havok 2014.1 hkPlatformObjectWriter.h

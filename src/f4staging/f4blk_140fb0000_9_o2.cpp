@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
+#include "CFilter.h"
 
 // @f4 0x140fb9270
 namespace f4m_140fb9270 {
@@ -457,13 +458,6 @@ void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, 
 
 // @f4 0x140fb94a0
 namespace f4m_140fb94a0 {
-// Collision filter info (layer, group and flags in one word).
-class CFilter {
-public:
-    CFilter();
-
-    uint32_t filter;
-};
 
 // 16-byte aligned point.
 class NiPoint3A {

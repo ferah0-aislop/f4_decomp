@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <float.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x1410d7030
 namespace f4m_1410d7030 {
@@ -448,10 +449,6 @@ namespace f4m_1410d77a0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1410d77a0(void*, CombatObjectBase* product)

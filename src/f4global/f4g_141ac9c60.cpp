@@ -8,6 +8,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "NiAVObject.h"
+#include "MEM_CONTEXT.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -46,7 +47,6 @@ inline void BSSpinLock::Lock(const char *) {
   }
 }
 
-enum MEM_CONTEXT { MC_AUDIO_INIT = 46 };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 extern BSSpinLock DAT_145b0d300;
 

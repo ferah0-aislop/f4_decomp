@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
+#include "MEM_CONTEXT.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -31,11 +32,6 @@ inline void __cdecl operator delete[](void* pMemory)
 {
     MemoryManager::GetSingleton().Deallocate(pMemory, false);
 }
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

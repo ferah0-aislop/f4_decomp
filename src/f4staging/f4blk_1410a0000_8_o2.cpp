@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1410a82a0
 namespace f4m_1410a82a0 {
@@ -85,12 +86,6 @@ public:
     unsigned int uiFlags;
 };
 
-// src: PDB 1.10.155
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apName);
-};
 
 // src: PDB 1.10.155
 class CombatThreatMap

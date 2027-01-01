@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_7_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_FillType.h"
 
 
 // @f4 0x142257230
@@ -24,7 +25,11 @@ public:
 
 namespace GFx {
 class ImageResource;
-enum FillType { Fill_TiledSmoothImage = 0x40, Fill_ClippedSmoothImage = 0x41, Fill_TiledImage = 0x42, Fill_ClippedImage = 0x43 };
+using ::Scaleform::GFx::FillType;
+using ::Scaleform::GFx::Fill_TiledSmoothImage;
+using ::Scaleform::GFx::Fill_ClippedSmoothImage;
+using ::Scaleform::GFx::Fill_TiledImage;
+using ::Scaleform::GFx::Fill_ClippedImage;
 class DrawingContext
 {
 public:

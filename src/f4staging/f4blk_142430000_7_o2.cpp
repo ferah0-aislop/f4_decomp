@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_ImageStorage.h"
+#include "Scaleform_Render_ImageTarget.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x142437010
 namespace f4m_142437010 {
@@ -422,35 +426,11 @@ class AtomicInt : public AtomicValueBase<T>
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -610,27 +590,17 @@ class HAL;
 namespace Scaleform { namespace Render {
 class RenderTargetData;
 struct ImageFillMode;
-enum ImageTarget
-{
-    ImageTarget_Any       = 0,
-    ImageTarget_X360      = 0x2000,
-    ImageTarget_PS3       = 0x3000,
-    ImageTarget_Wii       = 0x4000,
-    ImageTarget_3DS       = 0x5000,
-    ImageTarget_PSVita    = 0x6000,
-    ImageTarget_WiiU      = 0x7000,
-    ImageTarget_Adreno    = 0x8000,
-    ImageTarget_DX11      = 0x9000,
-    ImageTarget_Orbis     = 0xA000,
-    ImageTarget_Mask      = 0xF000
-};
-enum ImageStorage
-{
-    ImageStorage_Linear   = 0,
-    ImageStorage_Swizzle  = 0x10000,
-    ImageStorage_Tile     = 0x20000,
-    ImageStorage_Mask     = 0x30000
-};
+using ::Scaleform::Render::ImageTarget;
+using ::Scaleform::Render::ImageTarget_X360;
+using ::Scaleform::Render::ImageTarget_PS3;
+using ::Scaleform::Render::ImageTarget_Wii;
+using ::Scaleform::Render::ImageTarget_3DS;
+using ::Scaleform::Render::ImageTarget_PSVita;
+using ::Scaleform::Render::ImageTarget_WiiU;
+using ::Scaleform::Render::ImageTarget_Orbis;
+using ::Scaleform::Render::ImageStorage;
+using ::Scaleform::Render::ImageStorage_Swizzle;
+using ::Scaleform::Render::ImageStorage_Tile;
 enum ImageFormat
 {
     Image_None          = 0,

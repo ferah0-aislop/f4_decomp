@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f20000_8_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f28370
 namespace f4m_140f28370 {
@@ -24,12 +26,6 @@ public:
   SpeedQuery speedQuery;
 };
 extern void FUN_141b13830(void *self);
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-protected:
-  BSTObjectArenaScrapAllocBase() { FUN_141b13830(this); }
-};
 class ChunkQueue_140de4120 : private BSTObjectArenaScrapAllocBase {
   struct Page;
   Page *head, **next, *tail, *freePages;

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142723bb0
 namespace f4m_142723bb0 {
@@ -18,11 +19,6 @@ extern uint32_t DAT_1438cce00;
 extern const void* DAT_14307d4b8[];
 extern const void* DAT_14307d4d0[];
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class MemoryManager
 {

@@ -2,17 +2,13 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "MEM_CONTEXT.h"
 
 // The game's global array new (out-of-line copy 0x140042ee0).
 inline void* operator new[](size_t uiSize)
 {
     return MemoryManager::Instance().Allocate(uiSize, 0, false);
 }
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

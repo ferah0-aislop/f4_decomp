@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 
 namespace BSContainer
@@ -55,15 +56,6 @@ public:
     uint16_t m_usSize;         // 0x132
 };
 
-// The collision filter word; its low seven bits are the collision layer.  src: PC_PDB_2019 (CFilter)
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    unsigned int GetLayer() const { return uiFilter & 0x7f; }
-
-    unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject : public NiObject
 {

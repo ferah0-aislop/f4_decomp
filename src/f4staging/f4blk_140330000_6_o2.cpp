@@ -14,11 +14,11 @@
 #include "TESFile.h"
 #include "BGSKeywordForm.h"
 #include "TESTexture.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
 struct ActorValueInfo;
-struct BGSDestructibleObjectForm;
 struct BGSFeaturedItemMessage;
 struct BGSKeyword;
 struct BGSLocalizedString;
@@ -50,10 +50,6 @@ struct TESObjectBOOK;
 struct TESObjectSTAT;
 struct TESValueForm;
 struct TESWeightForm;
-struct BGSDestructibleObjectForm {
-    uint8_t pad_0[8];
-    DestructibleObjectData *pData;
-};
 static_assert(sizeof(BGSDestructibleObjectForm) == 16, "size of BGSDestructibleObjectForm");
 static_assert(offsetof(BGSDestructibleObjectForm, pData) == 8, "pData offset");
 struct BGSFeaturedItemMessage {

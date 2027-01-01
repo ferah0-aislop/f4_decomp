@@ -1,3 +1,4 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,6 +13,7 @@
 #include "BGSSaveLoadScrapBuffer.h"
 #include "BGSLoadGameBuffer.h"
 #include "ExtraDataList.h"
+#include "BSAutoWriteLock.h"
 
 class TESForm;
 class TESBoundObject;
@@ -130,18 +132,6 @@ namespace BGSInventoryListEvent {
 // Notify takes the event source and a reference to the event.
 extern void FUN_1401b0bb0(BSTEventSource<BGSInventoryListEvent::Event>* self, const BGSInventoryListEvent::Event& arEvent);
 
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);

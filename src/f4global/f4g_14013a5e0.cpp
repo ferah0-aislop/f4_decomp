@@ -13,6 +13,7 @@
 #include <DirectXMath.h>
 #include "BSFixedString.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 // Q14: the game moves these point locals with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -149,7 +150,6 @@ struct DestructibleObjectStage;
 struct SpawnExplosionData;
 
 enum EXTRA_FLAGS_ENUM {};
-enum MEM_CONTEXT {};
 
 // Thread-local variables touched inline below; no recorded names for these two, so they keep placeholder names.
 extern __declspec(thread) unsigned int DAT_146a8c8bc;

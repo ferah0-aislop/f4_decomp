@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NiColorA.h"
 
 template <class T, class H> class BSPointerHandle
 {
@@ -36,7 +37,7 @@ struct RADIO_DATA
     RADIO_DATA() : frequency(0.0f), range(0.0f), other(0.0f), flag(false) {}
 };
 struct ExtraLightDataStruct; class ExtraMapMarker; class ExtraTeleport;
-class CollisionData; class RefTarget_1400c3e40; class NiColorA { float r, g, b, a; };
+class CollisionData; class RefTarget_1400c3e40; 
 class TESFile
 {
     unsigned m_lastError;
@@ -259,7 +260,6 @@ class bhkPhysicsSystem;
 
 class BSFadeNode;
 
-class NiColorA;
 
 class BSMultiBoundShape;
 

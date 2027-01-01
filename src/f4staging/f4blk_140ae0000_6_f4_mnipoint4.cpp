@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x140ae6670
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -79,16 +80,6 @@ static inline NiMatrix3 ComposePitchAndHeading(const NiMatrix3 &pitch, const NiM
 
 extern const NiMatrix3 DAT_143848810;
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor &operator=(const NiColor &other) {
-    r = other.r;
-    g = other.g;
-    b = other.b;
-    return *this;
-  }
-};
 
 
 class NiAVObject {

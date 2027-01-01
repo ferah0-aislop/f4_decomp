@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142420000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFilterConstants.h"
 
 
 // @f4 0x14242e6b0
@@ -119,13 +120,11 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators)
-        enum ImageFilterConstants
-        {
-            ImgSubpixelShift = 8,
-            ImgSubpixelScale = 0x100,
-            ImgFilterShift = 14,
-            ImgFilterScale = 0x4000
-        };
+        using ::Scaleform::Render::ImageFilterConstants;
+        using ::Scaleform::Render::ImgSubpixelShift;
+        using ::Scaleform::Render::ImgSubpixelScale;
+        using ::Scaleform::Render::ImgFilterShift;
+        using ::Scaleform::Render::ImgFilterScale;
 
         // src: PDB 1.10.155 (struct, method)
         struct PixelFilterRGB24

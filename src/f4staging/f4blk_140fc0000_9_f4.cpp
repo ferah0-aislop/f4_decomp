@@ -17,6 +17,8 @@
 #include "BGSObjectInstance.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "IKeywordFormBase.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -152,18 +154,12 @@ public:
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1  // guess
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CASTING_SOURCE_LEFT_HAND = 0  // guess
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 class BSSoundHandle

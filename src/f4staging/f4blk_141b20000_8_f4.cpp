@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b282d0
 namespace f4m_141b282d0 {
@@ -35,8 +36,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 
 extern BSReadWriteLock DAT_145b5be70;
 extern BSFixedString DAT_145b5cd78;
-
-enum INPUT_DEVICE { };
 
 class InputEvent {
 public:

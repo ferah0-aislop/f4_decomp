@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142510020
 namespace f4m_142510020 {
@@ -208,11 +209,6 @@ extern "C" void FUN_142510190(Cls_142510190* self)
 
 // @f4 0x142510220
 namespace f4m_142510220 {
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-  void Deallocate(void *);
-};
 class MemoryManager {
 public:
   ScrapHeap *GetThreadScrapHeap();

@@ -20,6 +20,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <new>
+#include "BSFastNavmeshTriHandle.h"
 
 // src: PC_PDB_2019 0x14111afa0 (function name, parameter and local names, the policy's layout)
 // Reduced type views use the fields through the last member read here.
@@ -101,11 +102,6 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     unsigned char ucTraversalFlags;   // 0x10
 };
 
-struct BSFastNavmeshTriHandle
-{
-    const BSNavmeshInfo* pNavMesh;   // 0x00
-    unsigned short usTriangle;       // 0x08
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {

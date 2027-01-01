@@ -5,16 +5,11 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14033f040
 namespace f4m_14033f040 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT
-{
-    MC_UNK_62 = 0x62
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext

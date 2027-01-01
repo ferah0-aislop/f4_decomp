@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_1424d0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BSFastNavmeshTriHandle.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1424d1540
 namespace f4m_1424d1540 {
@@ -256,14 +259,6 @@ namespace f4m_1424d1760 {
 
 class BSNavmesh;
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aSrc)
-        : pNavMesh(aSrc.pNavMesh), usTriangle(aSrc.usTriangle) {}
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-};
 
 struct BSFastNavmeshVertHandle
 {
@@ -652,11 +647,6 @@ void FUN_1424d1b50(EntryArray_1424d1b50* array, uint32_t first, uint32_t last)
 namespace f4m_1424d1bb0 {
 // src: reasoned name unknown; kept as the placeholder.
 
-class ScrapHeap
-{
-public:
-    void FUN_141b14580(void* p);
-};
 
 class MemoryManager
 {
@@ -683,7 +673,7 @@ void BlockArray1424d1bb0::FUN_1424d1bb0(bool freeMemory)
     {
         if (DAT_1438cce00 != 2)
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.GetThreadScrapHeap()->FUN_141b14580(block);
+        DAT_1438cc980.GetThreadScrapHeap()->Deallocate(block);
     }
     if (data)
     {

@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fbd510
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -84,14 +85,8 @@ class TESPackage;
 // src: PDB 1.10.155 (enumerations MagicSystem::CastingSource and MagicSystem::CastingType)
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        LEFT_HAND = 0,
-        RIGHT_HAND = 1,
-        OTHER = 2,
-        INSTANT = 3,
-        CASTING_SOURCE_COUNT = 4
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::INSTANT;
 
     enum CastingType
     {

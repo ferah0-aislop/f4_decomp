@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "TESCondition.h"
 
 // @f4 0x1407f10a0
 namespace f4m_1407f10a0 {
@@ -1184,13 +1185,6 @@ public:
     unsigned char unknown014[0xC];
 };
 
-class TESCondition
-{
-public:
-    void FUN_14072aec0();
-
-    void* head;                          // src: CommonLibF4 TESCondition.h
-};
 
 class BGSStoryManagerNodeBase;
 
@@ -1215,7 +1209,7 @@ public:
 void BGSStoryManagerNodeBase::FUN_1407f1db0()
 {
     TESForm::FUN_140152220();
-    conditions.FUN_14072aec0();
+    conditions.ClearAllConditionItems();
     if (!TESDataHandler::GetSingleton()->clearingData && TestFlag(3) && parent)
         parent->FUN_1407f12a0(this, 0);
 }

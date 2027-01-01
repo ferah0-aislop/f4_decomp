@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x1420db0e0
 namespace f4m_1420db0e0 {
@@ -300,9 +301,8 @@ namespace Scaleform {
 template<class T> class AtomicValueBase { };
 }
 namespace Scaleform {
-enum StatBasicValues { Stat_Default_Mem = 2 };
-enum StatGroup
-{};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T> struct ListNode { };
@@ -1046,8 +1046,6 @@ private:
 class GASRefCountBase : public GASRefCountBaseType { };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
-enum MultinameKindBits
-{};
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3 {
   class VMAbcFile;

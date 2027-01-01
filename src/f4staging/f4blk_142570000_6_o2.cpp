@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <emmintrin.h>
 #include <windows.h>
+#include "BNetResult.h"
 
 // @f4 0x1425760f0
 #pragma push_macro("_VARIADIC_MAX")
@@ -362,7 +363,6 @@ namespace BSPlatform
 // @f4 0x142576830
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142576830 {
-enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {

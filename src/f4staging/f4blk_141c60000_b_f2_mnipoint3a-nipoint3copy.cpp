@@ -12,6 +12,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiRTTI.h"
+#include "NiColorA.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -173,12 +174,6 @@ class NiParticles : public BSGeometry
 // Only inherited state is needed through the particle-system pointer.
 class NiParticleSystem : public NiParticles
 {
-};
-// src: PC_PDB_2019 NiColorA
-class NiColorA
-{
-  public:
-    float r, g, b, a;
 };
 // src: PC_PDB_2019 NiParticlesData
 class NiParticlesData : public NiObject

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x140876b80
 namespace f4m_140876b80 {
@@ -10,11 +12,6 @@ extern SettingT<GameSettingCollection> fCombatChargingWithdrawMinDistance;
 
 class CombatNavmeshSearch;
 
-struct BSFastNavmeshTriHandle
-{
-    const void* pNavmesh;
-    uint16_t usTriangleIndex;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {
@@ -31,11 +28,6 @@ public:
     int8_t Flags;
 };
 
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 class CombatPathingGoalPolicyWithdraw : public CombatPathingGoalPolicy
 {

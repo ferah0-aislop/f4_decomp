@@ -6,6 +6,7 @@
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
 #include "hkAabb16.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 // Compressed mesh shape raycast leaf processor: tests each leaf primitive (triangle, quad, or custom
 // sphere/capsule/convex) against the query ray, applies shape key mask, shape tag codec, and collision
@@ -708,15 +709,6 @@ struct hkcdRayCastResult
 	__forceinline hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-// src: Havok 2014.1 Geometry/Internal/Algorithms/RayCast/hkcdRayCastCapsule.h
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
-	HK_CD_RAY_CAPSULE_BODY
 };
 
 typedef hkFlags<hkcdRayQueryFlags::Enum, hkUint32> hkcdRayQueryFlagsStorage;

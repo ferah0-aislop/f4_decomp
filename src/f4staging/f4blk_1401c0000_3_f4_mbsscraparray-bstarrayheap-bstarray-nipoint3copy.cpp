@@ -19,6 +19,7 @@
 #include "TESForm.h"
 #include <new>
 #include "NiPointer.h"
+#include "TESModel.h"
 
 // @f4 0x1401c3a10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -303,25 +304,6 @@ class BSTriShape : public BSGeometry
 {
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();   // slot 0 (+0x0)
-    virtual void unknown008();   // slot 1 (+0x8)
-    virtual void unknown010();   // slot 2 (+0x10)
-    virtual void unknown018();   // slot 3 (+0x18)
-    virtual void unknown020();   // slot 4 (+0x20)
-    virtual void unknown028();   // slot 5 (+0x28)
-    virtual void unknown030();   // slot 6 (+0x30)
-    virtual const char* GetModel() const;   // slot 7 (+0x38)
-
-    BSFixedString cModel;   // 0x8
-    void* pTextures;   // 0x10
-    void* pMaterialSwaps;   // 0x18
-    void* pFaceGenData;   // 0x20
-    unsigned int uiTextureCount;   // 0x28
-    unsigned char ucFlags;   // 0x2c
-};
 
 struct BIPOBJECT
 {
@@ -860,7 +842,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     apNode->m_kChildren.UpdateSize();
 
     Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
-    if (aeBipedObject != -1 && object[aeBipedObject].pPartModel && (object[aeBipedObject].pPartModel->ucFlags & 1) && pActor)
+    if (aeBipedObject != -1 && object[aeBipedObject].pPartModel && (object[aeBipedObject].pPartModel->cFlags & 1) && pActor)
     {
         NiPointer<NiNode> spfaceBones;
         LoadFaceBonesModel(aeBipedObject, spfaceBones);

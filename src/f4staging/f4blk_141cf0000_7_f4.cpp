@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiColorA.h"
 
 // @f4 0x141cf7500
 namespace f4m_141cf7500 {
@@ -107,12 +109,6 @@ public:
     y += rhs.y;
     z += rhs.z;
   }
-};
-class NiColorA {
-public:
-  NiColorA(float red, float green, float blue, float alpha)
-      : r(red), g(green), b(blue), a(alpha) {}
-  float r, g, b, a;
 };
 extern const NiMatrix3 DAT_143848810;
 extern const NiPoint3 DAT_145c08da0;

@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
+#include "NiColorA.h"
 
 // @f4 0x1403a8040
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -71,12 +72,6 @@ public:
     operator T*() const { return pObject; }
     T* operator->() const { return pObject; }
     T* pObject;
-};
-struct NiColorA
-{
-    NiColorA() {}
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r, g, b, a;
 };
 class NiTexture : public NiRefObject
 {

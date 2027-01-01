@@ -417,12 +417,6 @@ class NiAVObject;
 class HitData;
 class AIProcess;
 
-// src: PC_PDB_2019 (STAGGER_MAGNITUDE)
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0
-};
-
 
 // The handle object and event sinks between the form and the animation graph holder.
 class TESObjectREFRBases

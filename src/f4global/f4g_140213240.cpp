@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BGSDestructibleObjectForm.h"
 
 class BGSExplosion;
 class TESBoundObject;
@@ -22,16 +23,6 @@ public:
 };
 
 
-class BGSDestructibleObjectForm
-{
-public:
-    static BGSDestructibleObjectForm* GetDestructionForm(TESForm* apForm);
-    unsigned int GetMaxHealth(class TESObjectREFR* apRef);
-    float CalculateDangerousExplosionTerminalTime(unsigned char aucDamageStage, float afMinTime, float afMaxTime, BGSExplosion** appExplosion, bool* apbFound);
-
-    virtual ~BGSDestructibleObjectForm();
-    void* pData;    // 08
-};
 
 class TESObjectREFR : public TESForm
 {

@@ -12,6 +12,7 @@
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140eb1280
 namespace f4m_140eb1280 {
@@ -204,7 +205,6 @@ enum DEFAULT_OBJECT {
     kActionFireCharge = 0x72,
     kActionFireAuto = 0x74
 };
-enum PLAYER_ACTION {};
 enum ATTACK_STATE_ENUM {};
 class BGSEquipIndex {
 public:

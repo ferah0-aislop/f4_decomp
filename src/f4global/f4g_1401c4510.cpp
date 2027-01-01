@@ -19,6 +19,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
+#include "TESModel.h"
 
 // src: PC_PDB_2019 0x1401c4510 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -458,24 +459,6 @@ namespace BSResource
     struct ID;
 }
 
-// src: PDB 1.10.155 (base, virtual slot 7 GetModel, members at their offsets; the size, 0x30)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual ~TESModel();
-    virtual const char* GetModel() const;
-
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-    unsigned char unknown02d[0x3];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x490)
 class Actor : public TESObjectREFR

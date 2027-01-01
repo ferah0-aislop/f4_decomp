@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BGSLocalizedString.h"
+#include "TESCondition.h"
 
 // @f4 0x140309070
 namespace f4m_140309070 {
@@ -429,9 +430,6 @@ void FUN_1403095c0(int64_t *argument1,char argument2)
 // @f4 0x140309660
 namespace f4m_140309660 {
 struct TESConditionItem;
-class TESCondition {
-    TESConditionItem* head;
-};
 extern void FUN_1401b2cf0(BGSLocalizedString* text) throw();
 extern void FUN_14072aa00(TESCondition* conditions) throw();
 

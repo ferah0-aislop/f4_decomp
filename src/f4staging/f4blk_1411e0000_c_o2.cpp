@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411ec060
 namespace f4m_1411ec060 {
@@ -320,9 +321,6 @@ struct CombatPathingRequest {
     uint8_t padDD[0x23];
 };
 
-struct CombatPathingGoalPolicy {
-    uint8_t data[8];
-};
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:

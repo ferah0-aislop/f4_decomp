@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "Scaleform_Render_TreeNodeFlags.h"
 
 // @f4 0x142361000
 namespace f4m_142361000 {
@@ -25,12 +26,10 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum values)
-        enum TreeNodeFlags
-        {
-            NF_Visible = 1,
-            NF_Culled = 2,
-            NF_PartOfMask = 0x40
-        };
+        using ::Scaleform::Render::TreeNodeFlags;
+        using ::Scaleform::Render::NF_Visible;
+        using ::Scaleform::Render::NF_Culled;
+        using ::Scaleform::Render::NF_PartOfMask;
 
         // src: PDB 1.10.155 (enum value)
         enum TreeChangeConstants

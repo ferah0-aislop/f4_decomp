@@ -146,12 +146,6 @@ namespace BGSMod {
 namespace Template {
 class Item;
 
-// src: PC_PDB_2019 BGSMod::Template::Items (layout)
-class Items : public BaseFormComponent {
-public:
-    BSTArrayHeapAllocator ItemAAllocator;
-    BSTArrayBase ItemA;
-};
 }
 }
 

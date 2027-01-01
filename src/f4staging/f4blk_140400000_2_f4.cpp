@@ -17,6 +17,7 @@
 #include "NiObjectNET.h"
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
+#include "TESModel.h"
 
 // @f4 0x1404023f0
 namespace f4m_1404023f0 {
@@ -244,14 +245,6 @@ private:
 };
 
 
-class TESModel {
-public:
-    SLOTS_4(modelA)
-    SLOTS_2(modelB)
-    VIRTUAL_SLOT(modelSlot6)
-    virtual const char* GetModel() const;
-    BSFixedString model;
-};
 
 class NiPoint3 {
 public:
@@ -616,7 +609,7 @@ void TESObjectREFR::InitHavok() {
 
     const char* modelPath = nullptr;
     TESModel* model = GetTESModel();
-    if (model && model->GetModel() && model->model.QLength())
+    if (model && model->GetModel() && model->cModel.QLength())
         modelPath = model->GetModel();
 
     NiTransform transform;

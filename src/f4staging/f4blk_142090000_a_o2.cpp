@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142090000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 
 // @f4 0x14209a120
@@ -16,12 +17,10 @@ class Traits;
 namespace Abc {
 
 // src: reasoned names for the qualified-name kinds and kind mask.
-enum MultinameKind
-{
-    QName = 0,
-    QNameA = 1,
-    NamespaceKindMask = 3
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
+using ::Scaleform::GFx::AS3::Abc::QName;
+using ::Scaleform::GFx::AS3::Abc::QNameA;
+using ::Scaleform::GFx::AS3::Abc::NamespaceKindMask;
 
 // src: PC_PDB_2019 0x14209a120
 class Multiname

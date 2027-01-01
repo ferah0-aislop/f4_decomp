@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "TESFile.h"
+#include "SubrecordType.h"
 
 // @f4 0x1404ab0a0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -812,27 +813,6 @@ void FUN_141b0ecc0(ScratchChunk*, uint64_t, uint64_t);
 void FUN_141b0ed40(ScratchChunk*);
 void FUN_140051400(void*, TESFile*);
 void FUN_1401544d0(Impact*, TESFile*);
-enum SubrecordType {
-    kVMAD = 0x44414d56,
-    kOBND = 0x444e424f,
-    kEDID = 0x44494445,
-    kOBTE = 0x4554424f,
-    kOBLT = 0x544c424f,
-    kOBML = 0x4c4d424f,
-    kSTCP = 0x50435453,
-    kPTRN = 0x4e525450,
-    kDATA = 0x41544144,
-    kMODL = 0x4c444f4d,
-    kMODT = 0x54444f4d,
-    kDODT = 0x54444f44,
-    kFNAM = 0x4d414e46,
-    kDNAM = 0x4d414e44,
-    kENAM = 0x4d414e45,
-    kSNAM = 0x4d414e53,
-    kNAM1 = 0x314d414e,
-    kNAM3 = 0x334d414e,
-    kNAM2 = 0x324d414e
-};
 struct AllocationContext
 {
     int32_t previous;

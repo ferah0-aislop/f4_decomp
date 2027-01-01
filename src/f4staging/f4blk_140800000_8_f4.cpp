@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <string.h>
@@ -9,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CFilter.h"
 
 // @f4 0x1408082d0
 namespace f4m_1408082d0 {
@@ -33,15 +35,6 @@ public:
 
 class NiAVObject;
 
-// src: PC_PDB_2019 (CFilter: a collision filter; the system group in the high 16 bits)
-class CFilter
-{
-public:
-    CFilter(const CFilter& arFilter) : uiFilter(arFilter.uiFilter) {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (bhkNPCollisionObject)
 class bhkNPCollisionObject

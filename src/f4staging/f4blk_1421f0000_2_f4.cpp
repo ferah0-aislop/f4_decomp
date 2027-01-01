@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_GFx_StatMovieData.h"
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x1421f2180
 namespace f4m_1421f2180 {
@@ -68,35 +70,9 @@ class Lock
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::HeapId_Default;
 enum HeapId
 {
     HeapId_Global      = HeapId_Default,
@@ -349,21 +325,8 @@ class Matrix2x4 : public Matrix2x4Data<T>
 };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
+using ::Scaleform::GFx::StatMovieData;
+using ::Scaleform::GFx::StatMD_Other_Mem;
 }}
 namespace Scaleform {
 class String
@@ -484,21 +447,6 @@ class HashLH
 };
 }
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
 }
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -586,27 +534,6 @@ class FileConstants
 const char* __cdecl GetShortFilename(const char* purl);
 }
 namespace Scaleform { namespace Render {
-enum ImageTarget
-{
-    ImageTarget_Any       = 0,
-    ImageTarget_X360      = 0x2000,
-    ImageTarget_PS3       = 0x3000,
-    ImageTarget_Wii       = 0x4000,
-    ImageTarget_3DS       = 0x5000,
-    ImageTarget_PSVita    = 0x6000,
-    ImageTarget_WiiU      = 0x7000,
-    ImageTarget_Adreno    = 0x8000,
-    ImageTarget_DX11      = 0x9000,
-    ImageTarget_Orbis     = 0xA000,
-    ImageTarget_Mask      = 0xF000
-};
-enum ImageStorage
-{
-    ImageStorage_Linear   = 0,
-    ImageStorage_Swizzle  = 0x10000,
-    ImageStorage_Tile     = 0x20000,
-    ImageStorage_Mask     = 0x30000
-};
 }}
 namespace Scaleform {
 namespace GFx {

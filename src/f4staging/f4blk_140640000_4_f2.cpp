@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140640000_4_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiColorA.h"
 
 // @f4 0x140644bd0
 namespace f4m_140644bd0 {
@@ -29,16 +31,6 @@ public:
     float b;
 };
 
-class NiColorA
-{
-public:
-    NiColorA(float fR = 0.0f, float fG = 0.0f, float fB = 0.0f, float fA = 0.0f) : r(fR), g(fG), b(fB), a(fA) {}
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPoint4
 {

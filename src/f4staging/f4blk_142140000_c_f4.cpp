@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_Render_ImageUse.h"
 
 // @f4 0x14214c0f0
 namespace f4m_14214c0f0 {
@@ -148,10 +149,8 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum ImageUse, the one value used here)
-        enum ImageUse
-        {
-            ImageUse_Map_Mask = 0xc0
-        };
+        using ::Scaleform::Render::ImageUse;
+        using ::Scaleform::Render::ImageUse_Map_Mask;
 
         // src: PDB 1.10.155 (enum ImageFormat: only the first value and the type are used)
         enum ImageFormat

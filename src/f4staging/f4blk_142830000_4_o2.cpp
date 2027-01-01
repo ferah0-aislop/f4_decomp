@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -10,6 +11,8 @@
 #include "NiRefObject.h"
 #include "NiUpdateData.h"
 #include "BSGeometry.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x142834060
 namespace f4m_142834060 {
@@ -28,10 +31,6 @@ void ImageSpaceEffectVatsTarget::ReturnTextures()
 namespace f4m_142834070 {
 extern "C" float powf(float, float);
 
-class NiColor {
-public:
-    float r, g, b;
-};
 
 class ImageSpaceEffectVatsTarget {
 public:
@@ -523,23 +522,7 @@ struct NiPoint2
     float y;
 };
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-
-    NiColorA() {}
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-};
 
 
 class NiProperty

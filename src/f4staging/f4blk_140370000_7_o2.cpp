@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140377060
 namespace f4m_140377060 {
@@ -16,11 +17,6 @@ class TESObjectREFR;
 
 void FUN_141b10fd0(void* apThis);
 void FUN_141b10d00(void* apThis);
-
-enum IO_TASK_PRIORITY
-{
-    kIOTaskPriorityTwo = 2
-};
 
 class IOTask
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x1412aaa00
 namespace f4m_1412aaa00 {
@@ -70,8 +71,6 @@ public:
     Scaleform::GFx::MouseEvent* GetMouseEvent(Scaleform::GFx::Event::EventType aeType, unsigned int auiButton, int aiX, int aiY, float afDelta, unsigned int auiFlags);
     Scaleform::GFx::KeyEvent* GetKeyEvent(Scaleform::GFx::Event::EventType aeType, Scaleform::Key::Code aeCode, unsigned char aucAscii, unsigned long aulWchar, unsigned char aucFlags);
 };
-
-enum INPUT_DEVICE { INPUT_DEVICE_KEYBOARD = 0 };
 
 class BSInputDeviceManager {
 public:

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x1406311d0
 namespace f4m_1406311d0 {
@@ -139,7 +140,6 @@ struct TESObjectREFRPtr {
     TESObjectREFRPtr(TESObjectREFR* r) throw() : p(r) { p->IncRefCount(); }
     ~TESObjectREFRPtr() throw() { p->DecRefCount(); }
 };
-enum PLAYER_ACTION { PLAYER_ACTION_DESTROY_OBJECT = 9 };
 class PlayerCharacter {
 public: void AddPlayerAction(PLAYER_ACTION aeAction, TESObjectREFR* apRefr) throw(); };
 class TaskQueueInterface {

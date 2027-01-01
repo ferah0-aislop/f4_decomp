@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_GFx_AS3_ConversionStatus.h"
 
 // @f4 0x1420ec110
 #pragma push_macro("SF_INLINE")
@@ -1313,11 +1314,9 @@ public:
     ValueStack OpStack;
 };
 
-enum ConversionStatus
-{
-    ConversionFailed,
-    ConversionSucceeded
-};
+using ::Scaleform::GFx::AS3::ConversionStatus;
+using ::Scaleform::GFx::AS3::ConversionFailed;
+using ::Scaleform::GFx::AS3::ConversionSucceeded;
 
 inline bool IsConversionSuccessful(ConversionStatus status)
 {

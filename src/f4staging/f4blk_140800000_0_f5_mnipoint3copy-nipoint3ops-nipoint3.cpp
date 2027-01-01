@@ -3,11 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140800740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -59,10 +61,6 @@ struct AnimationGraphData {
     };
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, int N> class BSTObjectArena : public A {

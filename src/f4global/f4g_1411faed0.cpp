@@ -16,6 +16,7 @@
 #include <math.h>
 #include <new>
 #include <float.h>
+#include "CombatPathingGoalPolicy.h"
 
 extern const float DAT_145ada670;   // DEG_1
 extern const float DAT_145ada910;   // DEG_360
@@ -381,11 +382,6 @@ public:
     static bool CheckLocationNearPath(const CombatPathingSolution& arSolution, BSPathingLocation& arLocation, float afDistance, NiPoint3& arIntersection);
 };
 
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;   // 0x00
-};
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy
 {

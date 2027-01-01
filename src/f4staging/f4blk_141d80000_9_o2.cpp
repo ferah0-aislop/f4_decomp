@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "CFilter.h"
 
 // @f4 0x141d89040
 namespace f4m_141d89040 {
@@ -55,11 +56,7 @@ struct hknpBodyIdPair
 };
 
 // src: PC_PDB_2019 0x141d88e60
-class CFilter
-{
-public:
-    unsigned int m_value;  // src: Reasoned name for the packed collision filter.
-};
+
 
 // src: Reasoned layout of the transform and collision filter within a physics body.
 class hknpBody

@@ -2,12 +2,9 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
+#include "MEM_CONTEXT.h"
 
 void* operator new[](size_t auiSize);
-
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

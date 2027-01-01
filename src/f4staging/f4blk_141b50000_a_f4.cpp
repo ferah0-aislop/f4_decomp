@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "ARCHIVE_TYPE.h"
 
 // @f4 0x141b5a370
 namespace f4m_141b5a370 {
@@ -283,7 +284,6 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 
 // @f4 0x141b5aea0
 namespace f4m_141b5aea0 {
-enum ARCHIVE_TYPE { ARCHIVE_ALL = 0xffff };
 class BSHash {
 public:
   unsigned char cLast, cLast2, cLength, cFirst;

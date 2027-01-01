@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 inline void ourFree(void* aPtr) {
     MemoryManager::Instance().Deallocate(aPtr, false);
@@ -43,10 +44,6 @@ template <int N>
 struct BSIntToType {};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT {
-    MC_VM_OBJECT = 0x14
-};
 
 class AutoMemContext {
 public:

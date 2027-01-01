@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "NiPointer.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x14064d320
 namespace f4m_14064d320 {
@@ -86,19 +88,7 @@ public:
 class NiNode : public NiAVObject {};
 class BSMultiBoundNode : public NiNode {};
 
-// src: reasoned names for color components
-class NiColor {
-    float red;
-    float green;
-    float blue;
-};
 
-class NiColorA {
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 // src: RTTI and the shared scene roots of sky objects
 class SkyObject {

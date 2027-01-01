@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BGSSaveLoadScrapBuffer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140d0a110
 namespace f4m_140d0a110 {
@@ -49,11 +50,6 @@ public:
     BGSSaveLoadBuffer Buffer;      // 08
     unsigned int iBufferSize;      // 10
     unsigned int iBufferPosition;  // 14
-};
-
-enum MEM_CONTEXT
-{
-    MC_SAVELOAD_140d0a110 = 0x58
 };
 
 // Switches the thread's memory context for the lifetime of the object.  src: PC_PDB_2019 (constructor 0x1400078e0)

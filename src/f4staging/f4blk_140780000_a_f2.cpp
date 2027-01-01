@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14078a3d0
 namespace f4m_14078a3d0 {
@@ -392,11 +393,6 @@ bool NavMeshSearchLOS::BuildNodePath(
 namespace f4m_14078ade0 {
 struct BSNavmesh;    // src: PDB 1.10.155
 
-// src: PDB 1.10.155
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155
 struct BSNavmeshTriangle

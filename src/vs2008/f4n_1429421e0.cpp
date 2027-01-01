@@ -1,6 +1,6 @@
 #include "f4_common.h"
+#include "_NvAPI_Status.h"
 
-enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_API_NOT_INITIALIZED = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_DEFAULT = 0 };
 
 extern "C" int DAT_146734df0[];

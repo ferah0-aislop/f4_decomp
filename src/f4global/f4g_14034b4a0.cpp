@@ -11,6 +11,12 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "MELEE_ATTACK_SPEED.h"
+#include "STAGGER_MAGNITUDE.h"
+#include "BGSMod_Template_Items.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 
 
@@ -65,22 +71,11 @@ class TESAmmo;
 class TESLevItem;
 class TBO_InstanceData;
 class TESObjectWEAP;
-enum MELEE_ATTACK_SPEED {};
 enum SOUND_LEVEL {};
-enum STAGGER_MAGNITUDE {};
 enum WEAPONHITBEHAVIOR {};
 enum WEAPON_RUMBLE_PATTERN {};
 
 class BGSModelMaterialSwap;
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-  virtual void SetModel(const char *apModel);
-  virtual BGSModelMaterialSwap *GetAsModelMaterialSwap();
-  char modelData[0x28]; // name and texture tables, not touched here
-  static void LoadModelChunk(TESModel *apModel, TESFile *apFile);
-  static void LoadModelChildDataChunk(TESModel *apModel, TESFile *apFile);
-};
 class BGSModelMaterialSwap : public TESModel {
 public:
   BGSMaterialSwap *pSwapForm;
@@ -95,18 +90,6 @@ public:
                                          TESFile *apFile);
 };
 class TESIcon : public TESTexture {};
-class TESEnchantableForm : public BaseFormComponent {
-public:
-  EnchantmentItem *pFormEnchanting;
-  unsigned short eCastingType;
-  unsigned short iAmountofEnchantment;
-};
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-  DestructibleObjectData *pData;
-  static void LoadChunk(BGSDestructibleObjectForm *apDestruct,
-                        TESFile *apFile);
-};
 class BGSEquipType : public BaseFormComponent {
 public:
   virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
@@ -140,10 +123,6 @@ public:
 };
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-  void Load(TESFile *apFile);
-};
 } // namespace Template
 namespace Attachment {
 class Mod;
@@ -534,7 +513,7 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
     case 'TMAE': {
       unsigned short stempval = 0;
       apFile->GetChunkData(&stempval, 2);
-      iAmountofEnchantment = stempval;
+      amountOfEnchantment = stempval;
       break;
     }
     }

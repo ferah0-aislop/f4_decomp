@@ -8,16 +8,12 @@
 #include "Setting.h"
 #include <new>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1407afb00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_1407afb00 {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

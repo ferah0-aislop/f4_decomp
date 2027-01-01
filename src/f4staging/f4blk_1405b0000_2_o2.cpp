@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
+#include "TESModel.h"
 
 // @f4 0x1405b2990
 namespace f4m_1405b2990 {
@@ -592,15 +593,6 @@ public:
     const char* pData;
 };
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-    virtual const char* GetModel();         // slot 7
-
-    char pad08[0x28];
-};
 
 class TESRace
 {

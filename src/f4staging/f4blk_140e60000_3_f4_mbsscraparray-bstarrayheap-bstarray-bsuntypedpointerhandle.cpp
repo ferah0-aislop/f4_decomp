@@ -21,6 +21,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140e63820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -53,21 +54,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class BSAnimationGraphManager;
-
-// src: PDB 1.10.155 (enumeration)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
-};
 
 
 

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
+#include "NiColor.h"
 
 // @f4 0x140ae60d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -39,11 +41,6 @@ public:
     }
 };
 
-class NiColor {
-public:
-    float r, g, b;
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-};
 
 class NiAVObject : public NiRefObject {
 public:

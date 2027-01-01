@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424af030
 namespace f4m_1424af030 {
@@ -141,11 +142,6 @@ public:
 
 class BSNavmesh;
 
-struct BSNavmeshVertex {
-    float x;
-    float y;
-    float z;
-};
 
 struct BSNavmeshTriangle {
     uint16_t Vertices[3];   // +0x00
@@ -306,9 +302,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   T *begin() const { return static_cast<T *>(data); }
   T &operator[](unsigned index) const { return begin()[index]; }
   T *at(unsigned index) const { return index < size ? &(*this)[index] : 0; }
-};
-struct BSNavmeshVertex {
-  float x, y, z;
 };
 struct BSNavmesh {
   virtual ~BSNavmesh();

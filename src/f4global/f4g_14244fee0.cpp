@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_Render_MaskEffectState.h"
 
 namespace Scaleform { namespace Render {
 
@@ -122,14 +123,6 @@ enum SortKeyType
 enum SortKeyMaskType
 {
     SortKeyMask_Push
-};
-
-enum MaskEffectState
-{
-    MES_NoMask,
-    MES_Culled,
-    MES_Combinable,
-    MES_Entry_Count
 };
 
 class TreeCacheNode;

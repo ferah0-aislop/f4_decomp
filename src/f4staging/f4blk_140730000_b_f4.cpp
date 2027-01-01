@@ -14,6 +14,7 @@
 #include "NiNode.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "RequestAction.h"
 
 // @f4 0x14073b180
 namespace f4m_14073b180 {
@@ -425,7 +426,6 @@ extern ModelEntry *FUN_140196000(void *, const ResourceID &);
 extern Reader FUN_141b71700();
 extern bool FUN_141b72000(void *, const ResourceID &);
 extern ModelEntry *FUN_14073c1e0(void *, const ResourceID &, Reader **);
-enum RequestAction { NoAction, Create };
 extern int FUN_141b6da10(ModelDBUtil *, const char *, ModelEntry *,
                          StreamHandle &, RequestAction &, bool);
 extern void FUN_141b41ca0(BSFixedString *);

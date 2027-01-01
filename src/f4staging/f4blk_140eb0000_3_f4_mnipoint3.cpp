@@ -8,6 +8,8 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "TESObjectCELL.h"
+#include "PLAYER_ACTION.h"
+#include "CFilter.h"
 
 // @f4 0x140eb3980
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -124,10 +126,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefrHandles;
 
-class CFilter {
-public:
-  unsigned uiFilter;
-};
 class Actor : public TESObjectREFR {
 public:
   CFilter GetCollisionFilter() const;
@@ -186,7 +184,6 @@ public:
   void Notify(const T &);
 };
 enum { Activator = 27, Container = 31, Door = 32, NonPlayerCharacter = 45 };
-enum PLAYER_ACTION { PickLock = 10, PickPocket = 11 };
 class PlayerCharacter : public Actor {
 public:
   char actorAndEventSources[0x5d0 - sizeof(Actor)];

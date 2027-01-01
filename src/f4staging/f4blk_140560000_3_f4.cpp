@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "FORM.h"
 #include "ActorValueInfo.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140563000
 namespace f4m_140563000 {
@@ -247,12 +248,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// The thread's scrap heap.  src: f4decomp_symbols.json (ScrapHeap)
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 class MemoryManager;
 extern MemoryManager DAT_1438cc980;

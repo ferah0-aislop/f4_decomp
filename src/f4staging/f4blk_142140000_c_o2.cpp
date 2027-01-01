@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "Scaleform_Render_DisplayPass.h"
 
 // @f4 0x14214c440
 namespace f4m_14214c440 {
@@ -854,9 +855,7 @@ void* Obj_14214c880::FUN_14214c880()
 namespace f4m_14214c890 {
 namespace Scaleform { namespace Render {
 
-enum DisplayPass {
-    DisplayPass_None = 0
-};
+using ::Scaleform::Render::DisplayPass;
 
 class HAL {
 public:

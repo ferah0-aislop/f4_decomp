@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f90000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -7,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f9b060
 namespace f4m_140f9b060 {
@@ -895,13 +897,6 @@ namespace f4m_140f9bdc0 {
 class NiAVObject;
 class bhkPhysicsSystem;
 
-// The arena the ragdoll set's nodes come from.  src: PC_PDB_2019
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* m_pScrap;
-};
 
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:

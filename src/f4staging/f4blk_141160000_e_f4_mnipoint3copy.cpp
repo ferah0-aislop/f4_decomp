@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_e_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -8,6 +9,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include <intrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14116eb40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -234,13 +236,6 @@ public:
 	FlagHolder<T> Flags;
 };
 
-struct BSFastNavmeshTriHandle
-{
-	BSFastNavmeshTriHandle() {}
-	BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& a) : pNavmesh(a.pNavmesh), usTriangle(a.usTriangle) {}
-	BSNavmesh* pNavmesh;
-	uint16_t usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 {

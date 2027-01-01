@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <string.h>
+#include "ScrapHeap.h"
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
@@ -59,12 +60,6 @@ public:
     T* pPtr;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 namespace BSContainer {
 enum ForEachResult

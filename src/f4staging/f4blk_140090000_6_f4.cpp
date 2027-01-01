@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BASEEXTRALIST_GETBYTYPE
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -10,6 +11,8 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "BSIntrusiveRefCounted.h"
+#include "MEM_CONTEXT.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1400961b0
 namespace f4m_1400961b0 {
@@ -327,13 +330,6 @@ inline MemoryManager& MemoryManager::GetSingleton() {
 }
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* lock) : lock(lock) { lock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (lock) lock->UnlockWrite(); }
-
-    BSReadWriteLock* lock;
-};
 
 
 
@@ -668,13 +664,6 @@ class TESFaction;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory contexts allocations are filed under. Only the one this function uses is listed; its enumerator name
-// is reasoned.
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_EXTRA_DATA = 0x5E
-};
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 // src: shared symbol map ??0AutoMemContext@@QEAA@W4MEM_CONTEXT@@_NPEBDH@Z (the constructor, which the game inlines

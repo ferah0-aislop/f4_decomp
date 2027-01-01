@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "MagicSystem_CastingSource.h"
 class TESObjectREFR;
 
 
@@ -70,7 +71,6 @@ public:
   EffectSetting *GetAVEffect();
 };
 namespace MagicSystem {
-enum CastingSource { LeftHand, RightHand };
 }
 class MagicCaster {
 public:

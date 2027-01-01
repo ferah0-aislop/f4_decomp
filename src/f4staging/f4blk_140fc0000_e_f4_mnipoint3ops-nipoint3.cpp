@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3.h"
+#include "CFilter.h"
 
 // @f4 0x140fcef60
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -70,10 +71,6 @@ public:
 };
 
 class NiAVObject;
-class CFilter {
-public:
-  unsigned value;
-};
 struct hknpRayCastQueryResult : public hknpCollisionResult {};
 class bhkPickData {
 public:

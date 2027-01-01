@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "Umbra_MatrixFormat.h"
 
 // @f4 0x1428a6340
 namespace f4m_1428a6340 {
@@ -618,11 +619,7 @@ extern "C" void* FUN_1428a6e10(void* self, void* src)
 namespace f4m_1428a6e50 {
 namespace Umbra
 {
-enum MatrixFormat
-{
-    MF_COLUMN_MAJOR = 0,
-    MF_ROW_MAJOR = 1
-};
+using ::Umbra::MatrixFormat;
 
 class Matrix4x4
 {
@@ -713,11 +710,7 @@ namespace Umbra
 class Matrix4x4;
 class Vector3;
 
-enum MatrixFormat
-{
-    MF_COLUMN_MAJOR = 0,
-    MF_ROW_MAJOR = 1
-};
+using ::Umbra::MatrixFormat;
 
 class ImpCameraTransform;
 void FUN_1428a77d0(ImpCameraTransform* imp);

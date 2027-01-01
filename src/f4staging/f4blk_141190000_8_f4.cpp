@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141198420
 namespace f4m_141198420 {
@@ -556,11 +557,6 @@ public:
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
-class CombatObjectBase : public NiRefObject
-{
-public:
-    virtual unsigned int UnknownVirtual10() const = 0;  // placeholder: not used here
-};
 
 class CombatObject : public CombatObjectBase
 {

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141d50000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "D3D11_COMPARISON_FUNC.h"
+#include "DirectX_TEX_DIMENSION.h"
 
 
 // @f4 0x141d510d0
@@ -16,9 +18,6 @@ enum D3D11_FILTER {
 };
 enum D3D11_TEXTURE_ADDRESS_MODE {
     D3D11_TEXTURE_ADDRESS_WRAP = 1, D3D11_TEXTURE_ADDRESS_MIRROR, D3D11_TEXTURE_ADDRESS_CLAMP
-};
-enum D3D11_COMPARISON_FUNC {
-    D3D11_COMPARISON_NEVER = 1, D3D11_COMPARISON_LESS
 };
 struct D3D11_SAMPLER_DESC {
     D3D11_FILTER Filter;
@@ -514,12 +513,8 @@ extern const GUID DAT_142e39138;   // GUID_WICPixelFormat128bppRGBAFloat
 namespace DirectX
 {
 
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct Image
 {

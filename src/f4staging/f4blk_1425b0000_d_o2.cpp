@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "bnet_Language.h"
 
 // @f4 0x1425bd2b0
 namespace f4m_1425bd2b0 {
@@ -150,9 +151,7 @@ namespace _detail
     };
 
     // src: PC_PDB_2019 (bnet::Language)
-    enum Language
-    {
-    };
+    using ::bnet::Language;
 
     // src: PC_PDB_2019 (bnet::AccountQuickCreationInfo)
     class AccountQuickCreationInfo

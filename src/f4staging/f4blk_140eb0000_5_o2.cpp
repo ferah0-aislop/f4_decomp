@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "TESFaction.h"
 #include "TESObjectCELL.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140eb5440
 namespace f4m_140eb5440 {
@@ -1298,11 +1299,6 @@ public:
             p->DeleteThis(1);
         }
     }
-};
-
-enum PLAYER_ACTION
-{
-    kPlayerAction_Swing = 1
 };
 
 namespace WeaponAttack

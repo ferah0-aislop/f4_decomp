@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiPoint2.h"
@@ -17,16 +18,12 @@
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
 #include "NiBound.h"
+#include "NiColor.h"
 
 class Inventory3DManager;
 class NiNode;
 class NiCamera;
 
-class NiColor {
-public:
-  NiColor(float aR, float aG, float aB) : r(aR), g(aG), b(aB) {}
-  float r, g, b;
-};
 
 
 

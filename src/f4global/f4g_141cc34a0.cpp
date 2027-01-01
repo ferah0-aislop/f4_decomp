@@ -18,6 +18,7 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "ScrapHeap.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -40,12 +41,6 @@ class NiCamera;
 template <class T, class TOwner> class NiTFlags;
 template <class T, class TAllocator> class BSTArray;
 
-// src: PDB 1.10.155 (class ScrapHeap: Deallocate)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the destructor, begin, end, operator[],
 // QAllocSize, AddUninitialized, Add, SetAllocSize and Clear with its parameter; the Add forms are the game's)

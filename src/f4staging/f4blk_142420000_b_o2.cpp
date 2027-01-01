@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142420000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_FilterType.h"
 
 
 // @f4 0x14242b510
@@ -34,20 +35,7 @@ struct Color
     void SetAlpha(UByte a) { Alpha = a; }
 };
 
-enum FilterType
-{
-    Filter_Blur            = 0,
-    Filter_Shadow          = 1,
-    Filter_Glow            = 2,
-    Filter_Bevel           = 3,
-    Filter_GradientGlow    = 4,
-    Filter_GradientBevel   = 5,
-    Filter_Blur_End        = Filter_GradientBevel,
-    Filter_ColorMatrix     = 8,
-    Filter_Convolution     = 9,
-    Filter_DisplacementMap = 10,
-    Filter_CacheAsBitmap
-};
+using ::Scaleform::Render::FilterType;
 
 // Filter arguments shared by the blur family; no gradient member in this build.
 struct BlurFilterParams
@@ -238,20 +226,7 @@ public:
     UByte Blue, Green, Red, Alpha;
 };
 
-enum FilterType
-{
-    Filter_Blur            = 0,
-    Filter_Shadow          = 1,
-    Filter_Glow            = 2,
-    Filter_Bevel           = 3,
-    Filter_GradientGlow    = 4,
-    Filter_GradientBevel   = 5,
-    Filter_Blur_End        = Filter_GradientBevel,
-    Filter_ColorMatrix     = 8,
-    Filter_Convolution     = 9,
-    Filter_DisplacementMap = 10,
-    Filter_CacheAsBitmap
-};
+using ::Scaleform::Render::FilterType;
 
 // Filter arguments shared by the blur family; no gradient member in this build.
 struct BlurFilterParams

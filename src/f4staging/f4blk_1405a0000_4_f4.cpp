@@ -143,14 +143,6 @@ public:
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
 };
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
-};
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
 public:

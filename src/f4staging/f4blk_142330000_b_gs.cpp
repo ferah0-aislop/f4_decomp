@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_PrimitiveFillFlags.h"
 
 // @f4 0x14233bce0
 namespace f4m_14233bce0 {
@@ -290,16 +291,12 @@ namespace Scaleform
             PrimFill_Type_Count = 14
         };
 
-        enum PrimitiveFillFlags
-        {
-            FF_Multiply = 1,
-            FF_Invert = 2,
-            FF_AlphaWrite = 4,
-            FF_Cxform = 8,
-            FF_3DProjection = 0x10,
-            FF_Blending = 0x20,
-            FF_BlendMask = 3
-        };
+        using ::Scaleform::Render::PrimitiveFillFlags;
+        using ::Scaleform::Render::FF_Multiply;
+        using ::Scaleform::Render::FF_Invert;
+        using ::Scaleform::Render::FF_AlphaWrite;
+        using ::Scaleform::Render::FF_Cxform;
+        using ::Scaleform::Render::FF_3DProjection;
 
         enum VertexFormatFlags
         {

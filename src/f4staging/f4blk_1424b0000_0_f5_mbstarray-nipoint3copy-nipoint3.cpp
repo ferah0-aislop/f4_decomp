@@ -9,6 +9,7 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b09f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,9 +43,6 @@ public:
     }
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];

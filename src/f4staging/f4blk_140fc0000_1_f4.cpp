@@ -7,6 +7,7 @@
 #include "ActorValue.h"
 #include "NiPointer.h"
 #include "HandleManager.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140fc1290
 namespace f4m_140fc1290 {
@@ -358,7 +359,9 @@ static inline ActorValue::AVType GetValueType(const ActorValueInfo* info)
 }
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kNone = -1, kTorso = 0 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::kNone;
+using ::BGSBodyPartDefs::kTorso;
 }
 
 class BGSBodyPart {

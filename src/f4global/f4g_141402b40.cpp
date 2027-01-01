@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "GameScript_FormOrInventoryObj.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -230,16 +231,6 @@ namespace GameScript
         unsigned int uiUnknown0C; // meaning unknown
     };
 
-    class FormOrInventoryObj
-    {
-    public:
-        TESForm* GetForm() const;
-        TESObjectREFR* GetContainer() const;
-        unsigned short GetUniqueID() const;
-
-        TESForm* pFormOrContainer;
-        unsigned short usUniqueID;
-    };
 
     void LogFormError(const TESForm* apObj, const char* apError, BSScript::IVirtualMachine* apVM, const unsigned int aStackID,
                       BSScript::ErrorLogger::Severity aSeverity);

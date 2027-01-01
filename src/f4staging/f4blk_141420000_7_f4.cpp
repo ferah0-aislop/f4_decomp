@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "GameScript_FormOrInventoryObj.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x141427080
 namespace f4m_141427080 {
@@ -96,12 +98,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -374,12 +372,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -652,12 +646,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -930,12 +920,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -1208,12 +1194,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -1486,12 +1468,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -1765,12 +1743,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -2044,12 +2018,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -2323,12 +2293,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

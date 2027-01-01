@@ -6,6 +6,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
@@ -22,6 +23,7 @@
 #include "HandleManager.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1406f46d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -297,15 +299,6 @@ public:
 };
 
 
-// Q14: the engine's scoped write lock (locks at construction, unlocks a held lock at scope exit)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 
 class TESFormStandIn

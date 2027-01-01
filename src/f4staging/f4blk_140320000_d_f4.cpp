@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "TESForm.h"
+#include "TESModel.h"
 
 // @f4 0x14032d5d0
 namespace f4m_14032d5d0 {
@@ -413,16 +414,6 @@ struct OBJ_ARMA {
 
 class BGSMaterialSwap;
 
-// src: PC_PDB_2019 TESModel
-class TESModel : public BaseFormComponent {
-public:
-    const char* cModel;
-    void* pTextures;
-    void* pMaterials;
-    void* pAddons;
-    uint8_t cNumTextures;
-    uint8_t cNumAddons;
-};
 
 // src: PC_PDB_2019 BGSModelMaterialSwap
 class BGSModelMaterialSwap : public TESModel {

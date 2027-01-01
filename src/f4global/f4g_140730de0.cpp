@@ -11,12 +11,8 @@
 #include <DirectXMath.h>
 #include <new>
 #include "NiUpdateData.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void *apMem);
-};
 
 template <class T> struct ScrapBuffer {
     T *pPtr;

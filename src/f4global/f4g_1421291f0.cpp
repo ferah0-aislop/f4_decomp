@@ -2,6 +2,7 @@
 //      this one function needs)
 // src: PC_PDB_2019 0x1421291f0
 #include <windows.h>
+#include "Scaleform_StatBasicValues.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef ptrdiff_t           SPInt;
@@ -10,17 +11,6 @@ namespace Scaleform {
 typedef long                SInt32;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
 }
 namespace Scaleform {
 struct AtomicOpsRawBase

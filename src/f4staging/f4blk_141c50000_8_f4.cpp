@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x141c58ae0
 namespace f4m_141c58ae0 {
@@ -217,14 +218,6 @@ NiObject* NiPSysMeshEmitter::CreateObject()
 namespace f4m_141c58e70 {
 // NiPSysMeshEmitter constructor: emits particles from the surface of a list of meshes.
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiRefObject
 {

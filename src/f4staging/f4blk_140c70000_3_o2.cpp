@@ -10,6 +10,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "MagicItem.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c73040
 namespace f4m_140c73040 {
@@ -636,13 +637,9 @@ namespace MagicSystem
         CASTING_TYPE_CONCENTRATION = 2
     };
 
-    enum CastingSource
-    {
-        CASTING_SOURCE_LEFT_HAND = 0,
-        CASTING_SOURCE_RIGHT_HAND = 1,
-        CASTING_SOURCE_OTHER = 2,
-        CASTING_SOURCE_INSTANT = 3
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::CASTING_SOURCE_LEFT_HAND;
+    using ::MagicSystem::CASTING_SOURCE_INSTANT;
 }
 
 

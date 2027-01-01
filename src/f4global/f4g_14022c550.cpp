@@ -10,6 +10,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > constructors)
 template <class ObjectType, class HandleBaseType> class BSPointerHandle : public HandleBaseType
@@ -234,11 +235,6 @@ public:
     hkEnum<Type, hkUint8> m_type;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter

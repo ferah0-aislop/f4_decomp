@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "hkSerializeUtil_SaveOptionBits.h"
 
 // @f4 0x1418d4050
 namespace f4m_1418d4050 {
@@ -472,14 +473,8 @@ private:
 namespace hkSerializeUtil
 {
     // src: PDB 1.10.155 (the enumerators and their values)
-    enum SaveOptionBits
-    {
-        SAVE_DEFAULT = 0,
-        SAVE_TEXT_FORMAT = 1,
-        SAVE_SERIALIZE_IGNORED_MEMBERS = 2,
-        SAVE_WRITE_ATTRIBUTES = 4,
-        SAVE_CONCISE = 8
-    };
+    using ::hkSerializeUtil::SaveOptionBits;
+    using ::hkSerializeUtil::SAVE_DEFAULT;
 
     // src: PDB 1.10.155 (the constructors, the flag storage at offset 0, size 0x4; the flags base is written as the flags member)
     struct SaveOptions

@@ -9,6 +9,7 @@
 #include <math.h>
 #include <new>
 #include "TESForm.h"
+#include "CFilter.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142d53de0[16 * 4]; }
 
 // @f4 0x140fa80f0
@@ -172,10 +173,6 @@ public:
     float w;
 };
 
-class CFilter {
-public:
-    unsigned value;
-};
 
 class TESMagicTargetForm {
 public:
@@ -390,7 +387,7 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
                     float fForce = ((90.0f - fAngle) * DAT_14372be30.uValue.f + DAT_14372be18.uValue.f) * FUN_140fce280(this)->fForce;
                     const hknpMotion &motion = pWorld->spWorldNP->getMotion(body.m_motionId);
                     CFilter filter;
-                    filter.value = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
+                    filter.uiFilter = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
                     float fMass = motion.getMass().getReal();
                     float fImpulse = FUN_14063bb20(fForce, filter, fMass, true);
                     hkVector4f impulseHk;

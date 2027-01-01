@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14106d040
 namespace f4m_14106d040 {
@@ -129,7 +130,7 @@ void* FUN_14106d100(MultiSlotObject* object, uint32_t flags)
 // @f4 0x14106d160
 namespace f4m_14106d160 {
 // src: RTTI -- IBSTCreator<CombatObjectBase> vftable is the vtable installed into the created object.
-class CombatObjectBase {};
+
 template <class T> class IBSTCreator {
 public:
     virtual void Create();

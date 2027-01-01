@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1421e0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_StatMovieView.h"
+#include "Scaleform_Render_TreeChangeConstants.h"
+#include "Scaleform_StatBasicValues.h"
 
 
 // @f4 0x1421e9070
@@ -178,35 +181,8 @@ struct AtomicOpsRawBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -429,51 +405,8 @@ class Hash
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
@@ -506,41 +439,8 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-enum TreeChangeConstants
-{
-    Change_Context_NewNode  = 0x80000000,
-    Change_Context_Mask     = Change_Context_NewNode,
-    Change_Matrix           = 0x00000001,
-    Change_CxForm           = 0x00000002,
-    Change_Visible          = 0x00000004,
-    Change_AproxBounds      = 0x00000008,
-    Change_MorphRatio       = 0x00000010,
-    Change_EdgeAAMode       = 0x00000020,
-    Change_IsMask           = 0x00000080,
-    Change_ChildInsert      = 0x00000100,
-    Change_ChildRemove      = 0x00000200,
-    Change_Shape            = 0x00000400,
-    Change_TextLayout       = Change_Shape,
-    Change_Viewport         = 0x00001000,
-    Change_3D               = 0x00002000,
-    Change_Node_Mask        = 0x0000FFFF,
-    Change_State_Scale9             = 0x00010000,
-    Change_State_BlendMode          = 0x00020000,
-    Change_State_MaskNode           = 0x00040000,
-    Change_State_ViewMatrix3D       = 0x00080000,
-    Change_State_ProjectionMatrix3D = 0x00100000,
-    Change_State_Filter             = 0x00200000,
-    Change_State_UserData           = 0x00400000,
-    Change_State_Mask               = 0x00FF0000,
-    Change_State_Effect_Mask= Change_State_BlendMode | Change_State_MaskNode | Change_State_Filter |
-                              Change_State_ViewMatrix3D | Change_State_ProjectionMatrix3D | Change_State_UserData,
-    Change_HandleChanges_Mask = Change_ChildInsert | Change_ChildRemove | Change_EdgeAAMode |
-                                Change_Shape | Change_TextLayout | Change_MorphRatio | Change_3D | Change_Viewport,
-    Update_Pattern          = 0x01000000,
-    Update_PatternBounds    = 0x02000000,
-    Update_Pattern_Mask     = 0x03000000,
-    Update_InList           = 0x80000000
-};
+using ::Scaleform::Render::TreeChangeConstants;
+using ::Scaleform::Render::Change_Matrix;
 }}
 namespace Scaleform { namespace Render {
 namespace ContextImpl {

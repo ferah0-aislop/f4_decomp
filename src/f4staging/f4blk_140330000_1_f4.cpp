@@ -8,6 +8,9 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "BGSBipedObjectForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140331710
 namespace f4m_140331710 {
@@ -282,11 +285,9 @@ TESObjectARMO::TESObjectARMO()
 // @f4 0x140331c80
 namespace f4m_140331c80 {
 class BGSAttachParentArray;
-class BGSDestructibleObjectForm;
 class BGSMessageIcon;
 class BGSModelMaterialSwap;
 class TESForm;
-class TESModel;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
 struct MemoryContext {
@@ -431,25 +432,11 @@ public:
   EnchantmentItem *pFormEnchanting;
   unsigned short castingType, usEnchantmentAmount;
 };
-class BGSDestructibleObjectForm {
-public:
-  void *methods;
-  void *pData;
-};
 class BGSPickupPutdownSounds {
 public:
   void *methods;
   BGSSoundDescriptorForm *pPickupSound;
   BGSSoundDescriptorForm *pPutdownSound;
-};
-class TESModel {
-public:
-  void *methods;
-  char state[40];
-  void SetModel(const char *path) {
-    typedef void (*Fn)(TESModel *, const char *);
-    static_cast<Fn *>(methods)[8](this, path);
-  }
 };
 class BGSModelMaterialSwap : public TESModel {
 public:
@@ -478,11 +465,6 @@ public:
     typedef void (*Fn)(BGSEquipType *, BGSEquipSlot *);
     static_cast<Fn *>(methods)[8](this, slot);
   }
-};
-class BGSBipedObjectForm {
-public:
-  void *methods;
-  unsigned slotMask, flags;
 };
 class BGSBlockBashData {
 public:
@@ -770,7 +752,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     }
     case '2DOB':
     case 'TDMB':
-      FUN_1401317f0(apFile, &bipedObject.slotMask, 4);
+      FUN_1401317f0(apFile, &bipedObject.iBipedObjectSlots, 4);
       break;
     case 'TMAE': {
       unsigned short stempval = 0;

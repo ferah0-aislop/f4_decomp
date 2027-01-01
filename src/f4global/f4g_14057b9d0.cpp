@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "ContainerObject.h"
 
 // src: PC_PDB_2019 0x14057b9d0, Shared/TESForms/Character/BGSRefAlias.cpp (names, layouts, local names).
 
@@ -75,12 +76,6 @@ public:
     bool Load(TESFile* file);
     unsigned char storage[0x18];
 };
-class ContainerObject
-{
-public:
-    void* storage[2];
-    ContainerItemExtra* pExtra;
-};
 // The count and the form ID as the file has them; also cleared as one value.
 union CONTAINER_OBJECT_FILE
 {
@@ -126,8 +121,8 @@ public:
         }
         case 'DEOC':
             if (DAT_1459da860) {
-                DAT_1459da860->pExtra = new ContainerItemExtra();
-                DAT_1459da860->pExtra->Load(apFile);
+                DAT_1459da860->pItemExtra = new ContainerItemExtra();
+                DAT_1459da860->pItemExtra->Load(apFile);
                 DAT_1459da860 = nullptr;
             }
             break;

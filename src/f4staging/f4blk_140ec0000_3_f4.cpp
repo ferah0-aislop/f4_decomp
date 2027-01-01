@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140ec0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140ec3d70
 namespace f4m_140ec3d70 {
@@ -97,12 +100,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);   // 0x141b107a0
 }
 
-// src: PC_PDB_2019 (ScrapHeap: the per-thread scrap heap; Deallocate bound in the map)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);   // 0x141b14580
-};
 
 // src: PC_PDB_2019 (BSTScatterTable building blocks: an entry is the key/value storage, then the chain pointer)
 template <class Key, class Value>
@@ -384,14 +381,6 @@ typedef BSTHashMapBase<BSTHashMapTraits<ObjectRefHandle, VatsEffectTargetPtr, BS
 // the highlighted-object map (a file static of PerkUtilities, no name in the map; its table part is DAT_143796270)
 extern HighlightMap DAT_143796268;
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase: the scrap heap an object arena allocates from; constructor bound in the map)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();   // 0x141b13830
-
-    ScrapHeap* pHeap;   // 0x00
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

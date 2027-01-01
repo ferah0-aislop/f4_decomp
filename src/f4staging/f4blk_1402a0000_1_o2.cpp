@@ -11,6 +11,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "NiRefObject.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1402a1170
 namespace f4m_1402a1170 {
@@ -814,18 +815,12 @@ void FUN_1402a1a80(BlockQueue* queue, bool release)
 
 // @f4 0x1402a1b00
 namespace f4m_1402a1b00 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void FUN_141b14580(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
 class BSTObjectArenaScrapAlignAlloc {
 public:
-    void Deallocate(void* block) { heap->FUN_141b14580(block); }
+    void Deallocate(void* block) { heap->Deallocate(block); }
 
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };
@@ -885,18 +880,12 @@ void BSTObjectArena<NiPointerBSSubIndexTriShapeItem, BSTObjectArenaScrapAlignAll
 
 // @f4 0x1402a1b80
 namespace f4m_1402a1b80 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: modding community (Buffout 4 PDB)
-    void FUN_141b14580(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
 template <uint32_t ALIGN>
 class BSTObjectArenaScrapAlignAlloc {
 public:
-    void Deallocate(void* block) { heap->FUN_141b14580(block); }
+    void Deallocate(void* block) { heap->Deallocate(block); }
 
     ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
 };

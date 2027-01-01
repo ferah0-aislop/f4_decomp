@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140d20090
 namespace f4m_140d20090 {
@@ -145,10 +146,7 @@ struct BGSObjectInstanceT
 // src: PC_PDB_2019
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CS_LEFT_HAND = 0,
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: PC_PDB_2019

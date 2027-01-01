@@ -26,6 +26,9 @@
 #include "TESFullName.h"
 #include "BGSSaveLoadScrapBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSMod_Template_Items.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 namespace BGSInventoryListEvent {
     struct Event;
@@ -63,7 +66,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESWaterForm;
 namespace BGSMod { namespace Template {
-    class Items;
 }}
 template<class T0, class T1> struct BSTDefaultScatterTable;
 template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
@@ -314,12 +316,6 @@ public:
 
 namespace BGSMod { namespace Template {
     class Item;
-    // src: PC_PDB_2019 BGSMod::Template::Items (shared/formcomponents/bgsmod_template.h:334, size 0x20)
-    class Items : public BaseFormComponent
-    {
-    public:
-        BSTArray<Item*, BSTArrayHeapAllocator> ItemA;   // 0x8
-    };
 }}
 
 
@@ -344,20 +340,6 @@ class TESBoundAnimObject : public TESBoundObject
 
 
 
-// src: PC_PDB_2019 TESModel (shared/formcomponents/tesmodel.h:60, size 0x30)
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;   // 0x8
-    BSResource::ID* pTexturesA;   // 0x10
-    BSResource::ID* pMaterialsA;   // 0x18
-    unsigned int* pAddonsA;   // 0x20
-    unsigned char uiNumTextures;   // 0x28
-    unsigned char uiNumTexturesSRGB;   // 0x29
-    unsigned char uiNumAddons;   // 0x2a
-    unsigned char NumMaterials;   // 0x2b
-    unsigned char cFlags;   // 0x2c
-};
 
 // src: PC_PDB_2019 BGSModelMaterialSwap (shared/formcomponents/bgsmodelmaterialswap.h:35, size 0x40)
 class BGSModelMaterialSwap : public TESModel
@@ -372,14 +354,6 @@ class TESMagicTargetForm
 {
 };
 
-// src: PC_PDB_2019 BGSDestructibleObjectForm (shared/formcomponents/bgsdestructibleobjectform.h:194, size 0x10)
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    static BGSDestructibleObjectForm* GetDestructionForm(TESForm* apForm);   // src: PC_PDB_2019 (map)   // src: reasoned (parameter name)
-    bool UpdateCurrentDamageStage(TESObjectREFR* apRef, bool abValue);   // src: PC_PDB_2019 (map)   // src: reasoned (parameter names)
-    DestructibleObjectData* pData;   // 0x8
-};
 
 // src: PC_PDB_2019 BGSOpenCloseForm (shared/formcomponents/bgsopencloseform.h:28, size 0x8)
 class BGSOpenCloseForm

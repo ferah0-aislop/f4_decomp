@@ -5,13 +5,8 @@
 #include <utility>
 #include <new>
 #include <intrin.h>
+#include "ScrapHeap.h"
 
-// The thread scrap heap the script callables are created on.  // src: PDB 1.10.155
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 // The allocator behind BSTThreadScrapFunction: the thread's scrap heap.  // src: PDB 1.10.155
 template <class T>

@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_1420f0000_2_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiColorA.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1420f2360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,15 +24,6 @@ public:
     T m_bottom;
 };
 
-// src: PC_PDB_2019 (NiColorA, 16 bytes)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned
 struct UIShaderColors
@@ -113,13 +107,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase: the scrap heap the arena allocates from; its constructor is bound in the map)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

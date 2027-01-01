@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14119e510
 namespace f4m_14119e510 {
@@ -19,11 +20,6 @@ public:
     T Flags;
 };
 
-class CombatPathingGoalPolicy
-{
-public:
-    void* pPolicyVftable;
-};
 
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy
 {

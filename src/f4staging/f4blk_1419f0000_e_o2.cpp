@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksError.h"
 
 // @f4 0x1419fe060
 namespace f4m_1419fe060 {
@@ -582,13 +583,11 @@ namespace hkbInternal {
 }
 class hkbLuaBase;
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 class hkbLuaBase
 {

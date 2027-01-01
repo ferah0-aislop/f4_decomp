@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x141b2c360
 namespace f4m_141b2c360 {
@@ -90,29 +92,6 @@ struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, p
 template <class T, template <class> class Op>
 struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > >
 {
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum INPUT_DEVICE
-{
-    ID_NONE = -1,
-    ID_KEYBOARD = 0,
-    ID_MOUSE = 1,
-    ID_GAMEPAD = 2,
-    ID_KINECT = 3,
-    ID_VIRTUAL_KEYBOARD = 4
-};
-
-enum INPUT_EVENT_TYPE
-{
-    IET_BUTTON = 0,
-    IET_MOUSE_MOVE = 1,
-    IET_CURSOR_MOVE = 2,
-    IET_CHAR = 3,
-    IET_THUMBSTICK = 4,
-    IET_DEVICE_CONNECT = 5,
-    IET_KINECT = 6,
-    IET_NONE = 7
 };
 
 enum DIRECTION_VAL

@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "FORM.h"
+#include "TESModel.h"
 
 // @f4 0x1404ac130
 namespace f4m_1404ac130 {
@@ -69,23 +70,6 @@ class BGSTextureSet;
 class BGSModelMaterialSwap;
 enum SOUND_LEVEL;
 
-// src: PDB 1.10.155 (the destructor, the constructor, virtual slots 7 to 9 (overload groups in descending slot order), the overrides declared, static members, the size, 0x30, gaps named by their offset)
-class TESModel : public BaseFormComponent
-{
-public:
-    TESModel();
-
-    virtual ~TESModel();
-    virtual const char* GetModel() const;
-    virtual void SetModel(const char* apModel);
-    virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-
-    static const unsigned int uiComponentType;
-
-    unsigned char unknown008[0x28];
-};
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x24)
 struct DECAL_DATA_DATA

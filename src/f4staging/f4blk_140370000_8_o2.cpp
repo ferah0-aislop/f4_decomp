@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiColor.h"
 
 // @f4 0x140378030
 namespace f4m_140378030 {
@@ -1134,10 +1135,6 @@ unsigned int FUN_140378df0(C* self)
 namespace f4m_140378e00 {
 extern const float DAT_142c5b73c;
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: PDB 1.10.155 (BGSLightingTemplate::Data) - packed RGB fog color at +0x28
 struct BGSLightingTemplate

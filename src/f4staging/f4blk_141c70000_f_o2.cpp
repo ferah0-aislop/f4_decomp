@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiUpdateData.h"
+#include "NiColorA.h"
 
 // @f4 0x141c7f450
 namespace f4m_141c7f450 {
@@ -389,11 +390,6 @@ void FUN_141c7f730(Owner_141c7f730* self, NiCloningProcess* cloning)
 
 // @f4 0x141c7f840
 namespace f4m_141c7f840 {
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class NiAVObject_141c7f840;
 

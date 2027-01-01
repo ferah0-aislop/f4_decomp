@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
+#include "NiColorA.h"
 
 class NiPoint2 {
 public:
@@ -8,13 +9,6 @@ public:
     float y;
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace DirectX {
 namespace PackedVector {

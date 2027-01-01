@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_141b70000_2_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b721a0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -13,11 +15,6 @@ namespace f4m_141b721a0 {
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (the scrap allocator base: the scrap heap pointer)
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 
 // src: PDB 1.10.155 (the scrap allocator: its private base and the allocate call)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase {

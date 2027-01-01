@@ -3,13 +3,8 @@
 
 #include <functional>
 #include <new>
+#include "ScrapHeap.h"
 
-// src: PC_PDB_2019 0x141b13f70
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 // src: PC_PDB_2019 0x141b41d70
 class BSFixedString {

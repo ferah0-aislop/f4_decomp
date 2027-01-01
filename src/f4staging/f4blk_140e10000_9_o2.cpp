@@ -9,6 +9,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e19040
 namespace f4m_140e19040 {
@@ -1129,13 +1130,8 @@ public:
 
 namespace MagicSystem
 {
-enum CastingSource
-{
-    CS_LEFT_HAND = 0,
-    CS_RIGHT_HAND = 1,
-    CS_OTHER = 2,
-    CS_INSTANT = 3
-};
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::CS_INSTANT;
 }
 
 // src: PC_PDB_2019 (Actor), up to the virtual this function uses

@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include <atomic>
 #include <new>
+#include "MEM_CONTEXT.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b4240
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,10 +33,6 @@ public:
     }
 };
 
-struct BSNavmeshVertex
-{
-    float x, y, z;
-};
 
 struct BSNavmeshTriangle
 {
@@ -51,11 +49,6 @@ struct BSNavmeshTriangle
     float fHeight;
     unsigned int TriangleFlags;
     unsigned char ucTraversalFlags;
-};
-
-enum MEM_CONTEXT
-{
-    MC_NM_DATA = 0x48
 };
 
 class AutoMemContext

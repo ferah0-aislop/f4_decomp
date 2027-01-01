@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x1424cd0e0
 namespace f4m_1424cd0e0 {
@@ -101,7 +102,6 @@ void FUN_1424cd0e0(Object2* apArg1)
 // @f4 0x1424cd7d0
 namespace f4m_1424cd7d0 {
 class MemoryManager;
-class ScrapHeap;
 
 class NiPoint3 {
 public:
@@ -149,10 +149,6 @@ public:
       UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
     return reinterpret_cast<MemoryManager *>(DAT_1438cc980);
   }
-};
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
 };
 
 struct BSFastNavmesh {

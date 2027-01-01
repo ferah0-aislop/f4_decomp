@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141ca40a0
 namespace f4m_141ca40a0 {
@@ -244,21 +245,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_CANCELED = 6,
     BS_TASK_STATE_POST_PROCESSING = 7,
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -506,21 +492,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_CANCELED = 6,
     BS_TASK_STATE_POST_PROCESSING = 7,
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -1018,21 +989,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
-};
-
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
 // groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x40)
 class IOTask
@@ -1297,21 +1253,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_CANCELED = 6,
     BS_TASK_STATE_POST_PROCESSING = 7,
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -1898,21 +1839,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_CANCELED = 6,
     BS_TASK_STATE_POST_PROCESSING = 7,
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload

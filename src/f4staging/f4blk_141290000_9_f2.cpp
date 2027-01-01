@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x1412990f0
 namespace f4m_1412990f0 {
@@ -144,11 +145,6 @@ void FUN_1412990f0(LoadingModelView *view, float step) throw() {
 
 // @f4 0x141299b30
 namespace f4m_141299b30 {
-class ScrapHeap {
-public:
-  void *FUN_141b13f70(uint64_t aSize, uint64_t aAlignment);
-  void FUN_141b14580(void *apMem);
-};
 class MemoryManager {
 public:
   static void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -290,9 +286,9 @@ int Closure::FUN_141299b30(BSGeometry *apGeom) {
     unsigned int count = tri->usVertexCount;
 
     NiPoint3 *verts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(count * sizeof(NiPoint3), 8));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
     NiPoint3 *world = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(count * sizeof(NiPoint3), 8));
+        GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(NiPoint3), 8));
 
     BSGraphics::TriShapeDataAccess *access =
         DAT_1461e0900.FUN_141d0dd30(dyn, true);
@@ -318,8 +314,8 @@ int Closure::FUN_141299b30(BSGeometry *apGeom) {
       maxZ = Max(world[j].z, maxZ);
     }
     DAT_1461e0900.FUN_141d0dec0(access);
-    GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(verts);
-    GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(world);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(verts);
+    GetMemoryManager().GetThreadScrapHeap()->Deallocate(world);
   }
   return 0;
 }

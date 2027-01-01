@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c63110
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -17,14 +18,6 @@ namespace f4m_141c63110 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace BSRandom
 {

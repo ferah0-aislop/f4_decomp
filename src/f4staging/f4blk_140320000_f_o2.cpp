@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "TESObject.h"
+#include "Json_ValueType.h"
 
 // @f4 0x14032f090
 namespace f4m_14032f090 {
@@ -341,7 +342,8 @@ public:
 };
 } // namespace BSModelDB
 namespace Json {
-enum ValueType { nullValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
 class Value {
 public:
   void *value_;

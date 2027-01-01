@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiObject.h"
@@ -19,6 +20,7 @@
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "TESObjectCELL.h"
+#include "NiColor.h"
 namespace DirectX {
 struct XMVECTORF32 { union { float f[4]; __m128 v; }; };
 extern const XMVECTORF32 g_XMNegateX;
@@ -95,12 +97,6 @@ static inline void GetCol(const NiMatrix3 &kMat, unsigned int uiCol, NiPoint3 &k
     kPt.z = kMat.m_pEntry[uiCol].v.z;
 }
 
-class NiColor {
-  public:
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    float r, g, b;
-};
 
 // ---- Havok types ----
 class hknpShape : public hkReferencedObject {};

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Json_ValueType.h"
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
@@ -124,7 +125,6 @@ namespace std
 
 namespace Json
 {
-    enum ValueType { nullValue = 0 };
 
     class Value
     {

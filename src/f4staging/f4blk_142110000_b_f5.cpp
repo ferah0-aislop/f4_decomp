@@ -4,13 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "NiColorA.h"
 
 // @f4 0x14211b2f0
 namespace f4m_14211b2f0 {
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 struct DrawText {
   virtual void Destroy();
   virtual void AddRef();

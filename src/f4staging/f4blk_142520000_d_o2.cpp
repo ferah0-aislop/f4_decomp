@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14252d000
 namespace f4m_14252d000 {
@@ -699,14 +700,6 @@ public:
     char cData[0x30];
 };
 
-// src: PC_PDB_2019 (BSFastNavmeshTriHandle, 16 bytes: a navmesh and a triangle in it)
-struct BSFastNavmeshTriHandle
-{
-    bool operator==(const BSFastNavmeshTriHandle& arOther) const { return pNavMesh == arOther.pNavMesh && usTriangle == arOther.usTriangle; }
-
-    BSNavmesh* pNavMesh;   // 0x00
-    unsigned short usTriangle;       // 0x08
-};
 
 // src: PC_PDB_2019 (a path node: its triangle first, 32 bytes)
 struct PathTriangleNode

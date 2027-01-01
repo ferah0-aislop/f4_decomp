@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "Scaleform_LogConstants.h"
+#include "Scaleform_Render_TextUnderlineStyle.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1423e99c0
 #pragma push_macro("GFX_TEXT_GUTTER")
@@ -21,18 +24,8 @@ typedef int                 SInt32;
 typedef unsigned __int64    UPInt;
 typedef __int64             SPInt;
 
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-};
-
-enum StatGroup
-{
-    StatGroup_Renderer = 1 << 6,
-};
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
 
 } // Scaleform
 
@@ -65,13 +58,6 @@ enum LogMessageType
     LogMessage_Warning = 0x20000,
 };
 
-// src: Kernel/SF_Log.h:83
-enum LogChannel
-{
-    LogChannel_General = 0x1000,
-    LogChannel_Debug   = 0x2000,
-};
-
 // src: Kernel/SF_Log.h:100
 class LogMessageId
 {
@@ -82,10 +68,8 @@ public:
 };
 
 // src: Kernel/SF_Log.h:120
-enum LogConstants
-{
-    Log_Warning = LogChannel_General | LogMessage_Warning,
-};
+using ::Scaleform::LogConstants;
+using ::Scaleform::Log_Warning;
 
 void LogDebugMessage(LogMessageId id, const char* fmt, ...);
 
@@ -357,15 +341,13 @@ public:
 };
 
 // src: Render/Render_GlyphParam.h:55
-enum TextUnderlineStyle
-{
-    TextUnderline_Single,
-    TextUnderline_Thick,
-    TextUnderline_Dotted,
-    TextUnderline_DottedThick,
-    TextUnderline_Dithered,
-    TextUnderline_DitheredThick
-};
+using ::Scaleform::Render::TextUnderlineStyle;
+using ::Scaleform::Render::TextUnderline_Single;
+using ::Scaleform::Render::TextUnderline_Thick;
+using ::Scaleform::Render::TextUnderline_Dotted;
+using ::Scaleform::Render::TextUnderline_DottedThick;
+using ::Scaleform::Render::TextUnderline_Dithered;
+using ::Scaleform::Render::TextUnderline_DitheredThick;
 
 class FontCacheHandle;
 

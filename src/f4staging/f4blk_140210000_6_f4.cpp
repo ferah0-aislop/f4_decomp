@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "CFilter.h"
 
 // @f4 0x140216f00
 namespace f4m_140216f00 {
@@ -65,11 +66,6 @@ public:
     unsigned char m_type;
 };
 
-// src: PC_PDB_2019 (CFilter)
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (hknpBSCustomCollisionFilter)
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter

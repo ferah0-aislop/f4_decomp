@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <string.h>
+#include "Scaleform_Render_SampleMode.h"
 
 // @f4 0x14214b960
 namespace f4m_14214b960 {
@@ -436,11 +437,8 @@ namespace Scaleform
             Wrap_Repeat = 0x00,
             Wrap_Clamp = 0x01
         };
-        enum SampleMode
-        {
-            Sample_Point = 0x00,
-            Sample_Linear = 0x02
-        };
+        using ::Scaleform::Render::SampleMode;
+        using ::Scaleform::Render::Sample_Point;
 
         // src: PDB 1.10.155 (struct ImageFillMode)
         struct ImageFillMode

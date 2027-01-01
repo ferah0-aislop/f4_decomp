@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <utility>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1416150c0
 namespace f4m_1416150c0 {
@@ -528,11 +529,6 @@ namespace f4m_141615900 {
 // src: PC_PDB_2019 0x141615900
 // Constructs a scrap-allocated BSTScatterTableBase with power-of-two capacity >= auiSize.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;

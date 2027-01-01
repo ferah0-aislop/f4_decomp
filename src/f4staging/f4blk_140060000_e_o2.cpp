@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140060000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
@@ -10,6 +11,7 @@
 #include "TESFullName.h"
 #include "TESFile.h"
 #include "ActorValueInfo.h"
+#include "TESCondition.h"
 
 // @f4 0x14006e150
 namespace f4m_14006e150 {
@@ -265,10 +267,6 @@ struct BGSKeywordForm : BaseFormComponent, IKeywordFormBase {
     uint8_t reserved[16];
 };
 
-struct TESCondition {
-    TESCondition();
-    uint64_t reserved;
-};
 
 void FUN_141b10fd0(BSTArrayHeapAllocator* allocator); // 0x141b10fd0
 void FUN_141b10d00(BSTArrayBase* base);               // 0x141b10d00
@@ -343,9 +341,6 @@ void FUN_141b11250(void*);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
 void FUN_141b427e0(void*);   // BSFixedStringCS::~BSFixedStringCS
 }
 
-struct TESCondition {
-    char data[8];
-};
 
 struct SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
 };

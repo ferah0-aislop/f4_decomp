@@ -12,6 +12,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x1402b0280
 namespace f4m_1402b0280 {
@@ -34,7 +35,7 @@ public:
 
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { };
+using ::BGSBodyPartDefs::LIMB_ENUM;
 enum CAUSE_OF_DEATH { };
 }
 

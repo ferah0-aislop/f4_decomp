@@ -21,6 +21,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 
 
@@ -259,38 +260,6 @@ public:
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1,
-        LIMB_BEGIN = 0,
-        LIMB_TORSO = 0,
-        LIMB_HEAD_1 = 1,
-        LIMB_EYE_1 = 2,
-        LIMB_LOOKAT_1 = 3,
-        LIMB_FLY_GRAB = 4,
-        LIMB_HEAD_2 = 5,
-        LIMB_LEFT_ARM_1 = 6,
-        LIMB_LEFT_ARM_2 = 7,
-        LIMB_RIGHT_ARM_1 = 8,
-        LIMB_RIGHT_ARM_2 = 9,
-        LIMB_LEFT_LEG_1 = 10,
-        LIMB_LEFT_LEG_2 = 11,
-        LIMB_LEFT_LEG_3 = 12,
-        LIMB_RIGHT_LEG_1 = 13,
-        LIMB_RIGHT_LEG_2 = 14,
-        LIMB_RIGHT_LEG_3 = 15,
-        LIMB_BRAIN = 0x10,
-        LIMB_WEAPON = 0x11,
-        LIMB_ROOT = 0x12,
-        LIMB_COM = 0x13,
-        LIMB_PELVIS = 0x14,
-        LIMB_CAMERA = 0x15,
-        LIMB_OFFSET_ROOT = 0x16,
-        LIMB_LEFT_FOOT = 0x17,
-        LIMB_RIGHT_FOOT = 0x18,
-        LIMB_FACE_TARGET_SOURCE = 0x19,
-        LIMB_COUNT = 0x1a
-    };
 }
 
 

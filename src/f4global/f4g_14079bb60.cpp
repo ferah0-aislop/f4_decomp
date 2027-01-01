@@ -28,6 +28,7 @@
 #include <math.h>
 #include <new>
 #include <DirectXMath.h>
+#include "ScrapHeap.h"
 using namespace DirectX;
 
 template<class T0, class T1> class BSTArray;
@@ -66,13 +67,6 @@ public:
     T0* pPtr;
 };
 
-// src: PC_PDB_2019 ScrapHeap (the members this function calls)
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019 BSPathingSpace (vftable order)
 class BSPathingSpace : public BSIntrusiveRefCounted

@@ -3,6 +3,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 class Actor;
 class NiAVObject;
@@ -162,7 +163,6 @@ public:
 };
 class NiAVObject : public NiObjectNET {};
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { Head = 1 };
 }
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &, const BGSBodyPartDefs::LIMB_ENUM &,

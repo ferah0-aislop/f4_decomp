@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <windows.h>
+#include "_NvAPI_Status.h"
 
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
-enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_ERROR = -1 };
 
 extern unsigned char DAT_146734de8[];
 extern HMODULE DAT_146734dc8[];

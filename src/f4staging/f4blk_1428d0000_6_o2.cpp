@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSGraphics_RasterStateCullMode.h"
 
 // @f4 0x1428d6320
 namespace f4m_1428d6320 {
@@ -591,12 +592,9 @@ extern "C" unsigned DAT_1467347b4;        // _tls_index  // src: PDB 1.10.155
 
 namespace BSGraphics
 {
-enum RasterStateCullMode : int
-{
-    RASTER_STATE_CULL_MODE_NONE = 0,
-    RASTER_STATE_CULL_MODE_BACK = 1,
-    RASTER_STATE_CULL_MODE_FRONT = 2,
-};
+using ::BSGraphics::RasterStateCullMode;
+using ::BSGraphics::RASTER_STATE_CULL_MODE_NONE;
+using ::BSGraphics::RASTER_STATE_CULL_MODE_BACK;
 
 struct RendererShadowState
 {

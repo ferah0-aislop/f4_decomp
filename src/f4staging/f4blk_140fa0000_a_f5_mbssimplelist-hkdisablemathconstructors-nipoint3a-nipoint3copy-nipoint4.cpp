@@ -22,6 +22,10 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
+#include "BGSMod_Template_Items.h"
+#include "CFilter.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
 
 // @f4 0x140faa9c0
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -538,11 +542,7 @@ namespace BGSMod
 {
 namespace Template
 {
-class Items : public BaseFormComponent
-{
-  public:
-    BSTArray<void *> items;
-};
+using ::BGSMod::Template::Items;
 } // namespace Template
 } // namespace BGSMod
 class TESBoundObject : public TESObject
@@ -555,23 +555,6 @@ class TESBoundObject : public TESObject
 };
 class TESObjectWEAP : public TESBoundObject
 {
-};
-class TESModel : public BaseFormComponent
-{
-  public:
-    const char *model;
-    void *textures;
-    void *materials;
-    unsigned int *addons;
-    signed char numTextures, numTexturesSRGB, numAddons, numMaterials;
-    unsigned char modelFlags;
-};
-class TESEnchantableForm : public BaseFormComponent
-{
-  public:
-    EnchantmentItem *formEnchanting;
-    short castingType;
-    unsigned short amountOfEnchantment;
 };
 class BGSPreloadable : public BaseFormComponent
 {
@@ -802,11 +785,6 @@ class hknpMaterialId
 {
   public:
     unsigned short m_value;
-};
-class CFilter
-{
-  public:
-    unsigned int value;
 };
 class hknpCollisionResult
 {

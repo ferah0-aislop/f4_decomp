@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSGeometry.h"
+#include "NiColorA.h"
 
 // @f4 0x142976030
 namespace f4m_142976030 {
@@ -931,12 +932,6 @@ void BSDynamicLines::UpdateDynamicPositions(NiPoint3* apPositions, bool abComput
 
 // @f4 0x142976f50
 namespace f4m_142976f50 {
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSDynamicLines {
     uint8_t pad0[0x150];

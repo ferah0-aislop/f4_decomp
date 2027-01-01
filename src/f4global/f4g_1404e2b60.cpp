@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -33,12 +34,6 @@ class TESFile;
 class TESQuest;
 struct SCRIPT_REFERENCED_OBJECT;
 struct ScriptVariable;
-
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12,
-    MC_UI_SYSTEM = 0x42
-};
 
 // The thread's memory context is set for the scope and the old one put back at its end.
 class AutoMemContext

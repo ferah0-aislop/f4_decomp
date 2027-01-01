@@ -6,6 +6,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x14121d000
 namespace f4m_14121d000 {
@@ -2131,9 +2132,6 @@ void FUN_141b0f450(void* manager, int* state);
 void* FUN_141b0efd0(void* manager, size_t size, uint32_t alignment, bool aligned);
 void FUN_1411dd2f0(void* self) throw();
 
-class CombatObjectBase
-{
-};
 
 class CombatCoveredPath
 {

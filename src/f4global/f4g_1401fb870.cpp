@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Workshop_ContextData.h"
 #include "TESObjectREFR.h"
@@ -5,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESObjectCELL.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class TESObjectREFR;
 class TESWorldSpace;
@@ -13,10 +15,6 @@ class bhkNPCollisionObject;
 class hknpShape;
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* scrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned size) const;

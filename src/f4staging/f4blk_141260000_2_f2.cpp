@@ -3,12 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x141262770
 namespace f4m_141262770 {
 enum ModifierKey { LeftShift = 0xa0, LeftControl = 0xa2, LeftAlt = 0xa4 };
-enum INPUT_DEVICE { INPUT_DEVICE_KEYBOARD = 0 };
-enum INPUT_EVENT_TYPE { INPUT_EVENT_TYPE_BUTTON = 0 };
 
 class InputEvent {
 public:

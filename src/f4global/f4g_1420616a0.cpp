@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_PickType.h"
 
 // src: PC_PDB_2019 0x1420616a0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -37,12 +39,6 @@ namespace Scaleform
     {
         return strlen(text);
     }
-
-    // src: PDB 1.10.155 (the enumeration and its enumerator)
-    enum PickType
-    {
-        PickValue
-    };
 
     // src: PDB 1.10.155 (class template, member pV, the constructors, GetPtr): a pointer handed over with its reference
     template <class T>
@@ -452,16 +448,6 @@ namespace Scaleform
                     NS_Private = 3,
                     NS_Explicit = 4,
                     NS_PackageInternal = 5
-                };
-
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1,
-                    MN_NS_Multi = 2,
-                    MN_NameLate = 4,
-                    MN_Attr = 8
                 };
 
                 enum MultinameKind

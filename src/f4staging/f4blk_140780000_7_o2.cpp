@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include "NiPoint3.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x140787050
 namespace f4m_140787050 {
@@ -1009,11 +1010,6 @@ void TimedBuckets::FUN_140787cd0(TimedNode* a_node)
 namespace f4m_140787d50 {
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {

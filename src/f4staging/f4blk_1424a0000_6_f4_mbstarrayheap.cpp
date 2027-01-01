@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <new.h>
 #include <stdlib.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1424a60d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -153,11 +154,6 @@ BSPathManager* BSPathManager::QInstance()
     }
     return &DAT_1458cd0a8;
 }
-
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_0 = 0
-};
 
 // Scoped guard that files allocations under one memory context for its lifetime.
 class AutoMemContext

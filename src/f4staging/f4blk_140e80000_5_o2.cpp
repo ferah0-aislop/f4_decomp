@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140e85020
 namespace f4m_140e85020 {
@@ -582,8 +583,6 @@ extern "C" int FUN_140e85ba0(void* self, FUN_140e85ba0_Obj* obj)
 // @f4 0x140e85c20
 namespace f4m_140e85c20 {
 extern void *AllocateDefaultAlignedBytes(unsigned __int64 size) throw();
-
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
 class QueuedFile {
 public:

@@ -10,6 +10,10 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "ActorValueInfo.h"
+#include "BGSEquipType.h"
+#include "BGSMod_Template_Items.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14034a2c0
 namespace f4m_14034a2c0 {
@@ -206,11 +210,7 @@ public:
 };
 
 namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10, unk18;
-};
+using ::BGSMod::Template::Items;
 }}
 
 class TESBoundObject : public TESForm
@@ -234,23 +234,8 @@ public:
     uint64_t unk08;
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSPreloadable : public BaseFormComponent
 {

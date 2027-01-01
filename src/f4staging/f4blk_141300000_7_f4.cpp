@@ -7,6 +7,7 @@
 #include <memory>
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141307f50
 namespace f4m_141307f50 {
@@ -21,7 +22,6 @@ class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc28;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 

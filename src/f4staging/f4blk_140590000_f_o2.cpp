@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "TESCondition.h"
 
 // @f4 0x14059f1d0
 namespace f4m_14059f1d0 {
@@ -241,11 +242,6 @@ void BGSScenePhase::SetQuestStages(uint16_t ausBeginStage, uint16_t ausEndStage)
 namespace f4m_14059f600 {
 // Forward declarations
 
-// TESCondition: pHead at offset 0x00 (from PDB layout) // src: PDB 1.10.155
-struct TESCondition
-{
-    void* pHead;
-};
 
 // ConditionCheckParams — local at [rsp+20h]
 // Frame: 0x90 total, shadow 0x20, locals 0x70

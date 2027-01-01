@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // src: zlib 1.2.7
 struct internal_state;
@@ -27,11 +28,6 @@ extern "C" int inflateInit_(z_stream_s* stream, const char* version, int streamS
 
 // src: PDB 1.10.155
 class BSEventFlag;
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-};
 
 template <class T, template <class> class RefPolicy> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;

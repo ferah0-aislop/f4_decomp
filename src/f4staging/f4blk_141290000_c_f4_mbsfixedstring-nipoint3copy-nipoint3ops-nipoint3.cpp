@@ -5,11 +5,13 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <math.h>
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x14129ccc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -22,12 +24,6 @@ namespace f4m_14129ccc0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiColor {
-  public:
-    float r, g, b;
-    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-    NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
-};
 
 
 struct NiNode {

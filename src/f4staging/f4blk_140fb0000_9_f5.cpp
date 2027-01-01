@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "CFilter.h"
 
 // @f4 0x140fb9e50
 namespace f4m_140fb9e50 {
@@ -255,11 +256,6 @@ public:
     static float GetGrenadeBounceTime(ActorValueOwner* apOwner);
 };
 
-class CFilter
-{
-public:
-    uint32_t uiFilterInfo;   // name is a guess
-};
 
 struct hknpBodyId
 {

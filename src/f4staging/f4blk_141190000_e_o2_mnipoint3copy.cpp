@@ -5,6 +5,7 @@
 #include "BSPointerHandle.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14119e720
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -91,12 +92,6 @@ public:
     uint8_t unknown074[0x4];
 };
 
-// src: PDB 1.10.155 (the member; the size, 0x8)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (base, members, the destructor; the size, 0x30)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy

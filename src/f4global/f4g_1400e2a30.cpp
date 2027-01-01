@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "Actor.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "f4_common.h"
@@ -9,6 +10,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // The thread-local memory context the game switches around allocations.
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -33,10 +36,6 @@ template <class CharT, int N, class Pol> class BSStringT {
 template <unsigned N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned auiSize) const;
 };
@@ -116,8 +115,6 @@ class QueuedFile {
     char pad34[0x60 - 0x34];
     void QueueMe();
 };
-
-enum IO_TASK_PRIORITY : int {};
 
 namespace BShkbHkxDB {
 class QueuedHandles : public QueuedFile {

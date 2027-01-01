@@ -9,6 +9,11 @@
 #include "TESDescription.h"
 #include "TESReactionForm.h"
 #include "TESTexture.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140147050
 namespace f4m_140147050 {
@@ -459,19 +464,14 @@ class TESAIForm {};
 class TESActorBaseData {};
 class TESAttackDamageForm {};
 class TESBipedModelForm {};
-class BGSBipedObjectForm {};
-class TESEnchantableForm {};
 class TESHealthForm {};
 class TESLeveledList {};
-class TESModel {};
 class TESProduceForm {};
 class TESRaceForm {};
 class TESSpellList {};
 class TESValueForm {};
 class TESWeightForm {};
 class BGSIdleCollection {};
-class BGSDestructibleObjectForm {};
-class BGSEquipType {};
 class TESImageSpaceModifiableForm {};
 template<int Count> class TESImageSpaceModifiableCountForm {};
 class BGSMessageIcon {};

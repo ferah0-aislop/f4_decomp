@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411b3b40
 namespace f4m_1411b3b40 {
@@ -306,18 +307,6 @@ public:
     virtual uint32_t GetID() const;
 };
 
-struct BSFastNavmeshTriHandle {
-    const BSFastNavmesh* pNavmesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavmesh(arRhs.pNavmesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavmesh->GetID() << 16) | usTriangle;
-    }
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;

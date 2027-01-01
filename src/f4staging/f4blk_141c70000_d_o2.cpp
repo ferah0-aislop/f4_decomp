@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x141c7d160
 namespace f4m_141c7d160 {
@@ -15,14 +16,6 @@ void* NiMalloc(size_t uiSize);
 
 class NiCloningProcess;
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiBound
 {

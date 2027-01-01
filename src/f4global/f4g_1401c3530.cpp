@@ -2,6 +2,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "TESModel.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -83,10 +84,6 @@ public:
   unsigned short dismembered;
 };
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-};
 
 class TESObjectARMA : public TESForm {};
 

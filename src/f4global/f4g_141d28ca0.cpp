@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include "BSGeometry.h"
+#include "ScrapHeap.h"
 
 // The aliases, triangle and texture types, and unbound helper names are ours.
 // The target uses the six recorded local names. Other local names are ours.
@@ -163,11 +164,6 @@ public:
 extern Renderer gRenderer;
 }
 
-class ScrapHeap {
-public:
-    void *Allocate(size_t, size_t);
-    void Deallocate(void *);
-};
 extern NiPoint2 DAT_145c08fd8;
 
 // Q14: Name the XYZ mask and both products. Reuse the first shuffles for the second pair.

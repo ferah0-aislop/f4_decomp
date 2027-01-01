@@ -2,6 +2,7 @@
 #include "NiTransform.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "CFilter.h"
 
 class BGSKeyword;
 
@@ -33,11 +34,6 @@ static inline const ActorModelVirtuals& modelVirtuals(Actor* actor)
     return **reinterpret_cast<const ActorModelVirtuals* const*>(actor);
 }
 
-class CFilter {
-public:
-    unsigned int uiFilter;
-    unsigned int GetSystemGroup() const { return uiFilter >> 16; }
-};
 // The actor receives an output object as its second argument and returns that address.
 extern CFilter* FUN_140d961b0(const Actor*, CFilter*);
 enum COL_LAYER { COL_LAYER_PASSENGER = 0x21 };

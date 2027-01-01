@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14162b0b0
 namespace f4m_14162b0b0 {
@@ -1187,9 +1188,6 @@ struct ScatterEntry {
     unsigned long long       hash;    // +0x70
 };                                    // 0x78
 
-struct ScrapHeap {
-    void Deallocate(void* p);
-};
 
 struct ScatterTable {
     unsigned char _pad0[4];   // +0x00

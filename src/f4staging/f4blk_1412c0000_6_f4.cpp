@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x1412c6340
 namespace f4m_1412c6340 {
@@ -786,13 +787,7 @@ unsigned __int64 FUN_1412e3760(unsigned short ausUniqueID, uint32_t auiFormID);
 
 namespace GameScript
 {
-	class RefrOrInventoryObj
-	{
-	public:
-		TESObjectREFR* pRef;  // 0x00
-		TESObjectREFR* pContainer;  // 0x08
-		unsigned short usUniqueID;  // 0x10
-	};
+	using ::GameScript::RefrOrInventoryObj;
 
 	void BindCObject(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apScriptObj, const RefrOrInventoryObj& aCObj, BSScript::IVirtualMachine& arVM);
 }

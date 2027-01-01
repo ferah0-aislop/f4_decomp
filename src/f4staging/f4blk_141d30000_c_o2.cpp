@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <wincodec.h>
 #include <dxgiformat.h>
+#include "DirectX_TEX_DIMENSION.h"
 
 // @f4 0x141d3c140
 namespace f4m_141d3c140 {
@@ -866,12 +867,7 @@ enum DXGI_FORMAT
 
 namespace DirectX
 {
-    enum TEX_DIMENSION
-    {
-        TEX_DIMENSION_TEXTURE1D = 2,
-        TEX_DIMENSION_TEXTURE2D = 3,
-        TEX_DIMENSION_TEXTURE3D = 4
-    };
+    using ::DirectX::TEX_DIMENSION;
 
     struct TexMetadata
     {

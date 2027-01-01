@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14067b260
 namespace f4m_14067b260 {
@@ -333,10 +334,6 @@ struct RefPointer
 	TESObjectREFR* operator->() const { return spRef.m_pObject; }
 
 	NiPointer<TESObjectREFR> spRef;
-};
-
-enum IO_TASK_PRIORITY
-{
 };
 
 class QueuedFile

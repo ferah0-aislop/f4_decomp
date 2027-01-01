@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -7,15 +8,13 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 namespace BSContainer
 {
     enum ForEachResult { kStop, kContinue };
 }
-
-enum IO_TASK_PRIORITY
-{
-};
 
 namespace BSStringPool { class Entry; }
 
@@ -48,13 +47,6 @@ public:
     } kData;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pHeap;   // guessed name
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

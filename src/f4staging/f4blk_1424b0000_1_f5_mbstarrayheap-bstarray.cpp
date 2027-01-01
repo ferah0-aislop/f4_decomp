@@ -9,6 +9,7 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b1450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -128,7 +129,6 @@ class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData;
 struct BSNavmeshTriangle;
 struct BSNavmeshTriangleDoorPortal;
-struct BSNavmeshVertex;
 struct BSNavmeshWaypoint;
 class BSPathingCell;
 template <class T0, class T1, template <class, class> class T2> class BSTHashMap;
@@ -180,11 +180,6 @@ struct BSNavmeshGrid
     BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
 };
 
-// src: PDB 1.10.155 (member; the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (members; the size, 0x18)
 struct BSNavmeshTriangle

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142060000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 
 // @f4 0x142064360
@@ -130,10 +131,8 @@ namespace Scaleform
                 SPInt Index;
             };
 
-            enum BuiltinTraitsType
-            {
-                Traits_Unknown = 0
-            };
+            using ::Scaleform::GFx::AS3::BuiltinTraitsType;
+            using ::Scaleform::GFx::AS3::Traits_Unknown;
 
             class Class;
             class VTable;

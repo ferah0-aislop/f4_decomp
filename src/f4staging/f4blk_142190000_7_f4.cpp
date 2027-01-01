@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_PickType.h"
 
 // @f4 0x142197fd0
 namespace f4m_142197fd0 {
@@ -245,10 +246,8 @@ namespace Scaleform
     };
 
     // src: PDB 1.10.155 (enumeration, class template, the pointer handed out by the interning code)
-    enum PickType
-    {
-        PickValue
-    };
+    using ::Scaleform::PickType;
+    using ::Scaleform::PickValue;
 
     template <class T>
     class Pickable

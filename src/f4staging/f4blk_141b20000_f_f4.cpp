@@ -5,16 +5,10 @@
 #include "BSFixedString.h"
 #include <new>
 #include <stdio.h>
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b2fcf0
 namespace f4m_141b2fcf0 {
-enum INPUT_DEVICE {
-    INPUT_DEVICE_NONE = -1,
-    INPUT_DEVICE_KEYBOARD = 0,
-    INPUT_DEVICE_MOUSE = 1,
-    INPUT_DEVICE_GAMEPAD = 2,
-    INPUT_DEVICE_VKEYBOARD = 3
-};
 
 enum MEM_CONTEXT {
     MC_DEFAULT = 0,

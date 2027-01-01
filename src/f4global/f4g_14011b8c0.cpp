@@ -24,6 +24,7 @@
 #include "BSSpinLock.h"
 #include "TESFullName.h"
 #include "FORM.h"
+#include "ScrapHeap.h"
 
 inline void* operator new(size_t auiSize)
 {
@@ -402,12 +403,7 @@ public:
 // ---------------------------------------------------------------------------
 // BSTScatterTable / BSTHashMap / BSTScrapHashMap (exact PDB hierarchy)
 // ---------------------------------------------------------------------------
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apMem);
-};
+
 
 extern char DAT_1436d5500;
 

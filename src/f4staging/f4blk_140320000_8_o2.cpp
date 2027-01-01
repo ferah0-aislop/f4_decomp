@@ -15,6 +15,9 @@
 #include "BGSKeywordForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSMod_Template_Items.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -808,11 +811,7 @@ namespace BGSMod
     {
         class Template;
 
-        class Items : public BaseFormComponent
-        {
-        public:
-            BSTArray<Template*> Templates;  // +08 guess
-        };
+        using ::BGSMod::Template::Items;
     }
 }
 
@@ -842,17 +841,6 @@ class TESBoundAnimObject : public TESBoundObject
 };
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString strModel;           // +08 guess
-    unsigned int* pTextures;          // +10 guess
-    unsigned int* pMaterials;         // +18 guess
-    unsigned int* pAddons;            // +20 guess
-    unsigned char ucNumTextures;      // +28 guess
-    unsigned char ucNumMaterials;     // +29 guess
-    unsigned char ucNumAddons;        // +2A guess
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -865,11 +853,6 @@ class TESMagicTargetForm
 {
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
 class BGSOpenCloseForm : public BaseFormComponent
 {

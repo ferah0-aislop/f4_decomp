@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "MagicItem.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1411600f0
 namespace f4m_1411600f0 {
@@ -33,7 +34,8 @@ template <class Key, class Value> class BSTHashMap;
 namespace MagicSystem
 {
     enum CastingType : int { kConcentration = 2 };  // value name is a guess
-    enum CastingSource : int { kRightHand = 1 };     // value name is a guess
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::kRightHand;     // value name is a guess
 }
 
 class NiRefObject
@@ -539,7 +541,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
   return spSmartPointerOut.m_pObject != 0;
 }
 namespace MagicSystem {
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::RIGHT_HAND;
 enum CastingType { CONSTANT_EFFECT, FIRE_AND_FORGET, CONCENTRATION, SCROLL };
 }
 class MagicCaster {

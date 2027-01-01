@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x1403d8010
 namespace f4m_1403d8010 {
@@ -1022,12 +1023,6 @@ void BSTObjectArena::FUN_1403d8c60(bool freePages) {
 
 // @f4 0x1403d8f20
 namespace f4m_1403d8f20 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>

@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x142512520
 namespace f4m_142512520 {
@@ -11,7 +12,6 @@ namespace f4m_142512520 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-class ScrapHeap;
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown142512520Functor {
@@ -23,11 +23,6 @@ struct Unknown142512520Functor {
 void FUN_141b10d00(BSTArrayBase* base) throw();
 void FUN_141b10fc0(BSTArrayBase* base) throw();
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 // The engine's memory manager.  src: f4decomp_symbols.json
 class MemoryManager {

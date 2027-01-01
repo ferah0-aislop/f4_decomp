@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiRTTI.h"
 #include "BSGeometry.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x14285d000
 namespace f4m_14285d000 {
@@ -151,9 +153,6 @@ public:
   NiPoint3 kCenter;
   float fRadius;
 };
-struct NiColor {
-  float r, g, b;
-};
 class __declspec(align(16)) NiLight : public NiAVObject {
 public:
   char objectData[0x120 - 0x10];
@@ -166,10 +165,6 @@ class BSGeometry : public NiAVObject {
 public:
   char objectData[0x120 - 0x10];
   NiBound kModelBound;
-};
-class NiColorA {
-public:
-  float r, g, b, a;
 };
 class BSShaderUtil {
 public:
@@ -275,24 +270,7 @@ class BSCompoundFrustum;
 class BSLight;
 
 
-// src: PDB 1.10.155 (members, the size, 0xc)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155 (members, the size, 0x10)
 class NiBound

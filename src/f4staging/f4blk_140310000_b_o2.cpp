@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "SubrecordType.h"
 
 // @f4 0x14031b000
 namespace f4m_14031b000 {
@@ -1315,33 +1316,6 @@ void FUN_141b0ecc0(ScratchChunk*, uint64_t, uint64_t);
 void FUN_141b0ed40(ScratchChunk*);
 void FUN_140051400(void*, PluginFile*);
 void FUN_1401544d0(LoadableObject*, PluginFile*);
-enum SubrecordType {
-    kVMAD = 0x44414d56,
-    kMODC = 0x43444f4d,
-    kMODD = 0x44444f4d,
-    kMODL = 0x4c444f4d,
-    kMODT = 0x54444f4d,
-    kMOSD = 0x44534f4d,
-    kOBND = 0x444e424f,
-    kEDID = 0x44494445,
-    kOBTE = 0x4554424f,
-    kOBLT = 0x544c424f,
-    kOBML = 0x4c4d424f,
-    kMODS = 0x53444f4d,
-    kSTCP = 0x50435453,
-    kPTRN = 0x4e525450,
-    kLLKC = 0x434b4c4c,
-    kLVLD = 0x444c564c,
-    kLVLF = 0x464c564c,
-    kLVLM = 0x4d4c564c,
-    kLVLG = 0x474c564c,
-    kLVSG = 0x4753564c,
-    kLLCT = 0x54434c4c,
-    kLVLO = 0x4f4c564c,
-    kCOED = 0x44454f43,
-    kCTDA = 0x41445443,
-    kLLOF = 0x464f4c4c
-};
 
 struct AllocationContext
 {

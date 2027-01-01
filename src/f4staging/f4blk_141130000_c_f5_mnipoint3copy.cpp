@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141130000_c_f5_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "NiPointer.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14113c060
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -158,10 +160,6 @@ public:
   Search SearchData;
   CombatPathRequestGeneric(const Goal &goal, const Search &search)
       : GoalData(goal), SearchData(search) {}
-};
-struct CombatPathingGoalPolicy {
-  class CombatPathingSearch *pSearch;
-  CombatPathingGoalPolicy() : pSearch(0) {}
 };
 struct CombatPathingGoalPolicyFlee : CombatPathingGoalPolicy {
   NiPoint3 TargetLocation;

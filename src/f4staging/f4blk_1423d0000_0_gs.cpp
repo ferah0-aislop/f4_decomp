@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "Scaleform_Render_TreeNodeFlags.h"
 
 // @f4 0x1423d0550
 namespace f4m_1423d0550 {
@@ -340,10 +341,8 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enumeration, the enumerator used here)
-        enum TreeNodeFlags
-        {
-            NF_3D = 0x200
-        };
+        using ::Scaleform::Render::TreeNodeFlags;
+        using ::Scaleform::Render::NF_3D;
 
         namespace ContextImpl
         {

@@ -9,13 +9,9 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 // The per-thread memory context (TLS 0x9c0), set for the scope.
 extern __declspec(thread) unsigned int DAT_146a8c9c0;

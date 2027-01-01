@@ -7,6 +7,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <memory>
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14270e0b0
 namespace f4m_14270e0b0 {
@@ -680,10 +682,6 @@ struct BSTObjectArenaScrapAlloc
     void* heap;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    void* heap;
-};
 
 template <class T, class A, int N>
 class BSTObjectArena : public BSTObjectArenaScrapAllocBase
@@ -765,13 +763,6 @@ namespace f4m_14270eb40 {
 extern char DAT_1438cc980[];          // the memory manager's storage (cbuffer)
 extern unsigned int DAT_1438cce00;    // its initialisation fence (uiinitFence)
 
-// src: PC_PDB_2019
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment) throw();
-    void Deallocate(void* apMemory) throw();
-};
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager

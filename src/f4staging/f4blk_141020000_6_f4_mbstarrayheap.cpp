@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_6_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
@@ -8,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1410261a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -92,10 +94,6 @@ public:
 
 extern "C" void FUN_141b10ab0(BSReadWriteLock* apLock) throw();
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase() throw();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const throw();

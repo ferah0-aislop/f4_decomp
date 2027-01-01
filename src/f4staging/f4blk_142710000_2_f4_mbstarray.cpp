@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142712a80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ namespace f4m_142712a80 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-struct ScrapHeap
-{
-    void Deallocate(void* block);
-};
 
 struct BSScrapArrayAllocator
 {

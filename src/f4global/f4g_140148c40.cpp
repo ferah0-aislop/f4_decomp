@@ -1,5 +1,6 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -16,6 +17,9 @@
 #include "OBJ_REFR.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BaseExtraList.h"
+#include "BGSMod_Template_Items.h"
+#include "BSAutoWriteLock.h"
+#include "ScrapHeap.h"
 
 class ActorCause;
 class BGSAnimationSequencer;
@@ -91,12 +95,6 @@ template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 extern const unsigned int DAT_142e0a930[256];
 
@@ -230,15 +228,6 @@ public:
 };
 
 
-// Q14: stand-in for the scoped write lock
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 class ExtraDataList
 {
@@ -428,11 +417,6 @@ namespace BGSMod
 {
     namespace Template
     {
-        class Items
-        {
-        public:
-            static bool CreateInstanceDataForReference(TESObjectREFR* apRef, const INSTANCE_FILTER* apFilter, bool abEmpty);
-        };
     }
 }
 

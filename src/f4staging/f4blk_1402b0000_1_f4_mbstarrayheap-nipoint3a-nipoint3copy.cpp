@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,6 +13,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <windows.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402b14b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -334,11 +336,6 @@ namespace BSDismember
     struct BoneMapEntry;
 }
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

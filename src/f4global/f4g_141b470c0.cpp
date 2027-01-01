@@ -1,17 +1,13 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "ScrapHeap.h"
 
 struct _FILETIME {
     uint32_t dwLowDateTime;
     uint32_t dwHighDateTime;
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMem);
-};
 
 class BSSystemFileAsyncFunctor {
 public:

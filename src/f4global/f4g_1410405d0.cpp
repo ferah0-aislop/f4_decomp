@@ -13,6 +13,7 @@
 #include <new>
 #include "BSAutoReadLock.h"
 #include "TBO_InstanceData.h"
+#include "ContainerObject.h"
 
 class Actor;
 class SpellItem;
@@ -481,11 +482,6 @@ public:
     BSReadWriteLock rwLock;                 // 0x78
 };
 
-struct ContainerObject
-{
-    int32_t count;              // 0x0
-    TESBoundObject* pObj;       // 0x8
-};
 
 // Stand-in: a container's object list.
 struct TESContainer
@@ -751,7 +747,7 @@ void CombatInventory::UpdateInventory()
                 ContainerObject* pObject = pContainer->pContainerObjects[i];
                 if (pObject)
                 {
-                    uint32_t uiCount = pObject->count;
+                    uint32_t uiCount = pObject->uiCount;
                     kScratch.pObject = pObject->pObj;
                     if (kScratch.pStackData)
                         kScratch.pStackData->iCount = uiCount < 1 ? 1 : uiCount;

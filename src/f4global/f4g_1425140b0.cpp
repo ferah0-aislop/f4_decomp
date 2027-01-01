@@ -4,12 +4,8 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMem);
-};
 
 extern int BSsprintf(char* apDest, size_t auiSize, const char* apFormat, ...);
 

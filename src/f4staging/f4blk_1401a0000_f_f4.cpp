@@ -9,6 +9,7 @@
 #include "BSAutoReadLock.h"
 #include "BGSInventoryItem.h"
 #include "BSReadWriteLock.h"
+#include "ContainerObject.h"
 
 // @f4 0x1401afbd0
 namespace f4m_1401afbd0 {
@@ -155,11 +156,6 @@ public:
     void AddItem(TESBoundObject*, unsigned, ExtraDataList*, unsigned short);
 };
 
-class ContainerObject {
-public:
-    int iCount;
-    TESBoundObject* pObject;
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
@@ -177,18 +173,18 @@ struct lambda_3e19872cdd7ba1f74cc79c25dd728fb9 {
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
         if (entry) {
             typedef BGSMod::Template::Items Items;
-            Items* templates = static_cast<Items*>(FUN_140154b60(entry->pObject, 'TJBO'));
+            Items* templates = static_cast<Items*>(FUN_140154b60(entry->pObj, 'TJBO'));
             if (templates && templates->items.size) {
-                for (int i = 0; i < entry->iCount; ++i) {
+                for (int i = 0; i < entry->uiCount; ++i) {
                     ExtraDataList* extra = new ExtraDataList;
-                    Items::CreateInstanceDataForObjectAndExtra(*entry->pObject, *extra, 0, false);
-                    extra->CreateInstanceData(entry->pObject, true);
-                    pThis->AddItem(entry->pObject, 1, extra, 0);
+                    Items::CreateInstanceDataForObjectAndExtra(*entry->pObj, *extra, 0, false);
+                    extra->CreateInstanceData(entry->pObj, true);
+                    pThis->AddItem(entry->pObj, 1, extra, 0);
                 }
-            } else if (entry->pObject->cFormType != 0x38) {
+            } else if (entry->pObj->cFormType != 0x38) {
                 ExtraDataList* extra = new ExtraDataList;
-                unsigned count = entry->iCount;
-                pThis->Items.Add(entry->pObject, extra, count < 1 ? 1u : count);
+                unsigned count = entry->uiCount;
+                pThis->Items.Add(entry->pObj, extra, count < 1 ? 1u : count);
             }
         }
         return BSContainer::kContinue;

@@ -11,6 +11,10 @@
 #include "TESDescription.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -671,15 +675,7 @@ class TESRaceForm : public BaseFormComponent
     uint8_t unknown008[0x8];
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -691,15 +687,7 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSBlockBashData : public BaseFormComponent
 {
@@ -955,15 +943,7 @@ class TESRaceForm : public BaseFormComponent
     uint8_t unknown008[0x8];
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
@@ -975,15 +955,7 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 class BGSBlockBashData : public BaseFormComponent
 {
@@ -1148,13 +1120,6 @@ public:
     BSReadWriteLock ExtraLock;
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-    void* vtable;
-    uint32_t uiSlots;
-};
 
 class TESObjectARMOPad
 {

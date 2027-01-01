@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "TESCondition.h"
 
 // @f4 0x1405ab380
 namespace f4m_1405ab380 {
@@ -187,10 +188,7 @@ public:
 
 
 // A list of conditions.  src: PC_PDB_2019 TESIdleForm (field type)
-class TESCondition {
-public:
-    void* pHead;
-};
+
 
 // src: PC_PDB_2019 IDLE_DATA
 struct IDLE_DATA {

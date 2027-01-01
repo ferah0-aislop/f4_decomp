@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "ScrapHeap.h"
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -43,11 +44,6 @@ public:
 template <class T, class Allocator>
 void AllocateSufficient(BSTArray<T, Allocator>& arArray, unsigned int auiSize);
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 class TESFile {
 public:

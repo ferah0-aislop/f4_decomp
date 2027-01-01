@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x140ddd0b0
 namespace f4m_140ddd0b0 {
@@ -1175,10 +1176,6 @@ namespace f4m_140dddfc0 {
 class NiNode;
 class CollisionTraversalState;
 
-class CFilter {
-public:
-    uint32_t value;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -1302,8 +1299,8 @@ uint32_t SetSceneCollisionFilterBit14(NiAVObject* object, CollisionTraversalStat
         if (collision) {
             if (collision->GetBody()) {
                 CFilter filterInfo = collision->GetCollisionFilterInfo();
-                filterInfo.value |= (1u << 14);
-                collision->SetFilterInfo(filterInfo.value);
+                filterInfo.uiFilter |= (1u << 14);
+                collision->SetFilterInfo(filterInfo.uiFilter);
             }
         }
 

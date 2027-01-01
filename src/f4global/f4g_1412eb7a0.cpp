@@ -7,6 +7,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -16,10 +17,6 @@ extern bool FUN_1403f7930(const TESObjectREFR *self);
 // The direct ForEachAlias call passes the alias visitor as the second argument.
 extern void FUN_1403f7960(TESObjectREFR *self, IAliasFunctor *apFunctor);
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 size, unsigned __int64 alignment);
-};
 extern char DAT_142d8ecb8[];
 
 namespace BSScript {

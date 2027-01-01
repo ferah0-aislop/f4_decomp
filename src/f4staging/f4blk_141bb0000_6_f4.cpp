@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141bb6120
 namespace f4m_141bb6120 {
@@ -233,10 +234,6 @@ NiObject* BSTriShape::CreateObject()
 
 // @f4 0x141bb6900
 namespace f4m_141bb6900 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -413,7 +414,6 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
 
 // @f4 0x140e74780
 namespace f4m_140e74780 {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
 
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;

@@ -16,6 +16,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormData.h"
 #include "BGSLoadFormBuffer.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c5f0a0
 namespace f4m_140c5f0a0 {
@@ -218,8 +219,7 @@ class BSSimpleList;
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {
     // src: PC_PDB_2019 MagicSystem::CastingSource
-    enum CastingSource {
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // A magic effect active on a target.  src: PC_PDB_2019 ActiveEffect

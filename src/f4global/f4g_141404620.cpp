@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BGSKeyword.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -43,7 +44,7 @@ template <class TInstanceObject> class BGSObjectInstanceT;
 class BGSBodyPart;
 class BGSBodyPartData;
 class HitData;
-enum STAGGER_MAGNITUDE;
+
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names are ours; bytes no
@@ -623,19 +624,6 @@ public:
 
 } // namespace BSScript
 
-
-// src: PDB 1.10.155 (enumeration STAGGER_MAGNITUDE, its enumerators)
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0,
-    STAGGER_SMALL = 1,
-    STAGGER_MEDIUM = 2,
-    STAGGER_LARGE = 3,
-    STAGGER_EXTRA_LARGE = 4,
-    STAGGER_MAGNITUDE_COUNT = 5,
-    STAGGER_MAGNITUDE_MIN = 0,
-    STAGGER_MAGNITUDE_MAX = 4
-};
 
 // src: PDB 1.10.155 (class, the two members used, the size, 0x478; the other members are gaps named by their offset)
 class ActorValue : public BSTSingletonImplicit<ActorValue>

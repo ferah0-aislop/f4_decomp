@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "BGSObjectInstance.h"
 #include "NiRTTI.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x1401bd020
 namespace f4m_1401bd020 {
@@ -938,7 +939,7 @@ static __forceinline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apR
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
 }
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LIMB_NONE = -1 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &arActor, NiAVObject &ar3D,

@@ -6,16 +6,10 @@
 #include "BSExtraData.h"
 #include "BSTArray_inst.h"
 #include "NiNode.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400c7a00
 namespace f4m_1400c7a00 {
-// The memory-context guard: entering saves the thread's current context and
-// installs the given one, leaving restores the saved one.
-// src: PDB 1.10.155 (the enumerator)
-enum MEM_CONTEXT
-{
-	MC_GAME_EXTRADATA = 0x5e
-};
 
 // src: PDB 1.10.155 (the member and the four methods)
 class AutoMemContext

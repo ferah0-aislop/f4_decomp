@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140ae0000_7_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <new>
+#include "MEM_CONTEXT.h"
+#include "NiColorA.h"
 
 // @f4 0x140ae7120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,12 +18,6 @@ namespace f4m_140ae7120 {
 // src: PC_PDB_2019 0x140ae7120 (function name and the parameters arColorFXInfosA and arBackgroundFXInfosA)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names and the layouts of
 // the stand-in types; template parameter names (T, TAllocator, ByteAlignment) are ours)
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code
@@ -56,20 +53,6 @@ public:
     T m_bottom;
 };
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiColorA
-{
-public:
-    NiColorA(const NiColorA&, float);
-    NiColorA(const class NiColor&, float);
-    NiColorA(const class NiColor&);
-    NiColorA(float fR, float fG, float fB, float fA);
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155 (members, the size, 0x38)
 struct UIShaderColors

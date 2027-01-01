@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -29,14 +30,6 @@ int BSsprintf(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...)
 
 extern const char DAT_14307e610[];
 extern const char DAT_14307e670[];
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12,
-    MC_VM_OBJECT = 0x14,
-    MC_VM_TYPES = 0x15
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext

@@ -23,6 +23,8 @@
 #include <intrin.h>
 #include <atomic>
 #include "hkPlanarPrelude.h"
+#include "STAGGER_MAGNITUDE.h"
+#include "CFilter.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -115,19 +117,6 @@ enum KNOCK_STATE_ENUM
 enum COL_LAYER
 {
     L_BIPED = 8
-};
-
-// src: PDB 1.10.155 (enumerators STAGGER_NONE to STAGGER_MAGNITUDE_MAX)
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0,
-    STAGGER_SMALL = 1,
-    STAGGER_MEDIUM = 2,
-    STAGGER_LARGE = 3,
-    STAGGER_EXTRA_LARGE = 4,
-    STAGGER_MAGNITUDE_COUNT = 5,
-    STAGGER_MAGNITUDE_MIN = 0,
-    STAGGER_MAGNITUDE_MAX = 4
 };
 
 // src: PDB 1.10.155 (enumerator DO_ACTION_STAGGER_START)
@@ -576,14 +565,6 @@ public:
     unsigned int unknown00C;
 };
 
-// src: PDB 1.10.155 (member uiFilter, GetGroup)
-class CFilter
-{
-public:
-    unsigned int GetGroup() const { return (uiFilter >> 16) & 0xffff; }
-
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (base, members, QNoKnockedDowns; the size, 0x6D8); the race data by its members
 struct RACE_DATA

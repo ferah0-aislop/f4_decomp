@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <algorithm>
+#include "DirectX_CONV_FLAGS.h"
 
 // @f4 0x141d3a100
 namespace f4m_141d3a100 {
@@ -342,21 +343,19 @@ private:
     uint8_t* _memory;
 };
 
-enum CONV_FLAGS
-{
-    CONV_FLAGS_EXPAND = 0x1,
-    CONV_FLAGS_NOALPHA = 0x2,
-    CONV_FLAGS_SWIZZLE = 0x4,
-    CONV_FLAGS_PAL8 = 0x8,
-    CONV_FLAGS_888 = 0x10,
-    CONV_FLAGS_565 = 0x20,
-    CONV_FLAGS_5551 = 0x40,
-    CONV_FLAGS_4444 = 0x80,
-    CONV_FLAGS_44 = 0x100,
-    CONV_FLAGS_332 = 0x200,
-    CONV_FLAGS_8332 = 0x400,
-    CONV_FLAGS_A8P8 = 0x800
-};
+using ::DirectX::CONV_FLAGS;
+using ::DirectX::CONV_FLAGS_EXPAND;
+using ::DirectX::CONV_FLAGS_NOALPHA;
+using ::DirectX::CONV_FLAGS_SWIZZLE;
+using ::DirectX::CONV_FLAGS_PAL8;
+using ::DirectX::CONV_FLAGS_888;
+using ::DirectX::CONV_FLAGS_565;
+using ::DirectX::CONV_FLAGS_5551;
+using ::DirectX::CONV_FLAGS_4444;
+using ::DirectX::CONV_FLAGS_44;
+using ::DirectX::CONV_FLAGS_332;
+using ::DirectX::CONV_FLAGS_8332;
+using ::DirectX::CONV_FLAGS_A8P8;
 
 enum
 {

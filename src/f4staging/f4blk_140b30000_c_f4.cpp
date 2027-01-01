@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "CFilter.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -683,11 +684,6 @@ extern bool FUN_140eacf30(PlayerCharacter *self);
 extern bool FUN_14040c750(Actor *self, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount,
                           bool abDefaultProcessingOnly, bool abFromScript, bool abLooping);
 
-class CFilter {
-public:
-    unsigned uiFilter;
-    CFilter() {}
-};
 class bhkCharacterController;
 struct bhkCharacterControllerVirtuals {
     void *slots0[48];

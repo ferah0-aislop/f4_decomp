@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x1403a4560
 namespace f4m_1403a4560 {
@@ -41,15 +42,6 @@ void FUN_1403a4560(TerrainObj* self, int32_t y, int32_t x, Color4* out) {
 
 // @f4 0x1403a4620
 namespace f4m_1403a4620 {
-// src: PC_PDB_2019 (NiColorA)
-class NiColorA
-{
-public:
-    float r;    // 00
-    float g;    // 04
-    float b;    // 08
-    float a;    // 0c
-};
 
 // src: PC_PDB_2019 (TESObjectLAND, reduced)
 class TESObjectLAND

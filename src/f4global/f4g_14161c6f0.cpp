@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 // hkbGeneratorOutput::Tracks (Havok 2014.1 hkbGeneratorOutput.h): a master header, then one 0x10-byte header per track.
 struct hkbGeneratorOutput::Tracks
@@ -99,11 +100,6 @@ struct bhkWorld
     hkbPhysicsInterface* spBehaviorInterface;  // 0x30
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 // `anonymous namespace'::BShkbAutoScrapTracks: generator tracks from the working memory or the thread's scrap heap
 struct BShkbAutoScrapTracks;

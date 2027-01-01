@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -11,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x141196db0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -310,12 +312,6 @@ public:
 	T Flags;
 };
 
-class CombatPathingGoalPolicy
-{
-public:
-	CombatPathingGoalPolicy() : pRequest(0) {}
-	void* pRequest;
-};
 
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
 {

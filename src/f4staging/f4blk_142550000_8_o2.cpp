@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <math.h>
 #include <float.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x142558010
 namespace f4m_142558010 {
@@ -456,11 +457,6 @@ struct Sphere
     float fRadius;
 };
 
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {

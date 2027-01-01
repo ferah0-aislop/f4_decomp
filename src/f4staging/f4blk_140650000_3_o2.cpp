@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESObjectCELL.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 
 // @f4 0x140653280
@@ -293,16 +295,6 @@ int32_t FUN_140653760(Owner* self, uint32_t value)
 
 // @f4 0x1406537e0
 namespace f4m_1406537e0 {
-struct NiColor {
-    float red, green, blue;
-    NiColor& operator=(const NiColor& color)
-    {
-        red = color.red;
-        green = color.green;
-        blue = color.blue;
-        return *this;
-    }
-};
 
 class BGSLightingTemplate;
 class TESObjectCELL;
@@ -391,22 +383,7 @@ class Moon;
 class Precipitation;
 class TESImageSpace;
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 class TES

@@ -1,31 +1,21 @@
 // src/f4staging/f4blk_140810000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140817500
 namespace f4m_140817500 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>
 struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
-    void Deallocate(void* block) { heap->Deallocate(block); }
+    void Deallocate(void* block) { pScrapHeap->Deallocate(block); }
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)

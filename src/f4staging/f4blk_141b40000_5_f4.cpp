@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141b40000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141b45af0
 namespace f4m_141b45af0 {
@@ -36,14 +38,6 @@ struct BSTTuple
     TSecond Second;
 };
 
-// src: PDB 1.10.155 (class BSTObjectArenaScrapAllocBase, the member pScrapHeap, the size, 0x8)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, base BSTObjectArenaScrapAllocBase)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b00000_5_f6.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "OAPIPELINE_EAudioFormat.h"
 
 
 // @f4 0x141b05910
@@ -11,7 +12,7 @@ namespace f4m_141b05910 {
 // src: PC_PDB_2019 0x141b05910
 namespace OAPIPELINE {
 // src: PC_PDB_2019 OAPIPELINE::EAudioFormat (values unknown; only the field size is used)
-enum EAudioFormat { };
+using ::OAPIPELINE::EAudioFormat;
 // src: PC_PDB_2019 OAPIPELINE::SMatrixMixParameters layout: size 68, uSrcSampleCount at offset 36 (4-byte packing)
 #pragma pack(push, 4)
 // src: PC_PDB_2019 OAPIPELINE::SMatrixMixParameters
@@ -146,7 +147,7 @@ namespace f4m_141b05f90 {
 // Matrix coefficients are grouped by output speaker.
 namespace OAPIPELINE {
 // src: PC_PDB_2019 OAPIPELINE::EAudioFormat (values unknown; only the field size is used)
-enum EAudioFormat { };
+using ::OAPIPELINE::EAudioFormat;
 // src: PC_PDB_2019 OAPIPELINE::SMatrixMixParameters layout: size 68, uSrcSampleCount at offset 36 (4-byte packing)
 #pragma pack(push, 4)
 // src: PC_PDB_2019 OAPIPELINE::SMatrixMixParameters

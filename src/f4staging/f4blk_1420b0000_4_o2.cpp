@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 
 // @f4 0x1420b4000
@@ -832,42 +833,12 @@ namespace AS3
 {
 
 // The built-in trait kinds an AS3 object instance can have.
-enum BuiltinTraitsType
-{
-    // VM types.
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    // Display object types.
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_SimpleButton,
-    Traits_DisplayObject_End
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
+using ::Scaleform::GFx::AS3::Traits_Boolean;
+using ::Scaleform::GFx::AS3::Traits_SInt;
+using ::Scaleform::GFx::AS3::Traits_UInt;
+using ::Scaleform::GFx::AS3::Traits_Number;
+using ::Scaleform::GFx::AS3::Traits_String;
 
 // src: PC_PDB_2019 0x1420b4510
 bool IsNulableType(BuiltinTraitsType tt)
@@ -1783,7 +1754,7 @@ class Slots {
     ArrayLH<Pair, 332, ArrayDefaultPolicy> entries;
     NameIndexTable* nameIndex;
 };
-enum BuiltinTraitsType { traitsFunction = 9 };
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 class Traits : public GASRefCountBase, public Slots {
     AbsoluteIndex firstOwnSlot;
     AbsoluteIndex nextValueSlot;
@@ -2059,14 +2030,12 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-enum BuiltinTraitsType { // src: PDB 1.10.155
-    Traits_Unknown = 0,
-    Traits_Boolean = 1,
-    Traits_SInt = 2,
-    Traits_UInt = 3,
-    Traits_Number = 4,
-    Traits_String = 5
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
+using ::Scaleform::GFx::AS3::Traits_Boolean;
+using ::Scaleform::GFx::AS3::Traits_SInt;
+using ::Scaleform::GFx::AS3::Traits_UInt;
+using ::Scaleform::GFx::AS3::Traits_Number;
+using ::Scaleform::GFx::AS3::Traits_String;
 
 class Traits;
 class Class;

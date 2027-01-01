@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b29a90
 namespace f4m_141b29a90 {
@@ -147,12 +148,6 @@ bool ItemTable::FUN_141b29b90(const BSFixedString& name, int32_t group, int32_t 
 
 // @f4 0x141b29c30
 namespace f4m_141b29c30 {
-enum INPUT_DEVICE {
-    kInputDevice_Keyboard = 0,
-    kInputDevice_Mouse = 1,
-    kInputDevice_Gamepad = 2,
-    kInputDevice_Total = 4
-};
 
 class ControlMap {
 public:

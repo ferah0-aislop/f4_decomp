@@ -8,16 +8,13 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <math.h>
+#include "NiColorA.h"
 
 // @f4 0x14288f6f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_14288f6f0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class NiColorA {
-  public:
-    float r, g, b, a;
-};
 class NiObjectNET : public NiRefObject {};
 class BSTriShape : public NiObjectNET {};
 class ImageSpaceEffectParam {};

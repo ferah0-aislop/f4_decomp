@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "TESForm.h"
@@ -8,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "NiColorA.h"
 
 // @f4 0x14125d2b0
 namespace f4m_14125d2b0 {
@@ -16,17 +18,6 @@ namespace f4m_14125d2b0 {
 
 class NiAVObject;
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-
-    float r;   // 0x0
-    float g;   // 0x4
-    float b;   // 0x8
-    float a;   // 0xc
-};
 
 // TESObjectREFR with the vtable slots this function calls (the shared header does not model them).
 class TESObjectREFR : public TESForm, public BSHandleRefObject

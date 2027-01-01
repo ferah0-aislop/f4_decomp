@@ -6,6 +6,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSNAVMESHVERTEX_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
@@ -15,6 +16,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424dc540
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -86,10 +88,6 @@ class __declspec(align(16)) NiPoint3ASSE : public NiPoint3A {
     float SqrLength() const { return SqrLengthSimd().m128_f32[0]; }
 };
 
-struct BSNavmeshVertex {
-    BSNavmeshVertex(const NiPoint3& arLocation) : location(arLocation) {}
-    NiPoint3 location;
-};
 
 struct BSNavmeshTriangle {
     bool IsDeleted() const { return ((triangleFlags >> 5) & 1) != 0; }
@@ -206,9 +204,9 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
             const BSNavmeshTriangle& triA = arspNavmeshA->Triangles[edgeA.Triangle.usTriangleIndex];
             if (triA.IsDeleted())
                 continue;
-            const NiPoint3& a0 = arspNavmeshA->Vertices[triA.GetVertexIndex(edgeA.iEdgeIndex)].location;
+            const NiPoint3& a0 = arspNavmeshA->Vertices[triA.GetVertexIndex(edgeA.iEdgeIndex)].Location;
             const NiPoint3& a1 =
-                arspNavmeshA->Vertices[triA.GetVertexIndex((edgeA.iEdgeIndex + 1) % 3)].location;
+                arspNavmeshA->Vertices[triA.GetVertexIndex((edgeA.iEdgeIndex + 1) % 3)].Location;
             NiPoint3 dirA = a1 - a0;
             dirA.Unitize();
             for (unsigned int b = 0; b < openEdgesB.QSize(); ++b) {
@@ -216,9 +214,9 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
                 const BSNavmeshTriangle& triB = arspNavmeshB->Triangles[edgeB.Triangle.usTriangleIndex];
                 if (triB.IsDeleted())
                     continue;
-                const NiPoint3& b0 = arspNavmeshB->Vertices[triB.GetVertexIndex(edgeB.iEdgeIndex)].location;
+                const NiPoint3& b0 = arspNavmeshB->Vertices[triB.GetVertexIndex(edgeB.iEdgeIndex)].Location;
                 const NiPoint3& b1 =
-                    arspNavmeshB->Vertices[triB.GetVertexIndex((edgeB.iEdgeIndex + 1) % 3)].location;
+                    arspNavmeshB->Vertices[triB.GetVertexIndex((edgeB.iEdgeIndex + 1) % 3)].Location;
                 NiPoint3 dirB = b1 - b0;
                 dirB.Unitize();
                 if (dirB.Dot(-dirA) < DAT_14302ea60)

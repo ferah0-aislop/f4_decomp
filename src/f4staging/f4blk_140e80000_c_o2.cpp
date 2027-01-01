@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140e8c030
 namespace f4m_140e8c030 {
@@ -398,7 +399,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *(MemoryManager*)DAT_1438cc980;
 }
 
-enum IO_TASK_PRIORITY {};
 class QueuedFile;
 
 namespace AnimationSystemUtils {

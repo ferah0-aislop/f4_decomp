@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 template <class T> class BSScrapArray;
 
@@ -45,10 +47,6 @@ inline void ArrayAdd(BSTArray<T, Allocator>& arArray, const T& arItem)
 		new (&static_cast<T*>(arArray.data)[uiIndex]) T(arItem);
 }
 
-class ScrapHeap {
-public:
-	void Deallocate(void* pMemory);
-};
 
 class BGSSaveLoadFile {
 public:
@@ -341,10 +339,6 @@ struct FormTypeNameEntry {
 	void* pUnknown;
 	const char* pName;
 	void* pSignature;
-};
-
-enum MEM_CONTEXT {
-	MC_SAVE_GAME = 0x58
 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

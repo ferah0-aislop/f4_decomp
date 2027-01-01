@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BGSEquipType.h"
 
 class BGSEquipSlot;
 class CombatController;
@@ -130,11 +131,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> FUN_140dffd80() const;
 };
 
-class BGSEquipType
-{
-public:
-    static BGSEquipSlot* GetEquipSlotForForm(TESForm* apObject, const TBO_InstanceData* apInstanceData);
-};
 
 class CombatController
 {

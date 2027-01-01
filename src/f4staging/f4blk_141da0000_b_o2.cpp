@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141dab2e0
 namespace f4m_141dab2e0 {
@@ -39,13 +40,6 @@ namespace f4m_141dab330 {
 class NiAVObject;
 struct hclInstantiationOutput;
 
-// src: PDB 1.10.155
-// Base of the free-list arena; only its address is passed on here.
-struct BSTObjectArenaScrapAllocBase
-{
-    unsigned int uiTotalSize;            // 0x00
-    unsigned int uiUsedSize;             // 0x04
-};
 
 void FUN_141b13830(BSTObjectArenaScrapAllocBase* apArena);
 

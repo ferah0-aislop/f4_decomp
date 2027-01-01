@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <cstring>
+#include "SCRIPT_ERROR.h"
 
 // @f4 0x1405571c0
 #pragma push_macro("V")
@@ -20,11 +21,6 @@ namespace f4m_1405571c0 {
 enum SCRIPT_OUTPUT
 {
 	SCRIPT_OUTPUT_FLOW_REFERENCE_FUNCTION = 28
-};
-
-enum SCRIPT_ERROR
-{
-	SCRIPT_ERROR_NONE = 0
 };
 
 enum EXPRESSION_ERROR

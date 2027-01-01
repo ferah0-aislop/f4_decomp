@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14013d180
 namespace f4m_14013d180 {
@@ -68,10 +69,6 @@ class NiTMap : public NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value> {};
 namespace Destructible {
     NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int>& QDestructibleObjects();
 }
-
-enum MEM_CONTEXT : int32_t {
-    kMemContextDestructible = 0x56
-};
 
 class AutoMemContext {
 public:

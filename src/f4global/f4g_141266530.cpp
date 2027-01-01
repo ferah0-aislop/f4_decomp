@@ -16,6 +16,9 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "BGSInventoryItem.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
+#include "ContainerObject.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -51,7 +54,6 @@ template <class T, int CharacterCount, class Policy>
 class BSStringT;
 namespace MagicSystem
 {
-    enum CastingSource {};
 }
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -62,7 +64,6 @@ namespace BGSInventoryListEvent
 enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
-enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
 class ActorValueInfo;
 class TESFaction;
@@ -466,14 +467,6 @@ public:
 
 class ContainerItemExtra;
 
-// src: PDB 1.10.155 (members); a private stand-in until include/ has it
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 // src: PDB 1.10.155 (base, the virtual destructor, members, ForEachContainerObject and its parameter); a private stand-in
 // until include/ has it

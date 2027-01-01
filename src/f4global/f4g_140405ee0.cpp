@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <math.h>
+#include "CFilter.h"
 
 class NiNode;
 class NiAVObject;
@@ -56,10 +57,6 @@ class BGSDefaultObjectManager {
 public:
   char forms[0x7c0];
   BGSKeyword *waterKeyword;
-};
-class CFilter {
-public:
-  unsigned filter;
 };
 class bhkNPCollisionObject {
 public:
@@ -272,7 +269,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
       if (keywords->methods->HasKeyword(keywords, keyword, 0))
         FUN_141d7ebe0(pcolObj, 2);
       CFilter bodyFilter = pcolObj->GetCollisionFilterInfo();
-      bodyFilter.filter = (bodyFilter.filter & 0xffffu) | 0x20000u;
+      bodyFilter.uiFilter = (bodyFilter.uiFilter & 0xffffu) | 0x20000u;
       pcolObj->methods->SetCollisionFilterInfo(pcolObj, bodyFilter);
       lock.release();
     }

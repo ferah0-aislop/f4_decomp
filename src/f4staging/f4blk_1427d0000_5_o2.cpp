@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <atomic>
+#include "NiColorA.h"
 
 // @f4 0x1427d5c60
 namespace f4m_1427d5c60 {
@@ -107,9 +108,7 @@ void FUN_1427d5d40(){
 // @f4 0x1427d5ef0
 namespace f4m_1427d5ef0 {
 // Game types used by this constructor (src: PDB 1.10.155).
-struct NiColorA {
-    float r, g, b, a;
-};
+
 
 struct NiPoint2 {
     float x, y;

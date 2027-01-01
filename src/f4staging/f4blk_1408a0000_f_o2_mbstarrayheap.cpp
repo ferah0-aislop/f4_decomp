@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1408af3a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -105,14 +106,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the class, its members at their offsets, the size, 0x10)
-class BSFastNavmeshTriHandle
-{
-public:
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    uint8_t unknown00a[0x6];
-};
 
 // src: PDB 1.10.155 (base, the member at its offset, the size, 0x20)
 class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle

@@ -22,6 +22,8 @@
 #include <DirectXMath.h>
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "TESModel.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -41,10 +43,6 @@ class Actor;
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1
-    };
     enum CAUSE_OF_DEATH
     {
         CAUSE_NONE = -1
@@ -67,22 +65,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTryCaseSensitive, bool abSearchChildren);
 };
 
-// src: PDB 1.10.155 (class TESModel: the model path, GetModel)
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual const char* GetModel();
-
-    BSFixedString cModel;  // 08
-    uint8_t gap010[0x20];
-};
 
 // src: PDB 1.10.155 (class BGSImpactData: bases, the decal texture set at its offset)
 class BGSImpactData : public TESForm, public TESModel

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1424a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -11,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include "BSAutoReadLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1424a8050
 namespace f4m_1424a8050 {
@@ -743,12 +745,6 @@ public:
     unsigned int msgType;                                                           // 0x08
 };
 
-// src: reasoned
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase() throw();            // 0x141b13830
-    void* pScrapHeap;                                  // 0x00
-};
 
 // src: reasoned
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "HandleManager.h"
+#include "TESCondition.h"
 
 // @f4 0x140f59490
 namespace f4m_140f59490 {
@@ -627,9 +628,6 @@ struct PackageEventAction
     class TESIdleForm* uiUnknown00; // meaning unknown
     unsigned int uiUnknown08; // meaning unknown
     BGSTopicSubtypeUnion uiUnknown0C; // meaning unknown
-};
-class TESCondition {
-    class TESConditionItem* uiUnknown00; // meaning unknown
 };
 enum PACKAGE_PROCEDURE_TYPE : int;
 

@@ -13,6 +13,7 @@
 #include "NiBound.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "NiColor.h"
 
 // @f4 0x14285ba90
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -34,13 +35,6 @@ extern BSGraphicsState* DAT_146721b70;
 
 
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 
 

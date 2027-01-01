@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_PlayState.h"
 
 // @f4 0x1420fbe60
 namespace f4m_1420fbe60 {
@@ -601,11 +602,7 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum, the play state of a timeline)
-        enum PlayState
-        {
-            State_Playing = 0,
-            State_Stopped = 1
-        };
+        using ::Scaleform::GFx::PlayState;
 
         // src: PDB 1.10.155 (class, the three-way boolean: one byte)
         class Bool3W

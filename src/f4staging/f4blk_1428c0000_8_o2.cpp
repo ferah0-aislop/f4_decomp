@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <d3d11.h>
 #include <type_traits>
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
 
 // @f4 0x1428c8040
 namespace f4m_1428c8040 {
@@ -181,20 +183,10 @@ namespace f4m_1428c83d0 {
 // src: PDB 1.10.155 (namespace, type, member and enumerator names)
 namespace BSGraphics
 {
-    enum AlphaBlendWriteMode
-    {
-        ALPHA_BLEND_WRITE_MODE_DISABLED = 0,
-        ALPHA_BLEND_WRITE_MODE_RGB = 1,
-        ALPHA_BLEND_WRITE_MODE_RGBA = 2
-    };
+    using ::BSGraphics::AlphaBlendWriteMode;
 
-    enum DepthStencilDepthMode
-    {
-        DEPTH_STENCIL_DEPTH_MODE_DISABLED = 0,
-        DEPTH_STENCIL_DEPTH_MODE_TEST = 1,
-        DEPTH_STENCIL_DEPTH_MODE_WRITE = 2,
-        DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE = 3
-    };
+    using ::BSGraphics::DepthStencilDepthMode;
+    using ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_DISABLED;
 
     struct RendererShadowState
     {

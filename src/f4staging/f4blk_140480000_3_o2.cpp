@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x1404830a0
 namespace f4m_1404830a0 {
@@ -299,14 +300,6 @@ enum COL_LAYER
     L_UNIDENTIFIED = 0
 };
 
-class CFilter
-{
-public:
-    uint32_t GetSystemGroup() const { return filter >> 16; }
-
-private:
-    uint32_t filter;
-};
 
 class bhkNPCollisionObject
 {

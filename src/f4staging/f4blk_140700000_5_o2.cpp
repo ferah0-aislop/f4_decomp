@@ -7,6 +7,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "TESFile.h"
+#include "TESCondition.h"
 
 // @f4 0x140705010
 namespace f4m_140705010 {
@@ -1359,14 +1360,6 @@ enum CHUNK_ID
 };
 
 
-// src: PC_PDB_2019
-class TESCondition
-{
-public:
-    void LoadCompact(TESFile* apFile);
-
-    void* pHead;
-};
 
 // src: symbol map (IProcedure; vtable slots from the code)
 class IProcedure

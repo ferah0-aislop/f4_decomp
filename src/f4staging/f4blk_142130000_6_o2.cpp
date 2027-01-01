@@ -4,6 +4,7 @@
 #include <stdarg.h>
 #include <new>
 #include <intrin.h>
+#include "Scaleform_LogConstants.h"
 
 // @f4 0x142136000
 namespace f4m_142136000 {
@@ -605,8 +606,8 @@ namespace f4m_142136380 {
 namespace Scaleform {
 
 enum LogMessageType { LogMessage_Error = 0x30000 };
-enum LogChannel { LogChannel_General = 0x1000 };
-enum LogConstants { Log_Error = LogChannel_General | LogMessage_Error };
+using ::Scaleform::LogConstants;
+using ::Scaleform::Log_Error;
 
 class LogMessageId {
 public:

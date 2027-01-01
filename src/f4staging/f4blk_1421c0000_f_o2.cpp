@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include <stdint.h>
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x1421cf000
 namespace f4m_1421cf000 {
@@ -1022,7 +1023,9 @@ public:
     y2 += y;
   }
 };
-enum FilterType { Filter_Blur, Filter_Shadow, Filter_Glow, Filter_Bevel };
+using ::Scaleform::Render::FilterType;
+using ::Scaleform::Render::Filter_Shadow;
+using ::Scaleform::Render::Filter_Bevel;
 class RefCountBase {
 public:
   virtual ~RefCountBase();

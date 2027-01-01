@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
@@ -12,6 +13,7 @@
 #include "TESFullName.h"
 #include "BGSLocation.h"
 #include "TESTexture.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140491910
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,13 +22,6 @@ namespace f4m_140491910 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 class TESObjectREFR;
-class BSTObjectArenaScrapAllocBase
-{
-    void* scrapHeap;
-
-  public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {
 };

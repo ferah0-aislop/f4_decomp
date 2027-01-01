@@ -4,21 +4,17 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
+#include "NiColor.h"
+#include "ScrapHeap.h"
 
 struct hkGeometry : hkReferencedObject {
     struct Triangle { int m_a, m_b, m_c, m_material; };
     hkArray<hkVector4f> m_vertices;
     hkArray<Triangle> m_triangles;
 };
-class ScrapHeap {
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMem);
-};
 class BSTriShape;
 class hknpBody;
 enum GeometryType { kStaticGeometry, kDynamicGeometry };
-struct NiColor { float r, g, b; };
 struct NiColorA {
     float r, g, b, a;
     NiColorA& operator=(const NiColor& color) {

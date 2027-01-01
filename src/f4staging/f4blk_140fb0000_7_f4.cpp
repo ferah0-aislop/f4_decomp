@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140fb7f30
 namespace f4m_140fb7f30 {
@@ -136,7 +137,6 @@ public:
     }
 };
 
-class CFilter { public: uint32_t value; };
 struct hknpBodyId { uint32_t value; };
 struct NiPoint3A { float x, y, z, pad; };
 

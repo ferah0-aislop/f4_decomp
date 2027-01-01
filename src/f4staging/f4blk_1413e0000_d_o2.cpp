@@ -4,6 +4,7 @@
 #include <utility>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1413ed0b0
 namespace f4m_1413ed0b0 {
@@ -1499,12 +1500,6 @@ class TESObjectREFR : public TESObjectREFRBases, public IKeywordFormBase
 {
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

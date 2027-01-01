@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1426e2200
 namespace f4m_1426e2200 {
@@ -676,10 +678,6 @@ MergedBoundScript ObjectBindPolicy::GetSingleBoundInfo(unsigned __int64 auiCObjH
 
 // @f4 0x1426e2870
 namespace f4m_1426e2870 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -695,11 +693,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 namespace BSStringPool
 {

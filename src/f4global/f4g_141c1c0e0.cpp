@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "NiObject.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x141c1c0e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
@@ -30,12 +31,6 @@ inline void* operator new(unsigned __int64 aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_GB_ANIMATION = 0x74
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

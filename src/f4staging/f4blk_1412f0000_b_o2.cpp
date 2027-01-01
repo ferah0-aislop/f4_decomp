@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "StorageError.h"
 
 // @f4 0x1412fb240
 namespace f4m_1412fb240 {
@@ -383,7 +384,6 @@ enum ForEachResult
 };
 }
 
-enum StorageError { Written, NoSpace };
 typedef unsigned __int64 StorageSize;
 struct ScratchMemory {
   char *memory;
@@ -648,7 +648,6 @@ enum ForEachResult
 };
 }
 
-enum StorageError { Written, NoSpace };
 typedef unsigned __int64 StorageSize;
 struct ScratchMemory {
   char *memory;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "hkJobSpuType.h"
 
 // @f4 0x141dd0000
 namespace f4m_141dd0000 {
@@ -410,14 +411,6 @@ enum hkJobType
     HK_JOB_TYPE_ANIMATION_MAPPING,
     HK_JOB_TYPE_BEHAVIOR,
     HK_JOB_TYPE_CLOTH,
-};
-
-// src: Havok 2013 hkJobQueue.h
-enum hkJobSpuType
-{
-    HK_JOB_SPU_TYPE_INVALID,
-    HK_JOB_SPU_TYPE_ENABLED,
-    HK_JOB_SPU_TYPE_DISABLED,
 };
 
 // src: PC_PDB_2019 0x141dd0700

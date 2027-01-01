@@ -7,6 +7,7 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include <intrin.h>
 #include <new>
+#include "RequestAction.h"
 
 // @f4 0x14035c540
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -245,7 +246,6 @@ struct CursorInitializer {
   explicit CursorInitializer(Reader &r) : reader(r) {}
 };
 extern EntryBase *FUN_14035fb50(Cache *, const ID &, const CursorInitializer &);
-enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode FUN_141b6d750(const EntryDBBase *, EntryBase *,
                                RequestAction &, unsigned);
 extern ErrorCode FUN_14036de30(EntryDBBase *, const char *, EntryBase *,

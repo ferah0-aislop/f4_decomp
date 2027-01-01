@@ -8,6 +8,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e12040
 namespace f4m_140e12040 {
@@ -735,7 +736,8 @@ class EnchantmentItem;
 class MagicItem;
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::kRightHand;
 }
 
 

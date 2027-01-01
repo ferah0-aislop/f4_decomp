@@ -5,6 +5,7 @@
 #include <new>
 #include <type_traits>
 #include "ExtraDataList.h"
+#include "MEM_CONTEXT.h"
 
 class TESObjectREFR;
 
@@ -98,11 +99,6 @@ public:
     AttachmentState attachment;
 };
 
-
-// src: PC_PDB_2019 0x1400078e0
-enum MEM_CONTEXT {
-    kAttachRefChildrenContext = 0x5e // src: reasoned from the allocation scope
-};
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 #define activeMemContext DAT_146a8c9c0 // src: reasoned from the thread-local context access

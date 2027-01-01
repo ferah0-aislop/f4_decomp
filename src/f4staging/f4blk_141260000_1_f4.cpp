@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x1412613d0
 namespace f4m_1412613d0 {
@@ -32,14 +33,6 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-
-// src: PC_PDB_2019 (INPUT_DEVICE)
-enum INPUT_DEVICE
-{
-    INPUT_DEVICE_KEYBOARD = 0,
-    INPUT_DEVICE_MOUSE = 1,
-    INPUT_DEVICE_GAMEPAD = 2
-};
 
 // src: PC_PDB_2019 (BSInputDeviceManager)
 class BSInputDeviceManager

@@ -5,6 +5,10 @@
 #include <windows.h>
 #include <new>
 #include <dxgiformat.h>
+#include "DirectX_CP_FLAGS.h"
+#include "DirectX_TEX_DIMENSION.h"
+#include "DirectX_TEX_MISC_FLAG.h"
+#include "WICBitmapDitherType.h"
 
 // @f4 0x141d3e150
 namespace f4m_141d3e150 {
@@ -739,13 +743,6 @@ namespace f4m_141d3ed30 {
 // src: DirectXTex (MIT License, Copyright (c) Microsoft Corporation), _GetWICDither
 // in DirectXTexP.h: maps the dither filter flags to a WIC dither type.
 
-enum WICBitmapDitherType
-{
-    WICBitmapDitherTypeNone           = 0,
-    WICBitmapDitherTypeOrdered4x4     = 1,
-    WICBitmapDitherTypeErrorDiffusion = 8,
-};
-
 WICBitmapDitherType FUN_141d3ed30(uint32_t flags)
 {
     switch (flags & 0xF0000)
@@ -785,14 +782,15 @@ void* ourMemalign(unsigned int auiAlignment, size_t asSize);
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-  TEX_DIMENSION_TEXTURE1D = 2,
-  TEX_DIMENSION_TEXTURE2D = 3,
-  TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
-enum TEX_MISC_FLAG { TEX_MISC_TEXTURECUBE = 0x4 };
-enum CP_FLAGS { CP_FLAGS_NONE = 0x0 };
+using ::DirectX::TEX_MISC_FLAG;
+using ::DirectX::TEX_MISC_TEXTURECUBE;
+using ::DirectX::CP_FLAGS;
+using ::DirectX::CP_FLAGS_NONE;
 
 struct TexMetadata {
   size_t width;

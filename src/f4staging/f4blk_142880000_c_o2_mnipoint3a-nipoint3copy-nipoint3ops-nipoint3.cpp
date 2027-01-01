@@ -9,6 +9,7 @@
 #include "NiPoint3A.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "NiColorA.h"
 
 // @f4 0x14288c020
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -45,9 +46,6 @@ struct NiColor {
     }
 };
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 struct ClipVolume {
     NiPoint3 kMin;

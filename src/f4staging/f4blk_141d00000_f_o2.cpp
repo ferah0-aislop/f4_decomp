@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <atomic>
 #include <d3d11.h>
+#include "BSGraphics_Format.h"
 
 // @f4 0x141d0f050
 namespace f4m_141d0f050 {
@@ -614,7 +615,8 @@ namespace BSGraphics
         unsigned char uiMinLOD, uiDegradeLevel, usDesiredDegradeLevel, usFlags;
     };
 
-    enum Format : int { FORMAT_UNKNOWN = 0 };
+    using ::BSGraphics::Format;
+    using ::BSGraphics::FORMAT_UNKNOWN;
 
     class Renderer
     {

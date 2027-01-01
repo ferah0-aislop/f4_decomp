@@ -1,4 +1,5 @@
 #include "BSSpinLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
@@ -68,9 +69,6 @@ struct SoundNode {
   unsigned count;
 };
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };

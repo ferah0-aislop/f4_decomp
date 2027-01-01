@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "TESTexture.h"
+#include "NiColor.h"
 
 // @f4 0x1406792d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -82,13 +83,6 @@ public:
     unsigned int uiUnknown30; // meaning unknown
 };
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial
 {

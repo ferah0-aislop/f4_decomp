@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "ActorValue.h"
@@ -10,6 +11,7 @@
 #include "PowerUtils_GridConnection.h"
 #include <new>
 #include <memory>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 namespace BSContainer {
     enum ForEachResult { Stop, Continue };
@@ -108,10 +110,6 @@ public:
     ~BSScrapArray() { Clear(); }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    ScrapHeap* heap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned bytes) const;
 };

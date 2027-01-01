@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Setting.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14112a010
 namespace f4m_14112a010 {
@@ -20,10 +21,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
 };
@@ -180,7 +177,7 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPathingS
     SearchNode* result = Search::AddNode(key, arNode, totalCost, arNode.Location.Distance(goalPosition));
     if (result) {
         result->pParentAStarNode = apParentNode;
-        result->ParentLink.pNavmesh = arLink.pNavmesh;
+        result->ParentLink.pNavMesh = arLink.pNavMesh;
         result->ParentLink.usTriangle = arLink.usTriangle;
         result->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }
@@ -364,10 +361,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    void* pNavmesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
 };
@@ -514,7 +507,7 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSear
     SearchNode* result = Search::AddNode(key, arNode, totalCost, arNode.Location.Distance(goalPosition));
     if (result) {
         result->pParentAStarNode = apParentNode;
-        result->ParentLink.pNavmesh = arLink.pNavmesh;
+        result->ParentLink.pNavMesh = arLink.pNavMesh;
         result->ParentLink.usTriangle = arLink.usTriangle;
         result->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }

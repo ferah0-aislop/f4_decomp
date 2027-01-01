@@ -1,6 +1,12 @@
 // src/f4staging/f4blk_142320000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DisplayPass.h"
+#include "Scaleform_Render_FillMergeFlags.h"
+#include "Scaleform_Render_HALNotifyType.h"
+#include "Scaleform_Render_SampleMode.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 
 // @f4 0x14232f4d0
@@ -23,35 +29,12 @@ class AtomicValueBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_Renderer;
+using ::Scaleform::StatGroup_GFxMovieData;
+using ::Scaleform::Stat_Image_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -334,14 +317,8 @@ enum WrapMode
     Wrap_Mask    = 0x01,
     Wrap_Count   = 2
 };
-enum SampleMode
-{
-    Sample_Point = 0x00,
-    Sample_Linear= 0x02,
-    Sample_Mask  = 0x02,
-    Sample_Count = 2,
-    Sample_Shift = 1
-};
+using ::Scaleform::Render::SampleMode;
+using ::Scaleform::Render::Sample_Point;
 struct ImageFillMode
 {
     UByte Fill;
@@ -508,13 +485,8 @@ public:
     unsigned        GetLayer()        const { return Layer; }
     unsigned        GetMeshGenFlags() const { return MGFlags; }
 };
-enum FillMergeFlags
-{
-    FillMerge_None   = 0x00,
-    FillMerge_EAlpha = 0x01,
-    FillMerge_Weight = 0x02,
-    FillMerge_EAlpha_Weight = FillMerge_EAlpha|FillMerge_Weight
-};
+using ::Scaleform::Render::FillMergeFlags;
+using ::Scaleform::Render::FillMerge_Weight;
 enum PrimitiveFillType
 {
     PrimFill_None,
@@ -674,23 +646,11 @@ class RenderEvent
 };
 }}
 namespace Scaleform { namespace Render {
-enum DisplayPass
-{
-    Display_Prepass =   0x0001,
-    Display_Final   =   0x0002,
-    Display_All     =   0x0003
-};
+using ::Scaleform::Render::DisplayPass;
 }}
 namespace Scaleform { namespace Render {
 typedef Matrix2F Matrix;
-enum HALNotifyType
-{
-    HAL_Initialize,
-    HAL_Shutdown,
-    HAL_PrepareForReset,
-    HAL_RestoreAfterReset,
-    HAL_FinalPassBegin,
-};
+using ::Scaleform::Render::HALNotifyType;
 class HALNotify : public ListNode<HALNotify>
 {
 public:

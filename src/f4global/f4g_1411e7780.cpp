@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
@@ -11,6 +12,7 @@
 #include "Setting.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <new>
+#include "BSFastNavmeshTriHandle.h"
 
 class BSNavmeshInfo;
 class BSNavmesh;
@@ -59,12 +61,6 @@ public:
     }
 };
 
-struct BSFastNavmeshTriHandle {
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aOther)
-        : pUnknown00(aOther.pUnknown00), uiUnknown08(aOther.uiUnknown08) {}
-    BSNavmesh* pUnknown00;  // meaning unknown
-    uint16_t uiUnknown08;  // meaning unknown
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;

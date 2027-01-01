@@ -2428,12 +2428,6 @@ private:
     bool Owner;
 };
 
-// src: PDB 1.10.155 (enumeration)
-enum PickType
-{
-    PickValue
-};
-
 // src: PDB 1.10.155 (class template, member pV, the constructor from a pointer, GetPtr)
 template <class Pointee>
 class Pickable

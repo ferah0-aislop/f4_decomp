@@ -1,10 +1,6 @@
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment) throw();
-    void Deallocate(void *apMem) throw();
-};
 
 // Game unit BGSSaveLoadStructs.obj builds without /EHsc (pdb.json unit_flags); throw() suppresses pack /EHsc unwind frame.
 template <unsigned SIZE> class ScrapBuffer {

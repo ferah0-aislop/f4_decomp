@@ -12,6 +12,11 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "TESDescription.h"
+#include "BGSBipedObjectForm.h"
+#include "BGSEquipType.h"
+#include "ContainerObject.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -572,16 +577,7 @@ public:
     uint64_t uiUnknown08;  // meaning unknown
 };
 
-class TESEnchantableForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent {
 public:
@@ -625,15 +621,7 @@ public:
     uint64_t uiUnknown100;  // meaning unknown
 };
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSBlockBashData : public BaseFormComponent {
 public:
@@ -728,11 +716,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-class ContainerObject {
-public:
-    uint32_t uiCount;
-    TESBoundObject* pObject;
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -775,7 +758,7 @@ struct ContainerTextureDegradeVisitor {
         if (apEntry) {
             uint32_t uiCount = apEntry->uiCount;
             BGSInventoryItem& current = item;
-            current.pObject = apEntry->pObject;
+            current.pObject = apEntry->pObj;
             if (current.spStackData.pPtr)
                 current.spStackData.pPtr->uiCount = uiCount < 1 ? 1 : uiCount;
             TESBoundObject* pObject = item.pObject;
@@ -1228,16 +1211,7 @@ public:
     uint64_t uiUnknown08;  // meaning unknown
 };
 
-class TESEnchantableForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSPickupPutdownSounds : public BaseFormComponent {
 public:
@@ -1281,15 +1255,7 @@ public:
     uint64_t uiUnknown100;  // meaning unknown
 };
 
-class BGSEquipType : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
-class BGSBipedObjectForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class BGSBlockBashData : public BaseFormComponent {
 public:
@@ -1384,11 +1350,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-class ContainerObject {
-public:
-    uint32_t uiCount;
-    TESBoundObject* pObject;
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -1430,7 +1391,7 @@ struct ContainerItemVisitor {
         if (apEntry) {
             uint32_t uiCount = apEntry->uiCount;
             BGSInventoryItem& current = item;
-            current.pObject = apEntry->pObject;
+            current.pObject = apEntry->pObj;
             if (current.spStackData.pPtr)
                 current.spStackData.pPtr->uiCount = uiCount < 1 ? 1 : uiCount;
             TESBoundObject* pObject = item.pObject;
@@ -1531,7 +1492,6 @@ public:class Stack:public BSIntrusiveRefCounted {
  };
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
 };
-class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
 class TESContainer:public BaseFormComponent {
 public:ContainerObject** pContainerObjectsA;unsigned int uiNumContainerObjects;
  template<class F>BSContainer::ForEachResult ForEachContainerObject(const F&);
@@ -1561,7 +1521,7 @@ struct ContainerArmorStackVisitor {
   if(entry) {
    unsigned int count=entry->uiCount;
    BGSInventoryItem& current=item;
-   current.pObject=entry->pObject;
+   current.pObject=entry->pObj;
    if(current.spStackData.pPtr)current.spStackData.pPtr->uiCount=count<1?1:count;
    result=functor(item);
   }

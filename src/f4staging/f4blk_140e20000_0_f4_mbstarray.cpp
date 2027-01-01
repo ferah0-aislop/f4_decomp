@@ -14,6 +14,7 @@
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e20060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -160,7 +161,7 @@ public:
     const BGSEquipSlot* pEquipSlot;
 };
 
-namespace MagicSystem { enum CastingSource { kLeftHand, kRightHand, kOther, kInstant }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 class Actor;
 class AIProcess

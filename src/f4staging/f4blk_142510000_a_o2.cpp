@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14251a1c0
 namespace f4m_14251a1c0 {
@@ -80,15 +81,11 @@ struct NiPoint3Value {
     float x, y, z;
 };
 
-struct BSFastNavmeshTriHandle {
-    const void *mesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int edge;
     bool operator==(const BSFastNavmeshEdgeHandle &rhs) const {
-        return mesh == rhs.mesh && triangle == rhs.triangle && edge == rhs.edge;
+        return pNavMesh == rhs.pNavMesh && usTriangle == rhs.usTriangle && edge == rhs.edge;
     }
 };
 
@@ -185,10 +182,6 @@ bool FUN_14251adb0(BSNavmeshSearch* object, const char* entry)
 namespace f4m_14251ade0 {
 class BSNavmesh;
 class ScrapHeap;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* mesh;
-    unsigned short triangle;
-};
 // BSTArrayBase::SetAllocSize is not yet declared by the shared header.
 extern "C" bool FUN_141b10f40(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, unsigned, unsigned, unsigned);
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {

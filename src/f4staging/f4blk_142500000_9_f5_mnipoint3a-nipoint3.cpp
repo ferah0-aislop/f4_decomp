@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
@@ -9,6 +10,7 @@
 #include "NiPoint3A.h"
 #include "IMovementState.h"
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142509c80
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -53,10 +55,6 @@ extern float FUN_1424cbc30(const IMovementState *, float);
 class BSPathingFaceTarget {
   public:
     bool HasFaceTarget() const;
-};
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void *heap;
 };
 struct SphereArena;
 extern void FUN_1424f1060(SphereArena *);

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include <emmintrin.h>
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141ca8080
 namespace f4m_141ca8080 {
@@ -910,10 +911,6 @@ class IOTask;
 // InterlockedCompareExchange requires volatile long*; the state field itself is plain BS_TASK_STATE.
 typedef volatile long VolatileLong;
 
-enum IO_TASK_PRIORITY
-{
-};
-
 enum BS_TASK_STATE
 {
     BS_TASK_STATE_PENDING = 0,
@@ -1219,11 +1216,6 @@ bool BSQueuedResourceCollectionBase::RunRequeueOrForce()
 
 // @f4 0x141ca8c60
 namespace f4m_141ca8c60 {
-// src: PC_PDB_2019 (IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0
-};
 
 // src: PC_PDB_2019 (QueuedFile, reduced to the slots and fields used here)
 class QueuedFile

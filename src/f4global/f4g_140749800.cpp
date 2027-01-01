@@ -3,14 +3,11 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include "TESFile.h"
+#include "BGSMod_Template_Items.h"
 
 
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-  void Load(TESFile *);
-};
 } // namespace Template
 } // namespace BGSMod
 

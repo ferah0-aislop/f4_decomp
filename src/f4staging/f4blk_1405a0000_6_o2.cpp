@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "TESFullName.h"
 #include "TESFaction.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x1405a6080
 namespace f4m_1405a6080 {
@@ -402,15 +403,6 @@ enum FormType
     FORM_TYPE_FACTION = 0x0E
 };
 
-
-// src: PC_PDB_2019 (FIGHT_REACTION)
-enum FIGHT_REACTION
-{
-    FIGHT_REACTION_NEUTRAL = 0,
-    FIGHT_REACTION_ENEMY = 1,
-    FIGHT_REACTION_ALLY = 2,
-    FIGHT_REACTION_FRIEND = 3
-};
 
 // src: PC_PDB_2019 (GROUP_REACTION)
 struct GROUP_REACTION

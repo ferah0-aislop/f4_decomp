@@ -9,6 +9,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
+#include "CFilter.h"
 
 // @f4 0x14027bd40
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -38,10 +39,6 @@ public:
     bhkWorld* GetWorld() const { return static_cast<bhkWorld*>(m_userData); }
 };
 
-class CFilter {
-public:
-    unsigned int uiFilter;
-};
 
 struct hknpRayCastQueryResult {
     hkVector4 m_position;

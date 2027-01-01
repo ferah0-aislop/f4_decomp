@@ -8,6 +8,14 @@
 #include "NiAVObject.h"
 #include "NiBound.h"
 #include "NiNode.h"
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_DepthStencilDepthMode.h"
+#include "BSGraphics_DepthStencilExtraMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
+#include "BSGraphics_RasterStateDepthBiasMode.h"
+#include "BSGraphics_RasterStateFillMode.h"
+#include "NiColor.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -39,13 +47,6 @@ namespace CullingJob
 }
 
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 
 
@@ -425,52 +426,34 @@ namespace BSGraphics
         CLEAR_DEPTH_STENCIL_TARGET_ALL = 3
     };
 
-    enum DepthStencilDepthMode
-    {
-        DEPTH_STENCIL_DEPTH_MODE_DISABLED = 0,
-        DEPTH_STENCIL_DEPTH_MODE_TEST = 1,
-        DEPTH_STENCIL_DEPTH_MODE_WRITE = 2,
-        DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE = 3,
-        DEPTH_STENCIL_DEPTH_MODE_TESTEQUAL = 4,
-        DEPTH_STENCIL_DEPTH_MODE_TESTGREATEREQUAL = 5
-    };
+    using ::BSGraphics::DepthStencilDepthMode;
+    using ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TEST_WRITE;
+    using ::BSGraphics::DEPTH_STENCIL_DEPTH_MODE_TESTGREATEREQUAL;
 
-    enum DepthStencilExtraMode
-    {
-        DEPTH_STENCIL_EX_DISABLED = 0,
-        DEPTH_STENCIL_EX_DFLIGHT_STEP0 = 1,
-        DEPTH_STENCIL_EX_DFLIGHT_STEP1 = 2
-    };
+    using ::BSGraphics::DepthStencilExtraMode;
+    using ::BSGraphics::DEPTH_STENCIL_EX_DISABLED;
+    using ::BSGraphics::DEPTH_STENCIL_EX_DFLIGHT_STEP0;
+    using ::BSGraphics::DEPTH_STENCIL_EX_DFLIGHT_STEP1;
 
-    enum RasterStateFillMode
-    {
-        RASTER_STATE_FILL_MODE_SOLID = 0
-    };
+    using ::BSGraphics::RasterStateFillMode;
+    using ::BSGraphics::RASTER_STATE_FILL_MODE_SOLID;
 
-    enum RasterStateCullMode
-    {
-        RASTER_STATE_CULL_MODE_NONE = 0,
-        RASTER_STATE_CULL_MODE_BACK = 1,
-        RASTER_STATE_CULL_MODE_FRONT = 2
-    };
+    using ::BSGraphics::RasterStateCullMode;
+    using ::BSGraphics::RASTER_STATE_CULL_MODE_NONE;
+    using ::BSGraphics::RASTER_STATE_CULL_MODE_BACK;
+    using ::BSGraphics::RASTER_STATE_CULL_MODE_FRONT;
 
-    enum RasterStateDepthBiasMode
-    {
-        RASTER_STATE_DEPTHBIAS_MODE_NONE = 0
-    };
+    using ::BSGraphics::RasterStateDepthBiasMode;
+    using ::BSGraphics::RASTER_STATE_DEPTHBIAS_MODE_NONE;
 
-    enum AlphaBlendMode
-    {
-        ALPHA_BLEND_MODE_DISABLED = 0,
-        ALPHA_BLEND_MODE_ONE_ONE = 5
-    };
+    using ::BSGraphics::AlphaBlendMode;
+    using ::BSGraphics::ALPHA_BLEND_MODE_DISABLED;
+    using ::BSGraphics::ALPHA_BLEND_MODE_ONE_ONE;
 
-    enum AlphaBlendWriteMode
-    {
-        ALPHA_BLEND_WRITE_MODE_DISABLED = 0,
-        ALPHA_BLEND_WRITE_MODE_RGB = 1,
-        ALPHA_BLEND_WRITE_MODE_RGBA = 2
-    };
+    using ::BSGraphics::AlphaBlendWriteMode;
+    using ::BSGraphics::ALPHA_BLEND_WRITE_MODE_DISABLED;
+    using ::BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB;
+    using ::BSGraphics::ALPHA_BLEND_WRITE_MODE_RGBA;
 
     struct RendererShadowState
     {

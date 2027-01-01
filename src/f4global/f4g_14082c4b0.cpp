@@ -9,6 +9,7 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "Setting.h"
+#include "CFilter.h"
 
 extern const float DAT_145a58970; // fBS2HkScaleSC
 extern SettingT<INISettingCollection> fCameraCollisionRigCastLength;
@@ -148,10 +149,6 @@ namespace bhkCollisionQuery
     bhkCollisionQueryResultHandle RequestQuery(const bhkCollisionQueryRequest& request);
 }
 
-struct CFilter
-{
-    unsigned int uiFilter;
-};
 
 namespace BSSpring
 {

@@ -9,6 +9,9 @@
 #include "Actor.h"
 #include "NiTransform.h"
 #include "TESObjectCELL.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "CFilter.h"
+#include "TESModel.h"
 
 // The primary table calls Get3D at slot 140, beyond the declared form virtuals.
 struct ReferenceDispatch {
@@ -27,11 +30,6 @@ public:
   bool bReturnToLastKnownGoodPosition : 1;
   bool bBeingChased : 1;
   bool bIs3rdPersonModelShown : 1;
-};
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-  char modelData[0x28];
 };
 class BGSExplosion;
 class BGSImpactData : public TESForm, public TESModel {
@@ -64,12 +62,7 @@ struct SpawnExplosionData {
         pSpawnRef(0), pSpell(0), pEffect(0), pCaster(0), fScale(1.0f) {}
 };
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LeftFoot = 23, RightFoot = 24 };
 }
-class CFilter {
-public:
-  unsigned layer;
-};
 class bhkPickData {
 public:
   char queryAndHitPosition[0x70];

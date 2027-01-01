@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdarg.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a0f000
 namespace f4m_141a0f000 {
@@ -830,7 +831,8 @@ namespace f4m_141a0f9f0 {
 namespace hkbInternal
 {
     struct lua_State;
-    enum HksError { HKS_ERRRUN = -100 };
+    using ::hkbInternal::HksError;
+    using ::hkbInternal::HKS_ERRRUN;
 
     namespace hks
     {

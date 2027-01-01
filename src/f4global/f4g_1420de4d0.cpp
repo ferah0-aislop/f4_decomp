@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // src: PC_PDB_2019 0x1420de4d0 (function name, parameter names, the locals prop, args and func)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -240,22 +241,6 @@ namespace Scaleform
             {
                 class Multiname;
 
-                // src: PDB 1.10.155 (enumeration and enumerators)
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
             }
 
             class VSBase;

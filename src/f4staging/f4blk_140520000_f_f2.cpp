@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140520000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "Setting.h"
+#include "NiColor.h"
 
 // @f4 0x14052fac0
 namespace f4m_14052fac0 {
@@ -10,22 +12,6 @@ struct SCRIPT_PARAMETER;
 class ScriptLocals;
 class TESObjectREFR;
 
-class NiColor {
-public:
-  float r;
-  float g;
-  float b;
-
-  NiColor() {}
-  NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
-  NiColor operator*(float fScalar) const {
-    NiColor result = *this;
-    result.r *= fScalar;
-    result.g *= fScalar;
-    result.b *= fScalar;
-    return result;
-  }
-};
 
 class ConsoleLog {
 public:

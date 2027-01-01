@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x141bb59d0
 namespace f4m_141bb59d0 {
@@ -24,27 +26,7 @@ private:
     unsigned char m_kAVObject[0x110];
 };
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
 
-    bool operator==(const NiColor& kColor) const
-    {
-        return r == kColor.r && g == kColor.g && b == kColor.b;
-    }
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 bool FUN_141bb03b0(const NiColorA& kColorA, const NiColorA& kOther);
 
@@ -160,14 +142,6 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155 (members, SetCenter, SetCenterAndRadius, operator== and their parameters)
 class NiBound

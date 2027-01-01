@@ -13,6 +13,9 @@
 #include "ExtraDataList.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // src: PDB 1.10.155 0x1409d0c00 (the target)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, template and parameter names, the captured
@@ -72,12 +75,10 @@ template <int iSize> class BSStaticStringT;
 template <class T, unsigned int uiCount> class BSTSmallArray;
 enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
-enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON {};
 enum RESET_3D_FLAGS {};
 namespace MagicSystem
 {
-    enum CastingSource {};
 }
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -89,19 +90,6 @@ namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
 }
-
-// src: PDB 1.10.155 (enumeration STAGGER_MAGNITUDE)
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0,
-    STAGGER_SMALL = 1,
-    STAGGER_MEDIUM = 2,
-    STAGGER_LARGE = 3,
-    STAGGER_EXTRA_LARGE = 4,
-    STAGGER_MAGNITUDE_COUNT = 5,
-    STAGGER_MAGNITUDE_MIN = 0,
-    STAGGER_MAGNITUDE_MAX = 4
-};
 
 // src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerator the function uses)
 enum DEFAULT_OBJECT

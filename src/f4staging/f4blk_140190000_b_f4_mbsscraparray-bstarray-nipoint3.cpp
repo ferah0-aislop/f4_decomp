@@ -14,6 +14,8 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14019bb20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -56,20 +58,11 @@ public:
 };
 namespace BGSMod { namespace Template {
 struct Item;
-class Items : public BaseFormComponent { BSTArray<Item*, BSTArrayHeapAllocator> ItemA; };
 }}
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class BGSModelMaterialSwap : public TESModel {
     class BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
 };
-class BGSDestructibleObjectForm : public BaseFormComponent { class DestructibleObjectData* pData; };
 class BGSOpenCloseForm { public: virtual ~BGSOpenCloseForm(); };
 class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};

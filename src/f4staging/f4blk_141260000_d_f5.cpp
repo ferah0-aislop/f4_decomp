@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "NiColorA.h"
 
 // @f4 0x14126d730
 namespace f4m_14126d730 {
@@ -60,17 +61,6 @@ class Movie;
 }
 }
 
-// Gamebryo RGBA color.
-class NiColorA
-{
-public:
-    bool operator==(const NiColorA& c) const { return r == c.r && g == c.g && b == c.b && a == c.a; }
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // A value that may be unset.  src: PC_PDB_2019 0x14126ee90 (BSTOptional<NiColorA>::SetValueIfDifferent)
 template <class T>

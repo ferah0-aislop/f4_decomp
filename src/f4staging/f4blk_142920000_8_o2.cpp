@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142928090
 namespace f4m_142928090 {
@@ -714,11 +715,6 @@ struct StackTrace {
 };
 
 } // namespace BSCoreUtils
-
-// Execution context recorded with a memory operation.  src: PC_PDB_2019
-enum MEM_CONTEXT : int {
-    MEM_CONTEXT_None = 0
-};
 
 extern "C" {
 

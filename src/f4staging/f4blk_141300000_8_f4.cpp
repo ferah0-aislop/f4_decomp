@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1413081b0
 namespace f4m_1413081b0 {
@@ -23,7 +25,6 @@ class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc48;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
@@ -240,7 +241,6 @@ public:
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc08;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
@@ -472,7 +472,6 @@ public:
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc10, DAT_145adcc20;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
@@ -673,10 +672,6 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
 // @f4 0x141308820
 namespace f4m_141308820 {
 class MemoryManager;
-class ScrapHeap {
-public:
-  void Deallocate(void *);
-};
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager *buffer, uint32_t *initFence);

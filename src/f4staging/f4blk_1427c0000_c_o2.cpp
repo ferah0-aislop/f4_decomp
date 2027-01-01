@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1427cc000
 namespace f4m_1427cc000 {
@@ -353,17 +355,7 @@ namespace f4m_1427cc240 {
 
 class NiCloningProcess;
 
-class NiColor
-{
-public:
-    float r, g, b;
-};
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BSShaderProperty
 {

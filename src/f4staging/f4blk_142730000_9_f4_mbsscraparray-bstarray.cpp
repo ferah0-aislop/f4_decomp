@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142739230
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -126,12 +127,6 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&refCount); }
 
     long refCount;
-};
-
-enum MEM_CONTEXT : unsigned int
-{
-    MC_VM_STACK = 0x12,
-    MC_VM_OBJECT = 0x14
 };
 
 // Q14: scoped thread-local memory-context guard (saves/sets/restores DAT_146a8c9c0)

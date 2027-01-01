@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
+#include "ScrapHeap.h"
 
 extern const __m128 DAT_142c49380;
 extern const __m128 DAT_142c49390;
@@ -153,11 +154,6 @@ public:
 };
 extern BGSSaveLoadManager *DAT_145a735c8;
 
-class ScrapHeap {
-public:
-  void *Allocate(uint64_t aSize, uint64_t aAlignment);
-  void Deallocate(void *apMem);
-};
 
 static inline void InitHeader(BGSSaveFormBuffer &buffer, unsigned aiFormID,
                               unsigned char acFormType) {

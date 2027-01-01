@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRTTI.h"
+#include "NiColorA.h"
 
 
 // @f4 0x1428c7080
@@ -13,14 +14,6 @@ namespace f4m_1428c7080 {
 // The engine's pooled string.  src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
 
 
-// An RGBA colour.  src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // The particle-system modifier base class (src: RTTI); its constructor is FUN_141c651d0.
 class BSPSysModifier_FUN_141c651d0

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142190000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "XML_Error.h"
 
 
 // @f4 0x1421991c0
@@ -242,22 +243,6 @@ enum XML_Status
 {
     XML_STATUS_ERROR = 0,
     XML_STATUS_OK = 1
-};
-
-enum XML_Error
-{
-    XML_ERROR_NONE = 0,
-    XML_ERROR_NO_MEMORY = 1,
-    XML_ERROR_SYNTAX = 2,
-    XML_ERROR_NO_ELEMENTS = 3,
-    XML_ERROR_INVALID_TOKEN = 4,
-    XML_ERROR_UNCLOSED_TOKEN = 5,
-    XML_ERROR_PARTIAL_CHAR = 6,
-    XML_ERROR_TAG_MISMATCH = 7,
-    XML_ERROR_DUPLICATE_ATTRIBUTE = 8,
-    XML_ERROR_JUNK_AFTER_DOC_ELEMENT = 9,
-    XML_ERROR_UNCLOSED_CDATA_SECTION = 20,
-    XML_ERROR_ABORTED = 35
 };
 
 extern "C" XML_Status XML_Parse(XML_Parser parser, const char* s, int len, int isFinal) throw();

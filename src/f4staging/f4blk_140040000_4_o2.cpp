@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140040000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -15,6 +16,7 @@
 #include "BSAutoReadLock.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140044040
 namespace f4m_140044040 {
@@ -664,15 +666,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 namespace f4m_140044cb0 {
 
 
-// src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (EXTRA_DATA_TYPE)
 enum EXTRA_DATA_TYPE

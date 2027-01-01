@@ -3,6 +3,7 @@
 
 #include <new>
 #include <type_traits>
+#include "ScrapHeap.h"
 
 class BSFixedString
 {
@@ -19,12 +20,6 @@ private:
     const char* data;
 };
 
-// src: PC_PDB_2019
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t size, uint64_t alignment) throw();
-};
 
 // src: PC_PDB_2019
 class ConsoleLog

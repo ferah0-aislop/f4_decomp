@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiColorA.h"
 
 // @f4 0x142842000
 namespace f4m_142842000 {
@@ -422,12 +423,6 @@ struct BSMultiIndexTriShape;
 struct BSFadeNode;
 struct BSGeometry;
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct BSMultiIndexTriShape {
     char padding[0x1cc];

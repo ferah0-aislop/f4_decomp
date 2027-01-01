@@ -18,6 +18,7 @@
 #include <xmmintrin.h>
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "MEM_CONTEXT.h"
 
 class Actor;
 class AIProcess;
@@ -971,8 +972,6 @@ public:
     static BGSStoryTeller* QInstance() { return DAT_1458d0778; }
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, TESTopic* apTopic, BGSDialogueBranch* apBranch, BGSKeyword* apKeyword);
 };
-
-enum MEM_CONTEXT { MC_PATHING = 0x4a };              // the memory context of path requests
 
 // Puts the thread's allocations into a memory context for a scope
 struct AutoMemContext

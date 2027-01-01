@@ -6,6 +6,7 @@
 #include <atomic>
 #include <windows.h>
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x140cff0b0
 namespace f4m_140cff0b0 {
@@ -293,11 +294,7 @@ void BGSSaveLoadFormInfo::InitSaveGameFormTypes()
 // @f4 0x140cff640
 namespace f4m_140cff640 {
 // src: PC_PDB_2019 0x140cff640
-class ScrapHeap {
-public:
-    void* Allocate(unsigned long long size, unsigned long long alignment);
-    void Deallocate(void* block);
-};
+
 
 class MemoryManager {
 public:

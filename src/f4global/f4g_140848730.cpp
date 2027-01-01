@@ -11,11 +11,13 @@
 // avoid node, the actor's aim is pinned for the length of the behaviour and the charging movement
 // context is pointed at the target.
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <type_traits>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -400,14 +402,6 @@ public:
     std::aligned_storage<0x20, 8>::type TriLocation;
 };
 
-// src: PC_PDB_2019 CombatPathingGoalPolicy  (game/ai/combat/combatpathingpolicy.h)
-class CombatPathingGoalPolicy
-{
-public:
-    __forceinline CombatPathingGoalPolicy() : pSearch(0) { }
-
-    CombatNavmeshSearch* pSearch;                            // +0x000
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyLocation  (game/ai/combat/combatpathingpolicy.h)
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy

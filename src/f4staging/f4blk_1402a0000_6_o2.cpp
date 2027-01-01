@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESFile.h"
 #include "BGSLocalizedString.h"
+#include "TESCondition.h"
 
 // @f4 0x1402a6030
 namespace f4m_1402a6030 {
@@ -22,12 +23,6 @@ enum CHUNK_ID
 
 
 
-struct TESCondition
-{
-    void Load(TESFile* apFile);
-
-    void* head;
-};
 
 
 class BGSCharacterTint

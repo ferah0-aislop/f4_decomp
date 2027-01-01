@@ -12,6 +12,7 @@
 #include "TESFileContainer.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140b42670
 namespace f4m_140b42670 {
@@ -251,12 +252,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

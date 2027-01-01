@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x1420f2990
 namespace f4m_1420f2990 {
@@ -16,13 +18,6 @@ extern bool FUN_1420a3df0(void *self, void *pdata, void *pcx);
 extern bool FUN_1421ada30(void *self, void *x);
 extern bool FUN_1420ced70(void *self, void *pdata, void *cx);
 
-class NiColor {
-public:
-  float r, g, b;
-};
-struct NiColorA {
-  float r, g, b, a;
-};
 
 namespace Scaleform {
 namespace Render {

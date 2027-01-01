@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x1421c7170
 namespace f4m_1421c7170 {
@@ -1483,9 +1484,8 @@ namespace GFx {
 
         class VM;
 
-        enum BuiltinTraitsType {
-            Traits_Array = 7
-        };
+        using ::Scaleform::GFx::AS3::BuiltinTraitsType;
+        using ::Scaleform::GFx::AS3::Traits_Array;
 
         class Traits {
         public:

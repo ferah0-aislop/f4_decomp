@@ -11,6 +11,7 @@
 #include "AIProcess.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
 
 template <class T> class BGSInstanceDataPointer {
 public:
@@ -49,7 +50,6 @@ public:
 class MagicItem : public TESForm {};
 class SpellItem : public MagicItem {};
 namespace MagicSystem {
-enum CastingSource {};
 }
 
 class EquippedItemData : public NiRefObject {};

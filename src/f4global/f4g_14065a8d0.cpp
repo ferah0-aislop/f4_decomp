@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
@@ -14,6 +15,8 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include "TESObjectCELL.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // Kit NiMatrix3.h declares MakeZRotation / MakeYRotation / operator* out of line;
 // the game inlines these DirectXMath bodies here (Win8 SDK <DirectXMath.h>).
@@ -78,22 +81,8 @@ struct ScopedMemoryContext {
 class NiRTTI;
 
 // Layouts and field names below from PC_PDB_2019 (padding field names pad_* and vfunc_* are ours).
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA {
-public:
-    NiColorA() {}
-    NiColorA(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
-    float r;
-    float g;
-    float b;
-    float a;
-};
+
 
 class NiObject : public NiRefObject {
 public:

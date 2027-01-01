@@ -6,6 +6,7 @@
 #include <utility>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413fa060
 namespace f4m_1413fa060 {
@@ -1017,20 +1018,8 @@ class TESObjectREFR;
 
 namespace GameScript {
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 }  // namespace GameScript
 

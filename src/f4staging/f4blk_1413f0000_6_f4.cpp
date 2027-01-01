@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -11,6 +12,8 @@
 #include "ActorValueInfo.h"
 #include "TESFaction.h"
 #include "BGSLocation.h"
+#include "GameScript_FormOrInventoryObj.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x1413f6280
 namespace f4m_1413f6280 {
@@ -99,12 +102,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -506,20 +505,9 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 bool IsInContainer(const RefrOrInventoryObj& arObj);
 
@@ -968,20 +956,9 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 bool IsInContainer(const RefrOrInventoryObj& arObj);
 

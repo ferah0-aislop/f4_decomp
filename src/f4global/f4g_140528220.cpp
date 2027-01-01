@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <memory>
 #include <type_traits>
+#include "ScrapHeap.h"
 
 // src: PDB 1.10.155. Intrusive ownership calls the pointed-to object's reference-count operations.
 template<class T>
@@ -111,13 +112,6 @@ namespace BSScript
     bool ZeroFunctionArguments(BSScrapArray<Variable>& arguments);
 }
 
-// src: PC_PDB_2019 0x141b13f70 and 0x141b14580
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 bytes, unsigned __int64 alignment);
-    void Deallocate(void* memory);
-};
 
 // src: PDB 1.10.155. The callable stores an allocator for the thread's scrap heap.
 template<class T>

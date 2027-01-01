@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include <intrin.h>
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x14070cc60
 namespace f4m_14070cc60 {
@@ -174,7 +175,7 @@ extern unsigned int DAT_1438cce04;
 template<unsigned IndexBits,unsigned AgeBits> class BSUntypedPointerHandle {
 public:unsigned int uiHandle;BSUntypedPointerHandle():uiHandle(DAT_1438cce04) {}
 };
-namespace MagicSystem {enum CastingSource {};}
+namespace MagicSystem {using ::MagicSystem::CastingSource;}
 extern "C" void FUN_140437750(BSTEventSink<TESSpellCastEvent>* sink);
 class BGSProcedureUseMagicExecState:public BGSTypedItem<BGSProcedureUseMagicExecState,IProcedureTreeExecState>,public BSTEventSink<TESSpellCastEvent> {
 public:

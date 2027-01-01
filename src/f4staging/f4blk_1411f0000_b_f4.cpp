@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411fbc00
 namespace f4m_1411fbc00 {
@@ -264,12 +266,6 @@ namespace BSPathingStream {
 class BSNavmesh;
 class CombatNavmeshSearch;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-class BSFastNavmeshTriHandle {
-public:
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a navmesh triangle.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
@@ -305,11 +301,6 @@ public:
     BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyLocation
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {

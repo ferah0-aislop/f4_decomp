@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
+#include "ScrapHeap.h"
 
 // @f4 0x140517060
 namespace f4m_140517060 {
@@ -343,12 +344,6 @@ void FUN_140517590(OwnerBlock239D* self)
 
 // @f4 0x1405175c0
 namespace f4m_1405175c0 {
-// The game's heap manager and its per-thread scrap heap; only the calls used here are declared.
-class ScrapHeap {
-public:
-    void* FUN_141b13f70(size_t size, uint32_t alignment);  // ScrapHeap::Allocate (public modding-community name)
-    void FUN_141b14580(void* block);  // ScrapHeap::Deallocate (public modding-community name)
-};
 
 class MemoryManager {
 public:
@@ -374,17 +369,12 @@ void* BSScrapArrayAllocator::FUN_1405175c0(size_t count)
     if (DAT_1438cce00 != 2) {
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
     }
-    return DAT_1438cc980.FUN_141b0e470()->FUN_141b13f70(size, 8);
+    return DAT_1438cc980.FUN_141b0e470()->Allocate(size, 8);
 }
 }   // namespace f4m_1405175c0
 
 // @f4 0x140517730
 namespace f4m_140517730 {
-// The game's heap manager and its per-thread scrap heap; only the calls used here are declared.
-class ScrapHeap {
-public:
-    void FUN_141b14580(void* block);  // ScrapHeap::Deallocate (public modding-community name)
-};
 
 class MemoryManager {
 public:
@@ -409,7 +399,7 @@ void BSScrapArrayAllocator::FUN_140517730(void* block)
     if (DAT_1438cce00 != 2) {
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
     }
-    DAT_1438cc980.FUN_141b0e470()->FUN_141b14580(block);
+    DAT_1438cc980.FUN_141b0e470()->Deallocate(block);
 }
 }   // namespace f4m_140517730
 

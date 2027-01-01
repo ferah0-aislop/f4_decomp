@@ -2,10 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <d3d11.h>
 #include <math.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x142889440
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -15,19 +19,8 @@ namespace f4m_142889440 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 // Gamebryo colour and point types.
-class NiColor {
-public:
-    NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
 
-    float r, g, b;
-};
 
-class NiColorA {
-public:
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-
-    float r, g, b, a;
-};
 
 // Fog parameters of the current scene (layout as used here).
 class BSFogProperty {

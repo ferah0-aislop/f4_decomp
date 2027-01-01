@@ -1,6 +1,9 @@
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
+#include "NiColorA.h"
 
 // src: PC_PDB_2019 0x141cd90d0 (function name and parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -8,7 +11,6 @@
 // member names are gaps named by their offset)
 class BSTriShape;
 class NiBound;
-class NiColorA;
 class NiPoint2;
 class NiPoint3;
 namespace BSProceduralGeometry
@@ -62,29 +64,6 @@ public:
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x10)
 class NiColor;
-class NiColorA
-{
-public:
-    NiColorA(const NiColorA&, float);
-    NiColorA(const NiColor&, float);
-    NiColorA(const NiColor& arColor);
-    NiColorA(float fR, float fG, float fB, float fA);
-
-    static const NiColorA WHITE;
-    static const NiColorA BLACK;
-    static const NiColorA GREY;
-    static const NiColorA RED;
-    static const NiColorA GREEN;
-    static const NiColorA BLUE;
-    static const NiColorA YELLOW;
-    static const NiColorA PURPLE;
-    static const NiColorA CYAN;
-
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x8)
 class NiPoint2
@@ -132,12 +111,6 @@ namespace BSProceduralGeometry
         unsigned char unknown042[0xe];
     };
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_RESOURCE_PROCEDURALGEOMETRY = 0x2d
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

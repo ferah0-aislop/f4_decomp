@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTEventSource.h"
 #include "havok_base.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1416f3a80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,7 +17,6 @@ namespace f4m_1416f3a80 {
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
-enum IO_TASK_PRIORITY {};
 
 // (layout from the 2019 PC symbols)
 struct SubgraphHandle

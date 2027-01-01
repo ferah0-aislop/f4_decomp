@@ -2,12 +2,15 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140874260
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -46,11 +49,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmeshVertex: its location)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes)
 struct BSNavmeshTriangle
@@ -293,14 +291,6 @@ public:
     uint64_t unk50;   // meaning unknown
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
@@ -522,11 +512,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmeshVertex: its location)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PC_PDB_2019 (BSNavmeshTriangle, 24 bytes)
 struct BSNavmeshTriangle
@@ -761,14 +746,6 @@ public:
     float fUnknown1c;   // meaning unknown
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

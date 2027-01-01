@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x1422ae280
 namespace f4m_1422ae280 {
@@ -374,7 +375,7 @@ struct CheckResult {
     bool Result;
 };
 
-enum BuiltinTraitsType {};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 namespace InstanceTraits {
 class Traits;

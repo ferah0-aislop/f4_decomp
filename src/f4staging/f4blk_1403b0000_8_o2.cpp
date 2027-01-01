@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "NiColorA.h"
 
 // @f4 0x1403b81d0
 namespace f4m_1403b81d0 {
@@ -364,14 +365,6 @@ void FUN_1403b8800(ReferenceTracker* tracker)
 namespace f4m_1403b8b50 {
 extern __declspec(thread) volatile int DAT_146a8c9c0;
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiAVObject;
 

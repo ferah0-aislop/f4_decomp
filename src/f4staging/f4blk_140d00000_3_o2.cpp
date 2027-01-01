@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <cstdint>
+#include "ScrapHeap.h"
 
 // @f4 0x140d031c0
 namespace f4m_140d031c0 {
@@ -431,10 +432,6 @@ InitObject_140d038f0* FUN_140d038f0(InitObject_140d038f0* self)
 
 // @f4 0x140d039a0
 namespace f4m_140d039a0 {
-class ScrapHeap {
-public:
-    void* FUN_141b13f70(size_t size, uint32_t alignment);
-};
 
 class MemoryManager {
 public:
@@ -454,7 +451,7 @@ inline MemoryManager* GetMemoryManager() {
 
 struct ScrapBuffer {
     __forceinline explicit ScrapBuffer(uint32_t capacity)
-        : data(GetMemoryManager()->GetThreadScrapHeap()->FUN_141b13f70(capacity, 8)), capacity(capacity), size(0) {}
+        : data(GetMemoryManager()->GetThreadScrapHeap()->Allocate(capacity, 8)), capacity(capacity), size(0) {}
 
     ScrapBuffer* FUN_140d039a0(uint32_t capacity);
 

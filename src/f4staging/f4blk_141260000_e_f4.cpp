@@ -4,16 +4,10 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x14126e680
 namespace f4m_14126e680 {
-class NiColorA {
-public:
-    float r; // +0x00
-    float g; // +0x04
-    float b; // +0x08
-    float a; // +0x0C
-};
 
 template <class T> class BSTOptional {
 public:

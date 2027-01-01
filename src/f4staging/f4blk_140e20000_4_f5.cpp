@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140e246e0
 namespace f4m_140e246e0 {
@@ -68,12 +69,6 @@ enum DEFAULT_OBJECT
 enum WEAPON_TYPE : int
 {
     WEAPON_BOW = 7
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerator used)
-enum MEM_CONTEXT
-{
-    MC_GAME_ACTOR = 0x65
 };
 
 // src: PDB 1.10.155 (member, the constructor with its parameters, Enter and Leave with their parameters):

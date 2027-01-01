@@ -1,10 +1,12 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "TESObjectREFR.h"
 #include "Workshop_ExtraData.h"
 #include "BSScrapArray.h"
 #include "PowerUtils_GridConnection.h"
 #include "ActorValue.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -108,11 +110,6 @@ static __forceinline PowerGrid *FindGrid(const Workshop::ExtraData &extra, TESOb
   }
   return result;
 }
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *FUN_141b138a0(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 struct RefSet;

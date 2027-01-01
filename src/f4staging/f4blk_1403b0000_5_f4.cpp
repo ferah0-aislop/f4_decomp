@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403b0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403b5b00
 namespace f4m_1403b5b00 {
@@ -23,10 +26,6 @@ struct ExtraDataList;
 class QueuedReference;
 class NiPoint3;
 class TES;
-
-enum IO_TASK_PRIORITY
-{
-};
 
 extern TES* tes;
 extern TESBoundObject* DAT_1459d6f00;
@@ -188,11 +187,6 @@ public:
     ExtraDataList* spExtraList;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

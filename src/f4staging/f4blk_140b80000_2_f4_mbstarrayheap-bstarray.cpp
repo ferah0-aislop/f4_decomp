@@ -17,6 +17,7 @@
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ContainerObject.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -327,14 +328,6 @@ public:
 
 class ContainerItemExtra;
 
-// src: PDB 1.10.155 (members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 // The closure of TESObjectREFR::ForEachInventoryItem's lambda, named as the shared map names the game's lambda type for the
 // ForEachContainerObject instance below (the PDB's lambda is local to ForEachInventoryItem); its call operator is declared only.

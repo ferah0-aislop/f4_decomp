@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142890000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -7,6 +8,8 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x14289f360
 namespace f4m_14289f360 {
@@ -258,24 +261,6 @@ public:
 };
 }
 
-class NiColor
-{
-public:
-    NiColor() {}
-    NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
-    NiColor operator*(float fScalar) const
-    {
-        NiColor kResult(*this);
-        kResult.r *= fScalar;
-        kResult.g *= fScalar;
-        kResult.b *= fScalar;
-        return kResult;
-    }
-
-    float r;
-    float g;
-    float b;
-};
 
 static inline NiColor SRGBToLinear(const NiColor& akColor)
 {
@@ -402,23 +387,7 @@ public:
     float lodFade;
 };
 
-// src: modding community, Gamebryo color components
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019, lighting shader property layout
 class BSLightingShaderProperty : public BSShaderProperty

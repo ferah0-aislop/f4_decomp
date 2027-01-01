@@ -13,6 +13,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSInventoryList.h"
+#include "ContainerObject.h"
 
 // @f4 0x14041f080
 namespace f4m_14041f080 {
@@ -145,12 +146,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (ContainerObject)
-struct ContainerObject
-{
-    int32_t count;              // 00
-    TESBoundObject* pObject;    // 08
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem
@@ -199,7 +194,7 @@ struct ForEachContainerObjectAddToList
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
-            rItem.SetFromContainerObject(apObject->pObject, apObject->count);
+            rItem.SetFromContainerObject(apObject->pObj, apObject->uiCount);
             const InventoryListFiller* pFiller = pOwner;
             const BGSInventoryItem& rObjectItem = rItem;
             if (pFiller->bIncludeEquipped || !rObjectItem.IsEquipped(0))

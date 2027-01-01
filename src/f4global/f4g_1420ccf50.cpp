@@ -5,6 +5,7 @@
 //      GFx_ASString.h:51 (ASStringNode), Kernel/SF_Hash.h:1115 (HashNode), Kernel/SF_RefCount.h:301 (Pickable)
 // src: PC_PDB_2019 0x1420ccf50
 #include "f4_common.h"
+#include "Scaleform_PickType.h"
 
 void* operator new(size_t, void* p);
 inline void operator delete(void* p, void* p2);
@@ -23,8 +24,6 @@ inline UPInt SFstrlen(const char* str)
 {
     return strlen(str);
 }
-
-enum PickType { PickValue };
 
 template <typename T>
 class Pickable

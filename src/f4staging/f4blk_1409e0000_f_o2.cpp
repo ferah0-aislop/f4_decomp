@@ -19,6 +19,7 @@
 #include "TESDescription.h"
 #include "BSGeometry.h"
 #include "NiAVObject.h"
+#include "TESModel.h"
 
 // @f4 0x1409ef090
 namespace f4m_1409ef090 {
@@ -1486,13 +1487,6 @@ public:
 
 class BGSLocalizedStringDL { unsigned uiID; };
 namespace BSResource { class ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* pSwapForm;

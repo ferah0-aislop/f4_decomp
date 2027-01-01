@@ -22,6 +22,7 @@
 #include "BSPointerHandleManager.h"
 #include "BGSObjectInstance.h"
 #include "NiUpdateData.h"
+#include "REMOVE_TYPE.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -64,19 +65,6 @@ enum ITEM_REMOVE_REASON
     IRR_DROPPING = 3,
     IRR_STORE_IN_CONTAINER = 4,
     IRR_STORE_IN_TEAMMATE = 5
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum REMOVE_TYPE
-{
-    REMOVE_TYPE_NONE = 0,
-    REMOVE_TYPE_STOLEN = 1,
-    REMOVE_TYPE_CONSUMED = 2,
-    REMOVE_TYPE_SCRIPT = 3,
-    REMOVE_TYPE_DROPPED = 4,
-    REMOVE_TYPE_GIVEN = 5,
-    REMOVE_TYPE_PUT_IN_CONTAINER = 6,
-    REMOVE_TYPE_COUNT = 7
 };
 
 

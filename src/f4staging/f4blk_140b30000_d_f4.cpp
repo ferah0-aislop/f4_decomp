@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSGraphics_Format.h"
 
 // @f4 0x140b3d7a0
 namespace f4m_140b3d7a0 {
@@ -167,7 +168,8 @@ class Entry;
 namespace BSGraphics {
 class Texture;
 enum Usage { kUsage_Staging = 3 };
-enum Format { kFormat_R8 = 0x3d };
+using ::BSGraphics::Format;
+using ::BSGraphics::kFormat_R8;
 enum Map { kMap_Read = 1 };
 class TextureAccess {
 public:

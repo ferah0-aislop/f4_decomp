@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x141259250
 namespace f4m_141259250 {
@@ -41,12 +43,6 @@ struct NiMatrix3 {
 };
 
 
-struct NiColor {
-    float r, g, b;
-    NiColor(float vr, float vg, float vb) : r(vr), g(vg), b(vb) {}
-    NiColor(const NiColor &other) : r(other.r), g(other.g), b(other.b) {}
-    NiColor &operator=(const NiColor &other) { r=other.r; g=other.g; b=other.b; return *this; }
-};
 class NiObject {
 public:
     virtual ~NiObject();

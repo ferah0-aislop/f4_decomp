@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64,GameScript::Internal::MagicEffectApplyRegistrationList,<lambda_6ceeec5bb504410218d413efc75d68ec> >, parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and layout of the stand-in types)
@@ -40,12 +41,6 @@ namespace BSCRC32
         return CRC(aData, aInitialValue, BSIntToType<sizeof(T)>());
     }
 }
-
-// src: PDB 1.10.155 (enum MEM_CONTEXT: MC_VM_SYSTEM)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
 
 // Thread-local memory context has no shared-map name (etMemContextS, src: PDB 1.10.155).
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

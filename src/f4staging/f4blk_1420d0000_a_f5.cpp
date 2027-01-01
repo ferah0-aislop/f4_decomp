@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <string.h>
 #include <new.h>
+#include "Scaleform_GFx_StatMovieView.h"
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x1420da0c0
 #pragma push_macro("GFX_MAX_MICE_SUPPORTED")
@@ -19,13 +21,8 @@ typedef short               SInt16;
 typedef __int64             SPInt;
 typedef unsigned __int64    UPInt;
 
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 
 class MemoryHeap
 {
@@ -378,18 +375,9 @@ public:
 
 namespace Scaleform { namespace GFx {
 
-enum StatMovieView
-{
-    StatMV_Default           = 5 << 6,
-    StatMV_Mem,
-    StatMV_MovieClip_Mem,
-    StatMV_ActionScript_Mem,
-    StatMV_ASString_Mem,
-    StatMV_Text_Mem,
-    StatMV_XML_Mem,
-    StatMV_Other_Mem,
-    StatMV_VM,
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_ActionScript_Mem;
+using ::Scaleform::GFx::StatMV_VM;
 
 class MovieDefImpl;
 class MovieImpl;

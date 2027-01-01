@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141609270
 namespace f4m_141609270 {
@@ -793,11 +794,6 @@ public:
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (base, the size, 0x8, and pScrapHeap)
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
 {

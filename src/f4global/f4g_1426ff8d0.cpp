@@ -3,12 +3,8 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <new>
+#include "ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 namespace BSCRC32
 {

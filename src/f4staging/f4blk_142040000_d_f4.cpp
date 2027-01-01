@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14204d440
 namespace f4m_14204d440 {
@@ -584,12 +585,6 @@ public:
     Scaleform::Ptr<Scaleform::Render::TextureManager> spTextureManager; // +0x68
     Scaleform::Render::RenderTarget* pRenderTargets[100];               // +0x70
     bool bInitialized;                                                  // +0x390
-};
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_UI_SCALEFORM_RENDERER = 0x45
 };
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory

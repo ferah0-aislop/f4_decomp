@@ -11,6 +11,7 @@
 #include <utility>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14128e190
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -374,21 +375,6 @@ private:
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
 {
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
@@ -851,21 +837,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PDB 1.10.155 (enumerators)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
-};
-
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x40)
 class IOTask
 {
@@ -1304,21 +1275,6 @@ public:
 template <class T, unsigned int ItemCount>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
 {
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-    IO_TASK_PRIORITY_HIGHEST = 0,
-    IO_TASK_PRIORITY_LOWEST = 5
 };
 
 // src: PDB 1.10.155 (the virtual destructor; the size, 0x40)

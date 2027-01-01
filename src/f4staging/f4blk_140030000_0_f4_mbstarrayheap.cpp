@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400301e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,10 +37,6 @@ template <class T>
 struct BSAutoLockWriteLockPolicy {
     static void Lock(T& arLock) { arLock.LockForWrite(); }
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT {
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

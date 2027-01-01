@@ -8,6 +8,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1428192e0
 namespace f4m_1428192e0 {
@@ -17,13 +18,6 @@ public:
     float y;
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 // src: RTTI (BSTriShape)

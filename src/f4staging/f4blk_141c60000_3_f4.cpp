@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141c638b0
 namespace f4m_141c638b0 {
@@ -60,11 +61,6 @@ public:
     float w, x, y, z;
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 struct NiBound
 {

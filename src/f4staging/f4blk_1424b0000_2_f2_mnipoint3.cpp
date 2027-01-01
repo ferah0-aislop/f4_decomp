@@ -5,15 +5,13 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b2160
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_1424b2160 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-struct BSNavmeshVertex {
-    NiPoint3 location;
-};
 
 struct BSNavmeshTriangle {
     unsigned short vertices[3], triangles[3];
@@ -66,9 +64,9 @@ static inline bool outside(float value, float a, float b) {
 NiPoint3 BSNavmesh::GetClosestVertex(unsigned short apTriangle, unsigned short apGoal) const {
     __m128 target = asVector(FUN_1424b1e70(apGoal));
     const BSNavmeshTriangle& triangle = static_cast<const BSNavmeshTriangle*>(Triangles.data)[apTriangle];
-    __m128 a = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[0]].location);
-    __m128 b = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[1]].location);
-    __m128 c = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[2]].location);
+    __m128 a = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[0]].Location);
+    __m128 b = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[1]].Location);
+    __m128 c = asVector(static_cast<const BSNavmeshVertex*>(Vertices.data)[triangle.vertices[2]].Location);
 
     float distA = length3(_mm_sub_ps(a, target));
     float distB = length3(_mm_sub_ps(b, target));

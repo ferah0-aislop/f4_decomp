@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BSTArray.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141e1e7e0
 namespace f4m_141e1e7e0 {
@@ -62,12 +63,6 @@ public:
 
 private:
     hkRefPtr<hkReferencedObject> spCharRigidObject; // src: PC_PDB_2019
-};
-
-// src: PC_PDB_2019
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_CHARACTER_RIGID_BODY = 0x38 // src: reasoned allocation context for the character rigid body
 };
 
 // src: PC_PDB_2019 AutoMemContext

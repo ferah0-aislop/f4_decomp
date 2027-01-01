@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1426f45d0
 namespace f4m_1426f45d0 {
@@ -158,11 +159,6 @@ public:
     T* pPtr;
 };
 
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "NiNode.h"
 #include "NiRTTI.h"
+#include "TESModel.h"
 
 // @f4 0x1401c15b0
 namespace f4m_1401c15b0 {
@@ -169,17 +170,6 @@ public:
             if (old) old->DecRefCount();
         }
     }
-};
-class TESModel {
-public:
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual const char *GetModel() throw();
 };
 
 struct ModelEntry {

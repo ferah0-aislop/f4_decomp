@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x141d98360
 namespace f4m_141d98360 {
@@ -201,12 +202,6 @@ public:
     void* m_properties;           // 0x20
 };
 
-// src: PC_PDB_2019 (CFilter, 4 bytes)
-class CFilter
-{
-public:
-    unsigned int uiFilter;   // 0x0
-};
 
 // src: PC_PDB_2019 (hknpCollisionFilter, 0x18 bytes)
 class hknpCollisionFilter : public hkReferencedObject

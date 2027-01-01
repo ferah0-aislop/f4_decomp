@@ -1,44 +1,16 @@
 // src/f4staging/f4blk_140640000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "NiColor.h"
 
 // @f4 0x14064cb40
 namespace f4m_14064cb40 {
 // src: PC_PDB_2019 0x14064cb40
 
 // src: PC_PDB_2019 0x14064cb40
-class NiColor {
-public:
-    float r;
-    float g;
-    float b;
 
-    NiColor() {}
-    NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
-
-    NiColor& operator*=(float fScalar) {
-        r *= fScalar;
-        g *= fScalar;
-        b *= fScalar;
-        return *this;
-    }
-
-    NiColor operator*(float fScalar) const {
-        NiColor result = *this;
-        result *= fScalar;
-        return result;
-    }
-
-    NiColor& operator+=(const NiColor& c) {
-        r += c.r;
-        g += c.g;
-        b += c.b;
-        return *this;
-    }
-
-    static const NiColor BLACK;
-};
 
 // src: PC_PDB_2019 0x14064cb40
 namespace NVGodrays {

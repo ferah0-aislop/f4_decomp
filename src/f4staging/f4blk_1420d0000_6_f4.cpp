@@ -4,6 +4,9 @@
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x1420d68a0
 namespace f4m_1420d68a0 {
@@ -1022,11 +1025,7 @@ private:
 };
 
 // src: PDB 1.10.155 (enumeration, the builtin kinds of traits; the enumerators the tracer tests)
-enum BuiltinTraitsType
-{
-    Traits_Unknown = 0,
-    Traits_Vector_object = 11
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 // src: PDB 1.10.155 (class, bases, the members through TraitsType and the accessors the tracer uses)
 class Traits : public GASRefCountBase, public Slots
@@ -1189,22 +1188,14 @@ inline const ClassTraits::Traits& Class::GetClassTraits() const
 namespace Abc
 {
 // src: PDB 1.10.155 (enumeration, the multiname kind and its bits)
-enum MultinameKind
-{
-    MN_QName = 0,
-    MN_RTQName = 1,
-    MN_Invalid = 0x20
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
-enum MultinameKindBits
-{
-    MN_NS_Mask = 3,
-    MN_NS_Qualified = 0,
-    MN_NS_Runtime = 1,
-    MN_NS_Multi = 2,
-    MN_NameLate = 4,
-    MN_Attr = 8
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
+using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
 class Multiname;
 

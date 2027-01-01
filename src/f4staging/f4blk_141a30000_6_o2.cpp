@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <utility>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a36070
 namespace f4m_141a36070 {
@@ -521,7 +522,7 @@ namespace f4m_141a36b40 {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 namespace hkbInternal {
     struct lua_State;
-    enum HksError {};
+    using ::hkbInternal::HksError;
     int hkss_stringPrint(char*, unsigned __int64, char const*, ...);
     int hksi_hks_error(lua_State* s, HksError errorCode);
 }

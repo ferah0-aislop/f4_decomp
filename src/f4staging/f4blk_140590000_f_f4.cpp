@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "TESCondition.h"
 
 // @f4 0x14059f060
 namespace f4m_14059f060 {
@@ -117,11 +118,6 @@ extern unsigned int DAT_143714c14;        // bucket count
 extern PhaseTableEntry* DAT_143714c20;    // end-of-chain sentinel
 extern PhaseTableEntry* DAT_143714c30;    // entries
 
-class TESCondition
-{
-public:
-    void* pHead;
-};
 
 class TESForm
 {

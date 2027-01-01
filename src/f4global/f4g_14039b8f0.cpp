@@ -1,25 +1,11 @@
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESFile.h"
+#include "NiColorA.h"
 
 // src: PC_PDB_2019 0x14039b8f0
 // Shared/TESForms/World/TESImageSpaceModifier.cpp
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float ar, float ag, float ab, float aa) : r(ar), g(ag), b(ab), a(aa) {}
-
-    bool operator==(const NiColorA& akOther) const
-    {
-        return r == akOther.r && g == akOther.g && b == akOther.b && a == akOther.a;
-    }
-
-    float r;    // 0x00
-    float g;    // 0x04
-    float b;    // 0x08
-    float a;    // 0x0c
-};
 
 class NiColorKey
 {

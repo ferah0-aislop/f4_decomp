@@ -24,6 +24,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiNode.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140e986d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -810,7 +811,6 @@ public:
 class PlayerAutoAimActorEvent;
 class PlayerCommandTypeEvent;
 
-enum PLAYER_ACTION { };
 enum DEFAULT_OBJECT { };
 enum DialogueQueuedControlsSwitch { };
 

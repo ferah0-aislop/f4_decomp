@@ -26,6 +26,8 @@
 #include <set>
 #include <utility>
 #include <string.h>
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
 
 // @f4 0x141488390
 namespace f4m_141488390 {
@@ -473,22 +475,9 @@ class JSON_API RuntimeError;
 class JSON_API LogicError;
 void throwRuntimeError(std::string const& msg);
 void throwLogicError(std::string const& msg);
-enum ValueType {
-  nullValue = 0, ///< 'null' value
-  intValue,      ///< signed integer value
-  uintValue,     ///< unsigned integer value
-  realValue,     ///< double value
-  stringValue,   ///< UTF-8 string value
-  booleanValue,  ///< bool value
-  arrayValue,    ///< array value (ordered list)
-  objectValue    ///< object value (collection of name/value pairs).
-};
-enum CommentPlacement {
-  commentBefore = 0,      ///< a comment placed on the line before a value
-  commentAfterOnSameLine, ///< a comment just after a value on the same line
-  commentAfter, ///< a comment on the line after a value (only make sense for
-  numberOfCommentPlacement
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::CommentPlacement;
 class JSON_API StaticString {
 public:
   explicit StaticString(const char* czstring) : c_str_(czstring) {}

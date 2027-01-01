@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14115ef50
 namespace f4m_14115ef50 {
@@ -293,7 +294,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 class NiPoint2 { public: float x, y; };
 
-class CombatObjectBase : public NiRefObject {};
 template<class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public CombatObjectBase {};
 class CombatObject : public CombatObjectT<CombatObject, class CombatObjectSaveLoadManager,

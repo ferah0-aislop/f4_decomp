@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include <new>
+#include "SCRIPT_ERROR.h"
 
 // @f4 0x1404ec590
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -23,7 +24,6 @@ class ScriptVariable;
 struct SCRIPT_REFERENCED_OBJECT;
 
 enum SCRIPT_OUTPUT {}; // src: PC_PDB_2019 0x1404ec590
-enum SCRIPT_ERROR {};
 enum COMPILER_NAME {};
 
 class DynamicMemoryManagementPol {};

@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_140f90000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "IKeywordFormBase.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f97cc0
 namespace f4m_140f97cc0 {
@@ -26,9 +29,6 @@ namespace BSContainer {
 }
 
 enum SEX {
-};
-
-enum IO_TASK_PRIORITY {
 };
 
 
@@ -60,12 +60,6 @@ struct BSTTuple
     TSecond second;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

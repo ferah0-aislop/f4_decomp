@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x1412202b0
 namespace f4m_1412202b0 {
@@ -1691,10 +1692,6 @@ namespace f4m_141220da0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220da0(void*, CombatObjectBase* product)
@@ -1711,10 +1708,6 @@ namespace f4m_141220dc0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220dc0(void*, CombatObjectBase* product)
@@ -1731,10 +1724,6 @@ namespace f4m_141220de0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220de0(void*, CombatObjectBase* product)
@@ -1751,10 +1740,6 @@ namespace f4m_141220e00 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220e00(void*, CombatObjectBase* product)
@@ -1771,10 +1756,6 @@ namespace f4m_141220e20 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220e20(void*, CombatObjectBase* product)
@@ -1791,10 +1772,6 @@ namespace f4m_141220e40 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220e40(void*, CombatObjectBase* product)
@@ -1811,10 +1788,6 @@ namespace f4m_141220e60 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220e60(void*, CombatObjectBase* product)
@@ -1831,10 +1804,6 @@ namespace f4m_141220e80 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220e80(void*, CombatObjectBase* product)
@@ -1851,10 +1820,6 @@ namespace f4m_141220ea0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220ea0(void*, CombatObjectBase* product)
@@ -1871,10 +1836,6 @@ namespace f4m_141220ec0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220ec0(void*, CombatObjectBase* product)
@@ -1891,10 +1852,6 @@ namespace f4m_141220ee0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220ee0(void*, CombatObjectBase* product)
@@ -1911,10 +1868,6 @@ namespace f4m_141220f00 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220f00(void*, CombatObjectBase* product)
@@ -1931,10 +1884,6 @@ namespace f4m_141220f20 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220f20(void*, CombatObjectBase* product)
@@ -1951,10 +1900,6 @@ namespace f4m_141220f40 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220f40(void*, CombatObjectBase* product)
@@ -1971,10 +1916,6 @@ namespace f4m_141220f60 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220f60(void*, CombatObjectBase* product)
@@ -1991,10 +1932,6 @@ namespace f4m_141220f80 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220f80(void*, CombatObjectBase* product)
@@ -2011,10 +1948,6 @@ namespace f4m_141220fa0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220fa0(void*, CombatObjectBase* product)
@@ -2031,10 +1964,6 @@ namespace f4m_141220fc0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220fc0(void*, CombatObjectBase* product)
@@ -2051,10 +1980,6 @@ namespace f4m_141220fe0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141220fe0(void*, CombatObjectBase* product)

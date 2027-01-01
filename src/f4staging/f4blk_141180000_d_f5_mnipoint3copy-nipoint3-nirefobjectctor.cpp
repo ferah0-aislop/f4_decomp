@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -16,6 +17,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14118db80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -613,12 +615,6 @@ NiPointer<CombatPath>& FUN_140863fb0(NiPointer<CombatPath>* apThis, CombatPath* 
 
 class CombatNavmeshSearch;
 
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy() : pSearch(0) {}
-    CombatNavmeshSearch* pSearch;
-};
 
 extern char DAT_1437d2868;
 

@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "TESModel.h"
 
 
 // @f4 0x14018f8e0
@@ -312,28 +313,6 @@ public:
     int iFirstBusy;
 };
 
-class TESModel
-{
-public:
-    virtual void Unk000();
-    virtual void Unk008();
-    virtual void Unk010();
-    virtual void Unk018();
-    virtual void Unk020();
-    virtual void Unk028();
-    virtual void Unk030();
-    virtual const char* GetModel();
-
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 
 class TESGrass : public TESBoundObject, public TESModel

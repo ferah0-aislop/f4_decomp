@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1412652a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -59,7 +61,7 @@ template <class T, int CharacterCount, class Policy>
 class BSStringT;
 namespace MagicSystem
 {
-    enum CastingSource {};
+    using ::MagicSystem::CastingSource;
 }
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -70,7 +72,6 @@ namespace BGSInventoryListEvent
 enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
-enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
 enum COMMAND_REFUSAL_TYPE {};
 class ActorValueInfo;

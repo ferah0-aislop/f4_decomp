@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "BSGeometry.h"
+#include "NiColor.h"
 
 // @f4 0x14285c300
 namespace f4m_14285c300 {
@@ -123,14 +124,6 @@ class NiRTTI;
 class NiSwitchNode;
 
 
-// src: PDB 1.10.155 (members, the size, 0xc)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155 (members, the size, 0x10)
 class NiBound

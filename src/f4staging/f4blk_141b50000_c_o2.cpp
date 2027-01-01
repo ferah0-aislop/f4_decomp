@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "ARCHIVE_TYPE.h"
 
 // @f4 0x141b5c980
 namespace f4m_141b5c980 {
@@ -22,8 +23,6 @@ extern "C" bool FUN_141b5c980(void* a, void* b)
 
 // @f4 0x141b5c9e0
 namespace f4m_141b5c9e0 {
-enum ARCHIVE_TYPE {
-};
 
 // One entry of the extension -> archive type table searched below: the extension without its dot, then its type.
 struct ArchiveExtensionType {

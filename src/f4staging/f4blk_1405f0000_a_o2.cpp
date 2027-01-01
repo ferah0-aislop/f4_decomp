@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1405f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "TESCondition.h"
 
 // @f4 0x1405fa010
 namespace f4m_1405fa010 {
@@ -909,12 +911,6 @@ public:
 
 class BGSKeyword;
 
-class TESCondition
-{
-public:
-    TESCondition() throw();
-    void* pHead;
-};
 
 class TESQuestTarget
 {

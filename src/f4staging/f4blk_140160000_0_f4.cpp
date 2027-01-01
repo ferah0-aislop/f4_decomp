@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESFile.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1401600f0
 namespace f4m_1401600f0 {
@@ -91,8 +93,6 @@ void TESModel::LoadModelChunk(TESModel* apModel, TESFile* apFile)
 
 // @f4 0x140160a20
 namespace f4m_140160a20 {
-enum IO_TASK_PRIORITY {};
-enum MEM_CONTEXT {};
 class QueuedChildren;
 
 class IOTask
@@ -244,10 +244,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     }
     return DAT_1438cc980;
 }
-
-// src: PC_PDB_2019 (enum name)
-enum IO_TASK_PRIORITY {
-};
 
 // src: PC_PDB_2019 (class name)
 class QueuedFile;

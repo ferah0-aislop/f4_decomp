@@ -14,6 +14,7 @@
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -67,9 +68,6 @@ struct NiTFlags {
 
 
 
-struct TESCondition {
-    TESConditionItem* pHead;
-};
 
 
 

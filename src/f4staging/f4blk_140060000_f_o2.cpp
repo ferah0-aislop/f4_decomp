@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "TESCondition.h"
 
 // @f4 0x14006f530
 namespace f4m_14006f530 {
@@ -279,13 +280,6 @@ struct SoundPairArray
     BSTArrayBase base;
 };
 
-class TESCondition
-{
-public:
-    void FUN_14072aec0();
-
-    void* head;                          // src: CommonLibF4 TESCondition.h
-};
 
 // src: RTTI (EffectSetting)
 class EffectSetting
@@ -302,7 +296,7 @@ public:
 void EffectSetting::FUN_14006f870()
 {
     effectSounds.FreeBlock();
-    conditions.FUN_14072aec0();
+    conditions.ClearAllConditionItems();
 }
 }   // namespace f4m_14006f870
 

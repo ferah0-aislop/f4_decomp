@@ -11,6 +11,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -478,11 +480,6 @@ public:
     }
 };
 
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
-
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
 {
@@ -512,10 +509,6 @@ private:
 
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
-
-enum IO_TASK_PRIORITY
-{
-};
 
 enum BS_TASK_STATE
 {
@@ -874,11 +867,6 @@ public:
         }
         return aspObject != 0;
     }
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
+#include "Umbra_TomeCollection_ErrorCode.h"
 
 // @f4 0x1428e6010
 namespace f4m_1428e6010 {
@@ -896,12 +897,9 @@ public:
     unsigned __int64 unka8;
 };
 namespace TomeCollection {
-enum ErrorCode {
-    SUCCESS = 0,
-    ERROR_OUT_OF_MEMORY = 1,
-    ERROR_INVALID_INPUT = 2,
-    ERROR_ALREADY_EXISTS = 3
-};
+using ::Umbra::TomeCollection::ErrorCode;
+using ::Umbra::TomeCollection::ERROR_OUT_OF_MEMORY;
+using ::Umbra::TomeCollection::ERROR_ALREADY_EXISTS;
 }
 class RuntimeTomeGenerator {
 public:

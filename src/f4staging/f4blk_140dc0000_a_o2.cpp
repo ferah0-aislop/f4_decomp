@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 
 // @f4 0x140dca3e0
@@ -33,9 +34,7 @@ public:
 
 // src: PC_PDB_2019 0x1402adb60
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {
-    kTorso = 0
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 // src: Paged arena for the limbs already queued for dismemberment.

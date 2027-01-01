@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "_NvAPI_Status.h"
 
 struct NVDRS_SETTING_VALUES;
 typedef unsigned int NvU32;
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
-enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 extern "C" int DAT_146734df0[];
 extern "C" void* DAT_146735f70;

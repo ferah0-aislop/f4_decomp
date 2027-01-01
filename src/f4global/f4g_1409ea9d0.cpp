@@ -8,6 +8,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "TBO_InstanceData.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -38,9 +39,6 @@ namespace BGSTypedFormValuePair
 {
     union SharedVal;
 }
-enum STAGGER_MAGNITUDE
-{
-};
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T0, template <class> class T1> class BSTSmartPointer;
 

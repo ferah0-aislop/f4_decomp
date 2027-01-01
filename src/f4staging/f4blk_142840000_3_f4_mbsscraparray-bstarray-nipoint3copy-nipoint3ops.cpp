@@ -4,11 +4,14 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiColorA.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142843460
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,14 +54,6 @@ public:
     };
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 extern NiColorA DAT_143848ca0;
 extern char DAT_146721908;
@@ -253,14 +248,6 @@ static inline int PrecisionState(uint64_t desc)
     return (bits == 0x40100000000000ULL || bits == 0) ? 1 : 0;
 }
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-
-    uint64_t unk00;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

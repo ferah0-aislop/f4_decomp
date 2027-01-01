@@ -6,14 +6,10 @@
 #include "NiPointer.h"
 #include "BSSpinLock.h"
 #include "NiRTTI.h"
+#include "NiColorA.h"
 
 // @f4 0x141cdf890
 namespace f4m_141cdf890 {
-class NiColorA
-{
-public:
-	float r, g, b, a;
-};
 
 extern const NiColorA DAT_143848ca0; // the default sphere colour
 

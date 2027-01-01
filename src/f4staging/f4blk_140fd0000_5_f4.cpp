@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fd5070
 namespace f4m_140fd5070 {
@@ -410,8 +412,8 @@ public:
     unsigned char eState;
 };
 
-namespace MagicSystem { enum CastingSource { CS_LEFT_HAND = 0 }; }      // enumerator name is a guess
-namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }        // enumerator name is a guess
+namespace MagicSystem { using ::MagicSystem::CastingSource; }      // enumerator name is a guess
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM; }        // enumerator name is a guess
 
 class BGSObjectInstance
 {

@@ -12,6 +12,8 @@
 #define NDEBUG
 #include <DirectXMath.h>
 #include "NiTObjectArray.h"
+#include "MEM_CONTEXT.h"
+#include "NiColor.h"
 
 // Names and layouts: src: PC_PDB_2019 unless noted.
 
@@ -30,11 +32,6 @@ class BSMultiBoundRoom;
 class BSCompoundFrustum;
 class BSCullingProcess;
 class ShadowSceneNode;
-
-enum MEM_CONTEXT
-{
-    MC_RENDER_ACCUMULATOR = 30
-};
 
 // The thread's current memory context.
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
@@ -288,13 +285,6 @@ public:
     };
 };
 
-class NiColor
-{
-public:
-    float r;   // 0x0
-    float g;   // 0x4
-    float b;   // 0x8
-};
 
 class NiFrustum
 {

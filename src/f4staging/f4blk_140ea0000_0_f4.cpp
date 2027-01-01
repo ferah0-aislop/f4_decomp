@@ -19,6 +19,7 @@
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140ea0240
 namespace f4m_140ea0240 {
@@ -1053,7 +1054,6 @@ struct PLAYER_TARGET_LOC
     bool bUnknown58;   // meaning unknown
 };
 struct BSSoundHandle { uint64_t uiUnknown00; };   // layout not modelled
-enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
 class MenuOpenCloseEvent; struct PositionPlayerEvent;
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;

@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141117180
 namespace f4m_141117180 {
@@ -916,11 +917,6 @@ class CombatTargetLocation : public RefCounted
 };
 
 
-class CombatObjectBase
-{
-public:
-	static uint32_t GenerateClassType(const char* apName);
-};
 
 extern uint32_t DAT_145ad9020;
 extern uint32_t DAT_145ad9024;

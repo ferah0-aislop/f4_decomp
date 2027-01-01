@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -13,6 +14,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f03ba0
 namespace f4m_140f03ba0 {
@@ -300,13 +303,6 @@ public:
     }
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;   // name is a guess
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -372,11 +368,6 @@ public:
 
 // The thread's memory context.
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
-
-// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
-enum MEM_CONTEXT
-{
-};
 
 class AutoMemContext
 {

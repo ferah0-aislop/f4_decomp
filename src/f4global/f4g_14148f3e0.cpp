@@ -1,3 +1,4 @@
+#define JSON_PATHARGUMENT_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string>
 #include <vector>
@@ -10,6 +11,9 @@
 #include <exception>
 #include <assert.h>
 #include <stdlib.h>
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
+#include "Json_PathArgument.h"
 namespace Json {
 typedef int Int;
 typedef unsigned int UInt;
@@ -31,7 +35,6 @@ class Features;
 typedef unsigned int ArrayIndex;
 class StaticString;
 class Path;
-class PathArgument;
 class Value;
 class ValueIteratorBase;
 class ValueIterator;
@@ -78,22 +81,6 @@ class RuntimeError;
 class LogicError;
 void throwRuntimeError(std::string const& msg);
 void throwLogicError(std::string const& msg);
-enum ValueType {
-  nullValue = 0,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
-enum CommentPlacement {
-  commentBefore = 0,
-  commentAfterOnSameLine,
-  commentAfter,
-  numberOfCommentPlacement
-};
 class StaticString {
  public:
   explicit StaticString(const char* czstring) : c_str_(czstring) {}
@@ -309,23 +296,6 @@ class Value {
   CommentInfo* comments_;
   size_t start_;
   size_t limit_;
-};
-class PathArgument {
- public:
-  friend class Path;
-  PathArgument();
-  PathArgument(ArrayIndex index);
-  PathArgument(const char* key);
-  PathArgument(const std::string& key);
- private:
-  enum Kind {
-    kindNone = 0,
-    kindIndex,
-    kindKey
-  };
-  std::string key_;
-  ArrayIndex index_;
-  Kind kind_;
 };
 class Path {
  public:
@@ -686,34 +656,6 @@ class StyledWriter : public Writer {
   int rightMargin_;
   int indentSize_;
   bool addChildValues_;
-};
-class StyledStreamWriter {
- public:
-  StyledStreamWriter(std::string indentation = "\t");
-  ~StyledStreamWriter() {}
- public:
-  void write(std::ostream& out, const Value& root);
- private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::ostream* document_;
-  std::string indentString_;
-  int rightMargin_;
-  std::string indentation_;
-  bool addChildValues_ : 1;
-  bool indented_ : 1;
 };
 #if defined(JSON_HAS_INT64)
 std::string valueToString(Int value);

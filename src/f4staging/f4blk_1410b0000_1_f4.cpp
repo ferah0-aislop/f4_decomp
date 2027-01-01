@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1410b0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "CFilter.h"
 
 // @f4 0x1410b1af0
 namespace f4m_1410b1af0 {
@@ -11,13 +13,6 @@ class NiPoint3;
 class NiAVObject;
 class TESFile;
 
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-
-    unsigned int uiFilter;
-};
 
 class hknpWorld : public hkReferencedObject
 {

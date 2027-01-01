@@ -1,5 +1,6 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -134,12 +135,6 @@ inline NiPointer<T>::NiPointer(const ObjectRefHandle &handle) throw()
                                                                      *this);
 }
 namespace GameScript {
-class RefrOrInventoryObj {
-public:
-  TESObjectREFR *pRef;
-  TESObjectREFR *pContainer;
-  unsigned short usUniqueID;
-};
 // src: PC_PDB_2019 0x14140b0e0
 TESObjectREFR *mem_ObjectReference_PlaceAtMe(
     BSScript::IVirtualMachine *apVM, unsigned auiStackID,

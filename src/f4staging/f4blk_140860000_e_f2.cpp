@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <new>
+#include "NodeUpdate.h"
 
 // @f4 0x14086e1e0
 namespace f4m_14086e1e0 {
@@ -128,7 +129,6 @@ extern void *FUN_14087aef0(void *);
 extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 extern float FUN_1408535e0(const CostPolicy &, const PathLocation &,
                            const PathLocation &, const PathTriangle &, float);
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;

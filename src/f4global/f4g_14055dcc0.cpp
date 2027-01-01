@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "NiPointer.h"
+#include "ScrapHeap.h"
 
 namespace BSContainer
 {
@@ -18,12 +19,6 @@ enum ForEachResult
 class Actor;
 class BGSArtObject;
 
-// src: PC_PDB_2019 (ScrapHeap::Allocate 0x141b13f70)
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-};
 
 
 // src: PC_PDB_2019 (BSTempEffect; only the effect type is read here)

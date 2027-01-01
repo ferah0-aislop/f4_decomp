@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "CFilter.h"
 
 // @f4 0x14072f010
 namespace f4m_14072f010 {
@@ -298,12 +299,6 @@ public:
     static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObj) throw();
 };
 
-class CFilter {
-public:
-    CFilter() {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    unsigned int uiFilter;
-};
 
 class hknpBSWorld;
 class bhkWorld {

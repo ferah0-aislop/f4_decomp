@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "Workshop_ContextData.h"
 #include "NiPointer.h"
+#include "INPUT_EVENT_TYPE.h"
 
 class TESObjectREFR;
 class Actor;
@@ -38,8 +39,6 @@ class PlayerCharacter : public Actor
 };
 
 extern NiPointer<PlayerCharacter> pPlayer;
-
-enum INPUT_EVENT_TYPE {};
 
 class ThumbstickEvent
 {

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "TESObjectREFR.h"
 #include "Setting.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140f8cfb0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -28,12 +29,6 @@ class TESObjectANIO;
 class SimpleAnimationGraphManagerLoadingTask;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-// src: PDB 1.10.155
-enum MEM_CONTEXT
-{
-    MC_GAME_ACTOR = 0x65
-};
 
 // src: PDB 1.10.155
 class AutoMemContext

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140810000_2_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
@@ -8,6 +9,8 @@
 #include "NiTransform.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140812ca0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -15,17 +18,12 @@ namespace f4m_140812ca0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 class BGSSynchronizedAnimationManager;
-struct BSTObjectArenaScrapAllocBase;
 
 extern BGSSynchronizedAnimationManager *DAT_1459d7608;
 extern const char DAT_14374bc00[];
 namespace BSStringUtilities {
   char *Rstrip(char *apString);
 }
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-};
 extern void FUN_141b13830(BSTObjectArenaScrapAllocBase *);
 
 struct SubgraphIdentifier;
@@ -86,10 +84,6 @@ template <class K, class V> struct BSTTuple {
 };
 typedef BSTTuple<BSFixedString, SceneEventData> EventTuple;
 
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *scrapHeap;
-  BSTObjectArenaScrapAllocBase() { FUN_141b13830(this); }
-};
 
 struct HeapArena;
 class ScrapArena;
@@ -137,7 +131,7 @@ public:
         page = free;
         free = free->next;
       } else {
-        page = static_cast<Page *>(scrapHeap->Allocate(sizeof(Page), 0x10));
+        page = static_cast<Page *>(pScrapHeap->Allocate(sizeof(Page), 0x10));
       }
       if (page) {
         page->next = 0;

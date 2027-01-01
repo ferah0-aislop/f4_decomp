@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x1409c5010
 namespace f4m_1409c5010 {
@@ -199,15 +200,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-// src: PC_PDB_2019 (CFilter: a collision filter; the system group is its high 16 bits)
-class CFilter
-{
-public:
-    CFilter() {}
-    unsigned short GetSystemGroup() const { return reinterpret_cast<const unsigned short*>(&uiFilter)[1]; }
-
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 (bhkCharacterController::SetNoSim)
 class bhkCharacterController

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESFile.h"
+#include "ContainerObject.h"
 
 // src: PC_PDB_2019 0x1405af310, Shared/TESForms/Character/TESNPC.cpp (names, layouts, local names).
 
@@ -111,11 +112,6 @@ public:
     bool Load(TESFile* apFile);
 private:
     unsigned char storage[0x18];
-};
-struct ContainerObject
-{
-    void* storage[2];
-    ContainerItemExtra* pExtra;
 };
 
 // ---- maps
@@ -952,8 +948,8 @@ bool TESNPC::Load(TESFile* apFile)
             }
             case 'DEOC':
                 if (DAT_1459daf58) {
-                    DAT_1459daf58->pExtra = new ContainerItemExtra();
-                    DAT_1459daf58->pExtra->Load(apFile);
+                    DAT_1459daf58->pItemExtra = new ContainerItemExtra();
+                    DAT_1459daf58->pItemExtra->Load(apFile);
                     DAT_1459daf58 = nullptr;
                 }
                 break;

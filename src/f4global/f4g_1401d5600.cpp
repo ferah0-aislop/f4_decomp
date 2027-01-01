@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 MemoryManager. All used allocation methods have canonical bindings.
 class IMemoryHeap; class BSSmallBlockAllocator;
@@ -49,7 +50,6 @@ protected:
 inline void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size,0,false); }
 inline void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size,0,false); }
 
-enum MEM_CONTEXT : int {};
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 // src: PC_PDB_2019 AutoMemContext; body reconstructed from the scoped TLS accesses.
 class AutoMemContext

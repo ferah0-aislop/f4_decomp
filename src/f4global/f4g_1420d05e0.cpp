@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 namespace Scaleform
 {
@@ -346,12 +347,6 @@ namespace Scaleform
                 UInt8 Flags;
                 UInt32 unk074;
                 int TraitsType;
-            };
-
-            enum BuiltinTraitsType
-            {
-                Traits_DisplayObjectContainer_Begin = 0x18,
-                Traits_DisplayObjectContainer_End = 0x1d
             };
 
             inline bool IsDisplayObjectContainer(const Traits& tr)

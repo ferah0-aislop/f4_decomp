@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include "NiPoint3A.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1425051d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -270,19 +272,6 @@ template <>
 const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>&
 BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>::operator=(const BSTSmartPointer& arRhs);
 
-// The write lock held for a scope.
-class BSAutoWriteLock
-{
-  public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class IMovementControllerInterface
 {

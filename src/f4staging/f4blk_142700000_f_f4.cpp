@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142700000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ScrapHeap.h"
 
 
 // @f4 0x14270ffd0
@@ -9,11 +10,6 @@ class MemoryManager;
 extern MemoryManager DAT_1438cc980;  // the MemoryManager singleton
 extern unsigned int DAT_1438cce00;   // its initialisation state (2 = ready)
 
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 class MemoryManager
 {

@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "NiColor.h"
 
 // @f4 0x1412b0130
 namespace f4m_1412b0130 {
@@ -159,14 +160,6 @@ enum HUDColorTypes {
 enum BackgroundColorTypes {
     kBackgroundColor_Normal = 0,
     kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
 };
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)

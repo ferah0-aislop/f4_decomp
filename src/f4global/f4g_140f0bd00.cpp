@@ -1,3 +1,4 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "NiObject.h"
@@ -14,6 +15,7 @@
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
 #include "NiNode.h"
+#include "BSAutoWriteLock.h"
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit
 // (as in the verified matches that use it).
@@ -35,19 +37,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arHandle) { this->iBits = arHandle.iBits; }
 };
 
-// Holds the write lock for its scope (as in the verified matches that use it).
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own; the brief's verified

@@ -15,6 +15,7 @@
 #include <DirectXPackedVector.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -98,12 +99,6 @@ public:
     unsigned short VertexCount;  // 164
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char DAT_1438cc980[];        // the buffer the memory manager lives in (MemoryManager::Instance's cbuffer)
 extern unsigned int DAT_1438cce00;  // its initialization state (MemoryManager::Instance's uiinitFence)

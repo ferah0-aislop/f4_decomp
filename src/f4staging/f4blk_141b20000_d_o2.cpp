@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <type_traits>
 #include <stdint.h>
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x141b2d050
 namespace f4m_141b2d050 {
@@ -857,9 +858,6 @@ InputEvent_141b2dac0* BSInputEventQueue_141b2dac0::GetCachedEvent(uint32_t event
 
 // @f4 0x141b2dbc0
 namespace f4m_141b2dbc0 {
-enum INPUT_EVENT_TYPE {
-    INPUT_EVENT_TYPE_BUTTON = 0
-};
 
 // src: PC_PDB_2019 (InputEvent: queued events are chained through pNext; a cached event is free while its
 // timestamp is -1)

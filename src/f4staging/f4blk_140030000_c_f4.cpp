@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140030000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSExtraData.h"
@@ -10,6 +11,9 @@
 #include "BSAutoReadLock.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14003c3f0
 namespace f4m_14003c3f0 {
@@ -172,18 +176,8 @@ struct AttachModFunctor;
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 
-enum IO_TASK_PRIORITY {};
 
 
-
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData
 {
@@ -403,10 +397,7 @@ class Mod;
 
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 

@@ -10,6 +10,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ExtraDataList.h"
 #include "BGSSaveGameBuffer.h"
+#include "IO_TASK_PRIORITY.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 // GetActorHandle takes the actor followed by the address of its return object.
@@ -177,7 +178,6 @@ namespace BSResource { class Location; }
 extern void FUN_141b7da70(const char*, const char*, BSResource::Location*);
 class IOManager;
 extern IOManager* DAT_145fff088;
-enum IO_TASK_PRIORITY { queuedAnimationPriority = 5 };
 extern void FUN_141ca3a10(IOManager*, IO_TASK_PRIORITY);
 class Script {
 public:

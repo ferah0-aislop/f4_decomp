@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411a3180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -115,13 +117,6 @@ public:
 // src: PC_PDB_2019 CombatPathingRequestGeneric<G,S> (named in the request's template argument)
 template<class G, class S> class CombatPathingRequestGeneric;
 
-// src: PC_PDB_2019 CombatPathingGoalPolicy (game/ai/combat/combatpathingpolicy.h:30, 8 bytes)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy() : pSearch(0) {}
-    CombatNavmeshSearch* pSearch;   // 0x0
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicySearch (game/ai/combat/combatbehaviorsearch.cpp:217, 80 bytes)
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy

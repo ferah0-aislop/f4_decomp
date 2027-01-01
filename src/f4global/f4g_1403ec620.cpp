@@ -1,3 +1,4 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
@@ -6,6 +7,8 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "TESFile.h"
+#include "BGSMod_Template_Items.h"
+#include "BSAutoWriteLock.h"
 
 // Chunk identifiers this function switches on (stored as four-character codes).
 enum {
@@ -142,17 +145,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 class BSExtraData;
 
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForWrite(); }
-  ~BSAutoWriteLock() {
-    if (pLock)
-      pLock->UnlockWrite();
-  }
-
-private:
-  BSReadWriteLock *pLock;
-};
 
 enum OBJECT_ACTION : int;
 
@@ -173,10 +165,6 @@ public:
 
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-  void Load(TESFile *apFile);
-};
 }
 }
 

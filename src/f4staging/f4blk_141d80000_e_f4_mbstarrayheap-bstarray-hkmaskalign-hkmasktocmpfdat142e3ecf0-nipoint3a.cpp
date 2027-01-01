@@ -5,6 +5,7 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142e3ecf0
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
@@ -14,6 +15,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <new>
+#include "CFilter.h"
 
 // @f4 0x141d8e5e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -47,14 +49,6 @@ class hknpCollisionQueryCollector;
 struct hknpBodyId;
 struct hknpCollisionResult;
 
-// src: PDB 1.10.155 (class CFilter, its member uiFilter, the constructor and its parameter)
-class CFilter
-{
-public:
-    CFilter(unsigned int iV) : uiFilter(iV) {}
-
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (class hknpThreadSafetyCheck, the size, acquireReadAccess and releaseReadAccess)
 class hknpThreadSafetyCheck

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,8 @@
 #include "Setting.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -87,12 +90,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-
-// src: PDB 1.10.155 (the scoped memory-context guard over the thread's
-// memory context; the enumerator names are not in the facts available here)
-enum MEM_CONTEXT
-{
-};
 
 class AutoMemContext
 {
@@ -369,13 +366,6 @@ class BSTSmallArray : public BSTArray<ElementType, BSTSmallArrayHeapAllocator<si
 {
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* unknown000;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

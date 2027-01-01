@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <d3d11.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141d18040
 namespace f4m_141d18040 {
@@ -425,11 +426,6 @@ static inline void* Allocate(uint64_t size, uint32_t alignment, bool aligned)
 {
     return MemoryManager::Instance().Allocate(size, alignment, aligned);
 }
-
-enum MEM_CONTEXT
-{
-    kRenderer = 0x18
-};
 
 class AutoMemContext
 {

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <windows.h>
 #include <intrin.h>
+#include "Scaleform_StatBasicValues.h"
 
 extern char DAT_142f19fb8; // src: Render URLBuilder vftable, GFx/GFx_Loader.h:560
 
@@ -16,17 +17,6 @@ typedef __int64             SInt64;
 typedef __int64             SPInt;
 typedef unsigned __int64    UPInt;
 typedef unsigned char       UByte;
-
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-    StatIME_Mem       = 3,
-    StatMV_Other_Mem  = 4,
-    StatMV_ASString_Mem = 5,
-};
 
 class MemoryHeap
 {

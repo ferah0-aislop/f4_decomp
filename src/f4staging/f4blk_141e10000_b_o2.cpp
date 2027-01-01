@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x141e1b0d0
 namespace f4m_141e1b0d0 {
@@ -159,11 +160,6 @@ struct __declspec(align(16)) hknpCollisionResult  // src: PC_PDB_2019 0x141e1be4
     std::aligned_storage<0x60, 16>::type resultData;
 };
 
-class CFilter  // src: PC_PDB_2019 0x141d80640
-{
-public:
-    unsigned int collisionLayerAndFlags;  // src: reasoned from the layer mask
-};
 
 class bhkNPCollisionObject  // src: PC_PDB_2019 0x141d80640
 {
@@ -238,7 +234,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
 
     if (HasAddress(world)) {
         const CFilter filter = arData.spColObj.m_pObject->GetCollisionFilterInfo();
-        const unsigned int layer = filter.collisionLayerAndFlags & 0x7f;
+        const unsigned int layer = filter.uiFilter & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;
         const unsigned int cloudTrapLayer = 16;

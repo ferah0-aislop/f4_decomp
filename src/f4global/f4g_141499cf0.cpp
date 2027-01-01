@@ -31,6 +31,8 @@ and license text in the source code. Note also that by accepting the
 Public Domain "license" you can re-license your copy using whatever
 license you like.
 */
+#include "Json_CommentPlacement.h"
+
 // Adapted from the JsonCpp stream reader.
 void FreeDefaultAlignedAllocation(void*);
 inline void __cdecl operator delete(void* p) { FreeDefaultAlignedAllocation(p); }
@@ -40,7 +42,6 @@ inline void __cdecl operator delete(void* p) { FreeDefaultAlignedAllocation(p); 
 #include <string>
 
 namespace Json {
-enum CommentPlacement { commentBefore, commentAfterOnSameLine, commentAfter, numberOfCommentPlacement };
 class Value {
 public:
     void setComment(const std::string&, CommentPlacement);

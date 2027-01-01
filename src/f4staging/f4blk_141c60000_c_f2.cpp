@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <float.h>
 #include <math.h>
+#include "NiColorA.h"
 
 // @f4 0x141c6c0e0
 namespace f4m_141c6c0e0 {
@@ -114,12 +115,6 @@ class __declspec(align(16)) NiBound
         float m_fRadius;
         int m_iRadiusAsInt;
     };
-};
-// src: PC_PDB_2019 NiColorA
-class NiColorA
-{
-  public:
-    float r, g, b, a;
 };
 // src: PC_PDB_2019 NiParticlesData
 class NiParticlesData : public NiObject

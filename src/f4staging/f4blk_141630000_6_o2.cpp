@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "ScrapHeap.h"
 
 // @f4 0x1416360b0
 namespace f4m_1416360b0 {
@@ -549,11 +550,6 @@ namespace f4m_141636b70 {
 // src: reasoned name unknown; kept as the placeholder.
 // Clears a scrap-heap table: releases every used entry, frees the block and resets the counts.
 
-class ScrapHeap
-{
-public:
-    void FUN_141b14580(void* p);
-};
 
 struct Entry141636b70
 {
@@ -593,7 +589,7 @@ void Table141636b70::FUN_141636b70()
             }
             ++entry;
         }
-        heap->FUN_141b14580(entries);
+        heap->Deallocate(entries);
         count = 0;
         unk08 = 0;
         entries = 0;

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141637030
 namespace f4m_141637030 {
@@ -152,9 +153,6 @@ struct SavedSyncClipGenData {
 };
 }
 
-struct ScrapHeap {
-    void Deallocate(void* apMem);
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 

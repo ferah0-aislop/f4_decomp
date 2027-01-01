@@ -10,6 +10,7 @@
 #include "NiObjectNET.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "ScrapHeap.h"
 
 // src: PC_PDB_2019 0x14280eda0 (function name and the parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumerator and parameter names, bases, layouts and virtual slots of the
@@ -442,13 +443,6 @@ extern NiCamera* DAT_146721ae0;
 // the scene graph byte of the shader manager's state (BSShaderManager::St.cSceneGraph in the PDB)
 extern unsigned char DAT_146721c19;
 
-// src: PDB 1.10.155 (the allocation and release members and their parameters)
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 uiSize, unsigned __int64 uiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PDB 1.10.155 (base, the members used, at their offsets, OnVisible and BuildSharedCompoundFrustum with their parameters, the size, 0x330, gaps named by their offset)
 class ShadowSceneNode : public NiNode

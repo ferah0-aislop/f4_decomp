@@ -7,6 +7,7 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x140dc0310
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -167,10 +168,6 @@ struct ContainerObjectVisitor
 };
 
 void FUN_140dd6830(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
-
-enum IO_TASK_PRIORITY
-{
-};
 
 // src: PC_PDB_2019 (TES)
 class TES

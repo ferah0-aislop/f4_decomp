@@ -3,14 +3,10 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "TESCondition.h"
 
 // @f4 0x140dcd290
 namespace f4m_140dcd290 {
-class TESCondition
-{
-public:
-	bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
-};
 
 class PackageLocation
 {

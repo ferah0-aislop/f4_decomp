@@ -1,6 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.cpp:1386, TreeCacheContainer::BuildChildPattern
 #include <stddef.h>
 #include <emmintrin.h>
+#include "Scaleform_Render_TreeNodeFlags.h"
+#include "Scaleform_StatBasicValues.h"
 
 extern unsigned int DAT_146591b80; // src: Render/Render_TreeCacheNode.cpp:29 (BuildPatternCount)
 
@@ -11,14 +13,6 @@ typedef unsigned char       UByte;
 typedef unsigned short      UInt16;
 typedef unsigned int        UInt32;
 typedef unsigned __int64    UPInt;
-
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core    = 16,
-    Stat_Mem          = StatGroup_Default + 1,
-    Stat_Default_Mem  = Stat_Mem + 1,
-};
 
 enum GStatRenderer
 {
@@ -156,36 +150,6 @@ enum EdgeAAMode
     EdgeAA_On      = 0x0004,
     EdgeAA_Off     = 0x0008,
     EdgeAA_Disable = 0x000C
-};
-
-// src: Render/Render_Constants.h:49
-enum TreeNodeFlags
-{
-    NF_Visible              = 0x0001,
-    NF_HasMask              = 0x0010,
-    NF_MaskNode             = 0x0020,
-    NF_3D                   = 0x0200,
-    NF_HasFilter            = 0x0400,
-    NF_HasViewMatrix3D      = 0x0800,
-    NF_HasProjectionMatrix3D= 0x1000,
-    NF_HasOrigScale9Parent  = 0x2000,
-    NF_3DChild              = 0x4000,
-    NF_EdgeAA_Inherit   = EdgeAA_Inherit,
-    NF_EdgeAA_On        = EdgeAA_On,
-    NF_EdgeAA_Off       = EdgeAA_Off,
-    NF_EdgeAA_Disable   = EdgeAA_Disable,
-    NF_EdgeAA_Mask      = 0x000C,
-    NF_Culled           = 0x0002,
-    NF_PartOfMask       = 0x0040,
-    NF_PartOfScale9     = 0x0080,
-    NF_PartOf3D         = 0x0100,
-    NF_PartOfFilter     = 0x0200,
-    NF_ExpandedBounds   = 0x0400,
-    NF_TreeNode_Mask    = NF_Visible | NF_HasMask | NF_MaskNode | NF_3D | NF_EdgeAA_Mask | NF_HasFilter |
-                          NF_HasViewMatrix3D | NF_HasProjectionMatrix3D | NF_HasOrigScale9Parent | NF_3DChild,
-    NF_CacheNode_Mask   = NF_TreeNode_Mask |
-                          NF_Culled | NF_PartOfMask | NF_PartOfScale9 | NF_ExpandedBounds | NF_3D |
-                          NF_HasOrigScale9Parent | NF_PartOf3D | NF_PartOfFilter
 };
 
 // src: Render/Render_TreeCacheNode.h:70

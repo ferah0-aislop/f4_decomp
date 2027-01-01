@@ -17,6 +17,8 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -311,11 +313,6 @@ namespace BGSMod
     {
         class Template;
 
-        class Items : public BaseFormComponent
-        {
-        public:
-            BSTArray<Template*> Templates;   // +08 name is a guess
-        };
     }
 }
 
@@ -327,15 +324,6 @@ class TESBoundAnimObject : public TESBoundObject
 };
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;     // +08
-    uint64_t uiUnknown10;     // meaning unknown
-    uint64_t uiUnknown18;     // meaning unknown
-    uint64_t uiUnknown20;     // meaning unknown
-    uint32_t uiUnknown28;     // meaning unknown
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -348,11 +336,6 @@ class TESMagicTargetForm
 {
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class BGSOpenCloseForm : public BaseFormComponent
 {

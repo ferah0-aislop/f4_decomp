@@ -15,6 +15,9 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "MEM_CONTEXT.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14033b140
 namespace f4m_14033b140 {
@@ -27,18 +30,10 @@ public:
 };
 
 namespace BGSMod { namespace Template {
-    class Items : public BaseFormComponent { BSTArray<void*> uiUnknown08; /* meaning unknown */ };
 }}
 class BGSTransform;
 
 namespace BSResource { struct ID; }
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned* pAddonsA;
-    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
-};
 class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* uiUnknown30; /* meaning unknown */
@@ -51,7 +46,6 @@ class TESMagicCasterForm {};
 class TESMagicTargetForm {};
 class DestructibleObjectData;
 class BGSSoundDescriptorForm;
-class BGSDestructibleObjectForm : public BaseFormComponent { DestructibleObjectData* pData; };
 class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSNativeTerminalForm : public BaseFormComponent { uint64_t uiUnknown08; /* meaning unknown */ };
 
@@ -70,9 +64,6 @@ public:
 };
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

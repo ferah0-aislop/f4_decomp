@@ -11,6 +11,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
 
 // @f4 0x1427d7000
 namespace f4m_1427d7000 {
@@ -192,7 +193,6 @@ void BSShaderManager::FinishInstancing()
 // @f4 0x1427d7350
 namespace f4m_1427d7350 {
 class NiTexture:public NiRefObject {};
-class NiColor {public:float r,g,b;};
 class BSShaderManager {
     BSShaderManager();
 public:static void SetFlatAmbientColor(const NiColor&);

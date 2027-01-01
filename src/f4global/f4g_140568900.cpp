@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "TESFile.h"
+#include "BGSMod_Template_Items.h"
 enum RecordChunk {
     kDATA = 0x41544144,
     kVMAD = 0x44414d56,
@@ -32,10 +33,6 @@ class TESFullName {
 };
 namespace BGSMod {
 namespace Template {
-class Items {
-  public:
-    void Load(TESFile *);
-};
 } // namespace Template
 } // namespace BGSMod
 extern __declspec(thread) unsigned DAT_146a8c9c0;

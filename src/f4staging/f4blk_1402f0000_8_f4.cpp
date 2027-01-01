@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESFile.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1402f8410
 namespace f4m_1402f8410 {
@@ -237,12 +238,6 @@ public:
     uint32_t m_actualChunkSize;
 };
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // The engine's memory manager.  src: f4decomp_symbols.json
 class MemoryManager {

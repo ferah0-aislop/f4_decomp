@@ -7,6 +7,7 @@
 #include <ctype.h>
 #include <string.h>
 #include "BGSKeyword.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1400cf140
 namespace f4m_1400cf140 {
@@ -533,11 +534,6 @@ bool FUN_1400cf840(ItemArray* array, void* const& item)
 
 // @f4 0x1400cf8e0
 namespace f4m_1400cf8e0 {
-class ScrapHeap {
-public:
-  void *FUN_141b13f70(uint64_t aSize, uint64_t aAlignment);
-  void FUN_141b14580(void *apMem);
-};
 class MemoryManager {
 public:
   static void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -595,7 +591,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
   if (!strchr(aInOutText.c_str(), '<'))
     return;
   unsigned size = aInOutText.length() + 1;
-  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(size, 8);
+  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
   strcpy_s(copy, size, aInOutText.c_str());
   aInOutText.FUN_140044040("", 0);
   char *cursor = copy;
@@ -653,7 +649,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     open = strchr(cursor, '<');
   }
   aInOutText.FUN_14006e150(cursor);
-  GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(copy);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(copy);
 }
 
 template void ReplaceTagsWithText<BaseNameParserFunc>(BSString &, BaseNameParserFunc &);
@@ -670,12 +666,6 @@ namespace f4m_1400cfc50 {
 // src: PDB 1.10.155 (MemoryManager::Instance, BSStringT's template arguments, members and member functions,
 //      TextPairParserFunc and its operator(), the parameter names)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;

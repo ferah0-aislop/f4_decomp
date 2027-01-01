@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRTTI.h"
+#include "NiColor.h"
 
 // @f4 0x1427cc150
 namespace f4m_1427cc150 {
@@ -168,14 +169,6 @@ namespace f4m_1427cce90 {
 
 extern NiRTTI DAT_146721908;   // BSLightingShaderProperty::ms_RTTI
 
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-    bool operator==(const NiColor& c) const { return r == c.r && g == c.g && b == c.b; }
-};
 
 class NiObject
 {

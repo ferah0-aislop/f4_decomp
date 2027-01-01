@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "INPUT_DEVICE.h"
 
 
 // @f4 0x1412aa4c0
@@ -43,13 +44,6 @@ class KeyEvent : public Event
 };
 }
 }
-
-// Input device kind handed to the device manager lookup.
-// src: PC_PDB_2019 0x1412aa4c0
-enum INPUT_DEVICE
-{
-    ID_KEYBOARD = 0
-};
 
 // src: PDB 1.10.155
 class IDEvent

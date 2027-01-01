@@ -8,6 +8,8 @@
 #include <math.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "MagicSystem_CastingSource.h"
+#include "BGSEquipType.h"
 
 // @f4 0x140f4b080
 namespace f4m_140f4b080 {
@@ -36,7 +38,8 @@ inline bool IsAutomatic(const TESObjectWEAP::InstanceData &data) {
   return ((data.flags >> 15) & 1) != 0;
 }
 namespace MagicSystem {
-enum CastingSource { Left, Right };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::Right;
 }
 class Actor;
 struct ActorVTable {
@@ -75,10 +78,6 @@ public:
 class PlayerControls {
 public:
   bool DoAction(DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY);
-};
-class BGSEquipType {
-public:
-  static short GetEquipTypeID(TESForm *);
 };
 class BSInputDeviceManager;
 extern bool FUN_141b2bf70(BSInputDeviceManager const *);

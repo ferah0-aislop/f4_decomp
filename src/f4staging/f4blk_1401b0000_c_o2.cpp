@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1401bc2a0
 namespace f4m_1401bc2a0 {
@@ -54,13 +55,6 @@ Object* FUN_1401bc310(Object* apThis)
 
 // @f4 0x1401bc340
 namespace f4m_1401bc340 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA DAT_1458d4ae8;
 
@@ -145,13 +139,6 @@ OcclusionPlane* FUN_1401bc420(const OcclusionPlaneDescription* description)
 
 // @f4 0x1401bc630
 namespace f4m_1401bc630 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA DAT_1458d4ae8;
 
@@ -257,13 +244,6 @@ Object* FUN_1401bcb10(Object* apThis)
 
 // @f4 0x1401bcb40
 namespace f4m_1401bcb40 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 extern NiColorA DAT_1458d4ae8;
 

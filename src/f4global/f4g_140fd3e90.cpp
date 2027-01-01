@@ -38,6 +38,8 @@
 #include "BSSoundHandle.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "NiNode.h"
+#include "MEM_CONTEXT.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -311,9 +313,6 @@ enum ITEM_REMOVE_REASON
 };
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 // src: PDB 1.10.155 (class template, member)
 template <class T, template <class> class TRefCountPolicy>
@@ -620,12 +619,6 @@ class TESAmmo : public TESForm
     uint8_t unknown020[0x190];
 };
 
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_GAME_PROJECTILE = 0x6a
-};
 
 // src: PDB 1.10.155 (member, constructor, destructor, Enter, Leave and their parameters); the thread's memory
 // context is set for the scope and the old one put back at its end

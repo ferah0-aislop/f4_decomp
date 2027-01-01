@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <string.h>
+#include "Scaleform_Render_DICommandSetType.h"
 
 // @f4 0x1423f57c0
 namespace f4m_1423f57c0 {
@@ -163,11 +164,9 @@ struct DIQueuePage : public ListNode<DIQueuePage>
     unsigned CaptureFrameId;
 };
 
-enum DICommandSetType
-{
-    DICommand_All,
-    DICommand_Displaying
-};
+using ::Scaleform::Render::DICommandSetType;
+using ::Scaleform::Render::DICommand_All;
+using ::Scaleform::Render::DICommand_Displaying;
 
 class DICommandQueue;
 

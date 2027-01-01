@@ -4,13 +4,13 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b8bc0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace f4m_1424b8bc0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-struct BSNavmeshVertex { NiPoint3 location; };
 struct BSNavmeshTriangle {
     unsigned short vertex[3], edge[3];
     float height;
@@ -59,8 +59,8 @@ bool BSNavmesh::Validate()
         const unsigned short a = tri->vertex[0], b = tri->vertex[1], c = tri->vertex[2];
         if (a == b || a == c || b == c)
             bnavmeshIsValid = false;
-        const NiPoint3 ab = element(Vertices, b).location - element(Vertices, a).location;
-        const NiPoint3 ca = element(Vertices, a).location - element(Vertices, c).location;
+        const NiPoint3 ab = element(Vertices, b).Location - element(Vertices, a).Location;
+        const NiPoint3 ca = element(Vertices, a).Location - element(Vertices, c).Location;
         float area = ab.Cross(-ca).z;
         if (!(area > 0.001f))
             bnavmeshIsValid = false;

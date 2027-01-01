@@ -31,6 +31,7 @@
 #include "BGSEquipIndex.h"
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
+#include "CFilter.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -62,7 +63,6 @@ class HandleManager;
 class TESObjectCELL;
 class AIProcess;
 class ActorKnowledge;
-class CFilter;
 
 // Partial reference layout including the virtual queries used by magnetism.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -708,12 +708,6 @@ public:
     Detection* detection;
 };
 
-class CFilter
-{
-public:
-    CFilter() : value(0) {}
-    unsigned int value;
-};
 
 struct bhkCollisionQueryResultHandle
 {
@@ -840,7 +834,7 @@ inline bool PlayerMagnetismUtil::ActorTargetFinder::operator()(const BSPointerHa
             ray.ray.m_direction.m_quad = _mm_andnot_ps(_mm_cmpeq_ps(dir, _mm_setzero_ps()), dir);
             ray.ray.m_invDirection.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(ray.ray.m_direction);
             ray.ray.m_invDirection.setInt24W(_mm_movemask_ps(_mm_cmpge_ps(ray.ray.m_direction.m_quad, _mm_setzero_ps())) & 7);
-            ray.filterInfo = actor->GetCollisionFilter().value & 0xffff0000;
+            ray.filterInfo = actor->GetCollisionFilter().uiFilter & 0xffff0000;
             bhkCollisionQueryRequest request(ray);
             request.mask = 0x28026617;
             request.flags |= 128;

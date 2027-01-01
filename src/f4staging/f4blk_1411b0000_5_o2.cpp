@@ -15,6 +15,8 @@
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411b5020
 namespace f4m_1411b5020 {
@@ -461,12 +463,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -737,12 +733,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -1294,12 +1284,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -1557,12 +1541,6 @@ public:
 extern CombatPathManager* DAT_145a5c770;    // the combat path manager
 
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: symbol map (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
@@ -2085,12 +2063,6 @@ extern CombatPathManager* DAT_145a5c770;    // the combat path manager
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    uint8_t pad00[0x08];
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -2369,19 +2341,9 @@ public:
     BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
-// The head of every pathing goal policy.  src: PC_PDB_2019 CombatPathingGoalPolicy
-class CombatPathingGoalPolicy {
-public:
-    CombatNavmeshSearch* pSearch;
-};
 
 class BSNavmesh;
 
-// A triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriHandle
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a triangle of a navmesh.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {

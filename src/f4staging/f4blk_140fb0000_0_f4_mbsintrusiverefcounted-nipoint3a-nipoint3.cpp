@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140fb05d0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -98,10 +99,6 @@ template <> class BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntr
 class hknpBSWorld;
 struct hknpBodyId {
     unsigned value;
-};
-class CFilter {
-  public:
-    unsigned uiFilter;
 };
 class bhkNPCollisionObject {
   public:

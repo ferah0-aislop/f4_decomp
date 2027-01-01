@@ -18,6 +18,7 @@
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSDestructibleObjectForm.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -306,8 +307,6 @@ class TESIcon : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
 class TESValueForm : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
 // src: PDB 1.10.155 (class, base, size)
 class TESWeightForm : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSDestructibleObjectForm : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
 // src: PDB 1.10.155 (class, base, size)
 class BGSMessageIcon : public BaseFormComponent { public: uint8_t unknown008[0x10]; };
 // src: PDB 1.10.155 (class, base, size)

@@ -4,6 +4,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "BSTArray_inst.h"
@@ -14,6 +15,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandleManager.h"
 #include "NiObjectNET.h"
+#include "NiColor.h"
 
 // @f4 0x140ec4430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -163,11 +165,6 @@ public:
 
 extern float DAT_145c08da8, DAT_145c08da4, DAT_145c08da0;
 extern float DAT_142c5b73c, DAT_142c4b1f0, DAT_142c52e94, DAT_142c48d60;
-class NiColor {
-public:
-    float r, g, b;
-    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-};
 namespace BSProceduralGeometry { namespace BendableSpline {
 struct GenerationParams {
     NiPoint3 StartPos;

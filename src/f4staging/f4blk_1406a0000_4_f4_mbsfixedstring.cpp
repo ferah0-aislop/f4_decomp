@@ -13,6 +13,7 @@
 #include "BGSKeyword.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BGSBipedObjectForm.h"
 
 // @f4 0x1406a4140
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -403,11 +404,6 @@ public:
     uint64_t uiUnknown08;
 };
 
-class BGSBipedObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
 
 
 class BGSAttackDataForm : public BaseFormComponent

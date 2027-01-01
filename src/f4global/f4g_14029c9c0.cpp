@@ -6,6 +6,7 @@
 #define HK_MASKTOCMP_F DAT_142c6a570
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -20,6 +21,8 @@
 #include "hknpCollisionTypes.h"
 #include <new>
 #include <DirectXMath.h>
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 using namespace DirectX;
 extern const __m128 DAT_1458e2940;
 extern const XMVECTORF32 DAT_142c4a520;
@@ -322,18 +325,6 @@ class hknpScaledConvexShape : public hknpShape
 {
 public:
     hknpShape* m_childShape;
-};
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 uiSize, unsigned __int64 uiAlign);
-    void Deallocate(void* pData);
-};
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
 };
 template <int Alignment>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase

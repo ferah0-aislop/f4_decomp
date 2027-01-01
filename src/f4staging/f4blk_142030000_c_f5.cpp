@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <new>
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x14203c760
 namespace f4m_14203c760 {
@@ -93,17 +94,8 @@ public:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -724,17 +716,8 @@ public:
     };
 };
 
-enum StatBasicValues
-{
-    StatGroup_Default = 0,
-    StatGroup_Core = 16,
-    Stat_Mem = StatGroup_Default + 1,
-    Stat_Default_Mem = Stat_Mem + 1,
-    StatHeap_Start = StatGroup_Core,
-    Stat_MaxId = 64 << 6,
-    Stat_EntryCount = 512,
-    HeapId_Default = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 
 // src: Kernel/SF_AllocInfo.h:33 (shipping form at :56)
 struct AllocInfo

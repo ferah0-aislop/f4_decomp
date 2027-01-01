@@ -4,6 +4,9 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
+#include "StreamContactSolver_JacHeaderFlags.h"
+#include "StreamContactSolver_JacHeaderType.h"
+#include "StreamContactSolver_ModifierType.h"
 
 // @f4 0x1416bf3a0
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -197,26 +200,18 @@ public:
 
 namespace StreamContactSolver {
 using namespace hknpStreamContactSolverTypes;
-enum JacHeaderType {
-    JH_SHIFT_DYNAMIC_STATIC = 0,
-    JH_SHIFT_NOT_CONTIG = 1,
-    JH_SHIFT_PAIR = 2,
-    JH_SHIFT_PURE = 3,
-    JH_SHIFT_NOT_BRANCHING = 4,
-    JH_DYNAMIC_STATIC = 1,
-    JH_NOT_CONTIG = 2,
-    JH_PAIR = 4,
-    JH_PURE = 8,
-    JH_NOT_BRANCHING = 16
-};
-enum JacHeaderFlags {
-    JH_NO_FLAGS = 0,
-    JH_IS_LINK_FLIPPED = 1,
-    JH_CONVERGE = 2,
-    JH_ENABLE_STICKY = 4,
-    JH_SURFACE_VELOCITY_DIRTY = 8
-};
-enum ModifierType { MODIFIER_MASSCHANGER = 1, MODIFIER_SURFACEVEL = 2, MODIFIER_MFOLD_DATA = 0x1c };
+using ::StreamContactSolver::JacHeaderType;
+using ::StreamContactSolver::JH_DYNAMIC_STATIC;
+using ::StreamContactSolver::JH_NOT_CONTIG;
+using ::StreamContactSolver::JH_PURE;
+using ::StreamContactSolver::JacHeaderFlags;
+using ::StreamContactSolver::JH_IS_LINK_FLIPPED;
+using ::StreamContactSolver::JH_CONVERGE;
+using ::StreamContactSolver::JH_ENABLE_STICKY;
+using ::StreamContactSolver::ModifierType;
+using ::StreamContactSolver::MODIFIER_MASSCHANGER;
+using ::StreamContactSolver::MODIFIER_SURFACEVEL;
+using ::StreamContactSolver::MODIFIER_MFOLD_DATA;
 
 struct WriterHelperContig {
     template <typename T>

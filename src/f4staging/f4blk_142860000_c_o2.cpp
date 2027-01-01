@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiColorA.h"
 
 // @f4 0x14286c140
 namespace f4m_14286c140 {
@@ -39,10 +40,6 @@ template <class T>
 class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T>> {};
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
-class NiColorA {
-public:
-  float r, g, b, a;
-};
 
 class ImageSpaceEffectParam {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -10,6 +11,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x140bf7630
 namespace f4m_140bf7630 {
@@ -56,11 +58,6 @@ class WorkshopMenuGeometry : public SimpleAnimationGraphManagerHolder,
 public:
   virtual ~WorkshopMenuGeometry();
   WorkshopMenuGeometry();
-};
-class NiColor {
-public:
-  float r, g, b;
-  NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
 };
 struct ModelArgs {
   ModelArgs() throw()

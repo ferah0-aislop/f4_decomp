@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <d3d11.h>
 #include <xmmintrin.h>
+#include "BSGraphics_Format.h"
 
 // @f4 0x141d0a370
 namespace f4m_141d0a370 {
@@ -918,7 +919,7 @@ namespace BSGraphics
         ID3D11RenderTargetView* rtView[6];
         ID3D11ShaderResourceView* srView;
     };
-    enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
+    using ::BSGraphics::Format;
     struct RenderTargetProperties
     {
         unsigned int uiWidth, uiHeight;

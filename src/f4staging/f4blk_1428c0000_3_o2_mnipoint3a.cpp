@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiColor.h"
 
 // @f4 0x1428c3490
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -63,10 +64,6 @@ XMMATRIX XMMatrixMultiplyTranspose(const XMMATRIX& M1, const XMMATRIX& M2)
 }
 using DirectX::XMMATRIX;
 
-struct NiColor
-{
-    float r, g, b;
-};
 
 class NiLight
 {

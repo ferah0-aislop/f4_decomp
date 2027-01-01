@@ -26,6 +26,8 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandleManager.h"
 #include "BGSObjectInstance.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -258,9 +260,6 @@ enum ITEM_REMOVE_REASON
 };
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 // src: PDB 1.10.155 (class template, member)
 template <class T, template <class> class TRefCountPolicy>
@@ -468,11 +467,6 @@ enum ImpactResult
 
 namespace BGSBodyPartDefs
 {
-    // src: PDB 1.10.155 (enumeration, the enumerator used here)
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1
-    };
 }
 
 

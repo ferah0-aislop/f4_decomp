@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140e88060
 namespace f4m_140e88060 {
@@ -403,11 +404,6 @@ public:
     BSClothExtraData*& operator[](uint32_t auiIndex) { return static_cast<BSClothExtraData**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

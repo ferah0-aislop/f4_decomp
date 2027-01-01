@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1414513d0
 namespace f4m_1414513d0 {
@@ -27,20 +28,8 @@ class TESObjectREFR;
 class TESWeather;
 
 namespace GameScript {
-class FormOrInventoryObj {
-public:
-    FormOrInventoryObj();
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 }
 
 namespace BSScript {

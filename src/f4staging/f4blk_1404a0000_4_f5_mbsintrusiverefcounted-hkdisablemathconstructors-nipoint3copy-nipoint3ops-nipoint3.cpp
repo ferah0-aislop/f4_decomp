@@ -31,6 +31,8 @@
 #include "NiObjectNET.h"
 #include "NiTObjectArray.h"
 #include "NiUpdateData.h"
+#include "TESCondition.h"
+#include "TESModel.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -389,20 +391,6 @@ public:
     // Q14: Pass the handle by const reference to model the indirect argument of the nontrivial value type.
     bool FUN_140811870(const ObjectRefHandle& ahReference) const;
 };
-// ---- camera shot ----
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString cModel;                   // 0x8
-    void* pTexturesA;                       // 0x10
-    void* pMaterialsA;                      // 0x18
-    unsigned int* pAddonsA;                 // 0x20
-    unsigned char uiNumTextures;            // 0x28
-    unsigned char uiNumTexturesSRGB;        // 0x29
-    unsigned char uiNumAddons;              // 0x2a
-    unsigned char NumMaterials;             // 0x2b
-    unsigned char cFlags;                   // 0x2c
-};
 class TESImageSpaceModifier;
 class TESImageSpaceModifiableForm : public BaseFormComponent
 {
@@ -461,7 +449,6 @@ NiCamera* FUN_140d3c6b0();   // Main::MenuRootCamera
 
 // src: PC_PDB_2019 TESCondition
 class TESConditionItem;
-class TESCondition { public: TESConditionItem* pHead; };
 
 // src: PDB 1.10.155 (BGSCameraShot, its enumerations, CAMERA_SHOT_DATA)
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm

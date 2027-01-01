@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x140fd2080
 namespace f4m_140fd2080 {
@@ -71,14 +72,6 @@ namespace f4m_140fd22b0 {
 class NiAVObject;
 class bhkNPCollisionObject;
 
-class CFilter {
-public:
-    uint16_t flagsAndLayer;
-    uint16_t systemGroup;
-
-    CFilter() : flagsAndLayer(0), systemGroup(0) {}
-    uint16_t GetSystemGroup() const { return systemGroup; }
-};
 
 class NiRefObject {
 public:

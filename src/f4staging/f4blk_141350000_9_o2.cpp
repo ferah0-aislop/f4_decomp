@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "Severity.h"
 
 
 // @f4 0x141359110
@@ -13,14 +14,6 @@ struct BGSBaseAlias;
 struct IVirtualMachine
 {
     void** __vftable;  // +0x00
-};
-
-// BSScript::ErrorLogger::Severity: error severity level.  // src: PDB 1.10.155
-enum class Severity : int
-{
-    kWarning = 0,
-    kError = 1,
-    kFatal = 2,
 };
 
 
@@ -222,14 +215,6 @@ struct BGSBaseAlias;
 struct IVirtualMachine
 {
     void** __vftable;  // +0x00
-};
-
-// BSScript::ErrorLogger::Severity: error severity level.  // src: PDB 1.10.155
-enum class Severity : int
-{
-    kWarning = 0,
-    kError = 1,
-    kFatal = 2,
 };
 
 

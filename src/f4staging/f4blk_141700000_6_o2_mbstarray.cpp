@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <new>
 #include <utility>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1417061f0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,11 +15,6 @@ namespace f4m_1417061f0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

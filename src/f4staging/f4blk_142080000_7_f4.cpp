@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x142087060
 namespace f4m_142087060 {
@@ -960,13 +963,7 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration and the enumerators of the date, qualified-name, XML and XML list types)
-            enum BuiltinTraitsType
-            {
-                Traits_Date = 8,
-                Traits_QName = 12,
-                Traits_XML = 13,
-                Traits_XMLList = 14
-            };
+            using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
             // src: PDB 1.10.155 (class, base, members Flags, TraitsType and pVM, GetTraitsType, IsInstanceTraits, GetVM);
             // the members between are gaps; the class-traits flag is bit 5 (a literal, the PDB lacks the enumerator)
@@ -1046,31 +1043,10 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumerations and enumerators)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1,
-                    MN_NS_Multi = 2,
-                    MN_NameLate = 4,
-                    MN_Attr = 8
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+                using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")

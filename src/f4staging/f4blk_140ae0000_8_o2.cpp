@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x140ae8780
 namespace f4m_140ae8780 {
@@ -74,14 +75,6 @@ public:
     T fBottom;
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct UIShaderColors
 {

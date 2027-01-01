@@ -2,24 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "NiColorA.h"
 
 // @f4 0x14126ee90
 namespace f4m_14126ee90 {
-class NiColorA
-{
-public:
-	bool operator==(const NiColorA& arOther) const
-	{
-		if (r == arOther.r && g == arOther.g && b == arOther.b && a == arOther.a)
-			return true;
-		return false;
-	}
-
-	float r;
-	float g;
-	float b;
-	float a;
-};
 
 // An optional value: aligned storage for one T and a flag saying whether it holds one.
 template <class T>

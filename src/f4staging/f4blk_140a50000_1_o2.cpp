@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x140a510c0
 namespace f4m_140a510c0 {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct GameUIModelLayout
 {

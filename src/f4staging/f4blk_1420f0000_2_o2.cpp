@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "NiColorA.h"
 
 // @f4 0x1420f2040
 namespace f4m_1420f2040 {
@@ -121,15 +122,6 @@ public:
     T m_bottom;
 };
 
-// src: PC_PDB_2019 (NiColorA, 16 bytes)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 (struct UIShaderColors, 0x38 bytes); member names reasoned
 struct UIShaderColors
@@ -414,10 +406,6 @@ public:
     T m_bottom;   // 0c
 };
 
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 struct UIShaderColors {
     NiRect<float> BackgroundQuad;   // 00

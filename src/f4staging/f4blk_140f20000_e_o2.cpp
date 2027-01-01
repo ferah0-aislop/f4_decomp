@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140f2e070
 namespace f4m_140f2e070 {
@@ -736,12 +737,6 @@ void FUN_140f2e990(RefCountedArray* array, bool freeMemory)
 
 // @f4 0x140f2ea10
 namespace f4m_140f2ea10 {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
 template <uint32_t ALIGN>

@@ -6,6 +6,7 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BGSBipedObjectForm.h"
 
 // @f4 0x1409d5000
 namespace f4m_1409d5000 {
@@ -31,13 +32,6 @@ public:
     BSReadWriteLock ExtraLock;
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-    void* vtable;
-    uint32_t uiSlots;
-};
 
 class TESObjectARMOPad
 {

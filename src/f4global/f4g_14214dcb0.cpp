@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_RenderTargetUse.h"
 
 // src: PC_PDB_2019 0x14214dcb0 (function name, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -202,13 +203,6 @@ namespace Scaleform
         struct BlendState
         {
             static bool IsTargetAllocationNeededForBlendMode(BlendMode mode);
-        };
-
-        // src: PDB 1.10.155 (enum RenderTargetUse)
-        enum RenderTargetUse
-        {
-            RTUse_Unused = 0,
-            RTUse_Unused_Cacheable = 2
         };
 
         // src: PDB 1.10.155 (class template Size)

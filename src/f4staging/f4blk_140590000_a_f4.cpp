@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 // @f4 0x14059a060
 namespace f4m_14059a060 {
@@ -542,11 +543,6 @@ template <class T>
 struct Unknown1402c3700Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// A list of conditions.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
-};
 
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)

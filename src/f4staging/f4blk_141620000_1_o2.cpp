@@ -15,6 +15,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141621380
 namespace f4m_141621380 {
@@ -83,10 +84,6 @@ extern unsigned __int64 DAT_145a58600;   // BSBehaviorGraphSwapSingleton* pinsta
 extern unsigned DAT_1467347b4;           // _tls_index (DAT_146a8c9c0 comes from Setting.h)
 
 class hkaSkeleton;
-enum MEM_CONTEXT
-{
-    MC_HAVOK_BEHAVIOR = 0x73
-};
 
 class AutoMemContext
 {

@@ -11,6 +11,7 @@
 #include "MagicTarget.h"
 #include <new>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140c853d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -171,11 +172,6 @@ public:
     bool bPlacement;                                        // 0xc0
     bool bSummonStarted;                                    // 0xc1
     bool bSummonVisualPlaced;                               // 0xc2
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

@@ -12,12 +12,8 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_TypeInfo.h"
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_VM_BIND = 0x16
-};
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // the thread-local current memory context
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
@@ -49,12 +45,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlign);
-    void Deallocate(void* apMemory);
-};
 
 // src: PDB 1.10.155 (the policy's acquire and release)
 template <class T>

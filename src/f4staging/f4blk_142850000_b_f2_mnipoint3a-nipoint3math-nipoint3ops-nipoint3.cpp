@@ -4,9 +4,11 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
 
 // @f4 0x14285be50
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -19,16 +21,6 @@ namespace f4m_14285be50 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-struct NiColor {
-    float r, g, b;
-    NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
-    NiColor &operator*=(float s) {
-        r *= s;
-        g *= s;
-        b *= s;
-        return *this;
-    }
-};
 extern const __m128 DAT_142c48f50, DAT_142c4a520;
 static inline __m128 Dot3(__m128 a, __m128 b) {
     __m128 sum = _mm_mul_ps(a, b);

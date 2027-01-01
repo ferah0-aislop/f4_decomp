@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_FilterType.h"
 
 // @f4 0x14228f110
 namespace f4m_14228f110 {
@@ -543,13 +544,10 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_Blur,
-            Filter_Shadow,
-            Filter_Glow,
-            Filter_Bevel
-        };
+        using ::Scaleform::Render::FilterType;
+        using ::Scaleform::Render::Filter_Blur;
+        using ::Scaleform::Render::Filter_Shadow;
+        using ::Scaleform::Render::Filter_Glow;
 
         enum
         {
@@ -882,13 +880,10 @@ namespace Scaleform
             };
         };
 
-        enum FilterType
-        {
-            Filter_Blur,
-            Filter_Shadow,
-            Filter_Glow,
-            Filter_Bevel
-        };
+        using ::Scaleform::Render::FilterType;
+        using ::Scaleform::Render::Filter_Blur;
+        using ::Scaleform::Render::Filter_Shadow;
+        using ::Scaleform::Render::Filter_Glow;
 
         enum
         {

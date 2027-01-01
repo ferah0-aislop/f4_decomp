@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global new over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -22,12 +23,6 @@ inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_VM_TYPES = 0x15
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code. The

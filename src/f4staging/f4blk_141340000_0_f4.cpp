@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "Setting.h"
 #include <string.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141340230
 namespace f4m_141340230 {
@@ -643,11 +644,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value, Table>, public BSTScatter
 public:
     bool GetAt(const Key& arKey, Value& arValue) const { return this->GetAtImpl(arKey, arValue); }
     bool RemoveAt(const Key& arKey) { return this->RemoveAtImpl(arKey); }
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

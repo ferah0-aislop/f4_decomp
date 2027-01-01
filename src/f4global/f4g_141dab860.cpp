@@ -25,15 +25,10 @@
 #include "NiPointer.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x141dab860 (function name, parameters and recorded locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout of the stand-in types)
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_HAVOK_SYSTEM = 0x32
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

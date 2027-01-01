@@ -5,6 +5,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NiColorA.h"
 
 // @f4 0x1401bb000
 namespace f4m_1401bb000 {
@@ -1072,13 +1073,6 @@ public:
     float y;
 };
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class BSFadeNode;
 class BGSPrimitivePlane;

@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -23,6 +24,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "BSAutoReadLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -313,12 +315,6 @@ public:
     FormIDSetTable Table;               // 0x8
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;                   // 0x0
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

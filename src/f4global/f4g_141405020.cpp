@@ -274,20 +274,6 @@ namespace GameScript
         unsigned int uiStackID;
     };
 
-    class FormOrInventoryObj
-    {
-    public:
-        FormOrInventoryObj(unsigned __int64 ahObj);
-        FormOrInventoryObj();
-
-        TESForm* GetForm() const;
-        TESObjectREFR* GetContainer() const;
-        unsigned short GetUniqueID() const;
-
-        TESForm* pFormOrContainer;
-        unsigned short usUniqueID;
-        uint8_t unknown00A[6];
-    };
 
     void LogFormError(const TESForm* apObj, const char* apError, BSScript::IVirtualMachine* apVM, const unsigned int aStackID,
                       BSScript::ErrorLogger::Severity aSeverity);

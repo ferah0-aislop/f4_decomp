@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -207,11 +208,6 @@ struct AnimationEventCallbackMap
 };
 
 BSContainer::ForEachResult FUN_1412cc1a0(const BSScript::Object* pObject, const AnimationEventCallbackPtr& spCallback);
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

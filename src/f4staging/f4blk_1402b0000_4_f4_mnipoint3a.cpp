@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_4_f4_mnipoint3a.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include <new>
 #include <stdint.h>
 #include "NiAVObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402b4200
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -83,10 +85,6 @@ public:
   BSGraphics::IndexBuffer *GetCustomIndexBuffer() { return vtable->getCustomIndexBuffer(this); }
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 
 struct Chunk {
   unsigned int entries[32];

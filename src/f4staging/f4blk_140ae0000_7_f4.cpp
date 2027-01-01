@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
@@ -13,6 +14,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // @f4 0x140ae7310
 namespace f4m_140ae7310 {
@@ -236,10 +238,6 @@ public:
             if (old && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&old->m_uiRefCount))) old->DeleteThis();
         }
     }
-};
-struct NiColorA {
-    float r,g,b,a;
-    NiColorA(float red, float green, float blue, float alpha) : r(red),g(green),b(blue),a(alpha) {}
 };
 class NiObjectNET : public NiRefObject {
 public:

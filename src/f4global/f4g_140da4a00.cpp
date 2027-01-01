@@ -4,6 +4,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -11,6 +12,9 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "NiColor.h"
+#include "TESModel.h"
 
 // The part of DirectXMath this function uses.
 namespace DirectX
@@ -241,7 +245,7 @@ class HandleManager;
 class bhkWorld;
 class Projectile;
 
-namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
+namespace BGSBodyPartDefs {  }
 
 // The thread's memory context, set for the duration of a scope.
 // Q14: accessors of the thread's memory context, kept for the compiled form.
@@ -699,14 +703,6 @@ struct DecalData
     unsigned char ucColorB;               // 0x22
 };
 
-// src: PC_PDB_2019 (TESModel: the model name accessor)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();   // slot 7 (+0x38)
-
-    uint64_t unk008, unk010, unk018, unk020, unk028;
-};
 
 // src: PC_PDB_2019 (BGSImpactData: its model base, the orientation, the texture sets and DData at their offsets)
 class BGSImpactData : public TESForm, public TESModel
@@ -1050,15 +1046,7 @@ public:
 };
 
 // src: PC_PDB_2019 (DECAL_CREATION_DATA: members at their offsets, the out-of-line constructor)
-class NiColor
-{
-public:
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    float r;
-    float g;
-    float b;
-};
+
 
 class DECAL_CREATION_DATA
 {

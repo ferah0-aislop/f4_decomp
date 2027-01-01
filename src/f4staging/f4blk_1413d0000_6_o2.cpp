@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413d6020
 namespace f4m_1413d6020 {
@@ -390,20 +391,8 @@ class TESObjectREFR;
 
 namespace GameScript {
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
 
 }  // namespace GameScript
 

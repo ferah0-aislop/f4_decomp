@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x140da6180
 namespace f4m_140da6180 {
@@ -224,12 +225,6 @@ public:
 class NiAVObject;
 class HitData;
 class AIProcess;
-
-// src: PC_PDB_2019 (STAGGER_MAGNITUDE)
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0
-};
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm

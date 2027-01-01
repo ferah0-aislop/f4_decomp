@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14100f050
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -226,11 +227,6 @@ public:
     unsigned int uiData;             // +0x04
 };
 
-class BSNavmeshVertex
-{
-public:
-    NiPoint3 Location;
-};
 
 class BSNavmesh
 {

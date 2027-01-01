@@ -6,16 +6,12 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141da64a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_141da64a0 {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 extern __declspec(thread) int DAT_146a8c9c0;
 

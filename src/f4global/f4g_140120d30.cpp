@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ContainerObject.h"
 
 namespace BSContainer {
 enum ForEachResult {
@@ -49,11 +50,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-class ContainerObject {
-public:
-    uint32_t uiCount;
-    TESBoundObject* pObject;
-};
 
 class TESContainer : public BaseFormComponent {
 public:
@@ -139,7 +135,7 @@ struct ContainerReferenceVisitor {
         if (apEntry) {
             uint32_t uiCount = apEntry->uiCount;
             BGSInventoryItem& rCurrent = rItem;
-            rCurrent.pObject = apEntry->pObject;
+            rCurrent.pObject = apEntry->pObj;
             if (rCurrent.spStackData.pPtr) {
                 rCurrent.spStackData.pPtr->uiCount = uiCount < 1 ? 1 : uiCount;
             }

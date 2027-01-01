@@ -10,13 +10,13 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSAutoReadLock.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14035d830
 namespace f4m_14035d830 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern void *AllocateDefaultAlignedBytes(size_t);
 class TESWorldSpace;
-enum IO_TASK_PRIORITY {};
 
 
 namespace BSBTreeFile {

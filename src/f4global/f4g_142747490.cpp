@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -20,11 +21,6 @@ inline void operator delete(void* apPtr)
 #include "BSScript_ErrorLogger.h"
 #include <intrin.h>
 #include <string.h>
-
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

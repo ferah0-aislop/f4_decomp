@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1428444a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -134,11 +136,6 @@ extern const BSFixedString DAT_146723180;
 extern const NiRTTI DAT_146721908;
 extern const NiPoint3 DAT_145c08da0;
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pArena;
-    BSTObjectArenaScrapAllocBase();
-    ~BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned int auiSize) const;

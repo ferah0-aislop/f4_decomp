@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "NiColorA.h"
 
 // @f4 0x141c50130
 namespace f4m_141c50130 {
@@ -207,14 +208,6 @@ struct NiAnimationKey
     float m_fTime;
 };
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155
 struct NiColorKey : NiAnimationKey

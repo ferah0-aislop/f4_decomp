@@ -21,6 +21,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14255eaa0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -102,10 +103,6 @@ public:
     unsigned int uiFlags;       // 0x4
 };
 
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle
 {

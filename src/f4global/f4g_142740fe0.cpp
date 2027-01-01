@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 extern "C" float DAT_143845850;
 extern "C" __declspec(thread) int DAT_146a8c9c0;
@@ -15,10 +16,6 @@ void GenerateCRC(unsigned&, uint64_t, unsigned);
 
 struct BSPrecisionTimer {
     static int64_t GetTimer();
-};
-
-enum MEM_CONTEXT {
-    MC_VM = 20
 };
 
 class AutoMemContext {

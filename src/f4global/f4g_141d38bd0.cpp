@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <memory>
+#include "DirectX_CONV_FLAGS.h"
+#include "DirectX_CP_FLAGS.h"
 
 // the game's array delete goes to its memory manager
 inline void operator delete[](void* apMemory) {
@@ -41,14 +43,6 @@ private:
 };
 
 enum DDS_FLAGS { DDS_FLAGS_NONE = 0x0, DDS_FLAGS_LEGACY_DWORD = 0x1 };
-enum CP_FLAGS { CP_FLAGS_NONE = 0x0, CP_FLAGS_LEGACY_DWORD = 0x1 };
-enum CONV_FLAGS {
-  CONV_FLAGS_EXPAND = 0x1,
-  CONV_FLAGS_NOALPHA = 0x2,
-  CONV_FLAGS_SWIZZLE = 0x4,
-  CONV_FLAGS_PAL8 = 0x8,
-  CONV_FLAGS_DX10 = 0x10000
-};
 
 struct handle_closer {
   void operator()(HANDLE h) {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x14036d0e0
 namespace f4m_14036d0e0 {
@@ -1104,7 +1105,6 @@ uint32_t FUN_14036d6e0(const KeyPage* page, const Key& key)
 
 // @f4 0x14036dbd0
 namespace f4m_14036dbd0 {
-enum IO_TASK_PRIORITY {};
 namespace BSResource {
 struct FileID {
   unsigned uiFile, uiExt;

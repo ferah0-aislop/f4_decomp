@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a2b190
 namespace f4m_141a2b190 {
@@ -961,10 +962,8 @@ namespace hkbInternal
     };
 
     // src: reasoned (Havok Script error codes; the compiler raises -4)
-    enum HksError
-    {
-        HKS_ERRSYNTAX = -4
-    };
+    using ::hkbInternal::HksError;
+    using ::hkbInternal::HKS_ERRSYNTAX;
 
     void hksi_lua_pushlstring(lua_State* s, const char* str, size_t len);
     const char* hksi_lua_pushfstring(lua_State* s, const char* fmt, ...);

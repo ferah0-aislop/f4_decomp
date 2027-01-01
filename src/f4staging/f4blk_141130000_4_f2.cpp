@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411344d0
 namespace f4m_1411344d0 {
@@ -95,12 +96,6 @@ struct CombatFlankingSearchData : CombatObject
 
 struct BSNavmesh;
 
-// src: PDB 1.10.155
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {

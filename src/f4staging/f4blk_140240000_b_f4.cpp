@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140240000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14024b620
 namespace f4m_14024b620 {
@@ -31,12 +33,6 @@ public:
   }
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 namespace PowerUtils {
 struct GridSaveLoadData {
   unsigned from, to, connection;

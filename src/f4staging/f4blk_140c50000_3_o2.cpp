@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c53110
 namespace f4m_140c53110 {
@@ -17,9 +18,7 @@ namespace EffectArchetypes {
 }
 
 namespace MagicSystem {
-    enum CastingSource {
-        kLeftHand = 0
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: RTTI
@@ -254,7 +253,9 @@ class MagicTarget;
 
 namespace MagicSystem {
 enum CannotCastReason : int;
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::INSTANT;
+using ::MagicSystem::CASTING_SOURCE_COUNT;
 }
 
 namespace SourceActionMap {

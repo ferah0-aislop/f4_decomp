@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "NiColor.h"
 
 // @f4 0x1403ae880
 namespace f4m_1403ae880 {
@@ -19,11 +20,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
 };
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor() {}
-};
 extern const NiColor DAT_143848c20;
 
 inline unsigned char RedOf(unsigned int c) { return static_cast<unsigned char>(c); }

@@ -3,6 +3,8 @@
 #include <string.h>
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_DisplayTraitsType.h"
 namespace Scaleform
 {
 template <size_t Cap, size_t Align, class Policy>
@@ -974,13 +976,6 @@ inline bool IsQNameObject(const Value& v)
 }
 namespace Abc
 {
-// src: PDB 1.10.155 (enumerations and enumerators)
-enum MultinameKindBits
-{
-  MN_NS_Multi = 2,
-  MN_NameLate = 4,
-  MN_Attr = 8
-};
 enum MultinameKind
 {
   MN_QName = 0
@@ -1204,13 +1199,6 @@ public:
     return classTrait;
   }
   VMAppDomain* ParentDomain; MultinameHash<ClassTraits::Traits*, 329> ClassTraitsSet; unsigned char unknown040[0x18];
-};
-// src: PDB 1.10.155 (enumeration)
-enum DisplayTraitsType
-{
-  Traits_DisplayObject = 17,
-  Traits_DisplayObjectContainer = 24,
-  Traits_DisplayObject_End = 29
 };
 inline bool AreDisplayObjectTraits(Object* obj)
 {

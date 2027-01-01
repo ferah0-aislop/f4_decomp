@@ -6,18 +6,11 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "NiColor.h"
 
 inline void* operator new(unsigned __int64, void* apStorage) { return apStorage; }
 inline void operator delete(void*, void*) {}
 
-// Three-float colour.
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: PC_PDB_2019 (class layout: four floats)
 // Colour with alpha: copies the colour part, then the alpha.

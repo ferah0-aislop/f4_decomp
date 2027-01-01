@@ -7,6 +7,10 @@
 #include <intrin.h>
 #include <math.h>
 #include <DirectXMath.h>
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_DepthStencilStencilMode.h"
+#include "BSGraphics_RasterStateCullMode.h"
 
 // src: PDB 1.10.155
 struct NiColor
@@ -75,34 +79,6 @@ namespace BSGraphics
         TEXTURE_FILTER_MODE_BILERP = 1,
         TEXTURE_FILTER_MODE_TRILERP = 2,
         TEXTURE_FILTER_MODE_ANISO = 3,
-    };
-
-    // src: PDB 1.10.155
-    enum AlphaBlendMode : int
-    {
-        ALPHA_BLEND_MODE_DISABLED = 0,
-    };
-
-    // src: PDB 1.10.155
-    enum AlphaBlendWriteMode : int
-    {
-        ALPHA_BLEND_WRITE_MODE_RGB = 1,
-        ALPHA_BLEND_WRITE_MODE_RGBA = 2,
-    };
-
-    // src: PDB 1.10.155
-    enum RasterStateCullMode : int
-    {
-        RASTER_STATE_CULL_MODE_NONE = 0,
-        RASTER_STATE_CULL_MODE_BACK = 1,
-        RASTER_STATE_CULL_MODE_FRONT = 2,
-    };
-
-    // src: PDB 1.10.155
-    enum DepthStencilStencilMode : int
-    {
-        DEPTH_STENCIL_STENCIL_MODE_DEFAULT = 0,
-        DEPTH_STENCIL_STENCIL_MODE_ENABLED_ALWAYS_REPLACE = 1,
     };
 
     // src: PDB 1.10.155

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1404a8020
 namespace f4m_1404a8020 {
@@ -819,14 +820,6 @@ public:
 
 TESForm* FUN_140152c90(uint32_t formID);                           // looks a form up by its form ID
 
-class TESModel
-{
-public:
-    virtual ~TESModel();
-    void FUN_1401600f0(TESFile* file);                            // loads MODL/MODT
-
-    uint8_t pad08[0x30 - 0x08];
-};
 
 
 
@@ -1380,12 +1373,6 @@ enum ChunkID
     CHUNK_DNAM = 0x4D414E44,
 };
 
-class ScrapHeap
-{
-public:
-    void* FUN_141b13f70(size_t size, size_t alignment);          // Allocate
-    void FUN_141b14580(void* memory);                             // Deallocate
-};
 
 class MemoryManager
 {
@@ -1485,7 +1472,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
         if (chunk == CHUNK_DNAM) {
             const uint32_t size = apFile->m_chunkSize;
             const uint32_t count = size / sizeof(DefaultObjectEntry);
-            DefaultObjectEntry* pEntries = (DefaultObjectEntry*)GetMemoryManager().FUN_141b0e470()->FUN_141b13f70(size, 8);
+            DefaultObjectEntry* pEntries = (DefaultObjectEntry*)GetMemoryManager().FUN_141b0e470()->Allocate(size, 8);
             apFile->FUN_1401317f0(pEntries, size);
             for (uint32_t i = 0; i < count; ++i) {
                 const uint32_t key = pEntries[i].uniqueID;
@@ -1511,7 +1498,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
                     }
                 }
             }
-            GetMemoryManager().FUN_141b0e470()->FUN_141b14580(pEntries);
+            GetMemoryManager().FUN_141b0e470()->Deallocate(pEntries);
         }
         if (!apFile->NextChunk())
             break;

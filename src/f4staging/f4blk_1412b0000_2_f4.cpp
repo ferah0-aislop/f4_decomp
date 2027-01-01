@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1412b2340
 namespace f4m_1412b2340 {
@@ -98,11 +99,6 @@ IMenu* TMenuFactory<SleepWaitMenu, &g_pSleepWaitMenuName>::CreateMenu(UIMessage&
 namespace f4m_1412b2f70 {
 
 extern BSReadWriteLock DAT_145adc4b8;
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

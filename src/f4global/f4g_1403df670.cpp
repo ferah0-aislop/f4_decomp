@@ -23,6 +23,7 @@
 #include <memory>
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1403df670 (function name); src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 // The kit ships TESObjectCELL's bases but no TESObjectCELL header: a private stand-in is used (flag-only debt;
@@ -331,12 +332,6 @@ public:
 
 extern TESObjectREFR* DAT_1459d6fd0; // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155)
 extern TESDataHandler* DAT_1458cf080; // the data handler singleton instance (src: PDB 1.10.155); read through its placeholder
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_GAME_CELL = 0x67
-};
 
 // src: PDB 1.10.155 (the member and the four methods): the thread's memory-context guard: Enter saves the
 // thread-local context and sets the new one, Leave puts the saved one back

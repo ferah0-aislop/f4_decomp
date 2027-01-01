@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_1404a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1404ac380
 namespace f4m_1404ac380 {
@@ -365,10 +368,6 @@ public:
 class QueuedFile;
 class TBO_InstanceData;
 
-enum IO_TASK_PRIORITY
-{
-};
-
 class TESModel
 {
 public:
@@ -396,13 +395,6 @@ public:
 
 class BGSMaterialType;
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;  // 00
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

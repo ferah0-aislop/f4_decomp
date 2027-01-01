@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSTSingletonSDM.h"
+#include "MEM_CONTEXT.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiCRC, unsigned __int64 uiValue, unsigned int uiStart);
@@ -245,11 +246,6 @@ struct MenuOpenCloseEvent;
 struct MenuModeChangeEvent;
 struct MenuModeCounterChangedEvent;
 struct TutorialEvent;
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

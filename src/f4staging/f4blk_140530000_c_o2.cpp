@@ -7,6 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSScript_Type.h"
 
 // @f4 0x14053c030
 namespace f4m_14053c030 {
@@ -514,10 +515,8 @@ inline void operator delete(void*, void*) {}
 
 namespace BSScript {
 
-enum Type {
-    kType_None,
-    kType_Object
-};
+using ::BSScript::Type;
+using ::BSScript::kType_None;
 
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeDesc {

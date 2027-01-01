@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 // @f4 0x1420d9140
 namespace f4m_1420d9140 {
@@ -246,15 +247,11 @@ namespace ClassTraits { class Traits; }
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Abc/AS3_Abc_ConstPool.h:163 (MultinameKindBits/MultinameKind)
 namespace Abc
 {
-    enum MultinameKindBits
-    {
-        MN_NS_Mask      = 0x03,
-        MN_NS_Qualified = 0x00,
-        MN_NS_Runtime   = 0x01,
-        MN_NS_Multi     = 0x02,
-        MN_NameLate     = 0x04,
-        MN_Attr         = 0x08
-    };
+    using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+    using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+    using ::Scaleform::GFx::AS3::Abc::MN_NS_Multi;
+    using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+    using ::Scaleform::GFx::AS3::Abc::MN_Attr;
     enum MultinameKind
     {
         MN_QName = MN_NS_Qualified

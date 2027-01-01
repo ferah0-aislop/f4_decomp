@@ -18,6 +18,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -364,7 +366,6 @@ struct hknpBodyId;
 class hkVector4f;
 enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
-enum IO_TASK_PRIORITY {};
 enum ITEM_REMOVE_REASON {};
 enum RESET_3D_FLAGS {};
 namespace ActorValueEvents
@@ -381,7 +382,7 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource {};
+    using ::MagicSystem::CastingSource;
 }
 template <class T0> class BGSObjectInstanceT;
 template <class T0> class BSScrapArray;

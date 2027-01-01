@@ -7,6 +7,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -17,6 +18,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "NiUpdateData.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -291,11 +293,6 @@ static_assert(offsetof(ExtraDismemberedLimbs, AppliedTo3D) == 0x1a, "AppliedTo3D
 static_assert(offsetof(ExtraDismemberedLimbs, DismemberedLimbs) == 0x20, "DismemberedLimbs");
 
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

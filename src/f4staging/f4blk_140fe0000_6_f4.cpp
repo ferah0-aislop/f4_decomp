@@ -17,6 +17,8 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fe6300
 namespace f4m_140fe6300 {
@@ -230,11 +232,7 @@ bool FUN_140699530(ActionPoints::Action aeAction);
 // src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        // src: reasoned name (no limb)
-        LIMB_NONE = -1
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 // src: PC_PDB_2019 (HitData; 0xe0 bytes, the size taken from the layout of VATSCommand)
@@ -468,7 +466,7 @@ public:
 
 
 class MagicItem;
-namespace MagicSystem { enum CastingSource { kLeftHand = 0 }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

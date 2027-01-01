@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d90000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d90260
 namespace f4m_141d90260 {
@@ -68,14 +70,6 @@ public:
     unsigned int uiSystemBodyIdx;
 };
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase, pScrapHeap and the size)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

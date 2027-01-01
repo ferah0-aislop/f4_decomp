@@ -2,6 +2,8 @@
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_RefCount.h (Ptr), Render_MatrixPool.h (HMatrix), Render_Buffer.h, Render_HAL.h
 // src: PC_PDB_2019 0x142154970
 #include "f4_common.h"
+#include "Scaleform_Render_FilterType.h"
+#include "Scaleform_Render_RenderTargetUse.h"
 
 extern "C" void* memset(void*, int, size_t);
 
@@ -250,13 +252,6 @@ public:
 }
 using MatrixPoolImpl::HMatrix;
 
-// ---- filters / primitives ----
-enum FilterType
-{
-    Filter_Shadow = 1,
-    Filter_Blur_End = 5
-};
-
 class Filter
 {
 public:
@@ -302,13 +297,6 @@ public:
     Rect<int>       ViewRect;
     const Rect<int>& GetRect() const { return ViewRect; }
     const ImageSize     GetSize() const { return ImageSize(ViewRect.Width(), ViewRect.Height()); }
-};
-
-enum RenderTargetUse
-{
-    RTUse_Unused,
-    RTUse_InUse,
-    RTUse_Unused_Cacheable
 };
 
 enum { Target_Source, Target_Destination, Target_Original, Target_Count };

@@ -4,6 +4,7 @@
 #include <float.h>
 #include <string.h>
 #include <new>
+#include "Umbra_TomeCollection_ErrorCode.h"
 
 // @f4 0x1428ea240
 namespace f4m_1428ea240 {
@@ -970,11 +971,8 @@ struct TileOutput
 };
 
 namespace TomeCollection {
-enum ErrorCode
-{
-    SUCCESS = 0,
-    ERROR_OUT_OF_MEMORY = 1
-};
+using ::Umbra::TomeCollection::ErrorCode;
+using ::Umbra::TomeCollection::ERROR_OUT_OF_MEMORY;
 }
 
 class RuntimeTomeGenerator

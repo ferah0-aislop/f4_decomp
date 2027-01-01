@@ -21,6 +21,7 @@
 #include "TESWorldSpace.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -92,11 +93,6 @@ bool Pathing::GetPathingCell(const BGSWorldLocation& arWorldLocation, BSTSmartPo
 
 // @f4 0x14076c470
 namespace f4m_14076c470 {
-// Memory contexts.  src: PDB 1.10.155
-enum MEM_CONTEXT
-{
-    MC_NM_SYSTEM = 0x47,
-};
 
 // The thread's current memory context.  src: PDB 1.10.155
 extern "C" __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

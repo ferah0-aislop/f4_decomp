@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x140af50e0
 namespace f4m_140af50e0 {
@@ -887,10 +888,6 @@ uint32_t FUN_140af5c20(RecordList* list, Holder* holder)
 
 // @f4 0x140af5cf0
 namespace f4m_140af5cf0 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
 
 struct Node {
     virtual void* slot_00();
@@ -925,7 +922,7 @@ void FUN_140af5cf0(TESForm* form, Owner* owner, Node* node, Output* output)
                 FUN_140af5880(target, output);
             }
         }
-        void* value = enchantable->field_08;
+        void* value = enchantable->pFormEnchanting;
         if (!value && owner) {
             value = FUN_140098fd0(owner);
         }

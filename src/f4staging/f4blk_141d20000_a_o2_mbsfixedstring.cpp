@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "Json_ValueType.h"
 
 // @f4 0x141d2a0f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -69,16 +70,8 @@ public:
 };
 
 namespace Json {
-enum ValueType {
-  nullValue,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
 class Value {
 public:
   Value(ValueType type = nullValue);

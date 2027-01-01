@@ -12,6 +12,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140337140
 namespace f4m_140337140 {
@@ -120,11 +121,6 @@ public:
 };
 
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSMessageIcon : public BaseFormComponent
 {

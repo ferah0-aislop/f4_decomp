@@ -8,6 +8,7 @@
 #include "BSExtraData.h"
 #include "TESForm.h"
 #include <new>
+#include "BGSMod_Property_Operation.h"
 
 // @f4 0x140355ed0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -50,7 +51,11 @@ public:
 
 namespace BGSMod {
 namespace Property {
-enum Operation { Set, Multiply, Add, All };
+using ::BGSMod::Property::Operation;
+using ::BGSMod::Property::Set;
+using ::BGSMod::Property::Multiply;
+using ::BGSMod::Property::Add;
+using ::BGSMod::Property::All;
 struct Mod {
   unsigned __int64 Data;
   unsigned uiTarget : 11;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <windows.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141dbf010
 namespace f4m_141dbf010 {
@@ -555,16 +556,6 @@ namespace f4m_141dbfb50 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t DAT_145b02960;
 
-// The per-thread scrap heap: the size threshold, the bump pointer and the
-// end of the current block.  src: reasoned name (ScrapHeap)
-struct ScrapHeap
-{
-    uint8_t m_auGap00[0x10];  // 0x00
-    int32_t m_iThreshold;     // 0x10
-    uint8_t m_auGap14[4];     // 0x14
-    char* m_pBump;            // 0x18
-    char* m_pEnd;             // 0x20
-};
 
 extern "C" void* FUN_141506f20(ScrapHeap* heap, int32_t size);
 
@@ -576,12 +567,12 @@ void* ScrapHeap_Allocate(int32_t aCount)
 
     int32_t size = (aCount * 128 + 0x7f) & ~0x7f;
 
-    char* pOld = heap->m_pBump;
+    char* pOld = heap->top;
     char* pNew = pOld + size;
-    if (size > heap->m_iThreshold || pNew > heap->m_pEnd)
+    if (size > heap->limit || pNew > heap->m_pEnd)
         return FUN_141506f20(heap, size);
 
-    heap->m_pBump = pNew;
+    heap->top = pNew;
     return pOld;
 }
 }   // namespace f4m_141dbfb50

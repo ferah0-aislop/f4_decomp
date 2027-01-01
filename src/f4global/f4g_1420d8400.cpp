@@ -10,6 +10,7 @@
 //      Kernel/SF_RefCount.h:301 (Pickable)
 // src: PC_PDB_2019 0x1420d8400
 #include "f4_common.h"
+#include "Scaleform_PickType.h"
 
 void* operator new(size_t, void* p);
 inline void operator delete(void* p, void* p2);
@@ -55,8 +56,6 @@ class Memory
 public:
     static void Free(void* p) { DAT_146577eb0->Free(p); }
 };
-
-enum PickType { PickValue };
 
 template <typename T>
 class Pickable

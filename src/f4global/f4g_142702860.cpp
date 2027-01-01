@@ -4,11 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <functional>
-
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
+#include "MEM_CONTEXT.h"
 
 struct AutoMemContext
 {

@@ -1,5 +1,6 @@
 #include <new>
 #include <stddef.h>
+#include "SpellAllocation.h"
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -25,7 +26,6 @@ struct SpellListData {
         return spellMemory().FUN_141b0efd0(size, 0, false);
     }
 };
-enum SpellAllocation { spellArray };
 inline void* operator new[](size_t size, SpellAllocation) {
     return spellMemory().FUN_141b0efd0(size, 0, false);
 }

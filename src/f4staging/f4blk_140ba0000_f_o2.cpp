@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140ba0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140baf060
 namespace f4m_140baf060 {
@@ -379,11 +381,6 @@ namespace BuildABot { class ModTreeNode; }
 struct FilterClosure;
 struct ModArena;
 
-// The arena's storage allocator base has a non-trivial constructor.
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* arenaStorage;
-};
 struct BSTObjectArenaScrapAlloc {};
 
 template <class T, class A, unsigned N>

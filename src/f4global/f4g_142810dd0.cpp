@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "ScrapHeap.h"
 
 class NiRTTI;
 class NiBound
@@ -97,12 +98,6 @@ class BSFadeNode : public NiNode
 {
 };
 extern const NiRTTI DAT_145fff0b8, DAT_146098dd0;
-class ScrapHeap
-{
-  public:
-    void *Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void *memory);
-};
 // Light visibility uses the supplied bound and radius scale.
 extern bool FUN_14285ba90(const BSLight *, const NiBound &, NiLight *, float);
 // The portal graph maps each room or portal to its visibility frustum.

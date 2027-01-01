@@ -4,6 +4,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "MovementLargeDelta_SPEED.h"
 
 // @f4 0x1424f34f0
 #pragma push_macro("NI_TWO_PI")
@@ -77,7 +78,10 @@ struct IdleSelectionMovementData
 
 namespace MovementLargeDelta
 {
-    enum SPEED { STANDING, WALKING, RUNNING };
+    using ::MovementLargeDelta::SPEED;
+    using ::MovementLargeDelta::STANDING;
+    using ::MovementLargeDelta::WALKING;
+    using ::MovementLargeDelta::RUNNING;
     enum FROM_DIRECTION { FROM_FORWARD, FROM_RIGHT, FROM_BACKWARD, FROM_LEFT };
     enum TO_DIRECTION { TO_FORWARD, TO_RIGHT, TO_BACKWARD, TO_LEFT, TO_TURN_RIGHT, TO_TURN_BACKWARD, TO_TURN_LEFT };
 

@@ -5,6 +5,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
@@ -12,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x14127b640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -30,16 +32,6 @@ namespace f4m_14127b640 {
 // Interned string handle. The shared header does not declare its members yet.
 
 
-class NiColor
-{
-public:
-    NiColor(float a_red, float a_green, float a_blue)
-        : red(a_red), green(a_green), blue(a_blue) {}
-
-    float red;
-    float green;
-    float blue;
-};
 
 class NiCamera;
 

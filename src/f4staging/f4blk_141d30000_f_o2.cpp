@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "TEX_DIMENSION.h"
 
 // @f4 0x141d3f000
 namespace f4m_141d3f000 {
@@ -887,13 +888,6 @@ struct Image
     uint8_t*    pixels;
 };
 
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
-
 struct TexMetadata
 {
     size_t      width;
@@ -992,13 +986,6 @@ struct Image
     size_t      rowPitch;
     size_t      slicePitch;
     uint8_t*    pixels;
-};
-
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
 };
 
 struct TexMetadata
@@ -1115,13 +1102,6 @@ struct Image
     size_t      rowPitch;
     size_t      slicePitch;
     uint8_t*    pixels;
-};
-
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
 };
 
 struct TexMetadata

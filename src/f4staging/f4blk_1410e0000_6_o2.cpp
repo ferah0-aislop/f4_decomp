@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1410e60f0
 namespace f4m_1410e60f0 {
@@ -251,11 +252,6 @@ class Actor;
 // src: RTTI
 class CombatPath;
 
-// src: RTTI
-class CombatPathingGoalPolicy {
-public:
-    void* pSearch;
-};
 
 // src: RTTI
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {

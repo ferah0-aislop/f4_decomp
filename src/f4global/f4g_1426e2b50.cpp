@@ -14,6 +14,8 @@
 #include <new>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // src: PC_PDB_2019 0x1426e2b50 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -25,23 +27,11 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 inline bool operator==(const BSFixedString& arA, const BSFixedString& arB)
 {
     return arA.pData == arB.pData;
 }
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code passes)
-enum MEM_CONTEXT
-{
-    MC_VM_BINDING = 0x16
-};
 
 // The thread-local memory context (src: PDB 1.10.155): AutoMemContext saves and sets it.
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;

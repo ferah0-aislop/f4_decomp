@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include <DirectXMath.h>
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x1402ff8e0
 namespace f4m_1402ff8e0 {
@@ -94,11 +95,6 @@ public:
 const hknpBodyCinfo* FUN_141d83fb0(bhkPhysicsSystem* apSystem, unsigned int auiIndex);         // body info by index
 const hknpMaterial* FUN_141d83ff0(bhkPhysicsSystem* apSystem, unsigned short ausMaterialId);   // material by id
 
-class CFilter
-{
-public:
-    unsigned int filter;   // the low 7 bits hold the collision layer
-};
 
 
 class __declspec(align(16)) NiPoint4
@@ -314,7 +310,7 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
                 --uiCount;
                 if (eResult != BSContainer::FOR_EACH_CONTINUE)
                     break;
-                if (*pPos == static_cast<COL_LAYER>(colInfo.filter & 0x7F))
+                if (*pPos == static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F))
                 {
                     bFound = true;
                     eResult = BSContainer::FOR_EACH_STOP;
@@ -334,7 +330,7 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
                 }
             }
             if (!bFound)
-                LayerA.Add(static_cast<COL_LAYER>(colInfo.filter & 0x7F));
+                LayerA.Add(static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F));
         }
         else
         {

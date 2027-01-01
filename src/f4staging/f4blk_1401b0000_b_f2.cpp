@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1401bbf60
 namespace f4m_1401bbf60 {
@@ -39,12 +40,6 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
 };
 
-// src: PC_PDB_2019 (NiColorA)
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class BSFadeNode;
 

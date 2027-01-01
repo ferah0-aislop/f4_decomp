@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BGSKeyword.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1402c0060
 namespace f4m_1402c0060 {
@@ -654,12 +655,6 @@ public:
     uint32_t m_chunkSize;   // 2b8
 };
 
-class ScrapHeap
-{
-public:
-    void* FUN_141b13f70(size_t size, uint32_t alignment);         // Allocate
-    void FUN_141b14580(void* memory);                             // Deallocate
-};
 
 class MemoryManager
 {
@@ -749,12 +744,12 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* file)
         } else if (file->FUN_1401316e0() == CHUNK_DTID && (file->m_formVersion >= 0x42 || GetType() == 5)) {
         const uint32_t count = file->m_chunkSize >> 2;
         if (count) {
-            uint32_t* ids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(count * sizeof(uint32_t), 8);
+            uint32_t* ids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->Allocate(count * sizeof(uint32_t), 8);
             file->FUN_1401317f0(ids, count * sizeof(uint32_t));
             m_dialogueTargets.FUN_1400dd160(count);
             for (uint32_t i = 0; i < count; ++i)
                 m_dialogueTargets.data_()[i] = ids[i];
-            GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(ids);
+            GetMemoryManager().GetThreadScrapHeap()->Deallocate(ids);
         }
             handled = true;
         }

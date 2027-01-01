@@ -1,12 +1,8 @@
 #include <functional>
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 class BSFixedString;
-class ScrapHeap {
-public:
-  void *Allocate(size_t size, size_t alignment);
-  void Deallocate(void *memory);
-};
 
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:

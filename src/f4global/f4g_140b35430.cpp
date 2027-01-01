@@ -10,6 +10,7 @@
 #include <memory>
 #include <new>
 #include "BSFixedString.h"
+#include "NiColorA.h"
 
 // src: PC_PDB_2019 0x140b35430 (function name, parameter names arFlashObject and apMemberName, the local SubObjectsInit)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and template argument names and the layouts of
@@ -545,15 +546,6 @@ public:
     Num m_bottom;
 };
 
-// src: PDB 1.10.155 (class, members)
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155 (struct, members)
 struct UIShaderColors

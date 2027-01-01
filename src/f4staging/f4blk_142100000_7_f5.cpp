@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_PickType.h"
 
 // @f4 0x142107270
 namespace f4m_142107270 {
@@ -34,7 +35,7 @@ protected:
     mutable void* pWeakProxy;
 };
 
-enum PickType { PickValue };
+using ::Scaleform::PickType;
 
 template<typename T>
 class Pickable

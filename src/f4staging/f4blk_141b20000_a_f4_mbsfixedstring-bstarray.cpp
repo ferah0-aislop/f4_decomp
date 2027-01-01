@@ -9,6 +9,8 @@
 #include "BSTSingletonSDM.h"
 #include <new>
 #include <stdio.h>
+#include "INPUT_DEVICE.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141b2a1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -16,11 +18,6 @@
 namespace f4m_141b2a1d0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-// The memory contexts allocations are filed under.  src: PDB 1.10.155 (the enumerators are the game's)
-enum MEM_CONTEXT
-{
-};
 
 // Saves the current memory context and files this thread's allocations under one while it lives.  src: PDB 1.10.155
 class AutoMemContext
@@ -91,10 +88,6 @@ namespace UserEvents
     {
     };
 }
-
-enum INPUT_DEVICE
-{
-};
 
 enum PC_GAMEPAD_TYPE
 {

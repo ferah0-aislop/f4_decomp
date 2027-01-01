@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_Math2D_SegmentType.h"
 
 // @f4 0x1421d1000
 namespace f4m_1421d1000 {
@@ -144,14 +145,11 @@ namespace Scaleform
         namespace Math2D
         {
             // src: PDB 1.10.155 (enumerators)
-            enum SegmentType
-            {
-                Seg_MoveTo = 0,
-                Seg_LineTo = 1,
-                Seg_QuadTo = 2,
-                Seg_CubicTo = 3,
-                Seg_EndPath = 4
-            };
+            using ::Scaleform::Render::Math2D::SegmentType;
+            using ::Scaleform::Render::Math2D::Seg_MoveTo;
+            using ::Scaleform::Render::Math2D::Seg_LineTo;
+            using ::Scaleform::Render::Math2D::Seg_QuadTo;
+            using ::Scaleform::Render::Math2D::Seg_CubicTo;
 
             // src: PDB 1.10.155 (helpers and their parameters)
             // the parameter of the quadratic's turning point in one coordinate, or -1 when it has none

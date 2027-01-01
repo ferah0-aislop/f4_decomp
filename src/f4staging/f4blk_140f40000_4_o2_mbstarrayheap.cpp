@@ -12,6 +12,8 @@
 #include "BSTSingletonSDM.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140f443b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -46,23 +48,6 @@ class SneakHandler;
 class TogglePOVHandler;
 class MeleeThrowHandler;
 class GrabRotationHandler;
-
-// src: PDB 1.10.155 (enumeration INPUT_EVENT_TYPE)
-enum INPUT_EVENT_TYPE
-{
-    IET_BUTTON = 0,
-    IET_MOUSE_MOVE = 1,
-    IET_CURSOR_MOVE = 2,
-    IET_CHAR = 3,
-    IET_THUMBSTICK = 4,
-    IET_DEVICE_CONNECT = 5,
-    IET_KINECT = 6,
-    IET_NONE = 7
-};
-
-enum INPUT_DEVICE
-{
-};
 
 // src: PDB 1.10.155 (BSTArrayConstIterator: element iteration over BSTArray)
 template <class T>

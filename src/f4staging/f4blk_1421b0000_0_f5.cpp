@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421b0000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 
 // @f4 0x1421b0470
@@ -83,11 +84,9 @@ namespace Scaleform
                     const unsigned char* pUnknown00;   // meaning unknown
                 };
 
-                enum MultinameKind
-                {
-                    kQualifiedName        = 0,   // guessed name
-                    kRuntimeQualifiedName = 1,   // guessed name
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
+                using ::Scaleform::GFx::AS3::Abc::kQualifiedName;
+                using ::Scaleform::GFx::AS3::Abc::kRuntimeQualifiedName;
 
                 class Multiname;
 

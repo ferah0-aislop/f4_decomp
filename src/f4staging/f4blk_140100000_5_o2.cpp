@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "hkcdRay.h"
+#include "CFilter.h"
 
 // @f4 0x140105270
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -634,11 +635,6 @@ namespace f4m_140105f20 {
 //   bhkPickData::bhkPickData(CFilter aiFilter, NiPoint3 const& arFrom, NiPoint3 const& arTo)
 // Stand-in class/struct layouts from PC_PDB_2019 / Havok 2014.1 (not yet in include/).
 
-class CFilter
-{
-public:
-    unsigned int uiFilter; // 00
-};
 
 class hknpBSWorld
 {

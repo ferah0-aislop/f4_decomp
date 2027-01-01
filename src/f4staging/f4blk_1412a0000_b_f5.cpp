@@ -9,18 +9,13 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1412ab100
 namespace f4m_1412ab100 {
 // src: PC_PDB_2019 0x1412ab100 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, enumerator and parameter names, layouts, virtual
 // slots; the memory context guard, the user event helpers with their local strings, the singletons and their members)
-
-// src: PDB 1.10.155 (enumeration, the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42
-};
 
 // src: PDB 1.10.155 (member, constructor and its parameters, destructor): files the thread's allocations under one
 // context while it lives (the thread's context is the shared Setting.h's placeholder)

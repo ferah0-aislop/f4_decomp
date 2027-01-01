@@ -10,18 +10,13 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140da3040
 namespace f4m_140da3040 {
 class ExtraDataList;
 class TESFaction;
 class TESForm { unsigned char formData[0x20]; };
-
-enum FIGHT_REACTION {
-    kNeutral = 0,
-    kEnemy = 1,
-    kAlly = 2
-};
 
 class TESReactionForm {
 public:
@@ -203,15 +198,6 @@ struct BSTTuple
 };
 
 
-
-enum FIGHT_REACTION
-{
-    FIGHT_REACTION_NEUTRAL = 0,
-    FIGHT_REACTION_ENEMY = 1,
-    FIGHT_REACTION_ALLY = 2,
-    FIGHT_REACTION_FRIEND = 3,
-    FIGHT_REACTION_UNCALCULATED = 4
-};
 
 struct AITimeStamp
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -16,6 +17,7 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -51,16 +53,6 @@ public:
 
 
 
-// src: PC_PDB_2019 (CFilter)
-class CFilter
-{
-public:
-    CFilter(const CFilter& arFilter) : usLayerAndFlags(arFilter.usLayerAndFlags), usSystemGroup(arFilter.usSystemGroup) {}
-    unsigned short GetSystemGroup() const { return usSystemGroup; }
-
-    unsigned short usLayerAndFlags;
-    unsigned short usSystemGroup;
-};
 
 class Actor;
 

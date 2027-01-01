@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141b8c040
 namespace f4m_141b8c040 {
@@ -734,10 +735,6 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore
 extern int DAT_145c08c80;
 extern int DAT_145c08c84;
 
-class ScrapHeap {
-public:
-    static void SetMaxMemory(unsigned int auiMaxMemory);
-};
 
 class BSEventFlag {
 public:

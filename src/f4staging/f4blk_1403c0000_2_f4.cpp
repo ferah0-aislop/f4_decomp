@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -15,6 +16,7 @@
 #include "TESWorldSpace.h"
 #include "TESObjectCELL.h"
 #include "NiAVObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1403c23e0
 namespace f4m_1403c23e0 {
@@ -199,10 +201,6 @@ struct MemoryContext {
   unsigned saved;
   MemoryContext() : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = 103; }
   ~MemoryContext() { DAT_146a8c9c0 = saved; }
-};
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;

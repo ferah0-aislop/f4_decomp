@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "ExtraDataList.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140d71160
 namespace f4m_140d71160 {
@@ -572,7 +573,8 @@ class ActorValueInfo;
 class BGSMaterialType;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { kNone = -1 };
+using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::kNone;
 }
 
 class BGSBodyPart {

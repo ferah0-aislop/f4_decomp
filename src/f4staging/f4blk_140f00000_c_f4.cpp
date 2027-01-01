@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140f00000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f0c0d0
 namespace f4m_140f0c0d0 {
@@ -188,14 +190,6 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPointer);
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-
-private:
-    void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 

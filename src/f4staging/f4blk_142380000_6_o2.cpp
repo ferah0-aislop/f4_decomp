@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+#include "Scaleform_Render_Math2D_SegmentType.h"
 
 // @f4 0x142386150
 namespace f4m_142386150 {
@@ -128,14 +129,8 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
 {
-enum SegmentType
-{
-    Seg_MoveTo  = 0,
-    Seg_LineTo  = 1,
-    Seg_QuadTo  = 2,
-    Seg_CubicTo = 3,
-    Seg_EndPath = 4
-};
+using ::Scaleform::Render::Math2D::SegmentType;
+using ::Scaleform::Render::Math2D::Seg_LineTo;
 }}}
 namespace Scaleform { namespace Render {
 class TessBase
@@ -279,14 +274,8 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 namespace Math2D
 {
-enum SegmentType
-{
-    Seg_MoveTo  = 0,
-    Seg_LineTo  = 1,
-    Seg_QuadTo  = 2,
-    Seg_CubicTo = 3,
-    Seg_EndPath = 4
-};
+using ::Scaleform::Render::Math2D::SegmentType;
+using ::Scaleform::Render::Math2D::Seg_LineTo;
 }}}
 namespace Scaleform { namespace Render {
 class TessBase

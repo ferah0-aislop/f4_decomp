@@ -24,6 +24,9 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "ActorValueInfo.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
+#include "STAGGER_MAGNITUDE.h"
 
 class Actor;
 class BGSAction;
@@ -352,13 +355,11 @@ public:
 
 
 namespace BGSBodyPartDefs {
-    enum LIMB_ENUM { NoLimb = -1, Torso, Head, LimbCount = 26 };
     enum CAUSE_OF_DEATH {
         ExplosionDeath, BulletDeath, MeleeDeath, OtherDeath, EnergyDeath, FireDeath, DecapitationDeath
     };
 }
-namespace MagicSystem { enum CastingSource { LeftHand }; }
-enum STAGGER_MAGNITUDE { NoStagger, SmallStagger, MediumStagger, LargeStagger, MaximumStagger };
+namespace MagicSystem {  }
 
 class HitData {
 public:

@@ -16,6 +16,9 @@
 #include "HandleManager.h"
 #include "NiAVObject.h"
 #include "ExtraDataList.h"
+#include "BSScript_ErrorLogger_Severity.h"
+#include "ScrapHeap.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1414022e0
 namespace f4m_1414022e0 {
@@ -711,11 +714,6 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut);
 };
 
-class BGSDestructibleObjectForm
-{
-public:
-    static void ClearDestruction(TESObjectREFR* apRef);
-};
 
 namespace GameScript
 {
@@ -799,13 +797,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {
@@ -914,11 +907,6 @@ namespace f4m_141402d40 {
 // src: PC_PDB_2019 0x141402d40
 // Papyrus ObjectReference.AddKeyword: adds a keyword override to a reference, or to the stack of an inventory item.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager

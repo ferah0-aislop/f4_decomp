@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "StorageError.h"
 
 // @f4 0x141355240
 namespace f4m_141355240 {
@@ -884,7 +885,6 @@ void GameScript::SoundCallbackMgr::FUN_141355b60()
 
 // @f4 0x141355e40
 namespace f4m_141355e40 {
-enum StorageError { Written, NoSpace };
 typedef unsigned __int64 StorageSize;
 struct ScratchMemory {
   char *memory;

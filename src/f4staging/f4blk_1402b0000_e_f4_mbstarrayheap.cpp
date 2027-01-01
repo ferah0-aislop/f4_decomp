@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x1402be0a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,7 +17,7 @@ namespace f4m_1402be0a0 {
 
 namespace BGSBodyPartDefs {
     // src: PC_PDB_2019 (name); values not needed here
-    enum LIMB_ENUM { LIMB_NONE = -1 };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 extern BSFixedString DAT_1458e2a00;   // the limb extra data's name

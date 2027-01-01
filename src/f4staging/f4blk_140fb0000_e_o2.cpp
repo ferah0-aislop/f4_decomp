@@ -20,6 +20,7 @@
 #include "BGSObjectInstance.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x140fbe050
 namespace f4m_140fbe050 {
@@ -212,8 +213,6 @@ class Actor : public TESObjectREFRBases, public ActorValueOwner {
 public:
     BSPointerHandle<Actor> GetActorHandle();
 };
-
-enum STAGGER_MAGNITUDE { STAGGER_NONE = 0 };
 
 class CombatFormulas {
 public:

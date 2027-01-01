@@ -35,6 +35,8 @@
 #include "BSAutoReadLock.h"
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
+#include "PLAYER_ACTION.h"
+#include "TESEnchantableForm.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -544,12 +546,6 @@ class EnchantmentItem : public MagicItem
 {
 };
 
-// src: PC_PDB_2019 (TESEnchantableForm: the enchantment)
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    EnchantmentItem* pFormEnchanting;   // 0x8
-};
 
 // MagicItemTraversalFunctor initializes an 8-byte result at +8 (0x140079f20).
 // Its visitors use this as a float (0x140fd7af0) or an integer (0x14007a710).
@@ -1019,11 +1015,6 @@ class MagicCaster
 public:
     void FindTargets(const NiPoint3& arLocation, Projectile* apProjectile, TESObjectREFR* apTarget, float afRadius,
                      float afHeight, bool abTargetCaster, bool abOnlyTarget);
-};
-
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION_HIT_DESTRUCTIBLE = 9,
 };
 
 class PlayerCharacter

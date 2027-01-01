@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BGSMod_Template_Items.h"
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData;
 class ExtraDataList {
@@ -118,13 +119,6 @@ public:
 };
 namespace BGSMod {
 namespace Template {
-class Items {
-public:
-  static bool CreateInstanceDataForObjectAndExtra(TESBoundObject &,
-                                                  ExtraDataList &,
-                                                  const INSTANCE_FILTER *,
-                                                  bool) throw();
-};
 } // namespace Template
 namespace Attachment {
 class Mod {

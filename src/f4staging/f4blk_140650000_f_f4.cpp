@@ -19,6 +19,10 @@
 #include "TESDescription.h"
 #include "TESTexture.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14065f340
 namespace f4m_14065f340 {
@@ -46,9 +50,6 @@ enum WEAPONHITBEHAVIOR : int;
 namespace BGSMod {
 namespace Template {
 class Item;
-class Items : public BaseFormComponent {
-    BSTArray<Item*, BSTArrayHeapAllocator> uiUnknown08; // meaning unknown
-};
 }
 }
 
@@ -57,17 +58,6 @@ class Items : public BaseFormComponent {
 
 
 
-class TESModel : public BaseFormComponent {
-    BSFixedString cModel;
-    BSResource::ID* pTexturesA;
-    BSResource::ID* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* uiUnknown30; // meaning unknown
@@ -77,18 +67,8 @@ class BGSModelMaterialSwap : public TESModel {
 
 class TESIcon : public TESTexture {};
 
-class TESEnchantableForm : public BaseFormComponent {
-    EnchantmentItem* uiUnknown08; // meaning unknown
-    uint32_t uiUnknown10; // meaning unknown
-};
 
-class BGSDestructibleObjectForm : public BaseFormComponent {
-    DestructibleObjectData* pData;
-};
 
-class BGSEquipType : public BaseFormComponent {
-    BGSEquipSlot* uiUnknown08; // meaning unknown
-};
 
 class BGSPreloadable : public BaseFormComponent {};
 

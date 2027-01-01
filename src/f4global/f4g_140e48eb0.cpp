@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "BSNavmeshVertex.h"
 class BSNavmesh;
 class Pathing;
 class BSIntrusiveRefCounted
@@ -19,10 +20,6 @@ class BSPathingCell : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSPathingCell();
-};
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
 };
 struct BSNavmeshTriangle
 {

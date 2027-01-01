@@ -4,6 +4,8 @@
 #include <math.h>
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140ec70e0
 namespace f4m_140ec70e0 {
@@ -69,9 +71,6 @@ bool HandleShowTutorialMenu(const ActorValueInfo& arInfo, float afPercentage, fl
 
 // @f4 0x140ec71e0
 namespace f4m_140ec71e0 {
-struct NiColor {
-    float r, g, b;
-};
 
 extern "C" void FUN_140ec71e0(NiColor* self, float sat) {
     float g = self->g;
@@ -121,9 +120,6 @@ struct BSShaderMaterial {
     Type (*GetType)(BSShaderMaterial *);
   } *methods;
   char materialState[0x30];
-};
-struct NiColorA {
-  float r, g, b, a;
 };
 struct BSEffectShaderMaterial : BSShaderMaterial {
   NiColorA kFalloffData;

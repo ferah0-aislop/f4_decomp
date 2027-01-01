@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142790000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -8,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14279b1b0
 namespace f4m_14279b1b0 {
@@ -29,10 +31,6 @@ struct BSScrapArray {
     const T* end() const { return base.size ? static_cast<const T*>(alloc.data) + base.size : 0; }
     BSScrapArrayAllocator alloc;
     BSTArrayBase base;
-};
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const;

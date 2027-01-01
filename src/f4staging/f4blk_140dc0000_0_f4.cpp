@@ -7,6 +7,7 @@
 #include "BGSEquipIndex.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140dc0050
 namespace f4m_140dc0050 {
@@ -160,11 +161,6 @@ public:
     virtual void Slot15();
     virtual bool GetGraphVariableCacheFloat(int aiIndex, float& arValue) const;   // 80
     virtual bool GetGraphVariableCacheBool(int aiIndex, bool& arValue) const;     // 88
-};
-
-enum FIGHT_REACTION
-{
-    FIGHT_REACTION_NEUTRAL = 0
 };
 
 class ActorKnowledge

@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
+#include "NiColorA.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141d26960
 namespace f4m_141d26960 {
 class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {
@@ -104,12 +100,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 // @f4 0x141d26d40
 namespace f4m_141d26d40 {
 class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {

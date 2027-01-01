@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_1424a0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1424a9ac0
 namespace f4m_1424a9ac0 {
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-// Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0

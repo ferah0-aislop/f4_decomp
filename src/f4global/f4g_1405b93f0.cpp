@@ -4,13 +4,10 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer_NiTexture.h"
 #include <intrin.h>
+#include "TESModel.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-};
 class NiNode;
 struct BIPOBJECT {
   char parentData[0x20];

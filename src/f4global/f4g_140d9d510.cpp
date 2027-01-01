@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiTransform.h"
@@ -8,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
 #include "TBO_InstanceData.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 class TESForm;
 class TESRace;
 class ExtraDataList;
@@ -111,12 +113,6 @@ public:
         if (pData && !_InterlockedDecrement(reinterpret_cast<long *>(&pData->uiRefCount)))
             delete pData;
     }
-};
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-
-public:
-    BSTObjectArenaScrapAllocBase();
 };
 
 // The queue destructor identifies this specialization of the 32-entry limb arena.

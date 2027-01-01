@@ -10,6 +10,7 @@
 
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(unsigned __int64 aSize)
@@ -29,11 +30,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiLength);
 }
-
-enum MEM_CONTEXT
-{
-    MC_VM_TYPES = 0x15
-};
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

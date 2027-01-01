@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x14208e310
 namespace f4m_14208e310 {
@@ -16,9 +17,6 @@ typedef unsigned short      UInt16;
 typedef unsigned long       UInt32;
 typedef unsigned __int64    UPInt;
 typedef __int64             SPInt;
-
-// src: Kernel/SF_RefCount.h:304
-enum PickType { PickValue };
 
 template <typename T>
 class Pickable
@@ -419,31 +417,7 @@ class XMLList;
 
 }} // namespace Instances::fl
 
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 // src: GFx/AS3/AS3_Traits.h:333 (offsets Flags +0x70, pParent +0x90 per disassembly)
 class Traits : public GASRefCountBase

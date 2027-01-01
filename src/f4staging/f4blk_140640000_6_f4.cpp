@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140646520
 namespace f4m_140646520 {
@@ -43,7 +45,6 @@ protected:
     virtual ~SkyObject();
     class NiNode* root;
 };
-struct NiColor { float r, g, b; };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
     class TextureEntry* hTransTexture[32];
@@ -127,18 +128,7 @@ public:
                            bool abCubeMap, bool abErrorIfMissing);
 };
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiMatrix3 {
     float m_pEntry[3][4];

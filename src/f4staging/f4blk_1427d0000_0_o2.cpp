@@ -6,15 +6,10 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <float.h>
+#include "NiColor.h"
 
 // @f4 0x1427d0000
 namespace f4m_1427d0000 {
-// NiColor
-struct NiColor {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-};
 
 // BSTArray<NiColor, BSTArrayHeapAllocator>
 struct NiColorArray : BSTArrayHeapAllocator, BSTArrayBase {

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -19,10 +20,6 @@ inline void operator delete(void* apMemory)
 
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM
-{
-    LIMB_NONE = -1
-};
 }
 
 // src: PDB 1.10.155 (members; the size, 0x28)

@@ -6,13 +6,12 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "ForEachResult_140b01300.h"
 
 // @f4 0x140b010a0
 namespace f4m_140b010a0 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];
@@ -82,8 +81,6 @@ ForEachResult_140b01300 FUN_140b010a0(const BGSInventoryItem_140b01300* apItem, 
 namespace f4m_140b01150 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];
@@ -303,8 +300,6 @@ BSContainer::ForEachResult BGSInventoryItem::FUN_140b01200(const SelectedStackFu
 namespace f4m_140b01300 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];

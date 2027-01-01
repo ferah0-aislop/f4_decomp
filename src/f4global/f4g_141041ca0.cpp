@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSEquipType.h"
 
 class HandleManager;
 
@@ -264,11 +265,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 class BGSEquipSlot;
 
-class BGSEquipType
-{
-public:
-    static BGSEquipSlot* GetEquipSlotForForm(TESForm* apForm, const TBO_InstanceData* apInstanceData);
-};
 
 class CombatUtilities
 {

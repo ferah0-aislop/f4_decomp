@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
@@ -17,24 +18,10 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESTexture.h"
+#include "NiColorA.h"
+#include "ScrapHeap.h"
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float fR, float fG, float fB, float fA) { r = fR; g = fG; b = fB; a = fA; }
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apBlock);
-};
 
 namespace BSRandom
 {

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // Node types as this build of the behavior runtime numbers them (read from the type compares).
 enum hkbNodeType {
@@ -885,9 +886,6 @@ struct BSTTuple {
     T2 Second;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap* pScrapHeap;   // 0x0
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int N>

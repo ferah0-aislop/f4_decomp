@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x14119b900
 namespace f4m_14119b900 {
@@ -54,10 +55,6 @@ public:
 // A global point in uninitialized data (set at run time); GoalLocation is reset to it after a load.
 extern NiPoint3 DAT_145c08da0;
 
-class CombatPathingGoalPolicy {
-public:
-    virtual ~CombatPathingGoalPolicy();
-};
 
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy {
 public:

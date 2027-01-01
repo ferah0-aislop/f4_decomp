@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140560000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define TESCONDITION_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESFile.h"
+#include "TESCondition.h"
 
 
 // @f4 0x14056f050
@@ -1013,10 +1015,7 @@ void FUN_14056fae0(void** apThis)
 namespace f4m_14056fe60 {
 // src: PC_PDB_2019 0x14056fe60
 // BGSEntryPointPerkEntry::ClearData  --  virtual function slot 5
-struct TESCondition {
-    void* unused;
-    ~TESCondition();
-};
+
 
 class MemoryManager {
     friend class BGSEntryPointPerkEntry;

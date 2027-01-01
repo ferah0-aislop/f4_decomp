@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESObject.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e13370
 namespace f4m_140e13370 {
@@ -356,13 +357,7 @@ bool FUN_140e13750(Holder_140e13750* self, Owner_140e13750* target)
 namespace f4m_140e137f0 {
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        kLeftHand = 0,
-        kRightHand = 1,
-        kOther = 2,
-        kInstant = 3
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 class MagicItem;

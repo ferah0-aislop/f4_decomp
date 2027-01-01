@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x1410500a0
 namespace f4m_1410500a0 {
@@ -14,7 +15,7 @@ class MagicItem;
 class BGSEquipSlot;
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
+using ::MagicSystem::CastingSource;
 }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

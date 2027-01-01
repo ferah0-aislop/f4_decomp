@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142870000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiColor.h"
 
 
 // @f4 0x142871280
@@ -54,9 +55,6 @@ struct Target {
 };
 struct NiPoint2 {
     float x, y;
-};
-struct NiColor {
-    float r, g, b;
 };
 
 extern CameraState* DAT_146721ae0;

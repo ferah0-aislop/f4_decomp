@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "BSFastNavmeshTriHandle.h"
 
 
 // @f4 0x14101fbb0
@@ -48,18 +49,6 @@ public:
     virtual uint32_t GetID() const;
 };
 
-struct BSFastNavmeshTriHandle {
-    const BSFastNavmesh* pNavmesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavmesh(arRhs.pNavmesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavmesh->GetID() << 16) | usTriangle;
-    }
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
@@ -415,18 +404,6 @@ public:
     virtual uint32_t GetID() const;
 };
 
-struct BSFastNavmeshTriHandle {
-    const BSFastNavmesh* pNavmesh;
-    uint16_t usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arRhs)
-        : pNavmesh(arRhs.pNavmesh), usTriangle(arRhs.usTriangle) {}
-
-    __forceinline uint32_t GetKey() const {
-        return (pNavmesh->GetID() << 16) | usTriangle;
-    }
-};
 
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;

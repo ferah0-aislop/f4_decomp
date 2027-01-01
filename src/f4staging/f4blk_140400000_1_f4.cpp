@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -15,6 +16,8 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BSAutoReadLock.h"
+#include "MagicSystem_CastingSource.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140401550
 namespace f4m_140401550 {
@@ -1033,12 +1036,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData {
 public:
@@ -1102,7 +1099,7 @@ public:
 };
 
 namespace MagicSystem {
-enum CastingSource { kLeftHand = 0, kRightHand = 1, kOther = 2, kInstant = 3 };
+using ::MagicSystem::CastingSource;
 }
 
 class TESObjectREFR {

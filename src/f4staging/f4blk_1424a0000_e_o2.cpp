@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424ae400
 namespace f4m_1424ae400 {
@@ -710,11 +711,7 @@ namespace f4m_1424aed70 {
 
 
 // src: PC_PDB_2019 0x1424aed70 (mesh type names and member layout)
-struct BSNavmeshVertex {
-    float x;
-    float y;
-    float z;
-};
+
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];
@@ -757,10 +754,6 @@ BSNavmeshEdgeVertices BSNavmesh::GetEdgeVertices(unsigned short ausTriIndex, int
 
 // @f4 0x1424aedf0
 namespace f4m_1424aedf0 {
-struct BSNavmeshVertex
-{
-    NiPoint3 location;
-};
 
 struct BSNavmeshTriangle
 {
@@ -799,12 +792,12 @@ bool BSNavmesh::GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex, NiP
     uint16_t usVert2 = Triangles[ausTriIndex].GetVertex((aiEdgeIndex + 1) % 3);
     const BSNavmeshVertex* pVerts = static_cast<const BSNavmeshVertex*>(Vertices.data);
     uint16_t usVert1 = Triangles[ausTriIndex].GetVertex(aiEdgeIndex);
-    apRetVert1->x = pVerts[usVert1].location.x;
-    apRetVert1->y = pVerts[usVert1].location.y;
-    apRetVert1->z = pVerts[usVert1].location.z;
-    apRetVert2->x = pVerts[usVert2].location.x;
-    apRetVert2->y = pVerts[usVert2].location.y;
-    apRetVert2->z = pVerts[usVert2].location.z;
+    apRetVert1->x = pVerts[usVert1].Location.x;
+    apRetVert1->y = pVerts[usVert1].Location.y;
+    apRetVert1->z = pVerts[usVert1].Location.z;
+    apRetVert2->x = pVerts[usVert2].Location.x;
+    apRetVert2->y = pVerts[usVert2].Location.y;
+    apRetVert2->z = pVerts[usVert2].Location.z;
     return true;
 }
 }   // namespace f4m_1424aedf0

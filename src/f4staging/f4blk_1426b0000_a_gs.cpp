@@ -148,10 +148,6 @@ enum Country {
     CountryNone
 };
 
-enum Language {
-    LanguageNone
-};
-
 // The result handed back: a built url with its length and capacity.
 class Url {
 public:

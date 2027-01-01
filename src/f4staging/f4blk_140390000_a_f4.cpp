@@ -10,6 +10,7 @@
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
 #include "TESFile.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14039a090
 namespace f4m_14039a090 {
@@ -50,14 +51,6 @@ public:
 };
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
 };
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
@@ -199,8 +192,6 @@ namespace f4m_14039abe0 {
 
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { MEM_CONTEXT_FORMS = 0x62 };
 
 class AutoMemContext
 {

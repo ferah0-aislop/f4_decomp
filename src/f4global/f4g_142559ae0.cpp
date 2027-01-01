@@ -2,10 +2,12 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
+#include "BSFastNavmeshTriHandle.h"
 
 enum ANGLE_DIRECTION
 {
@@ -75,17 +77,6 @@ struct Sphere
     float fRadius;
 };
 
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle)
-        : pNavMesh(aTriHandle.pNavMesh), usTriangle(aTriHandle.usTriangle)
-    {
-    }
-    BSFastNavmeshTriHandle() {}
-
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
 {

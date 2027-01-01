@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <DirectXMath.h>
+#include "BSGraphics_RasterStateFillMode.h"
 
 // @f4 0x142850310
 namespace f4m_142850310 {
@@ -527,11 +528,9 @@ public:
         float firstPersonHeightScale, float worldWidthScale, float worldHeightScale);
 };
 
-enum RasterStateFillMode
-{
-    kSolid,
-    kWireframe
-};
+using ::BSGraphics::RasterStateFillMode;
+using ::BSGraphics::kSolid;
+using ::BSGraphics::kWireframe;
 
 enum ColorWriteMode
 {

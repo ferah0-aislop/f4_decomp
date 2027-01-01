@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -15,6 +16,7 @@
 #include <memory>
 #include <utility>
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -579,13 +581,6 @@ private:
     bool ShowFQMSettingEnabled;
 };
 
-// src: PC_PDB_2019 0x141b13830 (the constructor); src: PDB 1.10.155 (struct, member)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct, base, the constructor)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141d80000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
+#include "CFilter.h"
 
 // @f4 0x141d8b5b0
 namespace f4m_141d8b5b0 {
@@ -120,18 +122,6 @@ public:
     hkUint8 m_type;
 };
 
-class CFilter {
-public:
-    CFilter(hkUint32 bits) : m_filterInfo(bits) {}
-
-    bool isInvalid() const { return m_filterInfo == 0xffffffffu; }
-    bool collisionDisabled() const { return ((m_filterInfo >> 14) & 1) != 0; }
-    hkUint32 systemGroupBits() const { return m_filterInfo & 0xffff0000u; }
-    hkUint32 layer() const { return m_filterInfo & 0x7f; }
-
-private:
-    hkUint32 m_filterInfo;
-};
 
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:
@@ -279,18 +269,6 @@ public:
     hkUint8 m_type;
 };
 
-class CFilter {
-public:
-    CFilter(hkUint32 bits) : m_filterInfo(bits) {}
-
-    bool isInvalid() const { return m_filterInfo == 0xffffffffu; }
-    bool collisionDisabled() const { return ((m_filterInfo >> 14) & 1) != 0; }
-    hkUint32 systemGroupBits() const { return m_filterInfo & 0xffff0000u; }
-    hkUint32 layer() const { return m_filterInfo & 0x7f; }
-
-private:
-    hkUint32 m_filterInfo;
-};
 
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
 public:

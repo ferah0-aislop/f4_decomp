@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "NiRefObject.h"
+#include "CFilter.h"
 
 // @f4 0x141d984f0
 namespace f4m_141d984f0 {
@@ -748,17 +750,6 @@ struct NiUpdateData;
 class bhkWorld;
 class hknpShape;
 
-// The collision filter info of a Havok body (Havok's hkCollisionFilterInfo): the collision layer in the lower 16 bits,
-// free filter bits in the upper 16 bits. Returned through the hidden pointer (it has a destructor), passed by value in
-// a register.
-class CFilter
-{
-public:
-    CFilter() : m_data(0) {}
-    ~CFilter() {}
-
-    hkUint32 m_data;
-};
 
 // The Gamebryo and Havok wrapper classes the shared headers do not carry yet. Virtuals are listed in vftable order with
 // their slot offset; a slot without a name in the symbol map is unkXXX, and only this unit's target is defined.
@@ -854,7 +845,7 @@ void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
 {
     CFilter info = GetCollisionFilterInfo();
     const hkUint32 ifilter = aiGroup << 16;
-    info.m_data = (info.m_data & 0xffff) | ifilter;
+    info.uiFilter = (info.uiFilter & 0xffff) | ifilter;
     SetCollisionFilterInfo(info);
 
     hknpShape* shape = GetShape();

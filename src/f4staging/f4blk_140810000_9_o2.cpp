@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140819010
 namespace f4m_140819010 {
@@ -359,11 +360,6 @@ void BlockQueue::Clear(bool freeSpareBlocks)
 
 // @f4 0x140819590
 namespace f4m_140819590 {
-// src: PC_PDB_2019
-class ScrapHeap {
-public:
-    void Deallocate(void* block);
-};
 
 // src: PC_PDB_2019
 

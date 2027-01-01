@@ -1,4 +1,5 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "TESObjectREFR.h"
@@ -6,6 +7,7 @@
 #include "Workshop_ContextData.h"
 #include "TESObjectCELL.h"
 #include "ExtraDataList.h"
+#include "CFilter.h"
 
 enum COL_LAYER
 {
@@ -79,27 +81,6 @@ namespace hknpCollisionQueryType
     };
 }
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-
-    __forceinline CFilter() {}
-    // @f4-second-body 0x14001f3b0
-    __forceinline CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-
-    // @f4-second-body 0x14013eb50
-    __forceinline COL_LAYER GetLayer() const
-    {
-        return static_cast<COL_LAYER>(uiFilter & 0x7fu);
-    }
-
-    // @f4-second-body 0x1400234d0
-    __forceinline unsigned int GetGroup() const
-    {
-        return uiFilter >> 16;
-    }
-};
 
 struct hknpBodyIdBaseDiscriminant {};
 struct hknpMaterialIdBaseDiscriminant {};

@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "COMBAT_PATH_STATE.h"
 
 // @f4 0x141150870
 namespace f4m_141150870 {
@@ -206,13 +207,6 @@ public:
     ActorHandle hActor;                                      // +0x010
     unsigned int eState;                                     // +0x014
     unsigned int eLastState;                                 // +0x018
-};
-
-// The states a combat path moves through: a path that is no longer searching or moving is spent,
-// and a failed one fails the action that created it.
-enum COMBAT_PATH_STATE
-{
-    COMBAT_PATH_STATE_FAILED = 6
 };
 
 class CombatDisableActionController : public NiRefObject

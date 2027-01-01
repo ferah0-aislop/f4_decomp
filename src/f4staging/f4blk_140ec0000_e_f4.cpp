@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140ece840
 namespace f4m_140ece840 {
@@ -312,10 +313,6 @@ void Obj_140eceb50::TargetFunc(Fn_eceb50* fn) {
 
 // @f4 0x140ecec50
 namespace f4m_140ecec50 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -158,11 +160,6 @@ extern char DAT_145ad94e0;
 // The blackboard fills the tuple through a hidden second argument.
 extern DoorTimeTuple &FUN_141142560(CombatBlackboard const *self, DoorTimeTuple &out, const void *arKey);
 
-struct BSTObjectArenaScrapAllocBase {
-  void *pAllocator;
-  void FUN_141b13830();
-  BSTObjectArenaScrapAllocBase() { FUN_141b13830(); }
-};
 template <class T> struct DoorArena {
   struct Chunk {
     T entries[32];

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "TESFullName.h"
+#include "MEM_CONTEXT.h"
+#include "TESCondition.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -14,12 +16,6 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x1405d57f0 (function name and the locals)
 // src: PDB 1.10.155 (enum, class, struct, member, method and layout names of the stand-in types; untouched ranges
 // are gaps named by their offset)
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator set here)
-enum MEM_CONTEXT
-{
-    MC_GAME_QUESTS = 0x6c
-};
 
 // the thread's memory context (src: PDB 1.10.155): a thread-local global the shared map does not name, read
 // through its placeholder
@@ -281,15 +277,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class TESCondition: the member)
-class TESCondition
-{
-public:
-    class TESConditionItem* pHead;
-
-    // src: PC_PDB_2019 0x14072aae0 (InitItem with its parameter)
-    void InitItem(TESForm* apForm);
-};
 
 // src: PDB 1.10.155 (struct QUEST_DATA: the members)
 struct QUEST_DATA

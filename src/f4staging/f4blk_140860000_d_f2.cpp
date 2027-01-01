@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <type_traits>
+#include "NodeUpdate.h"
 
 // @f4 0x14086d6e0
 namespace f4m_14086d6e0 {
@@ -504,7 +505,6 @@ extern bool FUN_14087d640(SearchIndex *, const PathKey &, SearchNode *const &);
 extern float FUN_140852fa0(CostPolicy &, const PathLocation &,
                            const PathLocation &, const PathEdge &, float);
 extern unsigned FUN_140851e10(CostPolicy &, const PathLocation &);
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;
@@ -708,7 +708,6 @@ float CostPolicy::evaluateCost(const PathLocation &start,
              ? fallback
              : FUN_1408535e0(*this, start, dest, edge.surface, length);
 }
-enum NodeUpdate { Created, Improved, Unchanged };
 static NodeUpdate improve(SearchNode *&node, float cost) {
   if (cost >= node->cost)
     return Unchanged;

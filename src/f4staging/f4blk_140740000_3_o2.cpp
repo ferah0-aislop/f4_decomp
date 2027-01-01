@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x140743100
 namespace f4m_140743100 {
@@ -266,10 +267,6 @@ bool BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::CopyTo<BSNavm
 
 // @f4 0x1407435a0
 namespace f4m_1407435a0 {
-struct BSNavmeshVertex
-{
-    NiPoint3 location;
-};
 
 
 
@@ -310,7 +307,7 @@ bool BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::CopyTo<BSNavmeshVertex, B
     {
         uint32_t uiIndex = 0;
         for (auto& rItem : *this)
-            { BSNavmeshVertex& rDest = arDestArray[uiIndex++]; rDest.location.x = rItem.location.x; rDest.location.y = rItem.location.y; rDest.location.z = rItem.location.z; }
+            { BSNavmeshVertex& rDest = arDestArray[uiIndex++]; rDest.Location.x = rItem.Location.x; rDest.Location.y = rItem.Location.y; rDest.Location.z = rItem.Location.z; }
         arDestArray.SetSize(size);
         bResult = true;
     }
@@ -324,7 +321,7 @@ bool BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::CopyTo<BSNavmeshVertex, B
             for (auto& rItem : *this)
             {
                 if (uiIndex < uiDestSize)
-                    { BSNavmeshVertex& rDest = arDestArray[uiIndex++]; rDest.location.x = rItem.location.x; rDest.location.y = rItem.location.y; rDest.location.z = rItem.location.z; }
+                    { BSNavmeshVertex& rDest = arDestArray[uiIndex++]; rDest.Location.x = rItem.Location.x; rDest.Location.y = rItem.Location.y; rDest.Location.z = rItem.Location.z; }
                 else
                     arDestArray.Add(rItem);
             }

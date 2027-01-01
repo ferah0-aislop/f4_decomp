@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSGeometry.h"
+#include "ScrapHeap.h"
 
 // @f4 0x142830180
 namespace f4m_142830180 {
@@ -643,11 +644,6 @@ namespace f4m_142830980 {
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void* memory);
-};
 
 class MemoryManager {
 public:

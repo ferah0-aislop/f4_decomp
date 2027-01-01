@@ -4,22 +4,13 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141fbd220
 namespace f4m_141fbd220 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t index);
 extern "C" uint32_t DAT_145b02960;
 
-// The per-thread scrap heap: the size threshold, the bump pointer and the end of
-// the current block.  src: reasoned name (ScrapHeap)
-struct ScrapHeap
-{
-    uint8_t m_auGap00[0x10];  // 0x00
-    int32_t m_iThreshold;     // 0x10
-    uint8_t m_auGap14[4];     // 0x14
-    char* m_pBump;            // 0x18
-    char* m_pEnd;             // 0x20
-};
 
 // The 16-bit run handed back to the caller.  src: reasoned name
 struct ScrapHeapRun
@@ -39,14 +30,14 @@ ScrapHeapRun* ScrapHeap_AllocateRun(ScrapHeapRun* pRun, uint32_t uiCount)
 
     int32_t iSize = (int32_t)(uiCount * sizeof(uint16_t) + 0x7F) & ~0x7F;
 
-    char* pOld = heap->m_pBump;
+    char* pOld = heap->top;
     char* pNew = pOld + iSize;
     uint16_t* pData;
-    if (iSize > heap->m_iThreshold || pNew > heap->m_pEnd)
+    if (iSize > heap->limit || pNew > heap->m_pEnd)
         pData = (uint16_t*)FUN_141506f20(heap, iSize);
     else
     {
-        heap->m_pBump = pNew;
+        heap->top = pNew;
         pData = (uint16_t*)pOld;
     }
 

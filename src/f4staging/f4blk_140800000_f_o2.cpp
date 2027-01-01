@@ -7,6 +7,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "CFilter.h"
 
 // @f4 0x14080f970
 namespace f4m_14080f970 {
@@ -98,10 +99,6 @@ class IAnimationGraphManagerHolder {
     bool GetAnimationGraphManager(ManagerPtr &out) const throw() { return GetAnimationGraphManagerImpl(out); }
 };
 class hknpBSWorld;
-class CFilter {
-  public:
-    unsigned uiFilter;
-};
 class bhkNPCollisionObject {
   public:
     struct VTable {

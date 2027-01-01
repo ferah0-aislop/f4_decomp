@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141bd3000
 namespace f4m_141bd3000 {
@@ -392,10 +393,6 @@ void FUN_141bd3720(Object* object, void* replacement, uint32_t count)
 
 // @f4 0x141bd3770
 namespace f4m_141bd3770 {
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 struct NiQuaternion
 {

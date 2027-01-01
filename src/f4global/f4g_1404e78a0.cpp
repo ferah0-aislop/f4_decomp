@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "SCRIPT_ERROR.h"
 
 template<class T0, int V1> class DynamicMemoryManagementPol;
 template<class T0, int V1, template<class, int> class T2> class BSStringT;
@@ -12,7 +13,6 @@ class Script;
 class ScriptCompileData;
 struct ScriptVariable;
 enum COMPILER_NAME {};   // enumerators are not in the PDB facts
-enum SCRIPT_ERROR {};   // enumerators are not in the PDB facts
 enum SCRIPT_OUTPUT {};   // enumerators are not in the PDB facts
 template<> class DynamicMemoryManagementPol<char,-1>
 {

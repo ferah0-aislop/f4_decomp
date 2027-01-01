@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a0b300
 namespace f4m_141a0b300 {
@@ -752,13 +753,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal {
 	union HksValue

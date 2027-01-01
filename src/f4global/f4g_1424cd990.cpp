@@ -9,11 +9,8 @@
 #include <math.h>
 #include <intrin.h>
 #include <new>
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t aSize, size_t aAlignment);
-};
 
 class BSNavmeshMath {
 public:

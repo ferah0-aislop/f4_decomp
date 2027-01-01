@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "ContainerObject.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -388,14 +389,6 @@ private:
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
 };
 
-// src: PDB 1.10.155 (class ContainerObject: the members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
 
 template <class TFunctor>
 struct ContainerItemVisit;

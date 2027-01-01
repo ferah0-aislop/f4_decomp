@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "TESCondition.h"
 
 // @f4 0x1407f5120
 namespace f4m_1407f5120 {
@@ -324,11 +325,6 @@ public:
 
 class BGSStoryManagerBranchNode;
 
-// The condition list of a form.  src: PC_PDB_2019 TESCondition
-class TESCondition {
-public:
-    void* pHead;
-};
 
 // A node of the story manager tree.  src: PC_PDB_2019 BGSStoryManagerNodeBase
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {

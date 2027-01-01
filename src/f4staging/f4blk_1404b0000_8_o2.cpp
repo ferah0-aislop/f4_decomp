@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "MemoryManager.h"
 #include "TESFile.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1404b8000
 namespace f4m_1404b8000 {
@@ -1325,12 +1326,6 @@ public:
     uint32_t m_chunkSize;   // 2b8
 };
 
-class ScrapHeap
-{
-public:
-    void* FUN_141b13f70(size_t size, uint32_t alignment);         // Allocate
-    void FUN_141b14580(void* memory);                             // Deallocate
-};
 
 class MemoryManager
 {
@@ -1483,11 +1478,11 @@ void BGSMusicSingleTrack::Load(TESFile* file)
                 const uint32_t size = file->m_chunkSize;
                 const uint32_t count = size >> 2;
                 m_cuePoints.SetSize(count);
-                float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->FUN_141b13f70(size, 8);
+                float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
                 file->FUN_1401317f0(cuePoints, size);
                 for (uint32_t i = 0; i < count; ++i)
                     m_cuePoints.data_()[i] = cuePoints[i];
-                GetMemoryManager().GetThreadScrapHeap()->FUN_141b14580(cuePoints);
+                GetMemoryManager().GetThreadScrapHeap()->Deallocate(cuePoints);
                 SortCuePoints(m_cuePoints);
                 break;
             }

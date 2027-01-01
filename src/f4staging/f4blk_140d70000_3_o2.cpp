@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140d70000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "CFilter.h"
 
 // @f4 0x140d73610
 namespace f4m_140d73610 {
@@ -138,16 +140,6 @@ int Owner::FUN_140d73a00()
 
 // @f4 0x140d73a20
 namespace f4m_140d73a20 {
-class CFilter
-{
-public:
-	CFilter() {}
-	CFilter(const CFilter& arFilter) : uiFilter(arFilter.uiFilter) {}
-
-	unsigned int GetLayer() const { return uiFilter & 0x7f; }
-
-	unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject
 {

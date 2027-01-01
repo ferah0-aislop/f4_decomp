@@ -1,4 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x1420869d0
 typedef __int64 ptrdiff_t;
@@ -28,35 +32,6 @@ struct Pair
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 template<class T>
@@ -436,21 +411,6 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieData
-{
-    StatMD_Default = StatGroup_GFxMovieData,
-    StatMD_Mem,
-      StatMD_CharDefs_Mem,
-      StatMD_ShapeData_Mem,
-      StatMD_Tags_Mem,
-      StatMD_Fonts_Mem,
-      StatMD_Images_Mem,
-      StatMD_ASBinaryData_Mem,
-      StatMD_Other_Mem,
-    StatMD_Time,
-      StatMD_Load_Tks,
-      StatMD_Bind_Tks
-};
 enum StatMovieView
 {
     StatMV_Default = StatGroup_GFxMovieView,
@@ -814,21 +774,6 @@ class Matrix2x4 : public Matrix2x4Data<T>
 typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
 }
 namespace Scaleform { namespace Render {
 class Cxform
@@ -1136,15 +1081,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
 {
-enum MultinameKindBits
-{
-    MN_NS_Mask      = 0x03,
-    MN_NS_Qualified = 0x00,
-    MN_NS_Runtime   = 0x01,
-    MN_NS_Multi     = 0x02,
-    MN_NameLate     = 0x04,
-    MN_Attr         = 0x08
-};
 class Multiname
 {
 };
@@ -1202,45 +1138,6 @@ public:
 };
 class PropRef
 {
-};
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End
 };
 namespace Instances
 {

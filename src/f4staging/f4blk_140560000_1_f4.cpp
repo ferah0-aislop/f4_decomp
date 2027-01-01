@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
+#include "BGSMod_Template_Items.h"
 
 // @f4 0x140561be0
 namespace f4m_140561be0 {
@@ -174,13 +175,7 @@ class TESBoundObject;
 
 namespace BGSMod {
     namespace Template {
-        // src: PDB layout (size 0x20)
-        class Items : public BaseFormComponent {
-        public:
-            void* pTemplateA;
-            void* pParentTemplateA;
-            uint32_t uiCount;
-        };
+        using ::BGSMod::Template::Items;
     }
 }
 

@@ -5,6 +5,7 @@
 #define CACHEDERRORMESSAGE_CHARPTR_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "MemoryManager.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -204,11 +206,6 @@ public:
     virtual bool Pop(T& arMessage) = 0;
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-    void* pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase
 {

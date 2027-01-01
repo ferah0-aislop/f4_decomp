@@ -2,23 +2,16 @@
 #define NIPOINT2_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiColorA.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 
-class NiColorA {
-public:
-  NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-  float r, g, b, a;
-};
 
 class NiBound {
 public:

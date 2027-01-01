@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "TESCondition.h"
 
 // @f4 0x1405ea0e0
 namespace f4m_1405ea0e0 {
@@ -1171,11 +1172,6 @@ public:
     uint32_t uiUnknown04;   // meaning unknown
 };
 
-class TESCondition
-{
-public:
-    TESConditionItem* pHead;   // meaning inferred
-};
 
 struct QUEST_DATA
 {

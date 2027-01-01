@@ -2,6 +2,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 
+#define NICOLOR_CONSTRUCTOR_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -33,6 +35,9 @@
 #include "ExtraDataList.h"
 #include "NiObject.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -102,11 +107,6 @@ enum ENUM_LOD_MULT
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_NONE = -1,
-        LIMB_ROOT = 18
-    };
 }
 
 static const unsigned char FORM_ACTI = 0x1b;
@@ -138,26 +138,7 @@ extern "C" const NiMatrix3 DAT_143848810;
 
 int BSsprintf(char* apDest, size_t aSize, const char* apFmt, ...);
 
-class NiColor
-{
-public:
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    float r;
-    float g;
-    float b;
-};
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiBound
 {

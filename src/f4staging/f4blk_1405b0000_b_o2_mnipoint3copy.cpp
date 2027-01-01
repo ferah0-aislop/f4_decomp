@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x1405bb310
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -64,12 +65,6 @@ public:
     }
 };
 
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 namespace BGSCharacterTint {
     namespace Template {

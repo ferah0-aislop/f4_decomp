@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
+#include "ScrapHeap.h"
 
 // @f4 0x141d17460
 namespace f4m_141d17460 {
@@ -162,11 +163,6 @@ extern Setting DAT_14384f850;
 extern Setting DAT_14384f868;
 extern void FUN_141c91e10(const Setting &arSetting);
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-  void Deallocate(void *apMem);
-};
 class MemoryManager {
 public:
   ScrapHeap *GetThreadScrapHeap();

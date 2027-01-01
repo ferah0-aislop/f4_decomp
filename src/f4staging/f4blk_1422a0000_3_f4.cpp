@@ -4,6 +4,11 @@
 #include <stddef.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 
 // @f4 0x1422a3200
 namespace f4m_1422a3200 {
@@ -26,35 +31,10 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -723,45 +703,7 @@ private:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 class Object : public GASRefCountBase
 {
 public:
@@ -1081,35 +1023,10 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -1772,45 +1689,7 @@ private:
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 class Object : public GASRefCountBase
 {
 public:
@@ -2534,35 +2413,10 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
+using ::Scaleform::StatGroup;
+using ::Scaleform::StatGroup_GFxMovieView;
 class MemoryHeap;
 }
 namespace Scaleform {
@@ -3154,45 +3008,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 class Multiname
 {
 };
-enum BuiltinTraitsType
-{
-    Traits_Unknown,
-    Traits_Boolean,
-    Traits_SInt,
-    Traits_UInt,
-    Traits_Number,
-    Traits_String,
-    Traits_Namespace,
-    Traits_Array,
-    Traits_ByteArray,
-    Traits_Date,
-    Traits_Function,
-    Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
-    Traits_Vector_object,
-    Traits_QName,
-    Traits_XML,
-    Traits_XMLList,
-    Traits_Activation,
-    Traits_Catch,
-    Traits_DisplayObject_Begin,
-    Traits_DisplayObject = Traits_DisplayObject_Begin,
-    Traits_InteractiveObject,
-    Traits_Shape,
-    Traits_MorphShape,
-    Traits_AVM1Movie,
-    Traits_Bitmap,
-    Traits_SimpleButton,
-    Traits_DisplayObjectContainer,
-    Traits_Sprite,
-    Traits_MovieClip,
-    Traits_Stage,
-    Traits_Loader,
-    Traits_DisplayObject_End
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 const SlotInfo*
 FindFixedSlot(VM& vm, const Traits& t, const Multiname& mn, UPInt& index, Object* obj);
 class Object : public GASRefCountBase
@@ -3708,18 +3524,13 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum values)
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
                 // src: PDB 1.10.155 (enum values)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
             }
 
             // src: PDB 1.10.155 (member, constructor, destructor, conversion)

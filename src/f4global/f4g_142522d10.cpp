@@ -11,16 +11,13 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "BSPathingLocation.h"
+#include "ScrapHeap.h"
 
 class BSNavmesh;
 class BSNavmeshInfo;
 class BSPathingCell;
 class MovementMessage;
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

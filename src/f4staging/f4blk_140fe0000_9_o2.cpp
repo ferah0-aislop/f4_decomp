@@ -6,6 +6,7 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140fe9710
 namespace f4m_140fe9710 {
@@ -388,9 +389,6 @@ class ScrapHeap;
 
 
 
-struct BSTObjectArenaScrapAllocBase {
-    ScrapHeap* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 

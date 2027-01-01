@@ -13,6 +13,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141159070
 namespace f4m_141159070 {
@@ -831,10 +832,6 @@ namespace f4m_141159800 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141159800(void*, CombatObjectBase* product)

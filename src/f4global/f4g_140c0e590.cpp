@@ -17,6 +17,8 @@
 #include <string.h>
 #include "ExtraDataList.h"
 #include "TBO_InstanceData.h"
+#include "MELEE_ATTACK_SPEED.h"
+#include "TESEnchantableForm.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -203,11 +205,6 @@ public:
     MagicItem* pMagicItem;
 };
 
-class TESEnchantableForm : public BaseFormComponent
-{
-public:
-    EnchantmentItem* pFormEnchanting;
-};
 
 class TESAmmo : public TESBoundObject
 {
@@ -221,8 +218,6 @@ public:
     uint8_t unk16d; uint16_t unk16e; uint64_t unk170;
     detail::BSFixedString<char, true> sShortName;
 };
-
-enum MELEE_ATTACK_SPEED {};
 
 class TESObjectWEAP : public TESBoundObject
 {

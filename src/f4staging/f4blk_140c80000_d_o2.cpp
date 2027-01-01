@@ -9,6 +9,7 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "TESAudio_CategoryDuckingType.h"
 
 // @f4 0x140c8d100
 namespace f4m_140c8d100 {
@@ -819,7 +820,8 @@ public:
 };
 
 namespace TESAudio {
-    enum CategoryDuckingType { kDucking = 1 };
+    using ::TESAudio::CategoryDuckingType;
+    using ::TESAudio::kDucking;
     namespace DuckingMgmt {
         void AddRemoveCategoryDucking(CategoryDuckingType type, bool add);
     }

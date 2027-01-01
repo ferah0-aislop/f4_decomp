@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <stdlib.h>
 #include <new>
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140b94080
 namespace f4m_140b94080 {
@@ -574,20 +576,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     static BSFixedString empty("");
     return empty;
 }
-
-enum INPUT_DEVICE
-{
-    INPUT_DEVICE_NONE = -1,
-    INPUT_DEVICE_KEYBOARD = 0,
-    INPUT_DEVICE_MOUSE = 1,
-    INPUT_DEVICE_GAMEPAD = 2
-};
-
-enum INPUT_EVENT_TYPE
-{
-    INPUT_EVENT_TYPE_BUTTON = 0,
-    INPUT_EVENT_TYPE_NONE = 7
-};
 
 enum HANDLED_RESULT
 {

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -12,6 +13,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "BSPointerHandle.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411f8180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -80,14 +82,6 @@ public:
   }
 };
 class BSNavmesh;
-class BSFastNavmeshTriHandle {
-public:
-  BSFastNavmeshTriHandle() {}
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &other)
-      : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
-  BSNavmesh *pNavMesh;
-  unsigned short usTriangle;
-};
 class BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
 public:
   BSFastNavmeshTriLocation() {}

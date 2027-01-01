@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_PlayState.h"
 
 // @f4 0x14207f0e0
 namespace f4m_14207f0e0 {
@@ -670,11 +671,8 @@ namespace Scaleform
         class ASMovieRootBase;
 
         // src: PDB 1.10.155 (enumeration, the values the timeline uses)
-        enum PlayState
-        {
-            State_Playing,
-            State_Stopped
-        };
+        using ::Scaleform::GFx::PlayState;
+        using ::Scaleform::GFx::State_Playing;
 
         // src: PDB 1.10.155 (class template, base of the display object)
         template <class T>

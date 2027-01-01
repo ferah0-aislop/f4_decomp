@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "ScrapHeap.h"
 
 namespace BSScript
 {
@@ -22,11 +23,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 // std::_Func_base<bool, BSScrapArray<BSScript::Variable>&>
 class __declspec(novtable) ArgumentsFunctionImplBase

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140801dc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -13,9 +14,6 @@ namespace f4m_140801dc0 {
 // The index check rejects out-of-range values with an unsigned comparison.
 enum SyncPointTypes : unsigned;
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
 
 template <class T, class A, unsigned N> class BSTObjectArena : public A {

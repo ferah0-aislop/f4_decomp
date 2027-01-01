@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiUpdateData.h"
+#include "NiColorA.h"
 
 // @f4 0x1428c6000
 namespace f4m_1428c6000 {
@@ -1312,10 +1313,6 @@ struct NiStream
     NiBinaryStream* istr;
 };
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 struct BSPSysSimpleColorModifier
 {
@@ -1399,10 +1396,6 @@ struct NiStream
     NiBinaryStream* output; // 3A0
 };
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 void FUN_141c64f60(void* modifier, NiStream* stream);
 void FUN_141ba9c70(NiColorA* color, NiStream* stream);

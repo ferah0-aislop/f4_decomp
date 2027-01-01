@@ -23,6 +23,7 @@
 #include <memory>
 #include <set>
 #include <utility>
+#include "Json_ValueType.h"
 
 // @f4 0x14148ac20
 #pragma push_macro("CPPTL_AUTOLINK_DLL")
@@ -167,16 +168,15 @@ class JSON_API LogicError;
 
 __declspec(noreturn) void throwRuntimeError(std::string const& msg);
 void throwLogicError(std::string const& msg);
-enum ValueType {
-  nullValue = 0, ///< 'null' value
-  intValue,      ///< signed integer value
-  uintValue,     ///< unsigned integer value
-  realValue,     ///< double value
-  stringValue,   ///< UTF-8 string value
-  booleanValue,  ///< bool value
-  arrayValue,    ///< array value (ordered list)
-  objectValue    ///< object value (collection of name/value pairs).
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 enum CommentPlacement {
   commentBefore = 0,      ///< a comment placed on the line before a value
   commentAfterOnSameLine, ///< a comment just after a value on the same line

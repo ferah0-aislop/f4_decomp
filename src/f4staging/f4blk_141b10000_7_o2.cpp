@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 #include "BSNonReentrantSpinLock.h"
+#include "IMemoryStoreBase.h"
 
 // @f4 0x141b17010
 namespace f4m_141b17010 {
@@ -815,11 +816,6 @@ struct HeapStats
     uint64_t iTotalFree;
 };
 
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore
 {
@@ -937,11 +933,6 @@ bool FUN_141b17ea0(const Pool_141b17ea0* pool, const char* address)
 namespace f4m_141b17ed0 {
 extern int DAT_145b5bbf0;
 
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore {
 

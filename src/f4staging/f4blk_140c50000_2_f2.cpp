@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c50000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicSystem_CastingSource.h"
 
 
 // @f4 0x140c52a00
@@ -32,7 +33,9 @@ public:
 
 namespace MagicSystem {
 enum CannotCastReason : int;
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::INSTANT;
+using ::MagicSystem::CASTING_SOURCE_COUNT;
 }
 
 namespace MagicUtilities {

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1410f8180
 namespace f4m_1410f8180 {
@@ -72,10 +73,6 @@ struct CombatBehaviorThread {
     void Ascend();
 };
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
-class CombatObjectBase {
-public:
-    static unsigned GenerateClassType(const char*);
-};
 extern const char DAT_142d69ad0[]; // CombatApproachTargetPathController
 extern unsigned DAT_145ad9020;
 extern unsigned DAT_145ad9024;

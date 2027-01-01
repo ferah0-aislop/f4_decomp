@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1408499f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -542,13 +544,6 @@ private:
 // src: PC_PDB_2019 CombatPathingGoalPolicy  (game/ai/combat/combatpathingpolicy.h)
 class CombatNavmeshSearch;
 
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy() : pSearch(0) { }
-
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PC_PDB_2019 CombatPathingGoalPolicyWithdraw
 class CombatPathingGoalPolicyWithdraw : public CombatPathingGoalPolicy

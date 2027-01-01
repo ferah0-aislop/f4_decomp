@@ -921,16 +921,7 @@ public:
 };
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
-struct BSAutoWriteLock
-{
-    BSAutoWriteLock(BSReadWriteLock* apLock) : m_lock(apLock) { m_lock->LockForWrite(); }
-    void Release()
-    {
-        if (m_lock)
-            m_lock->UnlockWrite();
-    }
-    BSReadWriteLock* m_lock;
-};
+
 
 // Read-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoReadLock)
 struct BSAutoReadLock

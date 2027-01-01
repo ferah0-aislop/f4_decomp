@@ -74,11 +74,6 @@ namespace BGSMod
     {
         class Template;
 
-        class Items : public BaseFormComponent
-        {
-        public:
-            BSTArray<Template*> Templates;  // +08 guess
-        };
     }
 }
 

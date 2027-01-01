@@ -8,6 +8,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141cc51d0
 namespace f4m_141cc51d0 {
@@ -36,11 +37,6 @@ public:
     BSIOStreamTraits traits;
 };
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t size, size_t alignment);
-    void Deallocate(void*);
-};
 
 extern "C" char DAT_1438cc980[];
 extern "C" unsigned int DAT_1438cce00;

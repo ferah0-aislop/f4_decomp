@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14130e070
 namespace f4m_14130e070 {
@@ -320,10 +321,6 @@ void FUN_14130e3e0(FuncStorage* function, GameScript::SingleActorArgument& _Val,
 
 // @f4 0x14130e480
 namespace f4m_14130e480 {
-class ScrapHeap {
-public:
-    void* Allocate(size_t, size_t) throw();
-};
 
 class MemoryManager {
 public:

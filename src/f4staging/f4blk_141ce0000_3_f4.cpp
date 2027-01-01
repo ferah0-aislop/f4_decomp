@@ -3,19 +3,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "NiColorA.h"
 
 // @f4 0x141ce3060
 namespace f4m_141ce3060 {
 // Adds the wireframe of a shape, placed at a position with a rotation, in one colour.
 
-// src: PC_PDB_2019 (class name)
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PC_PDB_2019 (class name)
 class NiMatrix3;

@@ -237,10 +237,6 @@ namespace Template {
 
 class Item;
 
-class Items : public BaseFormComponent {
-public:
-    BSTArray<Item*, BSTArrayHeapAllocator> items;
-};
 
 } // namespace Template
 } // namespace BGSMod

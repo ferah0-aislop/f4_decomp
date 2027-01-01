@@ -19,6 +19,11 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "TESDescription.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -61,7 +66,7 @@ template <class T, int CharacterCount, class Policy>
 class BSStringT;
 namespace MagicSystem
 {
-    enum CastingSource {};
+    using ::MagicSystem::CastingSource;
 }
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -72,7 +77,6 @@ namespace BGSInventoryListEvent
 enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
 enum RESET_3D_FLAGS {};
-enum IO_TASK_PRIORITY {};
 enum MENU_RENDER_CONTEXT {};
 class ActorValueInfo;
 class TESFaction;
@@ -480,17 +484,7 @@ class TESRaceForm : public BaseFormComponent
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class, base)
-class TESEnchantableForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
-// src: PDB 1.10.155 (class, base)
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSPickupPutdownSounds : public BaseFormComponent
@@ -504,11 +498,6 @@ class TESBipedModelForm : public BaseFormComponent
     uint8_t unknown008[0x100];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSEquipType : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSBipedObjectForm : public BaseFormComponent

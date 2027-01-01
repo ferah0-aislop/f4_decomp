@@ -25,6 +25,8 @@
 #include <windows.h>
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140e9ac60
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -78,16 +80,6 @@ enum DifficultyLevel
 enum PACK_MAX_SPEED
 {
     PACK_MAX_SPEED_UNKNOWN = 0
-};
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_UNKNOWN5 = 5
-};
-
-enum MEM_CONTEXT
-{
-    MC_HAVOK = 50
 };
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;

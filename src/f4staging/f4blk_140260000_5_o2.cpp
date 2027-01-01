@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiColorA.h"
 
 // @f4 0x140265000
 namespace f4m_140265000 {
@@ -1164,7 +1165,6 @@ public:
     float fLODFade;
     unsigned int ClearRenderPassesLock;
 };
-struct NiColorA { float r, g, b, a; };
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     NiColorA kProjectedUVParams, kProjectedUVColor;

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x140bbfa30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -141,15 +142,6 @@ namespace UIUtils
 {
     void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apValue, const char* apString);
 }
-
-// src: PDB 1.10.155 (enumeration INPUT_DEVICE, the enumerators up to the gamepad)
-enum INPUT_DEVICE
-{
-    ID_NONE = -1,
-    ID_KEYBOARD = 0,
-    ID_MOUSE = 1,
-    ID_GAMEPAD = 2
-};
 
 // src: PDB 1.10.155 (enumeration UserEvents::INPUT_CONTEXT_ID, the first enumerator)
 namespace UserEvents

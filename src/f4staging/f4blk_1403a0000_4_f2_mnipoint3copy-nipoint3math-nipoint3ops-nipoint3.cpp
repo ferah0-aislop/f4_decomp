@@ -14,6 +14,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "TESWorldSpace.h"
+#include "NiColorA.h"
 
 // @f4 0x1403a4750
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,14 +28,6 @@ namespace f4m_1403a4750 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 class TESObjectCELL

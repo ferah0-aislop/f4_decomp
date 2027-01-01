@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140730000_e_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14073e620
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -89,12 +91,6 @@ public:
     }
 };
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
-
-    uint64_t uiUnknown00;  // meaning unknown
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

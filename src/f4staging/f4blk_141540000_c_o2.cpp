@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14154c390
 namespace f4m_14154c390 {
@@ -465,17 +466,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long DAT_145b02960;
 
-class ScrapHeap
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    int32_t maxSize;
-    uint32_t unk14;
-    char* top;
-    uint64_t unk20;
-    char* bottom;
-};
 
 void FUN_141507190(ScrapHeap* heap, void* block, int size);
 
@@ -484,7 +474,7 @@ void FUN_14154c900(void* block, int count)
     int size = (count * 48 + 127) & ~127;
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(DAT_145b02960);
     int alignedSize = (size + 15) & ~15;
-    if (size <= heap->maxSize && (char*)block + alignedSize == heap->top && heap->bottom != block)
+    if (size <= heap->limit && (char*)block + alignedSize == heap->top && heap->base != block)
     {
         heap->top = (char*)block;
         return;

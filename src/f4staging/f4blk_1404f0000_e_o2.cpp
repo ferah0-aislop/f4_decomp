@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "MagicSystem_CastingSource.h"
 
 
 // @f4 0x1404fe220
@@ -347,13 +348,9 @@ class PlayerCharacter : public Actor
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CASTING_SOURCE_LEFT_HAND = 0,
-        CASTING_SOURCE_RIGHT_HAND = 1,
-        CASTING_SOURCE_VOICE = 2,
-        CASTING_SOURCE_INSTANT = 3
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::CASTING_SOURCE_LEFT_HAND;
+    using ::MagicSystem::CASTING_SOURCE_INSTANT;
 }
 
 // src: PC_PDB_2019 (ActorEquipManager)

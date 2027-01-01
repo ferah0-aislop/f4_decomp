@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14275f340
 namespace f4m_14275f340 {
@@ -60,11 +61,6 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t);
     std::unique_ptr<BSStorageDefs::StreamBuffer> upStreamBuffer;
     bool UseStreamBuffer;
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
@@ -241,11 +237,6 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t);
     std::unique_ptr<BSStorageDefs::StreamBuffer> upStreamBuffer;
     bool UseStreamBuffer;
-};
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

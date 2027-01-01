@@ -3,12 +3,15 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSPathingLocation.h"
+#include "BSNavmeshVertex.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1408bb3b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,9 +27,6 @@ static inline float DistanceSquared(const NiPoint3 &point, const NiPoint3 &goal)
   return delta.Dot(delta);
 }
 
-struct BSNavmeshVertex {
-  NiPoint3 Location;
-};
 struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
@@ -155,10 +155,6 @@ public:
   bool GetNodeConnections(const SearchNode *apNode, ConnectionArray &arConnectionArray);
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *pScrapHeap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <> class BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> {

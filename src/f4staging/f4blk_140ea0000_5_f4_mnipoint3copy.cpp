@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ea0000_5_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "CFilter.h"
 
 // @f4 0x140ea55b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -85,15 +87,6 @@ public:
 bool NodeInFrustum(NiAVObject*, NiCamera*);
 bool BoundInFrustum(const NiBound&, NiCamera*);
 
-class CFilter
-{
-public:
-    CFilter(unsigned int iV) { uiFilter = iV; }
-    CFilter(unsigned int aeLayer, unsigned int aiGroup, unsigned int aePart) { uiFilter = aeLayer | (aiGroup << 16) | (aePart << 8); }
-    unsigned int GetGroup() const { return (uiFilter >> 16) & 0xffff; }
-
-    unsigned int uiFilter;
-};
 
 class hknpWorld : public hkReferencedObject
 {

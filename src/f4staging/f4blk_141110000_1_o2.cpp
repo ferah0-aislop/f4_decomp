@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141111000
 namespace f4m_141111000 {
@@ -826,10 +827,6 @@ namespace f4m_141111d40 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141111d40(void*, CombatObjectBase* product)
@@ -846,10 +843,6 @@ namespace f4m_141111d60 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141111d60(void*, CombatObjectBase* product)
@@ -866,10 +859,6 @@ namespace f4m_141111d80 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141111d80(void*, CombatObjectBase* product)
@@ -886,10 +875,6 @@ namespace f4m_141111da0 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_141111da0(void*, CombatObjectBase* product)

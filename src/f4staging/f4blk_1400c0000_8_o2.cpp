@@ -10,6 +10,7 @@
 #include "BSExtraData.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400c80a0
 namespace f4m_1400c80a0 {
@@ -553,11 +554,6 @@ int FUN_1400c86d0()
 // @f4 0x1400c8970
 namespace f4m_1400c8970 {
 // src: PC_PDB_2019 0x1400c8970
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_7 = 7
-};
 
 struct BSExtraData
 {

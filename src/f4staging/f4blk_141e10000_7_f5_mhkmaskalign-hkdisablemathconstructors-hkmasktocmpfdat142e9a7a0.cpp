@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "Setting.h"
+#include "CFilter.h"
 
 // @f4 0x141e173f0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -53,13 +54,6 @@ public:
 	uint64_t unk58;
 };
 
-// src: PDB 1.10.155 (member)
-class CFilter
-{
-public:
-	CFilter() : uiFilter(0) {}
-	unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (members, the filter data defaults)
 struct hknpQueryFilterData

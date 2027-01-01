@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiNode.h"
+#include "NiColorA.h"
 
 // @f4 0x141d03010
 namespace f4m_141d03010 {
@@ -105,10 +106,6 @@ class NiPoint3 {
 public:
     float x, y, z;
     NiPoint3& operator=(NiPoint3 const& o) { x=o.x; y=o.y; z=o.z; return *this; }
-};
-class NiColorA {
-public:
-    float r, g, b, a;
 };
 
 template <class T>
@@ -348,9 +345,6 @@ extern MemoryManager DAT_1438cc980;  // cbuffer
 extern unsigned int DAT_1438cce00;  // uiinitFence
 }
 
-struct NiColorA {
-    float r, g, b, a;
-};
 
 
 struct NiPointerNode {
@@ -470,14 +464,6 @@ void FUN_141d03630(Object* apArg1)
 
 // @f4 0x141d03700
 namespace f4m_141d03700 {
-// A line segment's endpoint color (RGBA).
-struct NiColorA                         // src: PDB 1.10.155
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Accumulates line vertices, colors and flags before flushing them to a scene graph node.
 struct BSNiLinesConstructor             // src: PDB 1.10.155
@@ -523,10 +509,6 @@ void FUN_141d03700(BSNiLinesConstructor* aThis, const NiPoint3* arStart, const N
 
 // @f4 0x141d03800
 namespace f4m_141d03800 {
-class NiColorA {
-public:
-    float r, g, b, a;
-};
 
 class NiNode;
 
@@ -555,13 +537,6 @@ void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3*
 
 // @f4 0x141d038b0
 namespace f4m_141d038b0 {
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 template <typename T>
 struct BSScrapArray

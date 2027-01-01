@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 #include <ostream>
+#include "Json_CommentPlacement.h"
+#include "Json_ValueType.h"
 
 // @f4 0x1414980b0
 namespace f4m_1414980b0 {
@@ -30,7 +32,10 @@ namespace f4m_141498110 {
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isInt64)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
 typedef long long Int64;
 typedef unsigned long long UInt64;
 class Value {
@@ -81,7 +86,10 @@ namespace f4m_1414981b0 {
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isInt)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
 typedef long long Int64;
 typedef unsigned long long UInt64;
 class Value {
@@ -200,7 +208,10 @@ namespace f4m_141498300 {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (BuiltStyledStreamWriter::isMultineArray)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter, numberOfCommentPlacement };
+using ::Json::CommentPlacement;
+using ::Json::commentBefore;
+using ::Json::commentAfterOnSameLine;
+using ::Json::commentAfter;
 class Value {
 public:
   unsigned int size() const;
@@ -274,7 +285,10 @@ namespace f4m_141498470 {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::isMultineArray)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter, numberOfCommentPlacement };
+using ::Json::CommentPlacement;
+using ::Json::commentBefore;
+using ::Json::commentAfterOnSameLine;
+using ::Json::commentAfter;
 class Value {
 public:
   unsigned int size() const;
@@ -338,7 +352,10 @@ namespace f4m_1414985e0 {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::isMultineArray)
 
 namespace Json {
-enum CommentPlacement { commentBefore = 0, commentAfterOnSameLine, commentAfter, numberOfCommentPlacement };
+using ::Json::CommentPlacement;
+using ::Json::commentBefore;
+using ::Json::commentAfterOnSameLine;
+using ::Json::commentAfter;
 class Value {
 public:
   unsigned int size() const;
@@ -470,7 +487,10 @@ namespace f4m_141498860 {
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::isUInt)
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
 typedef long long Int64;
 typedef unsigned long long UInt64;
 class Value {

@@ -6,6 +6,7 @@
 #include <utility>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14278e260
 namespace f4m_14278e260 {
@@ -441,10 +442,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
     return empty;
 }
 
-class ScrapHeap {
-public:
-    void Deallocate(void* apMemory);
-};
 
 class AutoMemContext {
 public:

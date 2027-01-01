@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1400f8810
 namespace f4m_1400f8810 {
@@ -177,12 +178,6 @@ GridCell** FUN_1400f8a60(WorldGrid* world, GridCell* cell)
 
 // @f4 0x1400f8b00
 namespace f4m_1400f8b00 {
-// src: reasoned names for the priority results
-enum IO_TASK_PRIORITY
-{
-    kInteriorCellPriority = 1,
-    kDefaultCellPriority = 5
-};
 
 class NiNode;
 class NiDirectionalLight;

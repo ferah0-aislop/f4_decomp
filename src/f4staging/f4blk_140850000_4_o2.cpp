@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140850000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -8,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x140854050
 namespace f4m_140854050 {
@@ -658,14 +660,6 @@ namespace f4m_140854700 {
 
 class BSNavmesh;
 
-// A navmesh triangle reference.  src: PC_PDB_2019 (BSFastNavmeshTriHandle)
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavmesh;        // +0x00
-    unsigned short iTriangle;   // +0x08
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle) : pNavmesh(arHandle.pNavmesh), iTriangle(arHandle.iTriangle) {}
-};
 
 // A point on a navmesh triangle.  src: PC_PDB_2019 (BSFastNavmeshTriLocation)
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {

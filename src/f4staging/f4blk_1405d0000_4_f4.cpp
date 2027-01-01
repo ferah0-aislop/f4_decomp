@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define TESCONDITION_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "TESFile.h"
+#include "TESCondition.h"
 
 // @f4 0x1405d4500
 namespace f4m_1405d4500 {
@@ -85,11 +87,6 @@ public:
         delete old;
     }
   }
-};
-class TESCondition {
-public:
-  void *head;
-  ~TESCondition();
 };
 extern void FUN_141b16b20(unsigned int *apTable);
 struct StageIndex {
@@ -205,7 +202,6 @@ class BGSQuestObjective;
 class BGSRefAlias;
 class BGSRefCollectionAlias;
 class MemoryManager;
-class TESCondition;
 class TESForm;
 class TESQuest;
 class TESQuestStage;
@@ -341,10 +337,6 @@ public:
 class TESQuest;
 class BGSStoryManagerTreeForm : public TESForm {
   char treeState[8];
-};
-class TESCondition {
-public:
-  void *head;
 };
 class TESQuestTarget {
 public:

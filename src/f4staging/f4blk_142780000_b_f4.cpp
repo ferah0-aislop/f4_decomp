@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_142780000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14278b4e0
 namespace f4m_14278b4e0 {
@@ -63,14 +66,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (class ScrapHeap and its members)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);   // src: PC_PDB_2019 0x141b14580
-
-    uint8_t unknown000[0x90];
-};
 
 // src: PDB 1.10.155 (class BSBitReader and its members, the constructor and Peek)
 class BSBitReader
@@ -145,14 +140,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase and its member and constructors)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();   // src: PC_PDB_2019 0x141b13830
-    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap);
-
-    ScrapHeap* pScrapHeap;   // 00
-};
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAlloc, its base and Allocate)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

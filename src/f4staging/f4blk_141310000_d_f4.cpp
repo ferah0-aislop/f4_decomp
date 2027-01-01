@@ -4,14 +4,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14131d590
 namespace f4m_14131d590 {
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-class ScrapHeap {
-public:
-  void Deallocate(void *);
-};
 namespace BSScript {
 class Variable {
 public:

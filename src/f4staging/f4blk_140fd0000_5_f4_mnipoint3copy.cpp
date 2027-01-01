@@ -17,6 +17,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -391,8 +393,8 @@ struct BGSObjectInstanceT
     TBO_InstanceData* pInstanceData;
 };
 
-namespace MagicSystem { enum CastingSource { kLeftHand }; }
-namespace BGSBodyPartDefs { enum LIMB_ENUM { kTorso }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM; }
 
 class BSMagicShaderParticles;
 

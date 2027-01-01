@@ -4,6 +4,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiPointer.h"
@@ -13,6 +15,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <math.h>
+#include "BSFastNavmeshTriHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -276,22 +280,10 @@ struct CombatPathDestinationLocation {
   explicit CombatPathDestinationLocation(const BGSWorldLocation &l, float radius = DAT_142d79a04)
       : Destination(l), fRadius(radius) {}
 };
-struct BSFastNavmeshTriHandle {
-  BSNavmeshInfo *pNavmeshInfo;
-  unsigned short iTriangle;
-  BSFastNavmeshTriHandle() {}
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &o)
-      : pNavmeshInfo(o.pNavmeshInfo), iTriangle(o.iTriangle) {}
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
 };
 class CombatPathingSearch;
-class CombatPathingGoalPolicy {
-public:
-  CombatPathingSearch *pSearch;
-  CombatPathingGoalPolicy() : pSearch(0) {}
-};
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy {
 public:
   BSFastNavmeshTriLocation Goal;

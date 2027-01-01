@@ -128,15 +128,6 @@ namespace Scaleform
 
         namespace Math2D
         {
-            // src: PDB 1.10.155 (enumerators)
-            enum SegmentType
-            {
-                Seg_MoveTo = 0,
-                Seg_LineTo = 1,
-                Seg_QuadTo = 2,
-                Seg_CubicTo = 3,
-                Seg_EndPath = 4
-            };
 
             // src: PDB 1.10.155 (helpers and their parameters)
             // the parameter of the quadratic's turning point in one coordinate, or -1 when it has none

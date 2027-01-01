@@ -7,6 +7,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -21,6 +22,8 @@
 #include <float.h>
 #include <new>
 #include <DirectXMath.h>
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x141cd94a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -89,20 +92,7 @@ public:
     }
 };
 
-class NiColor
-{
-public:
-    float r, g, b;
-};
 
-class NiColorA
-{
-public:
-    NiColorA() {}
-    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
-
-    float r, g, b, a;
-};
 
 class NiTexture : public NiRefObject
 {

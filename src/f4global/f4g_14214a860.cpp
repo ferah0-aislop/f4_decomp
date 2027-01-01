@@ -8,6 +8,13 @@
 //  DrawProcessedComplexMeshes: checkState/pmesh return precedes ScopedRenderEvent; no GetProfileFlag test; the fr setVertexArray call is after Finish at ShaderHAL slot 89 (setLinearStreamSource 91, setInstancedStreamSource 92, drawPrimitive 93, drawIndexedPrimitive 94, drawIndexedInstanced 95 in the game vtable); PrimitiveFill::IsSolid calls IsIndexAtMostTwo; RequiresBlend binds to the PDB name PrimitiveFillData_14214f210.
 #include <d3d11_1.h>
 #include <intrin.h>
+#include "Scaleform_Render_CacheType.h"
+#include "Scaleform_Render_DisplayPass.h"
+#include "Scaleform_Render_PrimitiveFillFlags.h"
+#include "Scaleform_Render_ProfilerModes.h"
+#include "Scaleform_Render_StereoDisplay.h"
+#include "Scaleform_StatBasicValues.h"
+#include "Scaleform_StatGroup.h"
 bool IsIndexAtMostTwo(unsigned index);
 namespace Scaleform {
 typedef size_t              UPInt;
@@ -19,35 +26,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-  StatGroup_Default              = 0,
-  StatGroup_Core                 = 16,
-  Stat_Mem                       = StatGroup_Default + 1,
-  Stat_Default_Mem               = Stat_Mem + 1,
-  StatHeap_Start                 =  StatGroup_Core,
-  Stat_MaxId         = 64 << 6,
-  Stat_EntryCount    = 512,
-  HeapId_Default     = 1
-};
-enum StatGroup
-{
-  StatGroup_Renderer             = 1 << 6,
-  StatGroup_RenderGen            = 2 << 6,
-  StatGroup_GFxFontCache         = 3 << 6,
-  StatGroup_GFxMovieData         = 4 << 6,
-  StatGroup_GFxMovieView         = 5 << 6,
-  StatGroup_GFxRenderCache       = 6 << 6,
-  StatGroup_GFxPlayer            = 7 << 6,
-  StatGroup_GFxIME               = 8 << 6,
-  StatGroup_GFxAmp               = 9 << 6,
-  Stat_Image_Mem = Stat_Default_Mem + 1,
-  Stat_String_Mem,
-  Stat_Debug_Mem,
-    Stat_DebugHUD_Mem,
-    Stat_DebugTracker_Mem,
-    Stat_StatBag_Mem,
-};
 }
 namespace Scaleform {
 template<class T>
@@ -545,16 +523,6 @@ enum PrimitiveFillType
   PrimFill_UVTextureDFAlpha_VColor,
   PrimFill_Type_Count
 };
-enum PrimitiveFillFlags
-{
-  FF_Multiply     = 0x01,
-  FF_Invert       = 0x02,
-  FF_AlphaWrite   = 0x04,
-  FF_Cxform       = 0x08,
-  FF_3DProjection = 0x10,
-  FF_Blending     = 0x20,
-  FF_BlendMask    = FF_Multiply | FF_Invert,
-};
 struct ImageFillMode
 {
   UByte Fill;
@@ -602,12 +570,6 @@ class CacheBase
 public:
   virtual ~CacheBase();
   virtual void UnlockBuffers() = 0;
-};
-enum CacheType
-{
-  Cache_Mesh  = 0,
-  Cache_Glyph = 1,
-  Cache_Count
 };
 class RQCacheInterface
 {
@@ -989,16 +951,6 @@ enum ProfilerUniform
   ProfileUniform_TextureSize,
   ProfileUniform_TextureMips
 };
-enum ProfilerModes
-{
-  Profile_None,
-  Profile_Overdraw,
-  Profile_Batch,
-  Profile_Blending,
-  Profile_TextureDensity,
-  Profile_Count,
-  Profile_All = 0xFFFFFFFF,
-};
 class ProfileModifier : public NewOverrideBase<StatRender_Mem>
 {
 public:
@@ -1031,21 +983,9 @@ protected:
 };
 }}
 namespace Scaleform { namespace Render {
-enum DisplayPass
-{
-  Display_Prepass =   0x0001,
-  Display_Final   =   0x0002,
-  Display_All     =   0x0003
-};
 }}
 namespace Scaleform { namespace Render {
 typedef Matrix2F Matrix;
-enum StereoDisplay
-{
-  StereoCenter,
-  StereoLeft,
-  StereoRight
-};
 struct StereoParams
 {
 };

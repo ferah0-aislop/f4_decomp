@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "Scaleform_Render_DisplayPass.h"
+#include "Scaleform_Render_StereoDisplay.h"
 
 // @f4 0x142330160
 namespace f4m_142330160 {
@@ -236,9 +238,8 @@ private:
 };
 
 // src: reasoned name for the pass used outside a display
-enum DisplayPass {
-    DisplayPass_All = 3
-};
+using ::Scaleform::Render::DisplayPass;
+using ::Scaleform::Render::DisplayPass_All;
 
 // src: reasoned retail layout of the profiling state
 struct ProfileViews {
@@ -511,12 +512,8 @@ namespace Scaleform
         {
         };
 
-        enum StereoDisplay
-        {
-            StereoCenter,
-            StereoLeft,
-            StereoRight
-        };
+        using ::Scaleform::Render::StereoDisplay;
+        using ::Scaleform::Render::StereoCenter;
 
         template <class T>
         class Rect
@@ -772,12 +769,8 @@ namespace Scaleform
         {
         };
 
-        enum StereoDisplay
-        {
-            StereoCenter,
-            StereoLeft,
-            StereoRight
-        };
+        using ::Scaleform::Render::StereoDisplay;
+        using ::Scaleform::Render::StereoCenter;
 
         template <class T>
         class Rect

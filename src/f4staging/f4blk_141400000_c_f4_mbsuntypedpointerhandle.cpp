@@ -176,9 +176,6 @@ enum ITEM_REMOVE_REASON
 };
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 // src: PDB 1.10.155 (bases, virtual slots 74 to 112 in descending order for overload groups, GetHandle, the size, 0x110; a private
 // stand-in because the shared header declares no virtual list)

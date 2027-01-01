@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -16,6 +17,7 @@
 #include <new.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "CFilter.h"
 
 // @f4 0x1405123e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -270,11 +272,6 @@ public:
     NiAVObject* Pick(bhkPickData&);
 };
 
-class CFilter {
-public:
-    CFilter(unsigned int v) { value = v; }
-    unsigned int value;
-};
 
 class bhkPickData {
 public:

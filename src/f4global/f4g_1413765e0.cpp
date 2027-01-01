@@ -1,4 +1,5 @@
 #include "BSFixedString.h"
+#include "StorageError.h"
 class GameVM;
 void FUN_141b41ca0(BSFixedString *) throw();
 void FUN_141b41e60(BSFixedString *) throw();
@@ -39,7 +40,6 @@ private:
 };
 } // namespace BSScript
 
-enum StorageError { Written, NoSpace };
 typedef unsigned __int64 StorageSize;
 struct ScratchMemory {
   char *memory;

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "TESModel.h"
 
 // @f4 0x14029c1f0
 namespace f4m_14029c1f0 {
@@ -66,13 +67,6 @@ class NiNode : public NiAVObject
 };
 
 
-class TESModel
-{
-public:
-    void* pVTable;
-    BSFixedString cModel;
-    unsigned char pad10[0x20];
-};
 
 class TESRace
 {

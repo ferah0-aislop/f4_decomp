@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1428c0130
 namespace f4m_1428c0130 {
@@ -66,9 +67,6 @@ struct BSDFLightShader {
 };
 struct NiPoint2 {
   float u, v;
-};
-struct NiColorA {
-  float r, g, b, a;
 };
 extern const unsigned char DAT_14309c8a8[], DAT_14309c918[];
 extern BSDFLightShader *DAT_1467331f8;

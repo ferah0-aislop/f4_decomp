@@ -11,6 +11,7 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1403c33d0
 namespace f4m_1403c33d0 {
@@ -1006,11 +1007,6 @@ class TESObjectDOOR
 {
 public:
     static void AttachTransitionCell(TESObjectREFR& arRef);
-};
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_DEFAULT = 0
 };
 
 class TES

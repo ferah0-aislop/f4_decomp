@@ -5,11 +5,11 @@
 #include "BSTEventSource.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x141ca74a0
 namespace f4m_141ca74a0 {
 enum BS_TASK_STATE : long { Queued = 1, Running = 3, Canceled = 5 };
-enum IO_TASK_PRIORITY : int { IO_PRIORITY_DEFAULT = 0 };
 class IOTask {
   public:
     virtual ~IOTask();
@@ -290,18 +290,6 @@ unsigned IOManagerThread::ThreadProc() {
 
 // @f4 0x141ca7bd0
 namespace f4m_141ca7bd0 {
-// src: PDB 1.10.155
-enum IO_TASK_PRIORITY : __int32
-{
-    IO_TASK_PRIORITY_CRITICAL = 0,
-    IO_TASK_PRIORITY_VERY_HIGH = 1,
-    IO_TASK_PRIORITY_HIGH = 2,
-    IO_TASK_PRIORITY_MID = 3,
-    IO_TASK_PRIORITY_LOW = 4,
-    IO_TASK_PRIORITY_VERY_LOW = 5,
-    IO_TASK_PRIORITY_COUNT = 6,
-    IO_TASK_PRIORITY_INVALID = 7,
-};
 
 // src: PDB 1.10.155
 enum BS_TASK_STATE : __int32

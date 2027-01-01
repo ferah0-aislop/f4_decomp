@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
@@ -11,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14008f260
 namespace f4m_14008f260 {
@@ -83,20 +85,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class name)
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.

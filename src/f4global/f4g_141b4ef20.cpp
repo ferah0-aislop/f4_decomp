@@ -1,7 +1,7 @@
 #include "f4_common.h"
+#include "ARCHIVE_TYPE.h"
 typedef uint64_t vfunc_t(...);
 
-enum ARCHIVE_TYPE {};
 class ArchiveFile;
 class ArchiveManager;
 class FileFinder;

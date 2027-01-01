@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140d4c030
 namespace f4m_140d4c030 {
@@ -660,11 +661,6 @@ bool FUN_140d4ce80(BSTCommonMessageQueue<BSPackedTask>* object)
 
 // @f4 0x140d4ce90
 namespace f4m_140d4ce90 {
-class ScrapHeap
-{
-public:
-    void FUN_141b14580(void* memory);
-};
 
 struct BSPackedTask
 {
@@ -719,7 +715,7 @@ bool BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop(BSPackedTask& messag
     if (node) {
         message = node->value;
         head = node->next;
-        scrapHeap->FUN_141b14580(node);
+        scrapHeap->Deallocate(node);
         return true;
     }
     return false;

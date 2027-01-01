@@ -9,6 +9,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "NiColorA.h"
 
 // @f4 0x14211c040
 namespace f4m_14211c040 {
@@ -309,10 +310,6 @@ public:
 
 
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 namespace Scaleform { namespace GFx { class DrawText; } }
 

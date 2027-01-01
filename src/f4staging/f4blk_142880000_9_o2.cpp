@@ -8,6 +8,7 @@
 #include "NiPoint3A.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColorA.h"
 
 // @f4 0x1428890b0
 namespace f4m_1428890b0 {
@@ -624,13 +625,6 @@ struct VftableWriter
     explicit VftableWriter(const unsigned char** s) : slot(s) { *slot = DAT_143099b68; }
 };
 
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiPlane
 {

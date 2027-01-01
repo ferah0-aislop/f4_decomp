@@ -17,6 +17,7 @@
 #include "BSPointerHandleManager.h"
 #include "TESFaction.h"
 #include "TESWorldSpace.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e7ec20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -282,14 +283,7 @@ class Crime;
 namespace MagicSystem
 {
     // src: PDB 1.10.155 (enumerators)
-    enum CastingSource
-    {
-        LEFT_HAND = 0,
-        RIGHT_HAND = 1,
-        OTHER = 2,
-        INSTANT = 3,
-        CASTING_SOURCE_COUNT = 4
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: PDB 1.10.155 (class, virtual slots 74 to 197, members, the size, 0x110)

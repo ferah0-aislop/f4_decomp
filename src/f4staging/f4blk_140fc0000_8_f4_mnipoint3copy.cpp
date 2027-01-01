@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -187,9 +188,7 @@ struct bhkCollisionQueryResultHandle
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 enum COL_LAYER

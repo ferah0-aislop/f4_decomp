@@ -6,6 +6,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "STAGGER_MAGNITUDE.h"
 
 class ActorValueInfo;
 class TESAmmo;
@@ -254,8 +255,6 @@ struct DamageImpactData
 {
     unsigned char unknown000[0x40];
 };
-
-enum STAGGER_MAGNITUDE { kStaggerNone = 0 };
 
 class HitData
 {

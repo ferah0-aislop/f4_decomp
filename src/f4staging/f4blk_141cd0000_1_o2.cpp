@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141cd10c0
 namespace f4m_141cd10c0 {
@@ -543,12 +544,6 @@ void CullingJob_BatchCull_CullParamArray::Clear(bool freeMemory)
 namespace f4m_141cd1710 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class ScrapHeap
-{
-public:
-    unsigned char state[0x90];
-    void Deallocate(void* apMem);
-};
 
 struct SpinWait
 {

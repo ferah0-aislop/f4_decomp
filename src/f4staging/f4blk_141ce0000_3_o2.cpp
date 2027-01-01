@@ -3,18 +3,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x141ce31e0
 namespace f4m_141ce31e0 {
 // src: PC_PDB_2019 0x141ce31e0
 
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiMatrix3 {
 public:
@@ -47,12 +41,6 @@ void FUN_141ce31e0(void* self, NiPoint3 const* apVerts, NiColorA const& arColor)
 
 // @f4 0x141ce32a0
 namespace f4m_141ce32a0 {
-struct NiColorA {
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 struct NiMatrix3 {
     float m[3][3];
@@ -131,14 +119,6 @@ struct NiMatrix3
     NiPoint4 m_pEntry[3];
 };
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // src: PDB 1.10.155
 struct BSNiTriShapeConstructor
@@ -223,11 +203,6 @@ public:
     float x, y, z;
 };
 
-class NiColorA
-{
-public:
-    float r, g, b, a;
-};
 
 class NiMatrix3
 {
@@ -272,13 +247,6 @@ void BSGeometryConstructor::AddWireQuad(const NiPoint3* apVerts, const NiColorA&
 
 // @f4 0x141ce3620
 namespace f4m_141ce3620 {
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiMatrix3;
 

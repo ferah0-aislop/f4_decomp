@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
+#include "CombatObjectBase.h"
 
 // @f4 0x140fff0d0
 namespace f4m_140fff0d0 {
@@ -685,7 +686,6 @@ AutoRegisterCreator<CombatAreaStandard, BSTCreateFactoryManager<uint32_t, Combat
 namespace f4m_140fffaa0 {
 // Combat-object types from the hold-position factory registration's RTTI. src: RTTI
 class CombatAreaHoldPosition {};
-class CombatObjectBase {};
 template <class T, class Base> struct BSTDerivedCreator {};
 template <class Key, class T, unsigned int Capacity> class BSTCreateFactoryManager {};
 

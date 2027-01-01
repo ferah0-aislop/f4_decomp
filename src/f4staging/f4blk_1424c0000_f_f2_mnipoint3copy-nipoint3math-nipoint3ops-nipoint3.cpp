@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include <math.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1424cffd0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -85,11 +86,6 @@ struct Segment
     Segment(const NiPoint3& a, const NiPoint3& b) : Start(a), End(b) {}
 };
 
-struct BSFastNavmeshTriHandle
-{
-    class BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 {

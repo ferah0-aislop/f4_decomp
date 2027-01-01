@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "ExtraDataList.h"
+#include "ScrapHeap.h"
 
 extern unsigned char DAT_1436eae70[];
 
@@ -208,12 +209,6 @@ struct ScatterTableBase
     ScatterEntry* pTable;
 };
 
-class ScrapHeap
-{
-  public:
-    void* Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-    void Deallocate(void* apBuffer);
-};
 
 // @f4-second-body 0x140486810
 ScatterEntry* FUN_140486810(ScatterTableBase* apTable, ScatterEntry* apEntries)

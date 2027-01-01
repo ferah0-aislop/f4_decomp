@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSPlatform_EnvironmentType.h"
 
 // @f4 0x142579040
 namespace f4m_142579040 {
@@ -1032,7 +1033,7 @@ public:
 };
 
 namespace BSPlatform {
-enum EnvironmentType { ENV_UNKNOWN };
+using ::BSPlatform::EnvironmentType;
 
 class BSBNetEnvironment {
 public:

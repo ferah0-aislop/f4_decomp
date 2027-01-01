@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141d80000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d8e160
 namespace f4m_141d8e160 {
@@ -25,10 +27,6 @@ public:
   int m_initialCapacity;
 };
 
-struct BSTObjectArenaScrapAllocBase {
-  void *heap;
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;
 };
@@ -211,11 +209,6 @@ struct hknpBodyId {
   bool operator<=(const hknpBodyId &other) const { return m_value <= other.m_value; }
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned int auiSize) const;

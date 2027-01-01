@@ -14,10 +14,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
 class QueuedFile {
 public:

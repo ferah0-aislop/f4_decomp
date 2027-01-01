@@ -5,6 +5,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hknpCollisionTypes.h"
+#include "StreamContactSolver_FrictionType.h"
+#include "StreamContactSolver_JacHeaderFlags.h"
+#include "StreamContactSolver_ModifierType.h"
 
 // @f4 0x1416cb420
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -202,34 +205,20 @@ public:
 // src: PC_PDB_2019 0x1416ca400
 namespace StreamContactSolver
 {
-	enum FrictionType
-	{
-		JH_NO_FRICTION = 0,
-		JH_FRICTION_3D = 3,
-		JH_FRICTION_3D_ITER = 4,
-		JH_NUM_FRICTION_TYPES = 5
-	};
+	using ::StreamContactSolver::FrictionType;
+	using ::StreamContactSolver::JH_NO_FRICTION;
+	using ::StreamContactSolver::JH_FRICTION_3D_ITER;
 
-	enum ModifierType
-	{
-		MODIFIER_NONE = 0x0,
-		MODIFIER_MASSCHANGER = 0x1,
-		MODIFIER_SURFACEVEL = 0x2,
-		MODIFIER_FUNC_BEGIN = 0x4,
-		MODIFIER_FUNC_POSTSOLVE = 0x4,
-		MODIFIER_FUNC_CLIPPED = 0x8,
-		MODIFIER_FUNC_TOI = 0x10,
-		MODIFIER_MFOLD_DATA = 0x1c
-	};
+	using ::StreamContactSolver::ModifierType;
+	using ::StreamContactSolver::MODIFIER_MASSCHANGER;
+	using ::StreamContactSolver::MODIFIER_SURFACEVEL;
+	using ::StreamContactSolver::MODIFIER_FUNC_CLIPPED;
+	using ::StreamContactSolver::MODIFIER_MFOLD_DATA;
 
-	enum JacHeaderFlags
-	{
-		JH_NO_FLAGS = 0x0,
-		JH_IS_LINK_FLIPPED = 0x1,
-		JH_CONVERGE = 0x2,
-		JH_ENABLE_STICKY = 0x4,
-		JH_SURFACE_VELOCITY_DIRTY = 0x8
-	};
+	using ::StreamContactSolver::JacHeaderFlags;
+	using ::StreamContactSolver::JH_IS_LINK_FLIPPED;
+	using ::StreamContactSolver::JH_CONVERGE;
+	using ::StreamContactSolver::JH_ENABLE_STICKY;
 
 	struct JacAngular
 	{

@@ -3,13 +3,9 @@
 #include "BSTSingletonSDM.h"
 #include "Setting.h"
 #include "Scaleform_GFx_Value.h"
+#include "MEM_CONTEXT.h"
 
 extern bool DAT_143866bc8;
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

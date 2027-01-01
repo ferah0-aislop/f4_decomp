@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142550000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "BSScrapArray.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14255a170
 namespace f4m_14255a170 {
@@ -583,11 +585,6 @@ void* ISmoothingRayValidator::FUN_14255a950(unsigned int flags)
 // @f4 0x14255a9a0
 namespace f4m_14255a9a0 {
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
-};
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     int iEdgeIndex;
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& other) : BSFastNavmeshTriHandle(other), iEdgeIndex(other.iEdgeIndex) {}

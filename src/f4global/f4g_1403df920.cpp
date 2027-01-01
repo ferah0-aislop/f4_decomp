@@ -9,6 +9,8 @@
 #include "BSTArray_inst.h"
 #include "TESWorldSpace.h"
 #include "ExtraDataList.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 template<class T0, class T1> class BSPointerHandle : public T1 {
 public:
     BSPointerHandle() {}
@@ -37,8 +39,6 @@ class Calendar;
 class ProcessLists;
 class ModelLoader;
 class TaskQueueInterface;
-enum IO_TASK_PRIORITY {};
-enum MEM_CONTEXT {};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

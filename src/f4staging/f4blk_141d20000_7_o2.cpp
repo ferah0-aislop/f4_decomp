@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiColorA.h"
+#include "ScrapHeap.h"
 
 // @f4 0x141d27060
 namespace f4m_141d27060 {
 class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {
@@ -79,12 +75,6 @@ BSSubIndexTriShape* CreateSubIndexTriShape(unsigned int auiNumTriangles, unsigne
 // @f4 0x141d27340
 namespace f4m_141d27340 {
 class NiPoint2 { public: float x, y; };
-class NiColorA { public: float r, g, b, a; };
-class ScrapHeap {
-public:
-  void* Allocate(unsigned long long size, unsigned long long align);
-  void Deallocate(void* p);
-};
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {
@@ -153,14 +143,6 @@ namespace f4m_141d27610 {
 // Builds a dynamic line shape: packs the vertex streams into a scrap buffer, creates the
 // BSDynamicLines geometry, fills its dynamic data and renderer shape, and computes its bound.
 
-// src: PC_PDB_2019
-class ScrapHeap {
-public:
-    // src: PC_PDB_2019 0x141b13f70
-    void* Allocate(size_t size, size_t alignment);
-    // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
 
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {

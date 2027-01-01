@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
 
 // @f4 0x142829010
 namespace f4m_142829010 {
@@ -1574,13 +1575,6 @@ namespace f4m_142829ae0 {
 // Private stand-ins until include/ has the types.
 class BSShaderMaterial;
 
-// Layout after CommonLibF4 NiColor.h.
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI (BSLightingShaderMaterialBase)
 class BSLightingShaderMaterialBase
@@ -1616,13 +1610,6 @@ namespace f4m_142829b30 {
 
 // Private stand-ins until include/ has the types.
 
-// NiColor after CommonLibF4 NiColor.h.
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 void FUN_141b10740(uint32_t* out, const void* data, uint32_t size, uint32_t previous);   // CalculateCRC32_SIZE (src: F4SE 0.6.23 GameUtilities.h)
 

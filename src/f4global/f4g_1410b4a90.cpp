@@ -8,6 +8,7 @@
 #include "BSPathingLocation.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSFastNavmeshTriHandle.h"
 
 extern const __m128 DAT_142c4a520;
 // Each blocked ray reloads the distance limit.
@@ -156,10 +157,6 @@ public:
     BSNavmesh* navmesh;
 };
 
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* navmesh;
-    unsigned short triangle;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 location;
@@ -288,20 +285,20 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
     bool clear = false;
     if (FUN_142489a90(&arStart) && FUN_142489a60(&arStart)) {
         BSFastNavmeshEdgeLocation start;
-        start.navmesh = arStart.pNavMesh->navmesh;
-        start.triangle = arStart.usTriangle;
+        start.pNavMesh = arStart.pNavMesh->navmesh;
+        start.usTriangle = arStart.usTriangle;
         start.location = arStart.Location;
         BSNavmeshRaycast raycast(start, arEnd);
         start.edge = -1;
         BSFastNavmeshEdgeLocation hit;
         clear = Cast(raycast, arMatcher, arFilter, hit);
-        if (hit.navmesh->triangles[hit.triangle].traversalFlags & 4) {
+        if (hit.pNavMesh->triangles[hit.usTriangle].traversalFlags & 4) {
             hit.location.z = NiMax(hit.location.z, NiMin(arEnd.z, DAT_145aa4288->GetWaterHeight(hit.location)));
         } else if (!clear) {
-            hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.location, hit.location.z);
+            hit.pNavMesh->ComputeTriangleZForLocation(hit.usTriangle, hit.location, hit.location.z);
         }
         BSPathingLocation location;
-        FUN_1424891f0(&arIntersection, *FUN_1424890c0(&location, hit.location, FUN_1424acdf0(hit.navmesh), hit.triangle));
+        FUN_1424891f0(&arIntersection, *FUN_1424890c0(&location, hit.location, FUN_1424acdf0(hit.pNavMesh), hit.usTriangle));
         FUN_1424891c0(&location);
     } else {
         FUN_1424891f0(&arIntersection, arStart);
@@ -380,7 +377,7 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
     BSFastNavmeshTriLocation startTriangleLocation;
     if (FUN_142489ab0(&startPathingLocation.value, filter) && FUN_142489990(&startPathingLocation.value, startTriangleLocation) &&
         IsWithinHeight(startPathingLocation.value, filter.fMaxHeight)) {
-        if (!(startTriangleLocation.navmesh->triangles[startTriangleLocation.triangle].traversalFlags & 4) ||
+        if (!(startTriangleLocation.pNavMesh->triangles[startTriangleLocation.usTriangle].traversalFlags & 4) ||
             (pActor && (FUN_140d71ad0(pActor) || FUN_140d71b00(pActor)))) {
             float fMinDistanceSq = afMinDistance < 0.0f ? DAT_142c48d68
                                    : afMinDistance > 0.0f ? (fRadius + afMinDistance) * (fRadius + afMinDistance)

@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140c8f7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -39,12 +40,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_AUDIO_SOUND = 0x2f
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

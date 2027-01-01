@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140f5dbc0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,16 +34,6 @@ enum DETECTION_PRIORITY
     DETECTION_PRIORITY_HIGH = 4,
     DETECTION_PRIORITY_CRITICAL = 5,
     DETECTION_PRIORITY_COUNT = 6
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum FIGHT_REACTION
-{
-    FIGHT_REACTION_NEUTRAL = 0,
-    FIGHT_REACTION_ENEMY = 1,
-    FIGHT_REACTION_ALLY = 2,
-    FIGHT_REACTION_FRIEND = 3,
-    FIGHT_REACTION_COUNT = 4
 };
 
 // src: PDB 1.10.155 (member, the floating-point constructor): a private stand-in because the shared header

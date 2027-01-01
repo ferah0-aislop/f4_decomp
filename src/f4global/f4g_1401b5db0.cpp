@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
 void FUN_1400431d0(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
@@ -18,11 +19,6 @@ extern const unsigned char DAT_142c4bb83[];  // the empty string
 extern const char* DAT_1436d9520;      // directory the strings files live in
 extern BSFixedString DAT_1458d4170;    // the shared empty string
 extern uint32_t DAT_1458d4178;         // guard of the shared empty string
-
-enum MEM_CONTEXT
-{
-    MC_UNKNOWN = 0
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

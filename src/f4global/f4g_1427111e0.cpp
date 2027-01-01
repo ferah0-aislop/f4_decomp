@@ -8,12 +8,8 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t size, uint64_t alignment);
-    void Deallocate(void* memory);
-};
 
 namespace BSStringPool {
     class Entry;

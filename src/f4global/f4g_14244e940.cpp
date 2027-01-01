@@ -2,6 +2,7 @@
 #include <string.h>
 #include <new>
 #include <xmmintrin.h>
+#include "Scaleform_Render_MaskEffectState.h"
 
 #define SF_NOVTABLE __declspec(novtable)
 
@@ -272,13 +273,6 @@ namespace Scaleform
             public:
                 HMatrix CreateMatrix(const Matrix2x4<float>& m, unsigned formatBits);
             };
-        };
-
-        enum MaskEffectState
-        {
-            MES_None,
-            MES_Clipped,
-            MES_Culled
         };
 
         class StateData

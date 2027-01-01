@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142820000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiColorA.h"
 
 
 // @f4 0x142821d20
@@ -18,7 +19,6 @@ public:
     static void UndoTintGeometry(BSGeometry *);
 };
 
-struct NiColorA { float r, g, b, a; };
 
 extern uint8_t DAT_1436cdad4;
 extern NiColorA DAT_143848ca0;

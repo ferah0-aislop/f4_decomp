@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14085eb20
 namespace f4m_14085eb20 {
@@ -130,7 +131,6 @@ public:
  void Setup(CombatNavmeshSearch*);
 };
 class BSNavmesh;
-struct BSFastNavmeshTriHandle { BSNavmesh* pNavMesh;unsigned short usTriangle; };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle { NiPoint3 Location; };
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy { public: BSFastNavmeshTriLocation Goal; };
 class CombatPathingGoalPolicyStandard : public CombatPathingGoalPolicyLocation {};

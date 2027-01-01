@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x14067b390
 namespace f4m_14067b390 {
@@ -105,14 +106,6 @@ struct TESNPC;
 // src: PDB 1.10.155
 struct NiAVObject;
 
-// Color with red, green, blue and alpha components.
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // Geometry visitor that does nothing; it carries no state.
 struct TintVisitor

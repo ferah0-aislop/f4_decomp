@@ -6,9 +6,9 @@
 #include <math.h>
 #include "NiRTTI.h"
 #include "NiUpdateData.h"
+#include "TESModel.h"
 
 class NiNode;
-class TESModel;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPointer;
 
 extern const NiRTTI DAT_145c0a058;
@@ -326,11 +326,6 @@ public:
 extern PlayerCharacter *DAT_145aa4388;
 extern __declspec(thread) TESObjectREFR *DAT_146a8c720;
 
-class TESModel {
-public:
-  void *vftable;
-  BSFixedString cModel;
-};
 class TESObjectWEAP : public TESForm {
 public:
   char weaponData[0x2cf - 0x20];

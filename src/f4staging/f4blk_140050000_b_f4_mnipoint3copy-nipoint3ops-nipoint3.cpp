@@ -13,6 +13,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "hknpBodySpuFlags.h"
+#include "CFilter.h"
 
 // @f4 0x14005b7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -198,7 +200,6 @@ struct hknpMotionId : hkHandle<hkUint32, 0x7fffffff, hknpMotionIdDiscriminant> {
 };
 
 enum hknpBodyFlags { HKNP_BODY_FLAG_BOUND = 0x10 };
-enum hknpBodySpuFlags { HKNP_BODY_SPU_FLAG_NONE = 0 };
 
 class hknpBodyCinfo {
 public:
@@ -382,9 +383,6 @@ struct NiPoint2 {
     float x, y;
 };
 
-struct CFilter {
-    unsigned uiFilter;
-};
 
 class CellHfCollision : public NiRefObject {
 public:

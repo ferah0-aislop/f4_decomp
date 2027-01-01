@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "INPUT_DEVICE.h"
 
 
 // @f4 0x140bc0350
@@ -328,10 +329,6 @@ class BSTSet
           BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Key, BSTSetKeyValuePolicy> >, 8> > {
 public:
     bool Insert(const Key& key) { return this->SetAtIfNotPresentImpl(key, key); }
-};
-
-// A kind of input device.  src: PC_PDB_2019 (enum name)
-enum INPUT_DEVICE {
 };
 
 // The input devices.  src: PC_PDB_2019 (class name)

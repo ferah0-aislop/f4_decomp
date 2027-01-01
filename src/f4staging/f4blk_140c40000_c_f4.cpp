@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c4ca20
 namespace f4m_140c4ca20 {
@@ -187,8 +188,7 @@ class ActorValueInfo;
 // src: PC_PDB_2019 MagicSystem
 namespace MagicSystem {
     // src: PC_PDB_2019 MagicSystem::CastingSource
-    enum CastingSource {
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // A magic effect active on a target.  src: PC_PDB_2019 ActiveEffect

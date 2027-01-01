@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiColorA.h"
 
 // @f4 0x142563010
 namespace f4m_142563010 {
@@ -540,14 +541,6 @@ void VelocityObstacle::Polygon::Read(BSPathingStreamRead& arStream)
 
 // @f4 0x142563af0
 namespace f4m_142563af0 {
-class NiColorA
-{
-public:
-	float r;
-	float g;
-	float b;
-	float a;
-};
 
 class BSGeometryConstructor
 {

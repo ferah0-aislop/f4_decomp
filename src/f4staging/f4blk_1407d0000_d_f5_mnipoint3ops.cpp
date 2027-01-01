@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_d_f5_mnipoint3ops.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "NiColor.h"
 
 // @f4 0x1407dd210
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -476,16 +478,6 @@ struct TESObjectCELL
     uint32_t unk044;
 };
 
-struct NiColor
-{
-    NiColor() {}
-    NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-    NiColor operator*(float scale) const { return NiColor(r * scale, g * scale, b * scale); }
-    NiColor& operator*=(float scale) { r *= scale; g *= scale; b *= scale; return *this; }
-    float r;
-    float g;
-    float b;
-};
 
 // Q14: gamma helper returning the converted colour by value
 inline NiColor ToLinear(const NiColor& color)

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TESCondition.h"
 
 // @f4 0x14134b0d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -790,7 +791,6 @@ private:
 
 
 class TESQuest;
-class TESCondition { class TESConditionItem* head; };
 class BGSLocalizedStringDL { unsigned int stringID; };
 
 // Field names inferred from stage-item construction, loading and lookup.

@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140db50f0
 namespace f4m_140db50f0 {
@@ -377,7 +378,6 @@ class TESObjectREFR;
 class TESWorldSpace;
 class TBO_InstanceData;
 
-enum MEM_CONTEXT { kClearPathMemory = 0x4a, kActorPackageMemory = 0x6d };
 class AutoMemContext {
 public:
     explicit AutoMemContext(MEM_CONTEXT context) : previous(DAT_146a8c9c0)

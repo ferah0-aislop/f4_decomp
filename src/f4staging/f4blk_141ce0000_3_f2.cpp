@@ -2,13 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x141ce3770
 namespace f4m_141ce3770 {
-class NiColor {
-public:
-    float r, g, b;
-};
 class NiColorA {
 public:
     float r, g, b, a;
@@ -175,14 +173,6 @@ public:
     NiPoint4 m_pEntry[3];
 };
 
-// src: PDB 1.10.155
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiNode;
 

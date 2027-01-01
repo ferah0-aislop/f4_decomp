@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1401915b0
 namespace f4m_1401915b0 {
@@ -510,11 +511,6 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock> {
         _mm_mfence();
         _InterlockedExchange(reinterpret_cast<long*>(&arLock.uiLock), 0);
     }
-};
-
-// src: exe symbols (??0AutoMemContext@@QEAA@W4MEM_CONTEXT@@_NPEBDH@Z)
-enum MEM_CONTEXT {
-    MC_GRASS = 0x20   // src: reasoned (the grass manager's context)
 };
 
 // Files the allocations of its scope under a memory context; restores the previous one at scope exit.

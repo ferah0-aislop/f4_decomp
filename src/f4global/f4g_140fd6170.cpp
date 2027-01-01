@@ -1,13 +1,10 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 #include "TESObjectREFR.h"
+#include "CFilter.h"
 
-class CFilter {
-  public:
-    explicit CFilter(unsigned bits) : uiFilter(bits) {}
-    unsigned uiFilter;
-};
 struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 struct hknpMotionId : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdBaseDiscriminant> {};
 

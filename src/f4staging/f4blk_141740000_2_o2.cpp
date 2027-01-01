@@ -65,7 +65,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobSpuType {};
 enum hkJobType {};
 enum hkbNodeType {};
 class hkbGeneratorPartitionInfo

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1426fd1b0
 namespace f4m_1426fd1b0 {
@@ -473,11 +474,6 @@ void FUN_1426fdd00(const Variant_1426fdd00* variant, bool* result)
 // @f4 0x1426fdf70
 namespace f4m_1426fdf70 {
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMem);
-};
 
 struct BSTScatterTableDefaultKVStorage;
 template <class K> struct BSTScatterTableDefaultHashPolicy;

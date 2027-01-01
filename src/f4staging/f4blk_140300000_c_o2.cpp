@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "TESFile.h"
+#include "SubrecordType.h"
 
 // @f4 0x14030c030
 namespace f4m_14030c030 {
@@ -710,37 +711,6 @@ void FUN_141b0ed40(ScratchChunk*);
 void FUN_140159870(FullNameComponent*, PluginFile*);
 void FUN_140051400(void*, PluginFile*);
 void FUN_1401544d0(Ammo*, PluginFile*);
-enum SubrecordType {
-    kVMAD = 0x44414d56,
-    kDESC = 0x43534544,
-    kMODC = 0x43444f4d,
-    kMODD = 0x44444f4d,
-    kMODL = 0x4c444f4d,
-    kMODT = 0x54444f4d,
-    kMOSD = 0x44534f4d,
-    kOBND = 0x444e424f,
-    kEDID = 0x44494445,
-    kFULL = 0x4c4c5546,
-    kOBTE = 0x4554424f,
-    kOBLT = 0x544c424f,
-    kOBML = 0x4c4d424f,
-    kMODS = 0x53444f4d,
-    kSTCP = 0x50435453,
-    kPTRN = 0x4e525450,
-    kDATA = 0x41544144,
-    kNAM2 = 0x324d414e,
-    kNAM1 = 0x314d414e,
-    kDAMC = 0x434d4144,
-    kDSTD = 0x44545344,
-    kDEST = 0x54534544,
-    kICON = 0x4e4f4349,
-    kMICO = 0x4f43494d,
-    kKSIZ = 0x5a49534b,
-    kYNAM = 0x4d414e59,
-    kZNAM = 0x4d414e5a,
-    kONAM = 0x4d414e4f,
-    kDNAM = 0x4d414e44
-};
 
 struct AllocationContext
 {

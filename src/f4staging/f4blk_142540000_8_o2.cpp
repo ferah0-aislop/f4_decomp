@@ -6,6 +6,7 @@
 #include "NiMatrix3.h"
 #include <DirectXMath.h>
 #include <intrin.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142548030
 namespace f4m_142548030 {
@@ -560,10 +561,6 @@ struct IMovementState {
 };
 
 class ScrapHeap;
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int N>

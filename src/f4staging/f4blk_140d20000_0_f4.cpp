@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140d20130
 namespace f4m_140d20130 {
@@ -299,13 +300,8 @@ public:
 // The magic system's types.  src: PC_PDB_2019 (namespace name)
 namespace MagicSystem {
     // Where a spell is cast from.  src: PC_PDB_2019 (enum name); value names src: modding community (CommonLibF4)
-    enum CastingSource {
-        kLeftHand = 0,
-        kRightHand = 1,
-        kOther = 2,
-        kInstant = 3,
-        kCastingSourceCount = 4,
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::kCastingSourceCount;
 }
 
 class BGSProjectile;

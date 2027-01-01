@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "ScrapHeap.h"
 typedef void *HANDLE;
 typedef unsigned long DWORD;
 struct FILETIME {
@@ -52,11 +53,6 @@ extern bool DAT_14384f890;
 extern ID3D11Device *DAT_14609bf88;
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 extern MemoryManager &FUN_1400048a0();
-class ScrapHeap {
-public:
-  void *Allocate(size_t, size_t);
-  void Deallocate(void *);
-};
 namespace BSGraphics {
 struct ConstantGroup {
   void *buffer;

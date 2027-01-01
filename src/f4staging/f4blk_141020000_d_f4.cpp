@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141020000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14102d020
 namespace f4m_14102d020 {
@@ -54,14 +56,6 @@ public:
 	TESForm* pSpace;    // +0x10
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-	BSTObjectArenaScrapAllocBase();
-	~BSTObjectArenaScrapAllocBase();
-
-	void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

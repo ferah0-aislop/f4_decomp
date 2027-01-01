@@ -1,4 +1,6 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_Stream.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#include "Scaleform_StatBasicValues.h"
+
 //      this one function needs)
 // src: PC_PDB_2019 0x1422fb790
 namespace Scaleform {
@@ -10,17 +12,6 @@ typedef UInt8               UByte;
 }
 inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return ptr; (n); }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
 }
 namespace Scaleform {
 template<class T>

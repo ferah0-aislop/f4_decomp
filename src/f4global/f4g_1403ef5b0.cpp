@@ -4,6 +4,7 @@
 #include "BSPointerHandle.h"
 #include "BGSLoadGameBuffer.h"
 #include "BSExtraData.h"
+#include "BGSDestructibleObjectForm.h"
 
 class TESObjectREFR;
 class NiAVObject;
@@ -58,11 +59,6 @@ public:
   void LoadGame(BGSLoadFormBuffer *);
 };
 class BGSSaveLoadGame;
-class BGSDestructibleObjectForm {
-public:
-  static BGSDestructibleObjectForm *GetDestructionForm(TESForm *);
-  bool UpdateCurrentDamageStage(TESObjectREFR *, bool);
-};
 class TESProduceForm {
 public:
   static void UpdateProduce3D(TESObjectREFR &, NiAVObject *, bool);

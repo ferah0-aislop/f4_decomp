@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include <math.h>
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -14,6 +15,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include <DirectXMath.h>
+#include "MagicSystem_CastingSource.h"
+#include "PLAYER_ACTION.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class TESObjectREFR;
 class Actor;
@@ -138,13 +142,6 @@ class TESImageSpaceModifier
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CastingSource0 = 0,
-        CastingSource1 = 1,
-        CastingSource2 = 2,
-        CastingSource3 = 3
-    };
 }
 
 class MagicCaster
@@ -452,12 +449,6 @@ template<class TInstanceForm> class BGSObjectInstanceT : public BGSObjectInstanc
 {
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pArena;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -571,12 +562,6 @@ class ImageSpaceModifierInstanceForm
 {
 public:
     static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier* pModifier, float fStrength, NiAVObject* pObject);
-};
-
-enum PLAYER_ACTION
-{
-    PLAYER_ACTION0 = 0,
-    PLAYER_ACTION9 = 9
 };
 
 class PlayerCharacter

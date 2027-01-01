@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142370000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TessStyleFlags.h"
 
 
 // @f4 0x14237c350
@@ -1349,16 +1350,14 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-enum TessStyleFlags
-{
-    TessStyleTranslucent = 0x0001,
-    TessStyleOpaque      = 0x0002,
-    TessStyleFactorHalf  = 0x0004,
-    TessStyleFactorOne   = 0x0008,
-    TessStyleMixColors   = 0x0010,
-    TessStyleUseColor2   = 0x0020,
-    TessStyleComplex     = 0x8000
-};
+using ::Scaleform::Render::TessStyleFlags;
+using ::Scaleform::Render::TessStyleTranslucent;
+using ::Scaleform::Render::TessStyleOpaque;
+using ::Scaleform::Render::TessStyleFactorHalf;
+using ::Scaleform::Render::TessStyleFactorOne;
+using ::Scaleform::Render::TessStyleMixColors;
+using ::Scaleform::Render::TessStyleUseColor2;
+using ::Scaleform::Render::TessStyleComplex;
 inline unsigned TessStyleIsComplex(unsigned flags)   { return (flags & TessStyleComplex); }
 struct TessMesh
 {

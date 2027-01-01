@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_141430000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define GAMESCRIPT_FORMORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x14143b010
 namespace f4m_14143b010 {
@@ -527,13 +529,7 @@ public:
 };
 
 namespace GameScript {
-class FormOrInventoryObj {
-public:
-    FormOrInventoryObj();
-    FormOrInventoryObj(unsigned __int64 handle);
-    void* pFormOrContainer;
-    unsigned short usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -1000,13 +996,7 @@ namespace BSScript {
 extern BSScript::IObjectHandlePolicy* DAT_14671e578;
 
 namespace GameScript {
-	class FormOrInventoryObj {
-	public:
-		FormOrInventoryObj();
-		FormOrInventoryObj(unsigned __int64 aHandle);
-		TESForm* pFormOrContainer;
-		unsigned short usUniqueID;
-	};
+	using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

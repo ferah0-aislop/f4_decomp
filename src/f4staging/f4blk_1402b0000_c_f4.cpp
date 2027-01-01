@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1402b0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTOBJECTARENASCRAPALLOCBASE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1402bc5c0
 namespace f4m_1402bc5c0 {
@@ -37,12 +39,6 @@ struct BSTScrapSet
     };
 };
 
-// Arena allocator state shared by the B-tree policies.
-struct BSTObjectArenaScrapAllocBase
-{
-    void* pArena; // 00
-    ~BSTObjectArenaScrapAllocBase();
-};
 
 struct BSTObjectArenaScrapAlloc
 {

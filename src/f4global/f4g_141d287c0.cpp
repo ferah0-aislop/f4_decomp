@@ -5,12 +5,8 @@
 #include "MemoryManager.h"
 #include "NiPoint2.h"
 #include "NiPoint3.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-  void Deallocate(void *);
-};
 namespace BSGraphics {
 namespace Utility {
 

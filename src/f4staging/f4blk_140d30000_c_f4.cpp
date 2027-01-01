@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiUpdateData.h"
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140d3c380
 namespace f4m_140d3c380 {
@@ -105,8 +107,6 @@ void Main::InitSky() {
 namespace f4m_140d3cbe0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-enum MEM_CONTEXT { MEM_CONTEXT_RENDER = 0x18 };
-
 class AutoMemContext
 {
 public:
@@ -177,11 +177,6 @@ public:
 
 extern Renderer_DAT_1461e0900 DAT_1461e0900;
 
-class ScrapHeap
-{
-public:
-    void ClearKeepPages();
-};
 
 class MemoryManager
 {

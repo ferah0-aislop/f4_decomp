@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x140881840
 namespace f4m_140881840 {
@@ -137,10 +138,6 @@ protected:
 extern SettingT<GameSettingCollection>
     fCombatSharedPathMeetPartnerStartPathDistance;
 extern unsigned DAT_145a59530, DAT_145a5952c;
-class CombatObjectBase {
-public:
-  static unsigned GenerateClassType(const char *);
-};
 
 // src: PC_PDB_2019 0x140881840
 template <> void CombatSharedPathT<CombatCoveredPath>::UpdatePath() {
@@ -316,10 +313,6 @@ protected:
 extern SettingT<GameSettingCollection>
     fCombatSharedPathMeetPartnerStartPathDistance;
 extern unsigned DAT_145a59530, DAT_145a5952c;
-class CombatObjectBase {
-public:
-  static unsigned GenerateClassType(const char *);
-};
 
 // src: PC_PDB_2019 0x140881b10
 template <> void CombatSharedPathT<CombatPath>::UpdatePath() {

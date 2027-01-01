@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "CFilter.h"
 
 // @f4 0x140e73370
 namespace f4m_140e73370 {
@@ -974,15 +975,6 @@ void SetLayerAndGroup(NiAVObject* object, COL_LAYER layer, unsigned int group);
 void AttachCollisionObjects(NiAVObject* object, AttachCollisionObjectsMassMode::Enum massMode);
 }
 
-// src: PC_PDB_2019 0x140d961b0
-class CFilter {
-public:
-    unsigned short GetGroup() const { return group; }
-
-private:
-    unsigned short layerAndFlags;
-    unsigned short group;
-};
 
 // src: RTTI
 class BSIntrusiveRefCounted {

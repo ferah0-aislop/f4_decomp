@@ -7,15 +7,12 @@
 #include <float.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140d19120
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140d19120 {
 #define BSTARRAY_SPECIAL_MEMBERS
-
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

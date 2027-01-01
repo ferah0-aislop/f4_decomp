@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x141387170
 namespace f4m_141387170 {
@@ -630,10 +631,8 @@ class BGSBodyPart;
 
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM
-{
-    kLimb_Count = 26
-};
+using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::kLimb_Count;
 
 enum CAUSE_OF_DEATH
 {

@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "NiTransform.h"
 #include <math.h>
+#include "NiColor.h"
 
 // @f4 0x1428785d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -66,17 +67,6 @@ inline void XMStoreFloat4x4(XMFLOAT4X4 *d, const XMMATRIX &m) {
 } // namespace DirectX
 using namespace DirectX;
 
-class NiColor {
-public:
-  float r, g, b;
-  NiColor operator*(float s) const {
-    NiColor c = *this;
-    c.r *= s;
-    c.g *= s;
-    c.b *= s;
-    return c;
-  }
-};
 static inline NiPoint3 CameraAxis(const NiPoint4 &row) { return NiPoint3(row.v.x, row.v.y, row.v.z); }
 class NiFrustum {
 public:

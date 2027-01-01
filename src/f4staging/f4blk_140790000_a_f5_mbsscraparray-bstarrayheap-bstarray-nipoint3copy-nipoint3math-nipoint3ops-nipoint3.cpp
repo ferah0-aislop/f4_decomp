@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x14079a350
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -268,11 +269,6 @@ struct BSNavmeshTriangle
     uint8_t unknown015[3];
 };
 
-// src: PDB 1.10.155 (struct, member)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;  // 00
-};
 
 // BSNavmesh::QNavmeshInfo (no map name): read in a plain comment only
 // src: PDB 1.10.155 (class over its base; the size, 0x208)

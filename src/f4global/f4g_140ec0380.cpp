@@ -17,6 +17,8 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140ec0380 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -46,17 +48,11 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 enum BIPED_OBJECT
 {
 };
 enum CHUNK_ID;
-enum IO_TASK_PRIORITY
-{
-};
 enum MENU_RENDER_CONTEXT
 {
 };

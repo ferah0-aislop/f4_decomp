@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "NiColorA.h"
 
 // @f4 0x14251ff30
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -15,13 +17,6 @@ namespace f4m_14251ff30 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiColorA {
-public:
-  float r, g, b, a;
-  NiColorA() {}
-  NiColorA(float ar, float ag, float ab, float aa)
-      : r(ar), g(ag), b(ab), a(aa) {}
-};
 class BSGeometryConstructor {
 public:
   void AddTriangle(const NiPoint3 *apVerts, const NiColorA &arColor);

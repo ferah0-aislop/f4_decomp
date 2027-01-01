@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "TESForm.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
@@ -7,8 +8,9 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "TESWorldSpace.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
-enum IO_TASK_PRIORITY {};
 class QueuedFile {
   public:
     virtual ~QueuedFile();
@@ -116,10 +118,6 @@ template <class T, class DB> class RHandleType {
 };
 }
 
-struct BSTObjectArenaScrapAllocBase {
-    void *pHeap;
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     void *Allocate(unsigned) const;
 };

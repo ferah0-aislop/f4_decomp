@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1420b0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 
 // @f4 0x1420b2d30
@@ -400,10 +402,7 @@ namespace Scaleform
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerator of the qualified-name type)
-            enum BuiltinTraitsType
-            {
-                Traits_QName = 12
-            };
+            using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
             // src: PDB 1.10.155 (class, base, members Flags and TraitsType, GetTraitsType, IsInstanceTraits); the members
             // between are gaps; the class-traits flag is bit 5 (a literal, the PDB lacks the enumerator)
@@ -449,32 +448,8 @@ namespace Scaleform
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumerations and enumerators)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1,
-                    MN_NS_Multi = 2,
-                    MN_NameLate = 4,
-                    MN_Attr = 8
-                };
 
-                enum MultinameKind
-                {
-                    MN_QName = 0,
-                    MN_QNameA = 8,
-                    MN_RTQName = 1,
-                    MN_RTQNameA = 9,
-                    MN_RTQNameL = 5,
-                    MN_RTQNameLA = 13,
-                    MN_Multiname = 2,
-                    MN_MultinameA = 10,
-                    MN_MultinameL = 6,
-                    MN_MultinameLA = 14,
-                    MN_Typename = 0x10,
-                    MN_Invalid = 0x20
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             // src: PDB 1.10.155 (enumeration)

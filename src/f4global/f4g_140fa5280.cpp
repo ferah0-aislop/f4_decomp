@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "TESObjectREFR.h"
@@ -9,6 +10,7 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 class bhkWorld;
 class HandleManager;
@@ -16,12 +18,6 @@ class BGSProjectile;
 
 
 
-class CFilter
-{
-public:
-    CFilter() : uiFilter(0) {}
-    unsigned int uiFilter;
-};
 
 
 template <class T, class M> class BSPointerHandleManagerInterface

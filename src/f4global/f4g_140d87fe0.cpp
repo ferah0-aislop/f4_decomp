@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
+#include "CFilter.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -79,10 +80,6 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 class hknpBSWorld : public hkReferencedObject {};
 class hknpCollisionQueryCollector;
 
-class CFilter {
-  public:
-    unsigned uiFilter;
-};
 struct CFilterBits {
     unsigned uiLayer : 16;
     unsigned uiSystemGroup : 16;

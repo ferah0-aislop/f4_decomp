@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -13,6 +14,7 @@
 #include "NiTransform.h"
 #include <new>
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -237,7 +239,6 @@ public:
 };
 
 class BSShaderMaterial;
-class NiColor;
 
 // Stand-in: the shader property.
 class BSShaderProperty : public NiObject
@@ -406,27 +407,6 @@ public:
 };
 
 
-// Stand-in: a colour.
-class NiColor
-{
-public:
-    NiColor() {}
-    // Member-wise assignment and a copy-then-scale product decide the colour registers
-    NiColor& operator=(const NiColor& arColor) { r = arColor.r; g = arColor.g; b = arColor.b; return *this; }
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    NiColor operator*(float afScale) const
-    {
-        NiColor kResult = *this;
-        kResult.r *= afScale;
-        kResult.g *= afScale;
-        kResult.b *= afScale;
-        return kResult;
-    }
-
-    float r;
-    float g;
-    float b;
-};
 
 // Stand-in: an RGBA colour.
 class NiColorA

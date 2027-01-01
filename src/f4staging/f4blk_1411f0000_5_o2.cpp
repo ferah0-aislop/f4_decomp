@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
+#include "CombatObjectBase.h"
 
 // @f4 0x1411f5390
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
@@ -11,10 +12,6 @@ namespace f4m_1411f5390 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1411f5390(void*, CombatObjectBase* product)
@@ -91,10 +88,6 @@ namespace f4m_1411f5410 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_1411f5410(void*, CombatObjectBase* product)

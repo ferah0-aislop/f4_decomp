@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x142043530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -244,9 +245,6 @@ class BSTHashMap {
 template <class T>
 struct BSTAtomicValue {
     T value;
-};
-
-enum MEM_CONTEXT {
 };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

@@ -10,6 +10,7 @@
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "hkAabb16.h"
+#include "hkcdRayCastCapsuleHitType.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
@@ -69,13 +70,6 @@ struct hkcdRayCastResult {
   explicit __forceinline hkcdRayCastResult(int i) { m_value = (hkUint32)i; }
   __forceinline hkBool32 isHit() const { return m_value; }
   hkUint32 m_value;
-};
-
-enum hkcdRayCastCapsuleHitType {
-  HK_CD_RAY_CAPSULE_NONE = 0,
-  HK_CD_RAY_CAPSULE_CAP0,
-  HK_CD_RAY_CAPSULE_CAP1,
-  HK_CD_RAY_CAPSULE_BODY
 };
 
 class hkcdVertex : public hkVector4f {};

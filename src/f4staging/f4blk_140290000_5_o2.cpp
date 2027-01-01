@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "TESModel.h"
 
 // @f4 0x140295140
 namespace f4m_140295140 {
@@ -73,12 +74,6 @@ public:
     virtual ~BaseFormComponent() throw();
 };
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString path;     // 0x08
-    char pad10[0x30 - 0x10];
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -123,7 +118,7 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
             if (apForm->cFormType != 0x12)
                 return NO_MODEL;
         } else if (apForm->cFormType != 0x12) {
-            if (!model->path.QLength())
+            if (!model->cModel.QLength())
                 return EMPTY_MODEL;
         }
     }

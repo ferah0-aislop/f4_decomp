@@ -10,13 +10,12 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1406a9970
 namespace f4m_1406a9970 {
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 extern const float DAT_14371b438;
-
-enum MEM_CONTEXT { kPackageLocationMemory = 0x70 };
 
 class AutoMemContext {
 public:

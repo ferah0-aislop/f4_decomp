@@ -6,6 +6,9 @@
 #include <stdint.h>
 #include <windows.h>
 #include <dxgiformat.h>
+#include "BSGraphics_RasterStateCullMode.h"
+#include "BSGraphics_RasterStateFillMode.h"
+#include "DirectX_TEX_DIMENSION.h"
 
 // @f4 0x141d200f0
 namespace f4m_141d200f0 {
@@ -357,11 +360,7 @@ namespace f4m_141d20810 {
 // src: PC_PDB_2019 0x141d20810
 namespace BSGraphics {
 
-enum class RasterStateCullMode : uint32_t {
-    None = 0,
-    Front = 1,
-    Back = 2,
-};
+using ::BSGraphics::RasterStateCullMode;
 
 struct RasterStateBlock {
     uint32_t flags;       // +0x00
@@ -399,11 +398,7 @@ void Renderer::RasterStateSetCullMode(RasterStateCullMode mode)
 namespace f4m_141d20860 {
 namespace BSGraphics {
 
-enum class RasterStateFillMode : uint32_t {
-    kSolid = 0,
-    kWireframe = 1,
-    kPoint = 2
-};
+using ::BSGraphics::RasterStateFillMode;
 
 struct Renderer {
     struct State {
@@ -673,11 +668,8 @@ void* PoolAlloc_141d20ac0(Pool_141d20ac0* pool)
 // @f4 0x141d20b50
 namespace f4m_141d20b50 {
 namespace DirectX {
-enum TEX_DIMENSION {
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4,
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
 struct TexMetadata {
     size_t width;
     size_t height;

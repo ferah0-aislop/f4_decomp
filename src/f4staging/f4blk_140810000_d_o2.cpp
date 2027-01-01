@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140810000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x14081d000
 namespace f4m_14081d000 {
@@ -696,10 +698,6 @@ public:
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
-};
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;

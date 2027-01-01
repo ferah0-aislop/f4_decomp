@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "ContainerObject.h"
 
 // @f4 0x140e32010
 namespace f4m_140e32010 {
@@ -1040,11 +1041,6 @@ namespace f4m_140e32ee0 {
 extern bool FUN_1401a6c20(const void* item, uint32_t stackIndex);
 extern bool FUN_14071e0c0(void* form, uint32_t packageObjectType);
 
-struct ContainerObject
-{
-    uint32_t uiCount;
-    void* pObject;
-};
 
 struct InventoryStack
 {
@@ -1085,7 +1081,7 @@ struct ContainerVisitor
         {
             InventoryItem* item = pItem;
             uint32_t count = pObject->uiCount;
-            item->pObject = pObject->pObject;
+            item->pObject = pObject->pObj;
             InventoryStack* stack = item->pStack;
             if (stack)
             {

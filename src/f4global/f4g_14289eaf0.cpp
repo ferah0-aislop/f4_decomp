@@ -3,6 +3,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <math.h>
+#include "NiColor.h"
 
 extern float DAT_146722240[4];
 extern float DAT_1467333e0;
@@ -59,11 +60,6 @@ public:
 
 } // namespace BSGraphics
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 class NiDirectionalLight;
 class ShadowDepthTarget;

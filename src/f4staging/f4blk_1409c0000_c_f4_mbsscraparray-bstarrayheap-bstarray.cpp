@@ -4,6 +4,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -17,6 +18,9 @@
 #include "IKeywordFormBase.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,10 +70,6 @@ static inline void SpinLockAcquire(BSSpinLock& lock) {
     }
 }
 
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_0 = 0
-};
-
 enum RESET_3D_FLAGS {
     RESET_3D_FLAGS_0 = 0
 };
@@ -79,9 +79,8 @@ enum INPUT_DEVICE_LIGHT_STATE {
 };
 
 namespace BGSBodyPartDefs {
-    enum LIMB_ENUM {
-        LIMB_ENUM_HEAD = 1
-    };
+    using ::BGSBodyPartDefs::LIMB_ENUM;
+    using ::BGSBodyPartDefs::LIMB_ENUM_HEAD;
 }
 
 namespace BSContainer {
@@ -93,17 +92,6 @@ namespace BSContainer {
 
 
 
-struct BSAutoWriteLock {
-    BSReadWriteLock* pLock;
-    explicit BSAutoWriteLock(BSReadWriteLock& lock) : pLock(&lock) {
-        pLock->LockForWrite();
-    }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-};
 
 class BSFixedString {
 public:

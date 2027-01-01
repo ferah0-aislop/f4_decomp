@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x142555720
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -58,7 +59,6 @@ public:
     }
 };
 typedef BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount> RequestPtr;
-struct BSNavmeshVertex { NiPoint3 Location; };
 struct BSNavmeshTriangle {
     unsigned short Vertices[3],Triangles[3];
     float fHeight;

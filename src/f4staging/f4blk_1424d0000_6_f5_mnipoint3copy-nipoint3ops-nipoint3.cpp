@@ -16,6 +16,7 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424d6c20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -133,9 +134,6 @@ public:
     unsigned char remainder[0x50];
 };
 
-struct BSNavmeshVertex {
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle {
     unsigned short Vertices[3];

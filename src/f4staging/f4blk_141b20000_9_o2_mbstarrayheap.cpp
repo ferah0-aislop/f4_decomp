@@ -4,13 +4,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b29d00
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace f4m_141b29d00 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-enum INPUT_DEVICE {};
 
 
 template <class T, class Allocator>

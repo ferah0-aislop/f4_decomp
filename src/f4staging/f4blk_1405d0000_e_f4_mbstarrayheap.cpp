@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "IKeywordFormBase.h"
+#include "TESCondition.h"
 
 // @f4 0x1405de630
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -343,12 +344,6 @@ struct QUEST_DATA
     unsigned char ucQuestType;
 };
 
-// src: PDB 1.10.155 (class TESCondition: the member)
-class TESCondition
-{
-public:
-    class TESConditionItem* pHead;
-};
 
 
 // src: PDB 1.10.155 (base)

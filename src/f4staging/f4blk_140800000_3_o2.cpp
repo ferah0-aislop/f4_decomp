@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140800000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140803230
 namespace f4m_140803230 {
@@ -155,11 +158,6 @@ extern unsigned int DAT_1438cce00;
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
 extern void *FUN_141b0efd0(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase() throw();
-  void *pArena;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
   BSTObjectArenaScrapAlloc() : uiUsed(0), uiShift(6) {}
@@ -212,7 +210,6 @@ public:
   volatile long iRefCount;
   char pad34[0xac];
 };
-enum IO_TASK_PRIORITY {};
 namespace BShkbHkxDB {
 class QueuedHandles : public QueuedFile {
 public:

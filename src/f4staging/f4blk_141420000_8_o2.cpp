@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSScript_ScriptType.h"
 
 // @f4 0x141428a40
 namespace f4m_141428a40 {
@@ -117,7 +118,10 @@ public:
     VMMethods* methods;
 };
 enum FormType { Form = 0, Reference = 64 };
-enum ScriptType { Object = 1, Integer = 3, Bool = 5 };
+using ::BSScript::ScriptType;
+using ::BSScript::Object;
+using ::BSScript::Integer;
+using ::BSScript::Bool;
 
 template<FormType Form> inline TypeInfo formType(IVirtualMachine* vm) {
     TypeInfo resolved;
@@ -220,7 +224,10 @@ public:
     VMMethods* methods;
 };
 enum FormType { Reference = 64 };
-enum ScriptType { Object = 1, Float = 4, Bool = 5 };
+using ::BSScript::ScriptType;
+using ::BSScript::Object;
+using ::BSScript::Float;
+using ::BSScript::Bool;
 
 template<FormType Form> inline TypeInfo formType(IVirtualMachine* vm) {
     TypeInfo resolved;

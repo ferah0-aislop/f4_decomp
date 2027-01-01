@@ -8,6 +8,8 @@
 #include "TESFaction.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSScript_ErrorLogger_Severity.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x1413ea350
 namespace f4m_1413ea350 {
@@ -332,13 +334,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 class IVirtualMachine
 {
@@ -408,14 +405,6 @@ public:
 } // namespace BSScript
 
 class TESFaction;
-
-enum FIGHT_REACTION
-{
-    FR_NEUTRAL = 0,
-    FR_ENEMY = 1,
-    FR_ALLY = 2,
-    FR_FRIEND = 3
-};
 
 // TESFaction::SetFactionFightReaction
 void FUN_1405a59b0(TESFaction* apFaction, TESFaction* apOtherFaction, FIGHT_REACTION aeReaction);

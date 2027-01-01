@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e70000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiExtraData.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140e78250
 namespace f4m_140e78250 {
@@ -285,12 +287,6 @@ public:
 void* AllocateDefaultAlignedBytes(size_t size);
 extern "C" EditorDeadClothCacheExtraData* FUN_140e8b800(EditorDeadClothCacheExtraData* data);
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-private:
-    ScrapHeap* heap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned int BlockSize>

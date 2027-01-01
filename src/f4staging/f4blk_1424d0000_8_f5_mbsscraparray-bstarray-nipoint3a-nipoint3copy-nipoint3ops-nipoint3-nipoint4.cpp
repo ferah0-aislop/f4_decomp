@@ -22,6 +22,7 @@
 #include <math.h>
 #include <float.h>
 #include <new>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424d8bf0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -98,11 +99,6 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 (BSNavmeshVertex)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 struct BSNavmeshTriangle;
 

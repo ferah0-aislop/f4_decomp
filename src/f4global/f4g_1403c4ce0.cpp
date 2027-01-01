@@ -22,6 +22,7 @@
 #include "NiObjectNET.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -641,12 +642,6 @@ namespace BSPrecomputedVisibility
         void UnregisterDynamicObject(NiAVObject* apObject);
     };
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator this function sets)
-enum MEM_CONTEXT
-{
-    MC_GAME_CELL = 0x67
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the
 // shared map does not name

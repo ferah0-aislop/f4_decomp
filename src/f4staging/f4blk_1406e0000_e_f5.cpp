@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1406ee810
 namespace f4m_1406ee810 {
@@ -24,12 +25,6 @@ namespace f4m_1406ee810 {
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
 
 // Private stand-ins for the types the kit does not ship with the members used here.
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_NM_PATH = 0x4A
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code. The

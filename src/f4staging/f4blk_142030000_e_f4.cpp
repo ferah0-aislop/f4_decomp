@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x14203e000
 namespace f4m_14203e000 {
@@ -75,17 +76,8 @@ public:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -571,17 +563,8 @@ public:
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -1160,17 +1143,8 @@ public:
     static UInt32 __stdcall GetTicksMs();
 };
 
-enum StatBasicValues
-{
-    StatGroup_Default  = 0,
-    StatGroup_Core     = 16,
-    Stat_Mem           = StatGroup_Default + 1,
-    Stat_Default_Mem   = Stat_Mem + 1,
-    StatHeap_Start     = StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 
 template<class T>
 struct ListNode

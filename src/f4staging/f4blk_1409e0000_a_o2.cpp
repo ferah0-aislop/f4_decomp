@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1409ea020
 namespace f4m_1409ea020 {
@@ -79,12 +80,6 @@ public:
     AIProcess* pCurrentProcess;         // 300
 };
 
-// src: PC_PDB_2019 (ScrapHeap, reduced)
-class ScrapHeap
-{
-public:
-    void Deallocate(void* p);
-};
 
 // BSTHashMap<unsigned int, unsigned int> entry
 struct RaceMapEntry

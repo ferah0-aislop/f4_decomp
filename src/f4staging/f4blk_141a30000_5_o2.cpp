@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <pshpack1.h>
 #include <poppack.h>
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a35040
 namespace f4m_141a35040 {
@@ -124,13 +125,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { struct lua_State; struct hksInstruction; }
 namespace hkbInternal { namespace hks {
@@ -1044,13 +1043,11 @@ namespace hkbInternal {
 	struct lua_State;
 }
 namespace hkbInternal {
-	enum HksBytecodeEndianness {};
 }
 namespace hkbInternal {
-	enum HksBytecodeSharingMode {};
 }
 namespace hkbInternal {
-	enum HksError {};
+	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
 	class Visitor

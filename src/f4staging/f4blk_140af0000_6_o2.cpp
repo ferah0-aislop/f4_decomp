@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "ForEachResult_140b01300.h"
 
 // @f4 0x140af6060
 namespace f4m_140af6060 {
@@ -205,8 +206,6 @@ namespace f4m_140af6790 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
-
 struct Stack_140b01300 {
 	char pad00[0x10];
 	Stack_140b01300* spNextStack; // +0x10
@@ -368,8 +367,6 @@ ForEachResult_140af6840 FUN_140af6840(const BGSInventoryItem_140af6840* apItem, 
 namespace f4m_140af6c80 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];

@@ -11,6 +11,7 @@
 #include "MagicItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x14070d000
 namespace f4m_14070d000 {
@@ -691,10 +692,7 @@ inline T* LoadForm(BGSLoadGameBuffer* buffer)
 namespace MagicSystem
 {
     // src: PC_PDB_2019 (MagicSystem::CastingSource)
-    enum CastingSource
-    {
-        CS_LEFT_HAND,
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: PC_PDB_2019 (BGSProcedureUseMagicExecState)

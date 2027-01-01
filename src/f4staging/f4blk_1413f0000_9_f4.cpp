@@ -8,6 +8,7 @@
 #include <utility>
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413f90a0
 namespace f4m_1413f90a0 {
@@ -97,12 +98,7 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1426ea030
 namespace f4m_1426ea030 {
@@ -1259,12 +1260,6 @@ inline uint32_t HashKey(const uint64_t& key)
     return hash;
 }
 
-class ScrapHeap  // src: CommonLibF4 (RE/Bethesda/MemoryManager.h); a private stand-in
-{
-public:
-    void* FUN_141b13f70(uint64_t size, uint32_t alignment);  // ScrapHeap::Allocate (src: CommonLibF4 id 1085394)
-    void FUN_141b14580(void* block);                          // ScrapHeap::Deallocate (src: CommonLibF4 id 923307)
-};
 
 // A BSTScatterTable on a scrap heap (field names after CommonLibF4); a private stand-in until include/ has it.
 class ScatterTable
@@ -1295,7 +1290,7 @@ void ScatterTable::FUN_1426eac30()
     Entry* oldEntries = entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
-    Entry* newEntries = static_cast<Entry*>(allocator->FUN_141b13f70(newCapacity * sizeof(Entry), 16));
+    Entry* newEntries = static_cast<Entry*>(allocator->Allocate(newCapacity * sizeof(Entry), 16));
     capacity = newCapacity;
     freeCount = newCapacity;
     entries = newEntries;
@@ -1320,7 +1315,7 @@ void ScatterTable::FUN_1426eac30()
                 FUN_1426eb380(entries, HashKey(entry->key), *entry);
             ++entry;
         }
-        allocator->FUN_141b14580(oldEntries);
+        allocator->Deallocate(oldEntries);
     }
 }
 }   // namespace f4m_1426eac30

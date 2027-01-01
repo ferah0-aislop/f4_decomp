@@ -8,6 +8,7 @@
 #include <float.h>
 #include <d3d11.h>
 #include <DirectXMath.h>
+#include "NiColorA.h"
 
 // @f4 0x1428bab50
 namespace f4m_1428bab50 {
@@ -20,10 +21,6 @@ class BSLight;
 class BSMergeInstancedTriShape;
 class BSLeafAnimNode;
 
-struct NiColorA
-{
-    float r, g, b, a;
-};
 
 class NiBound
 {

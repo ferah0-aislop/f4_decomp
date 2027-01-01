@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1408b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "BSHandleRefObject.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1408b0210
 namespace f4m_1408b0210 {
@@ -481,19 +483,6 @@ struct NiPoint3
     }
 };
 
-// BSFastNavmeshTriHandle  // src: PDB 1.10.155
-struct BSFastNavmeshTriHandle
-{
-    void* pNavMesh;
-    unsigned short usTriangle;
-
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other)
-    {
-        pNavMesh = other.pNavMesh;
-        usTriangle = other.usTriangle;
-    }
-};
 
 // BSFastNavmeshTriLocation  // src: PDB 1.10.155
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle

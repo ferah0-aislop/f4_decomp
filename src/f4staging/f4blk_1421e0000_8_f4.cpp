@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_StatMovieView.h"
+#include "Scaleform_Render_TreeNodeFlags.h"
+#include "Scaleform_StatBasicValues.h"
 
 // @f4 0x1421e8330
 namespace f4m_1421e8330 {
@@ -110,35 +113,8 @@ struct AtomicOpsRawBase
 };
 }
 namespace Scaleform {
-enum StatBasicValues
-{
-    StatGroup_Default              = 0,
-    StatGroup_Core                 = 16,
-    Stat_Mem                       = StatGroup_Default + 1,
-    Stat_Default_Mem               = Stat_Mem + 1,
-    StatHeap_Start                 =  StatGroup_Core,
-    Stat_MaxId         = 64 << 6,
-    Stat_EntryCount    = 512,
-    HeapId_Default     = 1
-};
-enum StatGroup
-{
-    StatGroup_Renderer             = 1 << 6,
-    StatGroup_RenderGen            = 2 << 6,
-    StatGroup_GFxFontCache         = 3 << 6,
-    StatGroup_GFxMovieData         = 4 << 6,
-    StatGroup_GFxMovieView         = 5 << 6,
-    StatGroup_GFxRenderCache       = 6 << 6,
-    StatGroup_GFxPlayer            = 7 << 6,
-    StatGroup_GFxIME               = 8 << 6,
-    StatGroup_GFxAmp               = 9 << 6,
-    Stat_Image_Mem = Stat_Default_Mem + 1,
-    Stat_String_Mem,
-    Stat_Debug_Mem,
-        Stat_DebugHUD_Mem,
-        Stat_DebugTracker_Mem,
-        Stat_StatBag_Mem,
-};
+using ::Scaleform::StatBasicValues;
+using ::Scaleform::Stat_Default_Mem;
 }
 namespace Scaleform {
 template<class T>
@@ -413,51 +389,9 @@ class Hash
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
+using ::Scaleform::GFx::StatMV_Other_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class InteractiveObject;
@@ -507,34 +441,8 @@ enum EdgeAAMode
     EdgeAA_Off     = 0x0008,
     EdgeAA_Disable = 0x000C
 };
-enum TreeNodeFlags
-{
-    NF_Visible              = 0x0001,
-    NF_HasMask              = 0x0010,
-    NF_MaskNode             = 0x0020,
-    NF_3D                   = 0x0200,
-    NF_HasFilter            = 0x0400,
-    NF_HasViewMatrix3D      = 0x0800,
-    NF_HasProjectionMatrix3D= 0x1000,
-    NF_HasOrigScale9Parent  = 0x2000,
-    NF_3DChild              = 0x4000,
-    NF_EdgeAA_Inherit   = EdgeAA_Inherit,
-    NF_EdgeAA_On        = EdgeAA_On,
-    NF_EdgeAA_Off       = EdgeAA_Off,
-    NF_EdgeAA_Disable   = EdgeAA_Disable,
-    NF_EdgeAA_Mask      = 0x000C,
-    NF_Culled           = 0x0002,
-    NF_PartOfMask       = 0x0040,
-    NF_PartOfScale9     = 0x0080,
-    NF_PartOf3D         = 0x0100,
-    NF_PartOfFilter     = 0x0200,
-    NF_ExpandedBounds   = 0x0400,
-    NF_TreeNode_Mask    = NF_Visible | NF_HasMask | NF_MaskNode | NF_3D | NF_EdgeAA_Mask | NF_HasFilter |
-                          NF_HasViewMatrix3D | NF_HasProjectionMatrix3D | NF_HasOrigScale9Parent | NF_3DChild,
-    NF_CacheNode_Mask   = NF_TreeNode_Mask |
-                          NF_Culled | NF_PartOfMask | NF_PartOfScale9 | NF_ExpandedBounds | NF_3D |
-                          NF_HasOrigScale9Parent | NF_PartOf3D | NF_PartOfFilter
-};
+using ::Scaleform::Render::TreeNodeFlags;
+using ::Scaleform::Render::NF_3D;
 }}
 namespace Scaleform { namespace Render {
 class TreeCacheNode;

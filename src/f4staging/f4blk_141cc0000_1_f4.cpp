@@ -7,16 +7,10 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141cc1920
 namespace f4m_141cc1920 {
-class NiColorA {
-public:
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
 
 class NiAVObject;
 

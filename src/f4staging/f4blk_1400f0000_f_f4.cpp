@@ -9,6 +9,7 @@
 #include "TESWorldSpace.h"
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
+#include "MODEL_COUNT_TYPE.h"
 
 // @f4 0x1400ff970
 namespace f4m_1400ff970 {
@@ -123,13 +124,6 @@ namespace BSTextureDB
 {
 void PurgeUnusedTextures(bool abForce);
 } // namespace BSTextureDB
-
-// src: PC_PDB_2019 (MODEL_COUNT_TYPE)
-enum MODEL_COUNT_TYPE
-{
-    MODEL_COUNT_FULL,
-    MODEL_COUNT_GRID
-};
 
 // The camera whose root node marks where terrain loads.
 struct PlayerCameraRoot

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1429265c0
 namespace f4m_1429265c0 {
@@ -131,11 +132,6 @@ void FUN_142926af0(Object_142926af0* object)
 // @f4 0x142926bb0
 namespace f4m_142926bb0 {
 typedef bool* volatile SendPtr;
-
-enum MEM_CONTEXT
-{
-    MC_INVALID = 0
-};
 
 namespace BSSystemMonitorMessageMemOps
 {

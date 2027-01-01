@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "MagicSystem_CastingSource.h"
 
 class ActorValueInfo;
 class BGSProjectile;
@@ -21,7 +22,6 @@ enum ForEachResult { Stop = 0, Continue = 1 };
 
 namespace MagicSystem {
 enum CastingType { ConstantEffect = 0, FireAndForget = 1, Concentration = 2 };
-enum CastingSource { LeftHand = 0 };
 }
 
 class BSTArrayIteratorBase {

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
@@ -11,6 +12,7 @@
 #include <emmintrin.h>
 #include <utility>
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141d2c430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -18,11 +20,6 @@
 namespace f4m_141d2c430 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-class BSTObjectArenaScrapAllocBase {
-  public:
-    void *pScrapHeap;
-    BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize> class BSTObjectArena : private Allocator {
   public:

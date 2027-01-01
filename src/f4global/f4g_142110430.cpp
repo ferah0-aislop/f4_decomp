@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x142110430 (function name and the locals translationFile, spfileOpenerBase and parser)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types)
@@ -18,12 +19,6 @@ inline void operator delete(void* apMemory)
 {
     MemoryManager::Instance().Deallocate(apMemory, false);
 }
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
-enum MEM_CONTEXT
-{
-    MC_UI_SYSTEM = 0x42
-};
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code

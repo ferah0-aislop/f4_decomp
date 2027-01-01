@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiRTTI.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141db6000
 #pragma push_macro("hkSse_floatTwo")
@@ -380,12 +381,6 @@ namespace BSContainer
     };
 }
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pAllocator;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -544,11 +539,6 @@ public:
     bhkRagdollPenetrationUtil::ConstrainedSystem*& operator[](uint32_t auiIndex) { return static_cast<bhkRagdollPenetrationUtil::ConstrainedSystem**>(data)[auiIndex]; }
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

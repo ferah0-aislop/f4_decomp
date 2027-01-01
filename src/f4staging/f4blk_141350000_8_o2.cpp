@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -346,11 +347,6 @@ namespace f4m_141358650 {
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 
-class ScrapHeap {
-public:
-    void* Allocate(size_t a_size, size_t a_alignment);
-    void Deallocate(void* a_mem);
-};
 
 class MemoryManager {
 protected:

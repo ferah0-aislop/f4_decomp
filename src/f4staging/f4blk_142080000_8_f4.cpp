@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 // @f4 0x142088350
 namespace f4m_142088350 {
@@ -735,15 +736,10 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumerations and enumerators)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 3,
-                    MN_NS_Qualified = 0,
-                    MN_NS_Runtime = 1,
-                    MN_NS_Multi = 2,
-                    MN_NameLate = 4,
-                    MN_Attr = 8
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Multi;
+                using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+                using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
                 enum MultinameKind
                 {

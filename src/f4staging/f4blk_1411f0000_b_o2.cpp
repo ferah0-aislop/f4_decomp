@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411fbad0
 namespace f4m_1411fbad0 {
@@ -24,14 +25,6 @@ struct BSFastNavmeshTriLocation {
     unsigned int uiPad0C;
 };
 
-class CombatPathingGoalPolicy {
-public:
-    enum RESULT {
-        RESULT_None = 0,
-        RESULT_Unchanged = 1,
-        RESULT_Changed = 2,
-    };
-};
 
 class CombatNavmeshSearchNode {
 public:

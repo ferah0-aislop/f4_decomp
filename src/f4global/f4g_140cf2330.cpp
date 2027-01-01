@@ -14,6 +14,7 @@
 #include "ExtraDataList.h"
 #include "BGSLocation.h"
 #include "TESWorldSpace.h"
+#include "IO_TASK_PRIORITY.h"
 
 class TESQuest;
 class BSCullingProcess;
@@ -204,10 +205,6 @@ struct CameraHolder {
     Block40 unk0c0;
     Block40 unk100;
     NiAVObject* pCameraRoot;     // 0x140
-};
-
-enum IO_TASK_PRIORITY {
-    IO_PRIORITY_LOADGAME = 5
 };
 
 class IOManager {

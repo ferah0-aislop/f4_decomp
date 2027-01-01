@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140704470
 namespace f4m_140704470 {
@@ -21,11 +22,6 @@ class AIProcess;
 
 
 void* AllocateDefaultAlignedBytes(size_t uiSize);
-
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

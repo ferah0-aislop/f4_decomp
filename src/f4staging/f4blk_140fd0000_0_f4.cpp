@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fd0850
 namespace f4m_140fd0850 {
@@ -24,9 +25,7 @@ namespace MagicSystem
 {
     // src: PC_PDB_2019 (MagicSystem::CastingSource)
     // which hand or source a spell is cast from; its values are not used here
-    enum CastingSource
-    {
-    };
+    using ::MagicSystem::CastingSource;
 }
 class TESObjectCELL;
 
@@ -348,9 +347,7 @@ namespace MagicSystem
 {
     // src: PC_PDB_2019 (MagicSystem::CastingSource)
     // which hand or source a spell is cast from; its values are not used here
-    enum CastingSource
-    {
-    };
+    using ::MagicSystem::CastingSource;
 }
 
 // src: RTTI (MagicCaster)

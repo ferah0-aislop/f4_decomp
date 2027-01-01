@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
+#include "BSNavmeshVertex.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the game's global new over the memory manager, and its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -215,11 +217,6 @@ struct BSNavmeshGrid
     BSTArray<unsigned short, BSTArrayHeapAllocator>* GridData;
 };
 
-// src: PDB 1.10.155 (member at its offset, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
 // src: PDB 1.10.155 (static member, members at their offsets, GetFlag with its parameter, the size, 0x18)
 struct BSNavmeshTriangle
@@ -333,12 +330,6 @@ public:
     ~BSEventFlag();
 
     void* hEvent;
-};
-
-// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
-enum MEM_CONTEXT
-{
-    MC_NM_PATH = 0x4a
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name

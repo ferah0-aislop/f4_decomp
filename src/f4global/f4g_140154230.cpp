@@ -4,13 +4,8 @@
 #include <new>
 #include "FORM.h"
 #include "TESFile.h"
+#include "ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 

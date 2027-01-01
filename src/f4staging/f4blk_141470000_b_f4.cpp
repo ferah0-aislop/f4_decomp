@@ -17,6 +17,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "ScrapHeap.h"
 
 // @f4 0x14147b100
 #pragma push_macro("VSLOT")
@@ -683,11 +684,6 @@ namespace f4m_14147bf20 {
 // that sends a script its OnDistanceLessThan / OnDistanceGreaterThan event, with a functor that fills in the two
 // references and the distance as the event's arguments.
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t size, size_t alignment);
-};
 
 // src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
 class MemoryManager

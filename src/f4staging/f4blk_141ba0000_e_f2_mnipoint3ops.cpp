@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiObject.h"
+#include "NiColorA.h"
 
 // @f4 0x141bae950
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -21,14 +22,6 @@ public:
     float y;
 };
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 // NiColorA::operator!= (kept out of line in the game)
 bool FUN_141bb03f0(const NiColorA& kColor, const NiColorA& kOther);

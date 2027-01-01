@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140dae080
 namespace f4m_140dae080 {
@@ -472,8 +473,6 @@ public:
 protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
-
-enum MEM_CONTEXT { kPathingContext = 0x4a };
 
 class AutoMemContext {
 public:

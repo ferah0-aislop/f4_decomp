@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include "BSPointerHandle.h"
 #include "BGSLoadGameBuffer.h"
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1410ef020
 namespace f4m_1410ef020 {
@@ -709,12 +710,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyAvoidThreat)
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy
@@ -988,12 +983,6 @@ public:
     uint8_t padShared44[0x58 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyAvoidThreat)
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy
@@ -1265,12 +1254,6 @@ public:
     uint8_t pad44[0x78 - 0x44];
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    void* pSearch;                  // 00 (reasoned name: the search the policy belongs to)
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyAvoidThreat)
 class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1428c0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "NiColor.h"
 
 // @f4 0x1428c31a0
 namespace f4m_1428c31a0 {
@@ -184,23 +186,6 @@ __forceinline XMMATRIX XMMatrixTranspose(const XMMATRIX &m) {
     return result;
 }
 
-class NiColor {
-public:
-    float r, g, b;
-    NiColor() {}
-    NiColor(float fR, float fG, float fB) {
-        r = fR;
-        g = fG;
-        b = fB;
-    }
-    NiColor operator*(float fScalar) const {
-        NiColor result = *this;
-        result.r *= fScalar;
-        result.g *= fScalar;
-        result.b *= fScalar;
-        return result;
-    }
-};
 
 struct __declspec(align(16)) NiTransform {
     XMVECTOR rotate[3];

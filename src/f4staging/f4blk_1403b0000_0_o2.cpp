@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiColor.h"
 
 // @f4 0x1403b00d0
 namespace f4m_1403b00d0 {
@@ -50,13 +51,6 @@ void FUN_1403b00d0(Cell_1403b00d0* self, float* acolColor)
 
 // @f4 0x1403b01c0
 namespace f4m_1403b01c0 {
-// src: PDB 1.10.155
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155
 struct INTERIOR_DATA
@@ -403,12 +397,6 @@ uint32_t ValueHolder::FUN_1403b0400()
 namespace f4m_1403b0440 {
 // src: PC_PDB_2019 0x1403b0440 (TESObjectCELL::GetDataFogNearColor, Shared/TESForms/World/TESObjectCELL.cpp)
 
-struct NiColor
-{
-	float r;
-	float g;
-	float b;
-};
 
 union Color
 {
@@ -767,7 +755,6 @@ extern "C" void FUN_1403b0700(Cls_1403b0700* self, float* out)
 namespace f4m_1403b0800 {
 // src: PC_PDB_2019 0x1403b0800
 
-class NiColor;
 
 class BGSLightingTemplate
 {
@@ -777,13 +764,6 @@ public:
 
 unsigned int FUN_140378df0(BGSLightingTemplate* pTemplate);
 
-class NiColor
-{
-public:
-    float r;                            // 0x00
-    float g;                            // 0x04
-    float b;                            // 0x08
-};
 
 // The data block an interior cell points at.
 struct INTERIOR_DATA

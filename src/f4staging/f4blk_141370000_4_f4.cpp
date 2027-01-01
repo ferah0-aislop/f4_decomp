@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141374840
 namespace f4m_141374840 {
@@ -143,9 +144,6 @@ public:
     char pad20[0x38 - 0x18];
 };
 
-struct BSTObjectArenaScrapAllocBase {
-    void* pAllocator;
-};
 void FUN_141b13830(BSTObjectArenaScrapAllocBase* apThis);
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

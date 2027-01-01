@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "BGSEquipType.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x140322280
 namespace f4m_140322280 {
@@ -43,17 +45,7 @@ public:
     uint64_t unk08;
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
-class BGSEquipType : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 class BGSPropertySheet : public BaseFormComponent
 {

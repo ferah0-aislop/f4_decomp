@@ -4,15 +4,9 @@
 #include <string.h>
 #include <ctype.h>
 #include "BSFixedString.h"
+#include "ScrapHeap.h"
 
 
-// src: PC_PDB_2019 (ScrapHeap: the thread's scratch allocator; Allocate and Deallocate bound in the map)
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 extern const uint64_t DAT_1438110a8;   // the length of "scripts:" (a file static of the unit, no map name)
 

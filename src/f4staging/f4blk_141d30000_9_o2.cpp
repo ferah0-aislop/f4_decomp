@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <memory>
 #include <string.h>
+#include "DirectX_CONV_FLAGS.h"
+#include "DirectX_TEX_DIMENSION.h"
+#include "DirectX_TEX_MISC_FLAG.h"
 
 // @f4 0x141d390c0
 namespace f4m_141d390c0 {
@@ -12,11 +15,10 @@ namespace f4m_141d390c0 {
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-  TEX_DIMENSION_TEXTURE1D = 2,
-  TEX_DIMENSION_TEXTURE2D = 3,
-  TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct TexMetadata {
   size_t width;
@@ -183,11 +185,10 @@ namespace f4m_141d393a0 {
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-  TEX_DIMENSION_TEXTURE1D = 2,
-  TEX_DIMENSION_TEXTURE2D = 3,
-  TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct TexMetadata {
   size_t width;
@@ -412,11 +413,10 @@ extern "C" {
 
 namespace DirectX {
 
-enum TEX_DIMENSION {
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
 struct TexMetadata {
     size_t width;
@@ -713,17 +713,13 @@ enum DXGI_FORMAT
 namespace DirectX
 {
 
-enum TEX_DIMENSION
-{
-    TEX_DIMENSION_TEXTURE1D = 2,
-    TEX_DIMENSION_TEXTURE2D = 3,
-    TEX_DIMENSION_TEXTURE3D = 4
-};
+using ::DirectX::TEX_DIMENSION;
+using ::DirectX::TEX_DIMENSION_TEXTURE1D;
+using ::DirectX::TEX_DIMENSION_TEXTURE2D;
+using ::DirectX::TEX_DIMENSION_TEXTURE3D;
 
-enum TEX_MISC_FLAG
-{
-    TEX_MISC_TEXTURECUBE = 0x4
-};
+using ::DirectX::TEX_MISC_FLAG;
+using ::DirectX::TEX_MISC_TEXTURECUBE;
 
 struct TexMetadata
 {
@@ -743,13 +739,11 @@ enum DDS_FLAGS
     DDS_FLAGS_NO_16BPP = 0x10
 };
 
-enum CONV_FLAGS
-{
-    CONV_FLAGS_EXPAND = 0x1,
-    CONV_FLAGS_NOALPHA = 0x2,
-    CONV_FLAGS_SWIZZLE = 0x4,
-    CONV_FLAGS_DX10 = 0x10000
-};
+using ::DirectX::CONV_FLAGS;
+using ::DirectX::CONV_FLAGS_EXPAND;
+using ::DirectX::CONV_FLAGS_NOALPHA;
+using ::DirectX::CONV_FLAGS_SWIZZLE;
+using ::DirectX::CONV_FLAGS_DX10;
 
 const uint32_t DDS_MAGIC = 0x20534444;
 const uint32_t DDS_FOURCC = 0x4;

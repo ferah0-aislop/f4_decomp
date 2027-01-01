@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x1422ac0a0
 namespace f4m_1422ac0a0 {
@@ -993,7 +994,7 @@ class VMAppDomain;
 class XMLSupport;
 class StringManager;
 class FlashUI;
-enum BuiltinTraitsType {};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 template <class T>
 class SPtr {
@@ -1901,7 +1902,7 @@ class VMAppDomain;
 class XMLSupport;
 class StringManager;
 class FlashUI;
-enum BuiltinTraitsType {};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 template <class T>
 class SPtr {

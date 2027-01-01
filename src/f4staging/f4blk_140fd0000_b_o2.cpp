@@ -5,6 +5,7 @@
 #include <new>
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "ContainerObject.h"
 
 // @f4 0x140fdb710
 namespace f4m_140fdb710 {
@@ -573,13 +574,6 @@ public:
     Unknown140fdbeb0Stack* pStackData;
 };
 
-// One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
-class ContainerObject {
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    void* pItemExtra;
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -627,7 +621,7 @@ BSContainer::ForEachResult TESContainer::FUN_140fdbeb0(const Unknown140fdbeb0Vis
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* object = pContainerObjectsA[i];
         if (object) {
-            uint32_t count = object->i_count;
+            uint32_t count = object->uiCount;
             BGSInventoryItem& item = arFunc.item;
             item.pObject = object->pObj;
             if (item.pStackData) {

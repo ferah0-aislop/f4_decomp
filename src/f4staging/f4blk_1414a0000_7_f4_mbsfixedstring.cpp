@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "RequestAction.h"
 
 // @f4 0x1414a73b0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -404,7 +405,6 @@ struct Reader {
 };
 extern Reader FUN_141b71700();
 extern bool FUN_141b72000(Cursor &, const ID &);
-enum RequestAction { NoAction, Load };
 // Both calls use the adjusted database base. The action is a four-byte output.
 extern ErrorCode FUN_141b6d750(const EntryDBBase *, EntryBase *, RequestAction &, unsigned);
 extern ErrorCode FUN_1414ad1e0(EntryDBBase *, const char *, ResourceEntry *, unsigned,

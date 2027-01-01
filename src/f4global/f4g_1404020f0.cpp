@@ -1,3 +1,4 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "ActorValueOwner.h"
@@ -15,6 +16,7 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -46,12 +48,6 @@ public:
 
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-    BSReadWriteLock* pLock;
-};
 
 class TESBoundObject : public TESForm {
 };

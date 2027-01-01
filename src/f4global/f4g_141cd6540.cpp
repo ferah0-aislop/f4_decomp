@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -25,12 +26,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and layout names of the stand-in types;
 // untouched ranges are gaps named by their offset; the locals below are ours, the PDB lists none for
 // this function)
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_GAME_EFFECTS = 0x5c
-};
 
 // the thread-local memory context at TLS offset 0x9c0, which the shared map does not name here
 // (src: PDB 1.10.155: the public ?etMemContextS@@3W4MEM_CONTEXT@@A, a MEM_CONTEXT)

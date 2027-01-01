@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "NiAVObject.h"
 #include "NiExtraData.h"
 #include "Workshop_PlacementItemData.h"
@@ -18,6 +19,7 @@
 #include <stdlib.h>
 #include <new>
 #include "TESBoundObject.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class BGSKeyword;
 class Projectile;
@@ -80,11 +82,6 @@ static inline bool CanStore(TESObjectREFR &ref) {
     return FUN_14014f2a0(ref.data.pObjectReference) && nonProjectile;
 }
 
-class BSTObjectArenaScrapAllocBase {
-    void *scrapHeap;
-public:
-    BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template<class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {

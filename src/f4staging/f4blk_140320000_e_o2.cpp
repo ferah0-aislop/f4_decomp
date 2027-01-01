@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESModel.h"
 
 // @f4 0x14032e080
 namespace f4m_14032e080 {
@@ -670,20 +671,6 @@ void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor,
 
 // @f4 0x14032efa0
 namespace f4m_14032efa0 {
-class TESModel {
-public:
-    virtual ~TESModel();
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    uint32_t* pAddonsA;
-    uint8_t uiNumTextures;
-    uint8_t uiNumTexturesSRGB;
-    uint8_t uiNumAddons;
-    uint8_t NumMaterials;
-    uint8_t cFlags;
-    uint8_t ucPad2D[3];
-};
 
 class BGSModelMaterialSwap : public TESModel {
 public:

@@ -1,13 +1,8 @@
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 class TESForm;
 
-// src: PC_PDB_2019 0x141b13f70, 0x141b14580
-class ScrapHeap {
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMemory);
-};
 
 // src: PC_PDB_2019
 enum SIZE_TYPE {

@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140640000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include <type_traits>
 #include "BSPointerHandle.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140641000
 namespace f4m_140641000 {
@@ -444,13 +446,6 @@ public:
 extern ActiveTriggers::TrapTriggerInfoArray DAT_1459db860;
 extern BSSpinLock DAT_1459db878;
 
-// src: PC_PDB_2019 0x141b13830, 0x141b138a0
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-
-    void* scrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
     explicit BSTObjectArenaScrapAlloc(uint32_t alignment) : allocationCount(0), alignment(alignment) {}

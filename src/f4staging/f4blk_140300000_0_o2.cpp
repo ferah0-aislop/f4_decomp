@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "CFilter.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140300120
 namespace f4m_140300120 {
@@ -555,15 +557,6 @@ uint32_t FUN_140300aa0(ItemArray* items, Context* context)
 namespace f4m_140300ba0 {
 class ScrapHeap;
 
-// The collision layer and group bits of a collision object.  src: PC_PDB_2019 (CFilter layout)
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-
-    uint32_t GetLayer() const { return uiFilter & 0x7f; }
-
-    uint32_t uiFilter;
-};
 
 // A collision object of the physics system.  src: f4decomp_symbols.json (bhkNPCollisionObject::GetCollisionFilterInfo)
 class bhkNPCollisionObject {
@@ -623,11 +616,6 @@ struct Unknown140300ba0Lambda {
     Unknown140300ba0Array* objects;
 };
 
-// The scrap-heap allocator of an object arena.  src: PC_PDB_2019 BSTObjectArenaScrapAllocBase
-class BSTObjectArenaScrapAllocBase {
-public:
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

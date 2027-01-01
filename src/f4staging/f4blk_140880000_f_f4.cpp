@@ -23,6 +23,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
+#include "TESEnchantableForm.h"
+#include "TESModel.h"
+#include "BGSDestructibleObjectForm.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -288,11 +292,6 @@ namespace BGSMod
     {
         class Template;
 
-        class Items : public BaseFormComponent
-        {
-        public:
-            BSTArray<Template*> Templates;  // +08 guess
-        };
     }
 }
 
@@ -300,17 +299,6 @@ namespace BGSMod
 
 
 
-class TESModel : public BaseFormComponent
-{
-public:
-    BSFixedString strModel;           // +08 guess
-    unsigned int* pTextures;          // +10 guess
-    unsigned int* pMaterials;         // +18 guess
-    unsigned int* pAddons;            // +20 guess
-    unsigned char ucNumTextures;      // +28 guess
-    unsigned char ucNumMaterials;     // +29 guess
-    unsigned char ucNumAddons;        // +2A guess
-};
 
 class BGSModelMaterialSwap : public TESModel
 {
@@ -319,21 +307,10 @@ public:
     float fColorRemappingIndex;       // +38 guess
 };
 
-class BGSDestructibleObjectForm : public BaseFormComponent
-{
-public:
-    DestructibleObjectData* pData;  // +08 guess
-};
 
 
 // Component names follow the weapon's vtables. Member names below are inferred.
 class TESIcon : public BaseFormComponent { BSFixedString textureName; };
-class TESEnchantableForm : public BaseFormComponent
-{
-    class EnchantmentItem* enchantment;
-    unsigned short castingType, amount;
-};
-class BGSEquipType : public BaseFormComponent { class BGSEquipSlot* equipSlot; };
 class BGSPreloadable : public BaseFormComponent {};
 class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
 class BGSPickupPutdownSounds : public BaseFormComponent

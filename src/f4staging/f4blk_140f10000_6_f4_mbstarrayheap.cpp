@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSPointerHandle.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f16450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -112,11 +113,6 @@ public:
 
 class ScrapHeap;
 
-// src: PDB 1.10.155 (struct, the member at its offset; the size, 0x8)
-struct BSTObjectArenaScrapAllocBase
-{
-    ScrapHeap* pScrapHeap;
-};
 
 // src: PDB 1.10.155 (struct, the base)
 struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase

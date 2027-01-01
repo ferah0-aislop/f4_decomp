@@ -9,6 +9,7 @@
 #include "ENUM_FORM_ID.h"
 #include <intrin.h>
 #include "BGSInventoryItem.h"
+#include "MEM_CONTEXT.h"
 
 class TESFaction;
 class TESActorBase;
@@ -25,7 +26,6 @@ enum PACKAGE_OBJECT_TYPE {};
 
 // The game's memory context (TLS), set for the scope of the call.
 extern __declspec(thread) int DAT_146a8c9c0;
-enum MEM_CONTEXT {};
 
 class AutoMemContext
 {

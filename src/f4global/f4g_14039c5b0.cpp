@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESFile.h"
+#include "IO_TASK_PRIORITY.h"
 
 enum LandChunk {
   CHUNK_ATXT = 0x54585441,
@@ -18,7 +19,6 @@ enum LandChunk {
   CHUNK_VNML = 0x4c4d4e56,
   CHUNK_VTXT = 0x54585456
 };
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_LAND = 5 };
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 extern __declspec(thread) bool DAT_146a8c6f8;

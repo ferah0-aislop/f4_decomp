@@ -2,6 +2,9 @@
 // hkbInternal::hks::StructProto::undumpPrototypes (4132 bytes)
 
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksBytecodeEndianness.h"
+#include "hkbInternal_HksBytecodeSharingMode.h"
+#include "hkbInternal_HksError.h"
 
 namespace hkbInternal {
     struct HksCompilerSettings;
@@ -115,13 +118,10 @@ namespace hkbInternal {
     struct lua_State;
 }
 namespace hkbInternal {
-    enum HksBytecodeEndianness {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksBytecodeSharingMode {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksError {};   // enumerators are not in the PDB facts
 }
 namespace hkbInternal { namespace hks {
     enum AllocTypes {};   // enumerators are not in the PDB facts

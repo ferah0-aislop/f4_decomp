@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class BGSKeyword;
 
@@ -113,11 +115,6 @@ public:
     char pad178[0x1b0 - 0x178];
 };
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void *scrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Allocator, unsigned N>

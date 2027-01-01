@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
+#include "CFilter.h"
 
 // @f4 0x141401d10
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -23,12 +24,6 @@ namespace BSContainer
     };
 }
 
-// Collision filter info of a body (4 bytes).
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 // Havok hknpBodyId.
 struct hknpBodyId

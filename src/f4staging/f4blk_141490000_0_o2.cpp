@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string>
 #include <map>
+#include "Json_ValueType.h"
 
 // @f4 0x141490160
 namespace f4m_141490160 {
@@ -13,17 +14,13 @@ namespace f4m_141490160 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -81,17 +78,13 @@ namespace f4m_141490280 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -155,17 +148,13 @@ namespace f4m_141490370 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -223,17 +212,13 @@ namespace f4m_1414904a0 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -291,17 +276,13 @@ namespace f4m_1414905d0 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -377,17 +358,13 @@ namespace f4m_141490880 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	class Value
 	{
@@ -469,17 +446,13 @@ namespace f4m_141490be0 {
 
 namespace Json
 {
-	enum ValueType
-	{
-		nullValue = 0,
-		intValue,
-		uintValue,
-		realValue,
-		stringValue,
-		booleanValue,
-		arrayValue,
-		objectValue
-	};
+	using ::Json::ValueType;
+	using ::Json::nullValue;
+	using ::Json::intValue;
+	using ::Json::uintValue;
+	using ::Json::realValue;
+	using ::Json::stringValue;
+	using ::Json::booleanValue;
 
 	std::string valueToString(__int64 aValue);
 	std::string valueToString(unsigned __int64 aValue);
@@ -565,7 +538,13 @@ extern wchar_t DAT_142db8db0[];
 extern void (__cdecl* DAT_142c17b18)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
 
 class Value {
 public:

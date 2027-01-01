@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
+#include "REMOVE_TYPE.h"
 
 // @f4 0x140a92050
 namespace f4m_140a92050 {
@@ -418,7 +419,6 @@ struct RemoveItemData {
         : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
-enum REMOVE_TYPE {};
 extern const char DAT_142d18c50[];
 class ExtraDataList {
 public:

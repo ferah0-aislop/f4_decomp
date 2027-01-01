@@ -10,6 +10,7 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "ForEachResult_140b01300.h"
 
 // @f4 0x140a98030
 namespace f4m_140a98030 {
@@ -800,8 +801,6 @@ namespace f4m_140a98af0 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
 
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
-
 struct Stack_140b01300 {
 	char pad00[0x10];
 	Stack_140b01300* spNextStack; // +0x10
@@ -870,8 +869,6 @@ ForEachResult_140b01300 FUN_140a98af0(const BGSInventoryItem_140b01300* apItem, 
 namespace f4m_140a98ba0 {
 // addr: 0x140b01300
 // src: public symbol name, PC_PDB_2019 0x140b01300
-
-enum ForEachResult_140b01300 { kStop_140b01300 = 0, kContinue_140b01300 = 1 };
 
 struct Stack_140b01300 {
 	char pad00[0x10];

@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x14285c3c0
 namespace f4m_14285c3c0 {
@@ -384,7 +385,6 @@ struct NiBound {
         m_fRadius = radius;
     }
 };
-class NiColorA { public: float r, g, b, a; };
 class BSGeometry {
 public:
     virtual ~BSGeometry();

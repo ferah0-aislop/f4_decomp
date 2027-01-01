@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiColor.h"
 
 // @f4 0x1427cfd50
 namespace f4m_1427cfd50 {
-class NiColor {
-public:
-    float r, g, b;
-    bool operator==(const NiColor& other) const {
-        return r == other.r && g == other.g && b == other.b;
-    }
-};
 
 template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(const T& value, const U& element) const { return value == element; }

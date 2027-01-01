@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "MEM_CONTEXT.h"
 
 class NiExtraData;
 class NiNode;
@@ -26,7 +27,6 @@ class BSInputEnableLayer;
 class AnimationObject;
 enum BIPED_OBJECT { BIPED_NONE = -1 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
-enum MEM_CONTEXT { MC_GAME_ACTOR = 0x65 };
 
 namespace UserEvents {
     enum SENDER_ID { SENDER_ID_GAMEPLAY = 1 };

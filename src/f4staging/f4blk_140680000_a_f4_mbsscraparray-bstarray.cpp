@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14068afc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,8 +22,6 @@ namespace f4m_14068afc0 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { };
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

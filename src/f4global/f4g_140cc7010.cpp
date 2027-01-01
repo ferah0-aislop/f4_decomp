@@ -1,3 +1,4 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
@@ -15,6 +16,7 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
+#include "BSAutoWriteLock.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -35,17 +37,6 @@ public:
 };
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {

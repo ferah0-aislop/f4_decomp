@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TESCondition.h"
 
 // @f4 0x1405ef100
 namespace f4m_1405ef100 {
@@ -557,11 +558,6 @@ struct TESQuest : TESForm
 {
 };
 
-// src: PDB 1.10.155
-struct TESCondition
-{
-	TESConditionItem* pHead;
-};
 
 // src: CommonLibF4
 class BSScrapArrayAllocator

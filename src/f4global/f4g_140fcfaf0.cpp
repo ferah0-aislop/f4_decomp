@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "BSTArray_inst.h"
@@ -17,6 +18,9 @@
 
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "CFilter.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 struct hknpThreadSafetyCheck
 {
@@ -105,10 +109,6 @@ public:
 
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM : int32_t
-{
-    kNone = -1
-};
 } // namespace BGSBodyPartDefs
 
 enum COL_LAYER : uint32_t
@@ -117,11 +117,6 @@ enum COL_LAYER : uint32_t
     kWater = 11
 };
 
-class CFilter
-{
-public:
-    uint32_t filter;
-};
 
 struct hknpQueryFilterData
 {
@@ -286,12 +281,6 @@ public:
     NiAVObject* sceneObject;
 };
 
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* heap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {
@@ -662,7 +651,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 arPickData.GetAllCollectorRayHitAt(i, hit);
                 CFilter hitFilter = {hit.m_hitBodyInfo.m_shapeCollisionFilterInfo};
                 if (!processedBounds.policy.Find(hit.m_hitBodyInfo.m_bodyId) &&
-                    arPickData.IsHitTriggerVolume(hit) && (hitFilter.filter & 0x7F) == kTrigger)
+                    arPickData.IsHitTriggerVolume(hit) && (hitFilter.uiFilter & 0x7F) == kTrigger)
                 {
                     hknpBodyId bodyId = hit.m_hitBodyInfo.m_bodyId;
                     processedBounds.policy.SetAtImpl(bodyId, bodyId);
@@ -763,7 +752,7 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                                 BGSBodyPartDefs::kNone);
                             uint32_t matId = mat ? mat->materialID : 0;
                             impact.spellCollision = apProjectile->HandleSpellCollision(
-                                ref, point, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
+                                ref, point, normal, (COL_LAYER)(contactFilter.uiFilter & 0x7F), matId);
                         }
                         if (apProjectile->ApplyImpact(impact) != -1)
                         {
@@ -779,9 +768,9 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 }
                 else if (apProjectile)
                 {
-                    apProjectile->CheckTriggerBox(ref, (COL_LAYER)(contactFilter.filter & 0x7F));
+                    apProjectile->CheckTriggerBox(ref, (COL_LAYER)(contactFilter.uiFilter & 0x7F));
                 }
-                if (apProjectile && (contactFilter.filter & 0x7F) == kWater)
+                if (apProjectile && (contactFilter.uiFilter & 0x7F) == kWater)
                 {
                     apProjectile->uiFlags |= 0x10000000000ULL;
                     DAT_145ac64f0->QueueWaterSplashEffects(fProjectileDefaultWaterSplashSize.Float(), point);

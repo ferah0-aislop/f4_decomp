@@ -15,6 +15,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "NiColor.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -236,14 +237,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (members)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: PDB 1.10.155 (members)
 class NiFrustum

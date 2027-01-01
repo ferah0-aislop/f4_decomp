@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BGSEquipType.h"
 
 class Actor;
 class ActorValueInfo;
@@ -201,12 +202,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-// src: PC_PDB_2019 (BGSEquipType member)
-class BGSEquipType
-{
-public:
-    static unsigned int GetEquipSlotIndex(const BGSObjectInstance& arObject, const BGSEquipSlot* apSlot);
-};
 
 // src: PC_PDB_2019 (TESBoundObject, the slots up to the one used here)
 class TESBoundObject : public TESForm

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_TreeNodeFlags.h"
 
 // @f4 0x1421e1210
 namespace f4m_1421e1210 {
@@ -330,10 +331,8 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum value)
-        enum TreeNodeFlags
-        {
-            NF_ExpandedBounds = 0x400
-        };
+        using ::Scaleform::Render::TreeNodeFlags;
+        using ::Scaleform::Render::NF_ExpandedBounds;
 
         // src: PDB 1.10.155 (members, constructor, SetMatrix3D, GetMat3DDirect)
         struct TransformArgs

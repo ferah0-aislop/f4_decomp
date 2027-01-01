@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_140650000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // @f4 0x140650f20
 namespace f4m_140650f20 {
@@ -16,31 +19,7 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class NiColor
-{
-public:
-    NiColor operator*(float afScale) const
-    {
-        NiColor kResult;
-        kResult.r = r * afScale;
-        kResult.g = g * afScale;
-        kResult.b = b * afScale;
-        return kResult;
-    }
 
-    float r;
-    float g;
-    float b;
-};
-
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiAVObject
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142420000_d_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFilterConstants.h"
 
 
 // @f4 0x14242d1b0
@@ -35,19 +36,13 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators and their values)
-        enum ImageFilterConstants
-        {
-            ImgSubpixelShift = 8,
-            ImgSubpixelShift2 = 0x10,
-            ImgSubpixelScale = 0x100,
-            ImgSubpixelMask = 0xff,
-            ImgSubpixelOffset = 0x80,
-            ImgSubpixelInitial = 0x8000,
-            ImgFilterShift = 14,
-            ImgFilterScale = 0x4000,
-            ImgFilterMask = 0x3fff,
-            ImgMaxFilterRadius = 8
-        };
+        using ::Scaleform::Render::ImageFilterConstants;
+        using ::Scaleform::Render::ImgSubpixelShift;
+        using ::Scaleform::Render::ImgSubpixelScale;
+        using ::Scaleform::Render::ImgSubpixelMask;
+        using ::Scaleform::Render::ImgFilterShift;
+        using ::Scaleform::Render::ImgFilterScale;
+        using ::Scaleform::Render::ImgMaxFilterRadius;
 
         // src: PDB 1.10.155 (members, accessors)
         class ImageFilterLut

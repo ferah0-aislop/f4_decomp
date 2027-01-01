@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESTexture.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1404c2d70
 namespace f4m_1404c2d70 {
@@ -52,14 +53,6 @@ public:
 };
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
 };
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
@@ -202,11 +195,6 @@ inline MemoryManager& GetMemoryManager_1404c2fb0()
 
 // The empty string in .rdata.
 extern const char DAT_142c4bb83;
-
-enum MEM_CONTEXT
-{
-	MC_TEXTURESET_1404c2fb0 = 0x62
-};
 
 // Switches the thread's memory context for the lifetime of the object.  src: PC_PDB_2019 (constructor 0x1400078e0)
 class AutoMemContext

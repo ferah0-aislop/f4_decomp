@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "IMemoryStore.h"
 
 // @f4 0x141b1c120
 namespace f4m_141b1c120 {
@@ -162,11 +163,6 @@ public:
     CRITICAL_SECTION* pSection;
 };
 
-class IMemoryStore
-{
-public:
-    virtual ~IMemoryStore();
-};
 
 class BSSmallBlockAllocator : public IMemoryStore
 {
@@ -564,10 +560,6 @@ struct BSCriticalSection {
     CRITICAL_SECTION cs;
 };
 
-class IMemoryStore {
-public:
-    virtual ~IMemoryStore() throw();
-};
 
 class BSSmallBlockAllocator;
 

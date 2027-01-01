@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "TESCondition.h"
 
 // @f4 0x1404a0100
 namespace f4m_1404a0100 {
@@ -444,12 +445,6 @@ public:
 
 class BGSCameraShot;
 
-// src: PC_PDB_2019 (TESCondition)
-class TESCondition
-{
-public:
-    void* pHead;                 // 00
-};
 
 // src: PC_PDB_2019 (PATH_DATA)
 struct PATH_DATA

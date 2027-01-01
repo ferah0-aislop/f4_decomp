@@ -8,6 +8,9 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult_140d23300.h"
+#include "ContainerObject.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x140dd61d0
 namespace f4m_140dd61d0 {
@@ -232,7 +235,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
     unsigned int SumStackCounts()const;
 };
-class ContainerObject {public:unsigned int uiCount;TESBoundObject* pObject;};
 class TESContainer:public BaseFormComponent {
 public:
     ContainerObject** pContainerObjectsA;
@@ -270,7 +272,7 @@ struct ContainerPackageItemCountVisitor {
         if(entry) {
             unsigned int count=entry->uiCount;
             BGSInventoryItem& current=item;
-            current.pObject=entry->pObject;
+            current.pObject=entry->pObj;
             if(current.spStackData.pPtr)current.spStackData.pPtr->uiCount=count<1?1:count;
             result=functor(item);
         }
@@ -732,12 +734,6 @@ void FUN_140dd6960(TESForm* form, ExtraDataList* extraData, EnchantmentSource* s
 // @f4 0x140dd6a30
 namespace f4m_140dd6a30 {
 class TESForm;
-class TESEnchantableForm
-{
-public:
-    virtual void v0();
-    void* field08;      // 0x08
-};
 
 struct ItemList_140dd6a30
 {
@@ -794,7 +790,7 @@ void FUN_140dd6a30(TESForm* form, void* a, Provider_140dd6a30* provider)
                 }
             }
         }
-        void* obj = ench->field08;
+        void* obj = ench->pFormEnchanting;
         if (!obj && a)
             obj = FUN_140098fd0(a);
         if (obj)
@@ -1091,11 +1087,8 @@ namespace f4m_140dd6f10 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-enum ForEachResult_140d23300 : __int32 {
-	Stop = 0x0,
-	Continue = 0x1,
-	SkipChildren = 0x2,
-};
+using ::BSContainer::ForEachResult_140d23300;
+using ::BSContainer::Continue;
 }
 
 struct AIProcess_140d23300;

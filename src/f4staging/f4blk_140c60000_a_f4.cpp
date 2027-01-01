@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140c60000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLOR_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "BSTArray.h"
 #include <new>
+#include "NiColor.h"
 
 // @f4 0x140c6a630
 namespace f4m_140c6a630 {
@@ -65,11 +67,6 @@ public:
   T *operator->() const { return ptr; }
 };
 
-struct NiColor {
-  float r, g, b;
-  NiColor operator*(float f) const { return NiColor(r * f, g * f, b * f); }
-  NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-};
 class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {
 public:

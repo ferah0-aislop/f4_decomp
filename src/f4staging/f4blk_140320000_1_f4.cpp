@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140320000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "TESModel.h"
 
 
 // @f4 0x140321bf0
@@ -89,21 +90,6 @@ struct BaseFormComponent
     virtual void v06() {}
 };
 
-// TESModel  // src: PDB 1.10.155
-struct TESModel : BaseFormComponent
-{
-    virtual const char* GetModel() { return nullptr; }  // slot 7, +0x38
-
-    const char* cModel;         // BSFixedString
-    void* pTextures;
-    void* pMaterials;
-    void* pAddons;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
 
 // BGSModelMaterialSwap  // src: PDB 1.10.155
 struct BGSModelMaterialSwap : TESModel

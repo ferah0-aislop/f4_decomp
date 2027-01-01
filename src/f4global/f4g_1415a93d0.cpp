@@ -1,4 +1,6 @@
 // Q14: original assertion source text bound by its pack data address.
+#include "hkcdRayCastCapsuleHitType.h"
+
 extern "C" const char DAT_142dbe0b0[];
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F DAT_142dbddf0
@@ -616,14 +618,6 @@ struct hkcdRayCastResult
 	__forceinline hkBool32 isHit() const { return m_value; }
 
 	hkUint32 m_value;
-};
-
-enum hkcdRayCastCapsuleHitType
-{
-	HK_CD_RAY_CAPSULE_NONE,
-	HK_CD_RAY_CAPSULE_SPHERE0,
-	HK_CD_RAY_CAPSULE_SPHERE1,
-	HK_CD_RAY_CAPSULE_BODY
 };
 
 typedef hkFlags<hkcdRayQueryFlags::Enum, hkUint32> hkcdRayQueryFlagsStorage;

@@ -29,7 +29,6 @@ struct ObjectstoAcquire;
 struct Owner_140e33e70;
 class TESPackage;
 
-enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_0 = 0 };
 enum PACK_TARG_TYPE { PACK_TARG_TYPE_0 = 0, PACK_TARG_TYPE_3 = 3 };
 enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
 enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };

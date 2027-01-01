@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "NiPoint3.h"
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -27,6 +28,7 @@
 #include "ExtraDataList.h"
 #include "BGSObjectInstance.h"
 #include "IKeywordFormBase.h"
+#include "CFilter.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1297,14 +1299,6 @@ inline float NI2HK(float afBS)
     return afBS * DAT_1459d6ff8;
 }
 
-// src: PDB 1.10.155 (class CFilter, the member and the constructor with its parameter)
-class CFilter
-{
-public:
-    CFilter(unsigned int iV) : uiFilter(iV) {}
-
-    unsigned int uiFilter;
-};
 
 // src: PDB 1.10.155 (class bhkPickData, its nested enumeration, the constructor and its parameters with the body as
 // the game's header defines it, SetFilter and HasHit)

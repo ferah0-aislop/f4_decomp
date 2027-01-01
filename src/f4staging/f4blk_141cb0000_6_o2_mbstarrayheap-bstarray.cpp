@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x141cb69b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -130,14 +131,6 @@ namespace BSResource
     {
     };
 }
-
-// src: PDB 1.10.155 (the enumeration, the enumerators the code uses and the surrounding values)
-enum MEM_CONTEXT
-{
-    MC_FILE_MODELDB = 0x10,
-    MC_FILE_TEXTUREDB = 0x11,
-    MC_RESOURCE_TEXTURE = 0x2a
-};
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does
 // not name

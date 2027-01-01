@@ -7,16 +7,12 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "ScrapHeap.h"
 
 extern "C" char DAT_1438cc980[];            // the memory manager singleton
 extern "C" unsigned int DAT_1438cce00;      // its initialisation state
 extern "C" void FUN_141b0f450(char* apManager, unsigned int* apState);   // MemoryManager::UpdateInitState
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* apMemory);
-};
 
 
 class BSTListScrapAllocator

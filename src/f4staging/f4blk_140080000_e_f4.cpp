@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x14008e630
 namespace f4m_14008e630 {
@@ -287,13 +288,6 @@ struct REF_ACTIVATE_DATA;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-// The memory contexts allocations are filed under. Only the one this function uses is listed; its enumerator name
-// is reasoned.
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_EXTRA_DATA = 0x5E
-};
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 // src: shared symbol map ??0AutoMemContext@@QEAA@W4MEM_CONTEXT@@_NPEBDH@Z (the constructor, which the game inlines

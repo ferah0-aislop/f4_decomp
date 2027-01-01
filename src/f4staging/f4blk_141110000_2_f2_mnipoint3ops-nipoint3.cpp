@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x141112d50
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -174,10 +175,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicy {
-protected:
-  CombatNavmeshSearch *pSearch;
 };
 class Actor;
 class BSPathingLOSGridMap;

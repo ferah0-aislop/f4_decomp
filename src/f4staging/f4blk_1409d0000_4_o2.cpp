@@ -11,6 +11,7 @@
 #include "NiNode.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "TESModel.h"
 
 // @f4 0x1409d4090
 namespace f4m_1409d4090 {
@@ -131,20 +132,6 @@ int MatchObject(VisitState* self, VisitData* data)
 
 // @f4 0x1409d4780
 namespace f4m_1409d4780 {
-struct TESModel : BaseFormComponent
-{
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    unsigned int* pAddonsA;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-
-    virtual const char* GetModel();
-};
 
 
 struct ModelArgs

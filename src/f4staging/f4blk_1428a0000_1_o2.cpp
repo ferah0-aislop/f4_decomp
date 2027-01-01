@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSGeometry.h"
+#include "NiColor.h"
 
 // @f4 0x1428a1060
 namespace f4m_1428a1060 {
@@ -104,9 +105,6 @@ BSInstanceGroup::BSInstanceGroup()
 namespace f4m_1428a1200 {
 extern "C" float powf(float, float);
 
-struct NiColor {
-    float r, g, b;
-};
 struct BSLightingShaderMaterialBase {
     char materialBase[12];
     NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];

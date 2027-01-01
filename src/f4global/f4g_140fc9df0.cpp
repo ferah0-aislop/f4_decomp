@@ -19,6 +19,9 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MEM_CONTEXT.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -105,15 +108,9 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-    };
 }
 struct LOADED_REF_DATA;
 class BGSInventoryList;
@@ -362,13 +359,6 @@ public:
     NiPoint3 kOrigin;
     int iActorCauseID;
     int iRefCount;
-};
-
-// src: PDB 1.10.155 (enumeration: the values this function uses)
-enum MEM_CONTEXT
-{
-    MC_HAVOK_SYSTEM = 0x32,
-    MC_GAME_PROJECTILE = 0x6a
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name

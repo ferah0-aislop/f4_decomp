@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x140744120
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -19,7 +20,6 @@ public:
     static void TransformVertices(const NiMatrix3&, const NiPoint3&, unsigned, const NiPoint3*, NiPoint3*);
 };
 class NiTransform { public: NiMatrix3 rotate; NiPoint3 translate; float scale; };
-struct BSNavmeshVertex { NiPoint3 location; };
 namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
 template <class T, class Allocator> class BSTArray;
 
@@ -56,8 +56,8 @@ struct Transformer {
     const NiTransform& kTransform;
     BSContainer::ForEachResult operator()(BSNavmeshVertex& arVertex)
     {
-        NiPoint3 kScaled(arVertex.location.x, arVertex.location.y, arVertex.location.z); kScaled *= kTransform.scale;
-        NiMatrix3::TransformVertices(kTransform.rotate, kTransform.translate, 1, &kScaled, &arVertex.location);
+        NiPoint3 kScaled(arVertex.Location.x, arVertex.Location.y, arVertex.Location.z); kScaled *= kTransform.scale;
+        NiMatrix3::TransformVertices(kTransform.rotate, kTransform.translate, 1, &kScaled, &arVertex.Location);
         return BSContainer::kContinue;
     }
 };

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140e11000
 namespace f4m_140e11000 {
@@ -111,14 +112,8 @@ public:
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        CS_LEFT_HAND = 0,
-        CS_RIGHT_HAND = 1,
-        CS_OTHER = 2,
-        CS_INSTANT = 3,
-        CS_COUNT = 4
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::CS_COUNT;
 }
 
 class Actor;

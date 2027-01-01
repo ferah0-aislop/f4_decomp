@@ -2,22 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkVisualDebuggerProtocol_BidirectionalCommands.h"
 
 // @f4 0x141a8f240
 namespace f4m_141a8f240 {
 // Havok 2014.1 hkVisualDebuggerProtocol.h
 namespace hkVisualDebuggerProtocol
 {
-	enum BidirectionalCommands
-	{
-		HK_ADD_TOPLEVEL = 0x21,
-		HK_REMOVE_TOPLEVEL,
-		HK_REQUEST_OBJECT,
-		HK_ADD_OBJECT,
-		HK_UPDATE_MEMBER,
-
-		HK_LIVE_OBJECT = 0x40,
-	};
+	using ::hkVisualDebuggerProtocol::BidirectionalCommands;
+	using ::hkVisualDebuggerProtocol::HK_LIVE_OBJECT;
 }
 
 // Havok 2014.1 hkSerializeUtil.h

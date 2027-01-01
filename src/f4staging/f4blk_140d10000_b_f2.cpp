@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "STAGGER_MAGNITUDE.h"
 
 // @f4 0x140d1b490
 namespace f4m_140d1b490 {
@@ -35,11 +36,6 @@ class ActorValueOwner
 {
 public:
 	virtual ~ActorValueOwner();
-};
-
-enum STAGGER_MAGNITUDE
-{
-	STAGGER_NONE = 0
 };
 
 

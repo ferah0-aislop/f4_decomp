@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f90000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f90050
 namespace f4m_140f90050 {
@@ -230,11 +232,6 @@ public:
   BSFixedString(const BSFixedString &) throw();
   ~BSFixedString() throw();
   bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
-};
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const throw();

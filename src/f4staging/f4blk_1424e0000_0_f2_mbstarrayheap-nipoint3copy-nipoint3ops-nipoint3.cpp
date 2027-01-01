@@ -10,6 +10,7 @@
 #include <math.h>
 #include <float.h>
 #include "TESObjectCELL.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424e08e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,7 +23,6 @@ namespace f4m_1424e08e0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-struct BSNavmeshVertex { NiPoint3 location; };
 
 struct BSNavmeshTriangle {
     unsigned short vertices[3];
@@ -53,8 +53,8 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
         unsigned a = tri.vertices[i], b = tri.vertices[j];
         const BSNavmeshVertex* verts =
             static_cast<const BSNavmeshVertex*>(mesh->vertices.QBuffer());
-        first = verts[a].location;
-        second = verts[b].location;
+        first = verts[a].Location;
+        second = verts[b].Location;
     }
 };
 

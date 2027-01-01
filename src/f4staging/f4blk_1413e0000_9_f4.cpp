@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "GameScript_FormOrInventoryObj.h"
 
 // @f4 0x1413e9230
 namespace f4m_1413e9230 {
@@ -148,12 +149,7 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -425,12 +421,7 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {

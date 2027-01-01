@@ -16,6 +16,7 @@
 #include "BSReadWriteLock.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1400517b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -58,12 +59,6 @@ struct BSAutoLockWriteLockPolicy
 {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
-enum MEM_CONTEXT
-{
-    MC_GAME_MISC = 0x57
 };
 
 // src: PDB 1.10.155 (the member and the four methods)

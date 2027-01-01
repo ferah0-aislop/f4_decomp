@@ -8,13 +8,13 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140dabb50
 namespace f4m_140dabb50 {
 
 
 enum ACTOR_LOS_LOCATION { LOS_LOC_DUMMY };
-enum FIGHT_REACTION { FIGHT_REACTION_DUMMY };
 struct DetectionLevels {
     void Set(int16_t v, int16_t s) { visual = v; sound = s; }
     int16_t visual; int16_t sound;

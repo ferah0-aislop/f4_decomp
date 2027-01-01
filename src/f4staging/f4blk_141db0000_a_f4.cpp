@@ -8,6 +8,8 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "hkSerializeUtil_LoadOptionBits.h"
+#include "hkSerializeUtil_SaveOptionBits.h"
 
 // @f4 0x141dba420
 namespace f4m_141dba420 {
@@ -36,7 +38,8 @@ public:
 };
 
 namespace hkSerializeUtil {
-enum SaveOptionBits { SAVE_DEFAULT = 0 };
+using ::hkSerializeUtil::SaveOptionBits;
+using ::hkSerializeUtil::SAVE_DEFAULT;
 struct SaveOptions : public hkFlags<SaveOptionBits, int> {
     SaveOptions(SaveOptionBits b = SAVE_DEFAULT) : hkFlags<SaveOptionBits, int>(b) {}
 };
@@ -431,12 +434,8 @@ namespace hkSerializeUtil
         hkStringPtr defaultMessage;
     };
 
-    enum LoadOptionBits
-    {
-        LOAD_DEFAULT = 0x00,
-        LOAD_FAIL_IF_VERSIONING = 0x01,
-        LOAD_FORCED = 0x02
-    };
+    using ::hkSerializeUtil::LoadOptionBits;
+    using ::hkSerializeUtil::LOAD_DEFAULT;
 
     struct LoadOptions : public hkFlags<LoadOptionBits, int>
     {
@@ -519,7 +518,8 @@ public:
 };
 
 namespace hkSerializeUtil {
-enum SaveOptionBits { SAVE_DEFAULT = 0 };
+using ::hkSerializeUtil::SaveOptionBits;
+using ::hkSerializeUtil::SAVE_DEFAULT;
 struct SaveOptions : public hkFlags<SaveOptionBits, int> {
     SaveOptions(SaveOptionBits b = SAVE_DEFAULT) : hkFlags<SaveOptionBits, int>(b) {}
 };

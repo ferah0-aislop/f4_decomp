@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "NiColor.h"
 
 // @f4 0x142812cc0
 namespace f4m_142812cc0 {
@@ -81,24 +82,6 @@ struct NiPoint3
     }
 };
 
-struct NiColor
-{
-    float r;
-    float g;
-    float b;
-
-    NiColor(float red = 0.0f, float green = 0.0f, float blue = 0.0f)
-        : r(red), g(green), b(blue) {}
-
-    NiColor operator*(float scale) const
-    {
-        NiColor scaled(*this);
-        scaled.r *= scale;
-        scaled.g *= scale;
-        scaled.b *= scale;
-        return scaled;
-    }
-};
 
 struct NiLight
 {

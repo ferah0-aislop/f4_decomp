@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MEM_CONTEXT.h"
 
 template <unsigned int BufferBytes> class BSTSmallArrayHeapAllocator;
 class BSGeometry;
@@ -39,12 +41,6 @@ enum BS_TASK_STATE
     BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
-// src: PDB 1.10.155 (enumeration IO_TASK_PRIORITY)
-enum IO_TASK_PRIORITY
-{
-    IOPRIORITY_NONE = 0
-};
-
 // src: PDB 1.10.155 (class IOTask: virtual slots 0 to 9, members)
 class IOTask
 {
@@ -71,9 +67,6 @@ public:
     const bool bPausable;
     unsigned char unknown03d[0x3];
 };
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT)
-enum MEM_CONTEXT { MEMC_NONE = 0 };
 
 // src: PDB 1.10.155 (class QueuedFile: base, virtual slots 0 to 12, members; the size, 0x60)
 class QueuedFile : public IOTask

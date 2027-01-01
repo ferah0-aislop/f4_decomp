@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "TESFullName.h"
+#include "BGSMod_Template_Items.h"
 
 // @f4 0x14003b5c0
 namespace f4m_14003b5c0 {
@@ -123,7 +124,7 @@ public:
 
 namespace Template {
 
-class Items;
+using ::BGSMod::Template::Items;
 
 // One template of an object.  src: PC_PDB_2019 BGSMod::Template::Item
 class Item : public TESFullName, public Container {
@@ -144,13 +145,6 @@ public:
 class Unknown14003b5c0ItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
-// The templates of an object.  src: PC_PDB_2019 BGSMod::Template::Items
-class Items {
-public:
-    virtual ~Items();
-
-    Unknown14003b5c0ItemArray ItemA;
-};
 
 }  // namespace Template
 

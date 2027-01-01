@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -13,6 +14,8 @@
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiColor.h"
+#include "NiColorA.h"
 
 // src: PC_PDB_2019 0x14064da60 (function name, parameters and locals; the Sky layout)
 
@@ -227,32 +230,7 @@ extern BGSSaveLoadGame* DAT_145a73360;
 
 
 
-struct NiColor
-{
-    NiColor() {}
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-    NiColor operator*(float afScalar) const
-    {
-        NiColor kResult;
-        kResult.r = r * afScalar;
-        kResult.g = g * afScalar;
-        kResult.b = b * afScalar;
-        return kResult;
-    }
-    NiColor& operator*=(float afScalar) { r *= afScalar; g *= afScalar; b *= afScalar; return *this; }
 
-    float r;
-    float g;
-    float b;
-};
-
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class Sky;
 

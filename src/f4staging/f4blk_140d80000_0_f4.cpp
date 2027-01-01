@@ -14,12 +14,13 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "MEM_CONTEXT.h"
+#include "PLAYER_ACTION.h"
+#include "TESCondition.h"
 
 // @f4 0x140d80050
 namespace f4m_140d80050 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d };
 
 class AutoMemContext
 {
@@ -424,11 +425,6 @@ class Actor;
 class TESObjectCELL;
 class TESFileArray;
 
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
-
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
 {
@@ -722,7 +718,6 @@ class TESConditionItem;
 class TESCombatStyle;
 class TESQuest;
 
-struct TESCondition { TESConditionItem* pHead; };   // member name inferred
 
 class TESPackage : public TESForm
 {
@@ -968,8 +963,6 @@ void Actor::InitiateAggroRadiusGuardPackage(BSPointerHandle<Actor> ahActorToWarn
 // @f4 0x140d806e0
 namespace f4m_140d806e0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
-
-enum MEM_CONTEXT { MEM_CONTEXT_AI = 0x6d };
 
 class AutoMemContext
 {
@@ -1607,8 +1600,6 @@ namespace f4m_140d80c20 {
 class Actor;
 class TESObjectREFR;
 
-enum MEM_CONTEXT { kActorPackageMemory = 0x6d };
-
 class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT context, bool, const char*, int)
@@ -1731,8 +1722,6 @@ bool Actor::InitiateAvoidPackage(TESObjectREFR* obstacle, float waitTime)
 namespace f4m_140d80dc0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d };
-
 class AutoMemContext
 {
 public:
@@ -1758,7 +1747,6 @@ enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_BUMP = 0x6c };
 enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_BUMP_IDLE = 0x51 };
-enum PLAYER_ACTION { PLAYER_ACTION_NONE = 0 };
 
 class PackageTarget
 {

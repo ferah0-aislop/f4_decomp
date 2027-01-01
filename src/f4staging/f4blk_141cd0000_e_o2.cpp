@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
 #include "NiUpdateData.h"
+#include "NiColorA.h"
 
 // @f4 0x141cde010
 namespace f4m_141cde010 {
@@ -509,14 +510,6 @@ const NiRTTI* BSSceneGraph_GetRTTI(const BSSceneGraph*)
 namespace f4m_141cdee90 {
 // src: PC_PDB_2019 0x141cdee90
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPoint3
 {

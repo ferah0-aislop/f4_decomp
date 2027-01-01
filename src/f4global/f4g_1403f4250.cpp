@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "CFilter.h"
 
 class bhkWorld;
 class BGSDecalGroup;
@@ -114,11 +115,6 @@ public:
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
 };
 
-class CFilter
-{
-public:
-    uint32_t value;
-};
 
 class bhkPickData
 {

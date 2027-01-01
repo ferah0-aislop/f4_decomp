@@ -19,6 +19,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "CFilter.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -274,12 +276,6 @@ extern __declspec(thread) bool DAT_146a8d539;
 
 
 
-class CFilter {
-public:
-    CFilter() {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    uint32_t uiFilter;
-};
 
 class ExtraDataList;
 class NiAVObject;
@@ -604,7 +600,8 @@ public:
     float m_fScale;
 };
 
-namespace BGSBodyPartDefs { enum LIMB_ENUM { Limb0 }; }
+namespace BGSBodyPartDefs { using ::BGSBodyPartDefs::LIMB_ENUM;
+using ::BGSBodyPartDefs::Limb0; }
 namespace ActorUtils {
 NiAVObject* GetBodyPart3D(const Actor&, const BGSBodyPartDefs::LIMB_ENUM&, bool, bool);
 }

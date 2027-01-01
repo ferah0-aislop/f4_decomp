@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkMultiMap.h"
+#include "hkSerializeUtil_LoadOptionBits.h"
+#include "hkSerializeUtil_SaveOptionBits.h"
+#include "hkVisualDebuggerProtocol_BidirectionalCommands.h"
 
 // @f4 0x141a9c0a0
 #pragma push_macro("HK_MONITOR_ADD_VALUE")
@@ -132,10 +135,8 @@ class hkDisplaySerializeOStream : public hkOArchive
 // Havok 2014.1 hkVisualDebuggerProtocol.h
 namespace hkVisualDebuggerProtocol
 {
-	enum BidirectionalCommands
-	{
-		HK_LIVE_OBJECT = 0x40
-	};
+	using ::hkVisualDebuggerProtocol::BidirectionalCommands;
+	using ::hkVisualDebuggerProtocol::HK_LIVE_OBJECT;
 }
 
 // Havok 2014.1 hkStructureLayout.h
@@ -207,10 +208,8 @@ class hkPackfileWriter : public hkReferencedObject
 // Havok 2014.1 hkSerializeUtil.h, only what this function uses.
 namespace hkSerializeUtil
 {
-	enum SaveOptionBits
-	{
-		SAVE_DEFAULT = 0x00
-	};
+	using ::hkSerializeUtil::SaveOptionBits;
+	using ::hkSerializeUtil::SAVE_DEFAULT;
 
 	struct SaveOptions : public hkFlags<SaveOptionBits, int>
 	{
@@ -649,12 +648,9 @@ namespace hkSerializeUtil
 {
 	struct ErrorDetails;
 
-	enum LoadOptionBits
-	{
-		LOAD_DEFAULT			= 0x00,
-		LOAD_FAIL_IF_VERSIONING	= 0x01,
-		LOAD_FORCED = 0x02,
-	};
+	using ::hkSerializeUtil::LoadOptionBits;
+	using ::hkSerializeUtil::LOAD_DEFAULT;
+	using ::hkSerializeUtil::LOAD_FAIL_IF_VERSIONING;
 
 	struct LoadOptions : public hkFlags<LoadOptionBits, int>
 	{

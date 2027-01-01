@@ -8,6 +8,8 @@
 #include "Setting.h"
 #include <new>
 #include <type_traits>
+#include "hkbInternal_HksBytecodeSharingMode.h"
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a2e200
 namespace f4m_141a2e200 {
@@ -141,11 +143,10 @@ enum HksObjectType {
     TCFUNCTION = 10
 };
 
-enum HksBytecodeSharingMode {
-    HKS_BYTECODE_SHARING_OFF = 0,
-    HKS_BYTECODE_SHARING_ON = 1,
-    HKS_BYTECODE_SHARING_SECURE = 2
-};
+using ::hkbInternal::HksBytecodeSharingMode;
+using ::hkbInternal::HKS_BYTECODE_SHARING_OFF;
+using ::hkbInternal::HKS_BYTECODE_SHARING_ON;
+using ::hkbInternal::HKS_BYTECODE_SHARING_SECURE;
 
 namespace hks {
 struct cclosure;
@@ -722,15 +723,13 @@ struct hksInstruction;
 struct BytecodeLoaderArgs;
 typedef const char* (*LuaReader)(lua_State*, void*, size_t*); // src: reader callback signature
 
-enum HksError {
-    HKS_ERRSYNTAX = -4 // src: reasoned from the compile error paths
-};
+using ::hkbInternal::HksError;
+using ::hkbInternal::HKS_ERRSYNTAX;
 
-enum HksBytecodeSharingMode { // src: modding community
-    HKS_BYTECODE_SHARING_OFF,
-    HKS_BYTECODE_SHARING_ON,
-    HKS_BYTECODE_SHARING_SECURE
-};
+using ::hkbInternal::HksBytecodeSharingMode;
+using ::hkbInternal::HKS_BYTECODE_SHARING_OFF;
+using ::hkbInternal::HKS_BYTECODE_SHARING_ON;
+using ::hkbInternal::HKS_BYTECODE_SHARING_SECURE;
 
 struct HksCompilerSettings { // src: PC_PDB_2019 0x141a02dc0
     __declspec(nothrow) size_t getStripSize() const; // Q14: compilation errors are handled by the protected callback.

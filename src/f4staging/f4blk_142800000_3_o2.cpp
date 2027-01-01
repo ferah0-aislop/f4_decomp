@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142800000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
 
 
 // @f4 0x142803010
@@ -1753,14 +1754,8 @@ extern void* DAT_1461ddc68;                     // BSGraphics::pDefaultContext  
 namespace BSGraphics
 {
 // src: PDB 1.10.155
-enum AlphaBlendWriteMode : int
-{
-    ALPHA_BLEND_WRITE_MODE_DISABLED = 0x0,
-    ALPHA_BLEND_WRITE_MODE_RGB = 0x1,
-    ALPHA_BLEND_WRITE_MODE_RGBA = 0x2,
-    ALPHA_BLEND_WRITE_MODE_COUNT = 0xD,
-    ALPHA_BLEND_WRITE_MODE_DEFAULT = 0x1,
-};
+using ::BSGraphics::AlphaBlendWriteMode;
+using ::BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB;
 }
 
 // Per-renderer blend/dirty state, kept in sync through the shadow copy.
@@ -1812,14 +1807,8 @@ extern void* DAT_1461ddc68;                     // BSGraphics::pDefaultContext  
 namespace BSGraphics
 {
 // src: PDB 1.10.155
-enum AlphaBlendWriteMode : int
-{
-    ALPHA_BLEND_WRITE_MODE_DISABLED = 0x0,
-    ALPHA_BLEND_WRITE_MODE_RGB = 0x1,
-    ALPHA_BLEND_WRITE_MODE_RGBA = 0x2,
-    ALPHA_BLEND_WRITE_MODE_COUNT = 0xD,
-    ALPHA_BLEND_WRITE_MODE_DEFAULT = 0x1,
-};
+using ::BSGraphics::AlphaBlendWriteMode;
+using ::BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB;
 }
 
 // Per-renderer blend/dirty state, kept in sync through the shadow copy.

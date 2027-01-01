@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x141408110
 namespace f4m_141408110 {
@@ -171,12 +172,6 @@ public:
     BSTSmartPointer<Stack> spStackData;
 };
 
-// src: PC_PDB_2019 (BSTObjectArenaScrapAllocBase)
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    void* pScrapHeap;
-};
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

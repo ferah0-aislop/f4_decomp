@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <cstdint>
 #include "NiRefObject.h"
+#include "CFilter.h"
 
 // @f4 0x140426010
 namespace f4m_140426010 {
@@ -50,11 +51,6 @@ namespace f4m_140426080 {
 extern float DAT_1436ea150;
 static const float DAT_1459d6ff8 = 1.0f / DAT_1436ea150;
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 // src: PC_PDB_2019 0x14005b300 and 0x14027bd40 (world base classes)
 class hknpWorld : public hkReferencedObject

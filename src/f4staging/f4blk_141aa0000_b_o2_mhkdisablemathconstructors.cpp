@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkDisplayGeometryType.h"
 
 // @f4 0x141aab360
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -16,7 +17,6 @@ namespace f4m_141aab360 {
 class hkDisplayBox;
 class hkDisplayGeometry;
 struct hkGeometry;
-enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 // Havok/common/visualize/shape/hkdisplaygeometry.h:19  (size 0x70)
 class hkDisplayGeometry : public hkReferencedObject
 {
@@ -96,7 +96,6 @@ namespace f4m_141aaba40 {
 class hkDisplayBox;
 class hkDisplayGeometry;
 struct hkGeometry;
-enum hkDisplayGeometryType {};   // enumerators are not in the PDB facts
 class hkDisplayGeometry : public hkReferencedObject
 {
 public:

@@ -16,6 +16,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <utility>
+#include "Json_ValueType.h"
 
 // @f4 0x1414844d0
 #pragma push_macro("JSON_ASSERT_MESSAGE")
@@ -37,17 +38,15 @@ namespace Json
 {
     typedef unsigned int ArrayIndex;
 
-    enum ValueType
-    {
-        nullValue = 0,
-        intValue,
-        uintValue,
-        realValue,
-        stringValue,
-        booleanValue,
-        arrayValue,
-        objectValue
-    };
+    using ::Json::ValueType;
+    using ::Json::nullValue;
+    using ::Json::intValue;
+    using ::Json::uintValue;
+    using ::Json::realValue;
+    using ::Json::stringValue;
+    using ::Json::booleanValue;
+    using ::Json::arrayValue;
+    using ::Json::objectValue;
 
     static inline void releaseStringValue(char* value) { free(value); }
 

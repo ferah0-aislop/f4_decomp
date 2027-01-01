@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult_140cf5760.h"
 
 // @f4 0x1408410f0
 namespace f4m_1408410f0 {
@@ -820,7 +821,8 @@ namespace f4m_140841bd0 {
 
 namespace BSContainer
 {
-enum ForEachResult_140cf5760 { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::kContinue;
 }
 
 struct LoadedCellLambda_140cf5760

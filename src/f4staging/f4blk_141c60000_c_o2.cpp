@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "NiColorA.h"
 
 // @f4 0x141c6c5c0
 namespace f4m_141c6c5c0 {
@@ -409,14 +410,6 @@ void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream)
 namespace f4m_141c6cd10 {
 class NiAVObject;
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 class NiPSysVolumeEmitter
 {

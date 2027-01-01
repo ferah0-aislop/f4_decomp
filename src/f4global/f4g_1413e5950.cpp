@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -126,13 +127,6 @@ class Actor;
 
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-        kLeftHand = 0,
-        kRightHand,
-        kOther,
-        kInstant,
-    };
 }
 
 class MagicCaster

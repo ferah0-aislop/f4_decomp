@@ -4,6 +4,9 @@
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_Abc_ValueKind.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 
 // @f4 0x142090240
 namespace f4m_142090240 {
@@ -1003,11 +1006,7 @@ private:
 };
 
 // src: PDB 1.10.155 (enumeration, the builtin kinds of traits; the enumerators the tracer tests)
-enum BuiltinTraitsType
-{
-    Traits_Unknown = 0,
-    Traits_Vector_object = 11
-};
+using ::Scaleform::GFx::AS3::BuiltinTraitsType;
 
 // src: PDB 1.10.155 (class, bases, the members through TraitsType and the accessors the tracer uses)
 class Traits : public GASRefCountBase, public Slots
@@ -1167,15 +1166,12 @@ enum MultinameKind
     MN_Invalid = 0x20
 };
 
-enum MultinameKindBits
-{
-    MN_NS_Mask = 3,
-    MN_NS_Qualified = 0,
-    MN_NS_Runtime = 1,
-    MN_NS_Multi = 2,
-    MN_NameLate = 4,
-    MN_Attr = 8
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
+using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
 // src: PDB 1.10.155 (class, the OpCode enumeration and the enumerators the tracer's property reads use)
 class Code
@@ -4264,24 +4260,22 @@ enum MultinameKind
 };
 
 // src: PDB 1.10.155 (enumeration, the kinds of a constant value)
-enum ValueKind
-{
-    CONSTANT_Undefined = 0,
-    CONSTANT_Utf8 = 1,
-    CONSTANT_Int = 3,
-    CONSTANT_UInt = 4,
-    CONSTANT_Double = 6,
-    CONSTANT_Namespace = 8,
-    CONSTANT_True = 11,
-    CONSTANT_False = 10,
-    CONSTANT_Null = 12,
-    CONSTANT_PackageNamespace = 0x16,
-    CONSTANT_PackageInternalNs = 0x17,
-    CONSTANT_ProtectedNamespace = 0x18,
-    CONSTANT_ExplicitNamespace = 0x19,
-    CONSTANT_StaticProtectedNs = 0x1a,
-    CONSTANT_PrivateNs = 5
-};
+using ::Scaleform::GFx::AS3::Abc::ValueKind;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Undefined;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Utf8;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Int;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_UInt;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Double;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Namespace;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_True;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_False;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_Null;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_PackageNamespace;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_PackageInternalNs;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_ProtectedNamespace;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_ExplicitNamespace;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_StaticProtectedNs;
+using ::Scaleform::GFx::AS3::Abc::CONSTANT_PrivateNs;
 
 // src: PDB 1.10.155 (class, the OpCode enumeration and the enumerators the tracer's pushes use)
 class Code

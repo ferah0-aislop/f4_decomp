@@ -1,6 +1,7 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define CACHEDERRORMESSAGE_CHARPTR_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -13,6 +14,8 @@
 #include <intrin.h>
 #include <new>
 #include <memory>
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -25,12 +28,6 @@ inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
-
-// enumeration MEM_CONTEXT: the enumerator used here
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12
-};
 
 // Current thread-local memory context.
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
@@ -503,12 +500,7 @@ int BSsprintf(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 class ScrapHeap;
 
 // src: PC_PDB_2019 0x141b13830 (the constructor), 0x141b138a0 (Allocate)
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();
 
-    ScrapHeap* pScrapHeap;
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

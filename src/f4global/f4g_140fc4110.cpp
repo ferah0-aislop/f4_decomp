@@ -16,6 +16,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x140fc4110 (function name and the local hdesiredTarget)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, virtual slots
@@ -65,9 +67,6 @@ enum COL_LAYER
 };
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-    };
 }
 class MagicCaster;
 class MagicTarget;
@@ -119,9 +118,6 @@ namespace CELLJobs
 }
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 template <class T0> class BGSObjectInstanceT;
 template <class T0> class BSScrapArray;

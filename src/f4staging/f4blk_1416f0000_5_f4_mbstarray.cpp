@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1416f5a50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -175,12 +176,6 @@ public:
 
     hkArray<int, hkContainerHeapAllocator> m_internalToExternalMap;                // 10
     hkPointerMap<int, int, hkContainerHeapAllocator> m_externalToInternalMap;      // 20
-};
-
-// src: PC_PDB_2019 (AutoMemContext: sets the thread's memory context for its scope; its constructor is bound in the
-// map at 0x1400078e0)
-enum MEM_CONTEXT
-{
 };
 
 class AutoMemContext

@@ -14,6 +14,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "NiUpdateData.h"
+#include "KNOCK_STATE_ENUM.h"
+#include "STAGGER_MAGNITUDE.h"
+#include "CFilter.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -41,21 +44,9 @@ enum COL_LAYER
     L_BIPED = 8
 };
 
-enum STAGGER_MAGNITUDE
-{
-    STAGGER_NONE = 0
-};
-
 enum SIT_SLEEP_STATE
 {
     SIT_SLEEP_NORMAL = 0
-};
-
-enum KNOCK_STATE_ENUM
-{
-    KNOCK_STATE_NORMAL = 0,
-    KNOCK_STATE_EXPLODE = 1,
-    KNOCK_STATE_EXPLODE_LEAD_IN = 2
 };
 
 enum DEFAULT_OBJECT
@@ -237,14 +228,6 @@ public:
     unsigned int uiFlags2;
 };
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-
-    CFilter(unsigned int auiFilter = 0) : uiFilter(auiFilter) {}
-    unsigned int GetGroup() const { return uiFilter >> 16; }
-};
 
 class bhkCharacterController
 {

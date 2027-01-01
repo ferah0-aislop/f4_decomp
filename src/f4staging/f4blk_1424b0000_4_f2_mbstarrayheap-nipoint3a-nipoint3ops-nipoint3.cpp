@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include <DirectXMath.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b46f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -26,10 +27,6 @@ namespace f4m_1424b46f0 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 
-struct BSNavmeshVertex
-{
-    NiPoint3 location;
-};
 
 struct BSNavmeshTriangle
 {
@@ -70,9 +67,9 @@ int BSNavmesh::FindExitEdge(unsigned short aTriIndex, const NiPoint3& arRayStart
     unsigned int uiExitEdge = 0xFFFFFFFF;
 
     __declspec(align(16)) NiPoint3A verts[3];
-    verts[0] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[0]].location;
-    verts[1] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[1]].location;
-    verts[2] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[2]].location;
+    verts[0] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[0]].Location;
+    verts[1] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[1]].Location;
+    verts[2] = static_cast<const BSNavmeshVertex*>(Vertices.QBuffer())[triangle.vertices[2]].Location;
     float fMinDistance = FLT_MAX;
     float deltaZ = FLT_MAX;
     if (!BSNavmeshMath::IsPointInsideTriangle(verts[0], verts[1], verts[2], rayEnd, deltaZ, fMinDistance, fMinDistance))

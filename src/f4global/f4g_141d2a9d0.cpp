@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <emmintrin.h>
+#include "ScrapHeap.h"
 typedef __m128 XMVECTOR;
 struct XMMATRIX {
   XMVECTOR r[4];
@@ -206,11 +207,6 @@ inline XMVECTOR XMVector3TransformNormal(XMVECTOR V, const XMMATRIX &M) {
   return vResult;
 }
 
-class ScrapHeap {
-public:
-  void *Allocate(unsigned __int64 auiSize, unsigned __int64 auiAlignment);
-  void Deallocate(void *apMemory);
-};
 class BSDynamicTriShape;
 class BSTriShape;
 class BSGeometry;

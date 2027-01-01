@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "NiColor.h"
 
 // @f4 0x141bd41f0
 namespace f4m_141bd41f0 {
@@ -140,7 +141,6 @@ struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
 struct NiBound { NiPoint3 center; float radius; };
 
 
-class NiColor { float r, g, b; };
 class __declspec(align(16)) NiPoint3A { float x, y, z; };
 
 class NiLight : public NiAVObject {

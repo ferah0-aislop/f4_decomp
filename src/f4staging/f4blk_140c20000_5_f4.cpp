@@ -18,6 +18,7 @@
 #include "BGSLocalizedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -533,10 +534,6 @@ void PipboyMapData::PopulateTravelLocations(PipboyArray& arTravelLocationMarkers
 
 // @f4 0x140c25cf0
 namespace f4m_140c25cf0 {
-class ScrapHeap {
-public:
-    void Deallocate(void* storage);
-};
 
 class MemoryManager {
 public:

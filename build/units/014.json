@@ -1459,7 +1459,7 @@
 "functions":[
 {
 "address":"0x14211b2f0",
-"symbol":"?Print@DebugText@f4m_14211b2f0@@QEAAHPEBDMMHHMHPEBVNiColorA@2@@Z",
+"symbol":"?Print@DebugText@f4m_14211b2f0@@QEAAHPEBDMMHHMHPEBVNiColorA@@@Z",
 "size":810
 }
 ],
@@ -1475,7 +1475,7 @@
 "?FUN_14211bee0@f4m_14211b2f0@@YAXAEAUDrawText@1@MMH@Z":"0x14211bee0",
 "?FUN_14211c040@f4m_14211b2f0@@YAPEAUDrawText@1@PEBDMMH@Z":"0x14211c040",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
-"?SetColor@DebugText@f4m_14211b2f0@@SAXAEAUDebugTextData@2@PEBVNiColorA@2@@Z":"0x14211bb10",
+"?SetColor@DebugText@f4m_14211b2f0@@SAXAEAUDebugTextData@2@PEBVNiColorA@@@Z":"0x14211bb10",
 "_tls_index":"0x1467347b4"
 }
 },
@@ -1507,7 +1507,7 @@
 },
 {
 "address":"0x14211bb10",
-"symbol":"?SetColor@DebugText@f4m_14211bb10@@SAXAEAUDebugTextData@2@PEBVNiColorA@2@@Z",
+"symbol":"?SetColor@DebugText@f4m_14211bb10@@SAXAEAUDebugTextData@2@PEBVNiColorA@@@Z",
 "size":261
 },
 {
@@ -11958,7 +11958,7 @@
 },
 {
 "address":"0x14214c890",
-"symbol":"?GetDisplayPass@HAL@Render@Scaleform@f4m_14214c890@@UEBA?AW4DisplayPass@234@XZ",
+"symbol":"?GetDisplayPass@HAL@Render@Scaleform@f4m_14214c890@@UEBA?AW4DisplayPass@23@XZ",
 "size":4
 },
 {
@@ -68215,7 +68215,7 @@
 "symbols":{
 "??0Error@VM@AS3@GFx@Scaleform@f4m_142257a80@@QEAA@W4ErrorID@12345@AEAV12345@@Z":"0x14205fb80",
 "?AcquirePath@DrawingContext@GFx@Scaleform@f4m_142257230@@QEAA_N_N@Z":"0x1422658b0",
-"?BeginBitmapFill@DrawingContext@GFx@Scaleform@f4m_142257230@@QEAAXW4FillType@234@PEAVImageResource@234@AEBV?$Matrix2x4@M@Render@34@@Z":"0x142265a30",
+"?BeginBitmapFill@DrawingContext@GFx@Scaleform@f4m_142257230@@QEAAXW4FillType@23@PEAVImageResource@234@AEBV?$Matrix2x4@M@Render@34@@Z":"0x142265a30",
 "?ColorTransform@DrawableImage@Render@Scaleform@f4m_142257a80@@QEAAXAEBV?$Rect@J@234@AEBVCxform@234@@Z":"0x1422d8330",
 "?GetCxformFromColorTransform@ColorTransform@fl_geom@ClassTraits@AS3@GFx@Scaleform@f4m_142257a80@@SA?AVCxform@Render@67@PEAV12Instances@4567@@Z":"0x1423c9a60",
 "?GetImageResource@BitmapData@fl_display@Instances@AS3@GFx@Scaleform@f4m_142257230@@QEAAPEAVImageResource@567@XZ":"0x142251ce0",
@@ -70998,7 +70998,7 @@
 },
 {
 "address":"0x142265a30",
-"symbol":"?BeginBitmapFill@DrawingContext@GFx@Scaleform@f4m_142265a30@@QEAAXW4FillType@234@PEAVImageResource@234@AEBV?$Matrix2x4@M@Render@34@@Z",
+"symbol":"?BeginBitmapFill@DrawingContext@GFx@Scaleform@f4m_142265a30@@QEAAXW4FillType@23@PEAVImageResource@234@AEBV?$Matrix2x4@M@Render@34@@Z",
 "size":928
 }
 ],
@@ -112687,7 +112687,7 @@
 },
 {
 "address":"0x14233dbf0",
-"symbol":"?SetInUse@RenderTarget@RBGenericImpl@Render@Scaleform@f4m_14233dbf0@@UEAAXW4RenderTargetUse@345@@Z",
+"symbol":"?SetInUse@RenderTarget@RBGenericImpl@Render@Scaleform@f4m_14233dbf0@@UEAAXW4RenderTargetUse@34@@Z",
 "size":210
 },
 {
@@ -113962,7 +113962,7 @@
 "?FUN_1423583c0@f4m_14235ddf0@@YAPEBDPEAUSTRING_POOL@1@PEBD@Z":"0x1423583c0",
 "?FUN_14235c120@f4m_14235da10@@YA_KPEAUObj_14235da10@1@PEAUImpl_14235da10@1@_K2H22_N@Z":"0x14235c120",
 "?FUN_14235da10@f4m_14235dc90@@YAXPEAUObject_14235dc90@1@PEAX11@Z":"0x14235da10",
-"?FUN_14235dc90@f4m_14235ddf0@@YA?AW4XML_Error@1@PEAUXML_ParserStruct@1@PEBD1PEAPEBD@Z":"0x14235dc90",
+"?FUN_14235dc90@f4m_14235ddf0@@YA?AW4XML_Error@@PEAUXML_ParserStruct@1@PEBD1PEAPEBD@Z":"0x14235dc90",
 "?FUN_14244c2b0@f4m_14235ddf0@@YAHPEAUINIT_ENCODING@1@PEAPEBUencoding@1@PEBD@Z":"0x14244c2b0",
 "?FUN_14244e0d0@f4m_14235ddf0@@YAXPEAUprolog_state@1@@Z":"0x14244e0d0"
 }
@@ -137043,7 +137043,7 @@
 },
 {
 "address":"0x1423e6530",
-"symbol":"?AddUnderline@Builder@TextLayout@Render@Scaleform@f4m_1423e6530@@QEAAXMMMW4TextUnderlineStyle@345@K@Z",
+"symbol":"?AddUnderline@Builder@TextLayout@Render@Scaleform@f4m_1423e6530@@QEAAXMMMW4TextUnderlineStyle@34@K@Z",
 "size":143
 }
 ],
@@ -137527,7 +137527,7 @@
 "?AddImage@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXPEAVImage@345@MMMM@Z":"0x1423e6280",
 "?AddRefCntData@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXPEAVRefCountImpl@45@@Z":"0x1423e6350",
 "?AddSelection@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXAEBV?$Rect@M@345@K@Z":"0x1423e63f0",
-"?AddUnderline@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXMMMW4TextUnderlineStyle@345@K@Z":"0x1423e6530",
+"?AddUnderline@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXMMMW4TextUnderlineStyle@34@K@Z":"0x1423e6530",
 "?Begin@Line@LineBuffer@Text@Render@Scaleform@f4m_1423e99c0@@QEBA?AVGlyphIterator@23456@PEBVHighlighter@3456@@Z":"0x1423e9670",
 "?ChangeColor@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXK@Z":"0x1423e65c0",
 "?ChangeFont@Builder@TextLayout@Render@Scaleform@f4m_1423e99c0@@QEAAXPEAVFont@345@M@Z":"0x1423e6620",
@@ -139940,7 +139940,7 @@
 },
 {
 "address":"0x1423f6430",
-"symbol":"?popCommandSet@DICommandQueue@Render@Scaleform@f4m_1423f6430@@IEAAXPEAVDICommandSet@234@W4DICommandSetType@234@@Z",
+"symbol":"?popCommandSet@DICommandQueue@Render@Scaleform@f4m_1423f6430@@IEAAXPEAVDICommandSet@234@W4DICommandSetType@23@@Z",
 "size":213
 }
 ],

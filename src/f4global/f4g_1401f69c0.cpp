@@ -1,9 +1,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "TESObjectREFR.h"
 #include "Workshop_ExtraData.h"
 #include "BSScrapArray.h"
 #include "PowerUtils_GridConnection.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -118,11 +120,6 @@ static inline FormIterator begin(const FormArray &grids) {
 static inline FormIterator end(const FormArray &grids) {
   return Empty(grids) ? 0 : static_cast<unsigned *>(grids.data) + grids.size;
 }
-class BSTObjectArenaScrapAllocBase {
-public:
-  BSTObjectArenaScrapAllocBase();
-  void *pArena;
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *FUN_141b138a0(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *FUN_140152c90(unsigned int aiSearchID);

@@ -2,8 +2,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
-enum IO_TASK_PRIORITY { IO_PRIORITY_DEFAULT };
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"

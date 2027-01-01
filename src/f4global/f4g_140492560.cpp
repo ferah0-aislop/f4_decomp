@@ -5,14 +5,11 @@
 #include "TESFile.h"
 #include "TESFileArray.h"
 #include "BGSLocation.h"
+#include "MEM_CONTEXT.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
 class IOManager;
-
-enum MEM_CONTEXT {
-    MEM_CONTEXT_WORLD = 0x67
-};
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

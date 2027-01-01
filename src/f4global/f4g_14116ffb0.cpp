@@ -1,11 +1,16 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
+#define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
+#include "BSFastNavmeshTriHandle.h"
+#include "BSNavmeshVertex.h"
+#include "CombatPathingGoalPolicy.h"
 
 // src: PC_PDB_2019 0x14116ffb0 (the function name, its parameter and the shape below)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -15,14 +20,11 @@
 class BSNavmesh;
 class CombatNavmeshSearch;
 class CombatPathBuilder;
-class CombatPathingGoalPolicy;
 class CombatPathingRequest;
 class CombatPathingSearchPolicy;
 class GameSettingCollection;
-struct BSFastNavmeshTriHandle;
 struct BSFastNavmeshTriLocation;
 struct BSNavmeshTriangle;
-struct BSNavmeshVertex;
 template <class TNodeData, class TNodeLink> class AStarNode;
 template <class TSearchNode, class TSearchLink, int TSearchSize> class AStarSearch;
 template <class TScrapItem> class BSScrapArray;
@@ -73,23 +75,7 @@ struct BSNavmeshTriangle
     unsigned char GetTraversalFlags() const { return ucTraversalFlags; }
 };
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0xc)
-struct BSNavmeshVertex
-{
-    NiPoint3 Location;
-};
 
-// src: PDB 1.10.155 (the constructors, the copy assignment, parameter names, members at their offsets, the size, 0x10)
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aTriHandle);
-    BSFastNavmeshTriHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle);
-    BSFastNavmeshTriHandle();
-    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& aTriHandle);
-
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
 
 // src: PDB 1.10.155 (base, the constructors, the copy assignment, parameter names, members at their offsets, the size, 0x20)
 struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
@@ -241,14 +227,6 @@ public:
     unsigned char unknown170[0x60];
 };
 
-// src: PDB 1.10.155 (the constructor, members at their offsets, the size, 0x8)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatPathingGoalPolicy();
-
-    CombatNavmeshSearch* pSearch;
-};
 
 // src: PDB 1.10.155 (base, the constructor, parameter names, members at their offsets, the size, 0x18)
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy

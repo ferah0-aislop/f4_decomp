@@ -1,20 +1,11 @@
+#define SCRAPHEAP_CONSTRUCTOR_MEMBERS
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "ScrapHeap.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
-class ScrapHeap
-{
-public:
-	static unsigned int QMaxMemory();
-	ScrapHeap(uint64_t auiReserveSize, uint64_t auiMinCommit);
-
-	void* pVtable;
-	uint64_t q08, q10, q18, q20, q28, q30, q38;
-	uint64_t q40, q48, q50, q58, q60, q68, q70, q78;
-	uint64_t q80, q88;
-};
 
 struct ThreadScrapHeap
 {

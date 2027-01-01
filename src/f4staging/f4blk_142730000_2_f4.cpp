@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142730000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -10,6 +11,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include <string.h>
+#include "MEM_CONTEXT.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x142732100
 namespace f4m_142732100 {
@@ -30,14 +33,6 @@ inline void* operator new(size_t aSize)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names; layouts of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12,
-    MC_VM_OBJECT = 0x14,
-    MC_VM_TYPES = 0x15
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext
@@ -1616,10 +1611,6 @@ bool BSScript::Internal::VirtualMachine::ReloadType(char const* asObjectTypeName
 
 // @f4 0x142732ea0
 namespace f4m_142732ea0 {
-// The memory contexts the game files allocations under; their names are not known here.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext
@@ -1637,12 +1628,6 @@ public:
 
 class ScrapHeap;
 
-struct BSTObjectArenaScrapAllocBase
-{
-    BSTObjectArenaScrapAllocBase();   // fetches the thread's scrap heap
-
-    ScrapHeap* pHeap;   // name is a guess
-};
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
 {

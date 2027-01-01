@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "NiRTTI.h"
+#include "NiColorA.h"
 
 // @f4 0x142824090
 namespace f4m_142824090 {
@@ -453,13 +454,6 @@ extern unsigned char DAT_146722d90[];  // BSGrassShaderProperty::ms_RTTI  // src
 
 void FUN_1427bc3e0(void* apProperty, int aFlag, bool aEnable);  // BSShaderProperty::SetFlag  // src: PDB 1.10.155
 
-struct NiColorA
-{
-    float r;  // 0
-    float g;  // 4
-    float b;  // 8
-    float a;  // c
-};
 
 struct BSShaderPropertyLike
 {
@@ -548,14 +542,6 @@ int FUN_142824570(DoSetProjectedUVData* apThis, NiUpdateDataLike* apAVObject)  /
 
 // @f4 0x142824640
 namespace f4m_142824640 {
-// src: modding community (NiColorA)
-struct NiColorA
-{
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 extern const NiRTTI DAT_146721908; // the RTTI of the first matching property class

@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <ostream>
+#include "Json_ValueType.h"
 
 // @f4 0x1414a3130
 namespace f4m_1414a3130 {
@@ -15,7 +16,15 @@ extern const wchar_t DAT_142db9560[];
 extern const wchar_t DAT_142db8898[];
 
 namespace Json {
-enum ValueType { nullValue = 0, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue };
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value {
 public:
@@ -114,16 +123,15 @@ namespace f4m_1414a3f40 {
 
 namespace Json {
 
-enum ValueType {
-  nullValue = 0,
-  intValue,
-  uintValue,
-  realValue,
-  stringValue,
-  booleanValue,
-  arrayValue,
-  objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 
 class Value;
 extern const Value& DAT_145adfa90;

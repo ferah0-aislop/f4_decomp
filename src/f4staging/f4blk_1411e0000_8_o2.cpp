@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411e0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x1411e80a0
 namespace f4m_1411e80a0 {
@@ -60,13 +62,6 @@ public:
     float z;
 };
 
-// A triangle of a navmesh.  src: PC_PDB_2019 (layout)
-struct BSFastNavmeshTriHandle {
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other) : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
-
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-};
 
 // A point on a navmesh triangle.  src: PC_PDB_2019 (layout)
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
@@ -306,10 +301,6 @@ namespace f4m_1411e83d0 {
 class ScrapHeap;
 class BSScrapArrayAllocator {public: ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize;};
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
- BSNavmesh* pNavMesh; unsigned short usTriangle;
- BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& h):pNavMesh(h.pNavMesh),usTriangle(h.usTriangle) {}
-};
 class NiPoint3 {public:float x,y,z; NiPoint3(const NiPoint3& p):x(p.x),y(p.y),z(p.z) {}};
 struct BSFastNavmeshTriLocation:BSFastNavmeshTriHandle {
  NiPoint3 Location;
@@ -878,12 +869,6 @@ public:
 };
 
 class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    const BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& other)
-        : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle) {}
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };

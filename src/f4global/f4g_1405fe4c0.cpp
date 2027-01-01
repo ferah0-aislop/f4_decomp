@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <string.h>
+#include "TESModel.h"
 
 class BGSExplosion;
 class BGSDebris;
@@ -69,14 +70,6 @@ public:
   unsigned uFlags;
   bool IsFlagSet(unsigned bit) const { return (uFlags >> bit) & 1; }
   ActorValue::AVType eAVType;
-};
-class TESModel : public BaseFormComponent {
-public:
-  BSFixedString cModel;
-  void *pTexturesA, *pMaterialsA;
-  unsigned *pAddonsA;
-  unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials,
-      cFlags;
 };
 class BGSPropertySheet : public BaseFormComponent {
 public:

@@ -4,6 +4,10 @@
 // Note: Only delta vs unmodified Scaleform GFx 4.3.28 is SF_AS3_NAME_IN_SLOTINFO off in SlotInfo (AS3_Slot.h:26, PC_PDB_2019).
 // Note: 13 required same-TU .cpp sibling bodies tagged as second-body below (all byte-exact at their own addresses).
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_StatBasicValues.h"
 typedef __int64 ptrdiff_t;
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void* memcpy(void* dst, const void* src, size_t count);
@@ -23,9 +27,6 @@ namespace Scaleform { typedef double Double; }
 inline void* operator new (Scaleform::UPInt n, void *ptr) { return ptr; (n); }
 inline void operator delete (void *ptr, void *ptr2) ;
 namespace Scaleform {
-enum StatBasicValues { Stat_Default_Mem = 2 };
-enum StatGroup
-{};
 }
 namespace Scaleform {
 template<class T> struct ListNode { };
@@ -666,9 +667,6 @@ class GASRefCountBase : public GASRefCountBaseType { };
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc {
 class NamespaceInfo { };
 class NamespaceSetInfo { };
-enum MultinameKindBits { MN_NS_Mask = 0x3, MN_NS_Runtime = 0x1, MN_NameLate = 0x4 };
-enum MultinameKind
-{};
 class Multiname {
 public:
   SInd Ind;
@@ -828,8 +826,6 @@ private:
   UPInt SlotIndex;
   Value This;
 };
-enum BuiltinTraitsType
-{};
 namespace Instances {
   namespace fl { class GlobalObjectCPP; }
 }

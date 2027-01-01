@@ -3,12 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1424b06b0
 namespace f4m_1424b06b0 {
-struct BSNavmeshVertex {
-    NiPoint3 location;
-};
 struct BSNavmeshTriangle {
     unsigned short vertices[3];
     unsigned short triangles[3];
@@ -34,7 +32,7 @@ public:
     BSTArray<BSNavmeshTriangle> Triangles;
     unsigned int GetTriangleCount() const { return Triangles.size; }
     const BSNavmeshTriangle& GetTriangle(unsigned short aTriangle) const { return Triangles[aTriangle]; }
-    const NiPoint3& GetVertexLocation(unsigned short aVertex) const { return Vertices[aVertex].location; }
+    const NiPoint3& GetVertexLocation(unsigned short aVertex) const { return Vertices[aVertex].Location; }
     bool ComputeLogicalBounds(NiPoint3& arRetMin, NiPoint3& arRetMax);
 };
 

@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -13,6 +14,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "CFilter.h"
 
 // @f4 0x140f0c580
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -179,13 +181,6 @@ public:
   bool bNeedsInit;
 };
 
-class CFilter {
-public:
-  CFilter() {}
-  CFilter(const CFilter &arOther) : uiFilter(arOther.uiFilter) {}
-  unsigned GetSystemGroup() const { return uiFilter >> 16; }
-  unsigned uiFilter;
-};
 
 class BSClothExtraData {
 public:

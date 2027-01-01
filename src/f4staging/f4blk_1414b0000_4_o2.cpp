@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpBodyFlag.h"
 
 // @f4 0x1414b40e0
 namespace f4m_1414b40e0 {
@@ -19,14 +20,6 @@ struct hknpBodyId
 struct hknpMotionId
 {
 	int m_value;
-};
-
-// src: PC_PDB_2019 0x1414b40e0
-enum hknpBodyFlag
-{
-	BODY_FLAG_KINEMATIC = 0x1,
-	BODY_FLAG_ACTIVE = 0x2,
-	BODY_FLAG_STATIC = 0x8
 };
 
 // src: PC_PDB_2019 0x1414b40e0
@@ -188,14 +181,6 @@ class hknpWorld;
 struct hknpBodyId
 {
 	int m_value;
-};
-
-// src: PC_PDB_2019 0x1414b4fb0
-enum hknpBodyFlag
-{
-	BODY_FLAG_KINEMATIC = 0x1,
-	BODY_FLAG_ACTIVE = 0x2,
-	BODY_FLAG_STATIC = 0x8
 };
 
 // src: PC_PDB_2019 0x1414b4fb0

@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "hkSerializeUtil_LoadOptionBits.h"
 
 template<class T0, int V1> class BSTSmallArray;
 template<class T0> class NiPointer;
@@ -299,13 +300,6 @@ namespace hkSerializeUtil
         };
         hkEnum<ErrorID, int> id;
         hkStringPtr defaultMessage;
-    };
-
-    enum LoadOptionBits
-    {
-        LOAD_DEFAULT = 0x00,
-        LOAD_FAIL_IF_VERSIONING = 0x01,
-        LOAD_FORCED = 0x02
     };
 
     struct LoadOptions : public hkFlags<LoadOptionBits, int>

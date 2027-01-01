@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_ScriptType.h"
 
 // @f4 0x141429180
 namespace f4m_141429180 {
@@ -46,7 +47,11 @@ public:
     VMMethods* methods;
 };
 enum FormType { SoundOutput = 0x87 };
-enum ScriptType { None = 0, Object = 1, Float = 4, Bool = 5 };
+using ::BSScript::ScriptType;
+using ::BSScript::None;
+using ::BSScript::Object;
+using ::BSScript::Float;
+using ::BSScript::Bool;
 
 template<FormType Form> inline TypeInfo formType(IVirtualMachine* vm) {
     TypeInfo resolved;
@@ -150,7 +155,11 @@ public:
     VMMethods* methods;
 };
 enum FormType { Reference = 64 };
-enum ScriptType { None = 0, Object = 1, String = 2, Float = 4 };
+using ::BSScript::ScriptType;
+using ::BSScript::None;
+using ::BSScript::Object;
+using ::BSScript::String;
+using ::BSScript::Float;
 
 template<FormType Form> inline TypeInfo formType(IVirtualMachine* vm) {
     TypeInfo resolved;
@@ -254,7 +263,10 @@ public:
     VMMethods* methods;
 };
 enum FormType { Reference = 64 };
-enum ScriptType { Object = 1, String = 2, Bool = 5 };
+using ::BSScript::ScriptType;
+using ::BSScript::Object;
+using ::BSScript::String;
+using ::BSScript::Bool;
 
 template<FormType Form> inline TypeInfo formType(IVirtualMachine* vm) {
     TypeInfo resolved;

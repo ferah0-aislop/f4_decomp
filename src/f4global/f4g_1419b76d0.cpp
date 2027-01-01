@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "hkJobSpuType.h"
 
 class hkbBehaviorGraph;
 class hkbCharacter;
@@ -32,13 +33,6 @@ enum hkJobType
     HK_JOB_TYPE_HAVOK_MAX,
     HK_JOB_TYPE_USER_0 = HK_JOB_TYPE_HAVOK_MAX,
     HK_JOB_TYPE_MAX
-};
-
-enum hkJobSpuType
-{
-    HK_JOB_SPU_TYPE_INVALID,
-    HK_JOB_SPU_TYPE_ENABLED,
-    HK_JOB_SPU_TYPE_DISABLED
 };
 
 // src: Havok 2014.1.0 SDK hkJobQueue.h:59-70 and hkJobQueue.inl:9-18 (hkJob ctor sets threadAffinity -1).

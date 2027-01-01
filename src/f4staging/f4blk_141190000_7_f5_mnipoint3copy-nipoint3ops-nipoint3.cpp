@@ -17,6 +17,7 @@
 #include <math.h>
 #include <float.h>
 #include "AITimer.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x141197870
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -490,11 +491,6 @@ public:
     BGSWorldLocation Location;
 };
 
-class CombatObjectBase
-{
-public:
-    static unsigned int GenerateClassType(const char* apName);
-};
 
 // src: native request-type cache and one-time initialization gate.
 extern unsigned int DAT_145ada044;

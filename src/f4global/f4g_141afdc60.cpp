@@ -2,13 +2,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "ScrapHeap.h"
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 template <int N>
 struct BSIntToType

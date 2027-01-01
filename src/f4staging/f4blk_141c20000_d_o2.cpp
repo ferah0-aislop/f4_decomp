@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiColorA.h"
 
 // @f4 0x141c2d030
 namespace f4m_141c2d030 {
@@ -334,10 +335,6 @@ void FUN_141c2dba0()
 
 // @f4 0x141c2dbc0
 namespace f4m_141c2dbc0 {
-struct NiColorA
-{
-    float r, g, b, a;
-};
 extern const NiColorA DAT_143848cb0;    // black with full alpha
 
 class NiAnimationKey

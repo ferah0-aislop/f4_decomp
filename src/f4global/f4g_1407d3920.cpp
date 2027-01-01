@@ -15,6 +15,7 @@
 #include "NiTObjectArray.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "MEM_CONTEXT.h"
 template <int N>
 struct BSIntToType {};
 namespace BSCRC32
@@ -256,10 +257,6 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<
     8> > EmitterTable;
 extern EmitterTable DAT_14374a068;
 extern BSSpinLock DAT_145a57a10;
-enum MEM_CONTEXT
-{
-    MEM_CONTEXT_WaterAudio = 0x2f
-};
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 struct AutoMemContext
 {

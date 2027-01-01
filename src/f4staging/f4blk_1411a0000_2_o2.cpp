@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "CombatPathingGoalPolicy.h"
 
 // @f4 0x1411a2110
 namespace f4m_1411a2110 {
@@ -59,10 +60,6 @@ struct CombatNavmeshSearch : AStarSearchBase  // src: PDB 1.10.155
   int eState;                       // 1c8
 };
 
-struct CombatPathingGoalPolicy  // src: PDB 1.10.155
-{
-  void* pSearch;  // 00
-};
 
 struct CombatPathingGoalPolicySearchWander : CombatPathingGoalPolicy  // src: PDB 1.10.155
 {

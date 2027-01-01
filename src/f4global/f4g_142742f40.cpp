@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -23,14 +24,6 @@ inline void* operator new(size_t aSize)
 // src: PC_PDB_2019 0x142742f40 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types)
 
-
-// src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
-enum MEM_CONTEXT
-{
-    MC_VM_SYSTEM = 0x12,
-    MC_VM_OBJECT = 0x14,
-    MC_VM_TYPES = 0x15
-};
 
 // src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
 class AutoMemContext

@@ -8,6 +8,7 @@
 #include <map>
 #include <assert.h>
 #include <string.h>
+#include "Json_ValueType.h"
 
 // @f4 0x1414893c0
 namespace f4m_1414893c0 {
@@ -310,7 +311,15 @@ Object* FUN_1414899c0(Object* apThis)
 namespace f4m_141489a10 {
 extern const wchar_t DAT_142db8898[], DAT_142db8ee8[];
 namespace Json {
-enum ValueType {nullValue, intValue, uintValue, realValue, stringValue, booleanValue, arrayValue, objectValue};
+using ::Json::ValueType;
+using ::Json::nullValue;
+using ::Json::intValue;
+using ::Json::uintValue;
+using ::Json::realValue;
+using ::Json::stringValue;
+using ::Json::booleanValue;
+using ::Json::arrayValue;
+using ::Json::objectValue;
 class Value {
     class CZString {
         const char* cstr_; unsigned index_;

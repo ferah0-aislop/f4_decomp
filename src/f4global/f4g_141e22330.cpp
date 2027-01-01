@@ -1,5 +1,6 @@
 #include "MemoryManager.h"
 #include "havok_base.h"
+#include "IMemoryStore.h"
 
 struct CriticalSection {
   void *debugInfo;
@@ -27,9 +28,6 @@ public:
   CriticalSection *pLock;
 };
 
-struct IMemoryStore {
-  virtual ~IMemoryStore();
-};
 struct __declspec(novtable) IMemoryHeap : public IMemoryStore {};
 
 class HeapBlock;

@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "ScrapHeap.h"
 
 class TESObjectREFR;
 class TESForm;
@@ -98,10 +99,6 @@ struct CallableMethods {
 };
 extern CallableMethods DAT_142d8ebf8;
 
-class ScrapHeap {
-public:
-  void *Allocate(size_t aSize, size_t aAlignment);
-};
 template <class T> class BSTThreadScrapSTLAllocator {
 public:
   BSTThreadScrapSTLAllocator() {}

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -11,6 +12,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140fd3680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -78,18 +80,6 @@ public:
 
 
 
-// Holds a write lock for its scope.
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSRandom {
     uint32_t UnsignedInt(uint32_t auiMax);

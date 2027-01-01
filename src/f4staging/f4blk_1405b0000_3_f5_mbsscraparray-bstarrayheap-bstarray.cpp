@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "NiColorA.h"
 
 // @f4 0x1405b3270
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -74,14 +75,6 @@ namespace BSContainer
     };
 }
 
-class NiColorA
-{
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
 
 
 namespace BGSCharacterTint

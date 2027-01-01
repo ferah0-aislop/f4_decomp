@@ -14,6 +14,8 @@
 #include <math.h>
 #include "BGSInventoryItem.h"
 #include "NiObjectNET.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140fcb850
 namespace f4m_140fcb850 {
@@ -54,11 +56,10 @@ namespace BGSInventoryListEvent
 }
 namespace MagicSystem
 {
-    enum CastingSource {};
+    using ::MagicSystem::CastingSource;
 }
 enum BGSEquipIndex {};
 enum BIPED_OBJECT {};
-enum IO_TASK_PRIORITY {};
 enum RESET_3D_FLAGS {};
 enum ITEM_REMOVE_REASON
 {

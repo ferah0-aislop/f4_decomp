@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
+#include "Scaleform_Render_RenderTargetStatus.h"
+#include "Scaleform_Render_RenderTargetUse.h"
 
 // @f4 0x142333010
 namespace f4m_142333010 {
@@ -613,8 +615,11 @@ struct RenderTargetData {
     UPInt CacheID;
 };
 
-enum RenderTargetStatus { RTS_Available, RTS_InUse, RTS_Unresolved, RTS_Lost };
-enum RenderTargetUse { RTUse_Unused, RTUse_InUse };
+using ::Scaleform::Render::RenderTargetStatus;
+using ::Scaleform::Render::RTS_Unresolved;
+using ::Scaleform::Render::RTS_Lost;
+using ::Scaleform::Render::RenderTargetUse;
+using ::Scaleform::Render::RTUse_InUse;
 
 class RenderTarget {
 public:

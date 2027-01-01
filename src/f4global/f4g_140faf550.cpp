@@ -7,6 +7,7 @@
 #include <math.h>
 #include "TESObjectCELL.h"
 #include "NiObjectNET.h"
+#include "CFilter.h"
 
 class NiAVObject;
 class Explosion;
@@ -63,12 +64,6 @@ public:
     virtual NiAVObject* Get3D(bool abFirstPerson) const;  // 0x458
 };
 
-class CFilter
-{
-public:
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject
 {

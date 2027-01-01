@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "INPUT_DEVICE.h"
 template<class K,class V>struct BSTScatterTableDefaultKVStorage;
 template<class K>struct BSTScatterTableDefaultHashPolicy {};
 template<class T>struct BSTScatterTableHeapAllocator {};
@@ -36,7 +37,6 @@ public:BSTHashMap(void* sentinel):Base(sentinel){}
 extern unsigned int DAT_143846610,DAT_143846614;
 extern float DAT_1438465e8,DAT_1438465d0;
 class BSFixedStringCS;
-enum INPUT_DEVICE {UnknownDevice=-1,GamepadDevice=2};
 class BSInputDevice {
 public:
     class InputButton;

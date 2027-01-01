@@ -2,6 +2,7 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "FIGHT_REACTION.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -39,7 +40,6 @@ class TESQuest;
 class AITargetContext;
 class BGSProcedureActivateExecState;
 
-enum FIGHT_REACTION {};
 enum PACK_TARG_TYPE {};
 
 class HandleManager;

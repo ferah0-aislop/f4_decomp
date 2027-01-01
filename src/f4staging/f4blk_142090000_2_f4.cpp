@@ -4,6 +4,8 @@
 #include <new>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 // @f4 0x142092350
 namespace f4m_142092350 {
@@ -1160,22 +1162,14 @@ inline const ClassTraits::Traits& Class::GetClassTraits() const
 namespace Abc
 {
 // src: PDB 1.10.155 (enumeration, the multiname kind and its bits)
-enum MultinameKind
-{
-    MN_QName = 0,
-    MN_RTQName = 1,
-    MN_Invalid = 0x20
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
-enum MultinameKindBits
-{
-    MN_NS_Mask = 3,
-    MN_NS_Qualified = 0,
-    MN_NS_Runtime = 1,
-    MN_NS_Multi = 2,
-    MN_NameLate = 4,
-    MN_Attr = 8
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
+using ::Scaleform::GFx::AS3::Abc::MN_NameLate;
+using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
 // src: PDB 1.10.155 (class, the OpCode enumeration and the enumerators the tracer's property reads use)
 class Code

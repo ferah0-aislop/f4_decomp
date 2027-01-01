@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_FilterType.h"
 
 namespace Scaleform
 {
@@ -151,14 +152,6 @@ namespace Render
             Rgb32 Channels;
             unsigned int Raw;
         };
-    };
-
-    enum FilterType
-    {
-        Filter_Blur = 0,
-        Filter_Shadow = 1,
-        Filter_Glow = 2,
-        Filter_Bevel = 3
     };
 
     struct BlurFilterParams

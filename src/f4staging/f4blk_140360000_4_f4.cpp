@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <new>
 #include "NiPointer.h"
+#include "IO_TASK_PRIORITY.h"
 
 // @f4 0x1403640e0
 namespace f4m_1403640e0 {
@@ -177,10 +178,6 @@ public:
     }
     TAlloc alloc;
     BSTArrayBase base;
-};
-
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_0 = 0
 };
 
 class QueuedFile {

@@ -1,8 +1,8 @@
 #include "MemoryManager.h"
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
+#include "MEM_CONTEXT.h"
 
-enum MEM_CONTEXT { MEM_CONTEXT_SCRIPT = 0x12 };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 class AutoMemContext {
 public:

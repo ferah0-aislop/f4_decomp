@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140800000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -11,6 +12,8 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "BSAutoWriteLock.h"
+#include "CFilter.h"
 
 // @f4 0x14080cbc0
 namespace f4m_14080cbc0 {
@@ -36,10 +39,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char eventSinks[24];
   AnimationGraphHolder graphHolder;
-};
-class CFilter {
-public:
-  unsigned uiFilter;
 };
 class bhkNPCollisionObject {
 public:
@@ -374,19 +373,6 @@ class Actor;
 
 
 
-// Holds a lock for writing for its scope.
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
 class BSTIteratorBase

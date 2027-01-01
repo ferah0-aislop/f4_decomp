@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // @f4 0x142086300
 namespace f4m_142086300 {
@@ -923,10 +924,7 @@ public:
 };
 
 namespace Abc {
-enum MultinameKind {
-    MN_QName = 0,
-    MN_Multiname = 2
-};
+using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 }
 
 namespace Instances {

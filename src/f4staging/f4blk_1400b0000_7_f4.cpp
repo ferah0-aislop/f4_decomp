@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // @f4 0x1400b71e0
 namespace f4m_1400b71e0 {
@@ -256,7 +257,7 @@ public:
 };
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM {};
+using ::BGSBodyPartDefs::LIMB_ENUM;
 }
 
 class ExtraDismemberedLimbs : public BSExtraData {

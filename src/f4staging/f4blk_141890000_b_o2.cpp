@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkJobSpuType.h"
 
 // @f4 0x14189b010
 namespace f4m_14189b010 {
@@ -72,7 +73,6 @@ class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
-enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
 enum hkbNodeType {};   // enumerators are not in the PDB facts
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
@@ -898,7 +898,6 @@ class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
-enum hkJobSpuType {};   // enumerators are not in the PDB facts
 enum hkJobType {};   // enumerators are not in the PDB facts
 enum hkbNodeType {};   // enumerators are not in the PDB facts
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)

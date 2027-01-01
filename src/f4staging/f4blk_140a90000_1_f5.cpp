@@ -7,6 +7,8 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "NiPointer.h"
+#include "INPUT_DEVICE.h"
+#include "INPUT_EVENT_TYPE.h"
 
 // @f4 0x140a911d0
 namespace f4m_140a911d0 {
@@ -20,8 +22,6 @@ class DeviceConnectEvent;
 class KinectEvent;
 class MouseMoveEvent;
 class ThumbstickEvent;
-enum INPUT_DEVICE {};
-enum INPUT_EVENT_TYPE {};
 
 namespace BSStringPool
 {

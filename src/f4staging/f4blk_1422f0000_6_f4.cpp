@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_Heap_HeapConstants.h"
 
 // @f4 0x1422f6410
 namespace f4m_1422f6410 {
@@ -91,48 +92,8 @@ struct HeapSegment : ListNode<HeapSegment>
     MemoryHeapPT*   pHeap;
     UPInt           DataSize;
 };
-enum HeapConstants
-{
-    Heap_AllowTinyBlocks           = 0x10,
-    Heap_AllowDynaSize             = 0x20,
-    Heap_StarterGranularity        = 32*1024,
-    Heap_StarterHeaderPageSize     = 8*1024,
-    Heap_GranulatorHeaderPageSize  = 8*1024,
-    Heap_BookkeeperGranularity     = 32*1024,
-    Heap_Lv1_PageShift     = 12,
-    Heap_Lv2_PageShift     = 20,
-    Heap_Lv3_PageShift     = 28,
-    Heap_Lv4_PageShift     = 40,
-    Heap_Lv5_PageShift     = 52,
-    Heap_Lv6_PageShift     = 64,
-    Heap_Lv1_TableSize     = 1 << (Heap_Lv2_PageShift - Heap_Lv1_PageShift),
-    Heap_Lv2_TableSize     = 1 << (Heap_Lv3_PageShift - Heap_Lv2_PageShift),
-    Heap_Lv3_TableSize     = 1 << (Heap_Lv4_PageShift - Heap_Lv3_PageShift),
-    Heap_Lv4_TableSize     = 1 << (Heap_Lv5_PageShift - Heap_Lv4_PageShift),
-    Heap_Lv5_TableSize     = 1 << (Heap_Lv6_PageShift - Heap_Lv5_PageShift),
-    Heap_Root_TableSize    = Heap_Lv5_TableSize,
-    Heap_Root_PageShift    = Heap_Lv5_PageShift,
-    Heap_PageShift         = Heap_Lv1_PageShift,
-    Heap_PageSize          = 1 << Heap_PageShift,
-    Heap_PageMask          =      Heap_PageSize-1,
-    Heap_SegmentTiny1      = 0,
-    Heap_SegmentTiny2      = 1,
-    Heap_SegmentTiny3      = 2,
-    Heap_SegmentTiny4      = 3,
-    Heap_SegmentTiny5      = 4,
-    Heap_SegmentTiny6      = 5,
-    Heap_SegmentTiny7      = 6,
-    Heap_SegmentTiny8      = 7,
-    Heap_SegmentBookkeeper = 8,
-    Heap_SegmentSystem     = 9,
-    Heap_SegmentBitSet     = 10,
-    Heap_SegmentUndefined  = 16,
-    Heap_MinShift          = 5,
-    Heap_MinSize           = 1 << Heap_MinShift,
-    Heap_MinMask           =      Heap_MinSize-1,
-    Heap_TinyBinSize      = 8,
-    Heap_DummyValue
-};
+using ::Scaleform::Heap::HeapConstants;
+using ::Scaleform::Heap::Heap_TinyBinSize;
 }}
 namespace Scaleform {
 class SysAllocBase

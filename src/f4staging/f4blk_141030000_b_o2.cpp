@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14103b050
 namespace f4m_14103b050 {
@@ -420,10 +421,6 @@ namespace f4m_14103b510 {
 
 #ifndef CombatObjectBase_DESTRUCTOR_DECLARED
 #define CombatObjectBase_DESTRUCTOR_DECLARED
-class CombatObjectBase {
-public:
-    virtual ~CombatObjectBase();
-};
 #endif
 
 void FUN_14103b510(void*, CombatObjectBase* product)

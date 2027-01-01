@@ -1,3 +1,4 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "Actor.h"
 #include "AIProcess.h"
 #include "MemoryManager.h"
@@ -6,6 +7,7 @@
 #include "TESObjectCELL.h"
 #include "TESFileArray.h"
 #include "TESWorldSpace.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 
 struct UnloadedRefData {
@@ -114,12 +116,6 @@ struct MemoryContext {
   unsigned previous;
   MemoryContext() : previous(DAT_146a8c9c0) { DAT_146a8c9c0 = 100; }
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
-};
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
   void *Allocate(unsigned) const;

@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiColor.h"
 
 // @f4 0x140292020
 namespace f4m_140292020 {
@@ -195,10 +196,6 @@ class TESRegionDataList;
 class TESRegionPointList;
 class TESWorldSpace;
 class TESWeather;
-struct NiColor
-{
-    float r, g, b;
-};
 
 // src: PC_PDB_2019 (layout: TESForm at 0, size 0x58)
 class TESRegion : public TESForm

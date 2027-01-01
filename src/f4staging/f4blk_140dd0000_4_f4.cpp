@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "FIGHT_REACTION.h"
 
 // @f4 0x140dd4880
 namespace f4m_140dd4880 {
@@ -42,11 +43,6 @@ public:
     explicit AITimeStamp(float afTime) : fTime(afTime) {}
 
     float fTime;
-};
-
-enum FIGHT_REACTION
-{
-    FIGHT_REACTION_UNCACHED = 4,
 };
 
 // src: PC_PDB_2019 (ActorKnowledge: the cached fight reaction at 0x18 and its time at 0x1c; names assumed)

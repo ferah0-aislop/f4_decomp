@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
@@ -9,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class NiNode;
 class NiLight;
@@ -209,12 +211,6 @@ inline void GetSkeletonRoots(IAnimationGraphManagerHolder &holder,
   (*reinterpret_cast<const SkeletonMethods *const *>(&holder))
       ->GetSkeletonRoots(&holder, roots);
 }
-class BSTObjectArenaScrapAllocBase {
-  void *scrapHeap;
-
-public:
-  BSTObjectArenaScrapAllocBase();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 
 template <class T, class Alloc, unsigned N>

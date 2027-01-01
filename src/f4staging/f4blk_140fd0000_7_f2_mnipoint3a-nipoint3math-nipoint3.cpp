@@ -8,6 +8,7 @@
 #include "NiPoint3A.h"
 #include <math.h>
 #include <intrin.h>
+#include "CFilter.h"
 
 // @f4 0x140fd7090
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -43,11 +44,6 @@ public:
     void GetOrigin(NiPoint3& origin) const;
 };
 
-class CFilter
-{
-public:
-    unsigned int uiFilter;
-};
 
 class Projectile;
 

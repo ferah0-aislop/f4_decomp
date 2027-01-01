@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkJobSpuType.h"
 
 // @f4 0x1418ef9b0
 namespace f4m_1418ef9b0 {
@@ -331,13 +332,6 @@ enum hkJobType
 	HK_JOB_TYPE_HAVOK_MAX,
 	HK_JOB_TYPE_USER_0 = HK_JOB_TYPE_HAVOK_MAX,
 	HK_JOB_TYPE_MAX
-};
-
-enum hkJobSpuType
-{
-	HK_JOB_SPU_TYPE_INVALID,
-	HK_JOB_SPU_TYPE_ENABLED,
-	HK_JOB_SPU_TYPE_DISABLED
 };
 
 struct hkJob

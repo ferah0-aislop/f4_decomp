@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "ContainerObject.h"
 
 // @f4 0x140b25290
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -329,12 +330,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (members)
-class ContainerObject
-{
-public:
-    uint8_t unknown000[0x18];
-};
 
 namespace
 {

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatPathingGoalPolicy.h"
 
 class GameSettingCollection;
 class HandleManager;
@@ -191,12 +192,6 @@ public:
     BSTSmartPointer<CombatPathingRequest> spRequest;    // 170
 };
 
-// src: PC_PDB_2019 (CombatPathingGoalPolicy)
-class CombatPathingGoalPolicy
-{
-public:
-    CombatNavmeshSearch* pSearch;       // 00
-};
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicySearchWander; 0x30 bytes)
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy

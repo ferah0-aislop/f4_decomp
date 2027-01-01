@@ -12,6 +12,9 @@
 #include "BGSKeyword.h"
 #include "ActorValueInfo.h"
 #include "TESFaction.h"
+#include "BSScript_ErrorLogger_Severity.h"
+#include "GameScript_FormOrInventoryObj.h"
+#include "GameScript_RefrOrInventoryObj.h"
 
 // @f4 0x1413a83f0
 namespace f4m_1413a83f0 {
@@ -87,13 +90,8 @@ public:
 };
 } // namespace Internal
 
-enum ErrorLogger_Severity
-{
-    Severity_Info,
-    Severity_Warning,
-    Severity_Error,
-    Severity_Fatal
-};
+using ::BSScript::ErrorLogger_Severity;
+using ::BSScript::Severity_Error;
 
 // src: PC_PDB_2019 (BSScript::TypeInfo)
 class TypeInfo
@@ -425,12 +423,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -707,12 +701,8 @@ class Mod { public: enum { kTypeID = 0x90 }; };
 }
 
 namespace GameScript {
-class RefrOrInventoryObj {};
-class FormOrInventoryObj {
-public:
-    const TESForm* form;
-    uint64_t pad;
-};
+using ::GameScript::RefrOrInventoryObj;
+using ::GameScript::FormOrInventoryObj;
 }
 
 namespace BSScript {
@@ -1117,20 +1107,9 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::FormOrInventoryObj;
 
-class RefrOrInventoryObj {
-public:
-    RefrOrInventoryObj();
-
-    TESObjectREFR* pRef;
-    TESObjectREFR* pContainer;
-    uint16_t usUniqueID;
-};
+using ::GameScript::RefrOrInventoryObj;
 
 bool IsInContainer(const RefrOrInventoryObj& arObj);
 

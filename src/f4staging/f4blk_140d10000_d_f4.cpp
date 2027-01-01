@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140d1d310
 namespace f4m_140d1d310 {
@@ -30,12 +31,6 @@ inline MemoryManager& MemoryManager::Instance()
     }
     return DAT_1438cc980;
 }
-
-// The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
-enum MEM_CONTEXT
-{
-    MC_MOVIE_PLAYER = 70  // src: reasoned name
-};
 
 // Files the thread's allocations under one memory context for the life of the scope.  src: PC_PDB_2019 (class name)
 class AutoMemContext

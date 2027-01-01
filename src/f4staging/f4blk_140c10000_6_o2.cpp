@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "TESEnchantableForm.h"
 
 // @f4 0x140c16040
 namespace f4m_140c16040 {
@@ -420,10 +421,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerInvento
 
 // @f4 0x140c16620
 namespace f4m_140c16620 {
-class TESEnchantableForm {public:
-    virtual ~TESEnchantableForm();
-    void* field_08;
-};
 
 struct Node {
     virtual void* slot_00();
@@ -458,7 +455,7 @@ void FUN_140c16620(TESForm* form, Owner* owner, Node* node, Output* output)
                 FUN_140c15f60(target, output);
             }
         }
-        void* value = enchantable->field_08;
+        void* value = enchantable->pFormEnchanting;
         if (!value && owner) {
             value = FUN_140098fd0(owner);
         }

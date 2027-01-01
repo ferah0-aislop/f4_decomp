@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PLAYER_ACTION.h"
 
 // @f4 0x140eb3110
 namespace f4m_140eb3110 {
@@ -693,11 +694,6 @@ public:
 
 extern ProcessLists* DAT_1458cee98;
 extern float DAT_14371abb0;
-
-enum PLAYER_ACTION {
-    kNoPlayerAction = 15,
-    kUnusedPlayerAction = 16
-};
 
 struct PlayerActionEntry {
     float duration;

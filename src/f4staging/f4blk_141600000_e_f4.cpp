@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141600000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
 #include "BSAutoReadLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14160e050
 namespace f4m_14160e050 {
@@ -458,21 +460,6 @@ extern "C"
     void FUN_141619a90(SubgraphMap* apMap);
 }
 
-struct BSAutoWriteLock
-{
-    BSReadWriteLock* pLock;
-
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock)
-    {
-        pLock->LockForWrite();
-    }
-
-    ~BSAutoWriteLock()
-    {
-        if (pLock != nullptr)
-            pLock->UnlockWrite();
-    }
-};
 
 struct SubgraphArena
 {

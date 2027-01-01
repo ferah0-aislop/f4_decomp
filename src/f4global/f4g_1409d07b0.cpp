@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "ActorValueInfo.h"
 #include "TBO_InstanceData.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 class TESRace;
 class BGSBodyPart;
@@ -88,9 +89,6 @@ public:
 
 namespace BGSBodyPartDefs
 {
-enum LIMB_ENUM
-{
-};
 }
 
 class BGSBodyPart

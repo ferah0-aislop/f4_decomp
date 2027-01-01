@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "Scaleform_Render_TextUnderlineStyle.h"
 
 // @f4 0x142471010
 namespace f4m_142471010 {
@@ -620,15 +621,13 @@ public:
     MeshGenerator* GetMeshGen() { return reinterpret_cast<MeshGenerator*>(reinterpret_cast<char*>(this) + 0x58); }
 };
 
-enum TextUnderlineStyle
-{
-    TextUnderline_Single,
-    TextUnderline_Thick,
-    TextUnderline_Dotted,
-    TextUnderline_DottedThick,
-    TextUnderline_Dithered,
-    TextUnderline_DitheredThick
-};
+using ::Scaleform::Render::TextUnderlineStyle;
+using ::Scaleform::Render::TextUnderline_Single;
+using ::Scaleform::Render::TextUnderline_Thick;
+using ::Scaleform::Render::TextUnderline_Dotted;
+using ::Scaleform::Render::TextUnderline_DottedThick;
+using ::Scaleform::Render::TextUnderline_Dithered;
+using ::Scaleform::Render::TextUnderline_DitheredThick;
 
 enum MeshGenFlags { Mesh_EdgeAA = 1, Mesh_Mask = 2 };
 

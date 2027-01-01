@@ -1,5 +1,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "Actor.h"
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
@@ -11,6 +13,8 @@
 #include <intrin.h>
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
+#include "BSAutoWriteLock.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 class BGSKeyword;
 class BGSLocation;
@@ -27,15 +31,6 @@ struct BSMemoryContextScope {
     unsigned int uiPrevious;
 };
 
-struct BSAutoWriteLock {
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-    BSReadWriteLock* pLock;
-};
 
 // The by-value arguments use separate four-byte copies passed by address.
 struct RefHandle : BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > {
@@ -354,10 +349,6 @@ template <class T> static inline void ArrayPush(BSTArray<T, BSTArrayHeapAllocato
 }
 extern unsigned int FUN_14021f080(BSTArray<RefHandle, BSTArrayHeapAllocator>& arArray, const RefHandle& arValue); // AddUnique
 
-struct BSTObjectArenaScrapAllocBase {
-    BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
-};
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void* Allocate(unsigned int auiSize) const;
 };

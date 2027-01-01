@@ -7,6 +7,7 @@
 #include <float.h>
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
+#include "CFilter.h"
 
 // @f4 0x141e15890
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -32,12 +33,6 @@ struct hkStepInfo
     float m_invDeltaTime;
 };
 
-class CFilter
-{
-public:
-    CFilter() {}
-    hkUint32 m_filter;
-};
 
 class hknpBody
 {
@@ -172,7 +167,7 @@ public:
     __forceinline bhkPickData(CFilter arFilter)
     {
         npCastQuery.m_filterData.m_materialId = 0xffff;
-        npCastQuery.m_filterData.m_collisionFilterInfo = arFilter.m_filter;
+        npCastQuery.m_filterData.m_collisionFilterInfo = arFilter.uiFilter;
         npCastQuery.m_filterData.m_userData = 0;
         npCastQuery.m_filter = 0;
         npCastQuery.m_levelOfDetail = 0;

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
+#include "NiColor.h"
 
 // @f4 0x1403216b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -35,14 +36,6 @@ namespace BSRandom
     float Float(float aMin, float aMax);
 }
 
-// src: PDB 1.10.155 (class, members, the sizes, 0xc and 0x10)
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 class NiBound
 {

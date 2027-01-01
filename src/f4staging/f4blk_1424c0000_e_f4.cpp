@@ -4,6 +4,7 @@
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x1424ce180
 namespace f4m_1424ce180 {
@@ -11,11 +12,6 @@ namespace f4m_1424ce180 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-// A thread's scrap heap.  src: f4decomp_symbols.json
-class ScrapHeap {
-public:
-    void* Allocate(size_t auiSize, size_t auiAlignment);
-};
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout), f4decomp_symbols.json (Deallocate)
 class BSScrapArrayAllocator {

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // src: PC_PDB_2019 0x1422273f0 (function name, parameter names, local names str, sb, asstr, prop, asval and mn)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -332,11 +333,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumeration, its first enumerator)
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
             }
 
             // src: PDB 1.10.155 (class, members Kind, Obj and Name, the constructor from a namespace and a name)

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stddef.h>
 #include <math.h>
+#include "Scaleform_Render_TessStyleFlags.h"
 
 // @f4 0x14237f7f0
 namespace f4m_14237f7f0 {
@@ -339,16 +340,9 @@ typedef float CoordType;
 class LinearHeap;
 
 // src: Render/Render_TessDefs.h:27
-enum TessStyleFlags
-{
-    TessStyleTranslucent = 0x0001,
-    TessStyleOpaque      = 0x0002,
-    TessStyleFactorHalf  = 0x0004,
-    TessStyleFactorOne   = 0x0008,
-    TessStyleMixColors   = 0x0010,
-    TessStyleUseColor2   = 0x0020,
-    TessStyleComplex     = 0x8000
-};
+using ::Scaleform::Render::TessStyleFlags;
+using ::Scaleform::Render::TessStyleOpaque;
+using ::Scaleform::Render::TessStyleComplex;
 
 // src: Render/Render_TessDefs.h:43
 inline unsigned TessStyleIsComplex(unsigned flags) { return (flags & TessStyleComplex); }

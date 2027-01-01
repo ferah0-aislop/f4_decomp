@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411d0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define COMBATOBJECTBASE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
@@ -14,6 +15,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x1411db660
 namespace f4m_1411db660 {
@@ -817,17 +819,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slot 2, the size, 0x10)
-class CombatObjectBase : public NiRefObject
-{
-public:
-    CombatObjectBase(const CombatObjectBase&);
-    CombatObjectBase();
-    CombatObjectBase& operator=(const CombatObjectBase&);
-
-    virtual ~CombatObjectBase();
-    virtual unsigned int GetObjectType() const = 0;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance CombatObjectT<CombatObject,
 // CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> (the parameter names are ours), base,

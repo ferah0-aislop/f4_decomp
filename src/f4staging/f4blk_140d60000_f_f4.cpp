@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
+#include "MagicSystem_CastingSource.h"
 
 
 // @f4 0x140d6fa70
@@ -116,7 +117,7 @@ public:
 	virtual void ClearMagicNode();
 };
 
-namespace MagicSystem { enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, COUNT }; }
+namespace MagicSystem { using ::MagicSystem::CastingSource; }
 
 struct MiscSettingsT
 {

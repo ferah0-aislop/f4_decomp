@@ -5,6 +5,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142d54830
 #define HKMASKALIGN_SPECIAL_MEMBERS
+#define NICOLOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
@@ -22,6 +23,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "NiColor.h"
+#include "TESModel.h"
 
 // Q14: the kit's NiPoint3A declares no alignment: a private subclass, aligned to 16 bytes, for the points used as SIMD values
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -689,16 +692,6 @@ public:
 
 bool PointInFrustum(NiPoint3 kPoint, NiCamera* apCamera, float afRadius);
 
-// the engine's colour: red, green and blue
-class NiColor
-{
-public:
-    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
-
-    float r;
-    float g;
-    float b;
-};
 
 // src: PC_PDB_2019 (DECAL_CREATION_DATA: members at their offsets, the out-of-line constructor)
 class DECAL_CREATION_DATA
@@ -769,14 +762,6 @@ struct DecalData
     unsigned char ucColorB;               // 0x22
 };
 
-// src: PC_PDB_2019 (TESModel: the model name accessor)
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual const char* GetModel();   // slot 7 (+0x38)
-
-    uint64_t unk008, unk010, unk018, unk020, unk028;
-};
 
 // src: PC_PDB_2019 (BGSImpactData: the model, Data, the texture sets and DData at their offsets)
 class BGSImpactData : public TESForm

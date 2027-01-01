@@ -16,6 +16,7 @@
 #include "MagicItem.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -1178,7 +1179,7 @@ public:
 
 namespace MagicSystem
 {
-    enum CastingSource : int {};
+    using ::MagicSystem::CastingSource;
 }
 
 namespace MagicUtilities

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140830000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "CFilter.h"
 
 // @f4 0x140836480
 namespace f4m_140836480 {
@@ -86,13 +88,6 @@ private:
     bool m_hasHit;
 };
 
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-
-private:
-    unsigned int uiFilter;
-};
 
 class SpecificItemCollector : public hknpClosestHitCollector {
 public:

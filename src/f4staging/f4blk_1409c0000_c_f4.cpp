@@ -19,10 +19,10 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSBipedObjectForm.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
-class BGSBipedObjectForm;
 class BGSKeyword;
 class TESContainer;
 class TESObjectREFR;
@@ -118,11 +118,6 @@ public:
     IKeywordFormBase Keywords;   // 0x210
 };
 
-class BGSBipedObjectForm
-{
-public:
-    bool FillsMatchingBipedSlots(BGSBipedObjectForm* apOther);
-};
 
 BGSBipedObjectForm* FUN_140138af0(TESForm* apForm);   // BGSBipedObjectForm::GetFormAsBipedObject
 BGSKeyword* FUN_1401e2a10();                           // PowerArmor::GetFrameKeyword

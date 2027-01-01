@@ -16,6 +16,7 @@
 #include "Actor.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x14115f230
 namespace f4m_14115f230 {
@@ -29,10 +30,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 namespace MagicSystem {
-    enum CastingSource {
-        CASTING_SOURCE_0,
-        CASTING_SOURCE_1
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::CASTING_SOURCE_0;
+    using ::MagicSystem::CASTING_SOURCE_1;
 }
 
 class Actor : public TESObjectREFR {
@@ -643,10 +643,9 @@ public:
 
 
 namespace MagicSystem {
-    enum CastingSource {
-        CASTING_SOURCE_0,
-        CASTING_SOURCE_1
-    };
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::CASTING_SOURCE_0;
+    using ::MagicSystem::CASTING_SOURCE_1;
 }
 
 
@@ -895,7 +894,8 @@ template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
 {
-    enum CastingSource : int { kNoSource = 4 };     // value name is a guess
+    using ::MagicSystem::CastingSource;
+    using ::MagicSystem::kNoSource;     // value name is a guess
 }
 
 class NiRefObject

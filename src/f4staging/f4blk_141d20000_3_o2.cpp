@@ -17,6 +17,8 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "BSGraphics_Format.h"
+#include "NiColorA.h"
 
 // @f4 0x141d23130
 namespace f4m_141d23130 {
@@ -207,10 +209,8 @@ namespace BSGraphics
     };
 
     // src: PC_PDB_2019
-    enum Format
-    {
-        FORMAT_1C = 0x1C
-    };
+    using ::BSGraphics::Format;
+    using ::BSGraphics::FORMAT_1C;
 
     // src: PC_PDB_2019
     class Renderer
@@ -778,20 +778,6 @@ void BSGraphics::Utility::CalculateBoneMatrices(const BSGeometry& arGeometry)
 
 // @f4 0x141d23c10
 namespace f4m_141d23c10 {
-class NiColorA {
-public:
-    float r,g,b,a;
-    void GetRGBA(unsigned int* apDest) const {
-        unsigned int uiR = (unsigned int)(r * 255.0f);
-        unsigned int uiG = (unsigned int)(g * 255.0f);
-        unsigned int uiB = (unsigned int)(b * 255.0f);
-        unsigned int uiA = (unsigned int)(a * 255.0f);
-        *apDest = (uiR & 0xFF);
-        *apDest |= ((uiG & 0xFF) << 8);
-        *apDest |= ((uiB & 0xFF) << 16);
-        *apDest |= ((uiA & 0xFF) << 24);
-    }
-};
 static_assert(sizeof(NiColorA)==16 && sizeof(NiPoint2)==8 && sizeof(NiPoint3)==12,"vertex channels");
 
 namespace BSGraphics {

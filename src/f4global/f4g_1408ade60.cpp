@@ -18,6 +18,7 @@
 #include <math.h>
 #include <new.h>
 #include <string.h>
+#include "BSFastNavmeshTriHandle.h"
 
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadius;
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadiusStartMin;
@@ -77,12 +78,6 @@ struct BSTTuple
     TSecond second;
 };
 
-struct BSFastNavmeshTriHandle
-{
-    const BSNavmeshInfo* unknown000;
-    unsigned short unknown008;
-    unsigned char unknown00a[6];
-};
 
 // src: PDB 1.10.155 (member layout)
 struct BSFastNavmeshTriLocation
@@ -646,7 +641,7 @@ inline bool DoRaycastCheck(CombatNavmeshSearchNode* pSearchNodeData, BSFastNavme
 {
     int iEdgeIndex = -1;
     bool bFoundEdge = false;
-    if (pSearchNodeData->unknown008 == endLocation.unknown000.unknown008 && pSearchNodeData->unknown000 == endLocation.unknown000.unknown000)
+    if (pSearchNodeData->unknown008 == endLocation.unknown000.usTriangle && pSearchNodeData->unknown000 == endLocation.unknown000.pNavMesh)
         return true;
 
     CastFunctor castFunctor;

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14117a1e0
 namespace f4m_14117a1e0 {
@@ -817,9 +818,6 @@ public:
 
 extern NiPoint3 DAT_145c08da0;
 
-class CombatObjectBase
-{
-};
 
 class CombatPathingGoalPolicyFindValidLocation
 {

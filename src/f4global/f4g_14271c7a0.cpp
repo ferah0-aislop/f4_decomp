@@ -6,11 +6,7 @@
 #include "BSScript_TypeInfo.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSTArray_inst.h"
-class ScrapHeap {
-public:
-  void *Allocate(size_t size, size_t alignment);
-  void Deallocate(void *memory);
-};
+#include "ScrapHeap.h"
 
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:

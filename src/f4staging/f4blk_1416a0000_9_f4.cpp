@@ -14,6 +14,7 @@
 #include "BSTEventSink.h"
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
+#include "MEM_CONTEXT.h"
 
 // @f4 0x1416a9030
 namespace f4m_1416a9030 {
@@ -501,10 +502,6 @@ void NamedEntryArray::FUN_1416a95d0(uint32_t a_start, uint32_t a_count, const BS
 
 // @f4 0x1416a96d0
 namespace f4m_1416a96d0 {
-// The names of the allocation contexts are unknown.
-enum MEM_CONTEXT
-{
-};
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
 class AutoMemContext

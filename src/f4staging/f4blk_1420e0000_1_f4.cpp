@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <xmmintrin.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 // @f4 0x1420e1110
 #pragma push_macro("SF_INLINE")
@@ -685,7 +686,10 @@ namespace Abc
         long NameIndex;
         long Kind;
     };
-    enum MultinameKindBits { MN_NS_Qualified = 0, MN_NS_Runtime = 1, MN_NS_Multi = 2, MN_NS_Mask = 3 };
+    using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+    using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+    using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
+    using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
 }
 
 class CheckResult

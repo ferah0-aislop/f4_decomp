@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "TESModel.h"
 
 // @f4 0x140052060
 namespace f4m_140052060 {
@@ -998,16 +999,7 @@ namespace f4m_140052d90 {
 class BGSMaterialSwap;
 
 // Base of a model component; the derived class adds the material swap below it.
-class TESModel
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
+
 
 class BGSModelMaterialSwap : public TESModel
 {

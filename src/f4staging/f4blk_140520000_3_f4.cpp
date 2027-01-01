@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiRTTI.h"
 #include "NiObject.h"
+#include "ScrapHeap.h"
 
 // @f4 0x140523c40
 namespace f4m_140523c40 {
@@ -52,14 +53,9 @@ public:
 extern TES *DAT_145aa4288;
 extern TESWorldSpace *FUN_1400f7a80(const TES *);
 
-struct ScrapHeap;
 struct MemoryManager {
   void FUN_141b0f450(unsigned *);
   ScrapHeap *FUN_141b0e470();
-};
-struct ScrapHeap {
-  void *FUN_141b13f70(unsigned __int64, unsigned __int64);
-  void FUN_141b14580(void *);
 };
 extern MemoryManager DAT_1438cc980;
 extern unsigned DAT_1438cce00;
@@ -71,10 +67,10 @@ static ScrapHeap *currentHeap() {
 struct ScrapString {
   char *data;
   ScrapString() {
-    data = static_cast<char *>(currentHeap()->FUN_141b13f70(512, 8));
+    data = static_cast<char *>(currentHeap()->Allocate(512, 8));
     data[0] = 0;
   }
-  void release() { currentHeap()->FUN_141b14580(data); }
+  void release() { currentHeap()->Deallocate(data); }
 };
 
 struct BSSystemFile {

@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "MagicItem.h"
+#include "TESModel.h"
 
 // @f4 0x140fd53b0
 namespace f4m_140fd53b0 {
@@ -213,12 +214,6 @@ public:
 struct TESModelMethods {
   void *lifetime[7];
   const char *(*GetModel)(const void *);
-};
-class TESModel {
-public:
-  TESModelMethods *methods;
-  char modelData[0x28];
-  const char *GetModel() const throw() { return methods->GetModel(this); }
 };
 class BGSImpactData : public TESForm, public TESModel {
 public:

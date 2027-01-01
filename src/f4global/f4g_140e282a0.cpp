@@ -13,6 +13,8 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "ExtraDataList.h"
+#include "MEM_CONTEXT.h"
+#include "TESCondition.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -176,12 +178,6 @@ struct ConditionCheckParams
     TESObjectREFR* pLinkedRef;
     TESObjectREFR* pCombatTarget;
 };
-class TESCondition
-{
-public:
-    bool IsTrue(ConditionCheckParams&) const;
-    TESConditionItem* pHead;
-};
 
 class PackageLocation
 {
@@ -328,10 +324,6 @@ extern char FUN_140d1dac0(Calendar*);
 extern void FUN_140da6e10(Actor*, TESPackage*, char);
 extern void FUN_140e217d0(ActorPackage*, Actor&);
 extern void FUN_14040d170(TESObjectREFR*, TESObjectCELL*, TESWorldSpace*);
-
-// src: PC_PDB_2019 AutoMemContext (bscore/memorycontexttracker.h; the member, the constructor's parameters)
-// the enumerators are not in the PDB facts
-enum MEM_CONTEXT {};
 
 class AutoMemContext
 {

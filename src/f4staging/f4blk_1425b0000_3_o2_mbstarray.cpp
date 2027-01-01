@@ -8,6 +8,7 @@
 #include <utility>
 #include <new>
 #include "BSTArray_inst.h"
+#include "bnet_Language.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -134,7 +135,7 @@ struct FixedVector_1425b3760 {
 };
 
 enum Country {};
-enum Language {};
+using ::bnet::Language;
 
 class AccountAuthenticationStatus {
 public:

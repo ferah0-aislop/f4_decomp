@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "CFilter.h"
 
 // @f4 0x140e7a360
 namespace f4m_140e7a360 {
@@ -528,13 +529,6 @@ class MiddleHighProcessData;
 
 enum COL_LAYER { COL_LAYER_30 = 30, COL_LAYER_33 = 33 };
 
-class CFilter {
-public:
-    CFilter() : uiFilter(0) {}
-    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
-    COL_LAYER GetLayer() const { return static_cast<COL_LAYER>(uiFilter & 0x7f); }
-    unsigned int uiFilter;
-};
 
 class bhkNPCollisionObject {
 public:

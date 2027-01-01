@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f90000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -8,6 +9,8 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "IO_TASK_PRIORITY.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f970b0
 namespace f4m_140f970b0 {
@@ -162,11 +165,6 @@ void FUN_140f97290(void** apThis)
 
 // @f4 0x140f974b0
 namespace f4m_140f974b0 {
-class BSTObjectArenaScrapAllocBase {
-public:
-  void *pScrapHeap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
@@ -272,7 +270,6 @@ public:
   bool AddSubGraphIdleManagerRoot(const BSFixedString &, bool,
                                   const SubgraphIdentifier &) throw();
 };
-enum IO_TASK_PRIORITY { priorityNormal };
 class BSBehaviorGraphSwapSingleton {
 public:
   bool InitializeSubGraph(BShkbAnimationGraph &, const BSFixedString &,

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "PLAYER_ACTION.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -33,8 +34,6 @@ template <class T> class hkRefPtr;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
-enum PLAYER_ACTION {};
 
 // Restore the thread's previous allocation context on every exit.
 struct BSMemoryContextScope {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stddef.h>
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 
 // @f4 0x1421a5270
 namespace f4m_1421a5270 {
@@ -287,10 +288,7 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum value)
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             // src: PDB 1.10.155 (members, constructor)

@@ -5,6 +5,9 @@
 #include <pshpack1.h>
 #include <poppack.h>
 #include <math.h>
+#include "hkbInternal_HksBytecodeEndianness.h"
+#include "hkbInternal_HksBytecodeSharingMode.h"
+#include "hkbInternal_HksError.h"
 
 // @f4 0x141a3c680
 namespace f4m_141a3c680 {
@@ -163,13 +166,13 @@ namespace hkbInternal {
     struct lua_State;
 }
 namespace hkbInternal {
-    enum HksBytecodeEndianness {};   // enumerators are not in the PDB facts
+    using ::hkbInternal::HksBytecodeEndianness;   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksBytecodeSharingMode {};   // enumerators are not in the PDB facts
+    using ::hkbInternal::HksBytecodeSharingMode;   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
-    enum HksError {};   // enumerators are not in the PDB facts
+    using ::hkbInternal::HksError;   // enumerators are not in the PDB facts
 }
 namespace hkbInternal {
     // Havok/script/vm/virtualmachine/vm-types.h:241  (size 0x8)

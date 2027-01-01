@@ -2,11 +2,8 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BGSLoadFormData.h"
-
-enum MEM_CONTEXT
-{
-    MC_GAME_SAVELOAD = 0x58
-};
+#include "MEM_CONTEXT.h"
+#include "ScrapHeap.h"
 
 class AutoMemContext
 {
@@ -25,12 +22,6 @@ public:
     MEM_CONTEXT iOldMemContext;
 };
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-    void Deallocate(void* apMem);
-};
 
 class BGSSaveLoadScrapBuffer
 {

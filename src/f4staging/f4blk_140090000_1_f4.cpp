@@ -16,6 +16,7 @@
 #include "MemoryManager.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MEM_CONTEXT.h"
 
 // @f4 0x140091220
 namespace f4m_140091220 {
@@ -290,9 +291,6 @@ protected:
 };
 
 extern "C" RoomRefData* FUN_1400a28f0(ExtraDataList* extraData);
-
-// src: PC_PDB_2019 (memory context guard).
-enum MEM_CONTEXT { kRoomLinkMemoryContext = 94 }; // src: reasoned from the room link allocation.
 
 class AutoMemContext {
 public:

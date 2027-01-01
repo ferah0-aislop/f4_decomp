@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142960000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Json_ValueType.h"
 
 
 // @f4 0x14296fbd0
@@ -9,16 +10,8 @@ namespace f4m_14296fbd0 {
 // src: PDB 1.10.155 0x14296fbd0
 
 namespace Json {
-enum ValueType {
-    nullValue = 0,
-    intValue,
-    uintValue,
-    realValue,
-    stringValue,
-    booleanValue,
-    arrayValue,
-    objectValue
-};
+using ::Json::ValueType;
+using ::Json::nullValue;
 
 class Value {
 public:

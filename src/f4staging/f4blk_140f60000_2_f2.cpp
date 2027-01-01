@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f60000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -9,15 +10,12 @@
 #include "MagicTarget.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x140f627f0
 namespace f4m_140f627f0 {
 extern const float DAT_142c4b1b8;
 class ScrapHeap;
-struct BSTObjectArenaScrapAllocBase {
-  ScrapHeap *heap;
-  BSTObjectArenaScrapAllocBase() throw();
-};
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:

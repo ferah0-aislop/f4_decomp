@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140560000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define TESCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "TESCondition.h"
 
 // @f4 0x1405660a0
 namespace f4m_1405660a0 {
@@ -58,14 +60,6 @@ public:
 };
 // A form that spells can target.  src: PC_PDB_2019 (class name)
 class TESMagicTargetForm {
-};
-// A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class BGSDestructibleObjectForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSDestructibleObjectForm();
-    virtual ~BGSDestructibleObjectForm();
-    void* data;
 };
 // A form that opens and closes.  src: PC_PDB_2019 (class name)
 class BGSOpenCloseForm {
@@ -127,14 +121,6 @@ struct HeadPartArray {
     HeadPartArray() { FUN_141b10fd0(&allocator); FUN_141b10d00(&base); }
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-// A list of conditions.  src: PC_PDB_2019 (class name)
-class TESCondition {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESCondition();
-    ~TESCondition();
-    void* head;
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
 

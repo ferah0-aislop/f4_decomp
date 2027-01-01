@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "MovementLargeDelta_SPEED.h"
 
 // @f4 0x1424f3020
 namespace f4m_1424f3020 {
@@ -459,13 +460,8 @@ extern const char* const DAT_1438a4850[];
 // src: PDB 1.10.155 (the scope's enumerations, DesiredState and GenerateIdleSelectionString)
 namespace MovementLargeDelta
 {
-enum SPEED
-{
-    STANDING = 0,
-    WALKING = 1,
-    RUNNING = 2,
-    SPEED_COUNT = 3
-};
+using ::MovementLargeDelta::SPEED;
+using ::MovementLargeDelta::STANDING;
 
 enum TO_DIRECTION
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "FIGHT_REACTION.h"
 
 
 // @f4 0x1405b74a0
@@ -11,7 +12,6 @@ class TESFaction;
 class TESObjectREFR;
 
 enum COMMAND_REFUSAL_TYPE { kAllowCommand = 0, kRefuseActorTarget = 1, kRefuseCrime = 3 };
-enum FIGHT_REACTION { kAlly = 2, kFriend = 3 };
 enum DIALOGUE_TYPE { kFavor = 4 };
 enum DIALOGUE_SUBTYPE { kFavorRefusal = 0x14, kFavorMoralRefusal = 0x16 };
 

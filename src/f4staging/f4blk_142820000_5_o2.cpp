@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiColor.h"
 
 // @f4 0x142825230
 namespace f4m_142825230 {
@@ -770,14 +771,6 @@ class BSTextureSet : public NiRefObject
 {
 };
 
-// src: CommonLibF4 NiColor.h
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-};
 
 // src: RTTI (BSShaderMaterial)
 class BSShaderMaterial

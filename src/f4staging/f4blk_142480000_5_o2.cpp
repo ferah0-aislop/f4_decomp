@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142480000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <sys/stat.h>
 #include "BSTEventSink.h"
+#include "NiColorA.h"
 
 // @f4 0x142485000
 namespace f4m_142485000 {
@@ -282,10 +284,6 @@ extern "C" __declspec(dllimport) int32_t BinkWait(BINK* bink);
 extern "C" __declspec(dllimport) void BinkNextFrame(BINK* bink);
 extern "C" __declspec(dllimport) void Sleep(unsigned long milliseconds);
 
-struct NiColorA {
-    NiColorA(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
-    float r, g, b, a;
-};
 
 extern float DAT_1438c50f8, DAT_1438c50fc, DAT_1438c5100, DAT_1438c5104;   // movie clear color
 extern char DAT_146541f91;

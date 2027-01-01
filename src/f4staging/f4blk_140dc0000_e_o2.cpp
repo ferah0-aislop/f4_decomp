@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BGSEquipIndex.h"
+#include "ContainerObject.h"
 
 // @f4 0x140dce000
 namespace f4m_140dce000 {
@@ -900,10 +901,6 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
 };
 
-struct ContainerObject {
-    int32_t iCount;
-    void* pObj;
-};
 
 struct InventoryStack {
     uint64_t unk00;
@@ -955,7 +952,7 @@ BSContainer::ForEachResult FindObjRefIDLambda::FUN_140dcea50(ContainerObject* ap
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (apContObj) {
-        pItem->Set(static_cast<uint32_t>(apContObj->iCount), apContObj->pObj);
+        pItem->Set(static_cast<uint32_t>(apContObj->uiCount), apContObj->pObj);
         eResult = (*pFunctor)(*pItem);
     }
 

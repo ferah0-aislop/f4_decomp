@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "CombatObjectBase.h"
 
 // @f4 0x14101c270
 namespace f4m_14101c270 {
@@ -1052,9 +1053,6 @@ extern int DAT_1438cce00;       // its initialization state (2 = ready)
 void FUN_141b0f450(void* manager, int* state);
 void* FUN_141b0efd0(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-class CombatObjectBase
-{
-};
 
 class CombatPath
 {
@@ -1212,9 +1210,6 @@ public:
     uint32_t refCount;
 };
 
-class CombatObjectBase
-{
-};
 
 class CombatPath
 {

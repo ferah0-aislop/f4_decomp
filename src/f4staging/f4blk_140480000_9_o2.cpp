@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESFile.h"
+#include "SubrecordType.h"
 
 // @f4 0x140489cd0
 namespace f4m_140489cd0 {
@@ -376,34 +377,6 @@ void FUN_140153d70(Water*, bool);
 void FUN_140159870(FullName*, TESFile*);
 void FUN_140169570(WaterTexture*, TESFile*);
 bool FUN_14048b500(TESFile*, WaterVisuals*);
-enum SubrecordType
-{
-    kVMAD = 0x44414d56,
-    kOBND = 0x444e424f,
-    kEDID = 0x44494445,
-    kOBTE = 0x4554424f,
-    kOBLT = 0x544c424f,
-    kOBML = 0x4c4d424f,
-    kSTCP = 0x50435453,
-    kPTRN = 0x4e525450,
-    kDATA = 0x41544144,
-    kDNAM = 0x4d414e44,
-    kFULL = 0x4c4c5546,
-    kNAM0 = 0x304d414e,
-    kNAM1 = 0x314d414e,
-    kNAM2 = 0x324d414e,
-    kNAM3 = 0x334d414e,
-    kNAM4 = 0x344d414e,
-    kANAM = 0x4d414e41,
-    kFNAM = 0x4d414e46,
-    kGNAM = 0x4d414e47,
-    kINAM = 0x4d414e49,
-    kNNAM = 0x4d414e4e,
-    kSNAM = 0x4d414e53,
-    kTNAM = 0x4d414e54,
-    kXNAM = 0x4d414e58,
-    kYNAM = 0x4d414e59
-};
 struct AllocationContext
 {
     int32_t previous;

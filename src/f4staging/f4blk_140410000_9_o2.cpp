@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "ContainerObject.h"
 
 
 // @f4 0x140419010
@@ -672,11 +673,6 @@ namespace f4m_140419810 {
 
 struct ContainerItemExtra;
 
-struct ContainerObject {
-    int count;
-    TESBoundObject* obj;
-    ContainerItemExtra* itemExtra;
-};
 
 struct CountInventoryFunctor {
     TESBoundObject* pObject;
@@ -701,8 +697,8 @@ int ForEachContainerObjectLambda::operator()(ContainerObject* apContObj)
 {
     if (apContObj) {
         BGSInventoryItem* item = this->ritem;
-        TESBoundObject* object = apContObj->obj;
-        unsigned int count = apContObj->count;
+        TESBoundObject* object = apContObj->pObj;
+        unsigned int count = apContObj->uiCount;
         item->pObject = object;
         BGSInventoryItem::Stack* stack = item->pStackData;
         if (stack != nullptr) {

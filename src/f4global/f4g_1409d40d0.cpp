@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BGSBodyPartDefs_LIMB_ENUM.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -47,11 +48,6 @@ namespace BSContainer
 
 namespace BGSBodyPartDefs
 {
-    enum LIMB_ENUM
-    {
-        LIMB_TORSO = 0,
-        LIMB_HEAD_1 = 1
-    };
 }
 
 // BSReadWriteLock members (bound by address)

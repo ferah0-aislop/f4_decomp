@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define HKVOLATILE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
 #include "Actor.h"
+#include "CFilter.h"
 
 // @f4 0x140810a10
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -85,11 +87,6 @@ class hknpCollisionFilter : public hkReferencedObject {
   public:
     unsigned char m_type;
     explicit hknpCollisionFilter(unsigned char type) : m_type(type) {}
-};
-class CFilter {
-  public:
-    unsigned uiFilter;
-    explicit CFilter(unsigned filter) : uiFilter(filter) {}
 };
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
   public:

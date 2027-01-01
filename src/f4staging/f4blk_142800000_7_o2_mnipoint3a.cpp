@@ -6,6 +6,7 @@
 #include "NiPoint4.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiColor.h"
 
 // @f4 0x142807870
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -61,9 +62,6 @@ struct __declspec(align(16)) StoredMatrix {
     }
 };
 
-struct NiColor {
-    float red, green, blue;
-};
 struct NiLight {
     char header[0x30];
     ShaderMatrix projection;
@@ -227,7 +225,7 @@ void BSImagespaceShaderVLSSliceScatterRay::SetupGeometry(BSRenderPass *__formal)
     proj.storeProduct(view, pmat);
     const ShaderVector &GlobalViewOrigin = drawState().eye.values;
     ShaderVector relative = {position.m128_f32[0] - GlobalViewOrigin.x, position.m128_f32[1] - GlobalViewOrigin.y,
-                             position.m128_f32[2] - GlobalViewOrigin.z, shape->m_kSpec.red};
+                             position.m128_f32[2] - GlobalViewOrigin.z, shape->m_kSpec.r};
     ShaderVector positionType = {relative.x, relative.y, relative.z, 2.0f};
     ShaderVector coefficients = {shape->coefficients.x, shape->coefficients.y,
                                  shape->coefficients.z, light->base.fSpotParam[1]};
@@ -245,11 +243,11 @@ void BSImagespaceShaderVLSSliceScatterRay::SetupGeometry(BSRenderPass *__formal)
     shape = light->base.spLight;
     ShaderVector range = {32.0f, light->fFarClip, light->fNearClip, 1250000.0f};
     ShaderVector color;
-    color.x = shape->m_kDiff.red;
+    color.x = shape->m_kDiff.r;
     const float intensity = shape->m_fDimmer;
     color.x = powf(color.x, DAT_142c5fdb4);
-    color.y = powf(shape->m_kDiff.green, DAT_142c5fdb4);
-    color.z = powf(shape->m_kDiff.blue, DAT_142c5fdb4);
+    color.y = powf(shape->m_kDiff.g, DAT_142c5fdb4);
+    color.z = powf(shape->m_kDiff.b, DAT_142c5fdb4);
     color.w = light->base.fVolumetricLightIntensity;
     ShaderVector scaled;
     scaled.z = color.z * intensity;

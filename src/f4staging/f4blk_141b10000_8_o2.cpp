@@ -5,6 +5,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
 #include <string.h>
+#include "IMemoryStoreBase.h"
 
 // @f4 0x141b180c0
 namespace f4m_141b180c0 {
@@ -539,11 +540,6 @@ size_t Store::MergeFrom(FreeBlock* apFreeBlock)
 
 // @f4 0x141b18980
 namespace f4m_141b18980 {
-class IMemoryStoreBase
-{
-public:
-    virtual ~IMemoryStoreBase();
-};
 
 namespace CompactingStore
 {

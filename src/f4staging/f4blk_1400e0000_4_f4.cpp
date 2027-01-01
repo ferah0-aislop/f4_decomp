@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400e0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -7,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // @f4 0x1400e4240
 namespace f4m_1400e4240 {
@@ -247,11 +249,6 @@ BSTScatterTableBase<BSTScatterTableTraits<K, V, KVS, H, A, N> >::RemoveAtImpl(co
 typedef BSTScatterTableBase<BSTScatterTableTraits<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage,
     BSTScatterTableDefaultHashPolicy<RefHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<RefHandle, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> > RefTable;
 
-class BSTObjectArenaScrapAllocBase {
-public:
-    BSTObjectArenaScrapAllocBase();
-    void* pAlloc;
-};
 class BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
 public:
     void* Allocate(unsigned int auiSize) const;

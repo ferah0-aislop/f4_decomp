@@ -18,6 +18,8 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "IO_TASK_PRIORITY.h"
+#include "MagicSystem_CastingSource.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -78,17 +80,11 @@ namespace ActorValueEvents
 }
 namespace MagicSystem
 {
-    enum CastingSource
-    {
-    };
 }
 enum BGSEquipIndex
 {
 };
 enum BIPED_OBJECT
-{
-};
-enum IO_TASK_PRIORITY
 {
 };
 enum RESET_3D_FLAGS

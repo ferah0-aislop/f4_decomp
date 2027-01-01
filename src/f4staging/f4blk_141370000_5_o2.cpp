@@ -181,11 +181,6 @@ namespace f4m_141375610 {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 
 template <class T>
@@ -512,11 +507,6 @@ namespace f4m_141375790 {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BSFixedString;
 
@@ -872,11 +862,6 @@ namespace f4m_141375930 {
 // the engine's interfaces have no vftable of their own
 #define BS_NOVTABLE __declspec(novtable)
 
-class ScrapHeap
-{
-public:
-    void* Allocate(uint64_t auiSize, uint64_t auiAlignment);
-};
 
 class BSFixedString;
 

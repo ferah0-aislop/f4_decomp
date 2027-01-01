@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x1424df8c0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -20,10 +21,6 @@ namespace f4m_1424df8c0 {
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class ScrapHeap {
-public:
-  void Deallocate(void *apMem);
-};
 
 class TESObjectCELL : public TESForm {
 public:

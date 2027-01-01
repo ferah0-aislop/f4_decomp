@@ -1,9 +1,11 @@
+#define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "AIProcess.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include <type_traits>
+#include "BSTObjectArenaScrapAllocBase.h"
 
 // Collects the subgraph root data of an actor whose subgraphs were replaced while the game was loading them.
 // src: PC_PDB_2019 0x140e71d60  (AIProcess::GetLoadedButToBeReplacedRootData)
@@ -37,14 +39,6 @@ struct BGSBehaviorRootData
 
 void FUN_141b13830(void* apAllocator);   // BSTObjectArenaScrapAllocBase::BSTObjectArenaScrapAllocBase
 
-// The scrap heap an object arena's pages come from.  src: PDB 1.10.155
-class BSTObjectArenaScrapAllocBase
-{
-public:
-    BSTObjectArenaScrapAllocBase() { FUN_141b13830(this); }
-
-    void* pScrapHeap;   // 0x0
-};
 
 // src: PDB 1.10.155
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

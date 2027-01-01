@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "ExtraDataList.h"
+#include "NiColor.h"
 
 // @f4 0x14040b230
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,11 +23,6 @@ namespace f4m_14040b230 {
 
 extern float DAT_14384e8b0;
 
-struct NiColor {
-    float r;
-    float g;
-    float b;
-};
 
 struct SplineGenerationParams {
     NiPoint3 kStart;            // 0x00

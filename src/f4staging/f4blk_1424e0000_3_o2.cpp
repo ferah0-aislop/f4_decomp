@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "ScrapHeap.h"
 
 // @f4 0x1424e30f0
 namespace f4m_1424e30f0 {
@@ -876,10 +877,6 @@ struct ScatterEntry
 
 void FUN_1424e5bd0(uint16_t* key, uint16_t* value);
 
-struct ScrapHeap
-{
-    void FUN_141b14580(void* memory);
-};
 
 struct ScatterTable
 {
@@ -910,7 +907,7 @@ void ScatterTable::FUN_1424e3b50()
             }
             ++entry;
         }
-        heap->FUN_141b14580(entries);
+        heap->Deallocate(entries);
         capacity = 0;
         free = 0;
         entries = 0;

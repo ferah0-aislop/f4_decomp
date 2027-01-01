@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "MagicItem.h"
+#include "MagicSystem_CastingSource.h"
 
 // @f4 0x140c66130
 namespace f4m_140c66130 {
@@ -152,7 +153,9 @@ namespace f4m_140c66210 {
 class MagicCaster;
 
 namespace MagicSystem {
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::LEFT_HAND;
+using ::MagicSystem::CASTING_SOURCE_COUNT;
 }
 
 // TESObjectREFR::GetMagicCaster, slot 124.
@@ -573,7 +576,9 @@ void MagicCaster::SetNextTargetUpdate()
 // @f4 0x140c664f0
 namespace f4m_140c664f0 {
 namespace MagicSystem {
-enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT, CASTING_SOURCE_COUNT };
+using ::MagicSystem::CastingSource;
+using ::MagicSystem::LEFT_HAND;
+using ::MagicSystem::CASTING_SOURCE_COUNT;
 }
 
 class MagicCaster

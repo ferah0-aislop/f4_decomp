@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "TESModel.h"
 
 // @f4 0x140db6830
 namespace f4m_140db6830 {
@@ -99,12 +100,6 @@ struct BSModelDB {
   };
 };
 
-class TESModel : public BaseFormComponent {
-public:
-  virtual const char *GetModel() const;
-  BSFixedString cModel;
-  char resourceState[0x20];
-};
 namespace TESModelDB {
 class TESQueuedHandles : public QueuedFile {
 public:

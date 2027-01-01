@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142090000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 
 
 // @f4 0x14209a550
@@ -408,18 +410,12 @@ namespace Scaleform
                 };
 
                 // src: PDB 1.10.155 (enumeration, enumerators: the namespace bits of a multiname kind)
-                enum MultinameKindBits
-                {
-                    MN_NS_Mask = 0x03,
-                    MN_NS_Qualified = 0x00,
-                    MN_NS_Runtime = 0x01,
-                    MN_NS_Multi = 0x02
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Mask;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Qualified;
+                using ::Scaleform::GFx::AS3::Abc::MN_NS_Runtime;
 
-                enum MultinameKind
-                {
-                    MN_QName = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::MultinameKind;
             }
 
             namespace ClassTraits

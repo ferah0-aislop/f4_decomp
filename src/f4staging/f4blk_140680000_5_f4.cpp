@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "ScrapHeap.h"
 
 // @f4 0x1406851f0
 namespace f4m_1406851f0 {
@@ -17,11 +18,6 @@ class BSFixedString;
 class BSTriShape;
 class NiAVObject;
 
-class ScrapHeap
-{
-public:
-    void* Allocate(size_t bytes, size_t alignment);
-};
 
 class MemoryManager
 {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "BSFastNavmeshTriHandle.h"
 
 // @f4 0x14109d0f0
 namespace f4m_14109d0f0 {
@@ -262,10 +263,6 @@ public:
     char combatState[0x28];
 };
 
-struct BSFastNavmeshTriHandle {
-    const void* pNavMesh;
-    unsigned short usTriangle;
-};
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };

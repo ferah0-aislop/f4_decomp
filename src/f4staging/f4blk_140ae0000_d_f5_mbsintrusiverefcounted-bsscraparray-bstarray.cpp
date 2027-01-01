@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <new>
+#include "TESEnchantableForm.h"
 
 // @f4 0x140aed830
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -121,7 +122,6 @@ inline T& Field(O* object, size_t offset) {
 }
 
 
-class TESEnchantableForm { public: virtual ~TESEnchantableForm(); void* enchantment; };
 // Q14: stand-in instance data; slots +0x08..+0x30 are placeholders up to the enchantment list getter at +0x38
 class TBO_InstanceData : public BSIntrusiveRefCounted {
 public:
@@ -465,7 +465,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                     void* set=static_cast<TBO_InstanceData*>(current)->GetEnchantmentsStandIn();
                     if (set) FUN_140af5880(set,&enchantVisit);
                 }
-                void* enchantment=ench->enchantment;
+                void* enchantment=ench->pFormEnchanting;
                 if (!enchantment && extra) enchantment=FUN_140098fd0(extra);
                 if (enchantment) {
                     RowContext visit={&value,&array,&row};

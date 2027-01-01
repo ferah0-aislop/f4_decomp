@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "INPUT_DEVICE.h"
 
 // @f4 0x141b29e90
 namespace f4m_141b29e90 {
@@ -23,8 +24,6 @@ extern BSFixedString DAT_145a591e0;
 extern unsigned int DAT_145a591e8;
 extern const char DAT_142ca2d0c[];
 void FUN_142bc3aa0();
-
-enum INPUT_DEVICE { };
 
 namespace UserEvents {
     enum INPUT_CONTEXT_ID { };

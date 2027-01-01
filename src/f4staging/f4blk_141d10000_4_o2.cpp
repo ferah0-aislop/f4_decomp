@@ -6,6 +6,8 @@
 #include <windows.h>
 #include <d3d11.h>
 #include "Setting.h"
+#include "BSGraphics_AlphaBlendMode.h"
+#include "BSGraphics_AlphaBlendWriteMode.h"
 
 // @f4 0x141d14410
 namespace f4m_141d14410 {
@@ -447,13 +449,9 @@ public:
     uint8_t unknown068[0x20];
 };
 
-enum AlphaBlendMode
-{
-};
+using ::BSGraphics::AlphaBlendMode;
 
-enum AlphaBlendWriteMode
-{
-};
+using ::BSGraphics::AlphaBlendWriteMode;
 
 // src: PDB 1.10.155 (member offsets)
 struct CommandBufferPlatform

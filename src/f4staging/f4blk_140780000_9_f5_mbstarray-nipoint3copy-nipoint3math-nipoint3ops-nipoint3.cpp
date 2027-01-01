@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <float.h>
+#include "BSNavmeshVertex.h"
 
 // @f4 0x1407895d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -30,9 +31,6 @@ struct BSNavmeshTriangle {
   float fHeight;
   unsigned TriangleFlags;
   unsigned char ucTraversalFlags;
-};
-struct BSNavmeshVertex {
-  NiPoint3 Location;
 };
 enum EDGE_EXTRA_INFO_TYPE : int;
 struct BSFastNavmeshEdgeHandle;
