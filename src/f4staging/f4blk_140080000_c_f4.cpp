@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BASEEXTRALIST_GETBYTYPE
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -188,18 +189,6 @@ struct ScopedContextGuard {
 
 class TESObjectREFR;
 
-template <uint32_t BITS, uint32_t GEN_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& other) {
-        handle = other.handle;
-        return *this;
-    }
-
-    uint32_t handle;
-};
 
 
 class MemoryManager {
@@ -255,7 +244,7 @@ extern "C" BSExtraData* FUN_1400436a0(ExtraDataList* self, uint8_t type);
 void ExtraDataList::SetAttachRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
     ScopedContextGuard guard(0x5e);
 
-    if (ahRef.handle != 0) {
+    if (ahRef.iBits != 0) {
         ExtraAttachRef* extra = static_cast<ExtraAttachRef*>(FUN_1400436a0(this, 0xac));
         if (!extra) {
             extra = new ExtraAttachRef();
@@ -558,17 +547,7 @@ public:
     }
 };
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(BSPointerHandle const&);
-};
 
 class HandleManager;
 
@@ -645,7 +624,7 @@ void ExtraDataList::RemoveDroppedItem(DroppedItemHandle ahItem)
     ExtraDroppedItemList* extra = static_cast<ExtraDroppedItemList*>(GetExtraData(0x39));
     if (extra) {
         FUN_1400b4530(&extra->DroppedItemList, ahItem, 0, 0);
-        if (extra->DroppedItemList.m_pkNext == 0 && extra->DroppedItemList.m_item.m_handle == 0) {
+        if (extra->DroppedItemList.m_pkNext == 0 && extra->DroppedItemList.m_item.iBits == 0) {
             BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(ExtraRWLock);
             delete ExtraData.UnlinkExtra(extra->type);
         }

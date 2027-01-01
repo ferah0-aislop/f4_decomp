@@ -27,6 +27,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "TBO_InstanceData.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
@@ -60,11 +61,6 @@ extern const float DAT_143795a40;
 static const float DAT_145a6a510 = 1.0f / DAT_143795a40;
 class TESWorldSpace;
 class CombatController;
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-  virtual ~TBO_InstanceData();
-};
 namespace MagicSystem
 {
   enum Delivery

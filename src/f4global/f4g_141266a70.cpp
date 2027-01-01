@@ -6,15 +6,11 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 class TESAmmo;
 class BGSProjectile;
 class Projectile;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
-};
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {
 public:
@@ -57,7 +53,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && _InterlockedDecrement(&data->refCount) == 0)
+    if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
       delete data;
   }
 };

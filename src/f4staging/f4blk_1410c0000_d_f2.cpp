@@ -5,6 +5,9 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1410cdf70
 namespace f4m_1410cdf70 {
@@ -65,17 +68,13 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
   bool operator==(const BSPointerHandle &h) const {
-    return this->value == h.value;
+    return this->iBits == h.iBits;
   }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -93,9 +92,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -110,19 +109,12 @@ public:
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     ObjectManager;
 
-struct BSIntrusiveRefCounted {
-  volatile long refCount;
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 template <class T> struct BSTSmartPointer {
   T *ptr;
   BSTSmartPointer() : ptr(0) {}
   static void Destroy(T *p) throw() { delete p; }
   static void Release(T *p) throw() {
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)))
       Destroy(p);
   }
   ~BSTSmartPointer() throw() { Release(ptr); }
@@ -159,7 +151,7 @@ public:
                       const BGSObjectInstance &arObject)
       : hRef(ahRef), Object(arObject), fRadius(afRadius),
         Location(DAT_145c08da0), fAngle(-3.402823466e+38f) {}
-  bool IsValid() const { return hRef.value != 0; }
+  bool IsValid() const { return hRef.iBits != 0; }
 };
 
 class BGSWorldLocation {
@@ -357,7 +349,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
                ? DAT_143724b90
                : 1.0f;
   const ObjectHandle ammoHandle = ammoItem.hRef;
-  score *= ammoHandle.value && !(ammoHandle == apWeaponRef->FUN_140411410())
+  score *= ammoHandle.iBits && !(ammoHandle == apWeaponRef->FUN_140411410())
                ? DAT_143724aa0
                : 1.0f;
   if (!(score > arSearchData.fCurrentOffensiveScore * DAT_143724a70))

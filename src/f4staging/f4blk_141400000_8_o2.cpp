@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141408110
 namespace f4m_141408110 {
@@ -646,11 +647,6 @@ extern "C" bool FUN_141408d80(void* self, uint32_t a, void* obj, uint32_t c, uin
 
 // @f4 0x141408dd0
 namespace f4m_141408dd0 {
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class U>
 class BSPointerHandle {

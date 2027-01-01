@@ -7,6 +7,8 @@
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
+#include "BSGeometry.h"
+#include "NiBound.h"
 
 // @f4 0x14285acb0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -19,10 +21,6 @@ namespace f4m_14285acb0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 // Both point operands need 16-byte alignment for packed loads.
 struct __declspec(align(16)) AlignedPoint : NiPoint3A {
     AlignedPoint() {}
@@ -89,10 +87,6 @@ class NiCullingProcess {
     NiPlane planes[6];
     unsigned activePlanes;
 };
-struct BSGeometry : NiAVObject {
-    char objectState[0x120 - 0x110];
-    NiBound localBound;
-};
 struct ShapeRef {
     BSGeometry *object;
     ShapeRef(BSGeometry *p) : object(p) {
@@ -141,11 +135,11 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
         CreateConeGeometry();
     NiBound bound;
     if (kShape == Cone) {
-        bound = spGeometry->localBound;
-        bound.center = TransformPoint(spLight->world, bound.center);
+        bound = spGeometry->kModelBound;
+        bound.m_kCenter = TransformPoint(spLight->world, bound.m_kCenter);
     } else {
-        bound.center = spLight->world.m_Translate;
-        bound.radius = spLight->radius;
+        bound.m_kCenter = spLight->world.m_Translate;
+        bound.m_fRadius = spLight->radius;
     }
     spLight->bound = bound;
     NiLight *light = spLight;
@@ -153,7 +147,7 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
         culled = 255;
     for (unsigned i = 0; i < 6 && culled != 255; ++i) {
         const NiPlane &p = arCuller.planes[i];
-        if ((arCuller.activePlanes & (1u << i)) && p.distance(bound.center) <= -bound.radius)
+        if ((arCuller.activePlanes & (1u << i)) && p.distance(bound.m_kCenter) <= -bound.m_fRadius)
             culled = 255;
     }
     float fade = fLODDimmer;

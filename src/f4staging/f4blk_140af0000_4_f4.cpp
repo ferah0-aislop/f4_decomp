@@ -13,6 +13,9 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140af4380
 namespace f4m_140af4380 {
@@ -336,11 +339,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -381,24 +379,7 @@ public:
     BGSInventoryList* pInventoryList;            // +F8
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class HandleManager;
 struct HandleEntry
 {
@@ -416,7 +397,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -427,7 +408,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -597,11 +578,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -642,24 +618,7 @@ public:
     BGSInventoryList* pInventoryList;            // +F8
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class HandleManager;
 struct HandleEntry
 {
@@ -677,7 +636,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -688,7 +647,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }

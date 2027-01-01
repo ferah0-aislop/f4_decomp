@@ -799,12 +799,6 @@ private:
     T* ptr;
 };
 
-// src: modding community
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-    uint32_t handle;
-};
 
 
 class BGSSaveGameBuffer;

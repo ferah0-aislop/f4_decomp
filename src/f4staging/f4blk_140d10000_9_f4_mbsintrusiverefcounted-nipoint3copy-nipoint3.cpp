@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d19770
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -22,11 +23,6 @@ namespace f4m_140d19770 {
 class BGSImpactDataSet;
 class BGSMaterialType;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance
 {
   public:

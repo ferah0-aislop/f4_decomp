@@ -307,10 +307,6 @@ class ExtraDataList {
         }
     }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-  public:
-    unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESBoundObject;

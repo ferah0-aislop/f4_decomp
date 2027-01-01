@@ -38,12 +38,6 @@ uint32_t FUN_14021f030(ChunkedQueue14024b590* queue, const uint32_t* value)
 namespace f4m_14021f080 {
 class TESObjectREFR;
 
-template <unsigned int BITS, unsigned int MASK>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-    bool operator==(const BSUntypedPointerHandle& rhs) const { return m_handle == rhs.m_handle; }
-};
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

@@ -12,6 +12,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140353060
 namespace f4m_140353060 {
@@ -353,18 +355,7 @@ enum BSVisitControl
 };
 }
 
-// NiExtraData: a named, reference-counted object attached to a scene node  // src: PC_PDB_2019
-// NiObjectNET: base class of scene-graph objects holding extra data  // src: PC_PDB_2019
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;   // 0x141b97a10
-};
 
-// NiAVObject: scene-graph object  // src: PC_PDB_2019
-class NiAVObject : public NiObjectNET
-{
-};
 
 typedef BSTSmartPointer<::BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> ConnectPointParentPtr;
 

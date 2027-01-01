@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -8,17 +9,12 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1401430f0
 namespace f4m_1401430f0 {
 class TESObjectREFR;
-class NiRTTI;
-class NiTimeController;
-class NiObjectNET {
-public:
-  NiTimeController *GetController(const NiRTTI *) const;
-  void RemoveController(NiTimeController *);
-};
 extern NiRTTI DAT_1458d3528;
 extern unsigned DAT_1438cce04;
 template <class T> class NiPointer {
@@ -44,10 +40,6 @@ public:
     if (m_pObject)
       m_pObject->DecRefCount();
   }
-};
-template <int I, int A> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
 };
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
@@ -258,10 +250,6 @@ typedef uint64_t vfunc_t(...);
 
 class BGSOpenCloseForm;
 class MemoryManager;
-class NiObjectNET;
-class NiRTTI;
-class NiTimeController;
-class TESObjectREFR;
 class BGSOpenCloseForm {
 public:
     static void AutoCloseRef(TESObjectREFR * apRef);
@@ -272,10 +260,6 @@ public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class NiObjectNET {
-public:
-    NiTimeController * GetController(NiRTTI const *) const;
 };
 
 extern float DAT_1436d5fc0;
@@ -404,17 +388,6 @@ public:
     operator T*() const { return m_pObject; }
     T* m_pObject;
 };
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    // Handles are copied by value through the engine's own copy constructor.
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-    bool operator==(const BSUntypedPointerHandle& aHandle) const { return iBits == aHandle.iBits; }
-    bool operator!=(const BSUntypedPointerHandle& aHandle) const { return iBits != aHandle.iBits; }
-    unsigned int iBits;
-};
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -484,11 +457,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
     // src: PC_PDB_2019 0x14081cdb0
     bool HasAnimationGraphManager() const;
-};
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
 };
 // src: PC_PDB_2019 ActorValueOwner
 class ActorValueOwner {

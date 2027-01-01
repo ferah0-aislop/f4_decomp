@@ -9,6 +9,8 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f14060
 namespace f4m_140f14060 {
@@ -533,22 +535,7 @@ namespace f4m_140f147e0 {
 
 class Actor;
 
-template <int ID, int Version>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_value;
-};
 
-template <class T, class U>
-class BSPointerHandle : public U
-{
-public:
-    bool operator==(BSPointerHandle const& arOther) const
-    {
-        return m_value == arOther.m_value;
-    }
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 

@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e6f170
 namespace f4m_140e6f170 {
@@ -128,19 +129,14 @@ void EquippedWeaponData::PreloadWeapon(Actor *apActor, const BGSObjectInstanceT<
 // @f4 0x140e6fbc0
 namespace f4m_140e6fbc0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
+
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
     // Makes the handle invalid.
-    void reset() { kHandle.uiBits = 0; }
+    void reset() { kHandle.iBits = 0; }
 
     Handle kHandle;
 };

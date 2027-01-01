@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140019f20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -19,22 +21,15 @@ enum ForEachResult {
 };
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        this->handle = other.handle;
+        this->iBits = other.iBits;
         return *this;
     }
 };
@@ -105,7 +100,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -113,7 +108,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
         if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index) {
-            handle.handle = 0;
+            handle.iBits = 0;
             smartPointer = 0;
         }
     } else {
@@ -237,7 +232,7 @@ public:
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 

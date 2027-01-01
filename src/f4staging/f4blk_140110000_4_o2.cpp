@@ -12,11 +12,11 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "IKeywordFormBase.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140114ad0
 namespace f4m_140114ad0 {
-class TESWorldSpace;
-class TESObjectCELL;
 
 class TES
 {
@@ -24,11 +24,6 @@ public:
     TESWorldSpace* GetWorldSpace() const;
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-};
 
 extern "C" TES* DAT_145aa4288;
 extern "C" __declspec(thread) bool DAT_146a8c6f9;
@@ -177,7 +172,6 @@ public:
     bool bNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 struct OBJ_REFR

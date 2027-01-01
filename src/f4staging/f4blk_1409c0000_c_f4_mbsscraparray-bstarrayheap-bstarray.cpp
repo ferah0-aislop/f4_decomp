@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -14,6 +15,8 @@
 #include "BSPointerHandle.h"
 #include "BaseExtraList.h"
 #include "IKeywordFormBase.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -88,28 +91,7 @@ namespace BSContainer {
     };
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
-
-struct BSAutoReadLock {
-    BSReadWriteLock* pLock;
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : pLock(&lock) {
-        pLock->LockForRead();
-    }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* pLock;
@@ -132,16 +114,6 @@ public:
     void* pData;
 };
 
-template <int V0, int V1>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiValue(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : uiValue(rhs.uiValue) {}
-    bool operator==(const BSUntypedPointerHandle& rhs) const {
-        return uiValue == rhs.uiValue;
-    }
-    uint32_t uiValue;
-};
 
 
 typedef BSPointerHandle<class TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -225,7 +197,7 @@ public:
     // the call does with arOut. The body follows the game's function but is not checked byte for byte here.
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut)
     {
-        const unsigned int uiBits = arHandle.uiValue;
+        const unsigned int uiBits = arHandle.iBits;
         if (uiBits)
         {
             const unsigned int uiIndex = uiBits & 0x1fffff;
@@ -843,7 +815,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
     if (!abFromFurnitureEnter) {
         ObjectRefHandle hinactiveArmorHandle;
         arWearer.spExtraList->GetPowerArmorHandle(hinactiveArmorHandle);
-        if (hinactiveArmorHandle.uiValue == DAT_1438cce04) {
+        if (hinactiveArmorHandle.iBits == DAT_1438cce04) {
             arWearer.spExtraList->CreatePowerArmorExtraData();
         }
         arWearer.spExtraList->SetPowerArmorState(1);

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140380000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -164,16 +165,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& kOther) : uiHandle(kOther.uiHandle) {}
-
-    bool operator==(const BSUntypedPointerHandle& kOther) const { return uiHandle == kOther.uiHandle; }
-
-    unsigned int uiHandle;
-};
 
 
 class TESObjectREFR;
@@ -185,7 +176,7 @@ struct BSTScatterTableDefaultHashPolicy<ObjectRefHandle>
     unsigned int operator()(const ObjectRefHandle& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, kKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey.iBits, 0);
         return uiHash;
     }
 };
@@ -243,12 +234,6 @@ template <class Key, class Value> struct BSTHashMap {
 };
 extern BSTHashMap<unsigned, LinkArray *> DAT_1436e8ce0;
 
-class BGSLocation : public TESForm {
-public:
-  static void RemoveLocationLink(const BGSLocation &arLoc1,
-                                 const BGSLocation &arLoc2,
-                                 const BGSKeyword &arKey);
-};
 
 namespace LocationLinked {
 struct Event {
@@ -263,10 +248,13 @@ extern LocationLinkedSource *FUN_1403826f0();
 extern void FUN_14038a9f0(LocationLinkedSource *self,
                           const LocationLinked::Event &arEvent);
 
+}
 // src: PC_PDB_2019 0x140381330
 void BGSLocation::RemoveLocationLink(const BGSLocation &arLoc1,
                                      const BGSLocation &arLoc2,
                                      const BGSKeyword &arKey) {
+    using namespace f4m_140381330;
+    using f4m_140381330::BSTHashMap;
   typedef BSTHashMap<unsigned, LinkArray *>::Entry Entry;
   unsigned uiFirst, uiSecond;
   if (arLoc1.iFormID > arLoc2.iFormID) {
@@ -341,7 +329,6 @@ void BGSLocation::RemoveLocationLink(const BGSLocation &arLoc1,
     }
   }
 }
-}   // namespace f4m_140381330
 
 // @f4 0x140381530
 namespace f4m_140381530 {
@@ -614,13 +601,11 @@ extern Table<RefFlags> DAT_1436e8d48;
 extern Table<PairArray *> DAT_1436e8ce8;
 extern void FUN_1403850d0(Table<RefFlags> *, SaveRefFlags *);
 
-class BGSLocation {
-public:
-  static void SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer);
-};
 
+}
 // src: PC_PDB_2019 0x140381960
 void BGSLocation::SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer) {
+    using namespace f4m_140381960;
   FUN_141b10930(&DAT_1459d6538);
   apSaveGameBuffer->SaveVariableSizedValue(DAT_1436e8d48.size());
   SaveRefFlags functor = {apSaveGameBuffer};
@@ -644,7 +629,6 @@ void BGSLocation::SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer) {
     }
   }
 }
-}   // namespace f4m_140381960
 
 // @f4 0x140381ef0
 namespace f4m_140381ef0 {
@@ -659,10 +643,6 @@ void FUN_140381ef0(void)
 
 // @f4 0x140381f00
 namespace f4m_140381f00 {
-class BGSLocation {
-public:
-    static void KillSDM();
-};
 
 class BSReadWriteLock {
 public:
@@ -742,8 +722,11 @@ private:
     uint32_t previous;
 };
 
+}
 // src: PC_PDB_2019 0x140381f00
 void BGSLocation::KillSDM() {
+    using namespace f4m_140381f00;
+    using f4m_140381f00::SpecialRefMetaData;
     const MemoryContextChange context(0x68);
     DAT_1459d6538.LockForWrite();
     LocationMap<SpecialRefMetaData>::Entry* metadata = DAT_1436e8d48.entries;
@@ -780,4 +763,3 @@ void BGSLocation::KillSDM() {
     DAT_1436e8ce8.lastFree = DAT_1436e8ce8.capacity;
     context.Restore();
 }
-}   // namespace f4m_140381f00

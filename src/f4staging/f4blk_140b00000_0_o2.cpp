@@ -6,6 +6,8 @@
 #include <new>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b00000
 namespace f4m_140b00000 {
@@ -239,11 +241,6 @@ int FUN_140b00210(EntryArray* arr, Key* key)
 
 // @f4 0x140b002a0
 namespace f4m_140b002a0 {
-struct BSReadWriteLock
-{
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // BSReadWriteLock::LockRead / UnlockRead
 void FUN_141b10930(BSReadWriteLock* lock) throw();
@@ -252,20 +249,6 @@ void FUN_141b10bf0(BSReadWriteLock* lock) throw();
 // Visits the array entries whose key matches the request.
 bool FUN_140b00210(void* entries, void* request) throw();
 
-struct BSAutoReadLock
-{
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock)
-    {
-        FUN_141b10930(lock);
-    }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            FUN_141b10bf0(lock);
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // Owner class unknown: an array of 16-byte entries guarded by a read-write lock.
 class EntryOwner

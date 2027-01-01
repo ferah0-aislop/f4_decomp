@@ -239,11 +239,6 @@ inline NiPointer<NiNode>& NiPointer<NiNode>::operator=(NiNode* apObject) {
     return *this;
 }
 
-template <unsigned int UI_BITS, unsigned int UI_TAG_BITS>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
 
 void* NiMalloc(size_t auiSize);

@@ -314,10 +314,6 @@ public:
 
 template <class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {};
 
-template <unsigned int B, unsigned int A> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern void FUN_141089dc0(const ActorHandle &arKey, const __int64 &arValue) throw();  // BSTScatterTableKernel<...>::NoOpFunctor

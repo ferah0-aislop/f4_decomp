@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fe0090
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,14 +24,6 @@ class BGSProjectile;
 
 
 
-// Instance data shared by object instances; intrusively reference counted (count at 0x08).
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;    // 0x08
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>::Release)
 template <class T>
@@ -38,7 +31,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static void Release(T* apPtr)
     {
-        if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0)
             delete apPtr;
     }
 };

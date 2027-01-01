@@ -1,5 +1,7 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 extern __declspec(align(16)) const float DAT_142c48f50[4];
 
@@ -53,12 +55,6 @@ static inline void copyRotation(NiMatrix3 &dest, const NiMatrix3 &src) {
         copyRow(dest.m_pEntry[i], src.m_pEntry[i]);
 }
 
-struct NiUpdateData {
-    float fTime;
-    class NiCamera *pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 class NiAVObject;
 struct NiAVObjectMethods {
     void *beforeCull[45];

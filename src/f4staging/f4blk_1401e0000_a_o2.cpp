@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSGeometry.h"
 
 // @f4 0x1401ea020
 namespace f4m_1401ea020 {
@@ -724,10 +725,6 @@ void FUN_1401eabb0()
 
 // @f4 0x1401eac20
 namespace f4m_1401eac20 {
-class BSGeometry {
-public:
-    uint32_t UpdateShaderProperty();
-};
 
 void FUN_1427bc790(BSGeometry* geometry, uint32_t property, void* a, void* b, uint32_t flags);
 

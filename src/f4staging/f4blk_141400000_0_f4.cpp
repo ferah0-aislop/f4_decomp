@@ -11,6 +11,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141400070
 #pragma push_macro("VSLOT")
@@ -163,19 +165,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -529,19 +519,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -858,19 +836,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

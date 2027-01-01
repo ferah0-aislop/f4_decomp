@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6b1d0
 namespace f4m_140f6b1d0 {
@@ -12,14 +15,6 @@ class BSFixedString;
 class NiAVObject;
 class BGSSoundDescriptorForm;
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;     // 0x08
-};
 
 // src: PC_PDB_2019 (TESObjectWEAP: its own instance data at 0x198)
 class TESObjectWEAP
@@ -449,22 +444,7 @@ namespace f4m_140f6be60 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& ahHandle) : kHandle(ahHandle.kHandle) {}
-
-    Handle kHandle;
-};
 
 // NiRefObject's reference count with the handle index above its low ten bits: the object is deleted when they reach zero.
 class BSHandleRefObject
@@ -540,7 +520,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -562,7 +542,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -572,7 +552,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.iBits = 0;
             arspPointer = 0;
         }
     }

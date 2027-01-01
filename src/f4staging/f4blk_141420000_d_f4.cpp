@@ -13,6 +13,8 @@
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14142d160
 #pragma push_macro("VSLOT")
@@ -229,19 +231,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -374,21 +364,9 @@ public:
     const char* pString;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further bases and members are not needed here)

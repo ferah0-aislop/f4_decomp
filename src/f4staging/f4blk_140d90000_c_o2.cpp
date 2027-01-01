@@ -4,6 +4,9 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140d9c1c0
 namespace f4m_140d9c1c0 {
@@ -687,10 +690,6 @@ public:
 
 class Actor;
 extern unsigned DAT_1438cce04;
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle(unsigned v = DAT_1438cce04) { this->value = v; }
@@ -775,15 +774,8 @@ namespace BGSBodyPartDefs {
 
 using BGSBodyPartDefs::LIMB_ENUM;
 
-class NiNode;
 
-class NiAVObject {
-public:
-    unsigned char unmodeledObjectState[0x28];
-    NiNode* parent;
-};
 
-class NiNode : public NiAVObject {};
 
 class BGSBodyPart {
 public:
@@ -857,7 +849,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
                         location = static_cast<LIMB_ENUM>(limb);
                     }
                 }
-                node = node->parent;
+                node = node->m_pkParent;
             }
         } else if (GetEditorDead()) {
             BGSBodyPartData* bodyParts = GetBodyPartData();
@@ -873,7 +865,7 @@ LIMB_ENUM Actor::GetDamageLocation(NiNode* node) {
                         if (damageNode) {
                             for (NiNode* ancestor = node;
                                  ancestor && ancestor != root && location == BGSBodyPartDefs::kNone;
-                                 ancestor = ancestor->parent) {
+                                 ancestor = ancestor->m_pkParent) {
                                 if (damageNode == ancestor) {
                                     location = limb;
                                 }

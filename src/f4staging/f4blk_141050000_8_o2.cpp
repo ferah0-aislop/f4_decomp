@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141058000
 namespace f4m_141058000 {
@@ -158,13 +159,6 @@ public:
     TESAmmo* ammo;
 };
 
-// src: PC_PDB_2019 0x1402f7b50 and reasoned reference counting
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -173,7 +167,7 @@ public:
     void Release()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

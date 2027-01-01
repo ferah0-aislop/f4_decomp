@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
+#include "NiExtraData.h"
 
 // @f4 0x141b970b0
 namespace f4m_141b970b0 {
@@ -609,19 +612,7 @@ const struct NiRTTI
     const NiRTTI* m_pkBaseRTTI;
 };
 
-// src: F4SE
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-// src: PDB 1.10.155
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;
-};
 
 // src: PDB 1.10.155
 template <unsigned int SIZE>
@@ -641,16 +632,6 @@ public:
     unsigned __int16 sMaxLen;
 };
 
-// src: PDB 1.10.155
-class NiObjectNET : public NiObject
-{
-public:
-    bool AddExtraData(NiExtraData* pkExtra);
-
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
 
 void FUN_1400431d0(char* pcBuffer, size_t uiSize, const char* pcFormat, ...);  // BSsprintf
 bool FUN_14042e700(void* pString, const char* pcText, size_t uiLength);       // BSStringT<char,256,FixedLengthMemoryManagementPol>::Set
@@ -663,8 +644,10 @@ void FUN_141b966c0(NiExtraData* pkExtra, const void* pkName);                 //
 bool FUN_141b97d50(NiObjectNET* pObject, NiExtraData* pkExtra);               // NiObjectNET::InsertExtraData
 void* FUN_141b98000(void* pString, const char* pcText);                       // BSStringT<char,256,FixedLengthMemoryManagementPol>::operator+=
 
+}
 bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 {
+    using namespace f4m_141b978c0;
     if (pkExtra == nullptr)
         return false;
 
@@ -693,7 +676,6 @@ bool NiObjectNET::AddExtraData(NiExtraData* pkExtra)
 
     return FUN_141b97d50(this, pkExtra);
 }
-}   // namespace f4m_141b978c0
 
 // @f4 0x141b97a10
 namespace f4m_141b97a10 {
@@ -967,11 +949,6 @@ namespace f4m_141b97e00 {
 // Walks the chain of objects starting at +0x18 (linked through +0x40) and returns the first one whose RTTI chain
 // contains a_type, or null.
 
-struct NiRTTI
-{
-	const char* name;      // 00
-	const NiRTTI* base;    // 08
-};
 
 class NiObject141b97e00
 {
@@ -1003,7 +980,7 @@ struct Chain141b97e00
 NiObject141b97e00* Chain141b97e00::FUN_141b97e00(const NiRTTI* a_type)
 {
 	for (NiObject141b97e00* object = first; object; object = object->next) {
-		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->base) {
+		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI) {
 			if (rtti == a_type)
 				return object;
 		}

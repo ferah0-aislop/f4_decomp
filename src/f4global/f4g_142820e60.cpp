@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -11,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <new>
+#include "NiUpdateData.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -403,17 +405,6 @@ public:
     uint64_t unk168;
 };
 
-// Stand-in: the update parameters.
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // Stand-in: a colour.
 class NiColor

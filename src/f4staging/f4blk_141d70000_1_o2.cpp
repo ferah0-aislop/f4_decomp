@@ -11,6 +11,8 @@
 #include "BSReadWriteLock.h"
 #include "hkMultiMap.h"
 #include <intrin.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141d71050
 namespace f4m_141d71050 {
@@ -52,12 +54,6 @@ unsigned char FUN_141d71050(unsigned __int64 auiArg0, unsigned char auiArg1, uns
 // @f4 0x141d710a0
 namespace f4m_141d710a0 {
 struct NiRTTI;
-class NiObjectNET : public NiObject {};
-class NiCollisionObject;
-class NiAVObject : public NiObjectNET {
-public:
-    void SetCollisionObject(NiCollisionObject* collision);
-};
 
 class NiIntegerExtraData : public NiExtraData {
 public:
@@ -540,8 +536,6 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
 // @f4 0x141d71b20
 namespace f4m_141d71b20 {
 struct NiRTTI;
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 
 class NiIntegerExtraData : public NiExtraData {
 public:

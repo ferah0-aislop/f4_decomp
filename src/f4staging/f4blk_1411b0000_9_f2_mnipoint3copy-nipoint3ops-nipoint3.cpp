@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -200,15 +201,6 @@ public:
     ActorState State;               // +0x128
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle<21, 5>  (bscore/bspointerhandlemanager.h)
-template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
-    unsigned int iBits;
-};
 
 class HandleManager;
 

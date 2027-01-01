@@ -12,6 +12,11 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiRTTI.h"
+#include "BSPointerHandle.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1400e5000
 namespace f4m_1400e5000 {
@@ -67,17 +72,12 @@ FilenameList *ModelLoader::CopyFilenameList(FilenameList *apList, FilenameList *
 // @f4 0x1400e51e0
 namespace f4m_1400e51e0 {
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { handle = o.handle; }
+    BSPointerHandle(const BSPointerHandle& o) { iBits = o.iBits; }
     bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
 };
 
@@ -237,7 +237,7 @@ public:
     typedef T Object;
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
     {
-        unsigned value = aHandle.handle;
+        unsigned value = aHandle.iBits;
         if (!value) {
             spSmartPointerOut.Set(0);
         } else {
@@ -246,7 +246,7 @@ public:
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
                 (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
-                aHandle.handle = 0;
+                aHandle.iBits = 0;
                 spSmartPointerOut.Set(0);
             }
         }
@@ -294,7 +294,7 @@ void ModelLoader::CancelAllFiles() {
         if (vacated) {
           if (vacated == QueuedReferences.sentinel) {
             unsigned hash;
-            FUN_141b107a0(&hash, slot->key.handle, 0);
+            FUN_141b107a0(&hash, slot->key.iBits, 0);
             Entry *previous = QueuedReferences.entries +
                               (hash & (QueuedReferences.capacity - 1));
             if (previous != slot) {
@@ -410,10 +410,6 @@ void ModelLoader::ClearUnusedModels(bool abMemoryPass)
 
 // @f4 0x1400e5690
 namespace f4m_1400e5690 {
-struct NiRTTI {
-  const char *pcName;
-  const NiRTTI *pkBaseRTTI;
-};
 
 class NiNode;
 class NiAVObject {
@@ -424,7 +420,7 @@ public:
   virtual void *IsFadeNode();
   virtual NiNode *IsNode();
   bool IsKindOf(const NiRTTI *pkRTTI) const {
-    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->pkBaseRTTI)
+    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->m_pkBaseRTTI)
       if (pkType == pkRTTI)
         return true;
     return false;
@@ -939,21 +935,9 @@ class HandleManager;
 class BSTreeNode;
 class BSLeafAnimNode;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -989,32 +973,14 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (NiRTTI: the run-time type record of a scene graph class)
-class NiRTTI
-{
-public:
-    const char* m_pcName;       // 00
-    const NiRTTI* m_pkBaseRTTI; // 08
-};
 
 // The type records of the two tree node classes.
 extern const NiRTTI DAT_146721a48;     // src: reasoned name (BSTreeNode::ms_RTTI)
 extern const NiRTTI DAT_146721a38;     // src: reasoned name (BSLeafAnimNode::ms_RTTI)
 
-// src: RTTI (NiObject; its NiRefObject base is folded in)
-// src: modding-community layout (GetRTTI in virtual slot 2)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: RTTI (NiAVObject; only its NiObject base is needed here)
-class NiAVObject : public NiObject
-{
-};
+
 
 // src: PC_PDB_2019 (BSTreeManager)
 class BSTreeManager
@@ -1171,24 +1137,7 @@ void QueuedTree::DoAttach()
 
 // @f4 0x1400e5eb0
 namespace f4m_1400e5eb0 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class HandleManager;
 class ExtraDataList;
 
@@ -1363,7 +1312,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;

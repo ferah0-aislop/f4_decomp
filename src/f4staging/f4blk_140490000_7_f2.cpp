@@ -5,6 +5,7 @@
 #include <math.h>
 #include <float.h>
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140497320
 namespace f4m_140497320 {
@@ -17,17 +18,11 @@ static inline short GetCellCoord(float afCoord) {
     return short(int(afCoord - fwhole >= 0 ? fwhole : fwhole - 1.0f) >> 12);
 }
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-    bool GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxHeight) const;
 
-    char pad[0x2c8];
-    unsigned char* pMaxHeightData;
-};
-
+}
 // src: PC_PDB_2019 0x140497320
 bool TESWorldSpace::GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxHeight) const {
+    using namespace f4m_140497320;
     short x = GetCellCoord(aPoint.x);
     short y = GetCellCoord(aPoint.y);
     TESObjectCELL* pcell = GetCellFromKey((unsigned(x) << 16) | static_cast<unsigned short>(y));
@@ -46,7 +41,6 @@ bool TESWorldSpace::GetMaxHeightAtPoint(const NiPoint3& aPoint, float& afOutMaxH
     }
     return true;
 }
-}   // namespace f4m_140497320
 
 // @f4 0x140497b20
 namespace f4m_140497b20 {

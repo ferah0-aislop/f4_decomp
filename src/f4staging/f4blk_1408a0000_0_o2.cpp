@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -183,11 +184,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -229,12 +225,6 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int bits;
-};
 
 
 
@@ -386,13 +376,13 @@ bool CombatController::CheckAim(const ActorStance& arStance, const NiPoint3& arL
     const ActorHandle* selectedHandle = &DAT_1438cce04;
     if (!cachedTarget)
         selectedHandle = &handle;
-    const unsigned int handleBits = selectedHandle->bits;
+    const unsigned int handleBits = selectedHandle->iBits;
 
     // Q14: Keep the cached pointer, handle, and owned reference as separate values.
     CombatHandlePtrProxy<Actor> sptarget;
     sptarget.cachedObject = cachedTarget;
     sptarget.smartPointer.m_pObject = nullptr;
-    sptarget.targetHandle.bits = handleBits;
+    sptarget.targetHandle.iBits = handleBits;
 
     Actor* ownedTarget = nullptr;
     Actor* target = sptarget.Resolve(handleBits, ownedTarget);

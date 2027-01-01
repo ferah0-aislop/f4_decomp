@@ -4,17 +4,10 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiRTTI.h"
 
 // @f4 0x141c800f0
 namespace f4m_141c800f0 {
-// Gamebryo's run-time type information: a name and the base class's entry.
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject {
 public:

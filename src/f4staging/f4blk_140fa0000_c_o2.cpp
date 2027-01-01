@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140fac070
 namespace f4m_140fac070 {
@@ -523,13 +524,6 @@ bool FUN_140fac610_Owner::FUN_140fac610() const
 namespace f4m_140fac640 {
 class BGSSaveFormBuffer;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

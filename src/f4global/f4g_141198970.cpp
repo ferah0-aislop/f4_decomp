@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "BSPointerHandle.h"
 extern "C" float __cdecl fmodf(float, float) throw();
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -43,7 +44,6 @@ template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
 // shared/tesforms/world/tesobjectrefr.h:367  (size 0x110)
 class DoorTeleportData;
-template<class T0, class T1> class BSPointerHandle;
 template<int V0, int V1> class BSUntypedPointerHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 {
@@ -84,10 +84,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-};
 #include "BSReadWriteLock.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
@@ -108,7 +104,6 @@ class EffectItem;
 class MagicItem;
 class TESBoundObject;
 class TESObjectREFR;
-template<class T0, class T1> class BSPointerHandle;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -179,7 +174,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-template<class T0, class T1> class BSPointerHandle;
 template<class T0> class BSTEventSink;
 template<class T0> class BSTEventSource;
 template<class T0, int V1> class BSTSmallArray;

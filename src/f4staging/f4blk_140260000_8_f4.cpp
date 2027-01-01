@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140268430
 namespace f4m_140268430 {
@@ -327,11 +328,6 @@ public:
     float force;
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;
-};
 
 template <class T>
 class BGSObjectInstanceT {
@@ -340,7 +336,7 @@ public:
     TBO_InstanceData* instanceData;
     ~BGSObjectInstanceT() throw() {
         TBO_InstanceData* p = instanceData;
-        if (p && !_InterlockedDecrement(&p->refCount))
+        if (p && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)))
             delete p;
     }
 };

@@ -7,8 +7,8 @@
 #include <intrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 class TESForm;
-class TBO_InstanceData;
 class TESRace;
 class ExtraDataList;
 class BGSTextureSet;
@@ -100,10 +100,6 @@ static inline ActorHandle CreateHandle(Actor *actor) {
         return ActorHandle(DAT_1438cce04);
     return FUN_1400229c0(actor);
 }
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
 public:
     TESForm *pObject;

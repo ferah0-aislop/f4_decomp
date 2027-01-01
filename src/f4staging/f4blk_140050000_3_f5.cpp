@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <float.h>
+#include "NiRTTI.h"
 
 // @f4 0x1400532a0
 namespace f4m_1400532a0 {
@@ -29,10 +30,6 @@ public:
   }
 };
 
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *parent;
-};
 extern NiRTTI DAT_146721908, DAT_1467218f8;
 
 class NiObject {
@@ -45,7 +42,7 @@ public:
   virtual void *IsSwitchNode();
   virtual void *IsFadeNode();
   bool IsKindOf(const NiRTTI *type) const {
-    for (const NiRTTI *it = GetRTTI(); it; it = it->parent)
+    for (const NiRTTI *it = GetRTTI(); it; it = it->m_pkBaseRTTI)
       if (it == type)
         return true;
     return false;

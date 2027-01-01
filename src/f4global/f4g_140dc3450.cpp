@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
+#include "IKeywordFormBase.h"
 
 // src: PC_PDB_2019 0x140dc3450 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -153,12 +154,6 @@ public:
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual destructor)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor and its accessors)
 class ActorValueOwner

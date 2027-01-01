@@ -7,6 +7,7 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400a4090
 namespace f4m_1400a4090 {
@@ -329,11 +330,6 @@ void FUN_1400a4940(BSTArrayHeapAllocator* allocator, uint32_t start, uint32_t co
 // @f4 0x1400a4970
 namespace f4m_1400a4970 {
 class Actor;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle>
 class BSPointerHandle {
 public:

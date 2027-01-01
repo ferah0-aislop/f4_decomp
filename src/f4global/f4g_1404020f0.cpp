@@ -12,6 +12,9 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -41,24 +44,7 @@ public:
     bool bPredestroyed;   // 0x10b
 };
 
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only).
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -75,12 +61,6 @@ public:
     virtual ~TESMagicTargetForm();
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;   // 0x8
-    unsigned char ucType;   // 0x10
-};
 
 
 class ExtraDataList {

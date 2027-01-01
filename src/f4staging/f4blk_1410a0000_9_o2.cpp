@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -570,16 +571,6 @@ namespace CombatMathUtilities
     class Shape;
 }
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: the handle bits; copied member-wise)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 
 class Actor;
@@ -755,16 +746,6 @@ namespace CombatMathUtilities
     class Shape;
 }
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: the handle bits; copied member-wise)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 
 class Actor;

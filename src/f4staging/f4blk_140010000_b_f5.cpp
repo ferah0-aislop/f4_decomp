@@ -8,19 +8,13 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14001bab0
 namespace f4m_14001bab0 {
 class HandleManager;
 class RangeFollowerInfo;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -140,7 +134,7 @@ struct BSTScatterTableKernel
     bool Remove(const key_type& arKey)
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, arKey.m_handle.m_handle, 0);
+        BSCRC32::GenerateCRC(uiHash, arKey.m_handle.iBits, 0);
         AlwaysMatchFunctor functor;
         return ConditionalRemoveAt(pEntries, uiHash, arKey, functor);
     }

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1401af000
 namespace f4m_1401af000 {
@@ -128,20 +129,7 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor);
 };
 
-class TESBoundObject;
-class EnchantmentItem;
 
-// src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
-class BGSInventoryItem
-{
-public:
-    struct Stack;
-
-    void Enchant(EnchantmentItem* apEnchantment);
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // The lambda in BGSInventoryList.cpp that enchants the item of an object: what it captures, in order.
 class lambda_6314cda78f44928430d272592bfe71a1
@@ -1071,12 +1059,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
+
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -1221,19 +1204,8 @@ uint32_t ElementArray::FUN_1401af9c0(Visitor* visitor)
 
 // @f4 0x1401afa20
 namespace f4m_1401afa20 {
-class BGSLoadFormBuffer;
-class TESBoundObject;
 class InventoryStack;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;
@@ -1251,13 +1223,6 @@ struct InventoryReadLock {
     }
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* object;
-    InventoryStack* stack;
-
-    void FinishLoadGame(BGSLoadFormBuffer* buffer);
-};
 
 struct InventoryArray : BSTArrayHeapAllocator, BSTArrayBase {
     struct Iterator {

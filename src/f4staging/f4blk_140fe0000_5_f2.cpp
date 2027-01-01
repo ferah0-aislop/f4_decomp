@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fe0000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -9,6 +10,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fe5930
 #pragma push_macro("GetActorValues")
@@ -23,18 +25,13 @@ namespace f4m_140fe5930 {
 #define RandomFloat0To1 FUN_141b12ec0
 #define HandleEntryPoint FUN_140560d00
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  long refs;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refs))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
   BGSObjectInstance &operator=(const BGSObjectInstance &) throw();
@@ -114,13 +111,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 

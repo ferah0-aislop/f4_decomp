@@ -8,6 +8,9 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141c55020
 namespace f4m_141c55020 {
@@ -439,36 +442,8 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock {
-public:
-    // src: BSReadWriteLock::LockForRead
-    void FUN_141b10930();
-    // src: BSReadWriteLock::UnlockRead
-    void FUN_141b10bf0();
 
-    uint32_t uiWriterThread;
-    int32_t uiLock;
-};
 
-// Holds a read-write lock for reading while in scope.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->FUN_141b10bf0();
-    }
-    BSReadWriteLock* pLock;
-};
-
-// Run-time type info: a class name and its base class's info.
-class NiRTTI {
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // NiObjectNET::ms_RTTI
 extern const NiRTTI DAT_145c08ea8;

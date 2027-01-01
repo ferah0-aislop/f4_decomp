@@ -12,6 +12,9 @@
 #include "TESForm.h"
 #include "ActorValueInfo.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c3ca20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -315,12 +318,6 @@ public:
 class TESObjectWEAP;
 class TESAmmo;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long lRefCount;     // 08
-};
 
 template <class T>
 class BGSObjectInstanceT
@@ -329,7 +326,7 @@ public:
     ~BGSObjectInstanceT()
     {
         TBO_InstanceData* p = pInstanceData;
-        if (p && !_InterlockedDecrement(&p->lRefCount))
+        if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
             delete p;
     }
 
@@ -372,28 +369,7 @@ namespace PipboyInventoryUtils
     void FillDamageTypeInfo(const BGSInventoryItem& arItem, const BGSInventoryItem::Stack* apStack, BSScrapArray<BSTTuple<unsigned int, float> >& arInfo);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // The visitor ForEach wraps the caller's functor in.
 template <class F>
@@ -925,28 +901,7 @@ public:
 };
 extern TESDataHandler* DAT_1458cf080;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BGSInventoryList
 {

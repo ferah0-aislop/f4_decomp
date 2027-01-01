@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dff330
 namespace f4m_140dff330 {
@@ -163,19 +165,13 @@ class TESPackage;
 class BGSAction;
 class ActorValueInfo;
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 public:
     BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-    BSPointerHandle& operator=(uint32_t auiHandle) { this->uiHandle = auiHandle; return *this; }
+    BSPointerHandle& operator=(uint32_t auiHandle) { this->iBits = auiHandle; return *this; }
 };
 
 template <class T>
@@ -746,20 +742,13 @@ public:
     virtual ~TESForm();
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 };

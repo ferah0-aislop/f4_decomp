@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d6ddb0
 namespace f4m_140d6ddb0 {
@@ -19,27 +21,13 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
 
-    Handle kHandle;
-};
 
 template <class T, class Handle>
 inline bool operator==(const BSPointerHandle<T, Handle>& arLhs, const BSPointerHandle<T, Handle>& arRhs)
 {
-    return arLhs.kHandle.uiBits == arRhs.kHandle.uiBits;
+    return arLhs.iBits == arRhs.iBits;
 }
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)

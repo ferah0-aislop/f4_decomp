@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1411f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -1033,13 +1034,6 @@ class CombatPath;
 extern void FUN_141b10fc0(BSTArrayBase *self) throw();
 extern void FUN_141b11250(BSTArrayHeapAllocator *self) throw();
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 

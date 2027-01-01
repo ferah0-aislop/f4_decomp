@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141401220
 namespace f4m_141401220 {
@@ -391,15 +393,7 @@ public:
     bool UseStreamBuffer;
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -12,18 +13,15 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1407d1080
 namespace f4m_1407d1080 {
-class NiAVObject;
-class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 
-struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 
 
@@ -35,28 +33,9 @@ struct NiTFlags
     T flags;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<uint64_t, NiAVObject> m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -328,14 +307,6 @@ public:
     T* m_pObject;
 };
 
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiUnk18(0) {}
-    float fTime;
-    void* pCamera;
-    uint64_t uiFlags;
-    uint32_t uiUnk18;
-};
 
 class NiAVObject : public NiRefObject
 {

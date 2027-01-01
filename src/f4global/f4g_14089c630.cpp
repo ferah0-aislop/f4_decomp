@@ -3,6 +3,7 @@
 #define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,6 +23,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 class BSFixedString;
 
@@ -110,15 +112,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 };
 
 
-// src: PDB 1.10.155 (class template BSUntypedPointerHandle, its member iBits)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (class template BSPointerHandle, the constructor from the base handle)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

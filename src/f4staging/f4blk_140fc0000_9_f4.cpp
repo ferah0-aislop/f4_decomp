@@ -15,6 +15,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -55,12 +57,6 @@ struct NiTransform
     float scale;          // +3C
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle; // name is a guess
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -114,11 +110,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -285,7 +276,7 @@ void Projectile::Manager::Add(Projectile* apProjectile)
 
     BSPointerHandle<Projectile> created = ProjectileHandleInterface::CreateHandle(apProjectile);
     BSPointerHandle<Projectile> handle(created);
-    if (handle.iHandle == DAT_1438cce04)
+    if (handle.iBits == DAT_1438cce04)
         return;
 
     BSAutoLock<BSSpinLock> lock(ProjectileLock);

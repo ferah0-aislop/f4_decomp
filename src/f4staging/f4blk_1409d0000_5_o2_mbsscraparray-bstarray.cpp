@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409d5820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -75,17 +76,12 @@ struct ContainerObject {
   int count;
   TESBoundObject *object;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() {
     TBO_InstanceData *data = instanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
   TESForm *object;

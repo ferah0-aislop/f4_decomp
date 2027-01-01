@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1409b5490
 namespace f4m_1409b5490 {
@@ -245,14 +246,10 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
+  explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
   BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
 
 };
@@ -279,7 +276,7 @@ public:
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) throw() {
-    unsigned bits = handle.value;
+    unsigned bits = handle.iBits;
     if (bits) {
       unsigned index = bits & 0x1fffff;
       unsigned age = bits & 0x3e00000;
@@ -287,7 +284,7 @@ public:
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -342,13 +339,13 @@ CombatSuppressiveFireBehavior *CombatTacticalUtilities::RequestSuppressiveFireBe
   CombatSuppressiveFireBehavior *pSuppressor = FindSuppressor(arRequest);
   if (pSuppressor) {
     pSuppressor->uiFlags |= 8;
-    if (pSuppressor->hTarget.value != pSuppressor->hLastTarget.value && !pSuppressor->TestFlag(1) &&
+    if (pSuppressor->hTarget.iBits != pSuppressor->hLastTarget.iBits && !pSuppressor->TestFlag(1) &&
         !arRequest.pActor->TestFlag(14)) {
       bool bStarted;
       {
         const int eType = pSuppressor->eDialogueType;
         const int edialogueTopicArray[5] = {0x2a, 0x2a, 0x2a, 0x29, 0x2a};
-        ActorHandle hTarget(pSuppressor->hTarget.value);
+        ActorHandle hTarget(pSuppressor->hTarget.iBits);
         ActorRef sptarget(hTarget);
         bStarted = DAT_145a5c978->StartDialogue(arRequest.pActor, sptarget.actor, 3,
                                                 edialogueTopicArray[eType], false, -1.0f);

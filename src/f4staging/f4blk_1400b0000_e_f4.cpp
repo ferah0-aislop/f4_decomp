@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400be100
 namespace f4m_1400be100 {
@@ -308,16 +310,7 @@ struct Unknown1400beef0ContextScope {
     uint32_t saved;
 };
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The base of every form.  src: PC_PDB_2019 TESForm
 class TESForm {

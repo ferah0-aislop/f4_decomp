@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "BSHandleRefObject.h"
@@ -51,12 +52,6 @@ static __forceinline bool IsValid(const NiPoint3 &arPoint) {
            !_isnan(arPoint.z);
 }
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

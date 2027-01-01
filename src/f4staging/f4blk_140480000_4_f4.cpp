@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140484af0
 namespace f4m_140484af0 {
@@ -45,19 +47,7 @@ public:
     T* m_pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle Untyped;
-};
 
 class HandleManager;
 
@@ -156,13 +146,6 @@ void TESFurniture::FUN_140484af0(MarkerTakenByOtherFunctor& arFunc) throw()
 namespace f4m_140484c20 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -332,21 +315,9 @@ class HandleManager;
 class TESObjectCELL;
 class Actor;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 class BGSKeyword;
@@ -570,21 +541,9 @@ class HandleManager;
 class TESObjectCELL;
 class Actor;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include <atomic>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405ee010
 namespace f4m_1405ee010 {
@@ -828,19 +830,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<IndexBits, AgeBits>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-// src: PC_PDB_2019 (BSPointerHandle<T, Handle>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template class BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>, BSTArrayHeapAllocator>;
 }   // namespace f4m_1405eeb20

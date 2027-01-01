@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,6 +13,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e690c0
 namespace f4m_140e690c0 {
@@ -56,19 +58,13 @@ public:
 };
 
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned uiHandle;
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : uiHandle(h.uiHandle) {}
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
 public:
     Handle hHandle;
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle &h) : hHandle(h.hHandle) {}
     BSPointerHandle &operator=(const BSPointerHandle &h) {
-        hHandle.uiHandle = h.hHandle.uiHandle;
+        hHandle.iBits = h.hHandle.iBits;
         return *this;
     }
 };

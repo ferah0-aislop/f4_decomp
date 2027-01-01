@@ -4,18 +4,13 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ea72f0
 namespace f4m_140ea72f0 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -93,7 +88,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;

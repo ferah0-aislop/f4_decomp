@@ -14,6 +14,7 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
+#include "BSAutoReadLock.h"
 
 class BGSKeyword;
 class TESContainer;
@@ -87,12 +88,6 @@ public:
     SimpleIter end() const { return SimpleIter(!count ? 0 : items + count); }
 };
 
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { if (pLock) pLock->LockForRead(); }
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSTArrayIteratorBase {
 public:

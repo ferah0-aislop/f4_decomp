@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141ba0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -7,6 +8,11 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint4.h"
+#include "NiTransform.h"
 
 // @f4 0x141ba4010
 namespace f4m_141ba4010 {
@@ -209,70 +215,21 @@ void NiAVObject::UpdateWorldData(NiUpdateData* data) {
 
 // @f4 0x141ba4470
 namespace f4m_141ba4470 {
-// A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
-// register and the other three through SSE registers, which is how this forwarding compiles.
-class __declspec(align(16)) NiPoint4
-{
-public:
-    NiPoint4& operator=(const NiPoint4& src)
-    {
-        Set(src.x, src.y, src.z, src.w);
-        return *this;
-    }
-
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
-
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    void CopyTransforms(const NiAVObject* pkSrc);
 
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
+
+}
 // src: PC_PDB_2019 0x141ba4470
 void NiAVObject::CopyTransforms(const NiAVObject* pkSrc)
 {
     m_kLocal = pkSrc->m_kLocal;
     m_kWorld = pkSrc->m_kWorld;
 }
-}   // namespace f4m_141ba4470
 
 // @f4 0x141ba45d0
 namespace f4m_141ba45d0 {
-struct NiUpdateData {
-    char reserved[0x10];
-    unsigned int flags;
-};
 class NiAVObject {
 public:
     virtual void UnusedSlot0();
@@ -341,7 +298,7 @@ void NiAVObject::FUN_141ba45d0(NiUpdateData& data)
         UpdateChildren(data);
         FinishUpdate();
         if (!GetBit30())
-            data.flags |= 0x80000;
+            data.Flags |= 0x80000;
     }
 }
 }   // namespace f4m_141ba45d0
@@ -1084,20 +1041,16 @@ int FUN_141ba4a80(Obj* self) { return self->m_value; }
 
 // @f4 0x141ba4a90
 namespace f4m_141ba4a90 {
-struct NiRTTI;
 extern const NiRTTI DAT_145c08f38;
 
-class NiAVObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
+}
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiAVObject::GetRTTI() const
 {
+    using namespace f4m_141ba4a90;
     return &DAT_145c08f38;
 }
-}   // namespace f4m_141ba4a90
 
 // @f4 0x141ba4aa0
 namespace f4m_141ba4aa0 {

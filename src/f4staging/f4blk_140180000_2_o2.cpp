@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
 
 // @f4 0x140182510
 namespace f4m_140182510 {
@@ -634,14 +635,8 @@ bool FindDecal(BGSDecalManagerD* self, NiPointerD& arTempEffect, unsigned int ui
 
 // @f4 0x140182a40
 namespace f4m_140182a40 {
-class NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 
 class TESObjectCELL;

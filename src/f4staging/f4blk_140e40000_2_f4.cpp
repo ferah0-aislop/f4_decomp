@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140e42180
 namespace f4m_140e42180 {
@@ -86,21 +88,8 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    unsigned char ucUnknown00[0x28];
-};
 
-class BGSLoadFormData
-{
-public:
-    Actor* GetActor();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 class PlayerCharacter : public Actor
 {
@@ -131,7 +120,6 @@ struct MiddleHighProcessData;
 struct HighProcessData;
 class CachedValues;
 struct ObjectstoAcquire;
-class TESBoundObject;
 
 class AIProcess
 {

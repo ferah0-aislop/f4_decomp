@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "ActorValueInfo.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -268,18 +269,12 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    explicit BSPointerHandle(unsigned int auiHandle) { kHandle.iHandle = auiHandle; }
+    explicit BSPointerHandle(unsigned int auiHandle) { kHandle.iBits = auiHandle; }
     BSPointerHandle(const BSPointerHandle& arRHS) : kHandle(arRHS.kHandle) {}
 
     Handle kHandle;
@@ -364,7 +359,7 @@ namespace GameScript
                 DelayFunctor(auiStackID),
                 spVM(apVM),
                 hRef(ahRef),
-                hTarget(ahTarget.iHandle),
+                hTarget(ahTarget.iBits),
                 uiFormID(auiFormID),
                 uiCount(auiCount),
                 usUniqueID(0),
@@ -440,7 +435,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& a_lock) { a_lock.UnlockRead(); }
 };
 
-class TBO_InstanceData {};
 class BSExtraData {};
 
 class BaseExtraList {
@@ -1071,14 +1065,6 @@ public:
     unsigned char cFormType;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

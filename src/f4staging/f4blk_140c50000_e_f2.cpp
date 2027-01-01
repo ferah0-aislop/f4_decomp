@@ -7,6 +7,8 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c5e600
 namespace f4m_140c5e600 {
@@ -29,15 +31,7 @@ private:
 };
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class TESObjectREFR;
 class BGSKeyword;

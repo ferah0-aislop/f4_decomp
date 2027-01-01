@@ -93,10 +93,6 @@ public:
 class ActiveEffect;
 class TESObjectREFR;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}

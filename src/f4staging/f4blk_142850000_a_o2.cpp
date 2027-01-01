@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSGeometry.h"
 
 // @f4 0x14285a090
 namespace f4m_14285a090 {
@@ -607,7 +608,6 @@ class BSPortal;
 class NiNode;
 class BSPortalGraph;
 class BSCullingProcess;
-class BSGeometry : public NiRefObject {};
 class NiCamera : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 class BSLensFlareRenderData;
@@ -764,7 +764,6 @@ class BSMultiBoundNode;
 class BSPortal;
 class NiNode;
 class BSPortalGraph;
-class BSGeometry : public NiRefObject {};
 class NiCamera : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 class BSLensFlareRenderData;

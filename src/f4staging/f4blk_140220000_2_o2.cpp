@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "ExtraDataList.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140222060
 namespace f4m_140222060 {
@@ -471,18 +472,7 @@ uint32_t ElementArray::FUN_140222590(Visitor* visitor)
 namespace f4m_140222660 {
 // src: PC_PDB_2019 0x140222660
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
-struct BSAutoReadLock {
-    BSReadWriteLock* pLock;
-    BSAutoReadLock(BSReadWriteLock* l) : pLock(l) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-};
 
 
 

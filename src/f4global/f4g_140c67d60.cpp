@@ -31,6 +31,7 @@
 #include "TESObjectCELL.h"
 #include "NiNode.h"
 #include "TESWorldSpace.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -46,11 +47,6 @@ inline void operator delete(void* apPtr)
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class MagicTarget;
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // NiPoint3A is in the kit; the transform's player adjust point is named in the PDB.
 extern NiPoint3A DAT_145c08e30;  // NiTransform::PlayerAdjust (src: PDB 1.10.155)

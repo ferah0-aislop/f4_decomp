@@ -2,6 +2,8 @@
 #include "TESForm.h"
 #include <float.h>
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 struct PathingRefCounted {
   virtual ~PathingRefCounted() throw();
@@ -119,15 +121,6 @@ public:
 extern Pathing *DAT_1458cd038;
 
 #include "NiRefObject.h"
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned v = 0) { value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -222,14 +215,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Assign(0);
       }
     } else

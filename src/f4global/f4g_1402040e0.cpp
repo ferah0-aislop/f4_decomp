@@ -5,6 +5,9 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSKeyword.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -19,15 +22,6 @@ public:
       MemoryManager::Instance().Deallocate(this, false);
     }
   }
-};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Storage {
-public:
-  BSPointerHandle() {}
 };
 class TESBoundObject : public TESForm {};
 class BGSAcousticSpace : public TESBoundObject {};
@@ -53,10 +47,6 @@ class NiAVObject;
 class TESModel;
 class TESRace;
 class NiTransform;
-class BGSInventoryItem {
-public:
-  struct Stack;
-};
 enum class BIPED_OBJECT : int;
 enum class RESET_3D_FLAGS : unsigned int;
 enum class ITEM_REMOVE_REASON : int;
@@ -229,7 +219,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T> &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;

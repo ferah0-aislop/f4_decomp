@@ -10,6 +10,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1414097a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -140,22 +142,7 @@ struct OBJ_REFR
     TESForm* pObjectReference;   // 20
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : kHandle(arOther.kHandle) {}
-
-    Handle kHandle;
-};
 
 class TESObjectREFR;
 extern unsigned int DAT_1438cce04;   // the null handle value
@@ -365,7 +352,7 @@ namespace GameScript
                 else
                 {
                     hDestination = arg1.pRef->spExtraList->GetContainerReferenceHandle();
-                    if (hDestination.kHandle.iHandle == DAT_1438cce04)
+                    if (hDestination.iBits == DAT_1438cce04)
                         hDestination = arg1.pRef->GetHandle();
                 }
                 unsigned short usUniqueID = 0;

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400bf0a0
 namespace f4m_1400bf0a0 {
@@ -255,23 +257,7 @@ public:
   TESPackage *ComputePackage(Actor *apActor, BGSListForm *apFormList) throw();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
 
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock *apLock) throw() : pLock(apLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() throw() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 struct BGSRefAliasInstanceData {
   TESQuest *pQuest;
@@ -363,22 +349,6 @@ class TESQuest;
 class TESNPC;
 class TESPackage;
 
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() throw() {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock *pLock;
-};
 class TESNPC {
 public:
     TESPackage *ComputePackage(Actor *apActor, BGSListForm *apFormList) throw();

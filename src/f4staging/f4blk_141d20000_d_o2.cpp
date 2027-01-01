@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "NiRTTI.h"
 
 // @f4 0x141d2d280
 namespace f4m_141d2d280 {
@@ -74,13 +75,6 @@ void ParticleVertex_141d2d310::FUN_141d2d310(const DirectX::XMVECTOR& kPos, unsi
 
 // @f4 0x141d2d3b0
 namespace f4m_141d2d3b0 {
-// src: Gamebryo (NiRTTI: class name and parent class)
-class NiRTTI
-{
-public:
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 class NiNode;
 class NiParticleSystem;

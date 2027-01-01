@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSObjectInstance.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410cfd20
 namespace f4m_1410cfd20 {
@@ -51,14 +53,7 @@ void FUN_1410cfd20(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1410cfd70
 namespace f4m_1410cfd70 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
-class BGSSaveGameBuffer;
 
 
 

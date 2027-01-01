@@ -2,6 +2,7 @@
 // src: PDB 1.10.155 (class, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -24,6 +25,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormData.h"
 #include "BGSLoadFormBuffer.h"
+#include "NiUpdateData.h"
 
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
@@ -81,20 +83,6 @@ class BSAnimNoteListener;
 // src: PDB 1.10.155 (class, the member, the constructors, the destructor; parameter names are ours where the PDB gives none)
 
 
-// src: PDB 1.10.155 (class, the members, the constructor)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags) : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;                // 00
-    unsigned char unknown004[0x4];
-    NiCamera* pCamera;          // 08
-    unsigned int Flags;         // 10
-    unsigned int RenderObjects; // 14
-    unsigned int FadeNodeDepth; // 18
-    unsigned char unknown01c[0x4];
-};
 
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 2 to 39 in descending overload order, static member, the size, 0x10)

@@ -8,6 +8,9 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
 
 // @f4 0x140f8e0f0
 namespace f4m_140f8e0f0 {
@@ -306,15 +309,6 @@ namespace f4m_140f8e8c0 {
 // that has a controller of the RTTI DAT_145c0a948 kind, it walks that node's subtree with a second visitor (the
 // GraphVisitor of the shared symbol map). Always continues.
 
-// src: PC_PDB_2019 (NiRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;          // +00
-    const NiRTTI* m_pkBaseRTTI;    // +08
-};
 
 extern const NiRTTI DAT_145fff100;   // node RTTI
 extern const NiRTTI DAT_145c0a948;   // controller RTTI
@@ -385,20 +379,10 @@ BSVisitControl NodeControllerVisitor::operator()(NiAVObject* apObject) const
 
 // @f4 0x140f8e930
 namespace f4m_140f8e930 {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern const NiRTTI DAT_145fff100;
 extern BSFixedString DAT_145c0a948;
 
-class NiObject {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 void* FUN_141b97e00(NiObject* object, const BSFixedString& name);
 struct UpdateFlags {
@@ -411,7 +395,7 @@ __forceinline bool IsKindOf(const NiRTTI* rtti, const NiRTTI* target) {
         if (rtti == target) {
             return true;
         }
-        rtti = rtti->baseRTTI;
+        rtti = rtti->m_pkBaseRTTI;
     }
     return false;
 }
@@ -578,12 +562,6 @@ public:
     virtual void vf38(uint8_t* flag);
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

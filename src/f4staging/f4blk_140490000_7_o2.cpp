@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1404972a0
 namespace f4m_1404972a0 {
@@ -183,7 +184,6 @@ public:
     bool IsInsideRegion(const TESRegionPoint* apPoint) const;
 };
 
-class TESWorldSpace;
 
 class TESRegion
 {
@@ -214,18 +214,13 @@ public:
 // TESDataHandler::pinstanceS
 extern TESDataHandler* DAT_1458cf080;
 
-class TESWorldSpace
-{
-public:
-    bool IsPointInBorderRegion(const NiPoint3& arPoint);
 
-    char pad000[0x88];
-    uint8_t cFlags;
-};
-
+}
 // src: PC_PDB_2019 0x140497fe0
 bool TESWorldSpace::IsPointInBorderRegion(const NiPoint3& arPoint)
 {
+    using namespace f4m_140497fe0;
+    using f4m_140497fe0::TESRegion;
     if ((cFlags & 4) == 0)
         return true;
 
@@ -251,4 +246,3 @@ bool TESWorldSpace::IsPointInBorderRegion(const NiPoint3& arPoint)
     }
     return bInside;
 }
-}   // namespace f4m_140497fe0

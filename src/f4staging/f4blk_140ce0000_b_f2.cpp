@@ -1,15 +1,16 @@
 // src/f4staging/f4blk_140ce0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140ceb4a0
 namespace f4m_140ceb4a0 {
 class Actor;
-class BGSLoadFormBuffer;
-class NiAVObject;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
@@ -368,13 +369,6 @@ struct NEW_REFR_DATA {
   bool bInitiallyDisabled;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 
@@ -404,17 +398,6 @@ public:
 extern BGSSaveLoadGame *DAT_145a73360;
 extern void FUN_140ce0290(BGSSaveLoadGame *self, Actor *apActor);
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned auiSize, unsigned auiElementSize);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-public:
-  char data[0x38];
-  TESForm *pForm;
-  char more[0x48 - 0x40];
-  unsigned short usLoadFlags;
-};
 
 extern bool GetLocationCellOrWorld(TESForm *apLocation, TESObjectCELL *&arpCell,
                                    TESWorldSpace *&arpWorld);
@@ -528,7 +511,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
             SaveGameWarning(DAT_142d37910, pRef->GetFormEditorID(),
                             pRef->GetFormID(), pworld->GetFormEditorID(),
                             pworld->GetFormID());
-            apLoadGameBuffer->usLoadFlags |= 0x10;
+            apLoadGameBuffer->usFlags |= 0x10;
           }
         } else {
           SaveGameWarning(DAT_142d37978, refData.uiLocationID,

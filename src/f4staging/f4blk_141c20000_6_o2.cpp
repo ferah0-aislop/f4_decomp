@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c26010
 namespace f4m_141c26010 {
@@ -403,15 +405,6 @@ bool FUN_141c26510(const NiTransformController*)
 
 // @f4 0x141c26650
 namespace f4m_141c26650 {
-// src: PC_PDB_2019 (NiRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 // NiTransformInterpolator::ms_RTTI
 extern const NiRTTI DAT_145c0a8c8;
@@ -615,24 +608,10 @@ namespace f4m_141c26810 {
 // derives from it, found by walking the object's NiRTTI chain up to the root.
 // Skyrim SE counterpart: NiTransformController::IsValidTransformTarget (skyrim_decomp, CC0)
 
-// Gamebryo's runtime type record (layout after CommonLibF4 NiRTTI.h).
-class NiRTTI
-{
-public:
-    const char* name;
-    NiRTTI* baseRTTI;
-};
 
 // NiAVObject's NiRTTI (src: CommonLibF4 Ni_RTTI::NiAVObject, id 317000)
 extern NiRTTI DAT_145c08f38;
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void DeleteThis();               // src: CommonLibF4 NiRefObject.h, slot 01
-    virtual const NiRTTI* GetRTTI() const;   // src: CommonLibF4 NiObject.h, slot 02
-};
 
 // src: RTTI (NiTransformController); a private stand-in until include/ has the type.
 class NiTransformController
@@ -645,7 +624,7 @@ bool NiTransformController::FUN_141c26810(const NiObjectNET* target) const
 {
     if (target)
     {
-        for (const NiRTTI* rtti = target->GetRTTI(); rtti; rtti = rtti->baseRTTI)
+        for (const NiRTTI* rtti = target->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI)
         {
             if (rtti == &DAT_145c08f38)
                 return true;

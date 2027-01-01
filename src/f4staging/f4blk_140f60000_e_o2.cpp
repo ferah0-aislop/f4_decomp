@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6e060
 namespace f4m_140f6e060 {
@@ -374,13 +375,6 @@ public:
     unsigned int uiIndex;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // A reference-counted pointer: the object is deleted when its count drops to zero.
 template <class T>
@@ -394,7 +388,7 @@ public:
 
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 
@@ -607,19 +601,13 @@ public:
     void* pData;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() throw();
-    long uiRefCount;   // 0x8
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
 {
     static void Release(T* apPtr) throw()
     {
-        if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0)
             delete apPtr;
     }
 };

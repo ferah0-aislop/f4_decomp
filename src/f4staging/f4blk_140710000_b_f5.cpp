@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14071bb70
 namespace f4m_14071bb70 {
@@ -189,21 +191,9 @@ class DoorTeleportData;
 class BGSLocation;
 class Actor;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)

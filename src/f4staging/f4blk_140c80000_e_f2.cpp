@@ -18,10 +18,6 @@ public:
     bool Stackable;
   } RepeatData;
 };
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class TESObjectREFR : public TESForm {
@@ -134,9 +130,9 @@ void RegisterRepeaterRef(TESObjectREFR &arMarkerRef) {
   RefHandle markerHndl = arMarkerRef.GetHandle();
   RepeaterPtr spdata;
   unsigned hash;
-  BSCRC32::GenerateCRC(hash, markerHndl.value, 0);
+  BSCRC32::GenerateCRC(hash, markerHndl.iBits, 0);
   RepeaterData *data;
-  if (DAT_1437881c8.GetAt(hash, markerHndl.value, data)) {
+  if (DAT_1437881c8.GetAt(hash, markerHndl.iBits, data)) {
     RepeaterData *value = data;
     if (value) {
       _InterlockedIncrement(&value->refCount);
@@ -148,7 +144,7 @@ void RegisterRepeaterRef(TESObjectREFR &arMarkerRef) {
       BSRandom::Float(sound->RepeatData.MinDelay, sound->RepeatData.MaxDelay);
   FUN_140c99010(&spdata, new RepeaterData(sound, delay));
   unsigned insertHash;
-  BSCRC32::GenerateCRC(insertHash, markerHndl.value, 0);
+  BSCRC32::GenerateCRC(insertHash, markerHndl.iBits, 0);
   const unsigned hashValue = insertHash;
   struct NoOpPreviousValueFunctor {
   } handler;

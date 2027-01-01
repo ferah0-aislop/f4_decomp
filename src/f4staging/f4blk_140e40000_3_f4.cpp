@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e43b10
 namespace f4m_140e43b10 {
@@ -14,19 +16,7 @@ class TESTopic;
 class TESIdleForm;
 class BGSDialogueBranch;
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-};
 
 
 // src: PC_PDB_2019

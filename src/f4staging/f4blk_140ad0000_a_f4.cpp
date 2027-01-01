@@ -9,20 +9,12 @@
 #include <new>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140adac60
 namespace f4m_140adac60 {
-template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandleValue;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle
-{
-public:
-    H m_Handle;
-};
 
 
 class HandleManager;

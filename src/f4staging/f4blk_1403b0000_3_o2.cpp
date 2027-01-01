@@ -8,6 +8,7 @@
 #include "BGSLocation.h"
 #include "TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1403b30f0
 namespace f4m_1403b30f0 {
@@ -435,11 +436,6 @@ BGSEncounterZone* TESObjectCELL::GetEncounterZone()
 namespace f4m_1403b3420 {
 
 
-class TESWorldSpace
-{
-public:
-    BGSEncounterZone* GetEncounterZone() const;
-};
 
 class TESObjectCELL
 {

@@ -13,6 +13,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140655280
 namespace f4m_140655280 {
@@ -347,16 +349,7 @@ class PlayerCharacter : public Actor {
 
 extern PlayerCharacter* DAT_145aa4388;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

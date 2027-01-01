@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BGSKeyword.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400b9000
 namespace f4m_1400b9000 {
@@ -162,12 +164,6 @@ unsigned int FUN_1400b9160(const Record_1400b9160* record)
 namespace f4m_1400b9170 {
 // src: PC_PDB_2019 0x1400b9170
 class Actor;
-template<unsigned IndexBits, unsigned FlagBits>
-class BSUntypedPointerHandle {
-    unsigned iBits;
-};
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 class AITimeStamp {
     float fTimeStamp;
 };

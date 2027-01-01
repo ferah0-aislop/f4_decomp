@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_f_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -27,13 +28,7 @@ enum ForEachResult
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
 // (0x1400248f0); the game's code inlines it.// src: PDB 1.10.155 (members, the constructors and the destructor)
-template <unsigned int Bits, unsigned int Mask>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    unsigned int iBits;
-};
+
 
 
 class TESObjectREFR;

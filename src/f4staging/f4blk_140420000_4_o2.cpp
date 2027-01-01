@@ -8,6 +8,9 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140424040
 namespace f4m_140424040 {
@@ -321,25 +324,10 @@ int FUN_1404242b0(SceneObject* object, NodeVisitor* visitor)
 
 // @f4 0x140424370
 namespace f4m_140424370 {
-struct TESForm;
-struct TESBoundObject;
 struct BGSEquipSlot;
-struct ExtraDataList;
 struct InventoryStack;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
 
-    volatile long refCount;
-};
-
-struct BGSObjectInstance
-{
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 struct BGSInventoryEquipSlots
 {
@@ -363,10 +351,6 @@ struct InventoryStack
     BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(flags & 7); }
 };
 
-struct TESObjectREFR
-{
-    void* vtable;
-};
 
 struct BGSInventoryItem
 {
@@ -423,7 +407,7 @@ void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWorn
             {
                 if (equipSlots.QSlot(i))
                 {
-                    TESForm* equipObject = object.object;
+                    TESForm* equipObject = object.pObject;
                     const BGSEquipSlot* equipSlot = FUN_14013f6b0(object, i);
                     BGSObjectInstance equipInstance;
                     FUN_1402f7b50(&equipInstance, equipObject, 0);
@@ -432,8 +416,8 @@ void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWorn
                     ((void (*)(void*, BGSObjectInstance*, const BGSEquipSlot*))vtable[0x3b0 / 8])(
                         arPostProcessFunc.rRef, &equipInstance, equipSlot);
 
-                    TBO_InstanceData* shared = equipInstance.instanceData;
-                    if (shared && _InterlockedDecrement(&shared->refCount) == 0)
+                    TBO_InstanceData* shared = equipInstance.spInstanceData;
+                    if (shared && _InterlockedDecrement(reinterpret_cast<volatile long*>(&shared->uiRefCount)) == 0)
                         delete shared;
                 }
             }
@@ -442,8 +426,8 @@ void BGSInventoryItem::Unequip<CompletelyRemoveWornFunctor>(CompletelyRemoveWorn
             clearFlags.bShouldSplitStacks = true;
             FUN_1401a80b0(&clearFlags, pObject, stack);
 
-            TBO_InstanceData* shared = object.instanceData;
-            if (shared && _InterlockedDecrement(&shared->refCount) == 0)
+            TBO_InstanceData* shared = object.spInstanceData;
+            if (shared && _InterlockedDecrement(reinterpret_cast<volatile long*>(&shared->uiRefCount)) == 0)
                 delete shared;
         }
         stack = stack->next;

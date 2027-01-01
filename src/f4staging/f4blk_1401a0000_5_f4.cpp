@@ -9,19 +9,15 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401a5bb0
 namespace f4m_1401a5bb0 {
 class HandleManager;
 struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -31,7 +27,7 @@ public:
     // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
     BSPointerHandle() {}
 
-    bool operator!=(const BSPointerHandle& arHandle) const { return m_handle.m_handle != arHandle.m_handle.m_handle; }
+    bool operator!=(const BSPointerHandle& arHandle) const { return m_handle.iBits != arHandle.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -41,31 +37,9 @@ class TESObjectREFR;
 // src: reasoned name (the handle that stands for no reference, kept by the game as a data object of its own)
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writing thread, then the lock count)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLock;            // 04
-};
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;     // 00
-};
 
 
 // src: PC_PDB_2019 (ExtraInstanceData; extra data type 0xba)

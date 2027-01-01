@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b09010
 namespace f4m_140b09010 {
@@ -384,18 +385,7 @@ namespace f4m_140b096d0 {
 // DisableHeavyItemsFunc::IsItemTooHeavy (Game/Interface/Menus/ContainerMenuBase.cpp): an item stack is too heavy when
 // moving all of it would push the destination over its carry weight; auiValidAmount gets how many still fit.
 
-class TESForm;
-class TESBoundObject;
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (BGSInventoryItem, reduced)
-class BGSInventoryItem
-{
-public:
-    TBO_InstanceData* GetInstanceData(unsigned int auiStackID) const;
-
-    TESBoundObject* pObject;
-};
 
 // src: PC_PDB_2019 (TESWeightForm, reduced)
 class TESWeightForm

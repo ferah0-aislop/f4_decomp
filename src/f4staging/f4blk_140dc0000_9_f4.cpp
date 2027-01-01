@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dc9790
 namespace f4m_140dc9790 {
@@ -30,10 +31,6 @@ extern unsigned int DAT_143728070;
 extern unsigned int DAT_143728b98;
 extern unsigned int DAT_143728bb0;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d8e180
 namespace f4m_140d8e180 {
@@ -352,14 +353,6 @@ public:
     uint16_t usAmmoCapacity;  // +0x2c8 (WeaponData +0x130)
 };
 
-// src: RTTI
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() throw();
-
-    long uiRefCount;  // +0x8
-};
 
 // src: PC_PDB_2019
 class TESObjectWEAPInstanceData : public TBO_InstanceData
@@ -377,7 +370,7 @@ public:
     ~BGSObjectInstanceT()
     {
         TESObjectWEAPInstanceData* data = spInstanceData;
-        if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

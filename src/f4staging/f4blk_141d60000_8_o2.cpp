@@ -383,72 +383,7 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
 
-// src: RTTI and modding community
-class NiAVObject : public NiRefObject {
-public:
-    virtual void GetRTTI();
-    virtual void IsNode();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriStrips();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLines();
-    virtual void IsLight();
-    virtual void IsCollisionObject();
-    virtual void IsBlendCollisionObject();
-    virtual void IsRigidBody();
-    virtual void IsLimitedHingeConstraint();
-    virtual void IsNPCollisionObject();
-    virtual void IsPhysicsSystem();
-    virtual void IsNPCollisionObjectWithPhysics();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void AsControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdate();
-    virtual void SetAppCulled();
-    virtual void GetObjectByName();
-    virtual void SetSelectiveUpdateFlags();
-    virtual void UpdateDownwardPass();
-    virtual void UpdateSelectedDownwardPass();
-    virtual void UpdateRigidDownwardPass();
-    virtual void UpdateWorldBound();
-    virtual void UpdateWorldData();
-    virtual void UpdateTransformAndBounds();
-    virtual void PreAttachUpdate();
-    virtual void PostAttachUpdate();
-};
 
-// src: PC_PDB_2019 0x141b98a10
-class NiNode : public NiAVObject {
-public:
-    virtual void AttachChild(NiAVObject* child, bool firstAvailable);
-};
 
 
 class BSFlattenedBoneTree;
@@ -578,10 +513,6 @@ class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
 
-// src: PDB 1.10.155
-class NiObject : public NiRefObject
-{
-};
 
 // src: PDB 1.10.155
 class NiTimeController : public NiObject
@@ -593,14 +524,6 @@ class NiCollisionObject : public NiObject
 {
 };
 
-// src: PDB 1.10.155
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    void* pExtra;
-};
 
 // src: PDB 1.10.155
 struct NiBound

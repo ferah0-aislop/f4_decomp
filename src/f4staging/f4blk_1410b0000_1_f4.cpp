@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410b1af0
 namespace f4m_1410b1af0 {
@@ -245,20 +246,13 @@ public:
     virtual ~TESForm();
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 };

@@ -10,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140f5a280
 namespace f4m_140f5a280 {
@@ -478,18 +480,7 @@ void SpectatorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140f5a770
 namespace f4m_140f5a770 {
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 extern uint64_t DAT_145b5b6d8;      // the current game time in ticks
 

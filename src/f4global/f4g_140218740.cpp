@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -79,15 +80,6 @@ static inline AlignedPoint TransformPoint(const NiTransform &transform, const Ni
     return result;
 }
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock& l) : lock(&l) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-};
 
 extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acType);
 

@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1404fcc20
 namespace f4m_1404fcc20 {
@@ -38,17 +40,7 @@ public:
 };
 
 
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // One slot of the global handle table: the age and in-use bits, and the referenced object's handle base.
 struct HandleEntry
@@ -95,7 +87,7 @@ inline bool ResolveHandle_14000ac90(const unsigned int* apHandle, SmartPtr_14000
 inline SmartPtr_14000ac90 GetHandleReference(const BSPointerHandle<TESObjectREFR>& arHandle)
 {
     SmartPtr_14000ac90 spObject;
-    ResolveHandle_14000ac90(&arHandle.handle, spObject);
+    ResolveHandle_14000ac90(&arHandle.iBits, spObject);
     return spObject;
 }
 

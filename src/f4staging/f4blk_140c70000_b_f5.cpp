@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c7bf20
 namespace f4m_140c7bf20 {
@@ -174,19 +176,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -197,10 +186,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -210,7 +195,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -221,7 +206,7 @@ public:
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
                 || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
-                ahHandle.iHandle = 0;
+                ahHandle.iBits = 0;
                 arspObject = 0;
             }
         }

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403ce530
 namespace f4m_1403ce530 {
@@ -43,15 +45,7 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 
 

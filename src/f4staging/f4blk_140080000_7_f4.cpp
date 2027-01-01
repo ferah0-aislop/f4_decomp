@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140080000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -481,20 +482,6 @@ public:
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (class name)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
-    {
-        uiHandle = arHandle.uiHandle;
-        return *this;
-    }
-
-    unsigned int uiHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -112,11 +112,6 @@ struct SubgraphIdentifier;
 
 
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
 
 class NiPoint3 { public: float x, y, z; };
@@ -172,7 +167,7 @@ public:
     // Resolves a handle; a stale handle is cleared.
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
     {
-        unsigned value = aHandle.handle;
+        unsigned value = aHandle.iBits;
         if (!value) {
             spSmartPointerOut.Set(0);
         } else {
@@ -181,7 +176,7 @@ public:
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
                 (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index) {
-                aHandle.handle = 0;
+                aHandle.iBits = 0;
                 spSmartPointerOut.Set(0);
             }
         }
@@ -190,7 +185,7 @@ public:
 
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
     {
-        unsigned value = aHandle.handle;
+        unsigned value = aHandle.iBits;
         if (!value) {
             spSmartPointerOut.Set(0);
         } else {

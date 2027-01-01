@@ -7,105 +7,24 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f5a0b0
 namespace f4m_140f5a0b0 {
 
-// src: RTTI, reference-counting base follows TESForm
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
-class NiNode;
+
 template <class T> class NiPointer;
 
-// src: modding community, named-object controller and extra-data fields
-class NiObjectNET : public NiRefObject
-{
-public:
-    BSFixedString name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extraData;
-};
 
-// src: NiAVObject::GetParent
-class NiAVObject : public NiObjectNET
-{
-public:
-    // Inherited scene graph operations preceding NiNode's child operations.
-    virtual void UnresolvedSlot2();
-    virtual void UnresolvedSlot3();
-    virtual void UnresolvedSlot4();
-    virtual void UnresolvedSlot5();
-    virtual void UnresolvedSlot6();
-    virtual void UnresolvedSlot7();
-    virtual void UnresolvedSlot8();
-    virtual void UnresolvedSlot9();
-    virtual void UnresolvedSlot10();
-    virtual void UnresolvedSlot11();
-    virtual void UnresolvedSlot12();
-    virtual void UnresolvedSlot13();
-    virtual void UnresolvedSlot14();
-    virtual void UnresolvedSlot15();
-    virtual void UnresolvedSlot16();
-    virtual void UnresolvedSlot17();
-    virtual void UnresolvedSlot18();
-    virtual void UnresolvedSlot19();
-    virtual void UnresolvedSlot20();
-    virtual void UnresolvedSlot21();
-    virtual void UnresolvedSlot22();
-    virtual void UnresolvedSlot23();
-    virtual void UnresolvedSlot24();
-    virtual void UnresolvedSlot25();
-    virtual void UnresolvedSlot26();
-    virtual void UnresolvedSlot27();
-    virtual void UnresolvedSlot28();
-    virtual void UnresolvedSlot29();
-    virtual void UnresolvedSlot30();
-    virtual void UnresolvedSlot31();
-    virtual void UnresolvedSlot32();
-    virtual void UnresolvedSlot33();
-    virtual void UnresolvedSlot34();
-    virtual void UnresolvedSlot35();
-    virtual void UnresolvedSlot36();
-    virtual void UnresolvedSlot37();
-    virtual void UnresolvedSlot38();
-    virtual void UnresolvedSlot39();
-    virtual void UnresolvedSlot40();
-    virtual void UnresolvedSlot41();
-    virtual void UnresolvedSlot42();
-    virtual void UnresolvedSlot43();
-    virtual void UnresolvedSlot44();
-    virtual void UnresolvedSlot45();
-    virtual void UnresolvedSlot46();
-    virtual void UnresolvedSlot47();
-    virtual void UnresolvedSlot48();
-    virtual void UnresolvedSlot49();
-    virtual void UnresolvedSlot50();
-    virtual void UnresolvedSlot51();
-    virtual void UnresolvedSlot52();
-    virtual void UnresolvedSlot53();
-    virtual void UnresolvedSlot54();
-    virtual void UnresolvedSlot55();
-    virtual void UnresolvedSlot56();
-    virtual void UnresolvedSlot57();
-    NiNode* parent;
-};
 
-// src: RTTI and NiNode child-management methods
-class NiNode : public NiAVObject
-{
-public:
-    virtual void AttachChild(NiAVObject*, bool);
-    virtual void InsertChildAt(unsigned int, NiAVObject*);
-    virtual void DetachChild(NiAVObject*);
-    virtual void DetachChild(NiAVObject*, NiPointer<NiAVObject>&);
-};
 
 // src: PC_PDB_2019 (NiPointer<T>: an owning pointer to a reference-counted object)
 template <class T>
@@ -143,19 +62,7 @@ private:
     T* pointer;
 };
 
-template <unsigned int IndexBits, unsigned int ReuseBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry)
 class BSPointerHandleManagerEntry
@@ -177,7 +84,7 @@ public:
     // src: PC_PDB_2019 0x140023870
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& result)
     {
-        unsigned int uiHandle = handle.handle.value;
+        unsigned int uiHandle = handle.iBits;
         if (uiHandle) {
             unsigned int uiIndex = uiHandle & 0x1fffff;
             unsigned int uiAge = uiHandle & 0x3e00000;
@@ -220,7 +127,7 @@ public:
     ~SpectatorThreatInfo()
     {
         if (spDebugGeometry.get()) {
-            if (NiNode* pParent = spDebugGeometry->parent)
+            if (NiNode* pParent = spDebugGeometry->m_pkParent)
                 pParent->DetachChild(spDebugGeometry.get());
             spDebugGeometry = 0;
         }

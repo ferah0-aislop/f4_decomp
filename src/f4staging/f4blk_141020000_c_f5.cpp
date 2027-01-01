@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "AITimeStamp.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14102c0c0
 namespace f4m_14102c0c0 {
@@ -35,13 +37,7 @@ public:
     void NotifyCombatStateChanged(ACTOR_COMBAT_STATE state);
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-    unsigned int handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : private Handle {};
 
 template <class T>
 class NiPointer {

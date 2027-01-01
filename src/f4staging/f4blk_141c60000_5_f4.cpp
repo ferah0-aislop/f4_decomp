@@ -14,7 +14,6 @@
 
 // @f4 0x141c65420
 namespace f4m_141c65420 {
-class NiCloningProcess;
 
 
 template <class T>
@@ -33,40 +32,8 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-};
 
-class NiObjectNET : public NiObject {
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 
 class NiPSysModifier : public NiObject {

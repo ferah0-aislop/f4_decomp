@@ -32,6 +32,9 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "ExtraDataList.h"
+#include "BSAutoReadLock.h"
+#include "BSPointerHandle.h"
+#include "BSPointerHandleManager.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -151,10 +154,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-};
 
 class TESObjectREFR;
 class Actor;
@@ -187,21 +186,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefH
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse with their
 // parameters); the bodies as the game's own copies of the 21 / 5 instance (0x14000af40, 0x14000afc0, 0x14000aee0) have them
-template <class TUntyped>
-class BSPointerHandleManager
-{
-public:
-    class Entry
-    {
-    public:
-        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
-        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
-        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
 
-        unsigned int iHandleEntryBits;          // 00
-        NiPointer<BSHandleRefObject> spPointer;  // 08
-    };
-};
 
 // BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
 // instance of a class-template static the shared map does not name, read through its placeholder
@@ -599,21 +584,6 @@ public:
 
 
 
-// src: PC_PDB_2019 (BSAutoReadLock: a read lock held for a scope)
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-        {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (ExtraObjectBreakable::DamageBodyHealth)
 class ExtraObjectBreakable : public BSExtraData

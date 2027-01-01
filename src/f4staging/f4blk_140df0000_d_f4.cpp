@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dfdf90
 namespace f4m_140dfdf90 {
@@ -13,18 +14,13 @@ class BGSEquipSlot;
 class BGSProjectile;
 
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  volatile long refCount;
-};
 
 class BGSObjectInstance {
 public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)))
       delete p;
   }
   TESForm *pObject;

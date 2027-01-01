@@ -22,6 +22,7 @@
 #include "BGSInventoryItem.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoReadLock.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -79,14 +80,6 @@ namespace BSContainer {
 }
 
 
-class BSAutoReadLock   // src: reasoned (scoped read lock)
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;   // 0x0
-};
 
 
 template <class T>

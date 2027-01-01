@@ -2,21 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c3c130
 namespace f4m_140c3c130 {
-template <unsigned IndexBits, unsigned AgeShift>
-class BSUntypedPointerHandle {
-protected:
-    unsigned handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-    bool operator==(const BSPointerHandle& rhs) const { return this->handle == rhs.handle; }
-};
 
 typedef BSPointerHandle<class TESObjectREFR> ObjectRefHandle;
 

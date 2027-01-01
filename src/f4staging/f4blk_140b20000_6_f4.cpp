@@ -5,6 +5,10 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BGSInventoryList.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140b266d0
 namespace f4m_140b266d0 {
@@ -122,9 +126,6 @@ struct BSTTuple {
     T2 second;
 };
 
-class TESForm;
-class TESBoundObject;
-class TESContainer;
 
 class TESFullName {
 public:
@@ -155,25 +156,7 @@ public:
 
 extern FavoritesManager* DAT_145a5fc90;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint64_t state;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 
 // Adds up how many of one form the inventory holds.
@@ -187,59 +170,7 @@ struct ContainerItemFunctor {
     CountFormFunctor* functor;
 };
 
-class BGSInventoryList {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> dataA;
-    uint64_t unk70;
-    mutable BSReadWriteLock rwLock;
-};
 
-class TESObjectREFR {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    BGSInventoryList* pInventoryList;
-};
 
 TESContainer* FUN_1404011f0(TESObjectREFR* ref);   // TESObjectREFR::HasContainer
 void FUN_140b2a9f0(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>* items, CountFormFunctor& functor);
@@ -394,8 +325,8 @@ int RequiredComponentFunctor::FUN_140b266d0(TESForm* apForm, unsigned int auiCou
         TESObjectREFR* ref = menu->pContainerRef;
         BGSInventoryList* inventory = ref->pInventoryList;
         if (inventory) {
-            BSAutoReadLock lock(inventory->rwLock);
-            FUN_140b2a9f0(&inventory->dataA, functor);
+            BSAutoReadLock lock(inventory->RWLock);
+            FUN_140b2a9f0(&inventory->DataA, functor);
         } else {
             TESContainer* container = FUN_1404011f0(ref);
             if (container) {

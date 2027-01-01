@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141188850
 namespace f4m_141188850 {
@@ -13,11 +15,7 @@ class Actor;
 class HandleManager;
 class BSFixedString;
 
-template <int Bits, int GenBits>
-class BSUntypedPointerHandle { public: uint32_t handle; };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle { public: Handle handle; };
 
 
 
@@ -63,15 +61,15 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPtr)
     {
-        if (arHandle.handle.handle == 0) { arSmartPtr = 0; return false; }
+        if (arHandle.iBits == 0) { arSmartPtr = 0; return false; }
         Manager::Lock();
         BSHandleRefObject* obj = 0;
         bool ok = false;
-        if (Manager::Validate(arHandle.handle.handle)) {
-            ok = Manager::Lookup(arHandle.handle.handle, obj);
+        if (Manager::Validate(arHandle.iBits)) {
+            ok = Manager::Lookup(arHandle.iBits, obj);
             if (!ok) {
-                Manager::LogError(arHandle.handle.handle);
-                obj = Manager::GetEntry(arHandle.handle.handle & 0x1fffff);
+                Manager::LogError(arHandle.iBits);
+                obj = Manager::GetEntry(arHandle.iBits & 0x1fffff);
             }
         }
         if (ok && obj) arSmartPtr = static_cast<T*>(obj);
@@ -177,7 +175,7 @@ struct CombatHandlePtr
     {
         ref.hActor = arHandle;
         ref.pActor = apActor;
-        if (ref.hActor.handle.handle != 0)
+        if (ref.hActor.iBits != 0)
         {
             spObject.m_pObject = 0;
             const BSPointerHandle<Actor>& ch = ref.hActor;

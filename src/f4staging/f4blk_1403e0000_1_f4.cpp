@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -404,22 +405,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return uiHandle == arHandle.uiHandle; }
 
-    uint32_t uiHandle;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) {}
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -740,14 +726,6 @@ public:
 };
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { this->uiHandle = other.uiHandle; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 struct BSHandleEntry {
@@ -760,15 +738,15 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
                               NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned int uiindex = aHandle.iBits & 0x1fffff;
+      unsigned int uiage = aHandle.iBits & 0x3e00000;
       BSHandleEntry &entry = DAT_1438cd030[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
           (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
-        aHandle.uiHandle = 0;
+        aHandle.iBits = 0;
       }
     } else
       spSmartPointerOut.Set(0);
@@ -817,7 +795,7 @@ template<class V> struct RefMap {
     void Rehash();
     static unsigned Hash(const ObjectRefHandle& handle) {
         unsigned crc;
-        BSCRC32::GenerateCRC(crc, handle.uiHandle, 0);
+        BSCRC32::GenerateCRC(crc, handle.iBits, 0);
         return crc;
     }
     __forceinline void Set(const ObjectRefHandle& handle, V const& value) {
@@ -894,23 +872,8 @@ void TESObjectCELL::AddEmittanceRef(ObjectRefHandle ahRef) {
 // @f4 0x1403e1d70
 namespace f4m_1403e1d70 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-
-    Handle kHandle;
-};
 
 
 

@@ -66,11 +66,10 @@ public:
 };
 namespace ActorUtils { bool IsConditionDismembered(Actor&, const ActorValueInfo&); }
 
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class Handle> class BSPointerHandle : public Handle {
 public:
     explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -95,11 +94,11 @@ template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle,
                                 NiPointer<T>& out) {
-        if (handle.value) {
-            const unsigned index = handle.value & 0x1fffff;
+        if (handle.iBits) {
+            const unsigned index = handle.iBits & 0x1fffff;
             const HandleEntry& entry = DAT_1438cd030[index];
             out.Set(static_cast<T*>(entry.object));
-            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != (handle.value & 0x3e00000)
+            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != (handle.iBits & 0x3e00000)
                 || (out.ptr->m_uiRefCount >> 11) != index)
                 out.Set(0);
         } else
@@ -116,7 +115,7 @@ struct ActorRef {
     NiPointer<Actor> held;
     Actor* actor;
     explicit ActorRef(const ActorSource& source) {
-        if (source.handle.value) {
+        if (source.handle.iBits) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.handle, held);
             actor = held.ptr;
         } else {

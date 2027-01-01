@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTSingletonSDM.h"
 #include <intrin.h>
+#include "BSAutoReadLock.h"
 
 // @f4 0x1411ded10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,20 +19,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (BSAutoReadLock: LockForRead in the constructor, null-tested UnlockRead at the end)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

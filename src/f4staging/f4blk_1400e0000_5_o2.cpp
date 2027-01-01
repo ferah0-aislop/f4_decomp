@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400e51a0
 namespace f4m_1400e51a0 {
@@ -189,20 +191,7 @@ namespace f4m_1400e5d70 {
 // QueuedActor::DoRequestHandles
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-};
 
 class TESObjectREFR
 {
@@ -377,12 +366,6 @@ void QueuedActor::FUN_1400e5d70()
 
 // @f4 0x1400e5f90
 namespace f4m_1400e5f90 {
-template <int32_t A, int32_t B>
-class BSUntypedPointerHandle  // src: symbol registry
-{
-public:
-	uint32_t handle;
-};
 
 class TESObjectREFR;  // src: RTTI
 

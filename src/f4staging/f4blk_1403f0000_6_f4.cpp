@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403f6b80
 namespace f4m_1403f6b80 {
@@ -588,28 +590,7 @@ public:
     virtual BGSKeywordForm* GetKeywordData() const;     // 08
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData;
 

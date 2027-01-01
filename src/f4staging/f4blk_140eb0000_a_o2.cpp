@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -14,6 +15,9 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140eba170
 namespace f4m_140eba170 {
@@ -44,13 +48,7 @@ private:
     AIProcess* pCurrentProcess;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 
 
 class HandleManager;
@@ -231,15 +229,6 @@ namespace f4m_140eba4e0 {
 class TESObjectREFR;
 extern "C" const uint32_t DAT_1438cce04;
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : value(DAT_1438cce04) {}
-    bool operator==(const BSUntypedPointerHandle& other) const { return value == other.value; }
-
-private:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
@@ -412,11 +401,6 @@ public:
   char weaponData[0x200 - 0x20];
   TESAmmo *pAmmo;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class TESObjectWEAP_InstanceData : public TBO_InstanceData {
 public:
   char instanceData[0x68 - 0x10];
@@ -429,7 +413,7 @@ public:
   TBO_InstanceData *pInstanceData;
   ~BGSObjectInstanceT() {
     TBO_InstanceData *p = pInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
   TESAmmo *GetAmmo() const {

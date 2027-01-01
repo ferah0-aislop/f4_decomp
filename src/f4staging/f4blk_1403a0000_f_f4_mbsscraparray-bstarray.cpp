@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403af060
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,13 +27,9 @@ struct RunAnimationsParams {
   float elapsed;
   BSJobs::JobList *animations, *postRender;
 };
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  unsigned iHandle;
-};
 template <class T, class U> class BSPointerHandle : public U {
 public:
-  BSPointerHandle(const BSPointerHandle &h) { iHandle = h.iHandle; }
+  BSPointerHandle(const BSPointerHandle &h) { iBits = h.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

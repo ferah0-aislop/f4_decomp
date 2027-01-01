@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140fce320
 namespace f4m_140fce320 {
@@ -42,11 +43,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 
 
 template <class H>
@@ -270,24 +266,7 @@ public:
     NiBound m_kWorldBound;           // +B0
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 template <class Event>
@@ -314,11 +293,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -438,7 +412,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;

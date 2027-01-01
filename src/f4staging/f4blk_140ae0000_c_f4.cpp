@@ -8,6 +8,9 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140aec980
 namespace f4m_140aec980 {
@@ -21,19 +24,9 @@ enum EQUIP_TYPE
     EQUIP_TYPE_EQUIPPED = 1
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
+
 
 
 
@@ -57,15 +50,6 @@ inline Actor* TESObjectREFR::AsActor()
     return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
 }
 
-// src: PC_PDB_2019 (TBO_InstanceData)
-// src: reasoned name (a virtual destructor, the count at 08)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long m_uiRefCount;          // 08
-};
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -113,7 +97,7 @@ public:
         // Q14: the pointer is read into a local once; testing and deleting through the member reads it again
         // after the count is dropped and is 10 bytes longer.
         T* pObj = pObject;
-        if (pObj && _InterlockedDecrement(&pObj->m_uiRefCount) == 0)
+        if (pObj && _InterlockedDecrement(reinterpret_cast<long*>(&pObj->uiRefCount)) == 0)
             delete pObj;
     }
 

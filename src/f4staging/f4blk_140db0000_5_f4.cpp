@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140db50f0
 namespace f4m_140db50f0 {
@@ -103,11 +105,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -251,19 +248,6 @@ public:
     operator T*() const { return m_pObject; }
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -289,7 +273,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -438,10 +422,6 @@ private:
 
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-protected:
-    unsigned int value;
-};
 
 template <class T, class Storage = BSUntypedPointerHandle<21, 5>> class BSPointerHandle : public Storage {
 public:

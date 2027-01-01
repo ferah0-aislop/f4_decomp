@@ -1,18 +1,12 @@
 // src/f4staging/f4blk_141130000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 
 // @f4 0x14113e370
 namespace f4m_14113e370 {
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) throw() : iBits(other.iBits) {}
-    uint32_t iBits;
-};
 
 
 class Actor;

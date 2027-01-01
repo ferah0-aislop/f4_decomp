@@ -8,29 +8,14 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401205e0
 namespace f4m_1401205e0 {
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 
@@ -59,7 +44,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -70,7 +55,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }

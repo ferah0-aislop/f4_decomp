@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a30000_8_f2_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -13,6 +14,9 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140a386e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -51,22 +55,7 @@ extern SettingT<GameSettingCollection> fFloatQuestMarkerFloatHeight;
 extern SettingT<GameSettingCollection> fQuestMarkerZDiffThreshold;
 extern SettingT<GameSettingCollection> fArbUnits;
 
-template <int Bits, int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther)
-        : iHandle(arOther.iHandle) {}
 
-    uint32_t iHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 enum MarkerIconTypes {
     kMarkerIconQuestDoor = 3,
@@ -125,10 +114,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

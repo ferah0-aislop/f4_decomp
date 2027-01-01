@@ -79,14 +79,10 @@ public:
     }
   }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -100,9 +96,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!out.ptr || !(entry.state & 0x4000000) ||
@@ -127,7 +123,7 @@ struct ActorRef {
   NiPointer<Actor> held;
   Actor *actor;
   explicit ActorRef(const ActorSource &source) {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else {

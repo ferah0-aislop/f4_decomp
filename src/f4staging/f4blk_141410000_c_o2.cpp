@@ -434,19 +434,6 @@ public:
     unsigned int uiLock;
 };
 
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -652,19 +639,6 @@ public:
     unsigned int uiLock;
 };
 
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -859,19 +833,6 @@ public:
     unsigned int uiLock;
 };
 
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

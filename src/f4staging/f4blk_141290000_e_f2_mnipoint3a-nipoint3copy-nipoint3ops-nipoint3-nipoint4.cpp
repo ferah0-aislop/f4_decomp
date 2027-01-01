@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
@@ -12,6 +13,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiNode.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14129e490
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -54,13 +56,6 @@ void XMScalarSinCos(float* pSin, float* pCos, float Value) {
 extern const __m128 DAT_142c6ae70, DAT_142c5aec0;
 extern float DAT_143808730, DAT_1438087d8, DAT_143808850, DAT_143808868, DAT_143808880;
 
-class NiUpdateData {
-public:
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 extern void FUN_141ba3be0(NiAVObject *self, NiUpdateData &arData);
 // The handle points to the resource entry. Only its node at offset 0x20 is read.
 struct PickModel {

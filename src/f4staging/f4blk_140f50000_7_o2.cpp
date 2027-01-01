@@ -641,13 +641,6 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PatrolActorPackag
 
 // @f4 0x140f579c0
 namespace f4m_140f579c0 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -1046,14 +1039,10 @@ void PatrolActorPackageData::InitLoadGame(ActorPackageLoadFormBuffer* apActorPac
 // @f4 0x140f57f20
 namespace f4m_140f57f20 {
 class BGSKeyword;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() throw() {}
-  BSPointerHandle(const BSPointerHandle &h) throw() { value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -1110,14 +1099,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -1157,7 +1146,7 @@ public:
   unsigned Find(const T &item) const throw() {
     unsigned index = ~0u;
     for (unsigned i = 0; i < size && index == ~0u; ++i)
-      if (Data()[i].value == item.value)
+      if (Data()[i].iBits == item.iBits)
         index = i;
     return index;
   }

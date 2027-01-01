@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140400000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiExtraData.h"
@@ -9,6 +10,9 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "NiUpdateData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1404070d0
 namespace f4m_1404070d0 {
@@ -110,7 +114,6 @@ class bhkPhysicsSystem : public EngineAllocated
 };
 
 struct bhkWorld;
-struct NiAVObject;
 
 struct hknpBodyId
 {
@@ -158,21 +161,6 @@ struct BSXFlags : NiExtraData
 {
     unsigned flags;
     unsigned reserved;
-};
-class NiObjectNET
-{
-};
-struct NiAVObject : NiObjectNET
-{
-    char transform[0x6c];
-    float scale;
-};
-struct NiUpdateData
-{
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 
 struct BGSPrimitive
@@ -291,7 +279,7 @@ void InitHavokForAcousticSpace(TESObjectREFR* self)
     if (!world || !primitive)
         return;
     FUN_1403f85b0(self, 1.0f);
-    GetMethods(self)->Get3D(self)->scale = (float)fabs(DAT_142c5ac18);
+    GetMethods(self)->Get3D(self)->m_kLocal.m_fScale = (float)fabs(DAT_142c5ac18);
     NiUpdateData UpdateData;
     FUN_141ba3be0(GetMethods(self)->Get3D(self), UpdateData);
 

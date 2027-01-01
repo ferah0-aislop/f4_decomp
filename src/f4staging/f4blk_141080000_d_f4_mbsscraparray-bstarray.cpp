@@ -3,12 +3,15 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14108db50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,19 +30,7 @@ public:
 
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -93,7 +84,7 @@ public:
     {
         CombatHandlePair<T> pair;
         pair.spObject.m_pObject = 0;
-        if (arProxy.hObject.uiHandle != 0)
+        if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, pair.spObject);
             pair.pObject = pair.spObject.m_pObject;

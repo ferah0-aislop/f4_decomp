@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
 
 class CombatController {
 public:
@@ -14,10 +15,6 @@ public:
     bool bInactive;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

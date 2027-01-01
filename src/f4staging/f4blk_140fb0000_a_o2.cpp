@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140fba520
 namespace f4m_140fba520 {
@@ -871,22 +872,17 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c5ee30
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t value; // src: reasoned name for the encoded handle
-};
+
 
 // src: PC_PDB_2019 0x140c5ee30
 template <class T, class UntypedHandle>
 class BSPointerHandle
 {
 public:
-    explicit BSPointerHandle(uint32_t value) { handle.value = value; }
+    explicit BSPointerHandle(uint32_t value) { handle.iBits = value; }
     bool operator==(const BSPointerHandle& other) const
     {
-        return handle.value == other.handle.value;
+        return handle.iBits == other.handle.iBits;
     }
 
 private:

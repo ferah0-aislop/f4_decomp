@@ -9,26 +9,16 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BGSSaveGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1408c1650
 namespace f4m_1408c1650 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
@@ -340,20 +330,7 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (handle templates, as the callee's name spells them)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle hHandle;
-};
 
 class HandleManager;
 
@@ -504,13 +481,6 @@ class HandleManager;
 class CombatObject;
 class CombatEventSource;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

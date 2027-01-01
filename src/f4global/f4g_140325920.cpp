@@ -32,6 +32,7 @@
 #include "TESObject.h"
 #include "ExtraDataList.h"
 #include "NiObject.h"
+#include "TBO_InstanceData.h"
 
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -414,21 +415,6 @@ public:
     }
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual BGSKeywordForm* GetKeywordData();
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual BGSBlockBashData* GetBlockBashData();
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* GetEnchantmentArray();
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual BSTArray<BGSMaterialSwap*, BSTArrayHeapAllocator>* GetMaterialSwapArray();
-};
 
 template <>
 class BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>

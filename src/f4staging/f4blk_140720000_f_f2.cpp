@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14072f230
 namespace f4m_14072f230 {
@@ -362,16 +363,6 @@ struct BSTempEffectDebris
     bool b1stPerson;                // 0x42
 };
 
-// NiUpdateData // src: PDB 1.10.155
-struct NiUpdateData
-{
-    float fTime;                    // 0x00
-    char _pad0[4];
-    void* pCamera;                  // 0x08
-    unsigned int Flags;             // 0x10
-    unsigned int RenderObjects;     // 0x14
-    unsigned int FadeNodeDepth;     // 0x18
-};
 
 extern const float DAT_142c4b1a0;
 extern float DAT_143727680;

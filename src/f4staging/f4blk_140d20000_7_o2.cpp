@@ -1,24 +1,16 @@
 // src/f4staging/f4blk_140d20000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d27050
 namespace f4m_140d27050 {
 class TESObjectREFR;
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : m_uiBits(0) {}
-    uint32_t m_uiBits;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() : Handle() {}
-};
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t CAPACITY, uint32_t UNKNOWN>

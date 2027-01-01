@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -17,6 +18,9 @@
 #include "HandleManager.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1401ee170
 namespace f4m_1401ee170 {
@@ -335,26 +339,7 @@ private:
     uint32_t uiPrevious;
 };
 
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
-    {
-        uiHandle = arHandle.uiHandle;
-        return *this;
-    }
 
-    bool IsNull() const { return uiHandle == 0; }
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return uiHandle == arHandle.uiHandle; }
-
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -746,10 +731,6 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
 class ActorValueOwner {
 public:
@@ -766,27 +747,7 @@ struct OBJ_REFR {
     TESBoundObject* pObjectReference;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
-struct BSAutoReadLock {
-    BSReadWriteLock* pLock;
-
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) {
-        pLock->LockForRead();
-    }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-};
 
 
 
@@ -988,14 +949,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

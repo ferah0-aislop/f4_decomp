@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14009a080
 namespace f4m_14009a080 {
@@ -237,18 +238,13 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class H> class BSPointerHandle : public H
 {
 public:
     BSPointerHandle() throw() { this->uiHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; return *this; }
+    BSPointerHandle(const BSPointerHandle& o) throw() { this->iBits = o.iBits; }
+    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->iBits = o.iBits; return *this; }
 };
 
 class TESObjectREFR;

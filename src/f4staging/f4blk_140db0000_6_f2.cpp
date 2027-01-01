@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140db62f0
 namespace f4m_140db62f0 {
@@ -83,15 +85,6 @@ struct NiPointer {
     TESObjectREFR* ptr;
     template<class H> explicit NiPointer(const H& handle) : ptr(0) { FUN_14000ac90(&handle, &ptr); }
     ~NiPointer() throw() { if (ptr) ptr->handleRef.DecRefCount(); }
-};
-template<int Index, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned int bits;
-};
-template<class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public H {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : H(other) {}
-
 };
 class AIProcess {
 public:

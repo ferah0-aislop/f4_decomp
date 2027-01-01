@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiRTTI.h"
 
 // src: PC_PDB_2019 0x140645c50 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -50,15 +51,6 @@ class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
 
-// src: PDB 1.10.155 (the constructor, the size, 0x10)
-class NiRTTI
-{
-public:
-    NiRTTI(const char* pcName, const NiRTTI* pkBaseRTTI);
-
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 
 

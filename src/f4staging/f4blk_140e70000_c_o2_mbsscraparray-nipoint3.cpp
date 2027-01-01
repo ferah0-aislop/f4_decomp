@@ -13,6 +13,7 @@
 #include <new>
 #include <type_traits>
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140e7ca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -52,10 +53,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

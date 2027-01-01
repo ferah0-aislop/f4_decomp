@@ -1033,10 +1033,6 @@ class PipboyRadioController { // src: PC_PDB_2019 0x140c1eef0
     float targetFrequency; // src: reasoned from SetRadioStation
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle { // src: PC_PDB_2019 0x140c1eef0
-    unsigned int value; // src: modding community
-};
 
 
 namespace InventoryInterface {

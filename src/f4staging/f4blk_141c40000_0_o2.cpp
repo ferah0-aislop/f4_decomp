@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "NiBound.h"
 
 // @f4 0x141c40060
 namespace f4m_141c40060 {
@@ -752,71 +754,10 @@ namespace f4m_141c40770 {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
-class NiLight;
-class bhkNiCollisionObject;
-class bhkBlendCollisionObject;
-class bhkRigidBody;
-class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
+
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
 
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiTimeController)
 class NiTimeController : public NiObject
@@ -1048,34 +989,7 @@ namespace f4m_141c40c00 {
 // src: PC_PDB_2019 0x141c40c00 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumeration names, bases, layouts, virtual
 // slots and template arguments of the stand-in types; template parameter names are ours)
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
-class NiLight;
-class bhkNiCollisionObject;
-class bhkBlendCollisionObject;
-class bhkRigidBody;
-class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
-class NiObjectGroup;
-class NiControllerManager;
-class NiUpdateData;
+
 class NiTimeController;
 class PerformOpFunc;
 class NiAlphaProperty;
@@ -1086,65 +1000,10 @@ class NiPosKey;
 class NiCamera;
 class NiCollisionObject;
 
-// src: PDB 1.10.155 (class, members at their offsets, the size, 0x20)
-class NiUpdateData
-{
-public:
-    float fTime;
-    unsigned char unknown004[0x4];
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 (overload groups in descending slot
 // order), static member, the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject* pObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager();
 
-    static const NiRTTI ms_RTTI;
-};
 
 
 
@@ -1259,13 +1118,6 @@ public:
     unsigned char unknown025[0x3];
 };
 
-// src: PDB 1.10.155 (member m_kCenter and m_fRadius; the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 57, members at their offsets, SetRotate and
 // SetTranslate and their parameters, static members, the size, 0x120)

@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e073d0
 namespace f4m_140e073d0 {
@@ -235,17 +237,7 @@ public:
     T* operator->() const { return pObject; }
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle kHandle;
-};
 
 class HandleManager;
 
@@ -261,7 +253,7 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) {
-        const uint32_t iBits = arHandle.kHandle.iBits;
+        const uint32_t iBits = arHandle.iBits;
         if (iBits) {
             const uint32_t uiIndex = iBits & 0x1FFFFF;
             const uint32_t uiAge = iBits & 0x3E00000;

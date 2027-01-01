@@ -10,6 +10,8 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f43620
 namespace f4m_140f43620 {
@@ -70,25 +72,7 @@ public:
     float fHeldDownSecs;      // 0x3c
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 extern BSReadWriteLock DAT_145ad4280;   // guards the held-state handler list
 

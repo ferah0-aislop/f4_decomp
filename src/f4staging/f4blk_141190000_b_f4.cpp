@@ -84,12 +84,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:

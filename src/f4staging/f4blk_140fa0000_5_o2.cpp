@@ -6,6 +6,9 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fa5210
 namespace f4m_140fa5210 {
@@ -367,21 +370,10 @@ float BeamProjectile::FindBeamLength(NiAVObject* __formal)
 
 // @f4 0x140fa5920
 namespace f4m_140fa5920 {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 class NiTimeController;
 
-class NiObjectNET : public NiRefObject {
-public:
-    const char* name;
-    NiTimeController* controllers;
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 class NiTimeController : public NiRefObject {
 public:
@@ -486,14 +478,6 @@ BSVisitControl UnregisterLightningSinkFunctor::operator()(NiAVObject* obj) {
 
 // @f4 0x140fa5980
 namespace f4m_140fa5980 {
-// Gamebryo's run-time type information: a class name and the base class's RTTI.  src: modding community
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return pBaseRTTI; }
-
-    const char* pcName;           // 0x00
-    const NiRTTI* pBaseRTTI;      // 0x08
-};
 
 // src: RTTI; only what this function needs
 class NiObject : public NiRefObject {

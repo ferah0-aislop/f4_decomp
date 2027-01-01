@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x14105c160
 namespace f4m_14105c160 {
@@ -303,12 +304,6 @@ namespace f4m_14105cb60 {
 
 class TESForm;
 class BGSLocation;
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 namespace BSContainer {
     enum ForEachResult {
@@ -327,7 +322,7 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) {
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0) {
             delete pData;
         }
     }

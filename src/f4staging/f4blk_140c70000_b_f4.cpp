@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c70000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -15,25 +16,11 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140c7b5e0
 namespace f4m_140c7b5e0 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class NiRefObject
 {
@@ -182,11 +169,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -434,7 +416,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -731,11 +713,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 ActorValueOwner
 class ActorValueOwner {
@@ -866,15 +843,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -1094,14 +1062,6 @@ public:
     uint64_t unkb0;
     TESObjectCELL* parentCell;   // b8
 };
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    uint32_t iHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;   // null reference handle
 class HandleManager;
 template <class T, class M>

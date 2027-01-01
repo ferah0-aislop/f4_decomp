@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -23,16 +24,6 @@ namespace f4m_1408467a0 {
 class HandleManager;
 class CombatController;
 
-// bsmain/bspointerhandle.h
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iBits(ahHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 
 

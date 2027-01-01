@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -11,23 +12,16 @@
 #include "ActorValue.h"
 #include "ActorValueOwner.h"
 #include "BSReadWriteLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409ecf00
 namespace f4m_1409ecf00 {
-class TBO_InstanceData;
 
 
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
-class BSAutoReadLock;
 
 class ExtraDataList {
 public:
@@ -70,12 +64,6 @@ public:
 extern float FUN_140d871f0(Actor *self);
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iHandle(other.iHandle) {}
-  unsigned iHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 struct HandleEntry {
   unsigned state;
@@ -87,9 +75,9 @@ class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.iHandle) {
-      unsigned index = aHandle.iHandle & 0x1fffff;
-      unsigned age = aHandle.iHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -110,11 +98,6 @@ public:
   }
 };
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  volatile long refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class R = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
@@ -123,9 +106,9 @@ public:
     T *old = pObject;
     if (p != old) {
       if (p)
-        _InterlockedIncrement(&p->refCount);
+        _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->uiRefCount));
       pObject = p;
-      if (old && _InterlockedDecrement(&old->refCount) == 0)
+      if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->uiRefCount)) == 0)
         delete old;
     }
     return *this;

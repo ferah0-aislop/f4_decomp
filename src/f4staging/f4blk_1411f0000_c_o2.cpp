@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1411f0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1411fc050
 namespace f4m_1411fc050 {
@@ -20,15 +22,6 @@ class CombatObjectSaveLoadManager;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-    BSUntypedPointerHandle() : m_handle(0) {}
-    BSUntypedPointerHandle(unsigned int h) : m_handle(h) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& o) { m_handle = o.m_handle; return *this; }
-};
 
 typedef BSUntypedPointerHandle<21, 5> ActorHandle;
 

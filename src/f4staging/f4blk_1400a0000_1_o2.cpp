@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400a1000
 namespace f4m_1400a1000 {
@@ -75,13 +76,6 @@ class Actor : public TESObjectREFR
 
 class TESPackage;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 class HandleManager;
 
@@ -90,7 +84,7 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
     BSPointerHandle(T* apPointer);
 

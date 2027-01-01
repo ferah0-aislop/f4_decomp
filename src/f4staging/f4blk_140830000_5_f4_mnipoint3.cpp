@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140830000_5_f4_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -407,11 +408,6 @@ public:
     }
     operator T *() const { return m_pObject; }
     T *operator->() const { return m_pObject; }
-};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &arOther) : iBits(arOther.iBits) {}
-    unsigned int iBits;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

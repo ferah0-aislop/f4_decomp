@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140af0630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,11 +20,6 @@ namespace f4m_140af0630 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -31,7 +27,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142830000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiUpdateData.h"
 
 // @f4 0x14283b6a0
 namespace f4m_14283b6a0 {
@@ -34,13 +36,6 @@ public:
     char sceneObject[0x100];
     unsigned __int64 flags;
     NiNode(unsigned);
-};
-class NiUpdateData {
-public:
-    float fTime;
-    void *pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class BSMeshCombiner {
 public:

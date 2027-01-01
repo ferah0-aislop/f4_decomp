@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x1427d0ba0
 namespace f4m_1427d0ba0 {
@@ -49,10 +50,6 @@ struct NiFrustumPlanes {
   }
 };
 class NiCamera;
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *base;
-};
 extern NiRTTI DAT_146723040;
 struct Accumulator;
 struct AccumulatorMethods {
@@ -229,7 +226,7 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
   if (updated) {
     Accumulator *acc = arCuller.spAccumulator;
     const NiRTTI *type = acc ? acc->methods->GetRTTI(acc) : 0;
-    for (; type; type = type->base) {
+    for (; type; type = type->m_pkBaseRTTI) {
       if (type == &DAT_146723040) {
         acc = arCuller.spAccumulator;
         acc->methods->FinishFade(acc);

@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140500010
 namespace f4m_140500010 {
@@ -757,13 +758,6 @@ public:
     virtual void PrepareItemChange(TESForm* item, void* unk);  // 114
 };
 
-// Shared, reference-counted instance data of an object (count at +8); the last release deletes it.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long refCount;  // 08
-};
 
 // An object together with its instance data, holding a reference on the data.
 class BGSObjectInstance {
@@ -783,7 +777,7 @@ struct UnequipItemString {
 // Drops one reference on instance data (as an exchange-add), deleting it with the last one.
 inline void UnequipItemRelease(TBO_InstanceData* data)
 {
-    if (data && _InterlockedExchangeAdd(&data->refCount, -1) - 1 == 0) {
+    if (data && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&data->uiRefCount), -1) - 1 == 0) {
         delete data;
     }
 }

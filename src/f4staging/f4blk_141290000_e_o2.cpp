@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14129ea50
 namespace f4m_14129ea50 {
@@ -101,11 +102,6 @@ class ProcessLists {
 public:
   int RequestHighestDetectionLevelAgainstActor(Actor *apActor, unsigned int &aruiLOSCount) throw();
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *object;
@@ -113,7 +109,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() {
     TBO_InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
 };

@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c1b020
 namespace f4m_141c1b020 {
@@ -691,14 +692,6 @@ class NiNode;
 class BSGeometry;
 class NiTimeController;
 
-// Run-time type information: a name and the base class's record.  src: PC_PDB_2019 (class and member names)
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 (class name).  Reasoned: GetRTTI slot 2, the node and geometry casts at slots 4 and 8.
 class NiObject {

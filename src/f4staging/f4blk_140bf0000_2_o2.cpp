@@ -149,10 +149,6 @@ inline const Actor* TESObjectREFR::AsActor() const
 }
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

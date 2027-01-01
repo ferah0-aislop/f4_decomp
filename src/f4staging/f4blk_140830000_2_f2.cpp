@@ -10,10 +10,6 @@
 // @f4 0x1408329a0
 namespace f4m_1408329a0 {
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 
 template <class T> class NiPointer {
@@ -58,7 +54,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.value;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
@@ -228,10 +224,6 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
 // @f4 0x140832b40
 namespace f4m_140832b40 {
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 
 template <class T> class NiPointer {
@@ -307,9 +299,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > H;
   static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

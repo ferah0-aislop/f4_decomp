@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -29,6 +30,7 @@
 #include <DirectXMath.h>
 #include "NiObjectNET.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1404a4050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -116,7 +118,6 @@ struct NiBound
     float m_fRadius;
 };
 class NiCamera;
-class NiUpdateData;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -136,18 +137,6 @@ public:
     unsigned char cMeshLODFadingLevel;      // 0x11d
     unsigned char ucCurrentMeshLODLevel;    // 0x11e
     unsigned char ucPreviousMeshLODLevel;   // 0x11f
-};
-// src: PDB 1.10.155 (NiUpdateData, its members and constructor)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
 };
 
 // src: PDB 1.10.155 (NiNode, NiTObjectArray, their members)

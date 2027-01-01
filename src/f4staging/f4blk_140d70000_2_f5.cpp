@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140d72380
@@ -9,19 +11,6 @@ namespace f4m_140d72380 {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
 template <class T> class BSTSingletonImplicit { public: static T& QInstance(); };
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 class ExtraDataList {
 public:
     bool HasType(uint8_t type) const

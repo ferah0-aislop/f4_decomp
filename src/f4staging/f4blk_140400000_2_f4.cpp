@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -14,6 +15,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x1404023f0
 namespace f4m_1404023f0 {
@@ -169,9 +172,6 @@ void TESObjectREFR::FilteredAddObject(bhkNPCollisionObject* object, bhkWorldNS::
 #pragma push_macro("VIRTUAL_SLOT")
 namespace f4m_140402680 {
 class TESObjectREFR;
-class NiObjectNET {};
-class NiAVObject : public NiObjectNET {};
-class NiNode;
 class BGSPrimitive;
 class hclBSWorld;
 class BSExtraData;
@@ -707,7 +707,6 @@ public:
 class bhkNPWorld;
 class hknpBSWorld;
 class ScrapHeap;
-class NiAVObject;
 class NiCamera;
 class NiCullingProcess;
 
@@ -717,28 +716,12 @@ public:
     bhkNPWorld* world;
 };
 
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0.0f), camera(0), cullingProcess(0), flags(0) {}
-
-    float time;
-    NiCamera* camera;
-    NiCullingProcess* cullingProcess;
-    unsigned int flags;
-};
 
 struct NiAVObjectVTable {
     void* inheritedMethods[0x1b0 / sizeof(void*)];
     void (*UpdateTransforms)(NiAVObject*, NiUpdateData&);
 };
 
-class NiAVObject {
-public:
-    void UpdateTransforms(NiUpdateData& update) { methods->UpdateTransforms(this, update); }
-
-private:
-    const NiAVObjectVTable* methods;
-};
 
 struct hknpBodyId {
     explicit hknpBodyId(unsigned int id) : value(id) {}

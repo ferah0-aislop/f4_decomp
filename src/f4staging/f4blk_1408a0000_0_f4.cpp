@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408a0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -73,15 +74,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -406,15 +398,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -680,17 +663,7 @@ public:
     NiPoint3 kLocation;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T>
 class NiPointer
@@ -719,7 +692,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
         T* pObj = 0;
-        bool bRes = Manager::Lookup(arHandle.uiHandle, &pObj);
+        bool bRes = Manager::Lookup(arHandle.iBits, &pObj);
         if (arSmartPointer.pObject != pObj)
         {
             if (pObj)
@@ -745,7 +718,7 @@ struct CachedActorPtr
 
     CachedActorPtr(const CachedActorDesc& aDesc)
     {
-        if (aDesc.hHandle.uiHandle != 0)
+        if (aDesc.hHandle.iBits != 0)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aDesc.hHandle, spActor);
             pActor = spActor.pObject;
@@ -770,7 +743,7 @@ public:
         const uint32_t& rHandle = pCached ? DAT_1438cce04 : uiHandle;
         CachedActorDesc kDesc;
         kDesc.pCached = pCached;
-        kDesc.hHandle.uiHandle = rHandle;
+        kDesc.hHandle.iBits = rHandle;
         return kDesc;
     }
 

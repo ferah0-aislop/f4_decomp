@@ -303,16 +303,7 @@ class TESObjectREFR;
 class TESRace;
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return uiHandle == arOther.uiHandle; }
-    unsigned int uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 template <class T, class Manager>

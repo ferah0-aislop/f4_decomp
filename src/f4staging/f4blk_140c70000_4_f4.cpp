@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c74a20
 namespace f4m_140c74a20 {
@@ -135,15 +137,7 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-public:
-    Handle m_handle;
-};
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:

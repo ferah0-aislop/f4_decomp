@@ -11,6 +11,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x14285b250
 namespace f4m_14285b250 {
@@ -506,10 +507,6 @@ void FUN_14285bc30()
 
 // @f4 0x14285bc60
 namespace f4m_14285bc60 {
-struct NiRTTI {
-    const char* m_pcName;           // src: reasoned name from the type descriptor
-    const NiRTTI* m_pkBaseRTTI;     // src: reasoned name from the base type chain
-};
 
 extern const NiRTTI DAT_145c09018;
 extern const NiRTTI DAT_145c0a478;

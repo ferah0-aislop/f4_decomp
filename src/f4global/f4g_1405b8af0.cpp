@@ -1,6 +1,8 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "NiUpdateData.h"
 
 class NiAVObject : public NiRefObject {};
 template<class T> class NiPointer {
@@ -13,12 +15,6 @@ public:
             old->DecRefCount();
         }
     }
-};
-struct NiUpdateData {
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 class BipedAnim {
 public:

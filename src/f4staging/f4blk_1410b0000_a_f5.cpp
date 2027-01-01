@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410ba080
 namespace f4m_1410ba080 {
@@ -16,11 +17,6 @@ public:
     }
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -29,7 +25,7 @@ public:
 
     ~BGSObjectInstance() {
         TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
             delete data;
     }
 };

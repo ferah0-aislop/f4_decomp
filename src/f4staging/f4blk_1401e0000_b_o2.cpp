@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSGeometry.h"
 
 // @f4 0x1401eb3c0
 namespace f4m_1401eb3c0 {
@@ -695,8 +696,6 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<VatsLambda>(NiAVOb
 // @f4 0x1401eba60
 namespace f4m_1401eba60 {
 struct NiNode;
-struct BSGeometry;
-struct BSGeometrySegmentData;
 struct BSScrapArray;
 
 enum BSVisitControl : uint32_t {
@@ -716,68 +715,6 @@ struct NiAVObject {
     virtual BSGeometry* IsGeometry();
 };
 
-struct BSGeometry {
-    virtual void VFunc00();
-    virtual void VFunc08();
-    virtual void VFunc10();
-    virtual void VFunc18();
-    virtual void VFunc20();
-    virtual void VFunc28();
-    virtual void VFunc30();
-    virtual void VFunc38();
-    virtual void VFunc40();
-    virtual void VFunc48();
-    virtual void VFunc50();
-    virtual void VFunc58();
-    virtual void VFunc60();
-    virtual void VFunc68();
-    virtual void VFunc70();
-    virtual void VFunc78();
-    virtual void VFunc80();
-    virtual void VFunc88();
-    virtual void VFunc90();
-    virtual void VFunc98();
-    virtual void VFuncA0();
-    virtual void VFuncA8();
-    virtual void VFuncB0();
-    virtual void VFuncB8();
-    virtual void VFuncC0();
-    virtual void VFuncC8();
-    virtual void VFuncD0();
-    virtual void VFuncD8();
-    virtual void VFuncE0();
-    virtual void VFuncE8();
-    virtual void VFuncF0();
-    virtual void VFuncF8();
-    virtual void VFunc100();
-    virtual void VFunc108();
-    virtual void VFunc110();
-    virtual void VFunc118();
-    virtual void VFunc120();
-    virtual void VFunc128();
-    virtual void VFunc130();
-    virtual void VFunc138();
-    virtual void VFunc140();
-    virtual void VFunc148();
-    virtual void VFunc150();
-    virtual void VFunc158();
-    virtual void VFunc160();
-    virtual void VFunc168();
-    virtual void VFunc170();
-    virtual void VFunc178();
-    virtual void VFunc180();
-    virtual void VFunc188();
-    virtual void VFunc190();
-    virtual void VFunc198();
-    virtual void VFunc1A0();
-    virtual void VFunc1A8();
-    virtual void VFunc1B0();
-    virtual void VFunc1B8();
-    virtual void VFunc1C0();
-    virtual void VFunc1C8();
-    virtual void VFunc1D0();
-    virtual BSGeometrySegmentData* GetSegmentData();
-};
 
 
 struct NiNode {

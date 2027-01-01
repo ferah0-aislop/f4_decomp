@@ -8,6 +8,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x14141f000
 namespace f4m_14141f000 {
@@ -336,30 +337,7 @@ namespace f4m_14141f410 {
 // GameScript::(anonymous)::ReadExtraData<lambda>: runs a functor on the extra data of a script object, either the
 // reference's own list or, for an item inside a container, the list of the matching inventory stack.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockValue;      // 04
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;     // 00
-};
 
 
 
@@ -472,30 +450,7 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -709,30 +664,7 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -938,30 +870,7 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

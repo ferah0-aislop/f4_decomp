@@ -8,6 +8,10 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140fa6000
 namespace f4m_140fa6000 {
@@ -634,21 +638,10 @@ void FUN_140fa69e0(SharedObject** slot, SharedObject* object)
 
 // @f4 0x140fa6ac0
 namespace f4m_140fa6ac0 {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 class NiTimeController;
 
-class NiObjectNET : public NiRefObject {
-public:
-    const char* name;
-    NiTimeController* controllers;
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 class NiTimeController : public NiRefObject {
 public:
@@ -729,8 +722,6 @@ extern const NiRTTI DAT_14609bd48;  // BSProceduralLightningController::Ni_RTTI
 BSProceduralLightningController* FUN_141b97e00(NiObjectNET* obj, const NiRTTI* rtti);
 void FUN_140fa7170(BSTEventSource<BSProceduralGeomEvent>* source, BSTEventSink<BSProceduralGeomEvent>* sink);
 
-class NiNode : public NiAVObject {
-};
 
 namespace BSVisit {
 enum BSVisitControl {

@@ -11,6 +11,7 @@
 #include "TESFullName.h"
 #include "TESFile.h"
 #include "TESTexture.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x1404980d0
 namespace f4m_1404980d0 {
@@ -25,16 +26,6 @@ struct ZoneData {
     Setting* pMaximumLevel;
 };
 
-struct TESWorldSpace {
-    char pad00[0x2BC];
-    char LvlDataCellStartX;
-    char LvlDataCellStartY;
-    unsigned char LvlDataCellWidthX;
-    unsigned char LvlDataCellWidthY;
-    unsigned char* pLvlDataCellA;
-
-    unsigned int GetDefaultLevelForCell(int aX, int aY) const;
-};
 
 
 extern "C" Actor* DAT_145aa4388;
@@ -42,8 +33,10 @@ extern "C" ZoneData DAT_1436eb150[8];
 extern "C" Setting* DAT_1436eb1d0;
 extern "C" float DAT_1436d2e28;
 
+}
 unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
 {
+    using namespace f4m_1404980d0;
     const unsigned int unlimitedLevel = 0xFFFFFFFFu;
     unsigned int result;
     if (pLvlDataCellA)
@@ -89,7 +82,6 @@ unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
 done:
     return result;
 }
-}   // namespace f4m_1404980d0
 
 // @f4 0x1404981f0
 namespace f4m_1404981f0 {

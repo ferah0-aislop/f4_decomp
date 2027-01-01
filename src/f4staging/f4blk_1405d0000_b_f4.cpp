@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocation.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1405db3c0
 namespace f4m_1405db3c0 {
@@ -152,28 +155,10 @@ unsigned int TESQuest::FUN_1405db540(const BGSRefCollectionAlias* arAlias)
 
 // @f4 0x1405db5b0
 namespace f4m_1405db5b0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
+
 
 template <class T>
 class NiPointer
@@ -195,19 +180,7 @@ public:
     T* m_pObject;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H kHandle;
-};
 
 class HandleManager;
 
@@ -874,8 +847,6 @@ public:
 };
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 template <class T>
 class NiPointer {
@@ -904,16 +875,7 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
 
 class HandleManager;
 
@@ -934,7 +896,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -987,26 +949,7 @@ public:
     uint32_t uiSize;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 
 class BGSBaseAlias {

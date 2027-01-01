@@ -7,19 +7,15 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1410943b0
 namespace f4m_1410943b0 {
 class Actor;
-template <unsigned int Bits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {
 public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
 };
 
 extern const float DAT_145ad85c4;
@@ -114,7 +110,7 @@ bool CombatTargetReservation::CanReserveTarget(
   for (unsigned i = 0; i < tempArray.size; ++i) {
     const CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
     const CombatArcReservation *reservation = arc.reservation;
-    if (reservation && reservation->actor.value == actor.value) {
+    if (reservation && reservation->actor.iBits == actor.iBits) {
       FUN_141096b30(&tempArray, i);
       break;
     }
@@ -401,15 +397,10 @@ bool CombatTargetReservation::ReserveTarget(CombatTargetLocation* apTargetLocati
 // @f4 0x141094c50
 namespace f4m_141094c50 {
 class Actor;
-template <unsigned int Bits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {
 public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
 };
 
 extern const float DAT_145ad85c4;
@@ -505,7 +496,7 @@ bool CombatTargetReservation::GetUnreservedAngle(
   for (unsigned i = 0; i < tempArray.size; ++i) {
     const CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
     const CombatArcReservation *reservation = arc.reservation;
-    if (reservation && reservation->actor.value == actor.value) {
+    if (reservation && reservation->actor.iBits == actor.iBits) {
       FUN_141096b30(&tempArray, i);
       break;
     }

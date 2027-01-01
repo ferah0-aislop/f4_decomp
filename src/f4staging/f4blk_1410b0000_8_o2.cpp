@@ -15,6 +15,7 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -473,20 +474,13 @@ bool CombatUtilities::IsInAttackRange(Actor* apAttacker, TESObjectREFR* apTarget
 
 // @f4 0x1410b84e0
 namespace f4m_1410b84e0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T>
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 };

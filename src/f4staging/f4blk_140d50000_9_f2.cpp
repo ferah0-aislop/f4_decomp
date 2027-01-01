@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d59480
 namespace f4m_140d59480 {
@@ -21,15 +23,7 @@ class Actor;
 class TESForm;
 class BGSLocation;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class AIProcess {
 public:
@@ -194,7 +188,7 @@ void TaskQueueInterface::QueueActorKill(Actor* __restrict apActor, float afDamag
         BSPackedTask task;
         memset(&task, 0, sizeof(task));
         task.uiType = 8;
-        task.kArgs[0].uiValue = apActor->GetHandle().iHandle;
+        task.kArgs[0].uiValue = apActor->GetHandle().iBits;
         task.kArgs[1].fValue = afDamage;
         task.kArgs[2].pValue = apDismemberData;
         float fForce = apActor->pCurrentProcess ? apActor->pCurrentProcess->GetDeathForce() : 1.0f;

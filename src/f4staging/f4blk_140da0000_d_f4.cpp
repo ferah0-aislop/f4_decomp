@@ -13,6 +13,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dad140
 namespace f4m_140dad140 {
@@ -308,15 +310,11 @@ void Actor::FUN_140dadc00() {
 
 // @f4 0x140dadd90
 namespace f4m_140dadd90 {
-template <int INDEX_BITS, int AGE_BITS> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
 extern const unsigned DAT_1438cce04;
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-  BSPointerHandle() { kHandle.uiHandle = DAT_1438cce04; }
+  BSPointerHandle() { kHandle.iBits = DAT_1438cce04; }
   BSPointerHandle(const BSPointerHandle &arOther) : kHandle(arOther.kHandle) {}
   BSPointerHandle &operator=(const BSPointerHandle &arOther) {
     kHandle = arOther.kHandle;
@@ -347,18 +345,13 @@ class AIProcess {
 public:
   void RemoveQueuedItem(TESBoundObject *apObject, unsigned int auiStackIndex);
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  volatile long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)))
       delete p;
   }
 };

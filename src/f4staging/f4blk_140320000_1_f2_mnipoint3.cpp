@@ -2,11 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403216b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -54,37 +57,7 @@ public:
 
 template <class T> class NiTFlags;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags)
-    {
-        fTime = aTime;
-        pCamera = 0;
-        Flags = aFlags;
-        RenderObjects = 0;
-        FadeNodeDepth = 0;
-    }
 
-    float fTime;
-    uint8_t unknown004[0x4];
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-    uint8_t unknown01c[0x4];
-};
-
-// src: PDB 1.10.155 (bases; the size, 0x120; gaps named by their offset)
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-
-    uint8_t unknown000[0x30];
-    NiTransform m_kLocal;
-    uint8_t unknown070[0xb0];
-};
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x170)
 class NiLight : public NiAVObject

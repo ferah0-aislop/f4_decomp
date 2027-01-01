@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "Actor.h"
 #include "NiRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e76f60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,18 +32,12 @@ public:
     BGSEquipTypeAccess equipType;
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long count;
-
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
     ~BGSObjectInstance() {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->count) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
     TESForm* object;

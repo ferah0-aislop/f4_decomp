@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <string.h>
+#include "NiObject.h"
 
 // @f4 0x141cca980
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,11 +21,6 @@ namespace f4m_141cca980 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-class NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI *GetRTTI() const;
-};
 
 class NiPlane {
 public:

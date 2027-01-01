@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142800000_f_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -18,12 +19,7 @@ namespace f4m_14280f330 {
 // src: PC_PDB_2019 0x14280f330
 // src: PDB 1.10.155 (base layouts and virtual slots)
 
-class NiRTTI;
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 class NiTexture : public NiObject {};
 
 template<class T>
@@ -49,44 +45,6 @@ private:
 };
 
 
-struct NiPoint4 {
-    float x, y, z, w;
-    void Set(float newX, float newY, float newZ, float newW) {
-        x = newX;
-        y = newY;
-        z = newZ;
-        w = newW;
-    }
-    NiPoint4& operator=(const NiPoint4& other) {
-        Set(other.x, other.y, other.z, other.w);
-        return *this;
-    }
-};
-struct __declspec(align(16)) NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-class NiAVObject : public NiObject {
-    const char* m_kName;
-    NiPointer<class NiTimeController> m_spControllers;
-    class NiExtraDataContainer* pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal, m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<class NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags, uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 class NiLight : public NiAVObject {};
 class BSLensFlareRenderData {
 public:

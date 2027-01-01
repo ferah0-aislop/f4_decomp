@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140eb0000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -8,6 +9,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ebd2f0
 namespace f4m_140ebd2f0 {
@@ -223,14 +226,6 @@ void FUN_140ebd2f0(uint8_t* self, float a1)
 
 // @f4 0x140ebdf00
 namespace f4m_140ebdf00 {
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) throw()
-      : uiHandle(other.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public H {};
 
 template <class T> class NiPointer {
 public:
@@ -301,7 +296,7 @@ extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
@@ -312,7 +307,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
-      aHandle.uiHandle = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
@@ -453,7 +448,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
                                                         syncedXPChange.value);
               xpSyncedWithHUDNotification = false;
               syncedXPChange.Reset();
-              const unsigned handle = CurrentMapMarkers[index].uiHandle;
+              const unsigned handle = CurrentMapMarkers[index].iBits;
               FUN_140ec3aa0().Notify(
                   TravelMarkerStateChange::Event(handle, marker));
             }

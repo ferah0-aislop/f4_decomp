@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c580a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -47,12 +48,6 @@ class NiTriShape;
 class NiTriStrips;
 class NiUpdateData;
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 
 class NiObject : public NiRefObject

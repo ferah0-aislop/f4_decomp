@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140af50e0
 namespace f4m_140af50e0 {
@@ -152,29 +154,7 @@ uint32_t FUN_140af5240(HeapItem10Array* array, HeapItem10Visitor** visitor)
 
 // @f4 0x140af52d0
 namespace f4m_140af52d0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 
@@ -296,29 +276,7 @@ int FUN_140af53e0(PairArray_140af53e0* array, void** context)
 
 // @f4 0x140af5480
 namespace f4m_140af5480 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 
@@ -378,29 +336,7 @@ uint32_t FUN_140af54d0(EntryArray* entries, void* context)
 
 // @f4 0x140af5540
 namespace f4m_140af5540 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 
@@ -428,29 +364,7 @@ void FUN_140af5540(LockedContainerOwner* owner, LockedVisitor& visitor)
 
 // @f4 0x140af5680
 namespace f4m_140af5680 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 
@@ -572,29 +486,7 @@ uint32_t FUN_140af57c0(EntryArray* entries, void* context)
 
 // @f4 0x140af5830
 namespace f4m_140af5830 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 

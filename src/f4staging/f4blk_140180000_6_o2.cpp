@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401860a0
 namespace f4m_1401860a0 {
@@ -531,7 +532,6 @@ public:
     void InitializeSkinnedDecal(DECAL_CREATION_DATA& data);
 };
 
-struct NiRTTI {};
 extern NiRTTI DAT_1458d4668;
 extern NiRTTI DAT_145a01260;
 extern bool DAT_1436d86b8;

@@ -10,6 +10,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -163,11 +164,6 @@ public:
     unsigned int uiRefCount;
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    unsigned int uiRefCount;
-};
 
 class TESBoundObject : public TESForm {};
 

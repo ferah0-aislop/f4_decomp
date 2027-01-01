@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include <string.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400e41f0
 namespace f4m_1400e41f0 {
@@ -431,22 +433,10 @@ void FUN_1400e4d60(ModelLoader* apThis, Object2* ahRef)
 
 // @f4 0x1400e4e00
 namespace f4m_1400e4e00 {
-struct BSReadWriteLock;
 void FUN_141b10930(BSReadWriteLock* lock);   // BSReadWriteLock::LockRead
 void FUN_141b10bf0(BSReadWriteLock* lock);   // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSReadWriteLock: owning thread id, then the lock count)
-struct BSReadWriteLock {
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
-// src: reasoned name. Holds a read lock for its scope.
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock() { if (lock) FUN_141b10bf0(lock); }
-    BSReadWriteLock* lock;
-};
 
 // The two queue counters this check reads; the queue type is not identified.
 struct WorkQueueCounters {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -7,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESWorldSpace.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400ad110
 namespace f4m_1400ad110 {
@@ -1122,18 +1124,12 @@ public:
     BSHandleRefObject handleRef;
 };
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : value(0) {}
-    uint32_t value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle {
 public:
     BSPointerHandle() {}
-    const unsigned int* Addr() const { return &handle.value; }
+    const unsigned int* Addr() const { return &handle.iBits; }
     Handle handle;
 };
 

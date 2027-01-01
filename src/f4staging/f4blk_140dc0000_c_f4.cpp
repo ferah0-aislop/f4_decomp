@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140dcce40
 namespace f4m_140dcce40 {
@@ -160,12 +161,6 @@ public:
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual destructor)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor)
 class ActorValueOwner

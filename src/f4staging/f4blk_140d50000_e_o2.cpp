@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <string.h>
 #include <emmintrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d5e1f0
 namespace f4m_140d5e1f0 {
@@ -437,12 +438,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 class TESObjectREFR;
 
-template <uint32_t BITS, uint32_t FLAGS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_Index;
-};
 
 template <class T, class Base>
 class BSPointerHandle : public Base
@@ -508,8 +503,8 @@ void TaskQueueInterface::QueueTransferActiveEffect(RefHandle_140d5ee70 ahFromTar
     _InterlockedIncrement(&arEffect.refCount);
     memset(&task, 0, sizeof(task));
     task.type = 0x70;
-    task.from = ahFromTarget.m_Index;
-    task.to = ahToTarget.m_Index;
+    task.from = ahFromTarget.iBits;
+    task.to = ahToTarget.iBits;
     task.effect = &arEffect;
     if (DAT_1437905d8)
     {

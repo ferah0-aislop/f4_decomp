@@ -12,25 +12,16 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411b5020
 namespace f4m_1411b5020 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -288,21 +279,10 @@ template class CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGener
 // @f4 0x1411b5190
 namespace f4m_1411b5190 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -589,21 +569,10 @@ template class CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGener
 // @f4 0x1411b5320
 namespace f4m_1411b5320 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -886,21 +855,10 @@ template class CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPat
 // @f4 0x1411b54c0
 namespace f4m_1411b54c0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1156,21 +1114,10 @@ template class CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPat
 // @f4 0x1411b5630
 namespace f4m_1411b5630 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1455,21 +1402,10 @@ template class CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPat
 // @f4 0x1411b57c0
 namespace f4m_1411b57c0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1739,21 +1675,10 @@ template class CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoa
 // @f4 0x1411b5960
 namespace f4m_1411b5960 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1993,21 +1918,10 @@ template class CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoa
 // @f4 0x1411b5ad0
 namespace f4m_1411b5ad0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 

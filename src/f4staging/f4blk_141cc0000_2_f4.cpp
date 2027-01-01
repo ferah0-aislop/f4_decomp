@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x141cc2a50
 namespace f4m_141cc2a50 {
@@ -122,16 +123,6 @@ struct NiTransform {
 };
 struct NiBound { float center[3], radius; };
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
 
 class BSTriShape : public BSGeometry {
 public:

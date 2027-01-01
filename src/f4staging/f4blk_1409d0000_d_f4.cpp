@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409dd880
 namespace f4m_1409dd880 {
@@ -88,11 +89,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

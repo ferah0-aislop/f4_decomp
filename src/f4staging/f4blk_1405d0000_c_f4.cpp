@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1405d0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 
 // @f4 0x1405dcf60
@@ -20,19 +23,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    H handle;
-};
 
 class TESObjectREFR;
 

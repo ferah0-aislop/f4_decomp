@@ -5,6 +5,7 @@
 #include <float.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c26390
 namespace f4m_141c26390 {
@@ -68,15 +69,6 @@ public:
     float m_kLocal_fScale;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class NiUpdateData {
-public:
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObjectNET;
 

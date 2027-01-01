@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -33,11 +34,6 @@ public:
   NiPoint3 Location;
 };
 class Actor : public TESObjectREFR {};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
 public:

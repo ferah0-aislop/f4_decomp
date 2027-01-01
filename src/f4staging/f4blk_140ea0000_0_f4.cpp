@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ea0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -14,6 +15,10 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140ea0240
 namespace f4m_140ea0240 {
@@ -23,18 +28,7 @@ class BGSLocation;
 class TESClimate;
 class TESObjectCELL;
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-};
 
 extern const uint32_t DAT_1438cce04;
 
@@ -524,7 +518,7 @@ public:
     {
         if ((m_uiRefCount & 0x3ff) == 0) {
             BSPointerHandle<Actor> h;
-            h.iHandle = DAT_1438cce04;
+            h.iBits = DAT_1438cce04;
             return h;
         }
         return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(this);
@@ -686,7 +680,6 @@ enum ENUM_FORM_ID
 
 
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class NiPoint3
 {
@@ -840,17 +833,6 @@ public:
 extern TESDataHandler* DAT_1458cf080;   // TESDataHandler::pinstanceS
 
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 struct NiMatrix3 { NiPoint3A entry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1400d7030
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
@@ -1122,11 +1123,6 @@ extern "C" const unsigned char DAT_142c49db8[];
 
 struct ScrapHeap;  // src: PDB 1.10.155
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* vftable;
-};
 
 // BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>  // src: PDB 1.10.155
 struct KeywordFormArray : BSScrapArrayAllocator, BSTArrayBase

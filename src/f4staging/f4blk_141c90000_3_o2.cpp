@@ -6,6 +6,7 @@
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c93010
 namespace f4m_141c93010 {
@@ -458,12 +459,6 @@ void FUN_141c93da0(const BasisDirection &input, BasisDirection *axes) {
 
 // @f4 0x141c93fd0
 namespace f4m_141c93fd0 {
-// Runtime type description of a NetImmerse object.  // src: CommonLibF4
-struct NiRTTI
-{
-	const char* name;   // 00
-	NiRTTI*     baseRTTI; // 08
-};
 
 // Fallout 4 fixed string: a pointer to an interned pool entry.  // src: PDB 1.10.155
 
@@ -492,7 +487,7 @@ void* FUN_141c93fd0(NiTexture* apTexture)
 					isTexture = 1;
 					goto haveResult;
 				}
-				rtti = rtti->baseRTTI;
+				rtti = rtti->m_pkBaseRTTI;
 			} while (rtti != nullptr);
 		}
 		isTexture = 0;

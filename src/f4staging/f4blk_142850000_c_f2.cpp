@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "BSGeometry.h"
 
 // @f4 0x14285c300
 namespace f4m_14285c300 {
@@ -114,7 +115,6 @@ namespace f4m_14285c570 {
 // partial: only the slots this function and its helpers reach are declared)
 
 class BSFadeNode;
-class BSGeometry;
 class BSMultiBoundRoom;
 class NiCamera;
 class NiLight;
@@ -192,13 +192,6 @@ public:
     uint8_t unknown160[0x10];
 };
 
-// src: PDB 1.10.155 (base, member at its offset, the size, 0x160)
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    uint8_t unknown130[0x30];
-};
 
 // src: PDB 1.10.155 (members, the constructors, the size, 0x1c)
 class NiFrustum

@@ -576,15 +576,6 @@ struct NiTransform
     float scale;
 };
 
-class NiObjectNET : public NiObject
-{
-private:
-    const char* name;
-    NiTimeController* controller;
-    NiExtraData** extraData;
-    unsigned short extraDataSize;
-    unsigned short extraDataCapacity;
-};
 
 
 class BSGeometry : public NiAVObject

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140670000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -9,6 +11,8 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "NiObjectNET.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14067adc0
 namespace f4m_14067adc0 {
@@ -44,12 +48,7 @@ public:
     T *m_pObject;
 };
 // src: PC_PDB_2019 BSUntypedPointerHandle<21,5>, BSPointerHandle<TESObjectREFR,...>.
-template<unsigned int IndexBits,unsigned int AgeBits> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    unsigned int iBits;
-};
+
 template<class T,class Base=BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Base
 {
 public:
@@ -106,14 +105,6 @@ class NiBound
 public:
     NiPoint3 m_kCenter;
     union { float m_fRadius; int m_iRadiusAsInt; };
-};
-class NiUpdateData
-{
-public:
-    NiUpdateData(float time=0.0f) : fTime(time),pCamera(0),Flags(0),RenderObjects(0),FadeNodeDepth(0) {}
-    float fTime;
-    NiCamera *pCamera;
-    unsigned int Flags,RenderObjects,FadeNodeDepth;
 };
 template<class T,class Owner> class NiTFlags
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -50,13 +51,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -217,23 +211,9 @@ bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
 namespace f4m_1406f67c0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-
-
-    uint32_t uiHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
+
 
 
 
@@ -316,7 +296,7 @@ public:
     // src: PC_PDB_2019 0x14000ac90 (inline in the engine header; the game keeps one out-of-line copy)
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPtr)
     {
-        const uint32_t uiBits = arHandle.uiHandle;
+        const uint32_t uiBits = arHandle.iBits;
         if (uiBits)
         {
             const uint32_t uiIndex = uiBits & 0x1FFFFF;
@@ -426,24 +406,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
 
 // @f4 0x1406f6970
 namespace f4m_1406f6970 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class HandleManager;
 
 
@@ -468,7 +431,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -479,7 +442,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -584,7 +547,7 @@ bool BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(BGSProcessContex
         const int64_t count = PotentialTargets.size;
         for (int64_t i = 0; i < count; ++i) {
             SandBoxTarget& target = static_cast<SandBoxTarget*>(PotentialTargets.data)[i];
-            if (target.hTarget.uiHandle == hCurrentTargetObject.uiHandle)
+            if (target.hTarget.iBits == hCurrentTargetObject.iBits)
                 target.uiUnknown08 = 0;
         }
     }

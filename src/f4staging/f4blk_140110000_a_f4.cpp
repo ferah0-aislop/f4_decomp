@@ -17,22 +17,14 @@
 #include "TESBoundObject.h"
 #include "TESFile.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14011a350
 namespace f4m_14011a350 {
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H handle;
-};
 
 class HandleManager;
 
@@ -231,28 +223,7 @@ public:
     BSContainer::ForEachResult ForEach(TFunctor& arFunctor) const;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
-
-// Holds a lock for reading for its scope.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { arLock.LockForRead(); }
-
-    ~BSAutoReadLock() {
-        if (pLock != NULL) {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BGSInventoryList {
 public:

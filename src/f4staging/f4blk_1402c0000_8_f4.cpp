@@ -13,6 +13,9 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "TESFile.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1402c84f0
 namespace f4m_1402c84f0 {
@@ -327,24 +330,9 @@ namespace f4m_1402c89e0 {
 class HandleManager;
 class BGSScene;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -559,21 +547,7 @@ public:
     bool StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abGreeting);
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    ~BSPointerHandle() {}
-    const unsigned int* GetHandle() const { return &handle.uiHandle; }
-    Handle handle;
-};
 
 template <class T>
 class NiPointer
@@ -606,7 +580,7 @@ public:
 
 bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer)
 {
-    unsigned int uiHandle = arHandle.handle.uiHandle;
+    unsigned int uiHandle = arHandle.iBits;
     if (uiHandle != 0)
     {
         unsigned int uiIndex = uiHandle & 0x1fffff;
@@ -656,7 +630,6 @@ extern TESObjectREFR* DAT_145aa4388;
 extern const float DAT_142c48d60;
 bool FUN_1402c21f0(BGSScene* apScene);
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 template <class T, class Owner> class NiTFlags {
 public:
     void SetBit(T mask) { m_uFlags |= mask; }

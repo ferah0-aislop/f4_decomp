@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140de61a0
 namespace f4m_140de61a0 {
@@ -576,8 +577,6 @@ namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
 
-class TESForm;
-class TESBoundObject;
 
 class TESPackage
 {
@@ -592,14 +591,6 @@ public:
     void SetItemBeingUsed(TESBoundObject* apObject);
 };
 
-class BGSInventoryItem
-{
-public:
-    unsigned int SumStackCounts() const;
-
-    TESBoundObject* pObject;        // 0x00
-    void* spStackData;              // 0x08
-};
 
 class HasObjectsFunctor
 {

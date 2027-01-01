@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <float.h>
+#include "NiRTTI.h"
 
 // @f4 0x140324630
 namespace f4m_140324630 {
@@ -33,16 +34,12 @@ struct NiPoint3 {
            z <= 32767.0f && z >= -32768.0f;
   }
 };
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *parent;
-};
 struct NiExtraData {
   virtual ~NiExtraData();
   virtual void *getObject();
   virtual const NiRTTI *getRTTI() const;
   bool isKindOf(const NiRTTI *expected) const {
-    for (const NiRTTI *type = getRTTI(); type; type = type->parent)
+    for (const NiRTTI *type = getRTTI(); type; type = type->m_pkBaseRTTI)
       if (type == expected)
         return true;
     return false;

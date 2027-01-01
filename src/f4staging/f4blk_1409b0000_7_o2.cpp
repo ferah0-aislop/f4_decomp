@@ -99,11 +99,6 @@ protected:
 };
 
 class Actor;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle>
 class BSPointerHandle {
 public:
@@ -141,12 +136,6 @@ namespace f4m_1409b7320 {
 
 class Actor;
 
-template <unsigned int T_BITS, unsigned int T_FLAGS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 
 template <class T1, class T2>
@@ -258,11 +247,6 @@ unsigned int FindFirstGreaterEqualSorted<
 // @f4 0x1409b73b0
 namespace f4m_1409b73b0 {
 class Actor;
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
 template <class A, class B>
 struct BSTTuple

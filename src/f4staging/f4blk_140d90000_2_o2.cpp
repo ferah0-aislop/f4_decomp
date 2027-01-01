@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d928f0
 namespace f4m_140d928f0 {
@@ -22,7 +23,6 @@ class TESTopic;
 class TESTopicInfo;
 class PlayerCamera;
 class SubtitleManager;
-template<unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class B> class BSPointerHandle : public B {
 public:
     BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }

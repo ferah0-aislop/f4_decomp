@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -13,6 +14,8 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140091220
 namespace f4m_140091220 {
@@ -111,22 +114,8 @@ void ExtraDataList::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* 
 // @f4 0x140091380
 namespace f4m_140091380 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 
@@ -202,7 +191,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
 {
     ScopedMemoryContext kContext(0x5e);
     unsigned int* pLinkedRefs;
-    if (ahRef.kHandle.uiBits != DAT_1438cce04.kHandle.uiBits)
+    if (ahRef.iBits != DAT_1438cce04.iBits)
         pLinkedRefs = FUN_1400a2800();
     else
     {
@@ -210,12 +199,12 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
         pLinkedRefs = pData ? pData->pLinkedRefs : 0;
     }
     if (pLinkedRefs)
-        pLinkedRefs[aiWhich] = ahRef.kHandle.uiBits;
+        pLinkedRefs[aiWhich] = ahRef.iBits;
     BSPortal* pPortal = GetPortal();
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     BSPointerHandle<TESObjectREFR> hmasterRoom = spref ? BSPointerHandle<TESObjectREFR>(spref->pExtraList->FUN_1400919e0()) : DAT_1438cce04;
-    if (!hmasterRoom.kHandle.uiBits)
+    if (!hmasterRoom.iBits)
         hmasterRoom = ahRef;
     NiPointer<TESObjectREFR> spmasterRoomRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hmasterRoom, spmasterRoomRef);
@@ -235,11 +224,6 @@ namespace f4m_140091550 {
 // src: PC_PDB_2019 (reference handle types and base class).
 class TESObjectREFR;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value; // src: reasoned from handle comparisons.
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {
@@ -248,7 +232,7 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        this->value = other.value;
+        this->iBits = other.iBits;
         return *this;
     }
 };
@@ -333,7 +317,7 @@ void ExtraDataList::AddRoomLinkedRoomRef(ObjectRefHandle ahRef)
     AutoMemContext memoryContext(kRoomLinkMemoryContext);
 
     RoomRefData* roomData;
-    if (ahRef.value != DAT_1438cce04) {
+    if (ahRef.iBits != DAT_1438cce04) {
         roomData = FUN_1400a28f0(this);
     } else {
         const unsigned char roomRefDataType = 0x77;
@@ -345,15 +329,15 @@ void ExtraDataList::AddRoomLinkedRoomRef(ObjectRefHandle ahRef)
         typedef BSSimpleList<ObjectRefHandle> RoomLink;
         bool alreadyLinked = false;
         for (const RoomLink* entry = &roomData->linkedRooms; entry; entry = entry->m_pkNext) {
-            if (entry->m_item.value == ahRef.value) {
+            if (entry->m_item.iBits == ahRef.iBits) {
                 alreadyLinked = true;
                 break;
             }
         }
 
-        if (!alreadyLinked && ahRef.value != 0) {
+        if (!alreadyLinked && ahRef.iBits != 0) {
             RoomLink* rooms = &roomData->linkedRooms;
-            if (rooms->m_item.value == 0) {
+            if (rooms->m_item.iBits == 0) {
                 rooms->m_item = ahRef;
             } else {
                 RoomLink* next = static_cast<RoomLink*>(MemoryManager::Instance().Allocate(sizeof(RoomLink), 0, false));

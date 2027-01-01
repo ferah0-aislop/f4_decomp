@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <limits.h>
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140b1b280
 namespace f4m_140b1b280 {
@@ -745,11 +746,6 @@ extern void FUN_141b0f2e0(MemoryManager *, void *, bool) throw();
 class TESBoundObject;
 class BGSObjectInstanceExtra;
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 
 class DynamicMemoryManagementPol;
 template <class T, int Max, class Policy> class BSStringT {
@@ -825,7 +821,7 @@ struct SpData {
   ~SpData() {
     TBO_InstanceData *object = ptr;
     if (object) {
-      if (_InterlockedDecrement(&object->refCount) == 0)
+      if (_InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
         delete object;
     }
   }

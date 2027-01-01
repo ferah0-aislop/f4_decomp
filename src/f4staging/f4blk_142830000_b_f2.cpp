@@ -9,6 +9,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14283b090
 namespace f4m_14283b090 {
@@ -68,13 +69,6 @@ struct NiTransform {
 struct NiBound {
     NiPoint3 m_kCenter;
     float m_fRadius;
-};
-struct NiUpdateData {
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
 };
 class NiAVObject : public NiObjectNET {
 public:

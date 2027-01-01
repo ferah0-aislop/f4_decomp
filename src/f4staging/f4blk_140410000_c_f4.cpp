@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14041c2b0
 namespace f4m_14041c2b0 {
@@ -18,13 +21,6 @@ namespace BSContainer
     };
 }
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -34,7 +30,7 @@ public:
     {
         TBO_InstanceData* data = spInstanceData;
         if (data) {
-            if (_InterlockedDecrement(&data->uiRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
                 delete data;
         }
     }
@@ -125,29 +121,7 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class CollectUsedUniqueIDsVisitor;
 

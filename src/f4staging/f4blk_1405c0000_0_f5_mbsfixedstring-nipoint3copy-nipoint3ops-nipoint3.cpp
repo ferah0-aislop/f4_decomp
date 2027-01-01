@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiExtraData.h"
@@ -11,6 +12,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1405c09b0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -94,13 +96,6 @@ class BSTransformExtra : public NiExtraData {
     static void *operator new(size_t size) throw() {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
-};
-class NiUpdateData {
-  public:
-    float fTime;
-    void *pCamera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 class TESNPC {
   private:

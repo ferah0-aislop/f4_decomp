@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14129d3f0
 namespace f4m_14129d3f0 {
@@ -131,18 +133,13 @@ struct REFR_LOCK
     TESBoundObject* key;  // 08
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount
 {
     static void Release(T* apObject)
     {
-        if (_InterlockedDecrement(&apObject->uiRefCount) == 0) {
+        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&apObject->uiRefCount)) == 0) {
             delete apObject;
         }
     }
@@ -171,11 +168,6 @@ public:
     ~ExtraDataList();
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance
 {

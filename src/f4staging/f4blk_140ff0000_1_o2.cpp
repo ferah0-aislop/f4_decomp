@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -330,27 +331,6 @@ public:
 	}
 };
 
-// src: PDB 1.10.155
-template <unsigned int INDEX_BITS, unsigned int FLAG_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iBits;	// +00
-
-	BSUntypedPointerHandle() : iBits(0)
-	{
-	}
-
-	BSUntypedPointerHandle(const BSUntypedPointerHandle &arOther) : iBits(arOther.iBits)	// src: F4SE
-	{
-	}
-
-	BSUntypedPointerHandle &operator=(const BSUntypedPointerHandle &arOther)	// src: F4SE
-	{
-		iBits = arOther.iBits;
-		return *this;
-	}
-};
 
 // src: PDB 1.10.155
 template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >

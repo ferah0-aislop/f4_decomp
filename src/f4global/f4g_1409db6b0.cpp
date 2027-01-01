@@ -4,13 +4,13 @@
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
 
 class ActorValueInfo;
 class BGSAction;
 class BGSBodyPart;
 class ExtraDataList;
 class HitData;
-class TBO_InstanceData;
 class TESBoundObject;
 
 // Constants and globals of the power armor damage model. // src: PDB 1.10.155
@@ -27,13 +27,6 @@ extern float DAT_1438068d0;                   // 25.0f: fPowerArmorCriticalDamag
 extern TESObjectREFR* DAT_1459d6fd0;          // TESObjectREFR::pPlayerRefr
 extern unsigned __int64 DAT_1459d75c8;        // ActorEquipManager::pinstanceS
 
-// Item instance data; the reference count sits behind the vftable. // src: PDB 1.10.155
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();   // 0x00
-    long refCount;                 // 0x08
-};
 
 
 // The body part of the limb that took the hit. // src: PDB 1.10.155
@@ -232,7 +225,7 @@ unsigned int FUN_1409db6b0(BGSInventoryItem* apItem, const DamageExternalLimbFun
                 FUN_140e1c0b0(DAT_1459d75c8, arFunctor->arHitActor, &arObject, 1u, nullptr,
                               *arFunctor->uistackcount, false, true, false, false, nullptr);
                 TBO_InstanceData* pInstanceData = arObject.spInstanceData;
-                if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->refCount) == 0)
+                if (pInstanceData != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&pInstanceData->uiRefCount)) == 0)
                 {
                     delete pInstanceData;
                 }

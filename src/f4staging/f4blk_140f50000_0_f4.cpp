@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f50000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,6 +9,10 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "TESFaction.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f50410
 namespace f4m_140f50410 {
@@ -24,7 +29,6 @@ struct BSWriteLocker {
     BSReadWriteLock* lock;
 };
 
-template <unsigned B, unsigned S> class BSUntypedPointerHandle { public: uint32_t bits; };
 template <class T, class H> class BSPointerHandle { public: uint32_t bits; };
 
 class Actor;
@@ -95,26 +99,9 @@ struct BSAutoLockWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-// src: PC_PDB_2019 (class name)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    // The engine's handle has a user copy constructor; the game's code for passing handles depends on it.
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-
-    uint32_t handle;
-};
 
 class Actor;
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    bool operator==(const BSPointerHandle& other) const { return handle.handle == other.handle.handle; }
-
-    Handle handle;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -189,7 +176,6 @@ namespace f4m_140f507b0 {
 
 
 class Crime;
-class TESForm;
 class TESFaction;
 
 class AIProcess {
@@ -256,17 +242,7 @@ public:
     T* m_pObject;
 };
 
-template <int BITS, int GEN>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 struct BSHandleEntry {
     uint32_t uiHandleBits;
@@ -283,7 +259,7 @@ class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arPointer)
     {
-        const uint32_t uiBits = arHandle.handle.uiHandle;
+        const uint32_t uiBits = arHandle.iBits;
         if (uiBits) {
             const uint32_t uiIndex = uiBits & 0x1fffff;
             BSHandleEntry& rEntry = DAT_1438cd030[uiIndex];
@@ -298,24 +274,10 @@ public:
     }
 };
 
-struct BSReadWriteLock {
-    volatile long lockState;
-    uint32_t ownerThread;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);
 void FUN_141b10bf0(BSReadWriteLock* lock);
 
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { FUN_141b10930(pLock); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            FUN_141b10bf0(pLock);
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 struct BGSCrimeGoldEvent {
     TESObjectREFR* pVictim;

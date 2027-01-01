@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140d50000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d51240
 namespace f4m_140d51240 {
@@ -691,21 +694,9 @@ uint32_t FUN_140d51c30(void* self, void* pArg1, void* pArg2)
 namespace f4m_140d51c70 {
 class Actor;
 
-// A handle to a reference: index and age bits.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-
-    uint32_t iHandle;
-};
 
 // A typed reference handle.  src: PC_PDB_2019 (BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
+
 
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {

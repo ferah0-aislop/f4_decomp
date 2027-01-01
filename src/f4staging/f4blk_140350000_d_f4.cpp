@@ -9,6 +9,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSAutoReadLock.h"
 
 // @f4 0x14035d830
 namespace f4m_14035d830 {
@@ -17,15 +18,6 @@ extern void *AllocateDefaultAlignedBytes(size_t);
 class TESWorldSpace;
 enum IO_TASK_PRIORITY {};
 
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 namespace BSBTreeFile {
 template <class KEY, unsigned int PAGE_SIZE> struct PageBasics {

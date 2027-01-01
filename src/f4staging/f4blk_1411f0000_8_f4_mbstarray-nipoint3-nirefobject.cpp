@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -22,12 +23,6 @@ namespace f4m_1411f8180 {
 #define NIREFOBJECT_SPECIAL_MEMBERS
 
 class Actor;
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : iBits(h.iBits) {}
-  unsigned iBits;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class Actor {
 public:

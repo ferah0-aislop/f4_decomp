@@ -11,6 +11,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14030d040
 namespace f4m_14030d040 {
@@ -452,11 +453,6 @@ public:
     unsigned int GetInventoryObjectCount(const TESBoundObject*) const;
 };
 class Actor : public TESObjectREFR {};
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class BGSObjectInstance {
 public:
     TESForm* object;
@@ -464,7 +460,7 @@ public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);
     void ReleaseInstanceData() {
         TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
             delete data;
     }
 };

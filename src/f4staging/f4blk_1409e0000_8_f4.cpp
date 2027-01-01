@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_1409e0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409e89c0
 namespace f4m_1409e89c0 {
@@ -118,12 +121,6 @@ template <class A, class B> struct BSTTuple {
 };
 typedef BSTTuple<const BGSMod::Attachment::Mod *, unsigned char> ModAndIndex;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
@@ -165,22 +162,6 @@ public:
 };
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry DAT_1438cd030[];
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned owningThread;
-  volatile unsigned lockCount;
-};
-class BSAutoReadLock {
-public:
-  explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 class ExtraDataList {
 public:
   void *pRefCount;

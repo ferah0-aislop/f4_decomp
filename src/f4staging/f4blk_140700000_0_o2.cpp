@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140700000
 namespace f4m_140700000 {
@@ -410,13 +412,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -424,25 +419,7 @@ public:
 class TESObjectREFR;
 
 
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    virtual ~BGSLoadGameBuffer();
-    // src: reasoned name (slot 1, the save version being loaded)
-    virtual uint8_t GetVersion() const;
 
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    template <class T, class Handle>
-    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
-    void FUN_140d06d40(BSFixedString& string);                     // loads a pooled string
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: RTTI (IPackageData)
 class IPackageData
@@ -658,13 +635,6 @@ struct PathingStreamLoadGame
     BGSLoadGameBuffer* m_buffer;    // 08
 };
 
-// src: PC_PDB_2019 (AITimeStamp)
-struct AITimeStamp
-{
-    void LoadGame(BGSLoadGameBuffer* buffer);
-
-    float m_time;
-};
 
 // src: PC_PDB_2019 (IProcedureTreeExecState)
 class IProcedureTreeExecState

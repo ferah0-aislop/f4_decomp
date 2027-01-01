@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <stdint.h>
+#include "NiObject.h"
 
 // @f4 0x14282d000
 namespace f4m_14282d000 {
@@ -642,15 +643,7 @@ bool FUN_14282d770(Context_14282d770* context, Target_14282d770* target, Source_
 
 // @f4 0x14282d800
 namespace f4m_14282d800 {
-class NiRTTI;
 
-// Scene-graph object; only the RTTI getter is used here.
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void Unk01();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 extern NiRTTI DAT_1467230f8;
 extern NiRTTI DAT_146733118;

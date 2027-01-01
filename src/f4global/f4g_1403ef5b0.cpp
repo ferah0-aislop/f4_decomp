@@ -1,17 +1,11 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
 
 class TESObjectREFR;
 class NiAVObject;
-class BGSLoadGameBuffer {
-public:
-  virtual ~BGSLoadGameBuffer();
-  virtual unsigned char GetVersion() const;
-  char Buffer[0x18];
-  unsigned iBufferSize, iBufferPosition;
-  bool LoadFormID(unsigned int &);
-  void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class BGSLoadFormData {
 public:
   char formData[0x18];
@@ -77,14 +71,6 @@ public:
   static void UpdateProduce3D(TESObjectREFR &, NiAVObject *, bool);
 };
 class TESContainer;
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned int index;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle();
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ReferenceHandle;
 struct ReferenceDispatch {
   void *formAndReferenceMethods[0x88];
@@ -171,7 +157,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
       if (!FUN_14014f1f0(data.objectReference->cFormType) || handles->containerRef == DAT_1438cce04)
         spExtraList->RemoveExtra(handles, true);
       else if (handles->originalRef == DAT_1438cce04) {
-        handles->originalRef = GetHandle().index;
+        handles->originalRef = GetHandle().iBits;
       }
     }
   }

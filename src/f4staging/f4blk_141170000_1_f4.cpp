@@ -9,6 +9,11 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
+#include "Actor.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1411710e0
 namespace f4m_1411710e0 {
@@ -139,21 +144,9 @@ void* FUN_141171810(void* actor, const Goal_141171810& goal, const SearchStd_141
 namespace f4m_141171fb0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
@@ -182,10 +175,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
 
 // src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
 // Q14: the handle is taken by reference to a copy the caller makes; taken by value, the save buffer is read
@@ -197,18 +186,9 @@ inline NiPointer<Actor> LookupActorByHandleRef(BSPointerHandle<Actor>& handle)
     return spref;
 }
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer: its BGSSaveGameBuffer base is at 0)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
+
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp

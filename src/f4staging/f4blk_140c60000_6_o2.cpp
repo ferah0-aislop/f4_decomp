@@ -609,13 +609,6 @@ int FUN_140c664f0(const NonActorMagicCaster*)
 
 // @f4 0x140c66500
 namespace f4m_140c66500 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

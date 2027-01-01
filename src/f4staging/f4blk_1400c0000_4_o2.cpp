@@ -17,6 +17,8 @@
 #include "BSFixedString.h"
 #include "HandleManager.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
+#include "BSExtraData.h"
 
 // @f4 0x1400c4000
 namespace f4m_1400c4000 {
@@ -846,21 +848,8 @@ namespace f4m_1400c49f0 {
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiHandle == arOther.kHandle.uiHandle; }
 
-    Handle kHandle;
-};
 
 // The engine's dynamic array over the shared allocator and base.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>)
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1193,33 +1182,9 @@ void* InitializeDefaultParameters(void* parameters)
 namespace f4m_1400c4d80 {
 extern NiPoint3 DAT_145c08da0;    // the default spline half extents (a global NiPoint3)
 
-// src: PC_PDB_2019 (class key); only what this function needs
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual unsigned char GetVersion() const;                                             // slot 1
 
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);       // 0x140d06e20
-};
 
-class BGSLoadFormData {
-public:
-    void* pUnknown;
-};
 
-// src: PC_PDB_2019 (class key and bases)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
-};
-
-// src: RTTI; only what this function needs
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;           // 0x08
-    unsigned short usFlags;       // 0x10
-    unsigned char ucType;         // 0x12
-};
 
 // src: RTTI
 class ExtraBendableSplineParams : public BSExtraData {

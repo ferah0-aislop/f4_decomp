@@ -3,11 +3,13 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14128c410
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -34,14 +36,6 @@ public:
   }
 };
 
-class NiUpdateData {
-public:
-  NiUpdateData() : time(0.0f), a0(0), a1(0), a2(0), a3(0), flags(0) {}
-  float time;
-  unsigned int pad;
-  unsigned int a0, a1, a2, a3;
-  unsigned int flags;
-};
 
 struct NiPoint4 {
   float x, y, z, w;

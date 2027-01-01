@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiTransform.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 extern float DAT_145c08da0;
 extern float DAT_145c08da4;
 extern float DAT_145c08da8;
@@ -28,38 +30,14 @@ void* GetOptionalEmbeddedMember(Record_1404c3690* record);
 void* AllocateDefaultAlignedBytes(size_t size);
 void ProcessForwardableRequest(void* target, void* request);
 class BSTextureSet;
-class NiNode;
 class bhkWorld;
 struct BSXFlags
 {
     bool pad_00[0x18];
     uint32_t flags;
 };
-class NiAVObject;
 extern "C" BSXFlags* FUN_140422040(NiAVObject* object, void* key, uint8_t* created);
 class NiUpdateData;
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual void vf_03();
-    virtual void vf_02();
-    virtual NiNode* IsNode();
-    void Update(NiUpdateData& arData);
-    NiNode* m_parent;
-    void* m_name;
-    void* m_controllers;
-    void* m_extra;
-    NiTransform m_local;
-};
-class NiNode : public NiAVObject
-{
-public:
-    // src: PC_PDB_2019, inferred slot 62
-    inline void DetachChildAt(int32_t index, NiPointer<NiAVObject>& outChild) {
-        typedef void (*Detach)(NiNode*,unsigned int,NiPointer<NiAVObject>&);
-        (*reinterpret_cast<Detach**>(this))[62](this,index,outChild);
-    }
-};
 class NiUpdateData
 {
 public:
@@ -338,7 +316,7 @@ void TESObjectREFR::RebuildBendableSpline(bool abCreatePhysics, NiAVObject* apOb
             ? static_cast<BSTextureSet*>(GetOptionalEmbeddedMember(pBase->m_pTextureSet))
             : 0;
         BSProceduralGeometry::BendableSpline::CreateInstance(pNode, params, pTexSet, false, false);
-        pNode->m_local.m_Translate = data.Location;
+        pNode->m_kLocal.m_Translate = data.Location;
         if (abCreatePhysics)
         {
             bhkWorld::RemoveObjects(apObj, true, true);

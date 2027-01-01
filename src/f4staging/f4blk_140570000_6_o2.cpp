@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "NiRTTI.h"
 
 // @f4 0x140576020
 namespace f4m_140576020 {
@@ -245,11 +246,6 @@ void BGSQuestInstanceText_StringDataArray::Clear(bool freeMemory)
 
 // @f4 0x140576c80
 namespace f4m_140576c80 {
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 class NiObject
 {
@@ -271,7 +267,7 @@ NiObject* FUN_140576c80(NiObject* object)
     NiObject* result = 0;
     if (object)
     {
-        if (object->GetRTTI()->name == DAT_1459da838.name || object->GetRTTI()->name == DAT_1458e29a8.name)
+        if (object->GetRTTI()->m_pcName == DAT_1459da838.m_pcName || object->GetRTTI()->m_pcName == DAT_1458e29a8.m_pcName)
             result = object;
     }
     return result;

@@ -1,16 +1,19 @@
 // src/f4staging/f4blk_140c70000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 #include "BGSEquipIndex.h"
+#include "NiUpdateData.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c7ded0
 namespace f4m_140c7ded0 {
 class BGSEquipSlot;
 class TESObjectWEAP;
-class NiUpdateData;
 
 namespace MagicSystem
 {
@@ -18,12 +21,6 @@ namespace MagicSystem
 }
 
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    uint32_t uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -44,15 +41,6 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0) {}
-    float fTime;
-    void* pCamera;
-    uint64_t uiFlags;
-    uint32_t uiRenderObjects;
-};
 
 class NiTransform
 {
@@ -69,14 +57,6 @@ public:
     float m_fRadius;
 };
 
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-    uint8_t pad000[0x70];
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-};
 
 class ActorMagicCaster
 {

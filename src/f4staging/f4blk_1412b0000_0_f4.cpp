@@ -37,9 +37,6 @@ template <class T, class H> class BSPointerHandle : public H {
 public:
     BSPointerHandle(const BSPointerHandle &o) { this->value = o.value; }
 };
-template <unsigned A, unsigned B> struct BSUntypedPointerHandle {
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern bool FUN_14000ab60(ObjectRefHandle &aHandle, TESObjectREFR *&spSmartPointerOut);
@@ -87,7 +84,7 @@ public:
 // src: PC_PDB_2019 0x1412b0130
 void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
     bool bShow = false;
-    if (ahFurniture.value != DAT_1438cce04 && ahFurniture.value != DAT_145adc3b4) {
+    if (ahFurniture.iBits != DAT_1438cce04 && ahFurniture.iBits != DAT_145adc3b4) {
         TESObjectREFR *pOut = 0;
         FUN_14000ab60(ahFurniture, pOut);
         NiPointer<TESObjectREFR> spFurnitureRef(pOut);
@@ -109,7 +106,7 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
         }
     }
     if (bShow) {
-        DAT_145adc3b4 = ahFurniture.value;
+        DAT_145adc3b4 = ahFurniture.iBits;
         UIMessageQueue *pQueue = DAT_1458d0ac8;
         FUN_14204cb90(pQueue, FUN_14204c270(), 1);
     } else if (DAT_145adc3b4 != DAT_1438cce04) {
@@ -549,19 +546,15 @@ struct HandleEntry {
   HandleRef *object;
 };
 extern HandleEntry DAT_1438cd030[];
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class TESObjectREFR;
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { iBits = other.iBits; }
   ~BSPointerHandle() {}
   bool IsValid() const {
-    unsigned index = value & 0x1fffff;
+    unsigned index = iBits & 0x1fffff;
     const HandleEntry &entry = DAT_1438cd030[index];
-    if ((entry.state & (1u << 26)) && ((entry.state ^ value) & 0x3e00000) == 0)
+    if ((entry.state & (1u << 26)) && ((entry.state ^ iBits) & 0x3e00000) == 0)
       return (entry.object->refCount >> 11) == index;
     return false;
   }
@@ -621,11 +614,6 @@ enum UI_MESSAGE_RESULTS
 class TESObjectREFR;
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle
-{
-    uint32_t packedHandle;
-};
 
 
 template <class T, class Manager>

@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140f90350
 namespace f4m_140f90350 {
@@ -524,11 +525,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

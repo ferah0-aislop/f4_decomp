@@ -1013,13 +1013,7 @@ namespace f4m_1406aeb60 {
 class HandleManager;
 class ObjectListItem;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 class BSHandleRefObject {
 public:

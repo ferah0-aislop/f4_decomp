@@ -10,6 +10,8 @@
 #include "TESForm.h"
 #include "ExtraDataList.h"
 #include "BSPointerHandle.h"
+#include "BSAutoReadLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140bcf0a0
 namespace f4m_140bcf0a0 {
@@ -896,7 +898,6 @@ BSContainer::ForEachResult FUN_140bcfc90(const ConditionalTextArray_140bcfc90* e
 
 // @f4 0x140bcfdb0
 namespace f4m_140bcfdb0 {
-class TESBoundObject;
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -915,34 +916,10 @@ public:
     };
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
 
-private:
-    BSReadWriteLock* pLock;
-};
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -1124,7 +1101,6 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEach
 namespace f4m_140bcfef0 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
 class TESObjectREFR;
-template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
@@ -1193,7 +1169,6 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerQuestHo
 namespace f4m_140bcffb0 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
 class TESObjectREFR;
-template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
 class ExtraDataList {
 public:
  void GetUniqueID(unsigned short&,unsigned int&)const;

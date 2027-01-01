@@ -9,6 +9,8 @@
 #include <float.h>
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1400fa0a0
 namespace f4m_1400fa0a0 {
@@ -400,8 +402,6 @@ void ProcessType41ObjectWithLowCount(void*, uint8_t* object)
 namespace f4m_1400faac0 {
 // src: PC_PDB_2019 0x1400faac0
 
-class NiAVObject;
-class NiNode;
 class TESObjectCELL;
 class Actor;
 
@@ -726,77 +726,7 @@ public:
 
 extern ProcessLists* DAT_1458cee98;
 
-class NiNode {
-public:
-    virtual void NiNodeSlot000();
-    virtual void NiNodeSlot001();
-    virtual void NiNodeSlot002();
-    virtual void NiNodeSlot003();
-    virtual void NiNodeSlot004();
-    virtual void NiNodeSlot005();
-    virtual void NiNodeSlot006();
-    virtual void NiNodeSlot007();
-    virtual void NiNodeSlot008();
-    virtual void NiNodeSlot009();
-    virtual void NiNodeSlot00a();
-    virtual void NiNodeSlot00b();
-    virtual void NiNodeSlot00c();
-    virtual void NiNodeSlot00d();
-    virtual void NiNodeSlot00e();
-    virtual void NiNodeSlot00f();
-    virtual void NiNodeSlot010();
-    virtual void NiNodeSlot011();
-    virtual void NiNodeSlot012();
-    virtual void NiNodeSlot013();
-    virtual void NiNodeSlot014();
-    virtual void NiNodeSlot015();
-    virtual void NiNodeSlot016();
-    virtual void NiNodeSlot017();
-    virtual void NiNodeSlot018();
-    virtual void NiNodeSlot019();
-    virtual void NiNodeSlot01a();
-    virtual void NiNodeSlot01b();
-    virtual void NiNodeSlot01c();
-    virtual void NiNodeSlot01d();
-    virtual void NiNodeSlot01e();
-    virtual void NiNodeSlot01f();
-    virtual void NiNodeSlot020();
-    virtual void NiNodeSlot021();
-    virtual void NiNodeSlot022();
-    virtual void NiNodeSlot023();
-    virtual void NiNodeSlot024();
-    virtual void NiNodeSlot025();
-    virtual void NiNodeSlot026();
-    virtual void NiNodeSlot027();
-    virtual void NiNodeSlot028();
-    virtual void NiNodeSlot029();
-    virtual void NiNodeSlot02a();
-    virtual void NiNodeSlot02b();
-    virtual void NiNodeSlot02c();
-    virtual void NiNodeSlot02d();
-    virtual void NiNodeSlot02e();
-    virtual void NiNodeSlot02f();
-    virtual void NiNodeSlot030();
-    virtual void NiNodeSlot031();
-    virtual void NiNodeSlot032();
-    virtual void NiNodeSlot033();
-    virtual void NiNodeSlot034();
-    virtual void NiNodeSlot035();
-    virtual void NiNodeSlot036();
-    virtual void NiNodeSlot037();
-    virtual void NiNodeSlot038();
-    virtual void NiNodeSlot039();
-    virtual void NiNodeSlot03a();
-    virtual void NiNodeSlot03b();
-    virtual void NiNodeSlot03c();
-    virtual void DetachChild(NiAVObject* apChild);
-};
 
-class NiAVObject {
-public:
-    char pad00[0x28];
-    NiNode* m_pkParent;
-};
 
 class TESObjectCELL : public TESForm {
 public:

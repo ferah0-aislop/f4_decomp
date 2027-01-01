@@ -485,10 +485,6 @@ public:
   }
   T* ptr;
 };
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int value;
-};
 class HandleManager;
 class TESObjectREFR;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -633,10 +629,6 @@ public:
       delete object;
   }
   T* ptr;
-};
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int value;
 };
 class HandleManager;
 class TESObjectREFR;

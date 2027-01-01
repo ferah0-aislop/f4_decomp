@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140f8d510
 namespace f4m_140f8d510 {
@@ -62,18 +63,13 @@ public:
     T* pLock;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& arOther) { this->iHandle = arOther.iHandle; }
-    bool operator==(const BSPointerHandle& arOther) const { return this->iHandle == arOther.iHandle; }
+    bool operator==(const BSPointerHandle& arOther) const { return this->iBits == arOther.iBits; }
 };
 
 class AnimationObject {
@@ -170,10 +166,6 @@ public:
 };
 
 class TESObjectREFR;
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle(const BSPointerHandle &o) { this->iBits = o.iBits; }

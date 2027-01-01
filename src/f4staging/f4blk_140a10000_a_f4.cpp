@@ -5,35 +5,14 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BGSInventoryList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140a1a800
 namespace f4m_140a1a800 {
-class TESBoundObject;
 
-struct BSReadWriteLock
-{
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
 
-    void LockForRead();
-    void UnlockRead();
-};
-
-struct BSAutoReadLock
-{
-    BSReadWriteLock* pLock;
-
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock)
-    {
-        pLock->LockForRead();
-    }
-
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-};
 
 struct BGSInventoryItemStack
 {
@@ -86,23 +65,6 @@ struct BGSInventoryItemRange
     BGSInventoryItemRange() : pEnd(0), pCur(0) {}
 };
 
-struct BGSInventoryList
-{
-    uint64_t uiField00;
-    uint64_t uiField08;
-    uint64_t uiField10;
-    uint64_t uiField18;
-    uint64_t uiField20;
-    uint64_t uiField28;
-    uint64_t uiField30;
-    uint64_t uiField38;
-    uint64_t uiField40;
-    uint64_t uiField48;
-    uint64_t uiField50;
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> kData;
-    uint64_t uiField70;
-    BSReadWriteLock rwLock;
-};
 
 struct HUDAmmoCountState
 {
@@ -185,13 +147,13 @@ void TESObjectREFR::ForEachEquippedItem<EquippedAmmoCountFunctor>(const Equipped
     if (!pList)
         return;
 
-    BSAutoReadLock kLock(pList->rwLock);
+    BSAutoReadLock kLock(pList->RWLock);
 
     BGSInventoryItemRange kRange;
-    if (pList->kData.size)
+    if (pList->DataA.size)
     {
-        kRange.pCur = static_cast<const BGSInventoryItem*>(pList->kData.data);
-        kRange.pEnd = kRange.pCur + pList->kData.size;
+        kRange.pCur = static_cast<const BGSInventoryItem*>(pList->DataA.data);
+        kRange.pEnd = kRange.pCur + pList->DataA.size;
     }
 
     for (BSTArray<BGSInventoryItem>::const_iterator it(kRange.pCur), itEnd(kRange.pEnd); it != itEnd; ++it)

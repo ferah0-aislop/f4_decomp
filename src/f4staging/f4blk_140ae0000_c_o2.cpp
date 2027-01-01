@@ -1,9 +1,13 @@
 // src/f4staging/f4blk_140ae0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140aec010
 namespace f4m_140aec010 {
@@ -890,29 +894,11 @@ public:
     void* pHandle;
 };
 
-// A handle to a reference.  src: PC_PDB_2019 (class names)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-    unsigned int iHandle;
-};
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 class TESObjectREFR;
 
-class TESForm;
 class TESObject;
 class TESBoundObject;
-class BGSKeyword;
 class ExtraDataList;
-// The keywords of a form.  src: PC_PDB_2019 (class name)
-class BGSKeywordForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-};
 // An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSInventoryItem {
 public:

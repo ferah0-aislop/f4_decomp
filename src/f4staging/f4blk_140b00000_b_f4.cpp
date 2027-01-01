@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_140b00000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <memory>
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b0b840
 namespace f4m_140b0b840 {
@@ -70,18 +73,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-    unsigned int handle;
-};
-// A handle to an object of one type.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 // A placed object.  src: PC_PDB_2019 (class name)
 class TESObjectREFR {
@@ -661,16 +652,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
-// A handle to an object of one type.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at

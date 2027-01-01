@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1412461e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -169,15 +171,6 @@ struct NiTransform {
 class NiNode;
 class NiCamera;
 
-class NiUpdateData {
-public:
-    NiUpdateData(float afTime = 0.0f, uint64_t auiFlags = 0) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0) {}
-
-    float fTime;                 // 0x0
-    NiCamera* pCamera;           // 0x8
-    uint64_t uiFlags;            // 0x10
-    uint32_t uiRenderObjects;    // 0x18
-};
 
 class NiAVObject : public NiRefObject {
 public:

@@ -9,6 +9,8 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401f6170
 namespace f4m_1401f6170 {
@@ -243,19 +245,8 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 
 class HandleManager;

@@ -4,11 +4,11 @@
 #include "BSNonReentrantSpinLock.h"
 #include "NiRefObject.h"
 #include "Setting.h"
+#include "BSGeometry.h"
 
 // @f4 0x1407b9370
 namespace f4m_1407b9370 {
 class BGSTerrainNode;     // src: PDB 1.10.155
-class BSGeometry;         // src: PDB 1.10.155
 class BSMultiBoundNode;   // src: PDB 1.10.155
 class NiTexture;          // src: PDB 1.10.155
 
@@ -35,7 +35,6 @@ public:
     T* m_pObject;   // 0
 };
 
-class BSGeometry : public NiRefObject {};        // src: PDB 1.10.155
 class BSMultiBoundNode : public NiRefObject {};  // src: PDB 1.10.155
 
 namespace BSTextureDB

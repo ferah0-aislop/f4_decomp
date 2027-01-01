@@ -2,20 +2,14 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
 class BGSProjectile : public TESBoundObject {
 public:
     ENUM_FORM_ID GetProjectileRefFormType();
-};
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
-template<class T, class Handle = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) { handle = rhs.handle; }
 };
 template<class T> class NiPointer {
 public:
@@ -79,7 +73,7 @@ extern HandleEntry DAT_1438cd030[];
 template<class T,class Manager>
 bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut)
 {
-    unsigned bits = aHandle.handle;
+    unsigned bits = aHandle.iBits;
     if (bits) {
         unsigned index = bits & 0x1fffff;
         unsigned age = bits & 0x3e00000;
@@ -87,7 +81,7 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
         spSmartPointerOut = static_cast<T*>(entry.pointer);
         if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
             (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
-            aHandle.handle = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {

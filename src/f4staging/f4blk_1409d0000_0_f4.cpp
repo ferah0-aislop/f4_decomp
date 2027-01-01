@@ -15,6 +15,9 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409d0050
 namespace f4m_1409d0050 {
@@ -106,28 +109,7 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;  // +00 guess
-    unsigned int uiLockCount;     // +04 guess
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;  // guess
-};
 
 
 
@@ -339,11 +321,6 @@ public:
     unsigned char cNotifying;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

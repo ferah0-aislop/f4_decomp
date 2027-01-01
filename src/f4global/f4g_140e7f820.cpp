@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
 
 class TESWorldSpace;
 
@@ -123,10 +124,6 @@ struct MiddleHighProcessData {
 };
 
 class EquippedRefObject : public NiRefObject {};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 struct BGSObjectInstance {
   TESBoundObject *object;
   TBO_InstanceData *instanceData;

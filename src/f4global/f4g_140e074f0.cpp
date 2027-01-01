@@ -22,6 +22,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 class AIProcess;
 class HitData;
@@ -128,15 +129,6 @@ protected:
     void DoWeaponKillForce(Actor* apAggressor, float afDamage, float afForceMultiplier, NiPoint3 const& arHitDirection, NiPoint3 const& arHitLocation, bool abRanged, HitData const* apHitData);
 };
 
-// src: reasoned (field names; the layout is what this function writes: 0, null, 2, 0, 0)
-class NiUpdateData {
-public:
-    float fTime;
-    void* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiUpdateCount;
-};
 
 
 class AIProcess {

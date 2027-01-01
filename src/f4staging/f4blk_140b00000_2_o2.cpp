@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b02070
 namespace f4m_140b02070 {
@@ -423,14 +425,6 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  bool operator==(const BSPointerHandle &rhs) const { return this->value == rhs.value; }
-};
 
 class TESBoundObject;
 class TESObjectREFR;

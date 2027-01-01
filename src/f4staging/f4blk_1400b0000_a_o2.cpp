@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400b0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,37 +10,18 @@
 #include "BSPointerHandle.h"
 #include "TESFile.h"
 #include "BGSKeyword.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
+#include "BSExtraData.h"
 
 // @f4 0x1400ba1d0
 namespace f4m_1400ba1d0 {
-class TESForm;
-class BGSKeyword;
-class TESObjectREFR;
 
 extern BGSKeyword* DAT_1458df790;
 extern BGSKeyword* DAT_1458df6b0;
 
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
-    void SaveVariableSizedValue(unsigned int auiValue);
 
-    uint8_t pad00[0x18];
-};
 
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    uint8_t Header[0x10];
-    TESForm* pForm;
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint8_t pad10[0x08];
-};
 
 template <class T, uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -482,15 +464,6 @@ void FormCountOwner::FUN_1400ba670(SaveBuffer* buffer) {
 namespace f4m_1400ba920 {
 class TESObjectREFR;
 
-// The engine's pointer handle.  src: PC_PDB_2019
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    unsigned int m_handle;
-};
 
 
 // The activate data attached to a reference.  src: PC_PDB_2019
@@ -523,7 +496,7 @@ REF_ACTIVATE_DATA* GetActivateDataFromList(TESObjectREFR* apRef, BSSimpleList<RE
     while (node && (node->m_pkNext || node->m_item))
     {
         REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle == href.m_handle)
+        if (item->hActivateRef.iBits == href.iBits)
             return item;
         node = node->m_pkNext;
     }

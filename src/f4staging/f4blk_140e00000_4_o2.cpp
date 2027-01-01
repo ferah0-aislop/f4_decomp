@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e04000
 namespace f4m_140e04000 {
@@ -313,13 +314,7 @@ enum ACTOR_STANCE_MODIFIER : unsigned int;
 __declspec(nothrow) unsigned int GetStanceKey(ACTOR_STANCE stance, ACTOR_STANCE_MODIFIER modifier);
 
 // src: PC_PDB_2019 0x1402f7b50, with the reference count inferred from instance destruction
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
 
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1402f7b50, with fields inferred from the instance layout
 class BGSObjectInstance
@@ -332,7 +327,7 @@ public:
     __declspec(nothrow) ~BGSObjectInstance()
     {
         TBO_InstanceData* instanceData = instance;
-        if (instanceData && _InterlockedDecrement(&instanceData->refCount) == 0) {
+        if (instanceData && _InterlockedDecrement(reinterpret_cast<long*>(&instanceData->uiRefCount)) == 0) {
             delete instanceData;
         }
     }

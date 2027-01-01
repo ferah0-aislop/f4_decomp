@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e46aa0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -23,13 +24,6 @@ enum ACTOR_LOS_LOCATION
     LOS_LOCATION_EYE = 0,
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -38,7 +32,7 @@ public:
     ~BSTSmartPointer()
     {
         T* p = pObject;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
+        if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0)
             delete p;
     }
     T* get() const { return pObject; }

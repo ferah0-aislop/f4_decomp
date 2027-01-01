@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401cc0a0
 namespace f4m_1401cc0a0 {
@@ -1090,11 +1091,6 @@ struct Unknown1401ccd50Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The run-time type of a scene graph object: its name and its parent type.  src: PC_PDB_2019 NiRTTI
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* parent;
-};
 
 // NiPSysMeshEmitter::ms_RTTI and BSPSysInheritVelocityModifier::ms_RTTI (by the casts that follow them).
 extern const NiRTTI DAT_145c0bd68;
@@ -1123,7 +1119,7 @@ public:
             if (type == &rtti) {
                 return true;
             }
-            type = type->parent;
+            type = type->m_pkBaseRTTI;
         }
         return false;
     }

@@ -4,18 +4,11 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <float.h>
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c67750
 namespace f4m_141c67750 {
-// src: Gamebryo 2.6 CoreLibs/NiMain/NiRTTI.h
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-};
 
 // src: Gamebryo 2.6 CoreLibs/NiMain/NiObject.h, NiRTTI.h
 class NiObject : public NiRefObject
@@ -93,12 +86,6 @@ public:
     NiTimeController* GetControllers() const { return m_spControllers; }
 };
 
-// src: PC_PDB_2019 NiUpdateData
-class NiUpdateData
-{
-public:
-    float fTime;
-};
 
 // src: PC_PDB_2019 NiTFlags<unsigned short,NiTimeController>, Gamebryo 2.6 CoreLibs/NiMain/NiFlags.h
 template <class T, class Owner>

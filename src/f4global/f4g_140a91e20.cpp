@@ -9,15 +9,12 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -26,30 +23,7 @@ public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-private:
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : pLock(lock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class TESBoundObject;
 
@@ -110,7 +84,7 @@ public:
     // depends on the compiler seeing that it keeps no pointer to the NiPointer.
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        const unsigned int uiBits = arHandle.iHandle;
+        const unsigned int uiBits = arHandle.iBits;
         if (uiBits)
         {
             const unsigned int uiIndex = uiBits & 0x1fffff;
@@ -120,7 +94,7 @@ public:
             if (!((rEntry.uiBits >> 26) & 1) || (rEntry.uiBits & 0x3e00000) != uiAge
                 || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
             {
-                arHandle.iHandle = 0;
+                arHandle.iBits = 0;
                 arSmartPointer = 0;
             }
         }
@@ -215,7 +189,7 @@ extern SettingT<INISettingCollection> uQCInventorySortThreshold;
 // src: PC_PDB_2019 0x140a91e20
 void HUDQuickContainerDataModel::UpdateInventoryInterface(ObjectRefHandle ahContainerRef, bool aShouldHideList)
 {
-    if (InvInterface.hInventoryRef.iHandle != ahContainerRef.iHandle) {
+    if (InvInterface.hInventoryRef.iBits != ahContainerRef.iBits) {
         InvInterface.SetInventoryRef(ahContainerRef);
         InvInterface.QueueListUpdate();
     }

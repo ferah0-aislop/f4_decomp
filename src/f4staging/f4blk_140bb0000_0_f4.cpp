@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140bb05d0
 namespace f4m_140bb05d0 {
@@ -210,18 +211,13 @@ namespace f4m_140bb0bc0 {
 class TESForm;
 class EffectItem;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;   // 08
-};
 
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
     TESForm* pObject;                    // 00

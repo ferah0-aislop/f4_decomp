@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fc0980
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -40,7 +41,6 @@ class NiNode;
 class AIProcess;
 class VATSCommand;
 class HandleManager;
-class TBO_InstanceData;
 class TESObjectWEAP;
 class bhkNPCollisionObject;
 
@@ -564,11 +564,6 @@ public:
 };
 template<class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance
 {

@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,7 +46,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;

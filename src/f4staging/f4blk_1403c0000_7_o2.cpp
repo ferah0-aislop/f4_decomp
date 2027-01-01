@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403c0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -8,6 +9,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403c78f0
 namespace f4m_1403c78f0 {
@@ -136,22 +139,8 @@ bool ShouldUpdateFadeNode(TESObjectREFR const& arRef, BSFadeNode& arFadeNode)
 // @f4 0x1403c79e0
 namespace f4m_1403c79e0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 

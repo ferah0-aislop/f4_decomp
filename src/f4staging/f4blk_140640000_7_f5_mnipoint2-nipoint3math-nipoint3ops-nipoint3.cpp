@@ -14,6 +14,8 @@
 #include "Setting.h"
 #include <math.h>
 #include <intrin.h>
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140647ce0
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -26,7 +28,6 @@ namespace f4m_140647ce0 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiRTTI;
 class NiColor;
 class NiColorA;
 
@@ -62,54 +63,7 @@ public:
     float a;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 class NiProperty : public NiObjectNET
 {

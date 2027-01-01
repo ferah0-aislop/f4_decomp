@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 // @f4 0x140c55060
 namespace f4m_140c55060 {
@@ -543,11 +544,6 @@ int FUN_140c55870(SearchArray* object, const uint32_t& target)
 
 // @f4 0x140c558d0
 namespace f4m_140c558d0 {
-// Gamebryo's RTTI record: the class name and the base class's record.
-struct NiRTTI {
-    const char* name;       // +0x00
-    const NiRTTI* base;     // +0x08
-};
 
 // The RTTI record every element is tested against.
 extern NiRTTI DAT_145a6ac98;
@@ -598,7 +594,7 @@ int FUN_140c558d0(EntryArray* array, void** ppValue)
                     entry->unk30 = 0;
                 break;
             }
-            rtti = rtti->base;
+            rtti = rtti->m_pkBaseRTTI;
         } while (rtti);
         ++it;
     }

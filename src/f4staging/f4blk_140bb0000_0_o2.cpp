@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140bb0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BGSKeyword.h"
+#include "BGSObjectInstance.h"
+#include "ActorValue.h"
 
 // @f4 0x140bb0180
 namespace f4m_140bb0180 {
@@ -393,15 +396,9 @@ int FUN_140bb0420(__int64 a0, __int64 a1)
 
 // @f4 0x140bb0a60
 namespace f4m_140bb0a60 {
-class TESForm;
-class TBO_InstanceData;
 class Actor;
 class BGSDamageType;
 
-class BGSObjectInstance {
-public:
-    BGSObjectInstance(TESForm*, TBO_InstanceData*);
-};
 
 class BGSEntryPoint {
 public:
@@ -409,11 +406,6 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT, Actor*, ...);
 };
 
-class ActorValue {
-public:
-    char pad0[0xa8];
-    void* damageType;
-};
 
 template <class T> class BSTSingletonImplicit {
 public:
@@ -477,7 +469,7 @@ int FUN_140bb0a60(Source* source, Target* target, int amount)
 
     float value = (float)amount * (*source->unk08) * factor;
     void* compared = target->damageType;
-    void* singletonField = ((ActorValue*)&BSTSingletonImplicit<ActorValue>::QInstance())->damageType;
+    void* singletonField = ((ActorValue*)&BSTSingletonImplicit<ActorValue>::QInstance())->pDAMAGE_RESISTANCE;
     if (compared == singletonField)
         value += *source->unk10;
 

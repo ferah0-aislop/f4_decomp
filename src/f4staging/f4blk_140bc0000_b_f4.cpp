@@ -7,6 +7,10 @@
 #include <string.h>
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bcb060
 namespace f4m_140bcb060 {
@@ -213,26 +217,6 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 
 // @f4 0x140bcb820
 namespace f4m_140bcb820 {
-// A lock with readers and writers.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint8_t pad00[8];
-};
-// Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->UnlockRead();
-        }
-    }
-    BSReadWriteLock* lock;
-};
 
 // The kinds of forms.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
 enum ENUM_FORM_ID {
@@ -249,17 +233,6 @@ namespace BSContainer {
 }
 
 
-// An item in an inventory.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 class TESObjectREFR;
 
 // The extra data of a reference or a stack.  src: PC_PDB_2019 (class name)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_1_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_16.h"
@@ -8,6 +9,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1409d1200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,19 +27,7 @@ class NiPoint3;
 class TESObjectREFR;
 class Actor;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long iRefCount;   // 0x08
-};
 
-class BGSObjectInstance {
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);   // 0x1402f7b50
-
-    TESForm* pObject;                    // 0x00
-    TBO_InstanceData* spInstanceData;    // 0x08
-};
 
 class ActorEquipManager {
 public:
@@ -145,7 +136,7 @@ BSContainer::ForEachResult PowerArmorUnequipLambda::FUN_1409d1200(const ArmorSta
     DAT_1459d75c8->UnequipObject(pActor, object, 1, 0, 0xFFFFFFFF, false, true, false, false, 0);
 
     TBO_InstanceData* pInstanceData = object.spInstanceData;
-    if (pInstanceData && _InterlockedDecrement(&pInstanceData->iRefCount) == 0) {
+    if (pInstanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstanceData->uiRefCount)) == 0) {
         delete pInstanceData;
     }
 
@@ -346,11 +337,6 @@ struct CollectContainer {
 };
 extern void FUN_1409d8a20(void *, CollectItems &);
 extern void FUN_1409d9360(TESContainer *, CollectContainer &);
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *object;
@@ -358,7 +344,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = instance;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
 };

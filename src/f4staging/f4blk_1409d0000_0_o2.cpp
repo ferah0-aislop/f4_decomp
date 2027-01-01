@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409d03b0
 namespace f4m_1409d03b0 {
@@ -102,13 +103,6 @@ struct BSTTuple
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> DamageTypeArray;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;
-};
 
 class TESObjectARMO
 {

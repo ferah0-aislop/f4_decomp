@@ -8,20 +8,12 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e3cd00
 namespace f4m_140e3cd00 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -185,16 +177,7 @@ bool AIProcess::ActivateLastDoor(Actor* apActor)
 namespace f4m_140e3cfb0 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class Base = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Base
-{
-};
 
 class Actor : public TESObjectREFR
 {

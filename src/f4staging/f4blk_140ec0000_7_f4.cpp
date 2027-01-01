@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ec7bc0
 namespace f4m_140ec7bc0 {
@@ -148,19 +150,7 @@ public:
 
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() { this->handle = 0; }
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -213,7 +203,7 @@ void PerkUtilities::CreateGrenadeTrajectory(const BGSObjectInstanceT<TESObjectWE
         NiPoint3 loc(0.0f, 0.0f, DAT_143729258);
         ref->SetLocationOnReference(loc);
         DAT_145aa4388->parentCell->AddReference(ref, false);
-        DAT_145ac7c1c = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(ref).handle;
+        DAT_145ac7c1c = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(ref).iBits;
         DAT_145ac7bb8 = arWeapon.object->GetProjectile(0, arWeapon.instanceData);
         DAT_145ac7c38 = DAT_145aa4388->GetWeaponEquipIndex(arWeapon).uiIndex;
         ref->refHandle.DecRefCount();

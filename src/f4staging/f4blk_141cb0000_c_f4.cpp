@@ -130,9 +130,6 @@ public:
     long m_uiRefCount;
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 
 class BSMultiBoundRoom;

@@ -15,12 +15,6 @@ namespace f4m_1411de1e0 {
 class TESForm;
 class TESObjectREFR;
 
-// An untyped handle to a reference: an index and an age.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
@@ -333,17 +327,7 @@ class TESForm;
 class Actor;
 class CombatPath;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;   // name is a guess
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR
 {

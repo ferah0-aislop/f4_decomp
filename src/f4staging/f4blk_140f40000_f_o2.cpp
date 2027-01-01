@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f40000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -8,6 +9,8 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f4f000
 namespace f4m_140f4f000 {
@@ -1036,13 +1039,7 @@ Crime::Crime() : Lock(BSReadWriteLock())
 // @f4 0x140f4fff0
 namespace f4m_140f4fff0 {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<T,BSUntypedPointerHandle<21,5> >, 4 bytes)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
 
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -1067,25 +1064,6 @@ struct TESFileContainer {
 // Form type 0x2D: an actor base (NPC_).  src: modding community (form type list)
 enum { FORM_TYPE_NPC = 0x2D };
 
-// Instance data of an object; virtual names are from the modding community.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    virtual void* GetKeywordData() const;
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void* GetBlockBashData() const;
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentArray() const;
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void* GetMaterialSwapArray() const;
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-    virtual float GetWeight() const;
-    virtual int GetValue() const;
-};
 
 template <class T> class BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>

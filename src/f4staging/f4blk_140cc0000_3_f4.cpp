@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_140cc0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc3120
 namespace f4m_140cc3120 {
@@ -44,20 +47,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return uiHandle == arHandle.uiHandle; }
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
 
 class TESObjectREFR;
 
@@ -149,7 +139,7 @@ public:
     bool GetAt(const key_type& aKey, value_type& arValue) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, aKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, aKey.iBits, 0);
         entry_type* pEntry = BSTScatterTableKernel<Traits>::GetAt(pTable, uiHash, aKey);
         bool bFound = pEntry != 0;
         if (bFound)
@@ -254,24 +244,9 @@ struct BSAutoLockWriteLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry
@@ -292,7 +267,7 @@ struct BSTScatterTableDefaultHashPolicy
 	unsigned int GetHash(const Key& akKey) const
 	{
 		unsigned int uiHash;
-		BSCRC32::GenerateCRC(uiHash, akKey.iHandle, 0);
+		BSCRC32::GenerateCRC(uiHash, akKey.iBits, 0);
 		return uiHash;
 	}
 };
@@ -425,24 +400,9 @@ struct BSAutoLockWriteLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 template <class Key, class Value, template <class, class> class Storage>
 struct BSTScatterTableEntry
@@ -463,7 +423,7 @@ struct BSTScatterTableDefaultHashPolicy
 	unsigned int GetHash(const Key& akKey) const
 	{
 		unsigned int uiHash;
-		BSCRC32::GenerateCRC(uiHash, akKey.iHandle, 0);
+		BSCRC32::GenerateCRC(uiHash, akKey.iBits, 0);
 		return uiHash;
 	}
 };

@@ -629,12 +629,7 @@ void FUN_140807ba0(Owner_140807ba0* self)
 // @f4 0x140807bf0
 namespace f4m_140807bf0 {
 // src: PC_PDB_2019 0x140411410
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t value; // src: reasoned from the handle comparison
-};
+
 
 
 class TESObjectREFR
@@ -742,7 +737,7 @@ bool BGSFootIkRaycastInterfaceDB::GetCastResults(TESObjectREFR& arRefr, bool& ar
         if (!CachedRaycastA[index].graphCastResults)
         {
             const ObjectRefHandle cachedRefr = CachedRaycastA[index].refr;
-            if (cachedRefr.value == arRefr.GetHandle().value)
+            if (cachedRefr.iBits == arRefr.GetHandle().iBits)
             {
                 arbHit = CachedRaycastA[index].hit;
                 found = true;

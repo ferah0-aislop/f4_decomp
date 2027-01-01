@@ -254,11 +254,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

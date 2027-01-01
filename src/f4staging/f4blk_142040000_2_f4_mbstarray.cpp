@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142042430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,28 +26,6 @@ public:
 };
 namespace BSCRC32 { void GenerateCRC(unsigned& aiCRC, unsigned __int64 aiValue, unsigned aiSeed); }
 namespace InterfaceStrings { const BSFixedString& QTopMenu(); }
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    unsigned uiLock;
-};
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& aLock) : pLock(&aLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-private:
-    BSReadWriteLock* pLock;
-};
 class BSAutoWriteLock
 {
 public:

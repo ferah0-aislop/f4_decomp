@@ -10,6 +10,7 @@
 #include "OBJ_REFR.h"
 #include <stdlib.h>
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1403fd150
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -230,19 +231,6 @@ public:
     BSReadWriteLock DataLock;           // 78
 };
 
-// Q14: the read lock held for a scope
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class lambda_f5aeb87ce47e6d80026f2fe45e791488
 {

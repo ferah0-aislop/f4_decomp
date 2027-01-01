@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140e246e0
 namespace f4m_140e246e0 {
@@ -285,12 +286,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-// src: PDB 1.10.155 (class, the virtual destructor in slot 0; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (the virtual destructor in slot 0, SetGraphVariable with its parameters; the size,
 // 0x8)

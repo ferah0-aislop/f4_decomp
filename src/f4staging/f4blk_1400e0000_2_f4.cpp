@@ -116,16 +116,11 @@ inline bool ResolveHandle_14000ac90(const unsigned int* apHandle, SmartPtr_14000
     return arSmartPointer.pObject != 0;
 }
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; }
+    BSPointerHandle(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; }
 };
 
 class TESObjectCELL {
@@ -214,7 +209,7 @@ void QueuedReference::DoAttach3D()
 {
     MemoryContextScope scope(uiMemContext);
     SmartPtr_14000ac90 spref;
-    uint32_t handle = hRef.uiHandle;
+    uint32_t handle = hRef.iBits;
     ResolveHandle_14000ac90(&handle, spref);
     if (spref) {
         uint32_t prio = cPriority;
@@ -315,12 +310,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:

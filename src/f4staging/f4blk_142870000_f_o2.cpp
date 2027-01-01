@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14287f380
 namespace f4m_14287f380 {
@@ -91,31 +93,7 @@ void BSBatchRenderer::RenderBatches(int aiShader, bool abAlphaPass, unsigned int
 
 // @f4 0x14287f770
 namespace f4m_14287f770 {
-class BSReadWriteLock
-{
-public:
-    unsigned char pad00[0x08];
-    void LockForRead();
-    void UnlockRead();
-};
 
-class BSAutoReadLock
-{
-public:
-    BSReadWriteLock* pLock;
-
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock)
-    {
-        pLock->LockForRead();
-    }
-
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-};
 
 class NiExtraData
 {

@@ -4,6 +4,7 @@
 #include <cfloat>
 #include <math.h>
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410b7600
 namespace f4m_1410b7600 {
@@ -240,11 +241,6 @@ public:
   char formState[0x1a];
   unsigned char cFormType;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -252,7 +248,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
       delete old;
   }
 };

@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e310d0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -22,13 +24,7 @@ class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

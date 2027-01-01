@@ -10,11 +10,8 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 template <class T> class BGSInstanceDataPointer {
 public:
   T *ptr;

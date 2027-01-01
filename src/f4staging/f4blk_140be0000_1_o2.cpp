@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -15,16 +16,11 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    unsigned value;
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -577,19 +573,7 @@ BSTArray<VATSMenuPrivate::ActionInfo, BSTSmallArrayHeapAllocator<168> >::ForEach
 namespace f4m_140be18e0 {
 class TESObjectREFR;
 
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 namespace VATSMenuPrivate
 {
@@ -848,22 +832,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
 
-    Handle kHandle;
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: the VATS-target test in vtable slot 199)
 class TESObjectREFR
@@ -1501,17 +1471,12 @@ public:
 };
 
 class TESForm;
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData) throw();
     ~BGSObjectInstance() {
         TBO_InstanceData* p = inst;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
             delete p;
     }
     TESForm* object;

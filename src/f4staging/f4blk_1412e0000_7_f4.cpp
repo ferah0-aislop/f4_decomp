@@ -4,14 +4,10 @@
 #include <cstdint>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1412e7730
 namespace f4m_1412e7730 {
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 class TESObjectREFR;
 
@@ -41,7 +37,7 @@ public:
     H handle;
     SmartPtr_14000ac90 get() const {
         SmartPtr_14000ac90 ref;
-        ResolveHandle_14000ac90(&handle.handle, ref);
+        ResolveHandle_14000ac90(&handle.iBits, ref);
         return ref;
     }
 };

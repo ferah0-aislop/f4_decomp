@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140eb0c20
 #pragma push_macro("VSLOT")
@@ -105,20 +106,14 @@ public:
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    bool operator!() const { return kHandle.iHandle == 0; }
-    bool operator==(const BSPointerHandle& arRhs) const { return kHandle.iHandle == arRhs.kHandle.iHandle; }
-    void Reset() { kHandle.iHandle = 0; }
+    bool operator!() const { return kHandle.iBits == 0; }
+    bool operator==(const BSPointerHandle& arRhs) const { return kHandle.iBits == arRhs.kHandle.iBits; }
+    void Reset() { kHandle.iBits = 0; }
 
     Handle kHandle;
 };

@@ -1015,43 +1015,7 @@ void FUN_141c6dab0(Owner_141c6dab0* owner, void* arg)
 
 // @f4 0x141c6db40
 namespace f4m_141c6db40 {
-class NiStream;
 
-// Streamable object; RegisterStreamables is virtual slot 29.
-class NiObject
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual bool RegisterStreamables(NiStream& stream);
-};
 
 // Particle-system colour modifier.  src: RTTI (owner class)
 struct NiPSysColorModifier

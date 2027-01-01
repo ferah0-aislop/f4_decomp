@@ -10,27 +10,17 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140dfe180
 namespace f4m_140dfe180 {
 class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
@@ -412,9 +402,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 class Actor;
 class HandleManager;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
@@ -649,11 +636,6 @@ public:
 
 extern "C" bool FUN_14000ac90(const void* apHandle, void* apOutPtr);
 
-template <uint32_t Bits, uint32_t Pad>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class HandleT = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public HandleT {

@@ -7,6 +7,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d35c10
 namespace f4m_140d35c10 {
@@ -60,15 +62,7 @@ struct BSTTuple {
     B second;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class ScrapHeap {
 public:
@@ -344,15 +338,7 @@ struct BSTTuple {
     B second;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class ScrapHeap {
 public:

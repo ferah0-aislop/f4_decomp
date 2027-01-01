@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e54a30
 namespace f4m_140e54a30 {
@@ -23,13 +24,9 @@ class TESObjectREFR;
 class AIProcess;
 class Actor;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  explicit BSPointerHandle(unsigned v) { this->value = v; }
+  explicit BSPointerHandle(unsigned v) { this->iBits = v; }
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
@@ -112,7 +109,7 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
                   NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {
@@ -123,7 +120,7 @@ public:
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
-        aHandle.value = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }
@@ -132,7 +129,7 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
       NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {

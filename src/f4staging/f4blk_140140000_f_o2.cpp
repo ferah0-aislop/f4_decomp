@@ -23,6 +23,7 @@
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
 #include "TESTexture.h"
+#include "TESDescription.h"
 
 // @f4 0x14014f040
 namespace f4m_14014f040 {
@@ -292,11 +293,6 @@ class BGSPropertySheet : public BaseFormComponent {
 class BGSOpenCloseForm : public BaseFormComponent {};
 class BGSKeyword;
 class TBO_InstanceData;
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 
 struct OBJ_LIGH {
     enum { kCanCarry = 1 << 1 };
@@ -788,32 +784,26 @@ void FUN_14014fa50()
 
 // @f4 0x14014faf0
 namespace f4m_14014faf0 {
-class BSString;
 struct DataLoadState {
     char unk0000[0x1010];
     bool loading;
 };
 extern DataLoadState* DAT_1458cf080;
 
-// A form component holding the form's description text.  src: F4SE 0.6.23 (GameFormComponents.h)
-class TESDescription {
-public:
-    virtual ~TESDescription();
-    void Get(BSString* out, TESForm* parent);
-};
 
 void FUN_14014fcb0(TESDescription* self, BSString* out, TESForm* parent);
 
+}
 // Reads the description into `out`; the owning form is found from the component when not given.
 void TESDescription::Get(BSString* out, TESForm* parent)
 {
+    using namespace f4m_14014faf0;
     if (DAT_1458cf080->loading)
         return;
     if (!parent)
         parent = dynamic_cast<TESForm*>(this);
     FUN_14014fcb0(this, out, parent);
 }
-}   // namespace f4m_14014faf0
 
 // @f4 0x14014fb50
 namespace f4m_14014fb50 {

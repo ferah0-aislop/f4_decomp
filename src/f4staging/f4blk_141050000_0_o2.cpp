@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <atomic>
 #include "NiPointer.h"
+#include "MagicItem.h"
 
 // @f4 0x141050090
 namespace f4m_141050090 {
@@ -816,16 +817,8 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-class BGSLoadFormBuffer;
 
-class EffectItem;
 
-// src: PDB 1.10.155 (base, GetEffectItemIndex)
-class MagicItem : public TESForm
-{
-public:
-    unsigned int GetEffectItemIndex(EffectItem* apEffect) const;
-};
 
 // src: PDB 1.10.155 (SaveGame; the size, 0xC)
 class CombatRange

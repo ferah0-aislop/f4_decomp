@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14070a680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,15 +21,11 @@ namespace f4m_14070a680 {
 class Actor;
 class TESObjectREFR;
 
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() throw() { this->value = 0; }
   BSPointerHandle(const BSPointerHandle &other) throw() {
-    this->value = other.value;
+    this->iBits = other.iBits;
   }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -84,7 +81,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleType &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned value = aHandle.value;
+  const unsigned value = aHandle.iBits;
   if (value) {
     const unsigned iIndex = value & 0x1fffff;
     const unsigned iAge = value & 0x3e00000;
@@ -94,7 +91,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         ((unsigned)spSmartPointerOut.ptr->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
-      aHandle.value = DAT_1438cce04.value;
+      aHandle.iBits = DAT_1438cce04.iBits;
     }
   } else {
     spSmartPointerOut = 0;

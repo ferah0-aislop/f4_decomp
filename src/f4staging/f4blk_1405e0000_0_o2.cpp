@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1405e0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -8,20 +9,6 @@
 
 // @f4 0x1405e0280
 namespace f4m_1405e0280 {
-template <uint32_t uiBits, uint32_t uiAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-
-    bool operator==(const BSUntypedPointerHandle& arOther) const
-    {
-        return uiHandle == arOther.uiHandle;
-    }
-
-    uint32_t uiHandle;
-};
 
 
 template <class T, class AllocatorT = BSTArrayHeapAllocator>

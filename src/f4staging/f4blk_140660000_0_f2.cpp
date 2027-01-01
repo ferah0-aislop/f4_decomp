@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1406606a0
 namespace f4m_1406606a0 {
@@ -225,12 +226,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (ActorValueOwner; the first three virtual slots)
 class ActorValueOwner

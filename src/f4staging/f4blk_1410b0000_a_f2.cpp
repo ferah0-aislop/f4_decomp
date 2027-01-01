@@ -5,21 +5,17 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410ba390
 namespace f4m_1410ba390 {
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
       delete old;
   }
 };
@@ -161,18 +157,13 @@ float CalculateActorRange(Actor *apActor, Actor *apTarget,
 
 // @f4 0x1410ba720
 namespace f4m_1410ba720 {
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 class BGSObjectInstance {
 public:
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
     ~BGSObjectInstance() throw() {
         TBO_InstanceData* old = spInstanceData;
-        if (old && !_InterlockedDecrement(&old->refCount)) delete old;
+        if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount))) delete old;
     }
 };
 class TESObjectWEAP;

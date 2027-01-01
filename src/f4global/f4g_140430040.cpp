@@ -1,3 +1,4 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
@@ -6,6 +7,13 @@
 #include "BSHandleRefObject.h"
 #include "BSReadWriteLock.h"
 #include "ExtraDataList.h"
+#include "NiUpdateData.h"
+#include "BSAutoReadLock.h"
+#include "IKeywordFormBase.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -82,13 +90,7 @@ bool operator==(const BSFixedString& arLeft, const char* apRight);
 extern BSFixedString DAT_1458d3500;
 extern BSFixedString DAT_1458d3508;
 
-class BGSLoadGameBuffer {
-public:
-    char* LoadStringA(char* apBuffer);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class IAnimationStreamReadBase_FUN_140f8f910 {
 public:
@@ -125,25 +127,8 @@ public:
     BGSLoadFormBuffer* pBuffer;
 };
 
-class NiObjectNET {
-public:
-    virtual ~NiObjectNET();
-};
 
-struct NiUpdateData {
-    NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateMask(0), uiRenderObjects(0) {}
 
-    float fTime;
-    void* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiUpdateMask;
-    uint32_t uiRenderObjects;
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-    void FUN_141ba3c40(NiUpdateData& arData);
-};
 
 class NiControllerManager {
 public:
@@ -151,17 +136,6 @@ public:
 };
 
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData {
 public:
@@ -400,10 +374,6 @@ public:
     bool LoadAnimationGraphManager(IAnimationStreamRead& arStream);
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -548,7 +518,7 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
         NiAVObject* p3D = GetCurrent3D();
         if (p3D) {
             NiUpdateData updateData(0.0f, 3);
-            p3D->FUN_141ba3c40(updateData);
+            p3D->UpdateSelected(updateData);
         }
     }
     return true;

@@ -14,6 +14,10 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1411360f0
 namespace f4m_1411360f0 {
@@ -131,21 +135,8 @@ void CombatPathT::FUN_1411360f0(void* arg) {
 // @f4 0x141136260
 namespace f4m_141136260 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
-// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1643,16 +1634,10 @@ void FUN_141136fa0(Object* object, Object* source, void* target)
 
 // @f4 0x141136fe0
 namespace f4m_141136fe0 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
+
 
 // src: RTTI (class key)
 class CombatObject;

@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140480020
 namespace f4m_140480020 {
@@ -563,13 +564,6 @@ void FUN_140480910(Object* apThis)
 // @f4 0x140480930
 namespace f4m_140480930 {
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<T>)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -579,7 +573,7 @@ public:
     BSPointerHandle() throw() {}
     BSPointerHandle(const BSPointerHandle& rhs) throw() : handle(rhs.handle) {}
 
-    const uint32_t* GetBits() const { return &handle.iHandle; }
+    const uint32_t* GetBits() const { return &handle.iBits; }
 
     Handle handle;
 };
@@ -704,7 +698,7 @@ BSMultiBoundRoom* TESObjectREFR::GetMultiBoundRoom(ObjectRefHandle ahRef)
             if (pRoomData)
             {
                 BSSimpleList<ObjectRefHandle>* pNode = &pRoomData->RefList;
-                while (pNode && pNode->m_item.handle.iHandle)
+                while (pNode && pNode->m_item.handle.iBits)
                 {
                     SmartPtr_14000ac90 spLinked;
                     ResolveHandle_14000ac90(pNode->m_item.GetBits(), spLinked);

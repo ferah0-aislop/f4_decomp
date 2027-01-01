@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409f00d0
 namespace f4m_1409f00d0 {
@@ -374,13 +376,7 @@ struct ArrayElementDeleter {
 
 
 
-// An object in the scene graph.  src: RTTI
-class NiAVObject {
-};
 
-// A piece of geometry.  src: RTTI
-class BSGeometry : public NiAVObject {
-};
 
 namespace BSShaderUtil {
 // BSShaderUtil::SetMaterialAlpha  // src: modding community (Buffout 4 PDB)

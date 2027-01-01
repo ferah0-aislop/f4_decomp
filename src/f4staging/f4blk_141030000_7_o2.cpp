@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141037010
 namespace f4m_141037010 {
@@ -126,25 +127,18 @@ class Actor : public TESObjectREFR
 {
 };
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
     explicit BSPointerHandle(T* apPointer);
 
     BSPointerHandle& operator=(const BSPointerHandle& other) { m_handle = other.m_handle; return *this; }
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
+    bool operator==(const BSPointerHandle& other) const { return m_handle.iBits == other.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -201,7 +195,7 @@ struct ActorHandleSetTable
     static uint32_t CalcHash(const ActorHandle& arKey)
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, arKey.m_handle.m_handle, 0);
+        BSCRC32::GenerateCRC(hash, arKey.m_handle.iBits, 0);
         return hash;
     }
 

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fcab40
 namespace f4m_140fcab40 {
@@ -35,11 +36,6 @@ template <class T> inline T *AllocateObject(size_t alignment) {
   return static_cast<T *>(MemoryManager::Instance().Allocate(
       sizeof(T), static_cast<unsigned>(alignment), alignment != 0));
 }
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long uiRefCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -47,7 +43,7 @@ public:
   BGSObjectInstance &operator=(const BGSObjectInstance &) throw();
   ~BGSObjectInstance() {
     TBO_InstanceData *instance = pInstanceData;
-    if (instance && !_InterlockedDecrement(&instance->uiRefCount))
+    if (instance && !_InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)))
       delete instance;
   }
 };

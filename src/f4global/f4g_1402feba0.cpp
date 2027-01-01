@@ -1,4 +1,5 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -9,6 +10,7 @@
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
 #include "NiObject.h"
+#include "NiUpdateData.h"
 
 // Scene graph
 
@@ -206,13 +208,6 @@ public:
     Scale.y = scaleFactor;
     Scale.x = scaleFactor;
   }
-};
-struct NiUpdateData {
-  NiUpdateData()
-      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-  float fTime;
-  void *pCamera;
-  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 extern void FUN_141ba3be0(NiAVObject *self, NiUpdateData &arData);
 

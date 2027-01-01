@@ -10,6 +10,10 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140393110
 namespace f4m_140393110 {
@@ -149,35 +153,10 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
 
 // @f4 0x1403931e0
 namespace f4m_1403931e0 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) {
-        FUN_141b10930(lock);
-    }
-    ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-    BSAutoReadLock& operator=(const BSAutoReadLock& rhs) {
-        if (lock != rhs.lock) {
-            BSReadWriteLock* old = lock;
-            lock = rhs.lock;
-            if (old) {
-                FUN_141b10bf0(old);
-            }
-        }
-        return *this;
-    }
-};
 
 struct ExteriorCellLoader {
     BSReadWriteLock MapLock;
@@ -187,10 +166,10 @@ struct ExteriorCellLoader {
 // src: PC_PDB_2019 0x1403931e0
 const void* fn_1403931e0(ExteriorCellLoader* self, BSAutoReadLock& arLockAcqire) {
     BSAutoReadLock tmp(&self->MapLock);
-    BSReadWriteLock* old = arLockAcqire.lock;
-    if (tmp.lock != old) {
-        tmp.lock = old;
-        arLockAcqire.lock = &self->MapLock;
+    BSReadWriteLock* old = arLockAcqire.pLock;
+    if (tmp.pLock != old) {
+        tmp.pLock = old;
+        arLockAcqire.pLock = &self->MapLock;
     }
     return &self->QueuedCellMap;
 }
@@ -661,14 +640,7 @@ public:
 };
 
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class HandleManager;
 

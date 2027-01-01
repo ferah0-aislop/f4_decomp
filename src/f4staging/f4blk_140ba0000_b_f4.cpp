@@ -261,7 +261,6 @@ void RobotModMenu::SwitchMod(int aiIndex, Scaleform::GFx::Value& aEntryList)
 // @f4 0x140babbd0
 namespace f4m_140babbd0 {
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
 template <class T> class NiPointer;
 extern bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 template <class T> class NiPointer {
@@ -275,10 +274,6 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern ObjectRefHandle FUN_1409e7980() throw();

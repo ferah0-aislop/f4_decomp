@@ -9,16 +9,12 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1411d4430
 namespace f4m_1411d4430 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

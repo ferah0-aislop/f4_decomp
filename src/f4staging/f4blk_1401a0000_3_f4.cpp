@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -55,15 +56,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
@@ -170,22 +162,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 
 class TESObjectREFR;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
 
-	uint32_t iHandle;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 // A CRITICAL_SECTION wrapper (0x28 bytes).
 struct BSCriticalSection_1401a3560
@@ -308,21 +285,9 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITIC
 // src: reasoned name (the critical section that guards the inventory interface's agent array)
 extern _RTL_CRITICAL_SECTION DAT_1458d4958;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)

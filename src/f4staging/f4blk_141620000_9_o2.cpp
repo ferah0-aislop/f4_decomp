@@ -4,27 +4,17 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
 
 // @f4 0x1416296c0
 namespace f4m_1416296c0 {
 // Find functor: when the item's object at +0x20 is of the RTTI type DAT_146543d88 (or derived from it), stores the
 // object in the result slot; returns whether a result has been found.
 
-struct NiRTTI
-{
-	const char* name;      // 00
-	const NiRTTI* base;    // 08
-};
 
 extern NiRTTI DAT_146543d88;
 
-class NiObject
-{
-public:
-	virtual void Unk00();
-	virtual void Unk01();
-	virtual const NiRTTI* GetRTTI();  // 10
-};
 
 struct Item1416296c0
 {
@@ -46,7 +36,7 @@ bool FindObjectFunctor::FUN_1416296c0(Item1416296c0* a_item)
 {
 	NiObject* object = a_item->object;
 	if (object) {
-		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->base) {
+		for (const NiRTTI* rtti = object->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI) {
 			if (rtti == &DAT_146543d88) {
 				*result = a_item->object;
 				break;

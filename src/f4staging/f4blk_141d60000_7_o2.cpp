@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
+#include "NiNode.h"
 
 // @f4 0x141d670b0
 namespace f4m_141d670b0 {
@@ -433,26 +435,8 @@ void FUN_141d67d30(Object* __restrict node)
 
 // @f4 0x141d67dc0
 namespace f4m_141d67dc0 {
-class NiExtraData;
 
-class NiObjectNET
-{
-public:
-    virtual void v00();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
 
-class NiNode : public NiObjectNET
-{
-public:
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a();
-    virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void v1d(); virtual void v1e();
-    virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f(); virtual void v30(); virtual void v31(); virtual void v32();
-    virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void AttachChild(NiNode* apChild, bool abFirstAvail);
-};
 
 extern "C" BSFixedString DAT_146542ba8;
 

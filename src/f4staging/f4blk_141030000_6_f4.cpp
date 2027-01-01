@@ -9,17 +9,12 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BGSSaveGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141036440
 namespace f4m_141036440 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

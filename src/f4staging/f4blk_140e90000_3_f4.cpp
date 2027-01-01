@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e93480
 namespace f4m_140e93480 {
@@ -25,21 +27,9 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -136,21 +126,9 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -351,24 +329,7 @@ template void RefHandleTable::ForEachImpl<lambda_264b37429086d0a338e9691c1c4c186
 
 // @f4 0x140e93ae0
 namespace f4m_140e93ae0 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 
@@ -435,7 +396,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -446,7 +407,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -682,14 +643,7 @@ public:
     void DecRefCount() { handleRefObject.DecRefCount(); }
 };
 
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class HandleManager;
 
@@ -876,11 +830,6 @@ namespace TESObjectREFRSync {
     void Remove(TESObjectREFR* apRef) throw();
 }
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     uint32_t iHandleEntryBits;
@@ -897,7 +846,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
 {
-    const unsigned int iBits = aHandle.uiHandle;
+    const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
@@ -905,7 +854,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
-            aHandle.uiHandle = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {

@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x14041f080
 namespace f4m_14041f080 {
@@ -890,12 +892,6 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<CollectUsedUniqueI
 namespace f4m_14041fb30 {
 class TESObjectREFR;
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 template <class T, class H>
 class BSPointerHandle : public H
@@ -937,7 +933,7 @@ template <class T, class H>
 inline void BSPointerHandle<T, H>::Get(SmartPtr_14000ac90& sp) const throw()
 {
     sp.ptr = 0;
-    ResolveHandle_14000ac90(&this->bits, sp);
+    ResolveHandle_14000ac90(&this->iBits, sp);
 }
 
 struct ListNode_14041fb30
@@ -1369,11 +1365,7 @@ enum ENUM_FORM_ID
     kCMPO = 8,
 };
 
-class TESObject;
-class BGSKeyword;
 class BGSComponent;
-class TESBoundObject;
-class BaseFormComponent;
 
 template <class T>
 class BSScrapArray;
@@ -1407,11 +1399,6 @@ public:
     int GetObjectCount(const TESObject* apObject) const;
 };
 
-class BGSInventoryList
-{
-public:
-    unsigned int GetCount(const TESBoundObject* apObject) const;
-};
 
 class TESObjectREFR
 {

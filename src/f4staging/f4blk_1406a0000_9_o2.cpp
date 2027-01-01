@@ -992,10 +992,6 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSStringDyn;
 
 int FormatBSString(BSString* buf, const char* fmt, ...);
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-	unsigned int handle;
-};
 
 
 

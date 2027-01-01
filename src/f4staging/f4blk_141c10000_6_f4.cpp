@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+#include "NiRTTI.h"
 
 // @f4 0x141c16ab0
 namespace f4m_141c16ab0 {
@@ -103,16 +104,6 @@ namespace f4m_141c16cd0 {
 // has it
 
 
-// src: PDB 1.10.155 (members, GetBaseRTTI): a class's run-time type: its name and its base class's type
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // BSGeometry::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI DAT_145c0a0f0;

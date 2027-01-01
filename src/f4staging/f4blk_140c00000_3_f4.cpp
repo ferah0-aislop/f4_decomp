@@ -8,36 +8,19 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSLocation.h"
 
 // @f4 0x140c03860
 namespace f4m_140c03860 {
 class HandleManager;
-class BGSKeyword;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 
-// src: PC_PDB_2019 (BGSLocation: TESForm at 0; only the function used here)
-class BGSLocation : public TESForm
-{
-public:
-    // src: PC_PDB_2019 0x14037f0b0
-    BGSLocation* FindLocationWithKeyword(const BGSKeyword* apKeyword);
-};
+
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 class TESObjectREFR : public TESForm, public BSHandleRefObject

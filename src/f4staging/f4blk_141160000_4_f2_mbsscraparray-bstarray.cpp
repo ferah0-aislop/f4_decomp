@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141164e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -78,17 +79,12 @@ public:
   virtual float GetActorValue(const ActorValueInfo &arInfo) const throw();
 };
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  volatile long uiRefCount;
-};
 class TESForm;
 class BGSObjectInstance {
 public:
   ~BGSObjectInstance() {
     TBO_InstanceData *pData = pInstanceData;
-    if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
+    if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
       delete pData;
   }
   TESForm *pObject;

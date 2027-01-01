@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140710000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140711700
 namespace f4m_140711700 {
@@ -84,12 +86,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
@@ -164,11 +160,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   return spSmartPointerOut.pObject != 0;
 }
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long uiRefCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -176,7 +167,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
+    if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
       delete p;
   }
 };

@@ -450,13 +450,6 @@ uint8_t * FUN_1403dc8d0(uint8_t *self,uint8_t *a1,int64_t *a3)
 namespace f4m_1403dc970 {
 class TESObjectREFR;
 
-// The packed index and age of a handle.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
@@ -705,9 +698,6 @@ void FUN_1403dcc60(void* self, uint32_t index, uint32_t count)
 // @f4 0x1403dccc0
 namespace f4m_1403dccc0 {
 class TESObjectREFR;
-template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 template<class T> class BSTArrayIterator {

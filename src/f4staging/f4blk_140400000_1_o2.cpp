@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140401050
 namespace f4m_140401050 {
@@ -573,17 +575,7 @@ public:
     T* m_pObject;
 };
 
-template <int BITS, int GEN>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 struct BSHandleEntry {
     uint32_t uiHandleBits;
@@ -600,7 +592,7 @@ class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPointer)
     {
-        const uint32_t uiBits = arHandle.handle.uiHandle;
+        const uint32_t uiBits = arHandle.iBits;
         if (uiBits) {
             const uint32_t uiIndex = uiBits & 0x1fffff;
             BSHandleEntry& rEntry = DAT_1438cd030[uiIndex];

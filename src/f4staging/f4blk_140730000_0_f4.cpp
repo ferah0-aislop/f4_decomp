@@ -158,10 +158,6 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
 // @f4 0x140730c90
 namespace f4m_140730c90 {
 
-class NiAVObject : public NiRefObject {
-public:
-  char objectState[0x30];
-};
 class BSGeometrySegmentData {
 public:
   char pad00[0x34];

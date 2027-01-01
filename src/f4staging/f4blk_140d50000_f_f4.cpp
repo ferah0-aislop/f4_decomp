@@ -136,7 +136,6 @@ namespace f4m_140d5f8f0 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class TESObjectREFR {
 public:
@@ -180,7 +179,7 @@ void TaskQueueInterface::FUN_140d5f8f0(TESObjectREFR* a_ref, bool a_first, bool 
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x7a;
-    task.handle = a_ref->GetHandle().handle;
+    task.handle = a_ref->GetHandle().iBits;
     task.arg2 = a_first;
     task.arg3 = a_second;
     if (DAT_1437905d8) {

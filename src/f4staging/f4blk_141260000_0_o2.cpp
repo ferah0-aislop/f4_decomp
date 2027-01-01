@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141260080
 namespace f4m_141260080 {
@@ -325,14 +326,10 @@ unsigned int FUN_1412604a0(BSTArray<ConsoleMacro, BSTArrayHeapAllocator> const& 
 namespace f4m_141260530 {
 class TESObjectREFR;
 
-template <uint32_t Bits, uint32_t Index>
-struct BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
 template <class T, class Base>
 struct BSPointerHandle : public Base {
-    bool operator>(const BSPointerHandle& o) const { return this->handle > o.handle; }
+    bool operator>(const BSPointerHandle& o) const { return this->iBits > o.iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -440,13 +437,9 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 
 
 struct TESObjectREFR;
-template <int IndexBits, int GenerationBits>
-struct BSUntypedPointerHandle {
-    uint32_t handle;
-};
 template <class T, class Handle>
 struct BSPointerHandle : Handle {
-    bool operator>(const BSPointerHandle& other) const { return handle > other.handle; }
+    bool operator>(const BSPointerHandle& other) const { return iBits > other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SearchKey;
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
@@ -1082,13 +1075,9 @@ int32_t FUN_141260e80(SortedPointerArray* entries, ArrayEntry* const& entry, Ent
 // @f4 0x141260ec0
 namespace f4m_141260ec0 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle> class BSPointerHandle : public Handle {
 public:
-    bool operator>(const BSPointerHandle& other) const { return this->value > other.value; }
+    bool operator>(const BSPointerHandle& other) const { return this->iBits > other.iBits; }
 };
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:

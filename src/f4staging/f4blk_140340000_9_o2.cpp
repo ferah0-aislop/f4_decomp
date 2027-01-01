@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140349070
 namespace f4m_140349070 {
@@ -398,22 +399,6 @@ struct BSIntrusiveRefCounted {
     volatile uint32_t refCount;
 };
 
-// src: PDB 1.10.155
-struct TBO_InstanceData : BSIntrusiveRefCounted {
-    virtual ~TBO_InstanceData();
-    virtual void* GetKeywordData() const;
-    virtual void DeleteKeywordData();
-    virtual void CreateKeywordData();
-    virtual void* GetBlockBashData() const;
-    virtual void DeleteBlockBashData();
-    virtual void CreateBlockBashData();
-    virtual void* GetEnchantmentArray() const;
-    virtual void DeleteEnchantmentArray();
-    virtual void CreateEnchantmentArray();
-    virtual void* GetMaterialSwapArray() const;
-    virtual void DeleteMaterialSwapArray();
-    virtual void CreateMaterialSwapArray();
-};
 
 // src: PDB 1.10.155
 namespace TESObjectWEAP {

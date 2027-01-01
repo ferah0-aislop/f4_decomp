@@ -12,18 +12,14 @@
 #include "TESObjectCELL.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14073b180
 namespace f4m_14073b180 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 
 

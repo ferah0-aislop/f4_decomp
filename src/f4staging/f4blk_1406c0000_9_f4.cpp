@@ -112,12 +112,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 template <class Handle> class BSPointerHandleManager {
@@ -268,19 +262,6 @@ void BGSProcedureDialogueActivate::Process(BGSProcessContext &arContext) const {
 
 // @f4 0x1406c9b60
 namespace f4m_1406c9b60 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
-
-    uint32_t uiHandle;   // name is a guess
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -320,7 +301,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -331,7 +312,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -493,12 +474,6 @@ public:
     T* pObject;
 };
 
-template <int Bits, int GenBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 
 struct HandleTableEntry
@@ -518,7 +493,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& outPtr)
     {
-        uint32_t raw = handle.handle;
+        uint32_t raw = handle.iBits;
         if (raw != 0)
         {
             uint32_t index = raw & 0x1FFFFFu;
@@ -529,7 +504,7 @@ public:
             if ((entry.flags & 0x4000000u) == 0 || (entry.flags & 0x3E00000u) != age ||
                 ((static_cast<uint32_t>(outPtr.pObject->refObject.uiRefCount) >> 11) != index))
             {
-                handle.handle = 0;
+                handle.iBits = 0;
                 outPtr = 0;
             }
         }

@@ -7,6 +7,7 @@
 #include <float.h>
 #include <stdint.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141240070
 namespace f4m_141240070 {
@@ -124,10 +125,6 @@ struct BSIntrusiveRefCounted {
     unsigned int refCount;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

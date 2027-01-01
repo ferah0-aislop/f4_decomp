@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403fe2f0
 namespace f4m_1403fe2f0 {
@@ -365,33 +367,9 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class TESObjectREFR;
-class TESBoundObject;
 
 // Unequips every worn stack of an item from the reference.  src: PC_PDB_2019 (CompletelyRemoveWornFunctor)
 class CompletelyRemoveWornFunctor

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1404d7140
 namespace f4m_1404d7140 {
@@ -212,20 +213,13 @@ public:
     uint32_t m_weaponFlags;             // 2a8 (bit 13: bound weapon)
 };
 
-// stand-in: TBO_InstanceData (reference counted)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: BSTSmartPointer<TBO_InstanceData>
 struct InstanceDataPointer {
     ~InstanceDataPointer()
     {
         TBO_InstanceData* ptr = m_ptr;
-        if (ptr && _InterlockedDecrement(&ptr->m_refCount) == 0)
+        if (ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->uiRefCount)) == 0)
             delete ptr;
     }
 

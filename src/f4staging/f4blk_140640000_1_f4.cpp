@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140641080
 namespace f4m_140641080 {
@@ -18,13 +21,6 @@ class bhkWorld;
 class TargetEntry;
 struct hknpBodyId { uint32_t value; };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle; // guessed name
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 
 template <class T>
@@ -146,23 +142,10 @@ class hkVector4f;
 class ZoneEntry;
 
 // src: PC_PDB_2019 0x140411410 (handle type of TESObjectREFR::GetHandle)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: PC_PDB_2019 0x140411410 (user copy constructor: passed by value through a copy in memory)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : m_handle(arOther.m_handle) {}
 
-    Handle m_handle;
-};
 
 
 
@@ -385,20 +368,7 @@ public:
     T* m_pObject;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

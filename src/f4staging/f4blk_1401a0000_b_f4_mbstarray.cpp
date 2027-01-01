@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401abe70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -68,11 +70,6 @@ template<class T> class BSTEventSource {
     unsigned char cNotifying;
 };
 
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-    unsigned uiHandle; // inferred name
-};
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class BSReadWriteLock {
 public:

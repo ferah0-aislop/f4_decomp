@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -16,6 +17,7 @@
 #include <DirectXMath.h>
 #include <xmmintrin.h>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 class Actor;
 class AIProcess;
@@ -200,14 +202,6 @@ class RefCountedPathObject : public PathObject, public BSIntrusiveRefCounted
 {
 };
 
-template <int iIndexBits, int iAgeBits> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
-
-    unsigned int iBits;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
 {
 public:

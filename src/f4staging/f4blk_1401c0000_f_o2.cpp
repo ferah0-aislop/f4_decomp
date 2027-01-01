@@ -11,6 +11,9 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401cf010
 namespace f4m_1401cf010 {
@@ -238,7 +241,6 @@ NiTimeController* FUN_1401cf2a0(NiAVObject* apObject)
 // @f4 0x1401cf330
 namespace f4m_1401cf330 {
 class NiNode;
-struct NiRTTI {const char* name;const NiRTTI* base;};
 extern const NiRTTI DAT_145c0a0c8;
 class NiAVObject;
 struct NiObjectDispatch {
@@ -251,7 +253,7 @@ public:
  const NiRTTI* GetRTTI()const{return dispatch->GetRTTI(this);}
  NiNode* IsNode(){return dispatch->AsNode(this);}
  bool IsKindOf(const NiRTTI* type)const {
-  for(const NiRTTI* current=GetRTTI();current;current=current->base)if(current==type)return true;
+  for(const NiRTTI* current=GetRTTI();current;current=current->m_pkBaseRTTI)if(current==type)return true;
   return false;
  }
 };
@@ -981,60 +983,11 @@ void Candidate::FUN_1401cff00(MatchQuery* query)
 
 // @f4 0x1401cff90
 namespace f4m_1401cff90 {
-class NiNode;
 
 
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual NiNode* IsNode();
-
-    uint64_t unk008;
-    BSFixedString m_name;   // +0x010
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-};
 
 
-class NiNode : public NiAVObject {
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_children;   // +0x120
-};
 
 // src: PC_PDB_2019 0x1401cff90
 bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* object, NiAVObject* target, int& index, bool ignoreDecals, bool ignoreSkinnedDecals)
@@ -1043,14 +996,14 @@ bool RecurseAndGetObjectIndexInSceneGraph(NiAVObject* object, NiAVObject* target
         return true;
     }
     if (object) {
-        if ((!ignoreDecals || (object->m_name.QString() && strncmp(object->m_name.QString(), "Decal", 5) != 0))
-            && (!ignoreSkinnedDecals || (object->m_name.QString() && strncmp(object->m_name.QString(), "Skinned Decal", 13) != 0))) {
+        if ((!ignoreDecals || (object->m_kName.QString() && strncmp(object->m_kName.QString(), "Decal", 5) != 0))
+            && (!ignoreSkinnedDecals || (object->m_kName.QString() && strncmp(object->m_kName.QString(), "Skinned Decal", 13) != 0))) {
             ++index;
         }
         NiNode* node = object->IsNode();
         if (node) {
-            for (unsigned int i = 0; i < node->m_children.GetSize(); ++i) {
-                bool found = RecurseAndGetObjectIndexInSceneGraph(node->m_children.GetAt(i).m_pObject, target, index, ignoreDecals, ignoreSkinnedDecals);
+            for (unsigned int i = 0; i < node->m_kChildren.GetSize(); ++i) {
+                bool found = RecurseAndGetObjectIndexInSceneGraph(node->m_kChildren.GetAt(i).m_pObject, target, index, ignoreDecals, ignoreSkinnedDecals);
                 if (found) {
                     return found;
                 }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d30000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -668,12 +669,6 @@ public:
 };
 
 class TESObjectREFR;
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-    __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
-};
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 64> TargetQueue;
 
@@ -787,12 +782,6 @@ public:
 };
 
 class TESObjectREFR;
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-    __forceinline BSUntypedPointerHandle() : uiHandle(0) {}
-};
 
 typedef QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 2048> TargetQueue;
 

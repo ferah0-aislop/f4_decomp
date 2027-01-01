@@ -6,14 +6,11 @@
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "BSIntrusiveRefCounted.h"
 #include "ActorValueInfo.h"
+#include "TBO_InstanceData.h"
 
 class TESBoundObject;
 class MagicItem;
 class BGSEquipSlot;
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
 public:
   TESBoundObject *object;

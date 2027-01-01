@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402122e0
 namespace f4m_1402122e0 {
@@ -104,19 +106,7 @@ public:
     T* pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class HandleManager;
 
@@ -189,7 +179,7 @@ struct AddMenuNodesLambda1402122e0
 void Workshop::BuildWorkShopMenuNodeTree()
 {
     unsigned int uicrc = 0;
-    if (DAT_1458dfdbc.kHandle.uiBits == DAT_1458dfdc0.kHandle.uiBits)
+    if (DAT_1458dfdbc.iBits == DAT_1458dfdc0.iBits)
     {
         unsigned int uicolumn = 0;
         WorkshopMenuNode* pNode = GetSelectedWorkshopMenuNode(DAT_1458df5dc, uicolumn);
@@ -249,17 +239,7 @@ namespace BSContainer {
 
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle m_handle;
-};
 
 class BSHandleRefObject {
 public:
@@ -322,7 +302,7 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle) {
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;

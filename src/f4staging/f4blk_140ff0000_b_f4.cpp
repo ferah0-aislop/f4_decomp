@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ff0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -11,18 +12,12 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ffb880
 namespace f4m_140ffb880 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -108,7 +103,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle.m_handle) {
+        if (arPtr.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;
         } else {

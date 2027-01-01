@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405daa60
 namespace f4m_1405daa60 {
@@ -131,14 +133,10 @@ inline RefPromoteAutoLock::RefPromoteAutoLock() { FUN_14018ca80(this); }
 inline RefPromoteAutoLock::~RefPromoteAutoLock() { FUN_14018cb20(this); }
 extern BSFixedString DAT_1459da838, DAT_1458e29a8;
 extern unsigned DAT_1438cce04;
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class H> class BSPointerHandle : public H {
 public:
-    explicit BSPointerHandle(unsigned ref) { value = ref; }
-    BSPointerHandle(const BSPointerHandle& ref) { value = ref.value; }
+    explicit BSPointerHandle(unsigned ref) { iBits = ref; }
+    BSPointerHandle(const BSPointerHandle& ref) { iBits = ref.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 class BGSRefAlias : public BGSBaseAlias {
@@ -188,7 +186,7 @@ void TESQuest::ClearAliases() {
                     RefHandle ref(hAliasedHandlesA[i].buffer()[0]);
                     hAliasedHandlesA[i].eraseFirst();
                     --uiTotalRefsAliased;
-                    if (ref.value != DAT_1438cce04)
+                    if (ref.iBits != DAT_1438cce04)
                         static_cast<BGSRefAlias*>(alias)->RemoveFromRef(ref);
                 }
             }
@@ -441,17 +439,8 @@ public:
 
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle<TESObjectREFR>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
+
 
 // The visitor TESQuest::ClearPartialAliasFill runs over its aliased references.  src: PC_PDB_2019
 // (<lambda_70f841fb9da9444230baebd0b11ce1ca>, ForEachAliasedRef's functor; it captures nothing)

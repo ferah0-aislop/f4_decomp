@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "TESBoundObject.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1402f7000
 namespace f4m_1402f7000 {
@@ -908,13 +909,7 @@ namespace f4m_1402f7d70 {
 
 // src: PDB symbol ?GetInventoryItem@TESObjectREFR@@QEBAPEBVBGSInventoryItem@@PEBVTESBoundObject@@@Z
 
-class TBO_InstanceData;
 
-// src: PDB symbol ?GetInstanceDataStack@BGSInventoryItem@@QEBAIPEBVTBO_InstanceData@@@Z
-class BGSInventoryItem {
-public:
-    unsigned int GetInstanceDataStack(const TBO_InstanceData* apData) const;
-};
 
 // src: PDB symbol ?GetInventoryItem@TESObjectREFR@@QEBAPEBVBGSInventoryItem@@PEBVTESBoundObject@@@Z
 class TESObjectREFR : public TESForm {

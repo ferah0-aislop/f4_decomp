@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14113bcc0
 namespace f4m_14113bcc0 {
@@ -54,22 +55,6 @@ public:
 	T* m_pObject;
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	enum
-	{
-		INDEX_MASK = (1 << INDEX_BITS) - 1,
-		AGE_MASK = ((1 << AGE_BITS) - 1) << INDEX_BITS,
-		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
-	};
-
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
-	uint32_t QAge() const { return iBits & AGE_MASK; }
-
-	uint32_t iBits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

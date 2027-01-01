@@ -12,6 +12,7 @@
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1400c60c0
 namespace f4m_1400c60c0 {
@@ -467,20 +468,6 @@ void* AllocateDefaultAlignedBytes(size_t stSize);
 
 
 
-// src: PC_PDB_2019 (class name)
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.

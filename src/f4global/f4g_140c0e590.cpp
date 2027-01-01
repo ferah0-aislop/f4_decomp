@@ -16,6 +16,7 @@
 #include <new>
 #include <string.h>
 #include "ExtraDataList.h"
+#include "TBO_InstanceData.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -123,17 +124,9 @@ public:
     iterator end() { return iterator(!this->size ? 0 : static_cast<T*>(this->data) + this->size); }
 };
 
-class TBO_InstanceData;
 class EnchantmentItem;
 class EffectItem;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void VirtualSlot1(); virtual void VirtualSlot2(); virtual void VirtualSlot3(); virtual void VirtualSlot4(); virtual void VirtualSlot5(); virtual void VirtualSlot6();
-    virtual BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* GetEnchantmentArray();
-};
 
 template <> class BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount>
 {

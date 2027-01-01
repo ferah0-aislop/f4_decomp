@@ -1,6 +1,7 @@
 #include "TESObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BSPointerHandle.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -11,10 +12,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle<21, 5> &arOther) : iBits(arOther.iBits) {}
     bool operator==(const BSUntypedPointerHandle<21, 5> &arOther) const { return iBits == arOther.iBits; }
     unsigned int iBits;
-};
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
 };
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"

@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140019a80
 namespace f4m_140019a80 {
@@ -17,17 +18,12 @@ namespace f4m_140019a80 {
 
 class Actor;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
 };
 
 
@@ -95,7 +91,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -103,7 +99,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         smartPointer = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
         if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleEntryIndex() != index) {
-            handle.handle = 0;
+            handle.iBits = 0;
             smartPointer = 0;
         }
     } else {

@@ -19,10 +19,6 @@ class TESQuest;
 class TESTopic;
 
 extern unsigned DAT_1438cce04;
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 
@@ -91,9 +87,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(H &h, NiPointer<T> &out) throw() {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -183,7 +179,7 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
   ObjectHandle hquestRef = apParentScene->pParentQuest->GetAliasedRef(iActorID);
   NiPointer<TESObjectREFR> spref(hquestRef);
   TESObjectREFR *ref = spref.ptr;
-  if (hquestRef.value == DAT_145aa4390 || (ref && FUN_140cc28b0(*ref))) {
+  if (hquestRef.iBits == DAT_145aa4390 || (ref && FUN_140cc28b0(*ref))) {
     if (!apParentScene->flag(7)) {
       BGSSoundDescriptorForm *sound = pSound ? pSound : pTopicSound;
       if (ref && sound && !bSoundDone &&

@@ -448,11 +448,6 @@ extern bool DAT_1437905d8;
 extern unsigned long DAT_145ac64e8;
 extern BSSpinLock DAT_145ac6528;
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 
 class TESObjectREFR {

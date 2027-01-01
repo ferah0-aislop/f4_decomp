@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 
 // @f4 0x142af3060
@@ -172,12 +173,6 @@ void FUN_142af3470()
 
 // @f4 0x142af34e0
 namespace f4m_142af34e0 {
-// A type information block: the class name and the block of its base class.
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern NiRTTI DAT_145c0c118;   // this controller's block
 extern NiRTTI DAT_145c0c3a0;   // the float controller block it derives from

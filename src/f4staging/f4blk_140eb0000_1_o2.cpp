@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140eb1280
 namespace f4m_140eb1280 {
@@ -210,11 +211,6 @@ public:
     unsigned uiIndex;
     BGSEquipIndex(unsigned index) : uiIndex(index) {}
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;
-};
 class TESObjectWEAP {
 public:
     char baseData[0x198];
@@ -231,7 +227,7 @@ public:
     TBO_InstanceData* instanceData;
     void Release() {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 };

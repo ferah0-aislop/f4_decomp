@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c7f450
 namespace f4m_141c7f450 {
@@ -18,7 +19,6 @@ void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
 
 
-class NiObjectNET : public NiObject {};
 class NiParticleSystem;
 
 
@@ -757,16 +757,6 @@ extern const float DAT_142e1cc08;
 
 class NiObjectNET;
 
-// src: PC_PDB_2019 (NiUpdateData)
-class NiUpdateData
-{
-public:
-    float fTime;                 // 00
-    void* pCamera;               // 08
-    unsigned int Flags;          // 10
-    unsigned int RenderObjects;  // 14
-    unsigned int FadeNodeDepth;  // 18
-};
 
 // src: PC_PDB_2019 (NiInterpolator, reduced: vslots 44 and 57)
 class NiInterpolator

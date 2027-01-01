@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -12,6 +13,8 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14108d150
 namespace f4m_14108d150 {
@@ -149,19 +152,7 @@ public:
 
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -204,7 +195,7 @@ public:
     {
         CombatHandlePair<T> pair;
         pair.spObject.m_pObject = 0;
-        if (arProxy.hObject.uiHandle != 0)
+        if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, pair.spObject);
             pair.pObject = pair.spObject.m_pObject;
@@ -324,19 +315,7 @@ public:
 
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -379,7 +358,7 @@ public:
     {
         CombatHandlePair<T> pair;
         pair.spObject.m_pObject = 0;
-        if (arProxy.hObject.uiHandle != 0)
+        if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, pair.spObject);
             pair.pObject = pair.spObject.m_pObject;
@@ -490,21 +469,9 @@ namespace f4m_14108d640 {
 class Actor;
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    // Handles are copied by value; the copy is a plain bit copy.
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
+
 
 // The handle that names no object.
 extern const BSPointerHandle<Actor> DAT_1438cce04;
@@ -810,19 +777,7 @@ public:
 
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -865,7 +820,7 @@ public:
     {
         CombatHandlePair<T> pair;
         pair.spObject.m_pObject = 0;
-        if (arProxy.hObject.uiHandle != 0)
+        if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, pair.spObject);
             pair.pObject = pair.spObject.m_pObject;

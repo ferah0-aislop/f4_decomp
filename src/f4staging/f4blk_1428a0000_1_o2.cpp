@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "BSGeometry.h"
 
 // @f4 0x1428a1060
 namespace f4m_1428a1060 {
@@ -456,12 +457,6 @@ struct BSInstanceGeomArray
     uint32_t count;
 };
 
-class BSGeometry
-{
-public:
-    uint8_t pad00[0x108];
-    uint64_t flags;
-};
 
 class BSInstanceGroup
 {
@@ -481,7 +476,7 @@ void FUN_1428a1d50(BSInstanceGroup* self)
         {
             BSGeometry* geom = (BSGeometry*)self->kGeomArray.data[index];
             if (geom)
-                geom->flags &= mask;
+                geom->m_uFlags &= mask;
             ++index;
         } while (index < self->kGeomArray.count);
     }

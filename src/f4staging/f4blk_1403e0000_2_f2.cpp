@@ -8,6 +8,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403e2d30
 namespace f4m_1403e2d30 {
@@ -29,14 +30,10 @@ public:
     NiBound m_kWorldBound;
 };
 class TESObjectREFR;
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int iHandle;
-};
 template<class T, class Handle> class BSPointerHandle : public Handle {
 public:
     explicit BSPointerHandle(unsigned int value = 0) { iHandle = value; }
-    BSPointerHandle(const BSPointerHandle& rhs) { iHandle = rhs.iHandle; }
+    BSPointerHandle(const BSPointerHandle& rhs) { iBits = rhs.iBits; }
 
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;

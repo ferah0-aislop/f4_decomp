@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 
 // @f4 0x140001060
@@ -356,22 +358,12 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 // BGSLoadGameBuffer::LoadString (src: PC_PDB_2019)
 void FUN_140d06d40(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 class BGSSaveFormBuffer;
-class TESObjectREFR;
 class TESWorldSpace;
 class BGSWorldLocation;
 

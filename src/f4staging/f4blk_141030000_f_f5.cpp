@@ -3,17 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x14103f5c0
 namespace f4m_14103f5c0 {
 class TESForm;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() {}
-    long uiRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -24,7 +19,7 @@ public:
         TBO_InstanceData* pData = spInstanceData;
         if (pData)
         {
-            if (_InterlockedDecrement(&pData->uiRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0)
             {
                 delete pData;
             }

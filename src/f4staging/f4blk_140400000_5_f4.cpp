@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140405c60
 namespace f4m_140405c60 {
@@ -55,17 +57,7 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &arRhs) { uiHandle = arRhs.uiHandle; }
-};
 
 class Actor;
 
@@ -103,7 +95,7 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
                               NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned int uiValue = aHandle.uiHandle;
+    unsigned int uiValue = aHandle.iBits;
     if (!uiValue) {
       spSmartPointerOut.Set(0);
     } else {

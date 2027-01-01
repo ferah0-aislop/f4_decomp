@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401a0000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1401ad640
 namespace f4m_1401ad640 {
@@ -20,18 +22,12 @@ extern float DAT_1458d4a60;
 
 class TESObjectREFR;
 
-template <unsigned int T_BITS, unsigned int T_AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) { uiHandle = arOther.uiHandle; }
+    BSPointerHandle(const BSPointerHandle& arOther) { iBits = arOther.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& arOther) { uiHandle = arOther.uiHandle; return *this; }
 };
 
@@ -269,7 +265,7 @@ void BGSInventoryList::AddItem_PostLock(
         LeaveCriticalSection(&DAT_1458d49b0);
     }
 
-    if (hOwner.uiHandle == DAT_145aa4390 && fCachedWeight != -1.0f) {
+    if (hOwner.iBits == DAT_145aa4390 && fCachedWeight != -1.0f) {
         DAT_1458d4a60 = fCachedWeight;
     }
     fCachedWeight = -1.0f;

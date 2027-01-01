@@ -107,12 +107,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -217,12 +211,6 @@ namespace f4m_14020e390 {
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 template <class T> class NiPointer {
@@ -365,11 +353,6 @@ void ProcessResourceRecalculations() {
 // @f4 0x14020e5d0
 namespace f4m_14020e5d0 {
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-  BSUntypedPointerHandle() : handle(0) {}
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -409,7 +392,7 @@ extern HandleEntry DAT_1438cd030[];
 template<class T,class Manager>
 bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle<T,BSUntypedPointerHandle<21,5>>& aHandle, NiPointer<T>& spSmartPointerOut) throw()
 {
-    unsigned bits = aHandle.handle;
+    unsigned bits = aHandle.iBits;
     if (bits) {
         unsigned index = bits & 0x1fffff;
         unsigned age = bits & 0x3e00000;
@@ -417,7 +400,7 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
         spSmartPointerOut = static_cast<T*>(entry.pointer);
         if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
             (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
-            aHandle.handle = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {
@@ -454,7 +437,7 @@ public:
             const T* cursor = buffer();
             do {
                 if (found != ~0u) break;
-                if (cursor->handle == value.handle) found = i;
+                if (cursor->iBits == value.iBits) found = i;
                 ++cursor;
             } while (++i < size);
         }
@@ -497,13 +480,6 @@ void QueueDropUnsupportedItem(TESObjectREFR& arChild) {
 
 // @f4 0x14020eb30
 namespace f4m_14020eb30 {
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : value(h.value) {}
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   void SetAngleOnReference(const NiPoint3 &arPoint);
@@ -547,7 +523,7 @@ struct HandleEntry {
 extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
@@ -555,7 +531,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
-      aHandle.value = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {

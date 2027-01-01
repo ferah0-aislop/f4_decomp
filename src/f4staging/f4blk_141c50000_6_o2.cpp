@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c56050
 namespace f4m_141c56050 {
@@ -304,16 +305,6 @@ namespace f4m_141c56230 {
 // src: PC_PDB_2019 0x141c56230 (function name)
 // src: PDB 1.10.155 (class, method, parameter and local names, layouts, virtual slots)
 
-// src: PDB 1.10.155 (members, GetBaseRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PDB 1.10.155 (members, constructors, assignment)
 class NiPoint3

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402c0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -8,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402c6050
 #pragma push_macro("BGSDialogueBranch_1402c6050")
@@ -320,13 +322,6 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 extern bool FUN_140044040(BSString *self, char const *apString, unsigned __int64 auiMaxLen) throw();
 
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-  BSUntypedPointerHandle() : uiHandle(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) throw() : uiHandle(other.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 template <class T> class NiPointer {
 public:
@@ -366,7 +361,7 @@ public:
 };
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

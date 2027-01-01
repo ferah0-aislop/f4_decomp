@@ -15,6 +15,7 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "BSAutoReadLock.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -219,17 +220,6 @@ public:
     bool ready;
 };
 
-// src: reasoned scoped read lock
-struct BSAutoReadLock
-{
-    BSReadWriteLock* pLock;
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : pLock(lock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-};
 
 
 // src: reasoned typed dispatch for virtual members missing from the shared declarations

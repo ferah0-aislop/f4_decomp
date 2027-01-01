@@ -9,6 +9,9 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1408874f0
 namespace f4m_1408874f0 {
@@ -387,17 +390,8 @@ extern "C" void FUN_140887b70(Cls_140887b70* self, Dst_140887b70* dst)
 
 // @f4 0x140887c10
 namespace f4m_140887c10 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveGameBuffer;
 
 
 
@@ -423,18 +417,8 @@ public:
 class CombatProjectileAimController : public CombatObject {
 };
 
-class TESForm;
 class TESObjectWEAP;
-class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object instance of one form type.  src: PC_PDB_2019 BGSObjectInstanceT
 template <class T>

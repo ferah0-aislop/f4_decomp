@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140082240
 namespace f4m_140082240 {
@@ -124,32 +126,7 @@ struct MemoryContextScope
     uint32_t uiSaved;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -444,24 +421,7 @@ public:
 	volatile uint32_t RefCount;	// +0x00
 };
 
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
 
-	uint32_t uiReaderThread;	// +0x00
-	uint32_t uiReaderCount;		// +0x04
-};
-
-class BSAutoReadLock
-{
-public:
-	BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-	~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-	BSReadWriteLock* pLock;
-};
 
 class BaseExtraList
 {

@@ -1,49 +1,23 @@
 // src/f4staging/f4blk_141090000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 
 // @f4 0x1410954b0
 namespace f4m_1410954b0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-struct BSAutoReadLock
-{
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock* pLock;
-};
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    unsigned int uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class Actor;
 

@@ -1,26 +1,16 @@
 // src/f4staging/f4blk_1408c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1408c04f0
 namespace f4m_1408c04f0 {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-};
 
 class Actor {
 public:
@@ -68,7 +58,7 @@ public:
 
         bool operator==(const Key& aRhs) const
         {
-            return hActor.uiHandle == aRhs.hActor.uiHandle && ePosition == aRhs.ePosition;
+            return hActor.iBits == aRhs.hActor.iBits && ePosition == aRhs.ePosition;
         }
 
         BSPointerHandle<Actor> hActor;  // 00
@@ -142,19 +132,8 @@ bool CombatPositionMap::HasReservedPosition(Actor* apActor, POSITION aePosition)
 // @f4 0x1408c08d0
 namespace f4m_1408c08d0 {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-};
 
 class Actor;
 
@@ -199,7 +178,7 @@ public:
 
         bool operator==(const Key& aRhs) const
         {
-            return hActor.uiHandle == aRhs.hActor.uiHandle && ePosition == aRhs.ePosition;
+            return hActor.iBits == aRhs.hActor.iBits && ePosition == aRhs.ePosition;
         }
 
         BSPointerHandle<Actor> hActor;  // 00

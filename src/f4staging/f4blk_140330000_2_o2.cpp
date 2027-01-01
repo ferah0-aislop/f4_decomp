@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "TESFullName.h"
 #include "ActorValueInfo.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140332610
 namespace f4m_140332610 {
@@ -223,11 +224,6 @@ public:
     uint64_t unk10;  // 10
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

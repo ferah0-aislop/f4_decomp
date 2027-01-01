@@ -6,6 +6,10 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1404230b0
 namespace f4m_1404230b0 {
@@ -389,39 +393,13 @@ int FUN_1404234b0(Node_1404234b0* node, void* arg)
 
 // @f4 0x140423580
 namespace f4m_140423580 {
-class NiNode;
-class NiRTTI;
 class bhkNPCollisionObject;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;   // slot 2 (+0x10)
-    // overloaded virtuals: Visual C++ lays them out in reverse order, so this gives const at +0x18, non-const at +0x20
-    virtual NiNode* IsNode();                // slot 4 (+0x20)
-    virtual const NiNode* IsNode() const;    // slot 3 (+0x18)
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;   // 0x10
-    char pad18[0x28 - 0x18];
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    char pad28[0x120 - 0x28];
-};
 
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120
-};
+
+
 
 class bhkNPCollisionObject
 {
@@ -770,27 +748,9 @@ int Object::FUN_140423990(void*** arg)
 
 // @f4 0x140423a50
 namespace f4m_140423a50 {
-class NiNode;
-
-// src: RTTI (NiAVObject); only the virtual function used here is named.
-class NiAVObject
-{
-public:
-    virtual void    Unk00();
-    virtual void    Unk01();
-    virtual void    Unk02();
-    virtual void    Unk03();
-    virtual NiNode* IsNode();
-};
 
 
-// src: RTTI (NiNode); layout src: modding community.
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t                     unk008[0x118];
-    NiTObjectArray<NiAVObject*> children; // 0x120
-};
+
 
 struct SceneVisitor;
 
@@ -813,12 +773,12 @@ uint32_t FUN_140423a50(NiAVObject* object, SceneVisitor* visitor)
             NiNode* node = object->IsNode();
             if (node)
             {
-                uint32_t count = node->children.m_usSize;
+                uint32_t count = node->m_kChildren.m_usSize;
                 for (uint32_t index = 0; index < count; ++index)
                 {
                     if (result == 1)
                         break;
-                    result = FUN_140423a50(node->children.GetAt(index), visitor);
+                    result = FUN_140423a50(node->m_kChildren.GetAt(index), visitor);
                 }
             }
         }

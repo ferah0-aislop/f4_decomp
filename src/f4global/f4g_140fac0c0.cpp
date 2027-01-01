@@ -2,6 +2,7 @@
 // src: fnv_decomp src/fallout/ai/combat/explosion_o2_variant_od_noo2_variant.cpp:1063
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -14,6 +15,7 @@
 #include <float.h>
 #include <math.h>
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 class NiNode;
 class NiSwitchNode;
@@ -63,22 +65,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apObject, const BSFixedString& arName, bool abOnlyVisible, bool abCheckChildren);
 };
 
-class NiUpdateData {
-public:
-    NiUpdateData()
-        : fTime(0.0f)
-        , pCamera(0)
-        , Flags(0)
-        , RenderObjects(0)
-        , FadeNodeDepth(0)
-    {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class bhkWorld {
 public:

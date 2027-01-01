@@ -8,6 +8,8 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141cd8040
 namespace f4m_141cd8040 {
@@ -1002,23 +1004,9 @@ int FUN_141cd8d40(const BSMultiBoundNode*)
 // @f4 0x141cd8d50
 namespace f4m_141cd8d50 {
 // src: PC_PDB_2019 0x141cd8d50
-class NiRTTI
-{
-public:
-    const char* name;
-    const NiRTTI* base;
-};
+
 extern "C" const NiRTTI DAT_14609a070;
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-private:
-    unsigned char objectState[0x20];
-};
 
 class NiNode;
 class NiAVObject : public NiObjectNET

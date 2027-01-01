@@ -9,6 +9,8 @@
 #include "NiPoint4.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1401fe530
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -91,29 +93,8 @@ public:
     float m_fRadius;
 };
 
-class NiExtraData;
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
 
-    unsigned int m_uiRefCount; // 0x08
-    unsigned int uiPad0C;      // 0x0C
-    BSFixedString m_kName;     // 0x10
-    void* m_spControllers;     // 0x18
-    void* m_extra;             // 0x20
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    void* m_parent;        // 0x28
-    NiTransform m_local;   // 0x30
-    NiTransform m_world;   // 0x70
-    NiBound m_kWorldBound; // 0xB0
-};
 
 struct BSIntrusiveRefCounted
 {

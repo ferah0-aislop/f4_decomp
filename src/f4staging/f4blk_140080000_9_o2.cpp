@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -11,17 +12,15 @@
 #include "BaseExtraList.h"
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140089110
 namespace f4m_140089110 {
 class Actor;
 
-template <int Bits, int Shift>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t iBits;	// 00
-};
 
 
 // src: F4SE
@@ -181,13 +180,6 @@ struct BSExtraData {
 };
 
 
-template <unsigned BITS, unsigned SHIFT>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-    BSUntypedPointerHandle() throw() : value(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) throw() : value(o.value) {}
-};
 
 
 class Actor;
@@ -219,7 +211,7 @@ void ExtraDataList::RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle
         uint32_t count = *(uint32_t*)((char*)extra + 0x28);
         if (count != 0) do {
             if (found != 0xffffffff) break;
-            if (*(uint32_t*)(*(char**)((char*)extra + 0x18) + (size_t)i * 8) == ahActor.value) found = i;
+            if (*(uint32_t*)(*(char**)((char*)extra + 0x18) + (size_t)i * 8) == ahActor.iBits) found = i;
             ++i;
         } while (i < count);
         if (found != 0xffffffff) {
@@ -658,23 +650,6 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
 namespace f4m_140089d30 {
 class BGSKeyword;
 template <class T> class BSScrapArray { public: T* pData; unsigned uCount; unsigned uCapacity; };
-class BSReadWriteLock { public: void LockForRead() throw(); void UnlockRead() throw(); };
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
-class BSIntrusiveRefCounted { public: unsigned uiRefCount; };
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char ucType;
-};
 class ExtraKeywords : public BSExtraData { public: void ApplyOverrides(BSScrapArray<const BGSKeyword*>& arOutKeywords) const throw(); };
 struct PresenceBitfield
 {
@@ -694,7 +669,7 @@ public:
         if (HasType(t))
         {
             for (BSExtraData* p = pHead; p && !pFound; p = p->pNext)
-                if (p->ucType == t)
+                if (p->cEtype == t)
                     pFound = p;
         }
         return pFound;

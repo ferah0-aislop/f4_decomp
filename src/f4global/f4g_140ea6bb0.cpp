@@ -5,16 +5,12 @@
 #include <intrin.h>
 #include "TESObject.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 class ExtraDataList;
 class BGSKeyword;
 class TESObjectCELL;
 class TESNPC : public TESForm {};
 class TESBoundObject : public TESObject {};
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class WeaponInstanceData : public TBO_InstanceData {
 public:
     char tuning[0x110 - sizeof(TBO_InstanceData)];
@@ -41,7 +37,7 @@ public:
     BGSObjectInstance(TESForm *, TBO_InstanceData *);
     ~BGSObjectInstance() {
         TBO_InstanceData *old = spInstanceData;
-        if (old && !_InterlockedDecrement(&old->refCount))
+        if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
             delete old;
     }
     TESForm *pObject;

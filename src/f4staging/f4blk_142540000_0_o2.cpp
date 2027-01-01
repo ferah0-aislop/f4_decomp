@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142540050
 namespace f4m_142540050 {
@@ -139,27 +141,10 @@ void FUN_1425400d0(Owner_1425400d0* self, const Source_1425400d0* source)
 namespace f4m_142540160 {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Takes and drops
 // the read lock at +0x98 and returns the interface at +0xA0.
@@ -281,27 +266,10 @@ void FUN_1425407e0(MovementAgentPathFollowerFlight*)
 namespace f4m_1425407f0 {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 1 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the read
 // lock at +0x78, answers whether the state at +0x10 is 0 or 3.
@@ -337,27 +305,10 @@ float FUN_142540850()
 namespace f4m_142540860 {
 class MovementAgentPathFollowerFlight;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Under the read lock at +0x78,
 // answers whether the state at +0x10 is 1.
@@ -406,27 +357,10 @@ bool PathFollowerFlight1425408b0::FUN_1425408b0()
 
 // @f4 0x142540900
 namespace f4m_142540900 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
 struct PathFollowerFlightView {

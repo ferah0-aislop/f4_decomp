@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1407e70e0
 namespace f4m_1407e70e0 {
@@ -207,18 +208,12 @@ namespace f4m_1407e7380 {
 class BGSLocation;
 class HandleManager;
 
-template <int N, int M>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_handle;                  // +0x00
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle
 {
 public:
-    BSPointerHandle() { m_handle = 0; }
+    BSPointerHandle() { this->iBits = 0; }
     BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
 };
 
@@ -255,9 +250,9 @@ BGSHelloEvent::BGSHelloEvent(BGSLocation* apLocation, TESObjectREFR* apRef1, TES
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > created =
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef1);
-        h1 = created.m_handle;
+        h1 = created.iBits;
     }
-    hActor1.m_handle = h1;
+    hActor1.iBits = h1;
 
     unsigned int h2;
     if (apRef2 && (apRef2->m_uiRefCount & 0x3FF) == 0)
@@ -266,9 +261,9 @@ BGSHelloEvent::BGSHelloEvent(BGSLocation* apLocation, TESObjectREFR* apRef1, TES
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > created =
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef2);
-        h2 = created.m_handle;
+        h2 = created.iBits;
     }
-    hActor2.m_handle = h2;
+    hActor2.iBits = h2;
 }
 }   // namespace f4m_1407e7380
 

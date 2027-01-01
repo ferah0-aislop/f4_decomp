@@ -16,6 +16,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413fd9f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -130,22 +132,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : kHandle(arOther.kHandle) {}
-
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

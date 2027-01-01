@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -14,6 +15,11 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x141167020
 namespace f4m_141167020 {
@@ -360,17 +366,7 @@ void CombatBehaviorAttack::Update()
 
 // @f4 0x1411673d0
 namespace f4m_1411673d0 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -461,7 +457,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {
@@ -699,22 +695,6 @@ public:
 };
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -725,10 +705,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -738,7 +714,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -780,7 +756,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.iHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;
@@ -999,13 +975,7 @@ public:
     const char* pData;
 };
 
-class BGSLoadGameBuffer
-{
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 void FUN_140d06d40(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
@@ -1468,11 +1438,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -1577,27 +1542,7 @@ class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 class HandleManager;
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
 
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    unsigned int iHandle;  // guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -1616,7 +1561,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -1659,7 +1604,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.iHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;
@@ -1991,15 +1936,6 @@ public:
     }
   }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
   unsigned state;
@@ -2012,9 +1948,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -2038,7 +1974,7 @@ struct ActorRef {
   NiPointer<Actor> held;
   Actor *actor;
   explicit ActorRef(const ActorSource &source) {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else {

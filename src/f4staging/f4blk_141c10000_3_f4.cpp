@@ -11,17 +11,10 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c132b0
 namespace f4m_141c132b0 {
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    NiRTTI* m_pkParent;
-    unsigned int m_uiVersion;
-    unsigned int m_uiPad;
-};
 
 class NiObject : public NiRefObject
 {
@@ -35,7 +28,7 @@ public:
         {
             if (pkThisRTTI == pkRTTI)
                 return true;
-            pkThisRTTI = pkThisRTTI->m_pkParent;
+            pkThisRTTI = pkThisRTTI->m_pkBaseRTTI;
         }
         return false;
     }
@@ -160,12 +153,6 @@ class NiObjectGroup;
 class NiSearchPath;
 class NiBinaryStream;
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 BSTSmallArrayHeapAllocator<32> (size 40, ExtendedBuffer)
 template<> class BSTSmallArrayHeapAllocator<32>
@@ -180,12 +167,6 @@ template<> class BSTSmallArray<NiObjectGroup *,4> : public BSTArray<NiObjectGrou
 {
 };
 
-// src: PC_PDB_2019 NiObject (base NiRefObject)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 // src: PC_PDB_2019 NiPointer<T> (size 8, m_pObject)
 template<class T> class NiPointer

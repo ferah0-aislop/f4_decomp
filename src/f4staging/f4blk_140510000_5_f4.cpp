@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140515f60
 namespace f4m_140515f60 {
@@ -36,10 +37,6 @@ struct TESObjectARMO : TESForm {
   char armorComponents[0x2a8 - sizeof(TESForm)];
   ArmorAddonArray modelArray;
 };
-struct TBO_InstanceData {
-  virtual ~TBO_InstanceData();
-  long references;
-};
 struct ExtraDataList;
 struct StackMethods;
 struct InventoryStack {
@@ -58,7 +55,7 @@ struct BGSObjectInstance {
   }
   ~BGSObjectInstance() {
     TBO_InstanceData *held = data;
-    if (held && !_InterlockedDecrement(&held->references))
+    if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)))
       delete held;
   }
 };

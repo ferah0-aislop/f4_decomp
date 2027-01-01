@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -24,16 +25,6 @@ namespace f4m_14108e9c0 {
 
 class HandleManager;
 
-// src: PDB 1.10.155 (the handle class template, its zeroing default constructor, its copy constructor and the bits member)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahObject) : iBits(ahObject.iBits) {}
-
-    unsigned int iBits;
-};
 
 class Actor;
 

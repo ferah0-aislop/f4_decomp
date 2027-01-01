@@ -9,6 +9,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140574190
 namespace f4m_140574190 {
@@ -530,28 +532,8 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& formID);
 
-    uint8_t pad00[0x28];
-};
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 class TESForm
 {

@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "IKeywordFormBase.h"
 
 extern char DAT_1438cc980[];       // MemoryManager cbuffer
 extern unsigned DAT_1438cce00;     // MemoryManager uiinitFence
@@ -201,7 +202,6 @@ public:
     unsigned char cFormType;
 };
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 template <class T, class Owner> struct NiTFlags
 {

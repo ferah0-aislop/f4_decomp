@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
@@ -11,6 +12,11 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14037a500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,23 +25,9 @@ namespace f4m_14037a500 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESObjectREFR;
 class HandleManager;
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-    uint32_t iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 
 
@@ -46,8 +38,6 @@ public:
 };
 
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -102,26 +92,7 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct LoadedReferenceEntry {
     uint32_t first;

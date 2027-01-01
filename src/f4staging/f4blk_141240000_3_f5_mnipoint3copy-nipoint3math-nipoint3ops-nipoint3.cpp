@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -13,6 +14,8 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiUpdateData.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141243220
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -95,16 +98,6 @@ class NiExtraData;
 class NiNode;
 class NiAVObject;
 
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
-
-private:
-    float time;
-    const NiAVObject* camera;
-    void* context;
-    uint32_t flags;
-};
 
 class NiAVObject : public NiRefObject {
 public:
@@ -121,12 +114,6 @@ public:
 
 class NiNode : public NiAVObject {};
 
-// ---- weapons ----
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long iRefCount;   // 0x8
-};
 
 // the object at TESObjectWEAP::InstanceData+0x98 (not the zoom data, which GetIronSightFOV reads at +0x90): its float at
 // +0x20 is a sighted-transition time that falls back to fIronSightsAnimSec (name reasoned, not from the PDB)
@@ -158,7 +145,7 @@ public:
     ~BGSObjectInstanceT()
     {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && !_InterlockedDecrement(&pData->iRefCount))
+        if (pData && !_InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)))
             delete pData;
     }
 

@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1407c0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include <new>
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1407c3590
 namespace f4m_1407c3590 {
@@ -32,13 +34,6 @@ static inline void CopyRow(NiPoint4& dst, const NiPoint4& src)
 extern const NiMatrix3 DAT_143848810;
 extern const __m128 DAT_142c5af30, DAT_142c5aed0, DAT_142c6ae70, DAT_142c5aec0;
 extern float DAT_1437497f4;
-struct NiUpdateData
-{
-    float fTime;
-    void* pCamera;
-    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 class NiDirectionalLight : public NiAVObject
 {
   public:

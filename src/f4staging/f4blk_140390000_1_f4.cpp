@@ -10,6 +10,8 @@
 #include "TESObjectCELL.h"
 #include "TESFile.h"
 #include "TESWorldSpace.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -123,28 +125,9 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 }  // namespace BSCRC32
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
 
-private:
-    BSReadWriteLock* pLock;
-};
 
 class CellLoaderTask;
 
@@ -207,28 +190,7 @@ bool ExteriorCellLoader::CellIsQueued(TESObjectCELL* apInterior) const {
 
 // @f4 0x140391cc0
 namespace f4m_140391cc0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class BSAutoWriteLock {
 public:

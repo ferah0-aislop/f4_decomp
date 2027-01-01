@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e60000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -36,14 +37,6 @@ extern GlobalState* DAT_145aa4388;
 
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iBits(ahHandle.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 
 // One slot of the global reference handle table (names are reasoned).

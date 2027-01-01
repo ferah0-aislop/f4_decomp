@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140bc4c60
 namespace f4m_140bc4c60 {
@@ -22,11 +23,6 @@ public:
   char effectData[16];
   EffectSetting *pEffectSetting;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *object;
@@ -34,7 +30,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *held = instanceData;
-    if (held && !_InterlockedDecrement(&held->refCount))
+    if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)))
       delete held;
   }
 };

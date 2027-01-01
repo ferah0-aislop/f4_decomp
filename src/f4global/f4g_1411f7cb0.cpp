@@ -4,6 +4,7 @@
 // shared BSTArray.h / BSScrapArray.h / NiPoint3.h and the other shared headers below; RTTI vtables.
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -19,6 +20,8 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "ActorState.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 class CombatPath;
 class HandleManager;
@@ -46,18 +49,9 @@ class CombatPathRequestStandard;
 class CombatPathRequestFlight;
 class CombatPathRequestMultiGoal;
 
-// src: PC_PDB_2019 BSUntypedPointerHandle<21,5> (flag-only copy of BSUntypedPointerHandle_21_5.h, with its constructor)
-template<int V0, int V1> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    unsigned int iBits;   // 0x0
-};
 
 // src: PC_PDB_2019 BSPointerHandle<T,BSUntypedPointerHandle<21,5> > (flag-only copy of BSPointerHandle.h)
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-};
+
 
 // src: PC_PDB_2019 MagicTarget (flag-only copy of MagicTarget.h: its layout)
 class MagicTarget

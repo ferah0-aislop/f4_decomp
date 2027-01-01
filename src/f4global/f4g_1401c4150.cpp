@@ -12,6 +12,9 @@
 #include "BSHandleRefObject.h"
 #include "NiObjectNET.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -135,17 +138,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge)
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    bool IsBitwiseNull() const { return iBits == 0; }
-    unsigned int QIndex() const { return iBits & ((1 << iIndexBits) - 1); }
-    unsigned int QAge() const { return iBits & (((1 << iAgeBits) - 1) << iIndexBits); }
-
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (base, the constructors and the assignment from a value, with their parameters)
 template <class T, class Handle>
@@ -201,19 +193,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base; the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0xf8];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x140)
-class NiNode : public NiAVObject
-{
-public:
-    unsigned char unknown120[0x20];
-};
 
 // BGSRetargetOnDeleteExtraData::RetargetExtraName (src: PDB 1.10.155), a static the shared map does not name,
 // read through its placeholder
@@ -290,12 +270,6 @@ public:
     unsigned char unknown0f0[0x20];
 };
 
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 
 namespace BSModelDB

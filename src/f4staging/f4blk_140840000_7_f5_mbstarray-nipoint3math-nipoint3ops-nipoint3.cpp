@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -32,16 +33,6 @@ namespace f4m_140847270 {
 class HandleManager;
 class CombatController;
 
-// bsmain/bspointerhandle.h
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iBits(ahHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 
 
@@ -604,16 +595,6 @@ namespace f4m_1408474a0 {
 class HandleManager;
 class CombatController;
 
-// bsmain/bspointerhandle.h
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iBits(ahHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 
 

@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
+#include "BSGeometry.h"
 
 // @f4 0x140aeb090
 namespace f4m_140aeb090 {
@@ -198,7 +199,6 @@ void FUN_140aeb300(CountedList* list, void* key) {
 // @f4 0x140aeb380
 namespace f4m_140aeb380 {
 class NiNode;
-class BSGeometry;
 
 // src: RTTI / vtable layout (slot 4 IsNode and slot 8 IsGeometry return this in NiNode and BSGeometry)
 class NiAVObject
@@ -252,9 +252,6 @@ public:
     virtual void SetAppCulled(bool culled);
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 class NiNode : public NiAVObject
 {

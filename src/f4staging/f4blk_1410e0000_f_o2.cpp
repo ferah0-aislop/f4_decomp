@@ -524,13 +524,7 @@ void FUN_1410ef6b0(Object* apThis, unsigned __int64 auiArg1)
 // @f4 0x1410ef710
 namespace f4m_1410ef710 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -822,13 +816,7 @@ template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReque
 // @f4 0x1410ef8b0
 namespace f4m_1410ef8b0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -1107,13 +1095,7 @@ template class CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGener
 // @f4 0x1410efa50
 namespace f4m_1410efa50 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -1390,13 +1372,7 @@ template class CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPat
 // @f4 0x1410efbe0
 namespace f4m_1410efbe0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

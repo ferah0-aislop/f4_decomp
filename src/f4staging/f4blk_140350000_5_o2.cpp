@@ -8,6 +8,7 @@
 #include "NiPointer_NiTexture.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140355040
 namespace f4m_140355040 {
@@ -971,11 +972,6 @@ public:
     virtual void Unknown30();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 BGSKeywordForm
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

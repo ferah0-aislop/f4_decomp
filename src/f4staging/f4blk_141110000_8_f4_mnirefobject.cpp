@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141118dc0
 #pragma push_macro("NIREFOBJECT_SPECIAL_MEMBERS")
@@ -59,10 +60,6 @@ public:
   char actorData[0x130 - 0x30];
   unsigned stateFlags;
   bool IsMovementAnimationDriven() const;
-};
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
 };
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:

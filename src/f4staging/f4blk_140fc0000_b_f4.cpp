@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fc0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -8,6 +9,8 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fcb6d0
 namespace f4m_140fcb6d0 {
@@ -608,24 +611,8 @@ void Projectile::InitHavok() {
 // @f4 0x140fcbf00
 #pragma push_macro("VSLOT")
 namespace f4m_140fcbf00 {
-class NiAVObject;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-    float fTime;                // 00
-    void* pCamera;              // 08 NiCamera*
-    uint32_t uiFlags;           // 10
-    uint32_t uiRenderObjects;   // 14
-    uint32_t uiFadeNodeDepth;   // 18
-};
 
-class NiAVObject
-{
-public:
-    void FUN_141ba3be0(NiUpdateData& arData);   // NiAVObject::Update
-};
 
 struct hknpMotionPropertiesId
 {
@@ -773,7 +760,7 @@ NiAVObject* Projectile::Load3D(bool abBackgroundLoading)
             bhkWorld::SetMotion(p3D, hknpMotionPropertiesId::KEYFRAMED, true, false, true);
         }
         NiUpdateData data;
-        p3D->FUN_141ba3be0(data);
+        p3D->Update(data);
     }
     return p3D;
 }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -22,24 +23,7 @@
 namespace f4m_14118c030 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class NiRefObject
 {
@@ -126,7 +110,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -170,7 +154,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.uiHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;
@@ -737,21 +721,6 @@ public:
     bool IsStartingAttack(BGSEquipIndex aEquipIndex) const;                     // 0x140e00b50
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
-template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() { }
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) { }
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
-    {
-        iBits = arHandle.iBits;
-        return *this;
-    }
-
-    unsigned int iBits;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

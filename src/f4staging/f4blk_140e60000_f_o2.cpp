@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e6f100
 namespace f4m_140e6f100 {
@@ -886,20 +887,14 @@ class Actor;
 
 extern uint32_t DAT_1438cce04;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-	BSPointerHandle() { handle.handle = DAT_1438cce04; }
+	BSPointerHandle() { handle.iBits = DAT_1438cce04; }
 	BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-	operator bool() const { return handle.handle != 0; }
+	operator bool() const { return handle.iBits != 0; }
 
 	Handle handle;
 };

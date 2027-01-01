@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x140c53c20
 namespace f4m_140c53c20 {
@@ -18,14 +19,6 @@ enum ForEachResult
 };
 }
 
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject : public NiRefObject
 {

@@ -9,11 +9,12 @@
 #include "BGSEquipIndex.h"
 #include "MagicItem.h"
 #include "BGSObjectInstance.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
+#include "NiMatrix3.h"
 
 // @f4 0x140fcdaa0
 namespace f4m_140fcdaa0 {
-class BGSLoadFormBuffer;
-class NiAVObject;
 
 class TESForm {
 public:
@@ -56,10 +57,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
 };
 class ActorValueOwner {
 public:
@@ -202,7 +199,6 @@ template <class T> struct BSTArray {
   BSTArrayHeapAllocator allocator;
   BSTArrayBase count;
 };
-class NiMatrix3 { float row[3][4]; };
 class __declspec(align(16)) NiTransform {
 public:
   NiMatrix3 rotation;
@@ -220,11 +216,8 @@ class bhkNPCollisionObject;
 class NiLight;
 class ActorCause { public: char causeData[20]; long refCount; };
 class BGSExplosion : public TESForm {};
-class EffectSetting;
-class QueuedFile;
 class NiNode;
 class BSMagicShaderParticles;
-class NiAVObject;
 class TESAmmo : public TESForm {};
 class Projectile : public TESObjectREFR {
   class ImpactData {
@@ -274,8 +267,6 @@ public:
   virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
   virtual ~Projectile();
 };
-class BGSLoadGameBuffer {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 extern void FUN_1403ef5b0(TESObjectREFR *self, class BGSLoadFormBuffer * apLoadGameBuffer);
 extern void FUN_140d06e20(BGSLoadGameBuffer *self, void * apData, unsigned int auiSize, unsigned int auiElementSize);
 extern void FUN_1402f8100(BGSObjectInstance *self, class BGSLoadFormBuffer * apLoadGameBuffer);

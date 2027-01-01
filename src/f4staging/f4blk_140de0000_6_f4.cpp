@@ -176,12 +176,6 @@ public:
     void ReportCollision(Actor* apActor, const NiPoint3A& arLocation, const NiPoint3A& arNormal);
 };
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle; // 00
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

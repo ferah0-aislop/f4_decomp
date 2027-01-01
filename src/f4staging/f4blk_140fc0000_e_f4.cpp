@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fce030
 namespace f4m_140fce030 {
@@ -85,12 +86,6 @@ private:
     float scale;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance
 {
@@ -100,7 +95,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* instance = pInstanceData;
-        if (instance && _InterlockedDecrement(&instance->refCount) == 0)
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 

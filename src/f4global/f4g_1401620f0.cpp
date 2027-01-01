@@ -13,6 +13,7 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "TESObject.h"
+#include "IKeywordFormBase.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -216,10 +217,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

@@ -5,11 +5,11 @@
 #include <float.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140af1350
 namespace f4m_140af1350 {
 class TESForm;
-class TBO_InstanceData;
 class Actor;
 class BGSInventoryInterface;
 class BGSInventoryItem;
@@ -25,11 +25,6 @@ extern void FUN_1402f7b50(BGSObjectInstance *, TESForm *, TBO_InstanceData *);
 extern BGSInventoryInterface *DAT_1458d4980;
 extern Actor *DAT_145aa4388;
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 
 class TESForm {
 public:
@@ -120,7 +115,7 @@ public:
   BGSObjectInstance(TESForm *obj, TBO_InstanceData *data) { FUN_1402f7b50(this, obj, data); }
   ~BGSObjectInstance() {
     TBO_InstanceData *previous = spInstanceData;
-    if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0)
       delete previous;
   }
 };

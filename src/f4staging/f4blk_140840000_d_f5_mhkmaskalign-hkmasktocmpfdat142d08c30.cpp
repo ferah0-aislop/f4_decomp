@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "NiPoint3A.h"
 #include "BSFixedString.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14084d300
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -260,16 +262,7 @@ public:
 
 
 class BGSKeyword;
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 IKeywordFormBase  (shared/formcomponents/ikeywordformbase.h)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword,
-                            const TBO_InstanceData* apInstanceData) const;
-};
 
 // The event sinks and the animation graph holder the reference carries between its handle base and
 // its keyword base.
@@ -299,14 +292,6 @@ public:
 
 class TESObjectWEAP;
 
-// src: PC_PDB_2019 TBO_InstanceData  (shared/tesforms/tbo_instancedata.h)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;        // +0x08
-};
 
 // src: PC_PDB_2019 BGSObjectInstanceT<T>  (shared/tesforms/bgsobjectinstance.h)
 template <class T>

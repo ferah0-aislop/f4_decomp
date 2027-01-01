@@ -2,11 +2,14 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e465d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,15 +19,6 @@ namespace f4m_140e465d0 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class BGSLocation;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
-      : iBits(other.iBits) {}
-};
-template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Storage {};
 
 
 class TESObjectREFR;

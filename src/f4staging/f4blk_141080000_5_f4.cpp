@@ -12,10 +12,6 @@ class Actor;
 class CombatGroup;
 class HandleManager;
 template <class T> class NiPointer;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -137,9 +133,9 @@ public:
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  if (aHandle.uiHandle) {
-    unsigned uiIndex = aHandle.uiHandle & 0x1fffff;
-    unsigned uiAge = aHandle.uiHandle & 0x3e00000;
+  if (aHandle.iBits) {
+    unsigned uiIndex = aHandle.iBits & 0x1fffff;
+    unsigned uiAge = aHandle.iBits & 0x3e00000;
     BSHandleEntry &rEntry = DAT_1438cd030[uiIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
     if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||
@@ -364,11 +360,6 @@ class Actor : public TESObjectREFR {
 
 extern uint32_t DAT_1438cce04;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 class HandleManager;
 template <class T, class Handle>
@@ -388,13 +379,13 @@ public:
     BSPointerHandle(T* object)
     {
         if (object && object->BSHandleRefObject::GetRefCount() == 0)
-            this->handle = DAT_1438cce04;
+            this->iBits = DAT_1438cce04;
         else {
             BSPointerHandle created = BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(object);
-            this->handle = created.handle;
+            this->iBits = created.iBits;
         }
     }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 namespace BSCRC32 {
@@ -412,17 +403,6 @@ public:
     uint32_t lockCount;
 };
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -479,7 +459,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };
@@ -716,17 +696,8 @@ void CombatManager::RemoveLocalActor(Actor* apActor)
 // @f4 0x141085d30
 namespace f4m_141085d30 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
+
 
 // src: PC_PDB_2019 (class Actor: the handle reference count of its BSHandleRefObject part at 0x28)
 class Actor
@@ -856,7 +827,7 @@ public:
     __forceinline entry_type* Find(const key_type akKey) const
     {
         unsigned int uiCRC;
-        BSCRC32::GenerateCRC(uiCRC, akKey.uiBits, 0);
+        BSCRC32::GenerateCRC(uiCRC, akKey.iBits, 0);
         entry_type* pFound = 0;
         if (this->pEntries)
         {
@@ -865,7 +836,7 @@ public:
             {
                 do
                 {
-                    if (pEntry->kKey.uiBits == akKey.uiBits)
+                    if (pEntry->kKey.iBits == akKey.iBits)
                     {
                         pFound = pEntry;
                         break;
@@ -891,7 +862,7 @@ public:
     void SetAt(const key_type& akKey, const mapped_type& arValue)
     {
         unsigned int uiCRC;
-        BSCRC32::GenerateCRC(uiCRC, akKey.uiBits, 0);
+        BSCRC32::GenerateCRC(uiCRC, akKey.iBits, 0);
         const unsigned int uiHash = uiCRC;
         typename Kernel::NoOpPreviousValueFunctor kFunctor;
         while (!Kernel::SetAt(this->pEntries, uiHash, akKey, arValue, kFunctor))

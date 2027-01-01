@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401c66a0
 namespace f4m_1401c66a0 {
@@ -61,30 +63,7 @@ class TBO_InstanceData;
 // One piece of extra data.  src: RTTI
 class BSExtraData;
 
-// A lock that many readers or one writer can hold.  src: RTTI; layout src: reasoned (8 bytes)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
 
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
-
-// Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB, name)
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // The extra data entries of a list.  src: RTTI; layout src: reasoned (0x18 bytes)
 class BaseExtraList {

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1403b0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1403b2140
 namespace f4m_1403b2140 {
@@ -151,12 +153,6 @@ struct BSMultiBound : NiRefObject {
 struct BSMultiBoundNode : NiNode {
     NiPointer<BSMultiBound> bound;
     unsigned cullMode, lastAccumulatedTime;
-};
-struct NiUpdateData {
-    NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
 };
 struct CellExterior {
     unsigned coordinateData[7];

@@ -9,12 +9,6 @@ namespace f4m_1406b0140 {
 class TESObjectREFR;
 class TESBoundObject;
 
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 // The AI world-location interface.  src: RTTI (vtable ??_7IAIWorldLocationHandle@@6B@)

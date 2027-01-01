@@ -10,6 +10,7 @@
 #include "NiPoint4.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "TBO_InstanceData.h"
 
 // The part of DirectXMath this function uses.
 namespace DirectX
@@ -304,11 +305,6 @@ public:
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template<> struct BSTSmartPointerIntrusiveRefCount<TBO_InstanceData>
 {

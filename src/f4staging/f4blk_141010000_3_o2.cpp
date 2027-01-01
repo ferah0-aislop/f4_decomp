@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410135e0
 namespace f4m_1410135e0 {
@@ -527,20 +529,7 @@ private:
 };
 
 
-template <int IndexBits, int AgeShift>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-
-private:
-    Handle handle;
-};
 
 class HandleManager;
 

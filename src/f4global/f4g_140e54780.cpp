@@ -1,3 +1,4 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -44,13 +45,6 @@ struct ActorState {
     void *actorStateMethods[36];
     unsigned (*DoGetSitSleepState)(const ActorState *);
   } *methods;
-};
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

@@ -14,6 +14,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BGSInventoryItem.h"
+#include "TBO_InstanceData.h"
 
 class BGSWorldLocation
 {
@@ -21,17 +22,10 @@ class BGSWorldLocation
     TESForm* pLocationForm;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;
-};
 
 inline void ReleaseInstance(TBO_InstanceData* apData)
 {
-    if (apData && _InterlockedDecrement(&apData->uiRefCount) == 0)
+    if (apData && _InterlockedDecrement(reinterpret_cast<long*>(&apData->uiRefCount)) == 0)
         delete apData;
 }
 

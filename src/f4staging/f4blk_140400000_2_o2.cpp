@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "LOADED_REF_DATA.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140402270
@@ -173,30 +175,9 @@ bool TESObjectREFR::FUN_140402360() throw()
 
 // @f4 0x140402520
 namespace f4m_140402520 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
-// Holds a read lock for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData;
-class NiAVObject;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BaseExtraList)

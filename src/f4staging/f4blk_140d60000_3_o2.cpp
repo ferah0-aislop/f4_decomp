@@ -10,6 +10,8 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140d63690
 namespace f4m_140d63690 {
@@ -144,11 +146,6 @@ enum ForEachResult
 };
 }
 
-// src: RTTI
-// src: RTTI
-class NiAVObject : public NiObject {};
-// src: RTTI
-class NiNode : public NiAVObject {};
 
 
 // src: PC_PDB_2019 (RunAnimationsParams, 0x18 bytes: fDeltaTime, fElapsedTime, pAnimJobList, pPostRenderJobList)

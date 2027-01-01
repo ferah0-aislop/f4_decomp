@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401a6070
 namespace f4m_1401a6070 {
@@ -918,15 +920,7 @@ class HandleManager;
 
 struct Record_140080790;
 
-template <unsigned B, unsigned S> class BSUntypedPointerHandle {
-public:
-    unsigned int bits;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-public:
-    H handle;
-};
 
 
 template <class T, class M> class BSPointerHandleManagerInterface {
@@ -1024,7 +1018,7 @@ void BGSInventoryItem::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     for (;;) {
         BSPointerHandle<TESObjectREFR> handle = stack->extra->GetOriginalReferenceHandle();
 
-        if (handle.handle.bits != DAT_1438cce04) {
+        if (handle.iBits != DAT_1438cce04) {
             NiPointer<TESObjectREFR> sp;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, sp);
             ExtraDataList* extra = stack->extra;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiRTTI.h"
 
 // @f4 0x141c61080
 namespace f4m_141c61080 {
@@ -317,11 +318,6 @@ FUN_141c61480_System* FUN_141c61480(FUN_141c61480_System* system, uint16_t first
 
 // @f4 0x141c61560
 namespace f4m_141c61560 {
-struct NiRTTI
-{
-    const char* m_name;
-    const NiRTTI* m_base;
-};
 extern const NiRTTI DAT_145c0bf58;
 
 class NiUpdateData
@@ -423,7 +419,7 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& data, unsigned int)
                         deferred = controller;
                         break;
                     }
-                    type = type->m_base;
+                    type = type->m_pkBaseRTTI;
                 } while (type);
                 if (type)
                     continue;

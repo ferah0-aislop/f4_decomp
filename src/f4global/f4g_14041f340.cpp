@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "TBO_InstanceData.h"
 
 extern const unsigned DAT_1458e2998;
 class BGSEquipIndex {
@@ -10,17 +11,12 @@ public:
   BGSEquipIndex() : index(DAT_1458e2998) {}
   BGSEquipIndex(unsigned value) : index(value) {}
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 template <> class BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> {
 public:
   TBO_InstanceData *pPtr;
   ~BSTSmartPointer() {
     TBO_InstanceData *old = pPtr;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
       delete old;
   }
 };

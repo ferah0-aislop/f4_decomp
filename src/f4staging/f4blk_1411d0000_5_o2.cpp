@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include <stdint.h>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1411d50b0
 namespace f4m_1411d50b0 {
@@ -444,13 +446,7 @@ void FUN_1411d5620(Context* context, Blob* blob, Arg* arg)
 
 // @f4 0x1411d5640
 namespace f4m_1411d5640 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;
@@ -526,13 +522,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::SaveGame(C
 
 // @f4 0x1411d5680
 namespace f4m_1411d5680 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

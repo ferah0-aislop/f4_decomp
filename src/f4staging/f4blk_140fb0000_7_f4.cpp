@@ -4,25 +4,15 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fb7f30
 namespace f4m_140fb7f30 {
 class TESObjectREFR;
 class HandleManager;
 
-template <int Bits, int GenBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 
 
@@ -82,7 +72,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPtr)
     {
-        if (arHandle.handle.handle == 0)
+        if (arHandle.iBits == 0)
         {
             arSmartPtr = 0;
             return false;
@@ -90,13 +80,13 @@ public:
         Manager::Lock();
         BSHandleRefObject* obj = 0;
         bool ok = false;
-        if (Manager::Validate(arHandle.handle.handle))
+        if (Manager::Validate(arHandle.iBits))
         {
-            ok = Manager::Lookup(arHandle.handle.handle, obj);
+            ok = Manager::Lookup(arHandle.iBits, obj);
             if (!ok)
             {
-                Manager::LogError(arHandle.handle.handle);
-                obj = Manager::GetEntry(arHandle.handle.handle & 0x1fffff);
+                Manager::LogError(arHandle.iBits);
+                obj = Manager::GetEntry(arHandle.iBits & 0x1fffff);
             }
         }
         if (ok && obj)
@@ -105,7 +95,7 @@ public:
         }
         else
         {
-            arHandle.handle.handle = 0;
+            arHandle.iBits = 0;
             arSmartPtr = 0;
             ok = false;
         }
@@ -115,7 +105,7 @@ public:
 
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPtr)
     {
-        if (arHandle.handle.handle == 0)
+        if (arHandle.iBits == 0)
         {
             arSmartPtr = 0;
             return false;
@@ -123,13 +113,13 @@ public:
         Manager::Lock();
         BSHandleRefObject* obj = 0;
         bool ok = false;
-        if (Manager::Validate(arHandle.handle.handle))
+        if (Manager::Validate(arHandle.iBits))
         {
-            ok = Manager::Lookup(arHandle.handle.handle, obj);
+            ok = Manager::Lookup(arHandle.iBits, obj);
             if (!ok)
             {
-                Manager::LogError(arHandle.handle.handle);
-                obj = Manager::GetEntry(arHandle.handle.handle & 0x1fffff);
+                Manager::LogError(arHandle.iBits);
+                obj = Manager::GetEntry(arHandle.iBits & 0x1fffff);
             }
         }
         if (ok && obj)

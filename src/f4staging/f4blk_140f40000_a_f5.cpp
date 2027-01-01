@@ -251,12 +251,6 @@ struct ActivateHandler
 };
 
 
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned iBits;
-};
 
 
 class TESObjectREFR;

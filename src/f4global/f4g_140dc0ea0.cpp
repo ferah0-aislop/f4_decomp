@@ -7,6 +7,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 class Actor;
 class AIProcess;
@@ -31,20 +34,7 @@ public:
 }
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-
-private:
-    Handle handle;
-};
 
 class ExtraDataList {
 public:
@@ -178,7 +168,6 @@ class BSTEventSource {
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;

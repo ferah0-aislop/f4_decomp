@@ -33,11 +33,7 @@ private:
 
 
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-    unsigned int handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 

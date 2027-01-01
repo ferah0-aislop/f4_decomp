@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142502960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -14,30 +16,7 @@ namespace f4m_142502960 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 BSReadWriteLock (bscore/bsreadwritelock.h; LockForRead 0x141b10930, UnlockRead 0x141b10bf0)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
-
-// Holds a lock for reading for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Acquire/Release)
 template <class T>

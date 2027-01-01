@@ -1,15 +1,11 @@
 #include "f4_common.h"
 #include "TESFile.h"
+#include "TESDescription.h"
 
 class BGSLocalizedStringDL;
-class TESDescription;
 class BGSLocalizedStringDL {
 public:
     void LoadChunk(::TESFile &);
-};
-class TESDescription {
-public:
-    static void LoadDescriptionData(::TESDescription * apDesc, ::TESFile * apFile);
 };
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

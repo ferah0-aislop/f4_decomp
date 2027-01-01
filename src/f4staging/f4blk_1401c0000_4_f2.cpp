@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401c4b90
 namespace f4m_1401c4b90 {
@@ -16,11 +17,6 @@ class NiNode;
 class NiTimeController;
 class TESObjectREFR;
 
-// src: RTTI and the scene graph runtime type hierarchy.
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern const NiRTTI DAT_145c09018;
 
@@ -75,7 +71,7 @@ public:
     virtual void Unk2C();
 
     bool IsKindOf(const NiRTTI* type) const {
-        for (const NiRTTI* current = GetRTTI(); current; current = current->base) {
+        for (const NiRTTI* current = GetRTTI(); current; current = current->m_pkBaseRTTI) {
             if (current == type)
                 return true;
         }

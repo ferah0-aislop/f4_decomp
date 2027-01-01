@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1425051c0
 namespace f4m_1425051c0 {
@@ -216,27 +217,10 @@ void FUN_1425059e0(MovementAgentPathFollowerStandard* object, void* unused, uint
 
 // @f4 0x142505a30
 namespace f4m_142505a30 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: reasoned layout. The path being followed: node count (+0x80) and the current node (+0x8C).
 struct FollowedPath {
@@ -337,27 +321,10 @@ bool IsFinished(MovementAgentPathFollowerStandard* follower)
 namespace f4m_142505ab0 {
 class MovementAgentPathFollowerStandard;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 2 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Under the read
 // lock at +0x178, answers whether the state at +0x180 is 9.
@@ -379,25 +346,10 @@ float FUN_142505b00(const void* self)
 
 // @f4 0x142505b10
 namespace f4m_142505b10 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) {
-        FUN_141b10930(lock);
-    }
-    ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-};
 
 struct MovementAgentPathFollowerStandard {
     uint8_t headerBytes[0x178];
@@ -479,27 +431,10 @@ bool MovementAgentPathFollowerStandard::IsMoving() const
 
 // @f4 0x142505bd0
 namespace f4m_142505bd0 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: modding community (BSIntrusiveRefCounted object with a virtual destructor: deleted when its count reaches 0)
 class StandardPathObject {

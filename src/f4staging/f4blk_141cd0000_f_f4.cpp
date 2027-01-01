@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141cdf900
 namespace f4m_141cdf900 {
@@ -185,11 +186,6 @@ namespace f4m_141cdff60 {
 // src: PC_PDB_2019 0x141cdff60
 
 
-struct NiRTTI
-{
-    const char* pcName;
-    const NiRTTI* pkBaseRTTI;
-};
 
 extern "C" NiRTTI DAT_145c08ea8;   // NiObjectNET RTTI
 
@@ -200,7 +196,7 @@ public:
     virtual const NiRTTI* GetRTTI() const;
     bool IsKindOf(const NiRTTI& arRTTI) const
     {
-        for (const NiRTTI* p = GetRTTI(); p; p = p->pkBaseRTTI) {
+        for (const NiRTTI* p = GetRTTI(); p; p = p->m_pkBaseRTTI) {
             if (p == &arRTTI)
                 return true;
         }

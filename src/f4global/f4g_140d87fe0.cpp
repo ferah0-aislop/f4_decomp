@@ -17,6 +17,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -139,15 +140,6 @@ extern bhkWorld *FUN_1403b49a0(TESObjectCELL const *self);
 extern void FUN_141c93da0(NiPoint3A const &apVector, NiMatrix3 &arResult);
 extern int FUN_1400431d0(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
 
-class BSAutoReadLock {
-  public:
-    BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock *pLock;
-};
 
 template <class T> class PickNodeArray : public BSTArray<T, BSTArrayHeapAllocator> {
   public:

@@ -7,16 +7,10 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BGSLoadFormBuffer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141164030
 namespace f4m_141164030 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};
@@ -182,13 +176,6 @@ public:
 
 class TESForm;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -198,7 +185,7 @@ public:
         TBO_InstanceData* data = pInstanceData;
         if (data)
         {
-            long count = _InterlockedDecrement(&data->uiRefCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount));
             if (count == 0)
                 delete data;
         }

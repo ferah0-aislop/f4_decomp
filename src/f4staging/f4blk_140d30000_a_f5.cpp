@@ -7,17 +7,13 @@
 #include "NiPoint3A.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d3a9c0
 namespace f4m_140d3a9c0 {
 class Actor;
 struct PositionPlayerEvent;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 template <class T, class Base>
 class BSPointerHandle : public Base {

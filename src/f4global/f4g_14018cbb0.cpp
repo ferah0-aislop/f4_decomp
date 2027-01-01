@@ -14,6 +14,7 @@
 #include "TESFile.h"
 #include "TESFileArray.h"
 #include "TESWorldSpace.h"
+#include "BSPointerHandle.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -45,10 +46,6 @@ public:
     unsigned int iBits;   // 0x0
 };
 
-template<class T0, class T1> class BSPointerHandle : public T1
-{
-public:
-};
 
 // src: PC_PDB_2019 (BGSDynamicPersistenceManager.cpp)
 struct UnloadedRefData

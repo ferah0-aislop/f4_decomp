@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BGSSaveGameBuffer.h"
+#include "BaseFormComponent.h"
+#include "TESForm.h"
 
 
 // @f4 0x140167220
@@ -308,13 +311,6 @@ void FUN_140167b30(void* apThis, TESForm* apSpell, unsigned char abMaintainOrder
 
 // @f4 0x140167ce0
 namespace f4m_140167ce0 {
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint8_t pad08[0x20 - 0x08];
-};
 
 class SpellItem : public TESForm
 {
@@ -328,48 +324,6 @@ class TESShout : public TESForm
 {
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer)
-class BGSSaveGameBuffer
-{
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void SaveFormID(const TESForm* form, uint32_t flags);
-    void SaveVariableSizedValue(uint32_t value);
-    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
-
-    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
-    template <class T>
-    __forceinline void Write(const T& value, uint32_t count = 1)
-    {
-        for (uint32_t i = 0; i < count; ++i) {
-            if (sizeof(T) > 16) {
-                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
-            } else {
-                WriteValue(value);
-            }
-        }
-    }
-
-    // copies one value into the buffer
-    template <class T>
-    void WriteValue(T value)
-    {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
-            ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
-    }
-
-protected:
-    void ExpandBuffer(uint32_t size);
-
-public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
-};
 
 
 #pragma pack(push, 1)
@@ -386,12 +340,6 @@ public:
     TESForm* pForm;                 // 28
 };
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (TESSpellList)
 class TESSpellList : public BaseFormComponent

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -13,6 +14,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -581,17 +584,6 @@ struct BSTTuple {
 class TESContainer;
 class ExtraDataList;
 
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 

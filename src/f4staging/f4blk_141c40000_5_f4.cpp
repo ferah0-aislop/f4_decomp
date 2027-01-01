@@ -5,15 +5,10 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c451f0
 namespace f4m_141c451f0 {
-// src: PC_PDB_2019 NiRTTI
-class NiRTTI {
-public:
-    const char* m_pcName;   // 0x0
-    const NiRTTI* m_pkBaseRTTI;   // 0x8
-};
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject {

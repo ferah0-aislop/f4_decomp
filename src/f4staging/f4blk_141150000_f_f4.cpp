@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,20 +11,15 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "MagicItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "Actor.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14115f230
 namespace f4m_14115f230 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -73,7 +69,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {
@@ -309,25 +305,9 @@ class ActorMagicCaster;
 class CombatMagicCaster;
 class CombatProjectileAimController;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // Q14: the copy constructor is written out; with the implicit one the looked-up pointer is kept in rcx
-    // instead of rdx up to the release.
-    BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
 
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
 // src: reasoned layout (the members up to 3f0 are not used here)
@@ -465,7 +445,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle.m_handle) {
+        if (arPtr.hObject.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;
         } else {
@@ -641,24 +621,12 @@ bool CombatBehaviorContextMagic::CheckDualCastSpells() const
 
 // @f4 0x14115f750
 namespace f4m_14115f750 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
-
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
 
 
-struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
+
 namespace BGSInventoryListEvent {
 struct Event;
 }
@@ -669,33 +637,10 @@ public:
     virtual ~BSTEventSink();
 };
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueInfo;
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo);
-};
 
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner {
-};
 
 namespace MagicSystem {
     enum CastingSource {
@@ -704,10 +649,6 @@ namespace MagicSystem {
     };
 }
 
-class Actor : public TESObjectREFR {
-public:
-
-};
 
 class HandleManager;
 
@@ -737,7 +678,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {
@@ -888,10 +829,6 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return DAT_146a8c8f0->pController->pCombatController;
 }
 
-class MagicItem {
-public:
-    float GetCost(Actor* apCaster) const;
-};
 
 class MagicFormulas {
 public:
@@ -951,15 +888,9 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() const
 namespace f4m_14115f910 {
 class HandleManager;
 class BaseFormComponent;
-class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BGSLocation;
-class NiPoint3;
 class DialogueResponse;
 class ActorCause;
 struct FORM;
-class BSFixedString;
 template <class Key, class Value> class BSTHashMap;
 
 namespace MagicSystem
@@ -1061,22 +992,6 @@ public:
 class Actor : public TESObjectREFR {};
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : uiHandle(ahHandle.uiHandle) {}
-
-    unsigned int uiHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -1087,10 +1002,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -1100,7 +1011,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int uiHandle = ahHandle.uiHandle;
+        unsigned int uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             unsigned int uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -1142,7 +1053,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.uiHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;
@@ -1215,7 +1126,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 {
 };
 
-class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatEventSource
@@ -1333,13 +1243,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 class MagicCaster {};
 class ActorMagicCaster : public MagicCaster {};
 
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(unsigned& formID);
-    void LoadDataEndian(void* data, unsigned size, unsigned elementSize);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 

@@ -8,6 +8,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fe6220
 namespace f4m_140fe6220 {
@@ -169,20 +171,7 @@ void FUN_140fe6690(ReferenceOwner* owner)
 
 // @f4 0x140fe6710
 namespace f4m_140fe6710 {
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : handle(rhs.handle) {}
-    bool operator==(const BSPointerHandle& rhs) const { return handle.iHandle == rhs.handle.iHandle; }
-    Handle handle;
-};
 
 class TESObjectREFR {
 public:

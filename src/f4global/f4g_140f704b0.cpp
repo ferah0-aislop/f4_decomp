@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
@@ -33,13 +34,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 
 template <class H> class BSPointerHandleManager {

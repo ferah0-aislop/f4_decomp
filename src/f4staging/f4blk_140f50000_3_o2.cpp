@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f50000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
@@ -402,15 +403,6 @@ protected:
 extern MemoryManager DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_uiHandle;
-
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRHS) : m_uiHandle(arRHS.m_uiHandle) {}
-};
 
 
 class ActorPackageData
@@ -458,16 +450,16 @@ void EscortActorPackageData::AddEscortedActor(ActorHandle ahActor)
     ActorHandleList* pList = pHead;
     while (pList)
     {
-        if (pList->m_item.m_uiHandle == ahActor.m_uiHandle)
+        if (pList->m_item.iBits == ahActor.iBits)
             return;
 
         pList = pList->m_pkNext;
     }
 
-    if (!ahActor.m_uiHandle)
+    if (!ahActor.iBits)
         return;
 
-    if (!pHead->m_item.m_uiHandle)
+    if (!pHead->m_item.iBits)
     {
         pHead->m_item = ahActor;
         return;

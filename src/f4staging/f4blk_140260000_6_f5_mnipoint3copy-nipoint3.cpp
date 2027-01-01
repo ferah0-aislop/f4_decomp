@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -11,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140266340
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -37,15 +39,6 @@ public:
     NiObject* Clone(NiCloningProcess& arCloning);
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
-    float fTime;
-    void* pCamera;
-    void* pCuller;
-    unsigned int uiFlags;
-};
 
 class NiAVObject : public NiObject
 {

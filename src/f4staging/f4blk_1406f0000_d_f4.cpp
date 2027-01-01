@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406fdd00
 namespace f4m_1406fdd00 {
@@ -53,16 +54,12 @@ extern void FUN_1407170e0(BGSProcessContext *self);
 extern unsigned DAT_1438cce04;
 extern PlayerCharacter *DAT_145aa4388;
 
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle() { this->handle = DAT_1438cce04; }
+  BSPointerHandle() { this->iBits = DAT_1438cce04; }
   BSPointerHandle(const BSPointerHandle &other) { this->handle = other.handle; }
   template <class U> BSPointerHandle(const BSPointerHandle<U, Base> &other) {
-    this->handle = other.handle;
+    this->iBits = other.iBits;
   }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;

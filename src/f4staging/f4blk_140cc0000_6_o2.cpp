@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc6030
 namespace f4m_140cc6030 {
@@ -141,19 +143,7 @@ void* FUN_140cc6c80(void* rcx, void* rdx, void* r8, void* r9)
 namespace f4m_140cc6ca0 {
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -197,7 +187,7 @@ struct BSTScatterTableEntry {
 };
 
 inline unsigned int HashKey(unsigned int key) { return key; }
-inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.handle; }
+inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.iBits; }
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {

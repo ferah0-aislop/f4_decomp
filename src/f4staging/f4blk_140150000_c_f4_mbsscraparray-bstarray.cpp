@@ -282,11 +282,6 @@ public:
     BGSMaterialType* pAltBlockMaterialType;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 

@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_141ba0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141bac020
 namespace f4m_141bac020 {
@@ -85,18 +87,6 @@ void NiCamera::SaveBinary(NiStream& stream) {
 namespace f4m_141bac3f0 {
 // src: PC_PDB_2019 0x141bac3f0
 
-struct NiUpdateData
-{
-    NiUpdateData()
-        : m_fTime(0.0f), m_pkObject(0), m_pkResetNode(0), m_uiFlags(0)
-    {
-    }
-
-    float m_fTime;           // 0x00
-    void* m_pkObject;        // 0x08
-    void* m_pkResetNode;     // 0x10
-    unsigned int m_uiFlags;  // 0x18
-};
 
 struct NiFrustum
 {
@@ -305,16 +295,6 @@ public:
 
 class NiCamera;
 
-class NiUpdateData {
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject {
 public:

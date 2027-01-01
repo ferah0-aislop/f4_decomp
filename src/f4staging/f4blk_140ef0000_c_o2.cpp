@@ -6,6 +6,7 @@
 #include <float.h>
 #include <xmmintrin.h>
 #include <stdint.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140efc000
 namespace f4m_140efc000 {
@@ -30,11 +31,6 @@ struct TESObjectWEAP
     char eType;  // src: PDB 1.10.155
 };
 
-struct TBO_InstanceData  // src: PDB 1.10.155
-{
-    virtual ~TBO_InstanceData();
-    volatile long refCount;  // BSIntrusiveRefCounted
-};
 
 struct BGSObjectInstanceT_TESObjectWEAP
 {
@@ -58,7 +54,7 @@ extern "C" bool FUN_140efc000(PlayerCharacter* player)
         && (((int)(player->weaponStateBits >> 1)) & 7) >= 3;
 
     TBO_InstanceData* instanceData = weapon.pInstanceData;
-    if (instanceData != nullptr && _InterlockedDecrement(&instanceData->refCount) == 0)
+    if (instanceData != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0)
         delete instanceData;
 
     return canUse;

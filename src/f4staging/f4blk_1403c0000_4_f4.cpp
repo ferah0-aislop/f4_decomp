@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_1403c0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x1403c4120
 namespace f4m_1403c4120 {
@@ -16,7 +19,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class NiNode;
 class BSOcclusionShape;
 class BSMultiBoundRoom;
 class BSPortalGraph;
@@ -32,20 +34,7 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
-class NiAVObject {
-public:
-  char pad0[0x28];
-  NiNode *parent;
-  char pad1[0xb0 - 0x30];
-  NiPoint3 world;
-};
 
 class BSOcclusionShape {
 public:
@@ -243,12 +232,12 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
       if (!graph)
         graph = (!(cellFlags & 1) && pWorldSpace) ? FUN_1404949c0(pWorldSpace) : 0;
       if (aMultipleRoomTest && ((PortalGraphData *)graph)->count &&
-          apRef3D->parent != FUN_140267610(this)) {
+          apRef3D->m_pkParent != FUN_140267610(this)) {
         FUN_1403c8650(this, apRef, apRef3D, graph);
         arFoundRoom = true;
         result = true;
       } else {
-        const NiPoint3 &pos = apRef3D->world;
+        const NiPoint3 &pos = apRef3D->m_kWorldBound.m_kCenter;
         NiPoint3 center = pos;
         bool bOcc = false;
         if (BSOcclusionShape *occ = FUN_140090b10(apRef->extra)) {
@@ -259,7 +248,7 @@ bool TESObjectCELL::AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D
             (aMultipleRoomTest && room->Test2(pos))) {
           FUN_140480b20(apRef, apBoundRef);
           if (aMultipleRoomTest && arFoundRoom &&
-              apRef3D->parent != FUN_140267610(this)) {
+              apRef3D->m_pkParent != FUN_140267610(this)) {
             FUN_1403c8650(this, apRef, apRef3D, graph);
             result = true;
           } else {

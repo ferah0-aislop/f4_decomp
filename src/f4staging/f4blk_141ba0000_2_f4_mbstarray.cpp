@@ -9,22 +9,14 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTArray.h"
+#include "NiObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141ba2430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_141ba2430 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>
@@ -54,7 +46,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-class NiRTTI;
 extern const NiRTTI DAT_145c08ec0;   // the RTTI GetRTTI() is compared with (NiNode's)
 
 class NiTimeController;
@@ -76,11 +67,6 @@ struct NiExtraDataContainer
 	}
 };
 
-class NiObject : public NiRefObject
-{
-public:
-	virtual const NiRTTI* GetRTTI() const;   // +0x10
-};
 
 class NiObjectNET : public NiObject
 {

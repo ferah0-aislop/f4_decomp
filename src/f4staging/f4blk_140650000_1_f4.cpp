@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140650000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -9,6 +10,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140651570
 namespace f4m_140651570 {
@@ -275,18 +277,6 @@ public:
 
 class NiCamera;
 
-// src: PC_PDB_2019 (NiUpdateData: the update time, camera and flags)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;                  // 0x00
-    NiCamera* pCamera;            // 0x08
-    unsigned int Flags;           // 0x10
-    unsigned int RenderObjects;   // 0x14
-    unsigned int FadeNodeDepth;   // 0x18
-};
 
 // src: PC_PDB_2019 (BSMultiBoundNode, a NiNode; only the non-virtual NiAVObject::Update is used here)
 class BSMultiBoundNode : public NiAVObject

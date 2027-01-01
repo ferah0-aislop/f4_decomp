@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140db1a00
 namespace f4m_140db1a00 {
@@ -706,11 +707,6 @@ public:
     bool FUN_14081d3f0(const BSFixedString& arName, int aiValue);
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

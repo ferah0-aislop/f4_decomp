@@ -10,33 +10,20 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x141086030
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace f4m_141086030 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    uint32_t uiHandle;   
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
 template <class T>
@@ -324,7 +311,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -335,7 +322,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -495,7 +482,7 @@ unsigned int CombatManager::FindLocalActorsInRadius(NiPoint3 aLocation, float af
     BSTHashMap<BSPointerHandle<Actor>, __int64, BSTDefaultScatterTable>::ConstIterator* pIt = &it;
     while (it != pLocalActorTargetingMap->end()) {
         BSPointerHandle<Actor> hActor;
-        hActor.uiHandle = 0;
+        hActor.iBits = 0;
         __int64 iTargetMask = 0;
         if (it.pCurrent) {
             hActor = it.pCurrent->key;

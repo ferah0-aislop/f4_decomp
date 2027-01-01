@@ -10,10 +10,6 @@
 namespace f4m_14053c950 {
 class ScrapHeap;
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    unsigned handle;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 template <class K, class V>

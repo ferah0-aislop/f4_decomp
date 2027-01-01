@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <intrin.h>
@@ -16,6 +17,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -312,15 +314,6 @@ struct NeutralMap
     } table;
 };
 
-struct NiUpdateData
-{
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 struct EquippedWeaponVisitor {};
 

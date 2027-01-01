@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f38090
 namespace f4m_140f38090 {
@@ -15,27 +17,7 @@ void FUN_140f38090(MovementHandlerAgentDirectControl* object)
 
 // @f4 0x140f380a0
 namespace f4m_140f380a0 {
-struct BSReadWriteLock
-{
-    uint32_t threadID;
-    uint32_t lockValue;
 
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
-
-// Holds a read lock for its lifetime.
-struct BSAutoReadLock
-{
-    BSReadWriteLock* lock;
-
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->FUN_141b10bf0();
-    }
-};
 
 struct LockedData
 {

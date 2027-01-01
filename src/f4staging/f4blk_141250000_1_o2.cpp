@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141251cc0
 namespace f4m_141251cc0 {
@@ -92,7 +93,6 @@ void FUN_141251d90(char* arg0, uint8_t arg1)
 
 // @f4 0x141251de0
 namespace f4m_141251de0 {
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
 class TESObjectWEAP { public: uint8_t pad00[0x2cf]; uint8_t animType; };
 
 template <class T>
@@ -102,7 +102,7 @@ public:
     TBO_InstanceData* instanceData;
     ~BGSObjectInstanceT() {
         TBO_InstanceData* p = instanceData;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) delete p;
+        if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0) delete p;
     }
 };
 

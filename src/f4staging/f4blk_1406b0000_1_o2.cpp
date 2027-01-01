@@ -383,12 +383,6 @@ struct HandleObject
 
 extern HandleEntry DAT_1438cd030[];
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iBits;
-};
 
 
 inline bool IsHandleValid(uint32_t handle)

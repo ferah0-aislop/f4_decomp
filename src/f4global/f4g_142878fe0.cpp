@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -18,6 +19,7 @@
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -77,17 +79,6 @@ public:
 
 class NiCamera;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData()
-        : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 
 

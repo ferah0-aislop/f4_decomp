@@ -3,6 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "ExtraDataList.h"
+#include "TBO_InstanceData.h"
 
 class Actor;
 class ActorEquipManager;
@@ -12,7 +13,6 @@ class BGSInventoryInterface;
 class BGSObjectInstanceExtra;
 class BGSSoundDescriptorForm;
 class BSExtraData;
-class TBO_InstanceData;
 class TESContainer;
 class TESFurniture;
 class TESObjectMISC;
@@ -184,18 +184,13 @@ public:
   BSReadWriteLock *pLock;
 };
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  volatile long uiRefCount;
-};
 
 class BGSObjectInstance {
 public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
   ~BGSObjectInstance() {
     TBO_InstanceData *instanceData = spInstanceData;
-    if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
+    if (instanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0)
       delete instanceData;
   }
   TESForm *pObject;

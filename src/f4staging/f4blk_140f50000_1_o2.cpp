@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140f51020
 namespace f4m_140f51020 {
@@ -453,18 +455,7 @@ __forceinline MemoryManager& GetMemoryManager()
     return DAT_1438cc980;
 }
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019
 namespace PackageNS

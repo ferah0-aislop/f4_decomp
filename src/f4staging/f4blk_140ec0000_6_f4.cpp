@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140ec6ba0
 namespace f4m_140ec6ba0 {
@@ -33,11 +34,6 @@ public:
     BSLight* thirdPersonLight;
 };
 struct NiAVObject { char nodeState[0x108]; unsigned flags; };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class BGSObjectInstance;
 extern void FUN_1402f7b50(BGSObjectInstance*, TESForm*, TBO_InstanceData*);
 class BGSObjectInstance {
@@ -49,7 +45,7 @@ public:
     }
     ~BGSObjectInstance() {
         TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount)) delete data;
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) delete data;
     }
 };
 class ActorEquipManager;

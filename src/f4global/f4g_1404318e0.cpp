@@ -5,8 +5,9 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
-class NiAVObject;
 
 namespace BSStringPool
 {
@@ -22,18 +23,9 @@ class TESBoundObject : public TESForm
 
 class NiTimeController;
 
-// src: PC_PDB_2019 (NiObjectNET: the name and the controller list)
-class NiObjectNET : public NiRefObject
-{
-public:
-    BSFixedString m_kName;                          // 0x10
-    NiPointer<NiTimeController> m_spControllers;    // 0x18
-};
 
 // src: PC_PDB_2019 (NiAVObject, a NiObjectNET)
-class NiAVObject : public NiObjectNET
-{
-};
+
 
 // src: PC_PDB_2019 (NiTimeController); the flag mask and accessors are Gamebryo's
 class NiTimeController : public NiRefObject

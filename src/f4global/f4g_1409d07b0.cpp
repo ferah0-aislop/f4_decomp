@@ -4,6 +4,7 @@
 #include "ACTOR_VALUE_MODIFIER.h"
 #include <intrin.h>
 #include "ActorValueInfo.h"
+#include "TBO_InstanceData.h"
 
 class TESRace;
 class BGSBodyPart;
@@ -49,13 +50,6 @@ public:
     T* m_pObject;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long iRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -65,7 +59,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pInstanceData = spInstanceData;
-        if (pInstanceData && _InterlockedDecrement(&pInstanceData->iRefCount) == 0)
+        if (pInstanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstanceData->uiRefCount)) == 0)
             delete pInstanceData;
     }
 

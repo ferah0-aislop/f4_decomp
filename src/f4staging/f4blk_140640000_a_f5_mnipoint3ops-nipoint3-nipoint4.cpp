@@ -3,12 +3,14 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14064a050
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -22,13 +24,6 @@ namespace f4m_14064a050 {
 
 class NiCamera;
 class NiFrustum;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 class NiAVObject : public NiRefObject {
 public:

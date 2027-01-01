@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141380000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -10,6 +11,9 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x14138a100
 namespace f4m_14138a100 {
@@ -375,17 +379,7 @@ namespace f4m_14138a4e0 {
 // and the shared MemoryManager.h in place of a private copy.
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 struct BSIntrusiveRefCounted
 {
@@ -691,21 +685,7 @@ namespace f4m_14138aa40 {
 // Papyrus: swaps the texture set used by an actor's eye geometry.
 
 
-class BSGeometry;
 
-class NiAVObject
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual BSGeometry* IsGeometry();   // src: reasoned name
-};
 
 class BSUtilities
 {

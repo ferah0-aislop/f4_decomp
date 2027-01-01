@@ -8,6 +8,10 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x14128e120
 namespace f4m_14128e120 {
@@ -69,14 +73,9 @@ namespace f4m_14128ec60 {
 // Read it with `python3 f4check.py --disasm 0x14128ec60` (from your own executable),
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
-struct NiRTTI {
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 extern const NiRTTI DAT_145c0a1f8;
 
-class NiNode;
 class NiSwitchNode;
 class NiFadeNode;
 class BSFadeNode;
@@ -89,73 +88,19 @@ class NiLight;
 class BSLines;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiCollisionObject;
 
 
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const = 0;
-    virtual const NiNode* IsNode() const = 0;
-    virtual NiNode* IsNode() = 0;
-    virtual const NiSwitchNode* IsSwitchNode() const = 0;
-    virtual NiSwitchNode* IsSwitchNode() = 0;
-    virtual const NiFadeNode* IsFadeNode() const = 0;
-    virtual NiFadeNode* IsFadeNode() = 0;
-    virtual const BSFadeNode* IsBSFadeNode() const = 0;
-    virtual BSFadeNode* IsBSFadeNode() = 0;
-    virtual const BSTriShape* IsBSTriShape() const = 0;
-    virtual BSTriShape* IsBSTriShape() = 0;
-    virtual const BSLightingShaderProperty* IsLightingShaderProperty() const = 0;
-    virtual BSLightingShaderProperty* IsLightingShaderProperty() = 0;
-    virtual const NiGeometry* IsGeometry() const = 0;
-    virtual NiGeometry* IsGeometry() = 0;
-    virtual NiParticles* IsParticlesGeom() = 0;
-    virtual NiParticleSystem* IsParticleSystem() = 0;
-    virtual BSLines* IsLinesGeom() = 0;
-    virtual NiLight* IsLight() = 0;
-};
 
 
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* pExtra;
-};
 
-struct NiTransform {
-    float rotation[12];
-    float scale;
-    float translation[3];
-};
 
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 template <class T, class Owner>
 struct NiTFlags {
     unsigned __int64 m_flags;
 };
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);

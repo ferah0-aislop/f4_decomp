@@ -8,6 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "ActorValue.h"
 #include "AIProcess.h"
+#include "TBO_InstanceData.h"
 
 class TESObjectCELL : public TESForm {
 public:
@@ -17,10 +18,6 @@ public:
     TESForm* GetOwner() const;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 struct BGSObjectInstance {
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;

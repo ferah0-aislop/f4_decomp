@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140010000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140015080
 namespace f4m_140015080 {
@@ -32,19 +35,7 @@ public:
 };
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandle;
 
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-};
-
-template <typename T, typename HandleType = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleType
-{
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
@@ -69,7 +60,7 @@ public:
 template <typename T, typename Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
 {
-    const uint32_t uiValue = arHandle.m_uiHandle;
+    const uint32_t uiValue = arHandle.iBits;
     if (uiValue == 0)
     {
         arSmartPointer = 0;

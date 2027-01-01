@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411d0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -15,6 +16,8 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411d72b0
 namespace f4m_1411d72b0 {
@@ -420,27 +423,7 @@ public:
     bool FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeAction, TESBoundObject* apObject, TESObjectREFR* apTarget);
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
-
-    unsigned int iHandle;  // guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -459,7 +442,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -500,7 +483,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.iHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;

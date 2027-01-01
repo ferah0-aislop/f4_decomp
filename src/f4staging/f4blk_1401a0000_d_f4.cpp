@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1401ad330
 namespace f4m_1401ad330 {
@@ -157,29 +158,7 @@ void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 
 // @f4 0x1401ad400
 namespace f4m_1401ad400 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class BGSLoadFormBuffer;
 
@@ -257,11 +236,6 @@ struct BSAutoWriteLock {
 
 class TESObjectREFR;
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {
@@ -287,7 +261,7 @@ struct Event {
     uint32_t index;
 
     Event(uint16_t t, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> owner, void* obj, uint32_t z, uint32_t idx)
-        : type(t), ownerHandle(owner.handle), object(obj), zero(z), index(idx) {}
+        : type(t), ownerHandle(owner.iBits), object(obj), zero(z), index(idx) {}
 };
 }
 
@@ -332,24 +306,7 @@ class ExtraDataList;
 class BGSEquipSlot;
 class TESBoundObject;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 
@@ -396,7 +353,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -407,7 +364,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -478,12 +435,6 @@ namespace f4m_1401adef0 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -561,7 +512,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;

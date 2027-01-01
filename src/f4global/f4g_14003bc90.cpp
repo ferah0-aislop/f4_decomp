@@ -8,8 +8,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiNode.h"
+#include "TBO_InstanceData.h"
 
-class TBO_InstanceData;
 class TESBoundObject;
 class ExtraDataList;
 class BGSObjectInstanceExtra;
@@ -27,11 +27,6 @@ struct DBTraits
 }
 
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // Instance-data smart pointer over the intrusive reference count at 0x8.
 template <class T>

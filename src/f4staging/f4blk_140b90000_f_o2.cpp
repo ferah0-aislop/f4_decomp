@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140b90000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140b9f8c0
 namespace f4m_140b9f8c0 {
@@ -19,24 +22,11 @@ class Actor : public TESObjectREFR
 {
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    volatile long m_uiRefCount;
-};
 
 class BGSEquipSlot
 {
 };
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* form, TBO_InstanceData* instance);
-    TESForm* pForm;
-    TBO_InstanceData* pInstanceData;
-};
 
 class ActorEquipManager
 {
@@ -67,8 +57,8 @@ void PipboyStatsMenu::UseStimpak()
     {
         BGSObjectInstance object(DAT_1459dcbb0, 0);
         DAT_1459d75c8->EquipObject(DAT_145aa4388, object, 0, 1, 0, false, false, true, false, false);
-        TBO_InstanceData* instanceData = object.pInstanceData;
-        if (instanceData && _InterlockedDecrement(&instanceData->m_uiRefCount) == 0)
+        TBO_InstanceData* instanceData = object.spInstanceData;
+        if (instanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0)
             delete instanceData;
     }
     else

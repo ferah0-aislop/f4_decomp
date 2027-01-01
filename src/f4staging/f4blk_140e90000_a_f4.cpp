@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e9a510
 namespace f4m_140e9a510 {
@@ -38,18 +40,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface

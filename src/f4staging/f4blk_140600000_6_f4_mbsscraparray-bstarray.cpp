@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "IKeywordFormBase.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140606ba0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,10 +23,6 @@ namespace f4m_140606ba0 {
 // Average melee attack length for a race holding a weapon, from the attack animations the race can play.
 
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class BGSAttackData : public NiRefObject {
@@ -116,11 +114,6 @@ public:
     virtual ~BGSKeywordForm_();
 };
 
-class BGSKeywordForm : public BGSKeywordForm_, public IKeywordFormBase {
-public:
-    void* pKeywords;
-    uint32_t uiNumKeywords;
-};
 
 class BGSAttackDataForm {
 public:

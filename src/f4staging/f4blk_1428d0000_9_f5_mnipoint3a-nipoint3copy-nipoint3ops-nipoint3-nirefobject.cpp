@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3A.h"
@@ -20,6 +21,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1428d9820
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -57,13 +59,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
-class NiUpdateData {
-  public:
-    NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-    float time;
-    NiCamera* camera;
-    unsigned int flags, renderObjects, fadeNodeDepth;
-};
 class NiBound {
   public:
     NiPoint3 center;

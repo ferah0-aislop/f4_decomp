@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -382,12 +383,6 @@ bool ScrapTree::FUN_1400a6530(TreeNode *node, unsigned &split,
 // @f4 0x1400a6810
 namespace f4m_1400a6810 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-private:
-    unsigned handle;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 struct BSTObjectArenaScrapAlloc {

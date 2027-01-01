@@ -311,10 +311,6 @@ class CombatController;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {

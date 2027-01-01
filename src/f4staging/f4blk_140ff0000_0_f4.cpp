@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
 #include "Actor.h"
@@ -116,17 +117,7 @@ bool CombatAimController::GetTargetLastAttackLocation(NiPoint3& arLocation) cons
 // @f4 0x140ff0530
 namespace f4m_140ff0530 {
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_uiHandle;  // 0x00
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class NiPoint3
 {
@@ -242,7 +233,7 @@ public:
 bool CombatAimController::GetTargetLastKnownLocation(NiPoint3& arLocation) const
 {
     bool bFound = false;
-    if (hTarget.m_uiHandle && !(pCombatController && pCombatController->hTarget.m_uiHandle == hTarget.m_uiHandle))
+    if (hTarget.iBits && !(pCombatController && pCombatController->hTarget.iBits == hTarget.iBits))
     {
         BGSWorldLocation lastKnownLocation;
         CombatTargetPtr sptarget(GetTarget());
@@ -276,17 +267,7 @@ bool CombatAimController::GetTargetLastKnownLocation(NiPoint3& arLocation) const
 // @f4 0x140ff0690
 namespace f4m_140ff0690 {
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_uiHandle;  // 0x00
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class NiPoint3
 {
@@ -402,7 +383,7 @@ public:
 bool CombatAimController::GetTargetLastSuspectedLocation(NiPoint3& arLocation) const
 {
     bool bFound = false;
-    if (hTarget.m_uiHandle && !(pCombatController && pCombatController->hTarget.m_uiHandle == hTarget.m_uiHandle))
+    if (hTarget.iBits && !(pCombatController && pCombatController->hTarget.iBits == hTarget.iBits))
     {
         BGSWorldLocation lastSuspectedLocation;
         CombatTargetPtr sptarget(GetTarget());
@@ -435,20 +416,7 @@ bool CombatAimController::GetTargetLastSuspectedLocation(NiPoint3& arLocation) c
 
 // @f4 0x140ff07f0
 namespace f4m_140ff07f0 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    bool operator!=(const BSUntypedPointerHandle& arHandle) const { return m_uiHandle != arHandle.m_uiHandle; }
-
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -579,22 +547,6 @@ class Actor : public TESObjectREFR
 };
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -605,10 +557,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -618,7 +566,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -661,7 +609,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.iHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;

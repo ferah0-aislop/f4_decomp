@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bce010
 namespace f4m_140bce010 {
@@ -874,17 +876,7 @@ public:
     ContainerItemExtra* itemExtra;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class ExtraDataList
 {

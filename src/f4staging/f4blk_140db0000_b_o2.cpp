@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140dbb280
 namespace f4m_140dbb280 {
@@ -730,11 +731,6 @@ public:
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& animGraph) = 0;
 };
 
-// src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (class name)
 class ActorValueOwner {

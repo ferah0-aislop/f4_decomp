@@ -9,6 +9,8 @@
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include "BSTSingletonImplicit.h"
+#include "BSAutoReadLock.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x14035e120
 namespace f4m_14035e120 {
@@ -31,26 +33,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,
@@ -268,26 +251,11 @@ bool BGSCombinedCellGeometryDB::CDX::BatchRequest(const CDXInfoKey& aCellKey, IO
 // @f4 0x14035e370
 namespace f4m_14035e370 {
 enum IO_TASK_PRIORITY {};
-class TESFile;
-class TESObjectCELL;
-class TESWorldSpace {
-public:
-  TESObjectCELL *GetCellFromKey(unsigned int auiKey) const;
-};
 
 // GetFile receives the cell directly through its TESForm base.
 extern TESFile *FUN_140153690(const TESObjectCELL *self, int aiIndex); // TESForm::GetFile
 extern bool FUN_140131f50(const TESFile *self);                        // TESFile::GetMaster
 
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 class QueuedFile {
 public:

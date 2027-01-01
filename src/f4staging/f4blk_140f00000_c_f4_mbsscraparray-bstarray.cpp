@@ -2,12 +2,17 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f0c580
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -243,16 +248,6 @@ public:
   CFilter GetCollisionFilter() const;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<Actor> ActorHandle;
 struct HandleEntry {
   unsigned iHandleEntryBits;
@@ -309,21 +304,6 @@ template <class T, class F, class A> inline void ArrayQuickSort(BSTArray<T, A> &
     ArrayQuickSortRecursive(arArray, arFunctor, 0, arArray.size - 1);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
-struct BSAutoReadLock {
-  explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 struct RefHandleTable;
 struct ClothRefVisitor {

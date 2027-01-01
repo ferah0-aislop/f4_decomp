@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141250000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141255de0
 namespace f4m_141255de0 {
@@ -78,16 +80,6 @@ class NiExtraData;
 class NiNode;
 class NiAVObject;
 
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
-
-private:
-    float time;
-    const NiAVObject* camera;
-    void* context;
-    uint32_t flags;
-};
 
 class NiAVObject : public NiRefObject {
 public:

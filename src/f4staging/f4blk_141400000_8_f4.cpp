@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141408030
 namespace f4m_141408030 {
@@ -36,11 +37,6 @@ struct ExtraDataList {
     BSReadWriteLock lock;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle {

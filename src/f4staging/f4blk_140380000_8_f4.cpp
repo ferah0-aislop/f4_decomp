@@ -8,6 +8,8 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
 #include "BGSLocation.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -58,28 +60,7 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -244,7 +225,6 @@ public:
 
 
 
-class BGSLocationRefType;
 
 
 class BGSListForm {

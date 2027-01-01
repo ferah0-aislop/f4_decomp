@@ -14,6 +14,7 @@
 #include "LOADED_REF_DATA.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140401550
 namespace f4m_140401550 {
@@ -613,19 +614,6 @@ struct REFR_LIGHT
 
 
 
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (ExtraDataList, reduced)
 class ExtraDataList
@@ -1045,21 +1033,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 class BSAutoWriteLock {
 public:
     explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }

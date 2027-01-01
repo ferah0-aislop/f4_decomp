@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTEventSource.h"
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x14160e050
 namespace f4m_14160e050 {
@@ -605,30 +606,7 @@ BSEventNotifyControl AnimationClipDataSingleton::ProcessEvent(
 
 // @f4 0x14160ed40
 namespace f4m_14160ed40 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    long iLock;
-};
-
-// Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSCRC32
 {

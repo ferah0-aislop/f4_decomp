@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "TESObjectCELL.h"
 #include "BGSKeyword.h"
+#include "TBO_InstanceData.h"
 
 class BGSEquipSlot;
 class BGSScene;
@@ -278,16 +279,11 @@ public:
     }
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 template <> class BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount> {
 public:
     ~BSTSmartPointer() {
         TBO_InstanceData* pInstance = pPtr;
-        if (pInstance && _InterlockedDecrement(&pInstance->uiRefCount) == 0)
+        if (pInstance && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstance->uiRefCount)) == 0)
             delete pInstance;
     }
     TBO_InstanceData* pPtr;

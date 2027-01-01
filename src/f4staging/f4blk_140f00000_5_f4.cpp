@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -55,14 +56,6 @@ static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
 static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "pCurrentProcess");
 
 
-template <unsigned int FREE, unsigned int AGE>
-class BSUntypedPointerHandle {
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-
-	unsigned int m_bits;
-};
 
 
 template <class T, class Manager>
@@ -133,7 +126,7 @@ void ProcessLists::SkipHighListFadeIn()
 {
 	for (unsigned int& bits : HighActorHandleArray) {
 		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
-		hactor.m_bits = bits;
+		hactor.iBits = bits;
 		NiPointer<Actor> spactor;
 		spactor.m_pObject = 0;
 		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
@@ -200,13 +193,6 @@ public:
     T* m_pObject;
 };
 
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

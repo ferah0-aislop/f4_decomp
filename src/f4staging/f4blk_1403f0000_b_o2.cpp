@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403f0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -596,14 +597,6 @@ class TESContainer;
 class BGSInventoryList;
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : iBits(arRhs.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 
 class TESObjectREFR;

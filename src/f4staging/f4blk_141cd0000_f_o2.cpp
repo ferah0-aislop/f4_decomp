@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSSpinLock.h"
+#include "NiRTTI.h"
 
 // @f4 0x141cdf890
 namespace f4m_141cdf890 {
@@ -47,10 +48,6 @@ namespace BSCRC32 {
                              ForceCaseMode mode, unsigned int seed);
 }
 
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern "C" const NiRTTI DAT_145c08f38; // NiAVObject
 
@@ -72,7 +69,7 @@ public:
 
     bool IsKindOf(const NiRTTI* type) const
     {
-        for (const NiRTTI* current = GetRTTI(); current; current = current->base) {
+        for (const NiRTTI* current = GetRTTI(); current; current = current->m_pkBaseRTTI) {
             if (current == type)
                 return true;
         }

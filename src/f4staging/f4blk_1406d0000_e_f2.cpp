@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406de620
 namespace f4m_1406de620 {
@@ -20,14 +21,10 @@ public:
     unsigned short cellFlags;
     bool HasFlag(unsigned bit) const { return ((cellFlags >> bit) & 1) != 0; }
 };
-template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Base> class BSPointerHandle : public Base {
 public:
     BSPointerHandle() { value = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
+    BSPointerHandle(const BSPointerHandle& other) { iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -107,14 +104,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else

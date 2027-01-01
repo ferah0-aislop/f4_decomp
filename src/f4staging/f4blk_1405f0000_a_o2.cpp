@@ -1084,12 +1084,6 @@ namespace f4m_1405faf50 {
 class TESObjectREFR;
 class HandleManager;
 
-template <unsigned int ID_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 
 class BSHandleRefObject

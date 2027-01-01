@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141093540
 namespace f4m_141093540 {
@@ -31,15 +32,10 @@ float FUN_141093540(float a, float b)
 // @f4 0x141093f40
 namespace f4m_141093f40 {
 class Actor;
-template <unsigned int Bits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {
 public:
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
 };
 
 extern const float DAT_145ad85c4;
@@ -166,7 +162,7 @@ bool CombatTargetReservation::FindTargetReservations(
   const BSPointerHandle<Actor> actor = ahActor;
   for (unsigned i = 0; i < tempArray.size; ++i) {
     CombatTargetArc &arc = tempArray.pBuffer[static_cast<int>(i)];
-    if (arc.reservation && arc.reservation->actor.value == actor.value) {
+    if (arc.reservation && arc.reservation->actor.iBits == actor.iBits) {
       FUN_141096b30(&tempArray, i);
       break;
     }

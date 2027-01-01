@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bf0000_7_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140bf7630
 namespace f4m_140bf7630 {
@@ -59,14 +61,6 @@ class NiColor {
 public:
   float r, g, b;
   NiColor(float red, float green, float blue) : r(red), g(green), b(blue) {}
-};
-class NiUpdateData {
-public:
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-  NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 struct ModelArgs {
   ModelArgs() throw()

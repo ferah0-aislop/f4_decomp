@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -509,15 +510,6 @@ public:
 };
 
 
-template <uint32_t FREE, uint32_t AGE>
-class BSUntypedPointerHandle {
-public:
-	// Non-trivial copy forces MSVC x64 to pass this UDT by invisible reference.
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-
-	uint32_t m_bits;
-};
 
 
 template <class T, class Manager>

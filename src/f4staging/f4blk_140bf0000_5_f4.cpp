@@ -5,6 +5,8 @@
 #include <new>
 #include <type_traits>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bf5a60
 namespace f4m_140bf5a60 {
@@ -156,17 +158,7 @@ private:
     T* object;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-    uint32_t value;
-};
 
-template <class T, class Storage = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-    Storage handle;
-};
 
 class HandleManager;
 

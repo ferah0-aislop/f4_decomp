@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140a1a0e0
 namespace f4m_140a1a0e0 {
@@ -664,29 +666,7 @@ ForEachResult_140a1a720 FUN_140a1a720(const ItemArray_140a1a720* apArray, Lambda
 
 // @f4 0x140a1a7b0
 namespace f4m_140a1a7b0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 

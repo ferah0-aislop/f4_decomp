@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141bb7060
 namespace f4m_141bb7060 {
@@ -1170,17 +1171,8 @@ public:
     float m_fScale;
 };
 
-class NiCamera;
 class NiNode;
 
-// src: PDB 1.10.155 (members)
-class NiUpdateData
-{
-public:
-    float fTime;         // 00
-    NiCamera* pCamera;   // 08
-    uint8_t unknown010[0x10];
-};
 
 // src: PDB 1.10.155 (members; the destructor in slot 0)
 class NiAVObject

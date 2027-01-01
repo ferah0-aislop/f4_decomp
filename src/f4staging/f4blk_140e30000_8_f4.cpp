@@ -6,6 +6,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140e38380
 namespace f4m_140e38380 {
@@ -54,17 +57,7 @@ public:
     T& operator*() const { return *pObject; }
 };
 
-template <int Bits, int Shift>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <typename T, typename Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 struct HandleEntry
 {
@@ -83,7 +76,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle != 0)
         {
             uint32_t uiIndex = uiHandle & 0x1FFFFF;
@@ -99,7 +92,7 @@ public:
                     return arSmartPointer != 0;
                 }
             }
-            arHandle.uiHandle = 0;
+            arHandle.iBits = 0;
             arSmartPointer = 0;
             return arSmartPointer != 0;
         }
@@ -234,13 +227,6 @@ class BSAnimationGraphManager;
 class HandleManager;
 struct SubgraphHandle;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -249,18 +235,12 @@ class BSPointerHandle
 public:
     BSPointerHandle() {}
 
-    bool operator!=(const BSPointerHandle& arHandle) const { return handle.iHandle != arHandle.handle.iHandle; }
+    bool operator!=(const BSPointerHandle& arHandle) const { return handle.iBits != arHandle.handle.iBits; }
 
     Handle handle;
 };
 
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, IKeywordFormBase at 50)
@@ -542,7 +522,7 @@ bool AIProcess::LoadSubGraphsForLoadGame(Actor& arActor, const BSAnimationGraphM
             // Q14: the handle filled in by the other GetOccupiedFurniture overload is compared in place, as the left
             // side; through an inline wrapper returning a reference that overload is called first.
             if (*reinterpret_cast<BSPointerHandle<TESObjectREFR>*>(
-                    AIProcess_GetCurrentFurnitureHandle(this, &hOccupied.handle.iHandle)) != FUN_140e753a0())
+                    AIProcess_GetCurrentFurnitureHandle(this, &hOccupied.handle.iBits)) != FUN_140e753a0())
             {
                 REFRLock spcurrentFurniture(pMiddleHigh->hCurrentFurniture);
                 bool bRequested = false;

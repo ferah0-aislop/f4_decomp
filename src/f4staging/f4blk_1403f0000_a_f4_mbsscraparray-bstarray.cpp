@@ -12,6 +12,11 @@
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BGSInventoryList.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403fac60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,30 +25,7 @@ namespace f4m_1403fac60 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 // src: PC_PDB_2019 (BSScrapArray)
@@ -98,34 +80,11 @@ public:
     }
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
-
-class ExtraDataList;
 
 
 
-// src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
-class BGSInventoryList
-{
-public:
-    char cEventSource[0x58];
-    BSTArray<BGSInventoryItem> data;   // 0x58
-    unsigned int uiPad70;
-    float fCachedWeight;
-    BSReadWriteLock rwLock;            // 0x78
-};
+
+
 
 // src: PC_PDB_2019 (ITEM_REMOVE_REASON)
 enum ITEM_REMOVE_REASON
@@ -210,8 +169,8 @@ public:
         BGSInventoryList* pList = pInventoryList;
         if (pList)
         {
-            BSAutoReadLock kLock(&pList->rwLock);
-            FUN_14041b710(pList->data, arFunctor);
+            BSAutoReadLock kLock(&pList->RWLock);
+            FUN_14041b710(pList->DataA, arFunctor);
         }
     }
 

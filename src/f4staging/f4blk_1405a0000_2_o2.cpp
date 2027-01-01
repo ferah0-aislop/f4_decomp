@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1405a2170
 namespace f4m_1405a2170 {
@@ -490,10 +491,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c50000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Actor.h"
@@ -230,8 +231,6 @@ public:
     virtual bool IsDead(bool abNotEssential) const;
 };
 
-template <int I, int J>
-class BSUntypedPointerHandle;
 template <class T, class Handle>
 class BSPointerHandle;
 
@@ -281,16 +280,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    // The engine's handle has a user copy constructor; the game's code for passing handles depends on it.
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle>

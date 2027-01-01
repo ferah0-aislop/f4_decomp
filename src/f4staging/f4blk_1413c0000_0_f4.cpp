@@ -144,11 +144,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class HandleManager;
@@ -373,11 +368,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class HandleManager;
@@ -581,11 +571,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class HandleManager;
@@ -810,11 +795,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class HandleManager;

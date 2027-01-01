@@ -6,6 +6,8 @@
 #include <string.h>
 #include "BGSSaveLoadScrapBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140d07330
 namespace f4m_140d07330 {
@@ -188,7 +190,6 @@ namespace BSCRC32
 unsigned int GetVariableSizedValueSize(unsigned int auiValue);
 void SaveVariableSizedValueToBuffer(char* apBuffer, unsigned int auiValue);
 
-class TESForm;
 
 class BGSSaveLoadBuffer
 {
@@ -208,15 +209,7 @@ public:
 
 
 
-class BGSLoadFormData
-{
-public:
-    TESForm* GetForm();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage

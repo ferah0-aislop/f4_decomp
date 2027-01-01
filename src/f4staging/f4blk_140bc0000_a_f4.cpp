@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140bc0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bca2c0
 namespace f4m_140bca2c0 {
@@ -469,17 +472,6 @@ public:
     }
 };
 
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    unsigned int handle;
-};
-// A handle to an object of one type.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;

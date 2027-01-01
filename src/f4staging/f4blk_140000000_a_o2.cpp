@@ -633,13 +633,6 @@ public:
 	T* m_pObject;	// 0x00
 };
 
-// A handle: 21 bits of slot index, 5 bits of age and a used flag.
-template <int kBlockBits, int kHandleBits>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t uiHandle;	// 0x00
-};
 
 
 struct HandleEntry
@@ -667,7 +660,7 @@ public:
 template <>
 bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Handle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut)
 {
-	uint32_t uiHandle = aHandle.uiHandle;
+	uint32_t uiHandle = aHandle.iBits;
 	if (uiHandle)
 	{
 		uint32_t uiIndex = uiHandle & 0x1fffff;
@@ -678,7 +671,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 			|| (pEntry->uiHandle & 0x3e00000) != uiAge
 			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->QHandleEntryIndex() != uiIndex)
 		{
-			aHandle.uiHandle = 0;
+			aHandle.iBits = 0;
 			spSmartPointerOut = 0;
 		}
 	}

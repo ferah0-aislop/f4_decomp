@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -10,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141106320
 namespace f4m_141106320 {
@@ -379,17 +382,7 @@ void CombatBehaviorEquipObject::Enter()
 
 // @f4 0x1411066b0
 namespace f4m_1411066b0 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -770,7 +763,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {
@@ -981,15 +974,11 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
   const unsigned *Raw() const { return &this->value; }
 };
 
@@ -1037,9 +1026,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -1065,7 +1054,7 @@ struct ActorRef {
   Actor *actor;
   ~ActorRef() throw() {}
   explicit ActorRef(const ActorSource &source) throw() {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else {

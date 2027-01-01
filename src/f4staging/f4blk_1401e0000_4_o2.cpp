@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_1401e0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1401e4070
 namespace f4m_1401e4070 {
@@ -70,17 +72,6 @@ public:
     float m_fRadius;
 };
 
-// src: reasoned names for the update time and optional update context.
-struct NiUpdateData
-{
-    float fTime;
-    void* controllerContext;
-    void* sceneContext;
-    uint32_t updateFlags;
-
-    NiUpdateData() : fTime(0.0f), controllerContext(nullptr), sceneContext(nullptr), updateFlags(0)
-    {}
-};
 
 // src: modding community and PC_PDB_2019 symbols for the scene graph hierarchy.
 class NiObject : public NiRefObject

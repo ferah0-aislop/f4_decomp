@@ -11,6 +11,9 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
@@ -118,18 +121,13 @@ extern int FUN_1401c66a0(BGSInventoryItem const *self,
                          class FindEquippedExtraDataFunctor &arFunctor);
 extern unsigned int FUN_14003ba30(BGSObjectInstanceExtra const *self,
                                   struct QueueData const &arData);
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *object;
   TBO_InstanceData *instanceData;
   ~BGSObjectInstance() {
     TBO_InstanceData *data = instanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };
@@ -357,17 +355,7 @@ public:
     T& operator*() const { return *pObject; }
 };
 
-template <int Bits, int Shift>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <typename T, typename Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 struct HandleEntry
 {
@@ -386,7 +374,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle != 0)
         {
             uint32_t uiIndex = uiHandle & 0x1FFFFF;
@@ -402,7 +390,7 @@ public:
                     return arSmartPointer != 0;
                 }
             }
-            arHandle.uiHandle = 0;
+            arHandle.iBits = 0;
             arSmartPointer = 0;
             return arSmartPointer != 0;
         }
@@ -473,21 +461,9 @@ class HandleManager;
 class BipedAnim;
 class NiAVObject;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (TBO_InstanceData)

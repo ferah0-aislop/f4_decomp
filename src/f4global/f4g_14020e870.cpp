@@ -1,20 +1,14 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 template<class T, class U> struct BSTTuple;
 template<class T, class A> class BSTArray;
 
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
-};
-template<class T, class Storage = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Storage {};
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {};
 template<class Interface> class BSPointerHandleSmartPointer;

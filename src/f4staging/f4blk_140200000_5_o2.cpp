@@ -264,11 +264,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -313,19 +308,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle / BSPointerHandle / HandleManager)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle hHandle;
-};
+
 
 // src: PC_PDB_2019 (ActorValue singleton, reduced)
 class ActorValue

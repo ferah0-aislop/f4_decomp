@@ -24,6 +24,9 @@
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "BSGeometry.h"
 #undef g_XMInfinity
 #undef g_XMQNaN
 #undef g_XMSelect1110
@@ -43,15 +46,6 @@ template <class T> class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArra
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 class NiColorA
 {
   public:
@@ -66,37 +60,12 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiCollisionObject;
-class __declspec(align(16)) NiAVObject : public NiObjectNET
-{
-  public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
-};
 
 class NiProperty;
 namespace BSSkin
 {
 class Instance;
 }
-class BSGeometry : public NiAVObject
-{
-  public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
 
 extern NiColorA DAT_143848ca0; // Default particle color
 class NiQuaternion;

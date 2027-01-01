@@ -4,33 +4,15 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409d5000
 namespace f4m_1409d5000 {
 class TBO_InstanceData;
 class BGSMod;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-    BSReadWriteLock* pLock;
-};
 
 
 enum { EXTRA_OBJECT_INSTANCE = 0x35 };

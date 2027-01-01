@@ -4,29 +4,15 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413fc1e0
 namespace f4m_1413fc1e0 {
 // Moves an item out of another reference into this container reference, or reports that this reference is not a
 // container.
 
-// src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-
-    Handle handle;
-};
 
 // src: PC_PDB_2019 (class name)
 class BSTSmallArrayHeapAllocatorCore
@@ -304,17 +290,8 @@ class TESObjectREFR;
 class HandleManager;
 
 // src: PC_PDB_2019 0x140411410
-template <unsigned int IndexBits, unsigned int AgeShift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle handle;
-};
+
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 

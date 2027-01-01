@@ -11,6 +11,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140c4f010
 namespace f4m_140c4f010 {
@@ -691,8 +693,6 @@ void ActiveEffect::SaveActiveEffect(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140c4fb60
 namespace f4m_140c4fb60 {
-class Actor;
-class TESBoundObject;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -714,12 +714,6 @@ public:
         return index < effects.size ? static_cast<EffectItem**>(effects.data)[index] : 0;
     }
 };
-class BGSLoadGameBuffer {
-public:
-    char bufferState[0x24];
-    unsigned currentOffset;
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 extern bool FUN_140d06bc0(BGSLoadGameBuffer* self, unsigned& aiFormID);
 extern TESForm* FUN_140152c90(unsigned aiSearchID);
 extern void FUN_140d06e20(BGSLoadGameBuffer* self, void* apData, unsigned auiSize, unsigned auiElementSize);
@@ -747,14 +741,14 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
     EffectItem* effect = spell ? spell->GetEffectItemByIndex(ceffectIndex) : 0;
     int archetype = effect ? effect->pEffectSetting->archetype : -1;
     unsigned size = FUN_140d06dc0(apLoadGameBuffer);
-    unsigned start = apLoadGameBuffer->currentOffset;
+    unsigned start = apLoadGameBuffer->iBufferPosition;
     ActiveEffect* result = 0;
     if (static_cast<unsigned>(archetype) == savedArchetype) {
         result = FUN_140c6b110(0, 4, spell, effect, 0, false);
         result->methods->LoadGame(result, apLoadGameBuffer);
     }
-    if (apLoadGameBuffer->currentOffset < start + size)
-        apLoadGameBuffer->currentOffset = start + size;
+    if (apLoadGameBuffer->iBufferPosition < start + size)
+        apLoadGameBuffer->iBufferPosition = start + size;
     if (!result)
         FUN_140cd9da0(DAT_142d2d470, ceffectIndex, savedArchetype);
     return result;
@@ -947,10 +941,7 @@ class BSSoundHandle {
 };
 
 // src: PC_PDB_2019 GetSmartPointer declaration
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
+
 
 
 

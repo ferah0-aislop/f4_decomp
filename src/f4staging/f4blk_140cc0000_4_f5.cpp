@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140cc4510
 namespace f4m_140cc4510 {
@@ -41,17 +42,12 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
     bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
 };
 
@@ -74,7 +70,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -394,7 +390,7 @@ void AddDetectedTransmitter(const A0xa30a2e76::TransmitterData& arTransData)
 
     int itransCount = 0;
     if (!DAT_143789630.GetAt(arTransData.fFrequency, itransCount) || !itransCount) {
-        TESObjectREFR* pref = arTransData.hSourceRef.handle ? spsourceRef : sptransRef;
+        TESObjectREFR* pref = arTransData.hSourceRef.iBits ? spsourceRef : sptransRef;
         if (!DAT_1437894e8) {
             const char* pname = 0;
             if (pref)

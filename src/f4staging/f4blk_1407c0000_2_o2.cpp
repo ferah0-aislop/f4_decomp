@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "TESObjectCELL.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1407c2140
 namespace f4m_1407c2140 {
@@ -932,14 +934,6 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle) {
     M.r[3] = DAT_142c5aed0;
     return M;
 }
-class NiUpdateData {
-public:
-    float fTime;
-    void *pCamera;
-    void *pReserved;
-    unsigned int uiFlags;
-    NiUpdateData() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
-};
 class BSGeometry : public NiRefObject {
 public:
     char pad[0x20];

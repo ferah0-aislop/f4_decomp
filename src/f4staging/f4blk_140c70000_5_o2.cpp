@@ -88,13 +88,6 @@ NiAVObject* ModelReferenceEffect::FUN_140c757e0()
 
 // @f4 0x140c75800
 namespace f4m_140c75800 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

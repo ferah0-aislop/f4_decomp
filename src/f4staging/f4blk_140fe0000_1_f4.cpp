@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fe10d0
 #pragma push_macro("VPAD8")
@@ -58,19 +60,14 @@ public:
     T* operator->() const throw() { return ptr; }
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    explicit BSPointerHandle(T* p) throw() { value = p->FUN_140411410().value; }
+    explicit BSPointerHandle(T* p) throw() { iBits = p->FUN_140411410().iBits; }
     BSPointerHandle() throw() { value = 0; }
-    BSPointerHandle(const BSPointerHandle& h) throw() { value = h.value; }
-    operator bool() const throw() { return value != 0; }
+    BSPointerHandle(const BSPointerHandle& h) throw() { iBits = h.iBits; }
+    operator bool() const throw() { return iBits != 0; }
 };
 class Actor;
 class TESForm {
@@ -339,21 +336,9 @@ class TESHitEvent;
 class TESDeathEvent;
 class BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)

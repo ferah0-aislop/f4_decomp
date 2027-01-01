@@ -42,10 +42,6 @@ inline void ModulateColor(NiColor &arColor, unsigned int c) {
 
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern ObjectRefHandle DAT_1438cce04;
@@ -59,15 +55,15 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
                               NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned int uiindex = aHandle.iBits & 0x1fffff;
+      unsigned int uiage = aHandle.iBits & 0x3e00000;
       BSHandleEntry &entry = DAT_1438cd030[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
           (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
-        aHandle.uiHandle = 0;
+        aHandle.iBits = 0;
       }
     } else
       spSmartPointerOut.Set(0);

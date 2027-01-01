@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fb0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -9,6 +10,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fb50a0
 namespace f4m_140fb50a0 {
@@ -30,16 +33,7 @@ public:
     BSTArray_140fb50a0() throw() {}
 };
 
-template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : uiHandle(0) {}
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-};
 class TESObjectREFR;
 
 class Explosion

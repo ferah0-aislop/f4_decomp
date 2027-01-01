@@ -6,6 +6,8 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402be0a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,14 +21,7 @@ namespace BGSBodyPartDefs {
 
 extern BSFixedString DAT_1458e2a00;   // the limb extra data's name
 
-// src: PC_PDB_2019 (class key); only what this function needs
-class NiObjectNET : public NiRefObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;   // 0x141b97a10
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 // src: RTTI (name); layout reasoned from its constructor's GEOMETRY_TYPE argument
 class BSDismembermentLimbExtraData : public NiExtraData {

@@ -5,6 +5,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
@@ -16,6 +17,7 @@
 #include "BGSPreviewTransform.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 namespace DirectX {
 void XMScalarSinCos(float *pSin, float *pCos, float Value);
@@ -91,7 +93,6 @@ static inline void CopyRotation(NiMatrix3 &rot, const NiMatrix3 &original) {
 
 class NiExtraData;
 
-class NiUpdateData;
 struct __declspec(align(16)) AlignedPoint : NiPoint3A {
   AlignedPoint() {}
   AlignedPoint(const NiPoint3 &p) {
@@ -124,13 +125,6 @@ AlignedPoint &FUN_14000a540(const NiTransform *self, AlignedPoint &out,
 }
 
 
-class NiUpdateData {
-public:
-  float time;
-  void *parent, *camera;
-  unsigned flags;
-  NiUpdateData() : time(0), parent(0), camera(0), flags(0) {}
-};
 
 class BGSTransform {
 public:

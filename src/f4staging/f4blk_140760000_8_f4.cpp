@@ -22,11 +22,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 
 class HandleManager;

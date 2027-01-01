@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -19,6 +20,7 @@
 #include <intrin.h>
 #include <immintrin.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 using namespace DirectX;
 
@@ -209,15 +211,7 @@ public:
 
 class NiCamera;
 // Q14: Both camera update records start on 16-byte boundaries in the original frame.
-class __declspec(align(16)) NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags, RenderObjects;
-    unsigned int FadeNodeDepth;
-};
+
 
 class NiBound
 {

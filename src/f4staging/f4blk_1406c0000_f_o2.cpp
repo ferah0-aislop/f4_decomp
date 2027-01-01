@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406cf170
 namespace f4m_1406cf170 {
@@ -14,17 +15,10 @@ class TESObjectREFR;
 class IPackageDataAIWorldLocationHandle;
 class ObjectListIterInterface;
 
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  bool operator==(const BSUntypedPointerHandle &rhs) const {
-    return value == rhs.value;
-  }
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
+  BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
@@ -149,7 +143,7 @@ public:
                               unsigned startIndex = 0) const {
     unsigned found = ~0u;
     for (unsigned i = startIndex; i < size && found == ~0u; ++i) {
-      if (static_cast<ActorHandle *>(data)[i].value == handle.value)
+      if (static_cast<ActorHandle *>(data)[i].iBits == handle.iBits)
         found = i;
     }
     return found;

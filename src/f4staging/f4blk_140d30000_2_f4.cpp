@@ -12,6 +12,8 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "NiAVObject.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d32060
 namespace f4m_140d32060 {
@@ -759,44 +761,9 @@ void ReferenceCleanupQueue::PostCleanup()
 
 // @f4 0x140d32b90
 namespace f4m_140d32b90 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;
-};
-
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 
@@ -821,7 +788,6 @@ public:
     mutable BSReadWriteLock kLock_;         // 0x20
 };
 
-class NiAVObject;
 class TESObjectREFR;
 class Actor;
 

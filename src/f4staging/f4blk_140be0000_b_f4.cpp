@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -9,6 +10,8 @@
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140beb170
 namespace f4m_140beb170 {
@@ -91,17 +94,6 @@ struct BSTTuple {
 class TESContainer;
 class ExtraDataList;
 
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 

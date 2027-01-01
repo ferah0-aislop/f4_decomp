@@ -12,6 +12,9 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141410580
 namespace f4m_141410580 {
@@ -34,23 +37,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& arLock) : m_pLock(&arLock) { m_pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (m_pLock) m_pLock->UnlockRead(); }
-    BSReadWriteLock* m_pLock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -342,19 +329,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

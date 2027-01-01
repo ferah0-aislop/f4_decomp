@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1404f6410
 namespace f4m_1404f6410 {
@@ -40,25 +42,7 @@ public:
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    enum {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-
-    unsigned int m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-};
 
 struct NiMatrix3 {
     float entry[3][4];              // 0x00
@@ -161,10 +145,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -259,7 +239,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.m_uiHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle) {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
             unsigned int uiAge = iHandle & Handle::AGE_MASK;
@@ -404,12 +384,6 @@ public:
 };
 
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d72ae0
 namespace f4m_140d72ae0 {
@@ -216,16 +217,11 @@ public:
 };
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template <class T, class UntypedHandle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-    const unsigned int& EncodedValue() const { return handle.value; }
+    const unsigned int& EncodedValue() const { return handle.iBits; }
 
 private:
     UntypedHandle handle;

@@ -14,6 +14,9 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14147b100
 #pragma push_macro("VSLOT")
@@ -525,17 +528,7 @@ namespace BGSInventoryListEvent {
     class Event;
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle m_handle;
-};
 
 class BSHandleRefObject {
 public:
@@ -573,10 +566,6 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
 class ActorValueOwner {
 public:

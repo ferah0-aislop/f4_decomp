@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14058b0a0
 namespace f4m_14058b0a0 {
@@ -123,10 +124,6 @@ private:
     unsigned char cFormType;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESQuest : public TESForm {
 public:

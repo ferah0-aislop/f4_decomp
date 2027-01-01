@@ -11,6 +11,8 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fce280
 namespace f4m_140fce280 {
@@ -355,23 +357,8 @@ long long FUN_140fce8e0(void* self) { return *(long long*)((char*)self + 0x1a0);
 namespace f4m_140fce8f0 {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiBits == arOther.kHandle.uiBits; }
 
-    Handle kHandle;
-};
 
 
 class TESObjectREFR;

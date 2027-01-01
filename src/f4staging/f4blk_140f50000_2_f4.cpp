@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_140f50000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f52080
 namespace f4m_140f52080 {
@@ -173,15 +176,7 @@ void LoadTarget_140f52080::FUN_140f52080(LoadArgs_140f52080* args)
 // @f4 0x140f52930
 namespace f4m_140f52930 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -193,7 +188,7 @@ public:
     explicit BSPointerHandle(const BSPointerHandle<U, Handle>& arHandle) : kHandle(arHandle.kHandle) {}
     BSPointerHandle& operator=(const BSPointerHandle& arHandle)
     {
-        kHandle.uiBits = arHandle.kHandle.uiBits;
+        kHandle.iBits = arHandle.kHandle.iBits;
         return *this;
     }
 
@@ -518,11 +513,6 @@ public:
     bool IsDialogueReady() const { return ((uiFlags >> 4) & 1) != 0; }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     uint32_t iHandleEntryBits;
@@ -539,7 +529,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
 {
-    const unsigned int iBits = aHandle.uiHandle;
+    const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
@@ -547,7 +537,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
-            aHandle.uiHandle = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {

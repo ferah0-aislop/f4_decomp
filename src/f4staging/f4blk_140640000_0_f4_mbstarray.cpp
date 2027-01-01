@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_0_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -12,12 +13,6 @@ namespace f4m_140640c60 {
 
 class TESObjectREFR;
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-    uint32_t value;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;

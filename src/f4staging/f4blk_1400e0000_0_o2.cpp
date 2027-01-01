@@ -16,6 +16,7 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 #include "TESFile.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1400e00d0
 namespace f4m_1400e00d0 {
@@ -35,15 +36,6 @@ public:
 	unsigned int m_uiRefCount;
 };
 
-template <unsigned int FREE, unsigned int AGE>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-
-	unsigned int m_bits;
-};
 
 
 
@@ -336,13 +328,6 @@ uint64_t FUN_1400e0160(uint64_t arg1, uint64_t arg2)
 // @f4 0x1400e01a0
 namespace f4m_1400e01a0 {
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<T>)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -351,7 +336,7 @@ class BSPointerHandle
 public:
     BSPointerHandle(const BSPointerHandle& rhs) throw() : handle(rhs.handle) {}
 
-    const uint32_t* GetBits() const { return &handle.iHandle; }
+    const uint32_t* GetBits() const { return &handle.iBits; }
 
     Handle handle;
 };
@@ -519,12 +504,6 @@ struct NiPoint3
     }
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
-};
 
 
 enum CHUNK_ID
@@ -565,7 +544,7 @@ void DoorTeleportData::Load(TESFile* apFile)
         TeleportChunk data = {};
         apFile->GetChunkData(&data, sizeof(data));
 
-        hLinkedDoor.value = data.linkedDoor;
+        hLinkedDoor.iBits = data.linkedDoor;
         if (DAT_1436d3fe8)
             pTransitionCell = reinterpret_cast<TESObjectCELL*>(static_cast<size_t>(data.transitionCell));
         position = data.position;
@@ -578,13 +557,6 @@ void DoorTeleportData::Load(TESFile* apFile)
 // @f4 0x1400e03d0
 namespace f4m_1400e03d0 {
 
-// src: PC_PDB_2019 0x140411410
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -607,11 +579,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -689,8 +656,8 @@ public:
 // src: PC_PDB_2019 0x1400e03d0
 bool DoorTeleportData::InitItem(TESForm* apOwner)
 {
-    unsigned int uitempint = hLinkedDoor.value;
-    hLinkedDoor.value = DAT_1438cce04;
+    unsigned int uitempint = hLinkedDoor.iBits;
+    hLinkedDoor.iBits = DAT_1438cce04;
 
     FUN_1401549f0(uitempint, FUN_140153690(apOwner, -1));
     TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(FUN_140152c90(uitempint));
@@ -796,13 +763,6 @@ void FUN_1400e0620(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1400e06d0
 namespace f4m_1400e06d0 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

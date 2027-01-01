@@ -5,6 +5,7 @@
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -27,6 +28,7 @@
 #include "NiObjectNET.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
 
 class NiNode;
 class NiTimeController;
@@ -96,17 +98,6 @@ public:
     T Flags;
 };
 
-// src: PC_PDB_2019 NiUpdateData
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}   // src: reasoned (all members zeroed, disasm 0x140698010)
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PC_PDB_2019 NiAVObject
 class NiAVObject : public NiObjectNET

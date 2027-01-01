@@ -10,6 +10,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141166150
 namespace f4m_141166150 {
@@ -219,15 +222,7 @@ void CombatBehaviorContextMelee::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) c
 
 // @f4 0x1411662e0
 namespace f4m_1411662e0 {
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 void LoadFourByteField(unsigned int& arField, BGSLoadGameBuffer* apBuffer);
 
@@ -244,7 +239,6 @@ public:
 };
 
 class CombatObjectSaveLoadManager;
-class BGSSaveGameBuffer;
 
 template <class T, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT
@@ -295,17 +289,7 @@ public:
     unsigned int pad14;
 };
 
-class TESForm;
-class TBO_InstanceData;
 
-class BGSObjectInstance
-{
-public:
-    void LoadGame(BGSLoadFormBuffer* apBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
-};
 
 
 class CombatBehaviorContextBase

@@ -22,11 +22,6 @@ struct LOADED_CELL_DATA;
 struct NavMeshArray;
 class TESObjectLAND;
 
-template <unsigned int T_BITS, unsigned int T_AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 

@@ -1,33 +1,13 @@
 // src/f4staging/f4blk_140420000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x1404244d0
 namespace f4m_1404244d0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class CompletelyRemoveWornFunctor;
 

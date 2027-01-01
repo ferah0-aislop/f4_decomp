@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141446900
 namespace f4m_141446900 {
@@ -116,13 +117,6 @@ public:
 };
 } // namespace BSScript
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 (NiPointer)
 template <class T> class NiPointer

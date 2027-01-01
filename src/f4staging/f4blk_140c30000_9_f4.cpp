@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140c39080
 namespace f4m_140c39080 {
@@ -123,14 +124,10 @@ public:
   operator T *() const { return ptr; }
   T *operator->() const { return ptr; }
 };
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 struct HandleEntry {
@@ -142,14 +139,14 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.value) {
-      unsigned index = aHandle.value & 0x1fffff;
-      unsigned age = aHandle.value & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != index) {
-        aHandle.value = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     } else
@@ -280,14 +277,10 @@ public:
   operator T *() const { return ptr; }
   T *operator->() const { return ptr; }
 };
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 struct HandleEntry {
@@ -299,14 +292,14 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.value) {
-      unsigned index = aHandle.value & 0x1fffff;
-      unsigned age = aHandle.value & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != index) {
-        aHandle.value = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     } else

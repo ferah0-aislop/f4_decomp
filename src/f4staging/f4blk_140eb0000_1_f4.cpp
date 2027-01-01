@@ -12,24 +12,8 @@
 // @f4 0x140eb18d0
 namespace f4m_140eb18d0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-    bool operator==(const BSPointerHandle& arHandle) const { return kHandle.uiBits == arHandle.kHandle.uiBits; }
-
-    Handle kHandle;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -243,10 +227,6 @@ public:
     }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
@@ -319,7 +299,7 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>>& aHandle, NiPointer<T>& spSmartPointerOut) throw()
     {
-        unsigned value = aHandle.value;
+        unsigned value = aHandle.iBits;
         if (!value) {
             spSmartPointerOut.Set(0);
         } else {
@@ -328,7 +308,7 @@ public:
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
                 (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
-                aHandle.value = 0;
+                aHandle.iBits = 0;
                 spSmartPointerOut.Set(0);
             }
         }

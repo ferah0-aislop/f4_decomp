@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "NiObjectNET.h"
 #include "NiTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1405b2250
 namespace f4m_1405b2250 {
@@ -51,11 +52,6 @@ private:
 };
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {

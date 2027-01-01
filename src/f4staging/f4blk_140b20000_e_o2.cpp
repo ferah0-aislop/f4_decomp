@@ -4,25 +4,12 @@
 #include "BSTArray.h"
 #include <float.h>
 #include <cstdint>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b2e100
 namespace f4m_140b2e100 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    uint32_t uiWriter;
-    volatile uint32_t uiLock;
-};
 
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData
 {

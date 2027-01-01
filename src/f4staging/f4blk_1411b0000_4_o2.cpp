@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411b4080
 namespace f4m_1411b4080 {
@@ -636,21 +638,10 @@ extern "C" void FUN_1411b4970(Cls_1411b4970* self, void* src)
 // @f4 0x1411b49c0
 namespace f4m_1411b49c0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -948,21 +939,10 @@ template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReque
 // @f4 0x1411b4b70
 namespace f4m_1411b4b70 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1233,21 +1213,10 @@ template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReque
 // @f4 0x1411b4ce0
 namespace f4m_1411b4ce0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 
@@ -1547,21 +1516,10 @@ template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReque
 // @f4 0x1411b4e70
 namespace f4m_1411b4e70 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class Actor;
 

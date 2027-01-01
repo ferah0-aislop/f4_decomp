@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -35,17 +36,6 @@ public:
     T* m_pObject;
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : uiHandle(rhs.uiHandle) {}
-    unsigned int uiHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) : H(rhs) {}
-};
 
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
@@ -113,20 +103,10 @@ namespace f4m_140640ae0 {
 class HandleManager;
 
 // src: PC_PDB_2019 0x140411410 (handle type of TESObjectREFR::GetHandle)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: PC_PDB_2019 0x140411410
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject)
@@ -470,15 +450,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

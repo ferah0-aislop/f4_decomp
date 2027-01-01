@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "NiNode.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140dd1010
 namespace f4m_140dd1010 {
@@ -804,15 +806,7 @@ void FUN_140dd1c50(LockedPartOwner* owner, void* argument)
 // @f4 0x140dd1cc0
 namespace f4m_140dd1cc0 {
 
-struct TBO_InstanceData {
-    virtual ~TBO_InstanceData();
-    volatile long refCount;
-};
 
-struct BGSObjectInstance {
-    TESForm* object;
-    TBO_InstanceData* instanceData;
-};
 
 struct FormArray {
     TESForm** data;
@@ -840,8 +834,8 @@ int FUN_140dd1cc0(const FormArray* forms, Actor* const* actorPtr) {
             BGSObjectInstance instance;
             FUN_1402f7b50(&instance, form, 0);
             FUN_140e1bcd0(DAT_1459d75c8, *actorPtr, instance, 0, 1, 0, true, false, false, true, false);
-            TBO_InstanceData* data = instance.instanceData;
-            if (data && _InterlockedDecrement(&data->refCount) == 0) {
+            TBO_InstanceData* data = instance.spInstanceData;
+            if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0) {
                 delete data;
             }
         }

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140c8d100
 namespace f4m_140c8d100 {
@@ -29,11 +30,6 @@ void FUN_140c8d100()
 
 // @f4 0x140c8d120
 namespace f4m_140c8d120 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
@@ -41,7 +37,7 @@ public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& aRhs) : raw(aRhs.raw) {}
     bool operator==(const BSPointerHandle& aRhs) const { return raw.iHandle == aRhs.raw.iHandle; }
-    bool operator!=(const BSPointerHandle& aRhs) const { return raw.iHandle != aRhs.raw.iHandle; }
+    bool operator!=(const BSPointerHandle& aRhs) const { return raw.iBits != aRhs.raw.iBits; }
 
     Handle raw;
 };

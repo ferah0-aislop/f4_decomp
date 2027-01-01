@@ -30,6 +30,7 @@
 #include "havok_base.h"
 #include "BGSEquipIndex.h"
 #include "NiNode.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140efb120
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -276,11 +277,6 @@ public:
     }
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount

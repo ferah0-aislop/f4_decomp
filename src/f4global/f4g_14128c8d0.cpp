@@ -2,6 +2,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiPoint2.h"
@@ -13,6 +14,9 @@
 #include "NiPointer.h"
 #include "BGSPreviewTransform.h"
 #include "TESBoundObject.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
 
 class Inventory3DManager;
 class NiNode;
@@ -24,29 +28,8 @@ public:
   float r, g, b;
 };
 
-class NiBound {
-public:
-  NiPoint3 center;
-  float radius;
-};
 
-class NiUpdateData {
-public:
-  float fTime;
-  NiCamera *pCamera;
-  unsigned Flags, RenderObjects, FadeNodeDepth;
-  NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
-class NiAVObject : public NiRefObject {
-public:
-  virtual void Unknown02();
-  virtual void Unknown03();
-  virtual NiNode *IsNode();
-  void Update(NiUpdateData &arData);
-  char pad10[0x30 - 0x10];
-  NiTransform m_kLocal;
-};
 
 class BGSTransform;
 class BGSTransform : public TESForm {
@@ -203,8 +186,8 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
   }
 
   NiBound bound;
-  bound.center = NiPoint3::ZERO;
-  bound.radius = 0.0f;
+  bound.m_kCenter = NiPoint3::ZERO;
+  bound.m_fRadius = 0.0f;
   nsInventory3DManager::CalcWorldBound(spItemModel, bound);
   Renderer *pRenderer = Renderer::GetByName(str3DRendererName);
   NiCamera *pCamera = pRenderer->camera;
@@ -215,10 +198,10 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
     if (pModel)
       pModel->IncRefCount();
     NiAVObject *retained = pModel;
-    fRadius = bound.radius;
+    fRadius = bound.m_fRadius;
     FUN_1412906b0(&models, apItemBase, apModelObj, &retained, fRadius, aHash, pCamera);
   } else {
-    fRadius = bound.radius;
+    fRadius = bound.m_fRadius;
   }
 
   CenterOnBoundCenter();

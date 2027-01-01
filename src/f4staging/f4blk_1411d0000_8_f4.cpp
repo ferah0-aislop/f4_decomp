@@ -7,6 +7,8 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1411d87b0
 namespace f4m_1411d87b0 {
@@ -156,14 +158,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(
 
 // @f4 0x1411d8b40
 namespace f4m_1411d8b40 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410450c0
 namespace f4m_1410450c0 {
@@ -189,14 +190,6 @@ int Owner_141045700::FUN_141045700(void* source)
 
 // @f4 0x141045940
 namespace f4m_141045940 {
-// src: PDB 1.10.155
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long refCount;
-};
 
 // src: PC_PDB_2019 0x1402f7bf0
 class BGSObjectInstance
@@ -207,7 +200,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

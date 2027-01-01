@@ -21,29 +21,6 @@ struct NiBound
     float m_fRadius;
 };
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void VFunc01();
-    virtual void VFunc02();
-    virtual void VFunc03();
-    virtual void VFunc04();
-    virtual void VFunc05();
-    virtual BSFadeNode* IsFadeNode();
-
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-    uint64_t m_unk20;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    uint64_t m_uFlags;
-};
 
 
 class BipedAnim

@@ -1,3 +1,4 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -5,13 +6,6 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 

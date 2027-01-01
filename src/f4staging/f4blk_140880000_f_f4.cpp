@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140880000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -19,6 +20,9 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -271,7 +275,6 @@ struct CombatBehaviorThread
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 
 
 class BGSTransform;
@@ -345,12 +348,6 @@ class BGSBlockBashData : public BaseFormComponent
 };
 class BGSLocalizedStringDL { uint32_t stringID; };
 class BGSInstanceNamingRulesForm : public BaseFormComponent { class BGSInstanceNamingRules* rules; };
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 
 class TESAmmo;
 class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
@@ -422,17 +419,7 @@ bool CombatBehaviorContextGun::CheckAmmo() const
 
 // @f4 0x14088f9d0
 namespace f4m_14088f9d0 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -529,7 +516,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {

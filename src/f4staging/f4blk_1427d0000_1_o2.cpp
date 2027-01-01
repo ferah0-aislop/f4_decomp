@@ -4,6 +4,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1427d12f0
 namespace f4m_1427d12f0 {
@@ -153,13 +154,6 @@ void RootFacade::FUN_1427d1aa0(VisitState* state)
 
 // @f4 0x1427d1b60
 namespace f4m_1427d1b60 {
-struct NiUpdateData {
-    float fTime;              // 0x00
-    void* pCamera;            // 0x08
-    unsigned int Flags;       // 0x10
-    unsigned int RenderObjects; // 0x14
-    unsigned int FadeNodeDepth; // 0x18
-};
 
 struct NiFlags {
     unsigned __int64 Flags;

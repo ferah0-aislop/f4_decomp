@@ -1,6 +1,8 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 class Actor;
 class NiAVObject;
@@ -44,15 +46,6 @@ public:
     }
   }
 };
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned bits = 0) { value = bits; }
-  BSPointerHandle(const BSPointerHandle &rhs) throw() { value = rhs.value; }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 class HandleManager;
@@ -65,9 +58,9 @@ template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -196,7 +189,7 @@ bool Actor::ShouldRotateToTrack() throw() {
     return false;
   if (!Methods().Get3D(this) || HasBit(pRace->iFlags, 12) ||
       state.methods->DoGetSitSleepState(&state) ||
-      !currentProcess->GetCurrentHeadTrackTarget().value)
+      !currentProcess->GetCurrentHeadTrackTarget().iBits)
     return false;
   if (NiPointer<TESObjectREFR>(currentProcess->GetCurrentHeadTrackTarget())
           .m_pObject == this)
@@ -235,7 +228,7 @@ bool Actor::ShouldRotateToTrack() throw() {
         if (currentProcess
                 ->GetCurrentHeadTrackTarget(
                     static_cast<AIProcess::HEAD_TRACK_TYPE>(5))
-                .value)
+                .iBits)
           return true;
         TESObjectREFR *location =
             package->pPackLoc ? package->pPackLoc->GetLocReference() : 0;

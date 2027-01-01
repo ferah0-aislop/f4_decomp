@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSKeyword.h"
+#include "TESForm.h"
 
 // @f4 0x140b226c0
 namespace f4m_140b226c0 {
@@ -163,22 +165,12 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 enum
 {
     FORM_TYPE_KEYWORD = 4,   // 'KYWD'
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // The keyword as a form of that type, or null.
 inline BGSKeyword* AsKeyword(TESForm* apForm)

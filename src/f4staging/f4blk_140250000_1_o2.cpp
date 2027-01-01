@@ -15,6 +15,8 @@
 #include <type_traits>
 #include "MemoryManager.h"
 #include <vector>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140251030
 namespace f4m_140251030 {
@@ -357,12 +359,7 @@ public:
 };
 }
 
-class NiObjectNET {
-public:
-    NiExtraData* GetExtraData(BSFixedString const& name) const;
-};
 
-class NiAVObject : public NiObjectNET {};
 
 class TESObjectREFR {
     // Unmapped virtual slots preceding the scene graph accessor.

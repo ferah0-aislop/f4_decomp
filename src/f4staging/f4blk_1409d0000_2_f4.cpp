@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "ActorValueInfo.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409d21b0
 namespace f4m_1409d21b0 {
@@ -40,13 +41,6 @@ public:
     PART_DATA Data;   // 0x100
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance)
 class BGSObjectInstance
@@ -57,7 +51,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 

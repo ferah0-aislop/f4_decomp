@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 class BSInputEnableManager;
 class PlayerControls;
@@ -264,18 +265,13 @@ public:
         signed char eType;
     } WeaponData;
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long uiRefCount;
-};
 template<class T> class BGSObjectInstanceT {
 public:
     T *pObject;
     TBO_InstanceData *spInstanceData;
     ~BGSObjectInstanceT() {
         TBO_InstanceData *data = spInstanceData;
-        if (data && !_InterlockedDecrement(&data->uiRefCount))
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
             delete data;
     }
 };

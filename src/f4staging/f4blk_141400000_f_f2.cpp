@@ -8,6 +8,7 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14140fdb0
 namespace f4m_14140fdb0 {
@@ -139,11 +140,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (base classes through ActorValueOwner)
 class TESObjectREFR :

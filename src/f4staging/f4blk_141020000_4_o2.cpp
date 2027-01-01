@@ -350,13 +350,7 @@ namespace f4m_1410245c0 {
 class Actor;
 class TESForm;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-    Handle handle;
-};
 
 template <class T> class CombatFlagsT {
 public:

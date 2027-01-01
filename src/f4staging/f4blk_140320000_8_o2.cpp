@@ -13,6 +13,8 @@
 #include "BGSPreviewTransform.h"
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -658,11 +660,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -1084,11 +1081,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: RTTI
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: RTTI
 class ActorValueOwner {
@@ -1150,13 +1142,8 @@ public:
 };
 
 // src: PC_PDB_2019 0x14008db30
-template <int IndexBits, int AgeShift>
-class BSUntypedPointerHandle {
-    unsigned int handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
+
 
 // src: modding community
 template <class T>

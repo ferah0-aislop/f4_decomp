@@ -35,11 +35,6 @@ public:
 };
 
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class HandleManager;

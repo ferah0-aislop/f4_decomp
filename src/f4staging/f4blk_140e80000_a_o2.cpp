@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e8a0f0
 namespace f4m_140e8a0f0 {
@@ -551,15 +552,7 @@ struct BGSBodyPart {
     } Data;
 };
 
-struct NiNode;
 
-struct NiAVObject {
-    virtual void Unk_00() = 0;
-    virtual void Unk_08() = 0;
-    virtual const void* Unk_10() = 0;
-    virtual const NiNode* IsNode_Const() const = 0;
-    virtual NiNode* IsNode() = 0;
-};
 
 struct MiddleHighProcessData {
     char pad00[0x120];

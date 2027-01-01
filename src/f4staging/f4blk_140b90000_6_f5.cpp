@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140b90000_6_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140b969b0
 namespace f4m_140b969b0 {
@@ -53,11 +55,6 @@ private:
     T* object;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-    unsigned int value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:

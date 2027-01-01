@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -37,23 +38,7 @@ namespace TESTopicInfoEvent
     };
 }
 
-template <uint32_t uiBits, uint32_t uiAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -322,15 +307,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -472,20 +448,7 @@ class HandleManager;
 
 
 
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iHandle(arHandle.iHandle) {}
 
-    uint32_t iHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 

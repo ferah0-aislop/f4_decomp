@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f421e0
 namespace f4m_140f421e0 {
@@ -425,27 +427,10 @@ extern "C" int FUN_140f429e0(void* self, uint8_t* flags)
 
 // @f4 0x140f42a20
 namespace f4m_140f42a20 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: reasoned layout from this function: a player input handler (the flag at +0x18 the event sets)
 struct ControlsInputHandlerView {

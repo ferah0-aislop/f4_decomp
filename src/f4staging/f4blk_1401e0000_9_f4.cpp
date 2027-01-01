@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x1401e9080
 namespace f4m_1401e9080 {
@@ -24,9 +25,6 @@ public:
     uint32_t uiRenderMode;     // 560
 };
 class NiAVObject;
-struct BSGeometry {
-    uint32_t UpdateShaderProperty();
-};
 class VatsEffectTarget {
 public:
     void* pOwner;          // 00

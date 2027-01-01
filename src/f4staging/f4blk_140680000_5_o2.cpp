@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -11,6 +12,7 @@
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140685000
 namespace f4m_140685000 {
@@ -261,47 +263,9 @@ bool FUN_1406851a0(void* unused, Record** recordSlot) {
 // @f4 0x1406852d0
 namespace f4m_1406852d0 {
 
-// A matrix row. Assignment goes through the by-value setter: the game copies the first component through a general
-// register and the other three through SSE registers, which is how this forwarding compiles.
-class __declspec(align(16)) NiPoint4
-{
-public:
-    NiPoint4& operator=(const NiPoint4& src)
-    {
-        Set(src.x, src.y, src.z, src.w);
-        return *this;
-    }
 
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiCloningProcess;
-class NiNode;
 
 
 class NiBound
@@ -325,15 +289,6 @@ public:
     unsigned short m_usGrowBy;
 };
 
-class NiNode : public NiAVObject
-{
-public:
-    void CopyMembers(NiNode* apDest, NiCloningProcess& arCloneData);
-
-    NiAVObjectArray m_kChildren;
-    unsigned int DirtyState;
-    float fMeshLODFadeAmount;
-};
 
 class BSFaceGenAnimationData : public NiRefObject
 {

@@ -10,6 +10,12 @@
 #include "NiRefObject.h"
 #include "BaseExtraList.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiTransform.h"
 
 // @f4 0x1400a1cb0
 namespace f4m_1400a1cb0 {
@@ -31,59 +37,17 @@ protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
 
-class NiNode;
 
-class NiCollisionObject;
 
 // Only the parts of the scene graph classes this function reads.
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const void* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-};
-
-struct NiPoint4 { float x, y, z, w; };   // field names are guesses
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    uint64_t uiUnknownB0;   // m_kWorldBound (NiBound), layout unknown
-    uint64_t uiUnknownB8;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
+
+
 
 template <class T>
 class BSTArrayIterator
@@ -151,16 +115,6 @@ public:
     unsigned int Size;
 };
 
-// src: PC_PDB_2019 (class BSExtraData, 24 bytes)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-};
 
 // src: RTTI (class ExtraFXPickNodes, 0x78 bytes from its allocation); array names are guesses
 class ExtraFXPickNodes : public BSExtraData
@@ -177,13 +131,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock
-{
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 class ExtraDataList
 {

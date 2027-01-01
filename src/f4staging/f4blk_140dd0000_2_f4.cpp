@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <new>
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140dd2c20
 namespace f4m_140dd2c20 {
@@ -14,13 +16,6 @@ extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
 
-// Instance data of an object, reference counted at 0x08.  src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t refCount;
-};
 
 // An object and its instance data.  src: PC_PDB_2019 0x1402f7b50
 class BGSObjectInstance {
@@ -30,7 +25,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = pInstanceData;
-        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->refCount))) {
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) {
             delete data;
         }
     }
@@ -70,15 +65,6 @@ struct Unknown140dd2c20Instances {
 
 bool HasIndexedStackActivity(const void* apItem, uint32_t auiIndex);
 
-// An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
-class BGSInventoryItem {
-public:
-    uint32_t GetEquippedStackID() const;
-    TBO_InstanceData* GetInstanceData(uint32_t auiStackID) const;
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 namespace BSContainer {
 enum ForEachResult {

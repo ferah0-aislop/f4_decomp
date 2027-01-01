@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141090000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -94,12 +95,6 @@ char FUN_141094be0(CombatTargetReservation* self, unsigned int* ahActor, CombatT
 namespace f4m_141094ee0 {
 class Actor;
 
-template <uint32_t Bits, uint32_t Offset>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-    uint32_t handle;
-};
 
 
 class CombatTargetLocation {
@@ -115,7 +110,7 @@ struct CombatTargetArc {
     CombatTargetLocation* location;
 
     bool IsReservedBy(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const {
-        return location && location->hOwner == ahActor.handle;
+        return location && location->hOwner == ahActor.iBits;
     }
 };
 

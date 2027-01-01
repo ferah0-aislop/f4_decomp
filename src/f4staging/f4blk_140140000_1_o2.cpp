@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "IKeywordFormBase.h"
 
 // @f4 0x1401412d0
 namespace f4m_1401412d0 {
@@ -339,15 +340,7 @@ namespace f4m_140141880 {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TESBoundObject; // src: PDB 1.10.155
 
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  void *vtable;
-};
 
 struct TESForm : BaseFormComponent // src: PDB 1.10.155
 {
@@ -724,10 +717,6 @@ namespace f4m_140141e40 {
 // Forward declarations
 struct BGSKeyword; // src: PDB 1.10.155
 
-struct IKeywordFormBase // src: PDB 1.10.155
-{
-  void *vtable; // offset 0x8 in BGSKeywordForm (second base)
-};
 
 struct BGSKeywordForm // src: PDB 1.10.155
 {

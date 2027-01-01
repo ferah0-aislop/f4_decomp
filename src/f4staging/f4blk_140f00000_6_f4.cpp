@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -83,21 +84,9 @@ void QueueOwner::FUN_140f06020() {
 namespace f4m_140f06120 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
@@ -289,15 +278,11 @@ public:
     }
   }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  BSPointerHandle() { value = 0; }
+  BSPointerHandle() { this->iBits = 0; }
 
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -311,14 +296,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -389,14 +374,14 @@ void ProcessLists::CalculateAliveActorList() {
         }
         AliveActorList.m_pkNext = next;
     }
-    AliveActorList.m_item.value = 0;
+    AliveActorList.m_item.iBits = 0;
     for (ActorHandle hactor : HighActorHandleArray) {
         NiPointer<Actor> spactor;
         RefManager::GetSmartPointer(hactor, spactor);
         Actor* actor = spactor.ptr;
-        if (actor && !actor->IsDead(false) && hactor.value) {
+        if (actor && !actor->IsDead(false) && hactor.iBits) {
             ActorHandle item = hactor;
-            if (AliveActorList.m_item.value) {
+            if (AliveActorList.m_item.iBits) {
                 ActorList* node = new (GetMemoryManager()->Allocate(sizeof(ActorList), 0, false))
                     ActorListNode(AliveActorList.m_item);
                 node->m_pkNext = AliveActorList.m_pkNext;
@@ -415,21 +400,9 @@ class TESObjectCELL;
 class BGSLocation;
 class Actor;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (NiPoint3)
@@ -699,7 +672,7 @@ void ProcessLists::PopRandomDialogueActorList()
     // Q14: the list is reached through a local pointer; naming the member directly in each statement makes the
     // compiler recompute its address and gives 266 bytes instead of 235.
     ActorHandleList* pList = &RandomDialogueActorList;
-    if (pList->m_pkNext || pList->m_item.m_handle.m_handle)
+    if (pList->m_pkNext || pList->m_item.iBits)
     {
         // Look the actor up and let it say its random dialogue when it has a process.
         // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
@@ -720,7 +693,7 @@ void ProcessLists::PopRandomDialogueActorList()
         }
         else
         {
-            pList->m_item.m_handle.m_handle = 0;
+            pList->m_item.iBits = 0;
         }
     }
 }
@@ -732,14 +705,6 @@ class Actor;
 class TESObjectREFR;
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-
-    uint32_t iBits;
-};
 
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -1087,14 +1052,6 @@ public:
     T* m_pObject;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

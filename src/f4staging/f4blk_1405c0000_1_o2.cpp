@@ -11,6 +11,7 @@
 #include "BGSPreviewTransform.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1405c10b0
 namespace f4m_1405c10b0 {
@@ -310,12 +311,6 @@ class PlayerCharacter : public Actor {};
 
 extern PlayerCharacter* DAT_145aa4388;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t uiRefCount;
-};
 
 class TESNPC {
 public:

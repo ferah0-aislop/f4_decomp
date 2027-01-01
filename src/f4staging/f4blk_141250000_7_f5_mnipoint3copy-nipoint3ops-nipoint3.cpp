@@ -15,6 +15,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -91,7 +92,6 @@ public:
     float m_fRadius;      // 0xc
 };
 
-class NiRTTI;
 class NiCamera;
 class NiNode;
 class NiTimeController;
@@ -111,10 +111,6 @@ public:
     unsigned int uiFadeNodeDepth;   // 0x18
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;   // slot 2
-};
 
 class NiAVObject : public NiObject {
 public:
@@ -385,7 +381,6 @@ public:
 
 struct BSAnimationGraphEvent;
 class BSScaleformExternalTexture;
-class BSGeometry;
 
 namespace JobListManager {
 enum RUNNING_STATE {

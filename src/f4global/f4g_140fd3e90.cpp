@@ -33,6 +33,11 @@
 #include "NiObjectNET.h"
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
+#include "BSSoundHandle.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiNode.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -56,7 +61,6 @@ enum CHUNK_ID;
 enum ENUM_FORM_ID;
 struct FORM;
 struct FORM_GROUP;
-class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
 class Actor;
@@ -190,48 +194,10 @@ namespace ActorValueEvents
 class BSAnimationGraphManager;
 class BSAnimationGraphChannel;
 class BShkbAnimationGraph;
-class NiAVObject;
 template <class T> class BSScrapArray;
 template <class T, template <class> class TRefCountPolicy> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PDB 1.10.155 (class, virtual slots, NotifyAnimationGraph and its parameter; a private stand-in because the shared header declares no NotifyAnimationGraph)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-protected:
-    virtual bool NotifyAnimationGraphImpl(const BSFixedString& arEventName);
-public:
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl(const bool);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const = 0;
-    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) = 0;
-    virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject*>&) const;
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&) = 0;
-    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void DoFailedToLoadGraph() const;
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> >&);
-    virtual void PostCreateAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual bool ShouldUpdateAnimation() const;
-    virtual unsigned int GetGraphVariableCacheSize() const;
-private:
-    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, bool& arbOut) const;
-    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, int& ariOut) const;
-    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, float& arfOut) const;
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, int& arOut) const;
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool& arOut) const;
-    virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, float& arOut) const;
-public:
-    virtual void PreUpdateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual void PostUpdateAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&) const;
-    virtual void PreLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-    virtual void PostLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>&);
-
-    bool NotifyAnimationGraph(const BSFixedString& arEventName) { return NotifyAnimationGraphImpl(arEventName); }
-};
 
 class TESObjectREFR;
 class TrapData;
@@ -578,7 +544,6 @@ class BGSImpactDataSet;
 class BGSMaterialType;
 class TESAmmo;
 class TESObjectWEAP;
-class TBO_InstanceData;
 
 
 // src: PDB 1.10.155 (class, members, the size, 0x18, GetActorCauseID and iActorCauseID)
@@ -628,7 +593,6 @@ class bhkNPCollisionObject;
 class BSMagicShaderParticles;
 class EffectSetting;
 class NiLight;
-class NiNode;
 class QueuedFile;
 class hknpAllHitsCollector;
 class hknpShape;
@@ -656,15 +620,6 @@ class TESAmmo : public TESForm
     uint8_t unknown020[0x190];
 };
 
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-    unsigned char unknown006[2];
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -718,24 +673,7 @@ class NiExtraDataContainer;
 class NiTimeController;
 
 
-// src: PDB 1.10.155 (class, base, m_pkParent and m_kWorld at their offsets, the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    uint8_t unknown030[0x40];
-    NiTransform m_kWorld;
-    uint8_t unknown0a8[0x78];
-};
 
-// src: PDB 1.10.155 (class, base, the IsNode override used here, the size, 0x140)
-class NiNode : public NiAVObject
-{
-public:
-    virtual NiNode* IsNode();
-
-    uint8_t unknown120[0x20];
-};
 
 // src: PDB 1.10.155 (class, the member at its offset, the size, 0x18)
 class NiCollisionObject : public NiObject
@@ -847,11 +785,6 @@ public:
     uint8_t unknown020[0x190];
 };
 
-// src: PDB 1.10.155 (class, base, the size, 0x10)
-class TBO_InstanceData
-{
-    uint8_t unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (class, nested InstanceData and Data, the member at its offset, the size, 0x300)
 class TESObjectWEAP : public TESForm

@@ -314,9 +314,6 @@ struct Actor {
 
 extern bool FUN_140023740(const unsigned &handle, Actor *&reference);
 
-template <unsigned A, unsigned B> struct BSUntypedPointerHandle {
-  unsigned handle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T, class Allocator> class BSTArray;
 typedef BSTArray<ActorHandle, BSTArrayHeapAllocator> HandleList;
@@ -385,7 +382,7 @@ struct ProximityVisitor {
     return distance > query->radius * query->radius;
   }
   VisitAction operator()(const ActorHandle &entry, bool &remove) const {
-    ResolvedActor owner(entry.handle);
+    ResolvedActor owner(entry.iBits);
     Actor *actor = owner.get();
     remove = !actor || outside(actor);
     if (actor)
@@ -582,11 +579,6 @@ template void BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::Construc
 // @f4 0x140856cd0
 namespace f4m_140856cd0 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
 template<class T, class Handle>
 class BSPointerHandle : public Handle {

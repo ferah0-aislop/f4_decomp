@@ -9,6 +9,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESWorldSpace.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140af9200
 namespace f4m_140af9200 {
@@ -37,17 +39,7 @@ inline void* AllocateMemory(size_t auiSize, uint32_t auiAlignment)
 }
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 struct HandleEntry
 {
@@ -75,9 +67,9 @@ extern BSPointerHandle<TESObjectREFR> DAT_145a66cf0;
 
 inline bool IsHandleValid(const BSUntypedPointerHandle<21, 5>& arHandle)
 {
-    uint32_t index = arHandle.uiHandle & 0x1fffff;
+    uint32_t index = arHandle.iBits & 0x1fffff;
     HandleEntry& entry = DAT_1438cd030[index];
-    if ((entry.uiBits & 0x4000000) && ((entry.uiBits ^ arHandle.uiHandle) & 0x3e00000) == 0)
+    if ((entry.uiBits & 0x4000000) && ((entry.uiBits ^ arHandle.iBits) & 0x3e00000) == 0)
         return (entry.pObject->m_uiRefCount >> 11) == index;
     return false;
 }
@@ -151,19 +143,7 @@ public:
     T* pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 // One slot of the reference handle table: the handle bits issued for it and the object's ref count block.
 struct HandleTableEntry
@@ -180,7 +160,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        const uint32_t iBits = arHandle.kHandle.iBits;
+        const uint32_t iBits = arHandle.iBits;
         if (iBits)
         {
             const uint32_t uiIndex = iBits & 0x1FFFFF;
@@ -192,7 +172,7 @@ public:
             if ((iEntryBits & 0x4000000) && (iEntryBits & 0x3E00000) == uiAge
                 && (static_cast<uint32_t>(arSmartPointer.pObject->kHandleRef.m_uiRefCount) >> 11) == uiIndex)
                 return true;
-            arHandle.kHandle.iBits = 0;
+            arHandle.iBits = 0;
         }
         arSmartPointer = 0;
         return false;
@@ -727,13 +707,7 @@ private:
     unsigned previous;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    unsigned handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 
 class Actor {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -14,6 +15,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "NiUpdateData.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -180,16 +183,6 @@ public:
     float m_fScale;
 };
 
-// The arguments of a scene graph update.  src: Gamebryo (NiUpdateData)
-class NiUpdateData {
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), uiFlags(0), unresolved_18(0) {}
-
-    float fTime;   // 0x0
-    NiCamera* pCamera;   // 0x8
-    uint64_t uiFlags;   // 0x10
-    uint32_t unresolved_18;   // 0x18
-};
 
 // src: RTTI and the vtables of NiObject, NiAVObject, NiNode and BSGeometry
 class NiObject : public NiRefObject {
@@ -463,10 +456,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141c1c5f0
 namespace f4m_141c1c5f0 {
@@ -70,15 +71,6 @@ public:
     uint64_t m_uFlags;
 };
 
-// src: PC_PDB_2019 (class and member names)
-class NiUpdateData {
-public:
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObjectNET;
 

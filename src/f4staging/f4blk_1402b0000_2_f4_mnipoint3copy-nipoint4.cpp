@@ -2,12 +2,17 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1402b27c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -58,101 +63,10 @@ static __forceinline void InvertTransform(NiTransform &dest, const NiTransform &
 
 extern BSFixedString DAT_1458e2a00;
 
-class NiNode;
-class NiExtraData;
 class NiCamera;
-class NiUpdateData {
-public:
-  float fTime;
-  NiCamera *pCamera;
-  unsigned Flags, RenderObjects, FadeNodeDepth;
-  NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
-class NiTimeController;
-class NiExtraDataContainer;
-class NiRTTI;
-class NiObjectNET : public NiRefObject {
-public:
-  virtual const NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-  BSFixedString m_kName;
-  NiPointer<NiTimeController> m_spControllers;
-  NiExtraDataContainer *pExtra;
-  NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-  bool AddExtraData(NiExtraData *pkExtra);
-  bool RemoveExtraData(const BSFixedString &kKey);
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-  NiNode *m_pkParent;
-  NiTransform m_kLocal, m_kWorld;
-  void Update(NiUpdateData &arData);
-};
 
-class NiNode : public NiAVObject {
-public:
-  // Unused inherited virtuals precede AttachChild at slot 58.
-  virtual void Slot5();
-  virtual void Slot6();
-  virtual void Slot7();
-  virtual void Slot8();
-  virtual void Slot9();
-  virtual void Slot10();
-  virtual void Slot11();
-  virtual void Slot12();
-  virtual void Slot13();
-  virtual void Slot14();
-  virtual void Slot15();
-  virtual void Slot16();
-  virtual void Slot17();
-  virtual void Slot18();
-  virtual void Slot19();
-  virtual void Slot20();
-  virtual void Slot21();
-  virtual void Slot22();
-  virtual void Slot23();
-  virtual void Slot24();
-  virtual void Slot25();
-  virtual void Slot26();
-  virtual void Slot27();
-  virtual void Slot28();
-  virtual void Slot29();
-  virtual void Slot30();
-  virtual void Slot31();
-  virtual void Slot32();
-  virtual void Slot33();
-  virtual void Slot34();
-  virtual void Slot35();
-  virtual void Slot36();
-  virtual void Slot37();
-  virtual void Slot38();
-  virtual void Slot39();
-  virtual void Slot40();
-  virtual void Slot41();
-  virtual void Slot42();
-  virtual void Slot43();
-  virtual void Slot44();
-  virtual void Slot45();
-  virtual void Slot46();
-  virtual void Slot47();
-  virtual void Slot48();
-  virtual void Slot49();
-  virtual void Slot50();
-  virtual void Slot51();
-  virtual void Slot52();
-  virtual void Slot53();
-  virtual void Slot54();
-  virtual void Slot55();
-  virtual void Slot56();
-  virtual void Slot57();
-  virtual void AttachChild(NiAVObject *pkChild, bool bFirstAvail);
-  virtual void InsertChildAt(unsigned i, NiAVObject *pkChild);
-  virtual void DetachChild(NiAVObject *pkChild);
-  virtual void DetachChild(NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
-};
 
 class bhkNPCollisionObject : public NiRefObject {
 public:

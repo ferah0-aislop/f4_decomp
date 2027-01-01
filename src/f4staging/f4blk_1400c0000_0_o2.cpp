@@ -9,6 +9,9 @@
 #include <atomic>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
@@ -86,26 +89,7 @@ bool ExtraAliasInstanceArray::HasQuestObject() const
 
 // @f4 0x1400c01b0
 namespace f4m_1400c01b0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class TESQuest {
 public:
@@ -177,13 +161,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -211,26 +188,7 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() const
 
 // @f4 0x1400c0260
 namespace f4m_1400c0260 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BGSBaseAlias {
 public:
@@ -268,13 +226,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:

@@ -277,12 +277,6 @@ class Actor : public TESObjectREFR
 };
 
 
-template<int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iHandle;
-};
 
 template<class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

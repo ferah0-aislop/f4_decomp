@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
@@ -173,14 +174,6 @@ public:
     uint32_t m_iValue;
 };
 
-// A handle into the object handle table.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
-
-    uint32_t iBits;
-};
 
 
 namespace CELLJobs {

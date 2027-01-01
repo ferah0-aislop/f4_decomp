@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140afd800
 namespace f4m_140afd800 {
@@ -13,10 +15,6 @@ public:
 };
 class TESNPC : public TESForm {};
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 template <class T, class U> class BSPointerHandle {
 public:
   unsigned handle;
@@ -152,10 +150,6 @@ public:
   TESNPC *GetNPC() const;
 };
 
-class BGSInventoryItem {
-public:
-  TESBoundObject *object;
-};
 class BGSInventoryInterface {
 public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &arHandleID) const;
@@ -320,7 +314,7 @@ struct lambda_87787bd6d25ba9a81b81318957021469 {
 
 static __forceinline TESBoundObject *ObjectOf(const BGSInventoryItem *p) {
   if (p)
-    return p->object;
+    return p->pObject;
   return 0;
 }
 // src: PC_PDB_2019 0x140afd800
@@ -361,7 +355,7 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
     }
   } else if (quantity < 0) {
     if (pitem) {
-      RemoveItemData data(pitem->object, amountRemainingToTrade, 2, ref2);
+      RemoveItemData data(pitem->pObject, amountRemainingToTrade, 2, ref2);
       FUN_140b00c30(&apData->stacks, DataLambda(&data));
       DAT_145aa4388->RemoveItem(data);
     }

@@ -9,6 +9,9 @@
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1400ff050
 namespace f4m_1400ff050 {
@@ -381,7 +384,6 @@ int FUN_1400ff400()
 
 // @f4 0x1400ff410
 namespace f4m_1400ff410 {
-class TESObjectCELL;
 
 struct GridCell
 {
@@ -394,11 +396,6 @@ public:
     GridCell* Get(unsigned int auiX, unsigned int auiY) const;
 };
 
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int auiKey) const;
-};
 
 extern unsigned int DAT_1436d9b50;          // uGridsToLoad
 extern unsigned int DAT_1436d4888;          // exterior cell buffer size
@@ -493,8 +490,6 @@ void SetSubsystemsDisabled(void*, bool disabled)
 // @f4 0x1400ff5d0
 namespace f4m_1400ff5d0 {
 class NiCamera;                 // src: PDB 1.10.155
-class NiPoint3;                 // src: PDB 1.10.155
-class NiNode;                   // src: PDB 1.10.155
 class NiDirectionalLight;       // src: PDB 1.10.155
 class NiFogProperty;            // src: PDB 1.10.155
 class GridDistantArray;         // src: PDB 1.10.155
@@ -524,25 +519,8 @@ public:
     static void Hide();
 };
 
-class NiUpdateData                    // src: PDB 1.10.155
-{
-public:
-    float fTime;                      // 0x00
-    NiCamera* pCamera;                // 0x08
-    unsigned int Flags;               // 0x10
-    unsigned int RenderObjects;       // 0x14
-    unsigned int FadeNodeDepth;       // 0x18
-};
 
-class NiAVObject                      // src: PDB 1.10.155
-{
-public:
-    void Update(NiUpdateData& akUpdateData);
-};
 
-class NiNode : public NiAVObject       // src: PDB 1.10.155
-{
-};
 
 class TES                             // src: PDB 1.10.155
 {

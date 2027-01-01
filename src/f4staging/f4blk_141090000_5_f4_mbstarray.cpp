@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -9,6 +10,8 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141095360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -42,23 +45,9 @@ struct BSAutoLockReadLockPolicy
 template <class T>
 class BSScrapArray;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class Actor;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class CombatTargetLocationAngle;
 
@@ -250,23 +239,9 @@ inline MemoryManager& GetMemoryManager_141095580()
 template <class T>
 class BSScrapArray;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class Actor;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class CombatTargetLocationAngle;
 class CombatTargetLocation;
@@ -497,23 +472,9 @@ inline MemoryManager& GetMemoryManager_141095580()
 template <class T>
 class BSScrapArray;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class Actor;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class CombatTargetLocationAngle;
 class CombatTargetLocation
@@ -789,23 +750,9 @@ inline MemoryManager& GetMemoryManager_141095580()
 template <class T>
 class BSScrapArray;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class Actor;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class CombatTargetLocationAngle;
 class CombatTargetLocation

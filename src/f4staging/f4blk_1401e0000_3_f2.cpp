@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1401e0000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1401e33b0
 namespace f4m_1401e33b0 {
@@ -79,14 +81,6 @@ public:
   NiPoint3 m_kLocalTranslate;
 };
 static inline NiNode *AsNode(NiAVObject *o) throw();
-class NiUpdateData {
-public:
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-  NiUpdateData() throw()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-};
 class bhkNPCollisionObject;
 class hknpBSWorld;
 struct HandleRefObject {

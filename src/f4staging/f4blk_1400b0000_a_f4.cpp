@@ -8,6 +8,8 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400ba060
 namespace f4m_1400ba060 {
@@ -251,30 +253,10 @@ void FUN_141b11250(BSTArrayHeapAllocator* allocator) throw();
 bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
-
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1400ba710 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // A BSTArray<ExtraPowerLinks::Element>.  src: f4decomp_symbols.json (Array_1400dd5d0::Resize)
 template <class T>

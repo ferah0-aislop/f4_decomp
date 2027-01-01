@@ -1,5 +1,6 @@
 // Source: disassembly of 0x140e15360 + pdb_class ActiveEffectList; shared headers TESObjectREFR.h, MagicTarget.h, Actor.h,
 // BSTArray_inst.h, BSPointerHandle.h; MagicTarget vftable slot 7 read from the exe (Actor::GetActiveEffectList 0x140e14d10).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "ActorState.h"
@@ -79,13 +80,7 @@ namespace PerkValueEvents {
 
 // Q5 debt: private copies of BSUntypedPointerHandle<21,5> / BSPointerHandle (BSPointerHandle.h is flag-only, layout only):
 // iBits 0x0 as the header; the PDB lists 10 / 2 member functions (src: reasoned: default and copy constructors)
-template<int V0, int V1> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : iBits(arRhs.iBits) {}
-    unsigned int iBits;   // 0x0
-};
+
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle_t;

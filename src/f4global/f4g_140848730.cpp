@@ -10,9 +10,12 @@
 // charge goal and search policies towards the target, started at charge speed with the target as an
 // avoid node, the actor's aim is pinned for the length of the behaviour and the charging movement
 // context is pointed at the target.
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <type_traits>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -151,33 +154,7 @@ public:
     float z;
 };
 
-template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() { }
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) { }
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
-    {
-        iBits = arHandle.iBits;
-        return *this;
-    }
 
-    unsigned int iBits;
-};
-
-template <class T, class H>
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() { }
-    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        H::operator=(arHandle);
-        return *this;
-    }
-};
 
 class Actor;
 class HandleManager;

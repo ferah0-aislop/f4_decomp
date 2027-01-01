@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NINODE_CONSTRUCTOR
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -11,6 +12,8 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401c5350
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -129,16 +132,7 @@ static inline void InvertTransform(NiTransform &dest, const NiTransform &world) 
 }
 
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiTransform local;
-    NiTransform world;
-};
 
-class NiNode : public NiAVObject {
-public:
-    NiNode(unsigned);
-};
 
 extern void FUN_141b97810(NiObjectNET* self, BSFixedString&& amName);
 
@@ -177,12 +171,12 @@ int FUN_1401c5350(Closure* self, NiAVObject*& apBone)
             BSFlattenedBoneTree::GetBoneByName(*self->otherRoot, apBone->m_kName, foundBone)) {
             NiTransform colObjTransfInv;
             colObjTransfInv.m_fScale = 1.0f;
-            InvertTransform(colObjTransfInv, (*self->root)->world);
+            InvertTransform(colObjTransfInv, (*self->root)->m_kWorld);
             NiTransform limbTransfLS;
-            FUN_1401a0d00(&colObjTransfInv, &limbTransfLS, foundBone.bone->world);
+            FUN_1401a0d00(&colObjTransfInv, &limbTransfLS, foundBone.bone->m_kWorld);
             void* mem = MemoryManager::Instance().Allocate(0x140, 16, true);
             NiNode* node = mem ? new (mem) NiNode(0) : 0;
-            node->local = limbTransfLS;
+            node->m_kLocal = limbTransfLS;
             FUN_141b97810(node, static_cast<BSFixedString&&>(apBone->m_kName));
             void** vt = *reinterpret_cast<void***>(*self->root);
             reinterpret_cast<void (*)(NiAVObject*, NiNode*, bool)>(vt[0x3a])(*self->root, node, true);

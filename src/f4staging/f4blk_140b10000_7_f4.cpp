@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,6 +12,8 @@
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
 #include "BGSInventoryList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b17220
 namespace f4m_140b17220 {
@@ -544,17 +547,6 @@ protected:
     static unsigned int DAT_1438cce00;
 };
 
-// The handle of a game object, without its type.  src: PC_PDB_2019 (class name)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 class TESObjectREFR;
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;

@@ -7,15 +7,13 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141004670
 namespace f4m_141004670 {
 class Actor;
 class HandleManager;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 template <class T> class NiPointer;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -67,9 +65,9 @@ extern BSHandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  if (aHandle.uiHandle) {
-    unsigned uiIndex = aHandle.uiHandle & 0x1fffff;
-    unsigned uiAge = aHandle.uiHandle & 0x3e00000;
+  if (aHandle.iBits) {
+    unsigned uiIndex = aHandle.iBits & 0x1fffff;
+    unsigned uiAge = aHandle.iBits & 0x3e00000;
     BSHandleEntry &rEntry = DAT_1438cd030[uiIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
     if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||
@@ -222,24 +220,6 @@ extern void FUN_141b11250(BSTArrayHeapAllocator *) throw();
 extern void FUN_141b107a0(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned threadId;
-  volatile unsigned lockValue;
-};
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) {
-    pLock->LockForRead();
-  }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

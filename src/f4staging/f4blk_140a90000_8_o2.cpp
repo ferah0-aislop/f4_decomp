@@ -8,6 +8,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140a98030
 namespace f4m_140a98030 {
@@ -173,29 +175,7 @@ uint32_t FUN_140a98190(EntryArray* entries, void* context)
 
 // @f4 0x140a98200
 namespace f4m_140a98200 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 
@@ -309,29 +289,7 @@ BSContainer::ForEachResult FUN_140a98250(const BSTArray<BGSInventoryItem>& arIte
 
 // @f4 0x140a982d0
 namespace f4m_140a982d0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class LockedVisitor;
 

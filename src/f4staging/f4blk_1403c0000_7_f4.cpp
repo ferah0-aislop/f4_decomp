@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1403c0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -110,11 +111,6 @@ template <class T> class NiPointerRefr
 {
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 
 struct SmartPtr_14000ac90
@@ -185,7 +181,7 @@ namespace CELLJobs
                 {
                     pNode->UpdateParticlesAndMorphs(arUpdateData);
                     SmartPtr_14000ac90 kTmp;
-                    ResolveHandle_14000ac90(&arData.hRef.uiHandle, kTmp);
+                    ResolveHandle_14000ac90(&arData.hRef.iBits, kTmp);
                     RefPtr spref(kTmp.pObject);
                     if (spref && spref->pParentCell)
                         spref->pParentCell->AttachObjectToMultibounds(spref, true, false);
@@ -236,12 +232,6 @@ public:
     int iValue;                     // 0x18
 };
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -424,7 +414,7 @@ public:
     // src: PC_PDB_2019 0x14000ac90 (inline in the engine header; the game keeps one out-of-line copy)
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPtr)
     {
-        const uint32_t uiBits = arHandle.uiHandle;
+        const uint32_t uiBits = arHandle.iBits;
         if (uiBits) {
             const uint32_t uiIndex = uiBits & 0x1FFFFF;
             const uint32_t uiAge = uiBits & 0x3E00000;

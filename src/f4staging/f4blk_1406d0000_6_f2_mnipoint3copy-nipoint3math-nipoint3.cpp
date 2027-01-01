@@ -15,6 +15,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406d67b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -186,15 +187,11 @@ public:
     DoorTeleportData* GetTeleport() const throw();
 };
 // The user copy constructor on BSPointerHandle is what the listing shows: GetHandle returns through a hidden pointer and
-// GetClosestAvoidedRef takes its by-value handle by address (r8 = the returned temporary).
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
+
 template <class T, class H> class BSPointerHandle : public H {
 public:
     BSPointerHandle() throw() { this->value = 0; }
-    BSPointerHandle(const BSPointerHandle& h) throw() { this->value = h.value; }
+    BSPointerHandle(const BSPointerHandle& h) throw() { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 struct HandleEntry {
@@ -209,7 +206,7 @@ extern HandleEntry DAT_1438cd030[];
 // @f4-second-body 0x14000ac90
 bool FUN_14000ac90(const RefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut) throw()
 {
-    const unsigned int iBits = aHandle.value;
+    const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;

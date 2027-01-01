@@ -8,6 +8,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1406f0750
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -78,15 +80,7 @@ public:
     T* pObject;
 };
 
-// The save game's read buffer.  src: PC_PDB_2019 (class key, LoadDataEndian)
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
-};
 
-// A form's read buffer: the game buffer, then the form's load data.  src: PC_PDB_2019 (class key, bases), 0x50 bytes
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The load buffer an actor package's data reads from.  src: PC_PDB_2019 (constructor), 0x10 bytes
 class ActorPackageLoadFormBuffer {

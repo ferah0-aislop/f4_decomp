@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141242140
 namespace f4m_141242140 {
@@ -414,13 +416,6 @@ struct Actor {
   char objectHeader[24];
   BSHandleRefObject handle;
   void release() { handle.DecRefCount(); }
-};
-struct NiUpdateData {
-  NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
 };
 struct NiTransform {
   NiMatrix3 rotate;

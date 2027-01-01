@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140bd3a50
 namespace f4m_140bd3a50 {
@@ -342,13 +343,6 @@ extern PipboyManager* DAT_1459d9dd0;
 class TESObjectREFR;
 class TESForm;
 
-// Instance data of an object (a weapon's own values).  src: PC_PDB_2019 (class name); layout src: reasoned (the
-// virtual destructor, the count at +8)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;           // +08
-};
 
 // A weapon's own values.  src: PC_PDB_2019 (class name); layout src: reasoned (the flags at +110)
 class TESObjectWEAP {
@@ -369,7 +363,7 @@ public:
     ~BSTSmartPointer()
     {
         T* object = pointer;
-        if (object && _InterlockedDecrement(&object->refCount) == 0) {
+        if (object && _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->uiRefCount)) == 0) {
             delete object;
         }
     }

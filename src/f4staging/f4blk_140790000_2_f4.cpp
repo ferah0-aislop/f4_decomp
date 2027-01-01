@@ -19,11 +19,7 @@ class TESIdleForm : public TESForm
 };
 
 // src: PC_PDB_2019 0x14000ac90 (handle and smart pointer types)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-    uint32_t value;
-};
+
 
 
 // src: reasoned name (the handle resolver writes an owned reference)

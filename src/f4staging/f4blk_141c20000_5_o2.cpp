@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c25000
 namespace f4m_141c25000 {
@@ -894,22 +895,12 @@ void FUN_141c25a50(Object* apThis)
 
 // @f4 0x141c25ac0
 namespace f4m_141c25ac0 {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern const NiRTTI DAT_145c0a880;
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void v01();
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 __forceinline bool IsKindOf(const NiRTTI* rtti, const NiRTTI* target) {
-    for (; rtti; rtti = rtti->baseRTTI) {
+    for (; rtti; rtti = rtti->m_pkBaseRTTI) {
         if (rtti == target) {
             return true;
         }

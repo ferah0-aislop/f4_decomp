@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "ExtraDataList.h"
 #include "BSExtraData.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14008e0d0
 namespace f4m_14008e0d0 {
@@ -379,18 +380,13 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class H> class BSPointerHandle : public H
 {
 public:
-    BSPointerHandle() throw() { this->uiHandle = 0; }
+    BSPointerHandle() throw() { this->iBits = 0; }
     BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; return *this; }
+    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->iBits = o.iBits; return *this; }
 };
 
 class TESObjectREFR;

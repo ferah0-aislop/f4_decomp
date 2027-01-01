@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSKeyword.h"
 
 // @f4 0x1409c7020
 namespace f4m_1409c7020 {
@@ -268,26 +271,13 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
-class TBO_InstanceData;
 
-// src: PC_PDB_2019 (TESForm: the form type at 0x1a)
-class TESForm
-{
-public:
-    static TESForm* GetFormByEditorID(const BSFixedString& arEditorID);
-
-    char cTESForm[0x1a];
-    unsigned char cFormType;
-};
 
 enum
 {
     FORM_TYPE_KEYWORD = 4,   // 'KYWD'
 };
 
-class BGSKeyword : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase
@@ -374,21 +364,9 @@ namespace f4m_1409c72a0 {
 class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)

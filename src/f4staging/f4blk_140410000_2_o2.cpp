@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140410000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1404120b0
 namespace f4m_1404120b0 {
@@ -317,16 +319,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraData;
 
-// src: reasoned from the initialized update data
-struct NiUpdateData
-{
-    float time;
-    void* updateContext;
-    void* controllerContext;
-    unsigned int flags;
-
-    NiUpdateData() : time(0.0f), updateContext(nullptr), controllerContext(nullptr), flags(0) {}
-};
 
 class NiObject : public NiRefObject
 {

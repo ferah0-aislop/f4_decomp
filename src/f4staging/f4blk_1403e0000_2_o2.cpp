@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403e2220
 namespace f4m_1403e2220 {
@@ -49,11 +50,6 @@ struct PrefHolder {
 };
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -117,7 +113,7 @@ bool TESObjectCELL::AddDecalRef(
         uint32_t index = pbase->AddUninitialized(functor, cap, 4);
         if (index != (uint32_t)-1) {
             uint32_t* p = (uint32_t*)refs->data + index;
-            if (p) *p = ahRef.m_handle;
+            if (p) *p = ahRef.iBits;
         }
     } else result = false;
     if (pref.p) releaseRefr(pref.p);
@@ -145,12 +141,6 @@ struct MemoryContextScope
     }
 };
 
-template <int Bits, int Gen>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 class TESObjectREFR;
 
@@ -166,7 +156,7 @@ public:
 
     bool operator==(const BSPointerHandle& arOther) const
     {
-        return this->m_handle == arOther.m_handle;
+        return this->iBits == arOther.iBits;
     }
 };
 

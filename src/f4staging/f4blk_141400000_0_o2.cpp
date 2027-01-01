@@ -117,7 +117,6 @@ bool EnableFunctor::FUN_141400310(VM* vm, void* unused, void* arg) {
 // @f4 0x141400590
 namespace f4m_141400590 {
 class TESObjectREFR;
-template <int N, int M> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
 namespace BSStorageDefs
 {
 enum ErrorCode { kNone = 0, kError = 1 };

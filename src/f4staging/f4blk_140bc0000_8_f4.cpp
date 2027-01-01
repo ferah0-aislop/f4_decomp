@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140bc87c0
 namespace f4m_140bc87c0 {
@@ -109,13 +111,6 @@ public:
 // Pointer layout used by the handle manager. Callers release acquired references.
 
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : bits(0) {}
-
-private:
-    unsigned int bits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:

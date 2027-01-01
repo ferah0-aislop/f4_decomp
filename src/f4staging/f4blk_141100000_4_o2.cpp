@@ -10,6 +10,8 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x141104020
 namespace f4m_141104020 {
@@ -250,13 +252,7 @@ void FUN_1411043d0(Object* apThis, unsigned __int64 auiArg1)
 // @f4 0x141104410
 namespace f4m_141104410 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -530,13 +526,7 @@ template class CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathReque
 // @f4 0x141104580
 namespace f4m_141104580 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -797,13 +787,7 @@ template class CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGener
 // @f4 0x1411046f0
 namespace f4m_1411046f0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -1558,16 +1542,10 @@ void FUN_141104e50(void* apUnused, char* apThis, void* apArg)
 
 // @f4 0x141104e70
 namespace f4m_141104e70 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
-class BGSLoadGameBuffer;
+
 
 // class key unknown (no RTTI)
 class AITimer {

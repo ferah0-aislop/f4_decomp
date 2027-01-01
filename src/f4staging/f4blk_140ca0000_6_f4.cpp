@@ -291,8 +291,6 @@ void ActorUtils::ModifyEquippedItemActorValueProperties(Actor& arActor)
 
 // @f4 0x140ca6be0
 namespace f4m_140ca6be0 {
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle { public: uint32_t m_uiHandleValue; };
 
 
 template <class T, class U>
@@ -372,7 +370,7 @@ Actor* ActorUtils::GetSynchronizedAnimationPartner(Actor& arActor)
     {
         for (uint32_t i = 0; i < sceneCharacterArray.base.size && !result; ++i)
         {
-            if (sceneCharacterArray[i].m_Handle.m_uiHandleValue != hactor.m_Handle.m_uiHandleValue)
+            if (sceneCharacterArray[i].m_Handle.iBits != hactor.m_Handle.iBits)
             {
                 NiPointer<TESObjectREFR> spref;
                 spref.m_pObject = 0;
@@ -398,12 +396,6 @@ namespace f4m_140ca6ce0 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -502,7 +494,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -512,7 +504,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.kHandle.iBits = 0;
             arspPointer = 0;
         }
     }
@@ -567,23 +559,8 @@ bool ActorUtils::InCanUseForCombatFurniture(const Actor& arActor)
 // @f4 0x140ca6e10
 namespace f4m_140ca6e10 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-
-    Handle kHandle;
-};
 
 
 // src: Gamebryo (NiPointer)

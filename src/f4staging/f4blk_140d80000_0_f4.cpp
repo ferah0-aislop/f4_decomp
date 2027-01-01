@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d80000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,6 +11,9 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140d80050
 namespace f4m_140d80050 {
@@ -474,24 +478,7 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 template <class Event>
@@ -518,11 +505,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -903,7 +885,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -914,7 +896,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -1015,13 +997,6 @@ struct HandleTableEntry
 
 extern HandleTableEntry DAT_1438cd030[];
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -1113,9 +1088,9 @@ inline NiPointer<TESObjectREFR> GetRefSmartPointer(const BSPointerHandle<TESObje
 
 inline bool IsHandleValid(const BSPointerHandle<TESObjectREFR>& ahHandle)
 {
-    uint32_t uiIndex = ahHandle.uiHandle & 0x1fffff;
+    uint32_t uiIndex = ahHandle.iBits & 0x1fffff;
     const HandleTableEntry& entry = DAT_1438cd030[uiIndex];
-    if ((entry.uiState & 0x04000000) && ((ahHandle.uiHandle ^ entry.uiState) & 0x03e00000) == 0)
+    if ((entry.uiState & 0x04000000) && ((ahHandle.iBits ^ entry.uiState) & 0x03e00000) == 0)
         return (entry.pObject->uiRefCountAndIndex >> 11) == uiIndex;
     return false;
 }

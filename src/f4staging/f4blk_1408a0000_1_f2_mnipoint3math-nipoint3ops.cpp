@@ -4,12 +4,14 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1408a1450
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -22,20 +24,13 @@ class Actor;
 class TESWorldSpace;
 class Pathing;
 extern Pathing* DAT_1458cd038;
-template<int BITS, int GEN>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : handle(rhs.handle) {}
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
     Handle handle;
 
-    bool IsValid() const { return handle.handle != 0; }
+    bool IsValid() const { return handle.iBits != 0; }
 };
 
 typedef BSPointerHandle<Actor> ActorHandle;

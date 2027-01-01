@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142880000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14288a3d0
 namespace f4m_14288a3d0 {
@@ -556,21 +558,6 @@ public:
 // NiMatrix3::IDENTITY (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiMatrix3 DAT_143848810;
 
-// src: PDB 1.10.155 (members, constructor and its parameters)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags)
-        : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (members)
 class NiTransform

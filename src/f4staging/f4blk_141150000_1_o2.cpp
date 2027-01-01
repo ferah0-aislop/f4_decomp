@@ -8,6 +8,8 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x141151200
 namespace f4m_141151200 {
@@ -43,15 +45,7 @@ extern "C" void FUN_141151200(Writer_14113c3f0* self, Buffer_14113c3f0* buffer)
 
 // @f4 0x141151270
 namespace f4m_141151270 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 
@@ -162,15 +156,7 @@ void FUN_141151e90(DeferredState* state, SaveWriter* writer)
 
 // @f4 0x141151ee0
 namespace f4m_141151ee0 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

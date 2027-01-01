@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141012140
 namespace f4m_141012140 {
@@ -206,7 +207,6 @@ CombatEnterCoverPathController::CombatEnterCoverPathController(CombatCoverLocati
 
 // @f4 0x141012400
 namespace f4m_141012400 {
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
 template <class T, class U> class BSPointerHandle { public: unsigned int h; };
 class Actor;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

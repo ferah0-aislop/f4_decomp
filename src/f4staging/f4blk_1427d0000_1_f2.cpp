@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1427d0000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1427d1000
 namespace f4m_1427d1000 {
@@ -306,14 +308,6 @@ void FUN_1427d1660(BSFadeNode* object, float distance)
 
 // @f4 0x1427d1970
 namespace f4m_1427d1970 {
-struct NiUpdateData
-{
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 struct BSFadeNode
 {
@@ -455,13 +449,6 @@ public:
   float Length() const { return sqrtf(x * x + y * y + z * z); }
 };
 
-class NiUpdateData {
-public:
-  NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-  float fTime;
-  void *pCamera;
-  unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-};
 
 class NiAVObject {};
 

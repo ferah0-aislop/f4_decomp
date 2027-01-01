@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406e5650
 namespace f4m_1406e5650 {
@@ -49,18 +51,7 @@ public:
     float x, y, z, w;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) : handle(rhs.handle) {}
-    Handle handle;
-};
 
 struct BSIntrusiveRefCounted {
     void IncRef() { _InterlockedIncrement(&refCount); }
@@ -449,19 +440,7 @@ public:
     float z;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) : handle(rhs.handle) {}
-
-    Handle handle;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* pointer) {

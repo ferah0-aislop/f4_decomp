@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ca2d00
 namespace f4m_140ca2d00 {
@@ -26,13 +27,7 @@ class TESFileArray;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int GenerationBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-    Handle handle;
-};
 
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -131,17 +126,7 @@ void MenuTopicManager::SetCanSkip(bool canSkip)
 
 // @f4 0x140ca2e30
 namespace f4m_140ca2e30 {
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -194,7 +179,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned int iBits = aHandle.value;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

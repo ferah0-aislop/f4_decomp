@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <new>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409cb8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,31 +43,7 @@ enum ForEachResult
 };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
-
-// Holds a lock for reading for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Holds a lock for writing for its scope.
 class BSAutoWriteLock

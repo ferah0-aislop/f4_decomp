@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BGSInventoryItem.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c120f0
 namespace f4m_140c120f0 {
@@ -21,13 +22,6 @@ namespace BSContainer
 
 class EffectItem;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 template <class T>
 class BSTSmartPointer
@@ -39,7 +33,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObj = pObject;
-        if (pObj && _InterlockedDecrement(&pObj->uiRefCount) == 0)
+        if (pObj && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObj->uiRefCount)) == 0)
         {
             delete pObj;
         }

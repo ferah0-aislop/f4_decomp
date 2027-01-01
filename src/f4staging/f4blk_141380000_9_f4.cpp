@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -11,6 +12,9 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141389010
 namespace f4m_141389010 {
@@ -326,7 +330,6 @@ bool FUN_1413891f0(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Act
 namespace f4m_1413899a0 {
 class TESForm;
 class ActorValueInfo;
-class TBO_InstanceData;
 class BGSBodyPart;
 
 namespace BSScript
@@ -351,12 +354,6 @@ public:
     unsigned int uiRefCount;
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019 (NiPointer)
 template <class T> class NiPointer
@@ -920,21 +917,9 @@ public:
     const char* pString;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; none of its own members is used here)
@@ -1263,17 +1248,7 @@ namespace f4m_141389f30 {
 // hand-written noneVar static (DAT_145a69250 / guard DAT_145a69260 / atexit stub DAT_142bd23c0).
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 struct BSIntrusiveRefCounted
 {

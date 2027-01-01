@@ -9,6 +9,8 @@
 #include <windows.h>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1407582c0
 namespace f4m_1407582c0 {
@@ -52,26 +54,7 @@ public:
 };
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct BSTScatterTableDefaultKVStorage {
 };

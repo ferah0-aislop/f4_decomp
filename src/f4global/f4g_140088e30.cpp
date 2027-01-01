@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x140088e30 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 // The shared header's own switch: it declares the array bases' constructors, which the game's code calls out of line.
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -11,6 +12,7 @@
 #include "ExtraDataList.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -117,19 +119,6 @@ private:
 
 class Actor;
 
-// src: PDB 1.10.155 (member, the constructors, the comparison; the template's two arguments as the decorated name
-// needs them)
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(unsigned int auiBits) : iBits(auiBits) {}
-
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return iBits == arHandle.iBits; }
-
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (the default and copy constructors it declares)
 template <class T, class Handle>

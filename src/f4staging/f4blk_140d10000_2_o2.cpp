@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140d10000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d12010
 namespace f4m_140d12010 {
@@ -220,22 +223,7 @@ void Host_140d121b0::Handle_140d121b0(const Event_140d121b0* a_event) {
 
 // @f4 0x140d122a0
 namespace f4m_140d122a0 {
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
 
-	unsigned int iHandle;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class TESObjectREFR
 {
@@ -359,22 +347,7 @@ extern "C" void FUN_140d12390()
 namespace f4m_140d12950 {
 // src: PC_PDB_2019 0x140d12950
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
 
-	unsigned int iHandle;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class TESObjectREFR
 {

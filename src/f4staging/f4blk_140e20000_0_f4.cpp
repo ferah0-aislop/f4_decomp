@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e20840
 namespace f4m_140e20840 {
@@ -20,14 +21,6 @@ enum ForEachResult
 
 
 
-// src: PC_PDB_2019 (TBO_InstanceData : BSIntrusiveRefCounted, virtual destructor)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -39,7 +32,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
 

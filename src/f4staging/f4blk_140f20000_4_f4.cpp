@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_140f20000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140f24590
 namespace f4m_140f24590 {
@@ -90,16 +92,6 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class template, the constructors with their parameter aiVal, the member)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(unsigned int aiVal) : iBits(aiVal) {}
-
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (class template, the base, the constructors with their parameters ahThat and aiVal)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

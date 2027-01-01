@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define TESFORM_HELPERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -40,14 +41,6 @@ static_assert(offsetof(TESForm, iFormFlags) == 0x10, "formFlags");
 static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
 
 
-template <unsigned int FREE, unsigned int AGE>
-class BSUntypedPointerHandle {
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-
-	unsigned int m_bits;
-};
 
 
 template <class T, class Manager>
@@ -128,7 +121,7 @@ void ProcessLists::IterateMobs(MobIterOperator& arIterOp)
 	BSTArray<unsigned int>& arr = *AllProcessArrays[arIterOp.iProcessLevel];
 	for (unsigned int& bits : arr) {
 		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
-		hactor.m_bits = bits;
+		hactor.iBits = bits;
 		NiPointer<Actor> spactor;
 		spactor.m_pObject = 0;
 		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
@@ -193,21 +186,7 @@ public:
     AIProcess* currentProcess;        // +0x300
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-};
 
 template <class T>
 class NiPointer
@@ -256,7 +235,7 @@ public:
 
     static __forceinline bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
-        uint32_t uihandle = ahHandle.uiHandle;
+        uint32_t uihandle = ahHandle.iBits;
         if (uihandle) {
             uint32_t uiindex = uihandle & 0x1fffff;
             uint32_t uiage = uihandle & 0x3e00000;

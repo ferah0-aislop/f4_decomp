@@ -268,9 +268,6 @@ template <class T> struct NiPointer {
     NiPointer(T *object = 0) : m_pObject(object) { if (object) object->IncRefCount(); }
     ~NiPointer() throw() { if (m_pObject) m_pObject->DecRefCount(); }
 };
-template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
-    unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern bool FUN_14000ac90(ObjectRefHandle &handle, NiPointer<TESObjectREFR> &spSmartPointerOut) throw();
 class Projectile : public TESObjectREFR {

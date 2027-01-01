@@ -1,9 +1,12 @@
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 class Actor;
 class TESObjectCELL;
@@ -30,19 +33,7 @@ extern GlobalState* DAT_145aa4388;
 
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iBits(ahHandle.iBits) {}
 
-    unsigned int iBits;   // 0x0
-};
-
-template <class T, class H>
-class BSPointerHandle : public H
-{
-};
 
 // One slot of the global reference handle table (names are reasoned).
 struct HandleEntry

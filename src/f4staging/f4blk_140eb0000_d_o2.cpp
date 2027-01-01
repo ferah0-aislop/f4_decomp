@@ -4,17 +4,12 @@
 #include "NiPoint3.h"
 #include "BGSLocation.h"
 #include "TESObjectCELL.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140ebd140
 namespace f4m_140ebd140 {
 
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetCellFromKey(unsigned int key) const;
-    BGSLocation* GetLocationForWorldCoord(const NiPoint3& position) const;
-    TESObjectCELL* LoadCell(int x, int y);
-};
 
 class TESDataHandler {
 public:

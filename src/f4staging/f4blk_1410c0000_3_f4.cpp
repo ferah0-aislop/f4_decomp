@@ -6,26 +6,15 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1410c3700
 namespace f4m_1410c3700 {
 // Interned string handle.
 
 
-// The buffer a game is saved to.
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09b30
-    void SaveString(const char* a_value, unsigned int a_length);
-};
 
-// The buffer a form is saved to.
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-public:
-    unsigned int unk00;             // 0x00
-};
 
 // Base of the behaviour tree nodes.
 class CombatBehaviorNode

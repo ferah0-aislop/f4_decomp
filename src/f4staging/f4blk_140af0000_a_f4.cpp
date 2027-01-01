@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140afa980
 #pragma push_macro("SF_INLINE")
@@ -240,18 +241,12 @@ public:
     } data;                        // +28
 };
 
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iHandle;
-};
 
 // A handle to one kind of object.  src: PC_PDB_2019 (class name)
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Untyped {
 public:
-    BSPointerHandle(const BSPointerHandle& other) { iHandle = other.iHandle; }
+    BSPointerHandle(const BSPointerHandle& other) { iBits = other.iBits; }
 };
 
 
@@ -524,19 +519,19 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
     case kMessage_InventoryUpdate:
         if (message.QData()) {
             InventoryUpdateData* data = static_cast<InventoryUpdateData*>(message.QData());
-            unsigned int handle = data->inventoryRef.iHandle;
-            if (handle == DAT_145aa4390.iHandle || handle == containerRef.iHandle) {
+            unsigned int handle = data->inventoryRef.iBits;
+            if (handle == DAT_145aa4390.iBits || handle == containerRef.iBits) {
                 TESBoundObject* item = const_cast<TESBoundObject*>(data->baseObj);
                 if (item) {
-                    if (handle == DAT_145aa4390.iHandle && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item))) {
+                    if (handle == DAT_145aa4390.iBits && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item))) {
                         SortedInsert<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item));
-                    } else if (handle == containerRef.iHandle && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(containerNewItems, static_cast<const TESBoundObject*>(item))) {
+                    } else if (handle == containerRef.iBits && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(containerNewItems, static_cast<const TESBoundObject*>(item))) {
                         SortedInsert<const TESBoundObject*, BSTArrayHeapAllocator>(containerNewItems, static_cast<const TESBoundObject*>(item));
                     }
                 } else {
-                    UpdateList(handle == containerRef.iHandle);
+                    UpdateList(handle == containerRef.iBits);
                     menuObj.Invoke("InvalidateLists", 0, 0, 0);
-                    if (data->inventoryRef.iHandle == DAT_145aa4390.iHandle) {
+                    if (data->inventoryRef.iBits == DAT_145aa4390.iBits) {
                         AIProcess* process = DAT_145aa4388->currentProcess;
                         if (process->GetAll3DUpdateFlags()) {
                             DAT_145aa4388->currentProcess->Update3dModel(DAT_145aa4388, true);
@@ -580,7 +575,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& message)
         {
             Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(name), Scaleform::GFx::Value(0u) };
             menuObj.Invoke("SetContainerInfo", 0, params, 2);
-            hVendorChestRef.iHandle = hVendorActor.iHandle;
+            hVendorChestRef.iBits = hVendorActor.iBits;
             spvendorActor.pObject->CalculateCurrentVendorFaction();
             if (spvendorActor.pObject->vendorFaction && spvendorActor.pObject->vendorFaction->merchantContainer) {
                 hVendorChestRef = spvendorActor.pObject->vendorFaction->merchantContainer->GetHandle();

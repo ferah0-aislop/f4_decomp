@@ -4,6 +4,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fc6ef0
 namespace f4m_140fc6ef0 {
@@ -38,11 +40,6 @@ public:
     }
   }
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refs;
-};
 class TESForm;
 class BGSObjectInstance {
 public:
@@ -52,7 +49,7 @@ public:
   BGSObjectInstance(const BGSObjectInstance &);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refs))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };
@@ -61,13 +58,9 @@ public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
   BGSObjectInstanceT(const BGSObjectInstanceT &r) : BGSObjectInstance(r) {}
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
-  BSPointerHandle() { this->value = 0; }
+  BSPointerHandle() { this->iBits = 0; }
   BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
 };
 class TESObjectREFR;

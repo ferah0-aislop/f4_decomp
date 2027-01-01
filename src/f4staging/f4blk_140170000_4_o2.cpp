@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x140174040
 namespace f4m_140174040 {
@@ -65,7 +66,6 @@ bool DetachTechniquesFunctor_140174060::FUN_140174060(void* a_first, Target_1401
 
 // @f4 0x140174080
 namespace f4m_140174080 {
-struct NiRTTI { const char* name; const NiRTTI* parent; };
 extern NiRTTI DAT_145c0bd50;
 extern NiRTTI DAT_146098cd8;
 struct NiAVObject
@@ -92,7 +92,7 @@ int EmitterVisitor::FUN_140174080(NiAVObject* apObject)
 {
     if (apObject)
     {
-        for (const NiRTTI* r = apObject->GetRTTI(); r; r = r->parent)
+        for (const NiRTTI* r = apObject->GetRTTI(); r; r = r->m_pkBaseRTTI)
         {
             if (r == &DAT_145c0bd50)
             {
@@ -103,7 +103,7 @@ int EmitterVisitor::FUN_140174080(NiAVObject* apObject)
                     NiAVObject* o = *pp;
                     if (o)
                     {
-                        for (const NiRTTI* q = o->GetRTTI(); q; q = q->parent)
+                        for (const NiRTTI* q = o->GetRTTI(); q; q = q->m_pkBaseRTTI)
                         {
                             if (q == &DAT_146098cd8)
                             {

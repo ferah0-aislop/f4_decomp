@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140dfb070
 namespace f4m_140dfb070 {
@@ -617,11 +618,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

@@ -14,15 +14,11 @@ namespace f4m_141026010 {
 class Actor;
 class TESForm;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-    bool operator==(const BSPointerHandle& other) const { return this->value == other.value; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 typedef BSPointerHandle<Actor> ActorHandle;
@@ -232,14 +228,6 @@ bool CombatGroup::CopyMember(const CombatMember& arCombatMember)
 
 // @f4 0x141026770
 namespace f4m_141026770 {
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) throw() : iBits(other.iBits) {}
-    uint32_t iBits;
-};
 
 
 class Actor
@@ -311,15 +299,11 @@ void CombatGroup::RemoveMember(Actor* apActor)
 namespace f4m_141026840 {
 class Actor;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-    bool operator==(const BSPointerHandle& other) const { return this->value == other.value; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 typedef BSPointerHandle<Actor> ActorHandle;

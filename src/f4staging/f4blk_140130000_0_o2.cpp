@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <new>
 #include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x1401301c0
 namespace f4m_1401301c0 {
@@ -48,19 +49,12 @@ bool Owner_1401301c0::FUN_1401301c0(const char* str)
 namespace f4m_140130230 {
 int BSsprintf(char* buffer, size_t size, const char* format, ...);
 
-class TESFile {
-public:
-    unsigned char pad00[0x338];
-    BSSimpleList<char*> listMasters;
-    BSSimpleList<ULARGE_INTEGER*> listMastersData;
-    unsigned char pad358[0x68];
 
-    bool MastersChanged();
-};
-
+}
 // src: PC_PDB_2019 0x140130230
 bool TESFile::MastersChanged()
 {
+    using namespace f4m_140130230;
     bool changed = false;
     auto name = &listMasters;
     auto data = &listMastersData;
@@ -82,7 +76,6 @@ bool TESFile::MastersChanged()
     }
     return changed;
 }
-}   // namespace f4m_140130230
 
 // @f4 0x140130310
 namespace f4m_140130310 {

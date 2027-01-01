@@ -7,6 +7,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -19,6 +20,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141059240
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -85,26 +88,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
@@ -126,7 +110,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int uiHandle = ahHandle.uiHandle;
+        unsigned int uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             unsigned int uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -148,7 +132,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int uiHandle = ahHandle.uiHandle;
+        unsigned int uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             unsigned int uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -159,7 +143,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<unsigned int>(arspObject.m_pObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 arspObject = 0;
             }
         }
@@ -196,7 +180,7 @@ public:
     }
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hObject.uiHandle != 0)
+        if (arProxy.hObject.iBits != 0)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, spObject);
             pObject = spObject.m_pObject;

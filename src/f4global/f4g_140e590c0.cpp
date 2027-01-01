@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "TBO_InstanceData.h"
 
 class ActorEquipManager;
 class BGSEquipSlot;
@@ -129,16 +130,11 @@ public:
 };
 extern ProcessLists *DAT_1458cee98;
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  volatile long uiRefCount;
-};
 template <class T, template <class> class RefManager> class BSTSmartPointer {
 public:
   ~BSTSmartPointer() {
     T *object = pPtr;
-    if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+    if (object && _InterlockedDecrement(reinterpret_cast<volatile long*>(&object->uiRefCount)) == 0)
       delete object;
   }
   T *pPtr;

@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_141020000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410283a0
 namespace f4m_1410283a0 {
@@ -205,24 +208,9 @@ float Tracker::FUN_141028510(SourceObject* source)
 
 // @f4 0x141028580
 namespace f4m_141028580 {
-template <int32_t A, int32_t B>
-class BSUntypedPointerHandle  // src: symbol registry
-{
-public:
-	uint32_t handle;
-};
 
 class Actor;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle  // src: symbol registry
-{
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& a_rhs) : value(a_rhs.value) {}
-
-	Handle value;
-};
 
 class Actor  // src: RTTI
 {
@@ -434,18 +422,7 @@ struct BGSWorldLocation {
     TESForm* pSpace;
 };
 
-template <unsigned N, unsigned M>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Base>
-class BSPointerHandle : public Base {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : Base(o) {}
-};
 
 class AITimeStamp {
 public:
@@ -543,17 +520,7 @@ namespace f4m_141028950 {
 class Actor;
 class TESForm;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
-
-private:
-    Handle handle;
-};
 
 class Actor {
 public:
@@ -699,17 +666,7 @@ bool SightingCache::FUN_141028af0(TESObjectREFR* a_ref, CachedSighting* a_out, f
 
 // @f4 0x141028b90
 namespace f4m_141028b90 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class Actor {
 public:
@@ -870,18 +827,7 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : uiHandle(rhs.uiHandle) {}
-    unsigned int uiHandle;
-};
 class Actor;
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) : H(rhs) {}
-};
 
 class Actor
 {

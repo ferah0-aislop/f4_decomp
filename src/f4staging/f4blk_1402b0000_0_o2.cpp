@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NINODE_CONSTRUCTOR
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -14,6 +15,8 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1402b0030
 namespace f4m_1402b0030 {
@@ -364,14 +367,10 @@ class BSMultiBoundNode;
 class BSSegmentedTriShape;
 class BSSubIndexTriShape;
 class BSTriShape;
-class NiAVObject;
-class NiAlphaProperty;
 class NiCloningProcess;
 class NiControllerManager;
-class NiCullingProcess;
 class NiGeometry;
 class NiLight;
-class NiNode;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -381,48 +380,11 @@ class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
-class NiUpdateData;
-class PerformOpFunc;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiAVObject : public NiObjectNET {
-public:
-  virtual void UpdateControllers(NiUpdateData &arData);
-  virtual void PerformOp(PerformOpFunc &arOperation);
-  virtual void AttachProperty(NiAlphaProperty *);
-  virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
-  virtual void unresolved_vfunc_44();
-  virtual void SetAppCulled(bool bAppCulled);
-  virtual NiAVObject *GetObjectByName(BSFixedString const &kName);
-  virtual void SetSelectiveUpdateFlags(bool &bSelectiveUpdate,
-                                       bool bSelectiveUpdateTransforms,
-                                       bool &bRigid);
-  virtual void UpdateDownwardPass(NiUpdateData &arData, unsigned int uFlags);
-  virtual void UpdateSelectedDownwardPass(NiUpdateData &arData,
-                                          unsigned int uFlags);
-  virtual void UpdateRigidDownwardPass(NiUpdateData &arData,
-                                       unsigned int uFlags);
-  virtual void UpdateWorldBound();
-  virtual void UpdateWorldData(NiUpdateData *apData);
-  virtual void UpdateTransformAndBounds(NiUpdateData &arData);
-  virtual void UpdateTransforms(NiUpdateData &arData);
-  virtual void PreAttachUpdate(NiNode *pEventualParent, NiUpdateData &arData);
-  virtual void PostAttachUpdate();
-  virtual void OnVisible(NiCullingProcess &);
-  NiNode *pParent;
-};
-class NiNode : public NiAVObject {
-public:
-  virtual void AttachChild(NiAVObject *pkChild, bool bFirstAvail);
-  NiNode(unsigned int);
-  virtual void InsertChildAt(unsigned int i, NiAVObject *pkChild);
-  virtual void DetachChild(NiAVObject *pkChild);
-  virtual void DetachChild(NiAVObject *pkChild,
-                           NiPointer<NiAVObject> &aspAVObject);
-};
 class BSTObjectArenaScrapAllocBase {
 public:
   BSTObjectArenaScrapAllocBase() throw();
@@ -555,8 +517,8 @@ void BGSDismembermentManager::MergePreviousSeveredLimbs(
   NiNode *attach =
       static_cast<NiNode *>(FUN_141c93980(model, DAT_1458d5010, true, true));
   NiAVObject *detached = aspLimb.m_pObject;
-  while (detached->pParent && detached->pParent != attach)
-    detached = detached->pParent;
+  while (detached->m_pkParent && detached->m_pkParent != attach)
+    detached = detached->m_pkParent;
   FUN_141d8d080(detached, sprootBoneParent.m_pObject);
   FUN_141ba4720(detached);
   attach->AttachChild(sprootBoneParent.m_pObject, true);

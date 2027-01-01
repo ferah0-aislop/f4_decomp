@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140640000_2_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140642710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -169,22 +172,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
+
 
 
 // The handle manager's table entry, 0x10 bytes: the entry's handle bits, then the object.
@@ -205,7 +195,7 @@ public:
     // src: PC_PDB_2019 0x14000ac90 (inline in the engine header; the game keeps one out-of-line copy)
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPtr)
     {
-        const uint32_t uiBits = arHandle.uiHandle;
+        const uint32_t uiBits = arHandle.iBits;
         if (uiBits)
         {
             const uint32_t uiIndex = uiBits & 0x1FFFFF;
@@ -226,7 +216,7 @@ public:
 template <class T>
 inline bool operator==(const BSPointerHandle<T>& arLhs, const BSPointerHandle<T>& arRhs)
 {
-    return arLhs.uiHandle == arRhs.uiHandle;
+    return arLhs.iBits == arRhs.iBits;
 }
 
 namespace TESObjectREFR_Events

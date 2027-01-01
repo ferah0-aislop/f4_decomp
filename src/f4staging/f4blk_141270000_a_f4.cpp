@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141270000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -14,6 +15,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -44,21 +46,6 @@ public:
 
 class NiCamera;
 
-// src: PDB 1.10.155 (members, the constructor and its parameters)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime = 0.0f, unsigned int aFlags = 0)
-        : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (member, Update, SetTranslate, SetScale and their parameters, GetObjectByName in slot 46); the
 // other slots NiAVObject adds by their offset

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c80000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,6 +10,9 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140c87010
 namespace f4m_140c87010 {
@@ -93,12 +97,6 @@ uint32_t FUN_140c87010(uint8_t *self,uint8_t *a1, uint8_t *a2)
 namespace f4m_140c87140 {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
 
-class NiAVObject : public NiRefObject {
-public:
-  char pad_0010[0x50];
-  NiPoint3 kLocalTranslate;
-};
-class NiNode : public NiAVObject {};
 
 template <class T> class NiPointer {
 public:
@@ -184,7 +182,7 @@ bool SummonPlacementEffect::CheckArtReady() {
         SetAnimationGraphTargets(*spCloneTask->spClone, true);
     }
     spArtObject3D = spCloneTask->spClone;
-    spArtObject3D->kLocalTranslate = FixedLocation;
+    spArtObject3D->m_kLocal.m_Translate = FixedLocation;
     ClearAnimationLoadingTask();
     BGSArtObjectCloneTask *pTask = spCloneTask;
     if (pTask) {
@@ -236,14 +234,6 @@ bool SummonPlacementEffect::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnima
 
 // @f4 0x140c87320
 namespace f4m_140c87320 {
-// What an update pass hands to the scene graph.  src: modding community (NiUpdateData)
-struct NiUpdateData {
-    NiUpdateData() : time(0.0f), camera(0), unk10(0), flags(0) {}
-    float time;
-    void* camera;
-    uint64_t unk10;
-    uint32_t flags;
-};
 
 class NiAVObject;
 void FUN_141ba3be0(NiAVObject* object, NiUpdateData& data);

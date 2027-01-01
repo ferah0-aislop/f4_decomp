@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1428c5000
 namespace f4m_1428c5000 {
@@ -826,10 +827,6 @@ struct BSLightingShaderProperty
     NiColor* emitColor;                   // +0xb8
 };
 
-struct NiUpdateData
-{
-    float time;
-};
 
 struct BSLightingShaderPropertyColorController
 {
@@ -857,7 +854,7 @@ void BSLightingShaderPropertyColorController::Update(NiUpdateData& data)
     {
         scaledTime = DAT_142e1cc08;
     }
-    else if (FUN_141c25c70(this, data.time))
+    else if (FUN_141c25c70(this, data.fTime))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;
@@ -1538,10 +1535,6 @@ struct BSEffectShaderProperty
     BSEffectShaderMaterial* material;   // +0x58
 };
 
-struct NiUpdateData
-{
-    float time;
-};
 
 struct BSEffectShaderPropertyFloatController
 {
@@ -1571,7 +1564,7 @@ void BSEffectShaderPropertyFloatController::Update(NiUpdateData& data)
     {
         scaledTime = DAT_142e1cc08;
     }
-    else if (FUN_141c25c70(this, data.time))
+    else if (FUN_141c25c70(this, data.fTime))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;

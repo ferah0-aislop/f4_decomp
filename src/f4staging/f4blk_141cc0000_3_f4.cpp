@@ -9,6 +9,10 @@
 #include <new>
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSGeometry.h"
 
 // @f4 0x141cc3050
 namespace f4m_141cc3050 {
@@ -414,35 +418,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
 
 class BSTriShape : public BSGeometry {
 public:
@@ -492,8 +468,8 @@ unsigned int BSMultiStreamInstanceTriShape::AddGroup(const GroupHeader& arGroupH
         index = GroupsA.Add(group);
     else
         GroupsA[index] = group;
-    flags |= 0x800;
-    worldBound.radius = 1.0f;
+    m_uFlags |= 0x800;
+    m_kWorldBound.m_fRadius = 1.0f;
     DAT_146098d48.Unlock();
     ++uiActiveGroupCount;
     return index;
@@ -586,35 +562,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
 
 class BSTriShape : public BSGeometry {
 public:
@@ -665,8 +613,8 @@ unsigned int BSMultiStreamInstanceTriShape::AddGroup(BSIStream* apIStream)
         index = GroupsA.Add(group);
     else
         GroupsA[index] = group;
-    flags |= 0x800;
-    worldBound.radius = 1.0f;
+    m_uFlags |= 0x800;
+    m_kWorldBound.m_fRadius = 1.0f;
     DAT_146098d48.Unlock();
     ++uiActiveGroupCount;
     return index;
@@ -739,35 +687,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
-class NiAVObject : public NiObjectNET {
-public:
-    class NiNode* parent;
-    NiTransform local, world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    class NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType, meshLODFadingLevel, currentMeshLODLevel, previousMeshLODLevel;
-};
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
-};
 
 class BSTriShape : public BSGeometry {
 public:
@@ -823,8 +743,8 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(const GroupHeader& arGroupHea
         apfInstanceData, arGroupHeader.uiFloatsPerInstance);
     DAT_146098d48.Lock();
     DAT_146098d30.Add(this, group, &arHandles);
-    flags |= 0x800;
-    worldBound.radius = 1.0f;
+    m_uFlags |= 0x800;
+    m_kWorldBound.m_fRadius = 1.0f;
     DAT_146098d48.Unlock();
 }
 }   // namespace f4m_141cc3d80

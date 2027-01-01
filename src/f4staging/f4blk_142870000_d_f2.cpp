@@ -2,14 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSGeometry.h"
+#include "NiBound.h"
 
 // @f4 0x14287d8f0
 namespace f4m_14287d8f0 {
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject {
 public:
@@ -23,8 +20,6 @@ public:
 class NiCamera : public NiAVObject {
 };
 
-class BSGeometry : public NiAVObject {
-};
 
 class BSRenderPass {
 public:

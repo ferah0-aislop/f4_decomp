@@ -15,6 +15,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 extern "C" { extern __declspec(align(16)) const int DAT_142d058b0[16*4]; }
 
 // @f4 0x14080e110
@@ -58,16 +60,6 @@ public:
 
 
 
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    enum {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-    unsigned uiHandle;
-};
-template<class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public H {};
 class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface {
 public:

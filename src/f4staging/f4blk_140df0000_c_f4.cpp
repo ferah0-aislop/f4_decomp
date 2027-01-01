@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dfcc00
 namespace f4m_140dfcc00 {
@@ -11,13 +12,6 @@ class TESForm;
 class TESRace;
 class TESObjectWEAP;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long iRefCount;    // 08
-};
 
 class TESObjectWEAP_InstanceData : public TBO_InstanceData
 {
@@ -39,7 +33,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->iRefCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 

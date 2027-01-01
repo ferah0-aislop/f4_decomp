@@ -18,6 +18,7 @@
 #include "MemoryManager.h"
 #include "TESObjectCELL.h"
 #include "BSPointerHandleManager.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
 inline void operator delete(void* apPtr)
@@ -395,12 +396,6 @@ public:
     PackageTarget* pPackTarg;     // 0x40
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (Release with its parameter): the count is the object's reference-counted base
 template <class T>

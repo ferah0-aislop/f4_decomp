@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c6b950
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -59,12 +60,6 @@ namespace BSSkin
 class Instance;
 }
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject

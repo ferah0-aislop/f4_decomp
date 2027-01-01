@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSAutoReadLock.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
@@ -64,17 +65,6 @@ namespace BSSkin
     class Instance;
 }
 
-// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
-// src: PDB 1.10.155 (the scoped read-lock guard: takes the read lock, releases it at scope exit)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : lock(apLock) { lock->LockForRead(); }
-    ~BSAutoReadLock() { if (lock) lock->UnlockRead(); }
-
-private:
-    BSReadWriteLock* lock;
-};
 
 // src: PDB 1.10.155 (the class, its members, GetSize and GetAt with their parameters; the size, 0x20)
 class NiExtraDataContainer

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413a6050
 namespace f4m_1413a6050 {
@@ -622,18 +625,7 @@ class BGSKeyword;
 class BGSEncounterZone;
 class Actor;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 typedef BSPointerHandle<Actor> ActorHandle;
 
 template <class T>

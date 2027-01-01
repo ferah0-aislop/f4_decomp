@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141280000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14128bf60
 namespace f4m_14128bf60 {
@@ -104,14 +106,6 @@ public:
     union { float m_fRadius;int m_iRadiusAsInt; };
 };
 class NiCamera;class NiNode;class NiTimeController;class NiExtraDataContainer;class NiCollisionObject;
-class NiUpdateData
-{
-public:
-    NiUpdateData(float time=0.0f) : fTime(time),pCamera(0),Flags(0),RenderObjects(0),FadeNodeDepth(0) {}
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags,RenderObjects,FadeNodeDepth;
-};
 template<class T> class NiPointer
 {
 public:

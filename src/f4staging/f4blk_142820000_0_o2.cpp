@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include <string.h>
+#include "BSGeometry.h"
 
 // @f4 0x142820140
 namespace f4m_142820140 {
@@ -61,25 +62,20 @@ void FUN_1428201b0(void* apArg1)
 
 // @f4 0x1428201d0
 namespace f4m_1428201d0 {
-class BSGeometry;
 
 typedef uint32_t (*GeometryVisitor)(BSGeometry* geometry);
 
 uint32_t FUN_1428229f0(BSGeometry* geometry);
 uint32_t FUN_142823850(BSGeometry* root, GeometryVisitor visit);
 
-// A piece of renderable geometry.  src: modding community (F4SE BSGeometry)
-class BSGeometry {
-public:
-    uint32_t UpdateShaderProperty();
-};
 
+}
 // Runs the shader property update over this geometry.  src: modding community (F4SE 0.6.23)
 uint32_t BSGeometry::UpdateShaderProperty()
 {
+    using namespace f4m_1428201d0;
     return FUN_142823850(this, FUN_1428229f0);
 }
-}   // namespace f4m_1428201d0
 
 // @f4 0x142820430
 namespace f4m_142820430 {

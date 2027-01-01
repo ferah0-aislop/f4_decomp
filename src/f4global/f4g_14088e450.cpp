@@ -13,6 +13,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -22,6 +23,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -29,11 +33,6 @@ inline void operator delete(void*, void*) { }
 
 
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted  (bssystem/bstsmartpointer.h)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -63,12 +62,6 @@ private:
     BSTSmartPointer& operator=(const BSTSmartPointer&);
 };
 
-// src: PC_PDB_2019 TBO_InstanceData  (shared/tesforms/objects/tesobject.h)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 
 // src: PC_PDB_2019 TESObjectWEAP::Data  (shared/tesforms/objects/tesobjectweap.h)
@@ -154,21 +147,6 @@ public:
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
-template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() { }
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) { }
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
-    {
-        iBits = arHandle.iBits;
-        return *this;
-    }
-
-    unsigned int iBits;
-};
 
 template <class T, class H>
 class BSPointerHandle : public H

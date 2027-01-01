@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140892630
 namespace f4m_140892630 {
@@ -82,8 +84,6 @@ extern "C" void FUN_1408926b0(Target_1408926b0* self, Buffer_1408926b0* buffer)
 
 // @f4 0x140892740
 namespace f4m_140892740 {
-class BGSLoadFormBuffer;
-class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 
@@ -112,12 +112,6 @@ class CombatPath : public CombatObject
 public:
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d06e20
-    void LoadDataEndian(void*, unsigned int, unsigned int);
-};
 
 template <class, class, class, class> class CombatObjectT;
 template <>
@@ -128,9 +122,6 @@ public:
     static CombatObject* Load(BGSLoadGameBuffer*);
 };
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019 0x140892740 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)

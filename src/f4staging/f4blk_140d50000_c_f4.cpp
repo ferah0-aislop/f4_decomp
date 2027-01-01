@@ -307,11 +307,6 @@ struct ExtraDataHolder {
     BSReadWriteLock lock;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 
 class TESObjectREFR {
@@ -655,7 +650,6 @@ void TaskQueueInterface::FUN_140d5c8c0(uint64_t a_arg1, bool a_arg2)
 namespace f4m_140d5c990 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class Hazard {
 public:
@@ -679,7 +673,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle = DAT_1438cce04;
+        none.iBits = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -718,7 +712,7 @@ void TaskQueueInterface::FUN_140d5c990(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x36;
-    task.handle = GetHazardHandle(a_hazard).handle;
+    task.handle = GetHazardHandle(a_hazard).iBits;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {
@@ -740,7 +734,6 @@ void TaskQueueInterface::FUN_140d5c990(Hazard* a_hazard)
 namespace f4m_140d5ca80 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class Hazard {
 public:
@@ -764,7 +757,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle = DAT_1438cce04;
+        none.iBits = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -803,7 +796,7 @@ void TaskQueueInterface::FUN_140d5ca80(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x37;
-    task.handle = GetHazardHandle(a_hazard).handle;
+    task.handle = GetHazardHandle(a_hazard).iBits;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {
@@ -825,7 +818,6 @@ void TaskQueueInterface::FUN_140d5ca80(Hazard* a_hazard)
 namespace f4m_140d5cc60 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class Hazard {
 public:
@@ -849,7 +841,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle = DAT_1438cce04;
+        none.iBits = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -890,7 +882,7 @@ void TaskQueueInterface::FUN_140d5cc60(Hazard* a_hazard, float a_value)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x39;
-    task.handle = GetHazardHandle(a_hazard).handle;
+    task.handle = GetHazardHandle(a_hazard).iBits;
     task.value = a_value;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
@@ -913,7 +905,6 @@ void TaskQueueInterface::FUN_140d5cc60(Hazard* a_hazard, float a_value)
 namespace f4m_140d5cd70 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class Hazard {
 public:
@@ -937,7 +928,7 @@ inline HazardHandle GetHazardHandle(Hazard* a_hazard)
 {
     if (a_hazard && !(a_hazard->handleRefCount & 0x3ff)) {
         HazardHandle none;
-        none.handle = DAT_1438cce04;
+        none.iBits = DAT_1438cce04;
         return none;
     }
     return BSPointerHandleManagerInterface<Hazard, HandleManager>::CreateHandle(a_hazard);
@@ -976,7 +967,7 @@ void TaskQueueInterface::FUN_140d5cd70(Hazard* a_hazard)
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x3a;
-    task.handle = GetHazardHandle(a_hazard).handle;
+    task.handle = GetHazardHandle(a_hazard).iBits;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {

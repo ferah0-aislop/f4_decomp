@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140530000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14053c030
 namespace f4m_14053c030 {
@@ -235,12 +237,6 @@ namespace f4m_14053c630 {
 class Actor;
 class TESObjectREFR;
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {

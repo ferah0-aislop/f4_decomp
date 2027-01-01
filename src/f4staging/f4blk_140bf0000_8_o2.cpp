@@ -1,12 +1,15 @@
 // src/f4staging/f4blk_140bf0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
 #include <string.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bf82f0
 namespace f4m_140bf82f0 {
@@ -186,20 +189,7 @@ public:
 };
 
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() throw() : m_handle(0) {}
-    bool operator==(const BSUntypedPointerHandle& other) const throw() { return m_handle == other.m_handle; }
 
-    uint32_t m_handle;
-};
-
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HANDLE {
-public:
-    BSPointerHandle() throw() {}
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -268,7 +258,7 @@ public:
 
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject) throw()
     {
-        const uint32_t handle = ahHandle.m_handle;
+        const uint32_t handle = ahHandle.iBits;
         if (handle) {
             const uint32_t index = handle & INDEX_MASK;
             const uint32_t age = handle & AGE_MASK;
@@ -276,7 +266,7 @@ public:
             aspObject = static_cast<T*>(entry.m_pPointer);
             const uint32_t bits = entry.m_uiHandle;
             if (!(bits & IN_USE_BIT) || (bits & AGE_MASK) != age || aspObject->GetHandleEntryIndex() != index) {
-                ahHandle.m_handle = 0;
+                ahHandle.iBits = 0;
                 aspObject = nullptr;
             }
         } else {
@@ -431,20 +421,7 @@ public:
     }
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() throw() : m_handle(0) {}
-    bool operator==(const BSUntypedPointerHandle& other) const throw() { return m_handle == other.m_handle; }
 
-    uint32_t m_handle;
-};
-
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HANDLE {
-public:
-    BSPointerHandle() throw() {}
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -513,7 +490,7 @@ public:
 
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject) throw()
     {
-        const uint32_t handle = ahHandle.m_handle;
+        const uint32_t handle = ahHandle.iBits;
         if (handle) {
             const uint32_t index = handle & INDEX_MASK;
             const uint32_t age = handle & AGE_MASK;
@@ -521,7 +498,7 @@ public:
             aspObject = static_cast<T*>(entry.m_pPointer);
             const uint32_t bits = entry.m_uiHandle;
             if (!(bits & IN_USE_BIT) || (bits & AGE_MASK) != age || aspObject->GetHandleEntryIndex() != index) {
-                ahHandle.m_handle = 0;
+                ahHandle.iBits = 0;
                 aspObject = nullptr;
             }
         } else {

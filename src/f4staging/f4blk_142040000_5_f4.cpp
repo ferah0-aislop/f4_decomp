@@ -7,33 +7,12 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142045010
 namespace f4m_142045010 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
 template <class T>
@@ -656,29 +635,7 @@ public:
 };
 
 
-// BSReadWriteLock.h layout, plus its members LockForRead 0x141b10930 / UnlockRead 0x141b10bf0 (the shared header is flag-only and declares no members yet)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4 (volatile in the PDB; left out as in the shared header)
-};
-
-class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;   // 0x0
-};
 
 // the menu stack's lock (a static of the UI, no name in the map)
 extern BSReadWriteLock DAT_1465774b0;

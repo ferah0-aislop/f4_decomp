@@ -430,7 +430,6 @@ public:
     NiPointer() : p(0) {}
 };
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t h; };
 template <class T, class U> class BSPointerHandle { public: uint32_t h; };
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
@@ -567,7 +566,6 @@ public:
     NiPointer() : p(0) {}
 };
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t h; };
 template <class T, class U> class BSPointerHandle { public: uint32_t h; };
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {

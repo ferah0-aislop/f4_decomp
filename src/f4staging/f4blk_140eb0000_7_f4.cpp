@@ -22,10 +22,6 @@ public:
 
 class Actor : public TESObjectREFR {};
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t handle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle : public Handle {};
 
 
 typedef BSTArray<BSPointerHandle<TESObjectREFR>> MapMarkerArray;
@@ -95,11 +91,6 @@ namespace f4m_140eb7a80 {
 
 class Actor;
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 extern BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
@@ -107,7 +98,7 @@ template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
 public:
     BSPointerHandle() {}
-    void Reset() { this->iHandle = DAT_1438cce04.iHandle; }
+    void Reset() { this->iBits = DAT_1438cce04.iBits; }
 };
 
 
@@ -494,15 +485,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 
 // The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >

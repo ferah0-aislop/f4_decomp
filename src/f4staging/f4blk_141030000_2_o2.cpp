@@ -16,6 +16,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141032000
 namespace f4m_141032000 {
@@ -333,17 +335,7 @@ static inline void releaseActor(Actor* p) throw() {
         ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
 }
 
-template <unsigned B, unsigned S>
-class BSUntypedPointerHandle {
-public:
-    unsigned int bits;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    H h;
-};
 
 class HandleManager;
 
@@ -465,19 +457,8 @@ int FUN_141032380(int64_t* a1, int32_t* __restrict a2)
 namespace f4m_141032460 {
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 
 

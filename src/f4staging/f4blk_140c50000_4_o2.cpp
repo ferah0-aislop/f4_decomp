@@ -11,6 +11,8 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140c54010
 namespace f4m_140c54010 {
@@ -140,13 +142,6 @@ void* FUN_140c54070(const ActorMagicCaster* pThis)
 
 // @f4 0x140c540e0
 namespace f4m_140c540e0 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -399,15 +394,6 @@ void ActorMagicCaster::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140c54210
 namespace f4m_140c54210 {
-// src: PC_PDB_2019
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apInstance, uint32_t* apState);
-};
 
 extern MemoryManager DAT_1438cc980;     // the memory manager singleton
 extern uint32_t DAT_1438cce00;          // its initialization fence (2 = ready)
@@ -439,18 +425,7 @@ class BGSArtObject : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019
 class BGSLoadGameSubBuffer
@@ -469,12 +444,6 @@ public:
     char* pBuffer;      // 00
 };
 
-// src: PC_PDB_2019
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: PC_PDB_2019
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder

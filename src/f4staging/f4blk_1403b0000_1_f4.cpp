@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESFile.h"
+#include "NiNode.h"
 
 // @f4 0x1403b15f0
 namespace f4m_1403b15f0 {
@@ -180,71 +181,7 @@ struct MemoryContextScope {
     uint32_t saved;
 };
 
-class NiAVObject;
 
-// src: RTTI. Only the slots this unit calls are named; the rest keep their vtable index.
-class NiNode {
-public:
-    virtual ~NiNode();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void VirtualFunction45();
-    virtual void VirtualFunction46();
-    virtual void VirtualFunction47();
-    virtual void VirtualFunction48();
-    virtual void VirtualFunction49();
-    virtual void VirtualFunction50();
-    virtual void VirtualFunction51();
-    virtual void VirtualFunction52();
-    virtual void VirtualFunction53();
-    virtual void VirtualFunction54();
-    virtual void VirtualFunction55();
-    virtual void VirtualFunction56();
-    virtual void VirtualFunction57();
-    virtual void AttachChild(NiAVObject* child, bool firstAvailable);   // slot 58, src: modding community
-};
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019
 

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <memory>
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140044970
 namespace f4m_140044970 {
@@ -77,22 +79,7 @@ protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apInitFence);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSAutoWriteLock {
 public:

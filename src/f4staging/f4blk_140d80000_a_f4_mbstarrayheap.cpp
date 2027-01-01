@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140d8a290
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,29 +32,12 @@ namespace ActorValueEvents {
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
-class TESObjectCELL;
 class TESObjectREFR;
-class TBO_InstanceData;
 namespace BGSInventoryListEvent {
     struct Event;
 }
 
-// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
-// src: PC_PDB_2019 BSAutoReadLock (struct key as in the map's decorated names); members src: reasoned from the
-// disassembly (lock on entry, null-checked unlock on exit)
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }   // apLock: src: reasoned (parameter name)
-    BSReadWriteLock* pLock;   // src: reasoned (the lock the destructor releases)
-};
 
 namespace BSContainer {
     enum ForEachResult {

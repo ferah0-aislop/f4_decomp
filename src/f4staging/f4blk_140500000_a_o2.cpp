@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSLocation.h"
 
 // @f4 0x14050a180
 namespace f4m_14050a180 {
@@ -874,10 +875,6 @@ class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
-class BGSLocation {
-public:
-    void FUN_14037f130(bool cleared);  // marks the location cleared or not
-};
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool FUN_1404e37d0(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -895,7 +892,7 @@ bool Cmd_SetLocationCleared_Execute(const SCRIPT_PARAMETER* parameters, const ch
     int32_t cleared = 0;
     if (FUN_1404e37d0(parameters, compiledParams, offset, refObject, container, script, scriptLocals, &location, &cleared)) {
         if (location) {
-            location->FUN_14037f130(cleared != 0);
+            location->SetLocationCleared(cleared != 0);
         }
         return true;
     }

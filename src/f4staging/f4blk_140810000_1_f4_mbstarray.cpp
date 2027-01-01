@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140810000_1_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -12,6 +13,8 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140811bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,23 +50,7 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-template <uint32_t uiBits, uint32_t uiAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : HandleT(arOther) {}
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -93,7 +80,7 @@ public:
         BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
         NiPointer<T>& arOut)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle != 0)
         {
             uint32_t uiIndex = uiHandle & 0x1FFFFFu;
@@ -104,7 +91,7 @@ public:
             if ((uiInfo & 0x4000000u) == 0 || (uiInfo & 0x3E00000u) != uiAge ||
                 (arOut->m_uiRefCount >> 11) != uiIndex)
             {
-                arHandle.uiHandle = 0;
+                arHandle.iBits = 0;
                 arOut = static_cast<T*>(0);
             }
         }
@@ -423,29 +410,11 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
-	bool operator!=(const BSUntypedPointerHandle& arOther) const { return iHandle != arOther.iHandle; }
-
-	uint32_t iHandle;
-};
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;   // the invalid handle
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle() : H(DAT_1438cce04) {}
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class BGSSynchronizedAnimationInstance;
 

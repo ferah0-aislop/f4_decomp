@@ -12,12 +12,6 @@
 
 // @f4 0x14084e230
 namespace f4m_14084e230 {
-// An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer

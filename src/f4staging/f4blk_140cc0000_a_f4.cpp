@@ -4,6 +4,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ccadc0
 namespace f4m_140ccadc0 {
@@ -42,18 +44,6 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 class HandleManager;
 struct BSHandleEntry
 {
@@ -68,7 +58,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        const unsigned int uiHandle = arHandle.kHandle.uiHandle;
+        const unsigned int uiHandle = arHandle.iBits;
         if (uiHandle)
         {
             const unsigned int uiIndex = uiHandle & 0x1fffff;
@@ -78,7 +68,7 @@ public:
             if (!((kEntry.uiFlags >> 26) & 1) || (kEntry.uiFlags & 0x3e00000) != uiAge ||
                 (arSmartPointer->m_uiRefCount >> 11) != uiIndex)
             {
-                arHandle.kHandle.uiHandle = 0;
+                arHandle.iBits = 0;
                 arSmartPointer = 0;
             }
         }

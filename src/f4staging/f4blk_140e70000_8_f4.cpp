@@ -5,6 +5,8 @@
 #include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e78250
 namespace f4m_140e78250 {
@@ -262,11 +264,6 @@ namespace f4m_140e78fb0 {
 class Actor;
 class BSClothExtraData;
 class ScrapHeap;
-class NiObjectNET {
-public:
-    bool AddExtraData(NiExtraData* data);
-};
-class NiAVObject : public NiObjectNET {};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1407e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -14,13 +15,6 @@ namespace f4m_1407e6020 {
 class Actor;
 class WadingWaterData;
 
-template <int N, int M>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_uiHandle;
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_uiHandle(other.m_uiHandle) {}
-};
 
 
 template <class T>

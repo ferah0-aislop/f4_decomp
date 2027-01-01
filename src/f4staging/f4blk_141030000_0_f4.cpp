@@ -30,21 +30,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiBits == arOther.kHandle.uiBits; }
 
-    Handle kHandle;
-};
 
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;   // the invalid handle
 
@@ -159,15 +146,15 @@ void CombatGroup::RemoveMember(unsigned int auiIndex)
     ActorPtr spActor(rMember.hActor);
     if (spActor)
         DAT_1459d9dc8->NotifyCombatGroupRemovedMember(this, spActor);
-    if (hTargetMember.kHandle.uiBits == rMember.hActor.kHandle.uiBits)
-        hTargetMember.kHandle.uiBits = DAT_1438cce04.kHandle.uiBits;
+    if (hTargetMember.iBits == rMember.hActor.iBits)
+        hTargetMember.iBits = DAT_1438cce04.iBits;
     if (MemberArray.size > 1)
     {
         for (unsigned int i = 0; i < TargetArray.size; ++i)
         {
             CombatTarget& rTarget = TargetArray[i];
-            if (rTarget.hAttackedBy.kHandle.uiBits == rMember.hActor.kHandle.uiBits)
-                rTarget.hAttackedBy.kHandle.uiBits = DAT_1438cce04.kHandle.uiBits;
+            if (rTarget.hAttackedBy.iBits == rMember.hActor.iBits)
+                rTarget.hAttackedBy.iBits = DAT_1438cce04.iBits;
         }
     }
     MemberArray.RemoveFast(auiIndex, 1);
@@ -186,10 +173,6 @@ extern SettingT<GameSettingCollection> fCombatDetectionLostRemoveDistanceTime;
 extern SettingT<GameSettingCollection> fCombatDetectionLostRemoveDistance;
 extern SettingT<GameSettingCollection> fCombatStealthPointMax;
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned uiHandle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 
@@ -319,7 +302,7 @@ extern BSHandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-    unsigned uiHandle = aHandle.uiHandle;
+    unsigned uiHandle = aHandle.iBits;
     if (uiHandle) {
         unsigned uiIndex = uiHandle & 0x1fffff;
         unsigned uiAge = uiHandle & 0x3e00000;
@@ -328,7 +311,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         unsigned uiEntryData = rEntry.uiEntryData;
         if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
             ((unsigned)spSmartPointerOut.m_pObject->handleRef.m_uiRefCount >> 11) != uiIndex) {
-            aHandle.uiHandle = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else

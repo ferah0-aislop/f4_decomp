@@ -14,6 +14,8 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -368,11 +370,6 @@ public:
 };
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -523,12 +520,6 @@ class BGSAction;
 class TESIdleForm;
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle; // 0x00
-};
 
 template <class T, class Handle>
 class BSPointerHandle
@@ -779,10 +770,6 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
 // @f4 0x140dc4c10
 namespace f4m_140dc4c10 {
 class Actor;
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle(const BSPointerHandle &other) { value = other.value; }

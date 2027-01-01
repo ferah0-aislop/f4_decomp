@@ -1,6 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSExtraData.h"
@@ -17,6 +18,10 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "BSAutoReadLock.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 extern SettingT<INISettingCollection> bRenamePropertiesOnMaterialSwap;
 extern __declspec(thread) void* DAT_146a8d548;
@@ -32,8 +37,6 @@ extern __declspec(align(16)) const float DAT_142c86980[4];
 class bhkWorld;
 class TESWorldSpace;
 class TESObjectCELL;
-class NiNode;
-class NiAVObject;
 class NiCollisionObject;
 class NiExtraData;
 class BSXFlags;
@@ -380,28 +383,8 @@ public:
 };
 
 
-class NiAVObject : public NiObjectNET {
-public:
-    void* pParent;
-    unsigned char rotMat[0x30];
-    NiPoint3 m_translate;
-    float m_scale;
-    unsigned char rest[0x120 - 0x70];
-};
 
-class NiNode : public NiAVObject {
-public:
-    unsigned char nodeData[0x20];
-};
 
-struct NiUpdateData {
-    float fTime;
-    void* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 
 class ExtraCombinedRefs : public BSExtraData {
 public:
@@ -411,11 +394,6 @@ public:
 extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acType);
 extern BSExtraData* FUN_140080410(BaseExtraList* self, BSExtraData* apExtra);
 
-struct BSAutoReadLock {
-    BSReadWriteLock* pLock;
-    explicit __forceinline BSAutoReadLock(BSReadWriteLock& lock) : pLock(&lock) { pLock->LockForRead(); }
-    __forceinline ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-};
 
 struct BSAutoWriteLock {
     BSReadWriteLock* pLock;
@@ -743,7 +721,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             pos.x = GetMaskedComponent(combinedBodyPos, DAT_142c86950) * DAT_1436e9bbc;
             pos.y = GetMaskedComponent(combinedBodyPos, DAT_142c86960) * DAT_1436e9bbc;
             pos.z = GetMaskedComponent(combinedBodyPos, DAT_142c86980) * DAT_1436e9bbc;
-            spNode->m_translate = pos;
+            spNode->m_kLocal.m_Translate = pos;
 
             char pname[260];
             FUN_1400431d0(pname, sizeof(pname), "%08X_%s", iFormID & 0xffffff, DAT_1436e9ac8);

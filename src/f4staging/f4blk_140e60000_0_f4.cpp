@@ -6,14 +6,10 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e60370
 namespace f4m_140e60370 {
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -21,7 +17,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };

@@ -8,17 +8,17 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 // @f4 0x14285ba90
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace f4m_14285ba90 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-class NiRTTI;
-class NiNode;
-class NiTimeController;
-class NiExtraData;
-class NiCollisionObject;
 class TESObjectREFR;
 
 extern NiRTTI DAT_145c0a280;
@@ -31,26 +31,8 @@ struct BSGraphicsState
 
 extern BSGraphicsState* DAT_146721b70;
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
-class NiMatrix3
-{
-public:
-    __m128 m_aafEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiColor
 {
@@ -60,34 +42,8 @@ public:
     float b;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtraData;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiBound m_kWorldBound;
-    unsigned int m_uiFlags;
-    TESObjectREFR* m_pkUserData;
-    NiCollisionObject* m_spCollisionObject;
-    float m_fFadeAmount;
-    unsigned int m_uiLastUpdatedFrame;
-};
 
 class NiLight : public NiAVObject
 {

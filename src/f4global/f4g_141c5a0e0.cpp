@@ -18,13 +18,10 @@
 #include "NiObjectNET.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "BSGeometry.h"
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union { float m_fRadius; int m_iRadiusAsInt; };
-};
 
 template<class T, class Owner> class NiTFlags { public: T Flags; };
 class NiTimeController;
@@ -37,36 +34,8 @@ public:
 };
 class NiNode;
 class NiCollisionObject;
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 class NiProperty;
 namespace BSSkin { class Instance; }
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
 class BSTriShape : public BSGeometry
 {
 public:

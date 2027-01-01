@@ -1,10 +1,15 @@
 // src/f4staging/f4blk_140470000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14047bbd0
 namespace f4m_14047bbd0 {
@@ -199,32 +204,7 @@ namespace f4m_14047bec0 {
 class BSExtraData;
 class Actor;
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -285,17 +265,7 @@ public:
     BSReadWriteLock ExtraRWLock;
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
 
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-};
 
 // src: PC_PDB_2019 (NiPointer)
 template <class T> class NiPointer

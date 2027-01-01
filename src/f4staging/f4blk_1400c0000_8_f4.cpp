@@ -6,6 +6,8 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400c86e0
 namespace f4m_1400c86e0 {
@@ -125,25 +127,7 @@ public:
     BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() { this->iHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iHandle = other.iHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& other)
-    {
-        this->iHandle = other.iHandle;
-        return *this;
-    }
-};
 
 // src: PC_PDB_2019 (Actor::GetAnimationSex)
 enum SEX {

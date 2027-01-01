@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c3c470
 namespace f4m_141c3c470 {
@@ -117,12 +118,6 @@ extern const float DAT_142e1cc08; // Invalid animation time (-FLT_MAX).
 
 class NiPointLight;
 class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags, RenderObjects, FadeNodeDepth;
-};
 
 #define RESERVED(n) virtual void Reserved##n();
 #define FOUR(a,b,c,d) RESERVED(a) RESERVED(b) RESERVED(c) RESERVED(d)

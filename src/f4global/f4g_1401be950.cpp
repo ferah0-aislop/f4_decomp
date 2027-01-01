@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include "TESObject.h"
+#include "TBO_InstanceData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -37,10 +38,6 @@ enum SEX { kMale, kFemale };
 enum BIPED_OBJECT { kSlotCount = 32 };
 enum FormType { kArmor = 0x1d, kLight = 0x22, kArmorAddon = 0x69 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

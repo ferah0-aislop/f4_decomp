@@ -27,6 +27,11 @@
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
 #include "NiObjectNET.h"
+#include "FACTION_CRIME_DATA.h"
+#include "TESFaction.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BGSInventoryItem.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -62,7 +67,6 @@ class ActorValue;
 class ActorValueInfo;
 class Calendar;
 class Crime;
-class TESFaction;
 class TESValueForm;
 class MagicCaster;
 class NiAVObject;
@@ -80,7 +84,6 @@ class TESTopicInfo;
 class TargetEntry;
 class TrapData;
 class TrapEntry;
-class TBO_InstanceData;
 class hkVector4f;
 struct hknpBodyId;
 struct LOADED_REF_DATA;
@@ -128,20 +131,7 @@ template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
 template <int I0, int I1> class BSUntypedPointerHandle;
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-};
 
-// src: PDB 1.10.155 (IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter)
 template <class T>
@@ -774,44 +764,10 @@ enum DIALOGUE_SUBTYPE
     DST_COMBAT_PICKPOCKET_NC = 0x36
 };
 
-// src: PDB 1.10.155 (struct FACTION_CRIME_DATA_VALUES, members; the size, 0x14)
-struct FACTION_CRIME_DATA_VALUES
-{
-    bool bArrest;                       // 00
-    bool bAttackOnSight;                // 01
-    unsigned short iMurderCrimeGold;    // 02
-    unsigned short iAssaultCrimeGold;   // 04
-    unsigned short iTrespassCrimeGold;  // 06
-    unsigned short iPickpocketCrimeGold; // 08
-    uint8_t unknown00a[0x2];
-    float fStealCrimeGoldMult;          // 0c
-    unsigned short iEscapeCrimeGold;    // 10
-    unsigned short iUnused;             // 12
-};
 
-// src: PDB 1.10.155 (struct FACTION_CRIME_DATA, members; the size, 0x48)
-struct FACTION_CRIME_DATA
-{
-    TESObjectREFR* pFactionJailMarker;               // 00
-    TESObjectREFR* pFactionWaitMarker;               // 08
-    TESObjectREFR* pFactionStolenContainer;          // 10
-    TESObjectREFR* pFactionPlayerInventoryContainer; // 18
-    class BGSListForm* pCrimeGroup;                  // 20
-    class BGSOutfit* pJailOutfit;                    // 28
-    FACTION_CRIME_DATA_VALUES Crimevalues;           // 30
-    uint8_t unknown044[0x4];
-};
 
 // src: PDB 1.10.155 (base TESForm, member CrimeData at 0x60, SetPCAnEnemy with its parameters; the size, 0x100)
-class TESFaction : public TESForm
-{
-public:
-    void SetPCAnEnemy(bool abVal, bool abClearCrime);
 
-    uint8_t unknown020[0x40];
-    FACTION_CRIME_DATA CrimeData; // 60
-    uint8_t unknown0a8[0x58];
-};
 
 // src: PDB 1.10.155 (class, members; the size, 0x40; GetHour and GetDay have no name in the shared map, so they keep
 // their FUN_ placeholder form as members, the PDB names in their comments)
@@ -832,28 +788,6 @@ public:
     static int GetFormValue(const TESForm* apForm, const TBO_InstanceData* apData);
 };
 
-// src: PDB 1.10.155 (class, virtual slots 0 to 14 in order, GetValue; the size, 0x10)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual int GetValue() const;
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, members pObject at 0x0 and spInstanceData at 0x8; the size, 0x10)
 class BGSObjectInstance

@@ -10,6 +10,8 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "BGSSaveGameBuffer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140882000
 namespace f4m_140882000 {
@@ -1232,15 +1234,8 @@ public:
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveGameBuffer;
 
 
 
@@ -1528,12 +1523,6 @@ void CombatMovementRequestFollowActor::SaveGame(BGSSaveGameBuffer* apSaveGameBuf
 
 // @f4 0x140882ec0
 namespace f4m_140882ec0 {
-// An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 
 class Actor;

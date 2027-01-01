@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fdb250
 namespace f4m_140fdb250 {
@@ -247,15 +249,8 @@ namespace f4m_140fdb440 {
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21, 5>, BSPointerHandle<T>)
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
+
 
 // src: PC_PDB_2019 (TESForm, TESObjectREFR, Projectile: only the fields read here)
 class TESObjectCELL {
@@ -431,16 +426,11 @@ struct ProjectileVTable {
     void* precedingMethods[0x8c];
     NiAVObject* (*Get3D)(const Projectile*);
 };
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle>
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle() { value = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
+    BSPointerHandle() { this->iBits = 0; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21,5> > ProjectileHandle;
 extern ProjectileHandle DAT_1438cce04;

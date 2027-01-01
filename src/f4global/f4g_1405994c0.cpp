@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 class Actor;
 class AIProcess;
 class TESTopic;
@@ -13,10 +14,6 @@ class DialogueItem;
 class ExtraDataList;
 class BSInputEnableLayer;
 extern unsigned DAT_1438cce04;
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() { this->iBits = DAT_1438cce04; }

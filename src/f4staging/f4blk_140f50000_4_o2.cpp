@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f50000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -8,6 +9,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f545f0
 namespace f4m_140f545f0 {
@@ -237,23 +240,7 @@ class Actor : public TESObjectREFR
 
 class HandleManager;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : uiHandle(other.uiHandle) {}
 
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -293,15 +280,15 @@ void FleePackage::FindGuardFriend(Actor* apActor)
     BSPointerHandle<TESObjectREFR> handle;
     if (found && !(found->uiRefCountAndFlags & 0x3ff))
     {
-        handle.uiHandle = DAT_1438cce04;
+        handle.iBits = DAT_1438cce04;
     }
     else
     {
         BSPointerHandle<TESObjectREFR> created = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(found);
-        handle.uiHandle = created.uiHandle;
+        handle.iBits = created.iBits;
     }
     DAT_145ad46d0 = 0;
-    hRefFleeTo.uiHandle = handle.uiHandle;
+    hRefFleeTo.iBits = handle.iBits;
 }
 }   // namespace f4m_140f54e30
 

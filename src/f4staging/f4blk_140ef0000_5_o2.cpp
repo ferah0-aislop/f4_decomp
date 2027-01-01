@@ -698,14 +698,6 @@ void FUN_140ef5b40(MapItem* unusedThis, MapItem* item, unsigned int key, unsigne
 namespace f4m_140ef5b50 {
 class Actor;
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-    bool operator==(const BSUntypedPointerHandle& rhs) const {
-        return handle == rhs.handle;
-    }
-};
 
 
 template <class T>

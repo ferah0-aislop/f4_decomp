@@ -9,6 +9,7 @@
 #include "TESFullName.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140cf5880
 namespace f4m_140cf5880 {
@@ -67,11 +68,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

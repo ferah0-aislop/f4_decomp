@@ -9,31 +9,17 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400c0050
 namespace f4m_1400c0050 {
 class BGSKeyword;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BGSRefAlias {
 public:
@@ -65,13 +51,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -414,18 +393,9 @@ class BGSMessage : public TESForm {
 class TESQuest : public TESForm {
 };
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-    char* LoadStringA(char* apBuffer);
-    uint32_t LoadVariableSizedValue();
-};
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1400c0e80 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
+
 
 // A pair of values.  src: PC_PDB_2019 BSTTuple<BSFixedString,TESForm*>
 template <class T1, class T2>
@@ -455,15 +425,6 @@ public:
     }
 };
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // src: PC_PDB_2019 ExtraTextDisplayData (layout)
 class ExtraTextDisplayData : public BSExtraData {

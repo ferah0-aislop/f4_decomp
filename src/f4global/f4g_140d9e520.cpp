@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
+#include "IKeywordFormBase.h"
 
 class ActorValueInfo;
 class BGSAction;
@@ -29,7 +30,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

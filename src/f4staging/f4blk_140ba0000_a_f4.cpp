@@ -13,11 +13,11 @@
 #include "BaseExtraList.h"
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140baa5b0
 namespace f4m_140baa5b0 {
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -49,18 +49,14 @@ struct HandleEntry {
     BSHandleRefObject* object;
 };
 extern HandleEntry DAT_1438cd030[];
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out) throw() {
-        if (handle.value) {
-            unsigned index = handle.value & 0x1fffff;
-            unsigned age = handle.value & 0x3e00000;
+        if (handle.iBits) {
+            unsigned index = handle.iBits & 0x1fffff;
+            unsigned age = handle.iBits & 0x3e00000;
             HandleEntry& entry = DAT_1438cd030[index];
             out.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -190,18 +186,6 @@ void FUN_141b11250(BSTArrayHeapAllocator* apAllocator);
 
 
 
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 

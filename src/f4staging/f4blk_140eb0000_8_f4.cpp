@@ -18,10 +18,6 @@ class PlayerCamera;
 class PlayerCharacter;
 class TESObjectREFR;
 
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
@@ -119,7 +115,7 @@ public:
 };
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.value;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

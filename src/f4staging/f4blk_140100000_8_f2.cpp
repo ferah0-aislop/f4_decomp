@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1401080e0
 namespace f4m_1401080e0 {
@@ -41,7 +42,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;

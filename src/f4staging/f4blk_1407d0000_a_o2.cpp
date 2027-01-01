@@ -30,7 +30,6 @@ public:
         if(index != 0xffffffff) new (static_cast<T*>(this->GetData())+index) T(value);
     }
 };
-template<int Bits,int GenerationBits> class BSUntypedPointerHandle {public: unsigned int value;};
 class TESObjectREFR;
 class BGSWaterCollisionManager
 {

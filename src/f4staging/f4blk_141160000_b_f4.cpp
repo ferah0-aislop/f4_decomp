@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141160000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -52,12 +53,6 @@ public:
 };
 
 class Actor;
-template<unsigned Bits, unsigned AgeShift>
-class BSUntypedPointerHandle {
-    unsigned value;
-public:
-    BSUntypedPointerHandle() : value(0) {}
-};
 class CombatMeleeDebugData : public CombatObject {
 public:
     virtual ~CombatMeleeDebugData();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140cc0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 
 // @f4 0x140cc81e0
@@ -21,18 +22,13 @@ void FUN_140cc81e0(char* arg0, void* arg1)
 namespace f4m_140cc8270 {
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -83,7 +79,7 @@ struct BSTScatterTableEntry {
 };
 
 inline unsigned int HashKey(unsigned int key) { return key; }
-inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.handle; }
+inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.iBits; }
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {

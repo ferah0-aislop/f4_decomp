@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
@@ -450,10 +451,6 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
 class ActorValueOwner {
 public:

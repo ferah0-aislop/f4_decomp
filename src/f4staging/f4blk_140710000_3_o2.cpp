@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140713100
 namespace f4m_140713100 {
@@ -996,7 +997,6 @@ namespace f4m_140713bf0 {
 // AIProcess::GetEquippedWeapon (Shared/AI/BGSProcedureUseWeapon.cpp): the item equipped at the index when it is a
 // weapon; otherwise the result is reset to an empty item and false is returned.
 
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (TESForm, reduced)
 class TESForm
@@ -1011,14 +1011,6 @@ public:
     unsigned char formType;    // 1a
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData, intrusively ref-counted)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long iRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance)
 class BGSObjectInstance
@@ -1029,7 +1021,7 @@ public:
     {
         TBO_InstanceData* pData = spInstanceData;
         if (pData) {
-            long count = _InterlockedDecrement(&pData->iRefCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount));
             if (count == 0)
                 delete pData;
         }

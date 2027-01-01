@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fe0000_0_f4_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,6 +17,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fe0780
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -34,18 +36,13 @@ public:
   NiPoint3 Location;
 };
 class TESObjectWEAP;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long uiRefCount;
-};
 template <class T> class BGSObjectInstanceT {
 public:
   T *pObject;
   TBO_InstanceData *spInstanceData;
   ~BGSObjectInstanceT() {
     TBO_InstanceData *old = spInstanceData;
-    if (old && !_InterlockedDecrement(&old->uiRefCount))
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
       delete old;
   }
 };
@@ -61,12 +58,6 @@ public:
     void (*StopCombat)(Actor *);
   };
   Methods &GetMethods() { return **reinterpret_cast<Methods **>(this); }
-};
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 struct BSTSmartPointerIntrusiveRefCount;

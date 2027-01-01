@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc2830
 namespace f4m_140cc2830 {
@@ -220,19 +222,7 @@ bool GetIsSceneSoundPlayingNow(unsigned auiSceneID, TESObjectREFR &arTransmitter
 namespace f4m_140cc2b30 {
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
-};
 
 class TESObjectREFR {
 public:
@@ -250,17 +240,6 @@ public:
     uint32_t lockCount;
 };
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class BSAutoWriteLock {
 public:
@@ -316,7 +295,7 @@ struct BSTScatterTableEntry {
 };
 
 inline unsigned int HashKey(unsigned int key) { return key; }
-inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.handle; }
+inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.iBits; }
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {

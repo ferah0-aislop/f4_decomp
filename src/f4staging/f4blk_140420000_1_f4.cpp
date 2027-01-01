@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140421290
 namespace f4m_140421290 {
@@ -58,11 +59,6 @@ class BSTSmartPointer {
 public:
   T *pObject;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class ExtraDataList {
 public:
   TBO_InstanceData *GetInstanceData() const;
@@ -74,7 +70,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = pInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };

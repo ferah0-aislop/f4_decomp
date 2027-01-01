@@ -11,6 +11,8 @@
 #include <new>
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1404ef090
 namespace f4m_1404ef090 {
@@ -369,17 +371,7 @@ public:
     void FUN_140514950(Unknown1404ef7c0AddToContainerFunctor& arFunc);
 };
 
-// The untyped part of a pointer handle.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> Unknown1404ef7c0Handle;

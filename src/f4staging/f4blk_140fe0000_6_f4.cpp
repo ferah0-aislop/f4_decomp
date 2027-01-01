@@ -13,11 +13,14 @@
 #include "BGSEquipIndex.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140fe6300
 namespace f4m_140fe6300 {
 class HandleManager;
-class NiAVObject;
 class SpellItem;
 class VATSCameraContext;
 class Projectile;
@@ -29,21 +32,9 @@ class TESHitEvent;
 class TESDeathEvent;
 class BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 
@@ -140,20 +131,10 @@ public:
     int8_t animationType;                   // 2cf
 };
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted: the count at 00)
-class BSIntrusiveRefCounted
-{
-public:
-    long uiRefCount;            // 00
-};
 
 // src: PC_PDB_2019 (TBO_InstanceData, the counted instance data of an object)
 // src: modding-community layout (a virtual destructor, then its BSIntrusiveRefCounted base with the count at 08)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
+
 
 // src: PC_PDB_2019 (BSTSmartPointer<TBO_InstanceData,BSTSmartPointerIntrusiveRefCount>: the pointer at 00)
 // Drops its reference when it goes out of scope; the last reference deletes the object.
@@ -166,7 +147,7 @@ public:
         // Q14: the pointer is read into a local once; testing and deleting through the member reads it again
         // after the count is dropped and is 20 bytes longer.
         T* pObj = pObject;
-        if (pObj && _InterlockedDecrement(&pObj->uiRefCount) == 0)
+        if (pObj && _InterlockedDecrement(reinterpret_cast<long*>(&pObj->uiRefCount)) == 0)
             delete pObj;
     }
 
@@ -484,25 +465,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle) { iBits = arHandle.iBits; return *this; }
 
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle) { Handle::operator=(arHandle); return *this; }
-};
 
 class MagicItem;
 namespace MagicSystem { enum CastingSource { kLeftHand = 0 }; }
@@ -723,11 +686,6 @@ class TESForm;
 class TESObjectWEAP;
 class TESObjectREFR;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -737,7 +695,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* p = instanceData;
-        if (p && !_InterlockedDecrement(&p->refCount))
+        if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
             delete p;
     }
 };

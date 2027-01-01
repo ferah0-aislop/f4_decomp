@@ -154,7 +154,6 @@ template void ConcreteFormFactory<BGSCameraShot, 99>::FUN_1404a5ec0();
 
 // @f4 0x1404a5ef0
 namespace f4m_1404a5ef0 {
-class NiAVObject : public NiRefObject {};
 
 
 namespace BSModelDB { struct DBTraits {}; }

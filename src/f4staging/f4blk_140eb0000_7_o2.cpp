@@ -865,14 +865,10 @@ public:
   void Kill();
 };
 class GrenadeProjectile : public Projectile {};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> > ProjectileHandle;
 class HandleManager;
@@ -934,7 +930,7 @@ void PlayerCharacter::TrackRune(GrenadeProjectile *apRune) {
       ForEachRune(findReplacementSlot);
       unsigned uiSlot = findReplacementSlot.uiSlot;
       ProjectileHandle &old = RunesCast[uiSlot];
-      if (hnewRune.value != old.value) {
+      if (hnewRune.iBits != old.iBits) {
         NiPointer<Projectile> spoldRune;
         ProjectileManager::GetSmartPointer(old, spoldRune);
         Projectile *pOldRune = spoldRune.m_pObject;
@@ -952,21 +948,8 @@ void PlayerCharacter::TrackRune(GrenadeProjectile *apRune) {
 // @f4 0x140eb7b40
 namespace f4m_140eb7b40 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 // src: Gamebryo (NiPointer)

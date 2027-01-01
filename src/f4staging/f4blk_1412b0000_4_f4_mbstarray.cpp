@@ -24,10 +24,6 @@ class TESTopicInfo;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerHandle;
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
@@ -51,7 +47,7 @@ namespace BSContainer {
 struct HideSubtitlePredicate {
     const SpeakerHandle& hhideCaller;
     BSContainer::ForEachResult operator()(const SubtitleInfo& arInfo, bool& abRemove) const {
-        abRemove = arInfo.hSpeaker.value == hhideCaller.value;
+        abRemove = arInfo.hSpeaker.iBits == hhideCaller.iBits;
         if (!abRemove) {
             NiPointer<TESObjectREFR> speaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hSpeaker, speaker);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403e1150
 namespace f4m_1403e1150 {
@@ -80,16 +81,12 @@ struct BSNonReentrantAutoLock {
   ~BSNonReentrantAutoLock() throw() { pLock->Unlock(); }
 };
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 
 template <class T, class Handle> class BSPointerHandle {
 public:
   Handle handle;
   BSPointerHandle(const BSPointerHandle &r) throw() : handle(r.handle) {}
-  bool operator==(const BSPointerHandle &r) const throw() { return handle.handle == r.handle.handle; }
+  bool operator==(const BSPointerHandle &r) const throw() { return handle.iBits == r.handle.iBits; }
 };
 
 class TESObjectREFR;
@@ -372,16 +369,12 @@ struct BSNonReentrantAutoLock {
   ~BSNonReentrantAutoLock() throw() { pLock->Unlock(); }
 };
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 
 template <class T, class Handle> class BSPointerHandle {
 public:
   Handle handle;
   BSPointerHandle(const BSPointerHandle &r) throw() : handle(r.handle) {}
-  bool operator==(const BSPointerHandle &r) const throw() { return handle.handle == r.handle.handle; }
+  bool operator==(const BSPointerHandle &r) const throw() { return handle.iBits == r.handle.iBits; }
 };
 
 class TESObjectREFR;

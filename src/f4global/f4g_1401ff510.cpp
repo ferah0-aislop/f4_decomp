@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "IKeywordFormBase.h"
 
 namespace BSStringPool
 {
@@ -42,7 +43,6 @@ class ExtraDataList;
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

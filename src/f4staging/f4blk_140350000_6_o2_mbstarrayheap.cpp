@@ -6,18 +6,15 @@
 #include "BSTArray.h"
 #include "NiExtraData.h"
 #include "NiRefObject.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140356380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace f4m_140356380 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-class NiObjectNET {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& name) const;
-};
 
-class NiAVObject : public NiObjectNET {};
 
 template<class T>
 class BSTArrayConstIterator {

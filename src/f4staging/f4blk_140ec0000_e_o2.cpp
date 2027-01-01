@@ -1,11 +1,15 @@
 // src/f4staging/f4blk_140ec0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140ece000
 namespace f4m_140ece000 {
@@ -625,50 +629,11 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-class TESBoundObject;
-class ExtraDataList;
 
-// src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
-class BGSInventoryItem {
-public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
 
-        uint8_t unk00[0x10];
-        Stack* pNextStack;
-        ExtraDataList* pExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
-
-    unsigned int SumStackCounts() const;
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
-
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-
-    bool operator==(const BSUntypedPointerHandle& arRhs) const { return uiHandle == arRhs.uiHandle; }
-    bool operator!=(const BSUntypedPointerHandle& arRhs) const { return uiHandle != arRhs.uiHandle; }
-
-    uint32_t uiHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 

@@ -8,6 +8,9 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14080cbc0
 namespace f4m_14080cbc0 {
@@ -78,10 +81,6 @@ public:
   T *m_pObject;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -284,11 +283,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
 
 // @f4 0x14080ce90
 namespace f4m_14080ce90 {
-class HandleManager;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // The engine's intrusive smart pointer.
 template <class T>
@@ -321,16 +316,6 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return iBits == arOther.iBits; }
-
-    unsigned int iBits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -387,32 +372,7 @@ public:
 
 class Actor;
 
-// A read/write lock.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
-
-// Holds a lock for reading for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Holds a lock for writing for its scope.
 class BSAutoWriteLock

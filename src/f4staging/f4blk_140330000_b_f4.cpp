@@ -44,7 +44,6 @@ class BGSModelMaterialSwap : public TESModel {
     BGSMaterialSwap* uiUnknown30; /* meaning unknown */
     float uiUnknown38; /* meaning unknown */
 };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class BGSKeyword;
 
 class TESBoundAnimObject : public TESBoundObject {};

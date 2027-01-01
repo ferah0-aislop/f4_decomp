@@ -16,6 +16,7 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -153,19 +154,6 @@ class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    uint32_t uiHandle;   // name is a guess
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -212,7 +200,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -370,11 +358,6 @@ class BGSOpenCloseForm : public BaseFormComponent
 {
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class BGSPropertySheet : public BaseFormComponent
@@ -565,17 +548,13 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 
 extern BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-  BSPointerHandle() { uiHandle = DAT_1438cce04.uiHandle; }
+  BSPointerHandle() { iBits = DAT_1438cce04.iBits; }
   BSPointerHandle(const BSPointerHandle &arRhs) { uiHandle = arRhs.uiHandle; }
 };
 
@@ -637,9 +616,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
                               NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned index = aHandle.uiHandle & 0x1fffff;
-      unsigned age = aHandle.uiHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -761,17 +740,13 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 
 extern BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-  BSPointerHandle() { uiHandle = DAT_1438cce04.uiHandle; }
+  BSPointerHandle() { iBits = DAT_1438cce04.iBits; }
   BSPointerHandle(const BSPointerHandle &arRhs) { uiHandle = arRhs.uiHandle; }
 };
 
@@ -833,9 +808,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
                               NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned index = aHandle.uiHandle & 0x1fffff;
-      unsigned age = aHandle.uiHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_1400b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400bb300
 namespace f4m_1400bb300 {
@@ -26,19 +29,7 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -147,7 +138,7 @@ void ExtraReflectorRefs::InitItem(TESForm* apOwner)
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(94), false, 0, 0);
     for (unsigned int i = 0; i < RefList.size; ++i)
     {
-        unsigned int uitempint = RefList[i].uiHandle;
+        unsigned int uitempint = RefList[i].iBits;
         TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
         TESObjectREFR* pRef = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(uitempint));
         if (pRef && FUN_1403f4da0(pRef))
@@ -181,21 +172,7 @@ public:
     int iOldContext;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class U = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiHandle == arOther.kHandle.uiHandle; }
-
-    U kHandle;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

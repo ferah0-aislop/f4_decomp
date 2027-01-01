@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140f97cc0
 namespace f4m_140f97cc0 {
@@ -144,11 +145,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Count * stat
 {
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class TESRace : public TESForm

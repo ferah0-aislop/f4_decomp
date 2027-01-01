@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140390000_f_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -10,6 +11,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "TESWorldSpace.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14039f810
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -116,13 +118,6 @@ public:
   unsigned char m_ucAlphaTestRef;  // 0x2a
 };
 
-class NiUpdateData {
-public:
-  float fTime;
-  void *pCamera;
-  unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 
 class BSGeometry;
 class NiAVObject : public NiObject {

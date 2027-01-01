@@ -428,10 +428,6 @@ namespace f4m_140d2a4d0 {
 // src: PDB 1.10.155 0x140d2a4d0 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
 
-// src: PDB 1.10.155 (bases)
-class NiObjectNET : public NiObject
-{
-};
 
 
 

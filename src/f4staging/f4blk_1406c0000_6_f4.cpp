@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406c62d0
 namespace f4m_1406c62d0 {
@@ -453,16 +455,7 @@ struct MemoryContext {
 
 
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class HandleManager;
 class TESObjectREFR;
@@ -642,10 +635,6 @@ private:
     uint32_t previousContext;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle
-{
-    uint32_t bits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle
 {
@@ -785,17 +774,7 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
 #pragma push_macro("V4")
 namespace f4m_1406c69b0 {
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() throw() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
-};
 
 template <class T> class NiPointer {
 public:
@@ -867,14 +846,14 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > H;
   static bool GetSmartPointer(H &handle, NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -1001,21 +980,9 @@ struct ScopedMemoryContext
     int32_t iPrevious;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)

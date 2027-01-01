@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d8ca80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,11 +20,6 @@ namespace f4m_140d8ca80 {
 class TESPackage;
 class Calendar;
 class PackageList {};
-class BSReadWriteLock {
-public:
-  unsigned writerThread;
-  volatile unsigned lockCount;
-};
 struct ExtraDataList {
   void *handle;
   BaseExtraList list;
@@ -108,14 +105,6 @@ struct AliasAddPackagesToListFunc {
   bool found;
 };
 
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  BSAutoReadLock(BSReadWriteLock &lock) : pLock(&lock) { FUN_141b10930(pLock); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      FUN_141b10bf0(pLock);
-  }
-};
 __forceinline bool ExtraDataList::HasExtra(unsigned char type) {
   BSAutoReadLock guard(lock);
   return FUN_140080710(&list, type);

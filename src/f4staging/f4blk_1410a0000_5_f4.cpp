@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1410a5040
 namespace f4m_1410a5040 {
@@ -73,17 +74,12 @@ public:
 };
 
 
-template<unsigned int A, unsigned int B> class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template<class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
 {
 public:
-    BSPointerHandle(const BSPointerHandle& a) { this->uiHandle = a.uiHandle; }
-    operator bool() const { return this->uiHandle != 0; }
+    BSPointerHandle(const BSPointerHandle& a) { this->iBits = a.iBits; }
+    operator bool() const { return this->iBits != 0; }
 };
 
 class HandleManager;

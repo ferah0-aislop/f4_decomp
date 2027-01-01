@@ -6,18 +6,15 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141196970
 namespace f4m_141196970 {
 class Actor;
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle(unsigned v = 0) { value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { iBits = h.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -63,9 +60,9 @@ public:
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -90,7 +87,7 @@ struct ActorRef {
   NiPointer<Actor> held;
   Actor *actor;
   ActorRef(const ActorSource &source) {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorHandleManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else

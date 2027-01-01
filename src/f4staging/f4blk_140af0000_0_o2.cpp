@@ -8,6 +8,7 @@
 #include "BGSInventoryItem.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140af0000
 namespace f4m_140af0000 {
@@ -370,11 +371,6 @@ namespace f4m_140af0410 {
 
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {

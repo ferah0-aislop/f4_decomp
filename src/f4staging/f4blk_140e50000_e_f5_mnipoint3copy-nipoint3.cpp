@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e5e190
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -39,13 +40,9 @@ struct TESFaction {
   char factionData[0xd0];
   TESObjectREFR *pMerchantContainer;
 };
-template <unsigned, unsigned> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  explicit BSPointerHandle(unsigned v) { value = v; }
+  explicit BSPointerHandle(unsigned v) { iBits = v; }
   BSPointerHandle() {}
   BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
 };
@@ -178,7 +175,7 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
                   NiPointer<T> &spSmartPointerOut) {
-    unsigned value = aHandle.value;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {
@@ -189,7 +186,7 @@ public:
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
-        aHandle.value = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }
@@ -261,7 +258,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
     apActor->movement.methods->SetWeaponState(&apActor->movement, 4);
     Actor *player = DAT_145aa4388;
     ActorHandle handle = GetDialogueHandle(player);
-    apActor->hDialogueItemTarget = handle.value;
+    apActor->hDialogueItemTarget = handle.iBits;
     pHigh->dialogueIdle = true;
     FUN_140e358c0(this, *apActor, false, true);
     if (!FUN_1424cbac0(&apActor->movement)) {

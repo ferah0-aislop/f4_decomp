@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14059a060
 namespace f4m_14059a060 {
@@ -49,11 +50,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -172,19 +168,6 @@ private:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    uint32_t uiHandle;   // name is a guess
-};
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
@@ -211,7 +194,7 @@ public:
     {
         if (apObject && !(apObject->uiRefCount & 0x3ff)) {
             BSPointerHandle<T> handle;
-            handle.uiHandle = DAT_1438cce04;
+            handle.iBits = DAT_1438cce04;
             return handle;
         }
         return CreateHandle(apObject);
@@ -220,7 +203,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -401,7 +384,7 @@ void BGSSceneActionDialogue::ComputeCurrentHeadtrackTarget(BGSScene* apParentSce
         apActor->pCurrentProcess->SetScriptHeadTrackTarget(apActor, target);
         Actor* actorTarget = target->cFormType == 0x41 ? static_cast<Actor*>(target) : 0;
         if (actorTarget)
-            apActor->hDialogueItemTarget.uiHandle = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(actorTarget).uiHandle;
+            apActor->hDialogueItemTarget.iBits = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(actorTarget).iBits;
     } else {
         fHeadTrackChangeTimer = 0.0f;
     }
@@ -458,15 +441,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 
@@ -573,11 +547,6 @@ public:
     void* pHead;
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {
@@ -672,11 +641,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -791,19 +755,6 @@ public:
 };
 
 class HandleManager;
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -829,7 +780,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;

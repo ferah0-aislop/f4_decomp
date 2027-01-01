@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400b0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -13,6 +14,14 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -198,26 +207,7 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* apQuest, const BGSRefAlias* apA
 
 // @f4 0x1400bf330
 namespace f4m_1400bf330 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -261,13 +251,6 @@ public:
     }
 };
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
@@ -296,30 +279,7 @@ class Actor;
 class TESQuest;
 class BGSRefAlias;
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 // src: PC_PDB_2019 (TESPackage::QualifyAsCurrentPackage)
@@ -338,15 +298,6 @@ struct BGSRefAliasInstanceData
     BSTArray<TESPackage*>* pInstancedPackagesA;
 };
 
-// src: PC_PDB_2019 (BSExtraData, 24 bytes)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    unsigned int uiType;
-};
 
 // src: PC_PDB_2019 (ExtraAliasInstanceArray, 56 bytes: pAliasArrayA at 0x18, AliasArrayLock at 0x30)
 class ExtraAliasInstanceArray : public BSExtraData
@@ -395,26 +346,7 @@ public:
     T& operator[](uint32_t auiIndex) { return ((T*)this->data)[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    uint32_t uiWriterThread;     // 00
-    uint32_t uiLock;             // 04
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock: holds a read lock for its scope)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (TESForm; only the editor-ID virtual, slot 58)
 class TESForm
@@ -617,15 +549,6 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -634,17 +557,8 @@ struct BSAutoLockWriteLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
-class TESQuest;
 class BGSRefAlias;
 
 struct BGSRefAliasInstanceData
@@ -656,14 +570,6 @@ struct BGSRefAliasInstanceData
     void* pInstancedPackages;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint8_t ucType;
-};
 
 class ExtraAliasInstanceArray : public BSExtraData
 {
@@ -699,20 +605,7 @@ void ExtraAliasInstanceArray::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1400bfe00
 namespace f4m_1400bfe00 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-};
 
 // src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes).
 class BSReadWriteLock {
@@ -825,11 +718,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

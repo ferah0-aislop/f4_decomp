@@ -38,10 +38,6 @@ public:
 };
 extern const NiPoint3 DAT_1438487e0;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 
 
 class TESForm {
@@ -102,7 +98,7 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
                   NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {
@@ -113,7 +109,7 @@ public:
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
               index) {
-        aHandle.handle = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }

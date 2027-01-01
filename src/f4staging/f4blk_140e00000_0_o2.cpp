@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e00030
 namespace f4m_140e00030 {
@@ -814,10 +815,7 @@ enum ATTACK_STATE_ENUM {
 };
 
 // src: PC_PDB_2019 0x1402f7b50
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
+
 
 // src: PC_PDB_2019 0x1402f7b50
 class BGSObjectInstance {

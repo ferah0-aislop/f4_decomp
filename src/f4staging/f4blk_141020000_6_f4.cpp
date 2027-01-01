@@ -7,21 +7,17 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "AITimer.h"
+#include "Actor.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410260c0
 namespace f4m_1410260c0 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -112,14 +108,7 @@ namespace f4m_141026550 {
 extern "C" unsigned DAT_1438cce04;           // hNull.iBits // src: PDB 1.10.155
 extern "C" unsigned __int64 DAT_1459d9dc8;    // CombatManager instance // src: PDB 1.10.155
 
-struct Actor;                                 // src: PDB 1.10.155
 
-// BSReadWriteLock  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);  // LockForRead
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);  // LockForWrite
@@ -127,19 +116,7 @@ extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);  // UnlockRead
 extern "C" void FUN_141b10c00(BSReadWriteLock* lock);  // UnlockWrite
 
 // BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>  // src: PDB 1.10.155
-struct BSAutoReadLock
-{
-    BSReadWriteLock* pLock;
-    BSAutoReadLock(BSReadWriteLock& lock) : pLock(&lock)
-    {
-        FUN_141b10930(pLock);
-    }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            FUN_141b10bf0(pLock);
-    }
-};
+
 
 // BSAutoLock<BSReadWriteLock,BSAutoLockWriteLockPolicy>  // src: PDB 1.10.155
 struct BSAutoWriteLock
@@ -156,12 +133,6 @@ struct BSAutoWriteLock
     }
 };
 
-// AITimer  // src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
 
 // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >  // src: PDB 1.10.155
 struct BSPointerHandle
@@ -214,12 +185,6 @@ struct CombatGroup
     bool AddMember(Actor* apActor);
 };
 
-// Actor  // src: PDB 1.10.155
-struct Actor
-{
-    char pad00[0x28];
-    uint32_t m_uiRefCount;                     // 0x28
-};
 
 extern "C" void FUN_1400229c0(BSPointerHandle* out, Actor* actor);  // CreateHandle
 extern "C" bool FUN_141025f90(CombatGroup* group, Actor* actor);    // IsTarget
@@ -314,13 +279,7 @@ bool FUN_1410267e0(LockedMap_1410267e0* self, void* key)
 namespace f4m_1410268e0 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 
 

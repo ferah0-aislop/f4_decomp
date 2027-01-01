@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412c0e20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,17 +19,7 @@ namespace f4m_1412c0e20 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESFurniture;
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class Actor;
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
-};
 class TESObjectREFR {
 public:
   char referenceData[0xe0];
@@ -117,8 +109,8 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
     if (apFurniture->IsFurniture() &&
         apFurniture->pObjectReference->IsWorkbench(apFurniture)) {
       BSPointerHandle<Actor> hactor = apFurniture->GetMarkerUser(0, true);
-      bool occupied = hactor.value != DAT_1438cce04 &&
-                      hactor.value != DAT_145aa4388->GetHandle().value;
+      bool occupied = hactor.iBits != DAT_1438cce04 &&
+                      hactor.iBits != DAT_145aa4388->GetHandle().iBits;
       int type = apFurniture->pObjectReference->benchType;
       switch (type) {
       case 2:

@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_141280000_b_o2_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x14128b2a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -36,49 +39,8 @@ public:
 };
 
 // Data the scene update carries down the node tree.  src: PC_PDB_2019 0x141ba3be0 takes it by reference
-class NiUpdateData
-{
-public:
-    NiUpdateData()
-    {
-        fTime = 0.0f;
-        unk08 = 0;
-        unk10 = 0;
-        unk18 = 0;
-    }
 
-    float fTime;                   // 0x00
-    float unk04;                   // 0x04
-    unsigned __int64 unk08;        // 0x08
-    unsigned __int64 unk10;        // 0x10
-    unsigned int unk18;            // 0x18
-};
 
-// A node of the scene graph that has a transform of its own.
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& a_data);   // src: PC_PDB_2019 0x141ba3be0
-
-    void* unk00;                   // 0x000
-    void* unk08;                   // 0x008
-    void* unk10;                   // 0x010
-    void* unk18;                   // 0x018
-    void* unk20;                   // 0x020
-    NiAVObject* pParent;           // 0x028
-    void* unk30;                   // 0x030
-    void* unk38;                   // 0x038
-    float unk40;                   // 0x040
-    float unk44;                   // 0x044
-    float unk48;                   // 0x048
-    float unk4C;                   // 0x04C
-    float unk50;                   // 0x050
-    float unk54;                   // 0x054
-    float unk58;                   // 0x058
-    float unk5C;                   // 0x05C
-    NiPoint3 m_kLocalTranslate;    // 0x060
-    float m_fLocalScale;           // 0x06C
-};
 
 // One item the inventory's 3D view has loaded.
 class LoadedInventoryModel
@@ -166,17 +128,17 @@ void Inventory3DManager::Pan(const NiPoint2& arDelta)
 
     // Move the item by the stick, scaled by its size; the height does not change.
     NiAVObject* p = model.pObject;
-    float fX = bound.radius * arDelta.x + p->m_kLocalTranslate.x;
-    float fZ = bound.radius * arDelta.y + p->m_kLocalTranslate.z;
-    NiPoint3 kPos(fX, p->m_kLocalTranslate.y, fZ);
+    float fX = bound.radius * arDelta.x + p->m_kLocal.m_Translate.x;
+    float fZ = bound.radius * arDelta.y + p->m_kLocal.m_Translate.z;
+    NiPoint3 kPos(fX, p->m_kLocal.m_Translate.y, fZ);
 
     // Keep the item inside the area it may occupy.
-    kPos.x = Max(kPos.x, model.unk18 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
-    kPos.x = Min(kPos.x, model.unk20 - (bound.center.x - model.pObject->m_kLocalTranslate.x));
+    kPos.x = Max(kPos.x, model.unk18 - (bound.center.x - model.pObject->m_kLocal.m_Translate.x));
+    kPos.x = Min(kPos.x, model.unk20 - (bound.center.x - model.pObject->m_kLocal.m_Translate.x));
     kPos.z = Max(kPos.z, model.unk1C);
     kPos.z = Min(kPos.z, model.unk24);
 
-    NiPoint3& kT = model.pObject->m_kLocalTranslate;
+    NiPoint3& kT = model.pObject->m_kLocal.m_Translate;
     kT.z = kPos.z;
     kT.x = kPos.x;
     kT.y = kPos.y;
@@ -191,49 +153,8 @@ namespace f4m_14128b3d0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 // Data the scene update carries down the node tree.  src: PC_PDB_2019 0x141ba3be0 takes it by reference
-class NiUpdateData
-{
-public:
-    NiUpdateData()
-    {
-        fTime = 0.0f;
-        unk08 = 0;
-        unk10 = 0;
-        unk18 = 0;
-    }
 
-    float fTime;                   // 0x00
-    float unk04;                   // 0x04
-    unsigned __int64 unk08;        // 0x08
-    unsigned __int64 unk10;        // 0x10
-    unsigned int unk18;            // 0x18
-};
 
-// A node of the scene graph that has a transform of its own.
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& a_data);   // src: PC_PDB_2019 0x141ba3be0
-
-    void* unk00;                   // 0x000
-    void* unk08;                   // 0x008
-    void* unk10;                   // 0x010
-    void* unk18;                   // 0x018
-    void* unk20;                   // 0x020
-    NiAVObject* pParent;           // 0x028
-    void* unk30;                   // 0x030
-    void* unk38;                   // 0x038
-    float unk40;                   // 0x040
-    float unk44;                   // 0x044
-    float unk48;                   // 0x048
-    float unk4C;                   // 0x04C
-    float unk50;                   // 0x050
-    float unk54;                   // 0x054
-    float unk58;                   // 0x058
-    float unk5C;                   // 0x05C
-    NiPoint3 m_kLocalTranslate;    // 0x060
-    float m_fLocalScale;           // 0x06C
-};
 
 // One item the inventory's 3D view has loaded.
 class LoadedInventoryModel
@@ -304,9 +225,9 @@ void Inventory3DManager::Zoom(float aDelta)
     NiAVObject* pObject = model.pObject;
 
     // Move the item up or down by the zoom amount, scaled like the item itself.
-    NiPoint3& kTranslate = pObject->m_kLocalTranslate;
+    NiPoint3& kTranslate = pObject->m_kLocal.m_Translate;
     NiPoint3 kPos = kTranslate;
-    kPos.y += aDelta * pObject->m_fLocalScale;
+    kPos.y += aDelta * pObject->m_kLocal.m_fScale;
     kTranslate = kPos;
 
     NiUpdateData update;

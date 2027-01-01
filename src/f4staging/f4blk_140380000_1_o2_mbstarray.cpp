@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BGSLoadGameBuffer.h"
+#include "BGSLocation.h"
 
 // @f4 0x140381ae0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -135,14 +136,13 @@ inline unsigned Hash(unsigned key) {
   BSCRC32::GenerateCRC(crc, key, 0);
   return crc;
 }
-class BGSLocation {
-public:
-  static void LoadGameStaticData(BGSLoadGameBuffer *apLoadGameBuffer) throw();
-};
 
+}
 // src: PC_PDB_2019 0x140381ae0
 void BGSLocation::LoadGameStaticData(
     BGSLoadGameBuffer *apLoadGameBuffer) throw() {
+    using namespace f4m_140381ae0;
+    using f4m_140381ae0::SpecialRefMetaData;
   ScopedMemoryContext tag(104);
   DAT_1459d6538.LockForWrite();
   unsigned metadataCount = apLoadGameBuffer->LoadVariableSizedValue();
@@ -188,5 +188,4 @@ void BGSLocation::LoadGameStaticData(
     } while (--remaining);
   }
 }
-}   // namespace f4m_140381ae0
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

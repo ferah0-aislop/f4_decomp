@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f013a0
 namespace f4m_140f013a0 {
@@ -201,29 +203,7 @@ uint64_t FUN_140f01a00(uint64_t arg1)
 
 // @f4 0x140f01c20
 namespace f4m_140f01c20 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class TableVisitor;
 

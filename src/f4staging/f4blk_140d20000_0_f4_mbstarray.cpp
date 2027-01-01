@@ -12,6 +12,9 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d20330
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -87,11 +90,6 @@ public:
     unsigned int uiRefCount;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template <class T>
 class BSTSmartPointer
@@ -116,17 +114,7 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

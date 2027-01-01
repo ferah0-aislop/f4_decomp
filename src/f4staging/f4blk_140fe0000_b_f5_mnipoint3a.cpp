@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140febdd0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -50,10 +51,6 @@ static inline __m128 Length(__m128 V) {
     return vResult;
 }
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSProjectile;
 

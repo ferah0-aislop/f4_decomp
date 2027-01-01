@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1405de630
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -349,12 +350,6 @@ public:
     class TESConditionItem* pHead;
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PDB 1.10.155 (base)
 class TESTopicInfo : public TESForm

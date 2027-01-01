@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f42fe0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -107,10 +108,6 @@ public:
   TESActionData(ACTIONPRIORITY priority, TESObjectREFR *actor, BGSAction *action,
                 TESObjectREFR *target, Data data)
       : BGSActionData(priority, actor, action, target, data) {}
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
 };
 class TESObjectWEAP : public TESForm {
 public:

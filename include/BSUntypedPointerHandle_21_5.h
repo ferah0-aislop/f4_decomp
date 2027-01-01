@@ -4,18 +4,30 @@
 #pragma once
 #include "f4_common.h"
 
-template<int V0, int V1> class BSUntypedPointerHandle;
-
 // bsmain/bspointerhandle.h:115  (size 0x4)
-template<> class BSUntypedPointerHandle<21,5>
+// The PDB has it for <21,5> only, as `BSUntypedPointerHandle<21,5>`; the parameters' names are ours. One template for every
+// argument, as nothing in it depends on them: private copies are templates, and `int` and `unsigned int` give the same names.
+template<int V0, int V1> class BSUntypedPointerHandle
 {
 public:
-#if defined(BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS)
+    // By copies: 230 have it, most with these names; what it says is how the parameters are used.
+    enum { INDEX_MASK = (1u << V0) - 1, AGE_MASK = ((1u << V1) - 1) << V0, IN_USE_BIT = 1u << (V0 + V1) };
+
+#if defined(BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS) || defined(BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS)
     // opt-in (8 Dec 2026, DovaSin): the engine's inline default constructor, which zeroes the handle (no kept copy: always
     // inlined; DovaSin's 0x14143a720 matches with it). Opt-in because a user constructor makes the type a non-aggregate.
     BSUntypedPointerHandle() : iBits(0) {}
+#elif defined(BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS)
+    // opt-in: the default constructor that sets nothing, beside the copy constructor. 149 copies.
+    BSUntypedPointerHandle() {}
+#endif
+#if defined(BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS) || defined(BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS) || defined(BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS)
+    // opt-in: the copy constructor that private copies have. With it a handle is passed and returned through an address.
+    // Alone it leaves no default constructor, as in 249 copies; BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS gives both, as in 558.
+    // A source defines one of the four macros.
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& kRhs) : iBits(kRhs.iBits) {}
 #endif
     // 10 Dec 2026 (RedWatchWanderer): the PDB's member comparison, the body of its kept copy 0x14000a410
-    bool operator==(const BSUntypedPointerHandle<21,5>& kRhs) const { return iBits == kRhs.iBits; }
+    bool operator==(const BSUntypedPointerHandle& kRhs) const { return iBits == kRhs.iBits; }
     unsigned int iBits;   // 0x0
 };

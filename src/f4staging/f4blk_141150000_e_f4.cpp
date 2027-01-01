@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -10,6 +11,9 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "MagicItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14115e800
 namespace f4m_14115e800 {
@@ -53,19 +57,7 @@ public:
     unsigned char pad18[8];
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRHS) : iBits(arRHS.iBits) {}
 
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class Actor;
 // The null handle.
@@ -325,13 +317,6 @@ struct CombatBehaviorThread
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -340,7 +325,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && !_InterlockedDecrement(&pData->iRefCount))
+        if (pData && !_InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)))
             delete pData;
     }
 
@@ -681,21 +666,7 @@ public:
 };
 
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
 
-    uint32_t iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
-};
 
 class HandleManager;
 

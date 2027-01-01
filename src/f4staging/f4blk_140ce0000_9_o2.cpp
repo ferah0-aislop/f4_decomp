@@ -7,6 +7,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <new>
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140ce9160
 namespace f4m_140ce9160 {
@@ -609,15 +610,7 @@ void BGSSaveLoadHistory::AddNoteVarArgs(const char* format, char* args)
 
 // @f4 0x140ce9e10
 namespace f4m_140ce9e10 {
-class BGSLoadGameBuffer;
-class BGSSaveLoadFile;
 class BGSSaveLoadHistory;
-class BGSLoadGameBuffer {
-public:
-    void Load(BGSSaveLoadFile *);
-    char * LoadStringA(char *);
-    void LoadDataEndian(void *, unsigned int, unsigned int);
-};
 class BGSSaveLoadHistory {
 public:
     void Load(BGSSaveLoadFile * apFile);

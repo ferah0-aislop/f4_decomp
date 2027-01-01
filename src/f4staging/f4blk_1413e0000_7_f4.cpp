@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "MagicItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413e73d0
 #pragma push_macro("VSLOT")
@@ -119,19 +121,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class Actor : public TESObjectREFR
 {
@@ -281,15 +271,7 @@ class Actor : public TESObjectREFR
 {
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 
@@ -379,19 +361,7 @@ namespace f4m_1413e77f0 {
 class TESObjectREFR;
 class SpellItem;
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H kHandle;
-};
 
 class TESObjectREFR
 {

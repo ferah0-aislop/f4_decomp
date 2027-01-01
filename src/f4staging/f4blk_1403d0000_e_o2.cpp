@@ -90,12 +90,6 @@ void FUN_1403de120(HashMap_1403de120* map, void** key, void** value)
 
 // @f4 0x1403de370
 namespace f4m_1403de370 {
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 

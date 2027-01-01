@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400e4240
 namespace f4m_1400e4240 {
@@ -69,11 +70,6 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {

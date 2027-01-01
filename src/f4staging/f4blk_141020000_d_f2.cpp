@@ -6,25 +6,13 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14102dac0
 namespace f4m_14102dac0 {
 class TESObjectREFR;
 class Actor;
-template <int Bits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-  BSUntypedPointerHandle(unsigned n) : handle(n) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public H {
-public:
-  BSPointerHandle(unsigned n) : H(n) {}
-  BSPointerHandle(const BSPointerHandle &other) : H(other.handle) {}
-  template <class U>
-  BSPointerHandle(const BSPointerHandle<U, H> &other) : H(other.id()) {}
-  unsigned id() const { return this->handle; }
-};
 typedef BSPointerHandle<TESObjectREFR> ObjectHandle;
 
 extern const NiPoint3 DAT_145c08da0;
@@ -121,7 +109,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.handle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

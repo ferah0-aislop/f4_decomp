@@ -9,6 +9,8 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14115f150
 namespace f4m_14115f150 {
@@ -183,22 +185,8 @@ MagicSystem::CastingType CombatBehaviorContextMagic::FUN_14115f210() const
 // @f4 0x14115f3c0
 namespace f4m_14115f3c0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 
@@ -246,7 +234,7 @@ class CombatTargetPtr
 public:
     explicit CombatTargetPtr(const CombatTargetPtrProxy& arProxy)
     {
-        if (arProxy.hActor.kHandle.uiBits)
+        if (arProxy.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.hActor, spActor);
             pActor = spActor;
@@ -336,8 +324,8 @@ bool CombatBehaviorContextMagic::CheckDetection() const
     CombatController* pController = DAT_146a8c8f0->pContext->pController;
     if (sptarget.pActor)
     {
-        const unsigned int uiTarget = pController->hTarget.kHandle.uiBits;
-        if (sptarget->GetHandle().kHandle.uiBits == uiTarget)
+        const unsigned int uiTarget = pController->hTarget.iBits;
+        if (sptarget->GetHandle().iBits == uiTarget)
             bDetected = pController->pCombatState->bTargetDetected;
     }
     return bDetected;
@@ -351,11 +339,6 @@ namespace f4m_14115f4b0 {
 class Actor;
 class HandleManager;
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
 typedef BSUntypedPointerHandle<21, 5> ActorHandle;
 
@@ -476,7 +459,7 @@ bool CombatBehaviorContextMagic::CheckAim(float afMaxAngle) const throw()
         m_spCaster->GetTarget(target, holder);
 
         NiPointer<Actor> sptarget;
-        if (target.m_handle.m_handle.m_handle)
+        if (target.m_handle.m_handle.iBits)
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(target.m_handle, sptarget);
 
         Actor* pTarget = sptarget.m_pObject;

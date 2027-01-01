@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_1400b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <float.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400b9110
 namespace f4m_1400b9110 {
@@ -25,22 +28,7 @@ namespace f4m_1400b91c0 {
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0; // current allocation context of this thread
 
-// src: PC_PDB_2019 (class name)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    // Handles are returned through a hidden pointer, as in the game's calls.
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle handle;
-};
 
 // src: PC_PDB_2019 (class name)
 class TESObjectREFR {
@@ -123,7 +111,7 @@ void ExtraUsedMarkers::SetMarkerUsed(unsigned int auiMarkerIndex, Actor& arActor
     bool bFound = false;
     for (uint32_t i = 0; !bFound && i < UsedMarkerArray.size; ++i) {
         MarkerUsedData& data = UsedMarkerArray[i];
-        if (auiMarkerIndex == data.uiMarkerIndex && arActor.GetHandle().handle.handle == data.hActor.handle.handle) {
+        if (auiMarkerIndex == data.uiMarkerIndex && arActor.GetHandle().iBits == data.hActor.iBits) {
             if (!abVal) {
                 UsedMarkerArray.RemoveFast(i);
             }
@@ -153,14 +141,7 @@ ExtraReservedMarkers::ExtraReservedMarkers() : BSExtraData(0x7e) {}
 // @f4 0x1400b9450
 namespace f4m_1400b9450 {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
 
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -169,7 +150,7 @@ public:
     BSPointerHandle(const Handle& aRhs) : Handle(aRhs) {}
     BSPointerHandle& operator=(const Handle& aRhs)
     {
-        this->uiHandle = aRhs.uiHandle;
+        this->iBits = aRhs.iBits;
         return *this;
     }
 };

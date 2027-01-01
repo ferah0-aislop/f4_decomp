@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1400c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -302,15 +303,6 @@ namespace f4m_1400c9800 {
 
 class TESObjectREFR;
 
-// The engine's pointer handle.  src: PC_PDB_2019
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    unsigned int m_handle;
-};
 
 
 // The activate data attached to a reference.  src: PC_PDB_2019
@@ -343,7 +335,7 @@ REF_ACTIVATE_DATA* GetActivateDataFromList_1400c9800(TESObjectREFR* apRef, BSSim
     while (node && (node->m_pkNext || node->m_item))
     {
         REF_ACTIVATE_DATA* item = node->m_item;
-        if (item->hActivateRef.m_handle == href.m_handle)
+        if (item->hActivateRef.iBits == href.iBits)
             return item;
         node = node->m_pkNext;
     }

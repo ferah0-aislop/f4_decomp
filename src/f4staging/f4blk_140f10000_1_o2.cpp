@@ -346,12 +346,6 @@ namespace f4m_140f118b0 {
 
 class HandleManager;
 
-// The raw bits of a pointer handle.  src: PDB 1.10.155 (BSUntypedPointerHandle<0x15, 5>)
-template <uint32_t HandleBits, uint32_t HandleCount>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 
 // A counted pointer.  src: PDB 1.10.155

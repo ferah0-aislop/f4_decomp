@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
+#include "NiRTTI.h"
 
 // @f4 0x141bddd10
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -14,11 +15,6 @@ namespace f4m_141bddd10 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-class NiRTTI {
-public:
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 class NiObject : public NiRefObject {
 public:
     virtual const NiRTTI *GetRTTI() const;

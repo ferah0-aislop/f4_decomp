@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "NiObject.h"
 
 // @f4 0x141bae120
 namespace f4m_141bae120 {
@@ -462,8 +463,6 @@ namespace f4m_141bae6b0 {
 class NiBound;
 class NiColorA;
 class NiGeometryData;
-class NiObject;
-class NiStream;
 class NiBound {
 public:
     void SaveBinary(NiStream &);
@@ -475,10 +474,6 @@ public:
 class NiGeometryData {
 public:
     virtual void SaveBinary(NiStream & kStream);
-};
-class NiObject {
-public:
-    virtual void SaveBinary(NiStream &);
 };
 
 // src: PC_PDB_2019 0x141bae6b0

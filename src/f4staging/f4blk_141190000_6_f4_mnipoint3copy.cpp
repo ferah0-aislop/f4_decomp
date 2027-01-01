@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141190000_6_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -8,6 +9,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141196db0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,8 +30,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 class TESRace;
 class Actor;
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle;
-template <class T, class Handle> class BSPointerHandle;
 
 class Actor : public TESObjectREFR
 {
@@ -65,29 +66,7 @@ public:
 	T* m_pObject;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-	enum
-	{
-		INDEX_MASK = (1u << IndexBits) - 1,
-		AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-		IN_USE_BIT = 1u << (IndexBits + AgeBits)
-	};
 
-	BSUntypedPointerHandle() : iHandle(0) {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
-
-	unsigned int iHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle;
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -105,7 +84,7 @@ public:
 	static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
 	{
 		typedef BSUntypedPointerHandle<21, 5> Handle;
-		unsigned int iHandle = ahHandle.iHandle;
+		unsigned int iHandle = ahHandle.iBits;
 		if (iHandle)
 		{
 			unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -145,7 +124,7 @@ class CombatHandlePtr
 public:
 	CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
 	{
-		if (arProxy.hHandle.iHandle)
+		if (arProxy.hHandle.iBits)
 		{
 			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
 			pPointer = spPointer;
@@ -292,7 +271,7 @@ public:
 class CombatSearchLockData : public PathingLockData
 {
 public:
-	CombatSearchLockData(BSPointerHandle<Actor> ahActor) : PathingLockData(&ahActor.iHandle, true) {}
+	CombatSearchLockData(BSPointerHandle<Actor> ahActor) : PathingLockData(&ahActor.iBits, true) {}
 };
 
 class BSPathingRequest

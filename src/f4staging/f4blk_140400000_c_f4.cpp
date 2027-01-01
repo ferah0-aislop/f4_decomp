@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14040c270
 namespace f4m_14040c270 {
@@ -67,17 +69,7 @@ public:
     ExtraDataList* extraList;  // 100
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class Actor : public TESObjectREFR
 {
@@ -145,7 +137,7 @@ bool TESObjectREFR::BuildPathToTarget(TESObjectREFR* apTarget, TeleportPath* apP
     Actor* pActor = formType == 0x41 ? static_cast<Actor*>(this) : 0;
     BSPathingLocation kStart(pActor ? DAT_1458cd038->MakePathingLocation(pActor) : DAT_1458cd038->MakePathingLocation(this));
     BSPathingLocation kEnd(DAT_1458cd038->MakePathingLocation(apTarget));
-    uint32_t uiActorHandle = (pActor ? pActor->GetActorHandle() : DAT_1438cce04).uiHandle;
+    uint32_t uiActorHandle = (pActor ? pActor->GetActorHandle() : DAT_1438cce04).iBits;
     PathingLockData kLockData(&uiActorHandle, true);
     apPath->Clear();
     bool bResult;

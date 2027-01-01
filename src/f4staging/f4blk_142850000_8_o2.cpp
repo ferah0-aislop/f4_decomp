@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "BSGeometry.h"
 
 // @f4 0x142858050
 namespace f4m_142858050 {
@@ -552,7 +553,6 @@ namespace f4m_142858650 {
 // BSVisit::TraverseScenegraphGeometries<<lambda_f68f0bc275c1b350f78baf816925f043> >
 // src: PC_PDB_2019 0x142858650
 class NiNode;
-class BSGeometry;
 class BSTriShape;
 
 class NiAVObject
@@ -566,14 +566,6 @@ public:
     virtual BSTriShape* IsTriShape();  // slot 10
 };
 
-class BSGeometry : public NiAVObject
-{
-public:
-    char pad008[0xbc - 0x8];
-    float fAlpha;              // +0xbc
-    char pad0c0[0x108 - 0xc0];
-    unsigned __int64 uiFlags;  // +0x108
-};
 
 template <class T> class NiTObjectArray
 {
@@ -628,8 +620,8 @@ struct Lambda_142858650
 {
     BSVisit::BSVisitControl operator()(BSGeometry* apGeometry) const
     {
-        apGeometry->uiFlags |= 0x800;
-        apGeometry->fAlpha = 1.0f;
+        apGeometry->m_uFlags |= 0x800;
+        apGeometry->m_kWorldBound.m_fRadius = 1.0f;
         return BSVisit::kContinue;
     }
 };

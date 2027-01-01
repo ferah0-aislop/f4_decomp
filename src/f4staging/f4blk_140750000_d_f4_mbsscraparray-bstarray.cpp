@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14075d6b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -110,26 +112,7 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 extern BSReadWriteLock DAT_145a05fd0;
 

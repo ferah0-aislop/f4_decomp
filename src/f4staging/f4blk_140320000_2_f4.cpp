@@ -8,16 +8,13 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140322320
 namespace f4m_140322320 {
 class NiNode;
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 extern const NiRTTI DAT_145c0a148;
 class NiTimeController;
 class NiExtraDataContainer;
@@ -26,21 +23,7 @@ class NiCollisionObject;
 
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtraData;
-};
 
 struct NiMatrix3 { float m_pEntry[3][4]; };  // three four-float rows
 struct NiTransform

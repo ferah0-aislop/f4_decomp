@@ -375,20 +375,6 @@ class TESModel;
 class TESObjectCELL;
 class TESObjectREFR;
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() { this->value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-  bool operator==(const BSPointerHandle &h) const {
-    return this->value == h.value;
-  }
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 

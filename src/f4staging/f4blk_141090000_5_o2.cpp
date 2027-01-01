@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1410952d0
 namespace f4m_1410952d0 {
@@ -69,17 +70,12 @@ void FUN_141095320(ClearedListOwner* owner)
 namespace f4m_141095a70 {
 class Actor;
 
-template <uint32_t Bits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle(const BSPointerHandle& rhs) {
-        this->handle = rhs.handle;
+        this->iBits = rhs.iBits;
     }
 };
 

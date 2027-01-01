@@ -8,6 +8,8 @@
 #include "BSHandleRefObject.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,19 +19,8 @@ namespace f4m_1401f5900 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 
 class HandleManager;

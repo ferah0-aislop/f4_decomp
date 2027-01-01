@@ -259,10 +259,6 @@ struct BSTHashMap {
 };
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;

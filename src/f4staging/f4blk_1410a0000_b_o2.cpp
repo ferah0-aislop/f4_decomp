@@ -6,6 +6,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410ab000
 namespace f4m_1410ab000 {
@@ -176,29 +178,7 @@ void FUN_1410ab1e0(CombatThreatTable* table, void* aFunctor) {
 
 // @f4 0x1410ab280
 namespace f4m_1410ab280 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class TableVisitor;
 
@@ -236,29 +216,7 @@ void LockedEntryTable::FUN_1410ab280(TableVisitor& visitor)
 
 // @f4 0x1410ab2d0
 namespace f4m_1410ab2d0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class TableVisitor;
 
@@ -296,29 +254,7 @@ void LockedEntryTable::FUN_1410ab2d0(TableVisitor& visitor)
 
 // @f4 0x1410ab320
 namespace f4m_1410ab320 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class TableVisitor;
 

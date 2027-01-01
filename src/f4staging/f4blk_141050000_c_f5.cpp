@@ -8,18 +8,12 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14105c670
 namespace f4m_14105c670 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -81,7 +75,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(CombatHandlePtr<T> aPtr)
     {
-        if (aPtr.hObject.m_handle.m_handle) {
+        if (aPtr.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aPtr.hObject, spObject);
             pObject = spObject;
         } else {
@@ -266,7 +260,7 @@ struct lambda_046db60ea36cc45748cbc251cb19c566
                 && FUN_14105a0a0(&arFunctor, spattacker.GetPointer(), apActor))
                 hresult = apActor->GetActorHandle();
         }
-        return hresult.m_handle.m_handle == 0 ? BSContainer::kContinue : BSContainer::kStop;
+        return hresult.m_handle.iBits == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 

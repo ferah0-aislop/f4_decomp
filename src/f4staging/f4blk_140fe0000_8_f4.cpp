@@ -9,18 +9,14 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fe85b0
 namespace f4m_140fe85b0 {
 class TESForm;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;  // +08
-};
 
 class TESObjectWEAP
 {
@@ -126,7 +122,7 @@ public:
     {
         TBO_InstanceData* data = spInstanceData;
         if (data) {
-            if (_InterlockedDecrement(&data->uiRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
                 delete data;
         }
     }
@@ -253,13 +249,6 @@ void VATSUtils::StopCommandAction(const VATSCommand& arCommand, Actor& arActor)
 namespace f4m_140fe8750 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -800,19 +789,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle<T, Handle>)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer, with its NiPointer out-param seen as the raw
 // pointer it holds (a reference the caller then owns).

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f60000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6f0d0
 namespace f4m_140f6f0d0 {
@@ -414,13 +416,6 @@ public:
     const char* pString;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // A reference-counted pointer: the object is deleted when its count drops to zero.
 template <class T>
@@ -434,7 +429,7 @@ public:
 
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 
@@ -875,14 +870,6 @@ char FUN_140f6fba0(void* aThis, Actor* arActor, const void* arFormal) // Knockdo
 namespace f4m_140f6fd00 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-template <uint32_t Bits, uint32_t Age>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) throw() : handle(o.handle) {}
-    uint32_t handle;
-};
 
 
 class BSFixedString;

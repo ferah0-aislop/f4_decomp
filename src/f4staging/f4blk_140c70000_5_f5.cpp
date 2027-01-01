@@ -11,25 +11,15 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c75f20
 namespace f4m_140c75f20 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 
@@ -63,7 +53,6 @@ public:
 };
 
 
-class NiAVObject;
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
@@ -85,11 +74,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -145,24 +129,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
 };
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
-class NiAVObject : public NiRefObject
-{
-public:
-    void Update(NiUpdateData& arData);
-
-    unsigned char ucUnknown10[0x5c];   // meaning unknown
-    float fScale;                      // 0x6c  src: reasoned (local scale)
-};
 
 namespace BSUtilities
 {
@@ -311,7 +278,7 @@ bool ModelReferenceEffect::CheckArtReady()
                 {
                     float fScale = pController->GetScale();
                     if (fScale != 1.0f)
-                        spArtObject3D->fScale = fabsf(fScale);
+                        spArtObject3D->m_kLocal.m_fScale = fabsf(fScale);
                 }
                 if (!CreateBackgroundSimpleManager(*spArtObject3D, IO_TASK_PRIORITY_CRITICAL))
                 {

@@ -320,13 +320,6 @@ namespace BSVisit
     };
 }
 
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiAVObject;
 class NiNode;

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -62,12 +63,6 @@ public:
 extern __declspec(thread) bool DAT_146a8c830;  // Script::m_bSystemOutput
 
 
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle

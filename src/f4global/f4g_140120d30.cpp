@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 namespace BSContainer {
 enum ForEachResult {
@@ -8,26 +10,7 @@ enum ForEachResult {
 };
 }
 
-template <unsigned int Bits, unsigned int Flags>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
 
-    bool operator==(BSUntypedPointerHandle aOther) const {
-        return uiHandle == aOther.uiHandle;
-    }
-};
-
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) { this->uiHandle = arOther.uiHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& arOther) {
-        this->uiHandle = arOther.uiHandle;
-        return *this;
-    }
-};
 
 class ExtraDataList {
 public:
@@ -135,7 +118,7 @@ struct DuplicateReferenceVisitor {
              eResult == BSContainer::kContinue && pStack;
              pStack = pStack->spNextStack.get()) {
             hOriginalReference = pStack->spExtra->GetOriginalReference();
-            eResult = hOriginalReference.uiHandle == DAT_1438cce04 ? BSContainer::kContinue : BSContainer::kStop;
+            eResult = hOriginalReference.iBits == DAT_1438cce04 ? BSContainer::kContinue : BSContainer::kStop;
         }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginal(hOriginalReference);
         return hOriginal == pReference->GetHandle();

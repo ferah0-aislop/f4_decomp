@@ -166,10 +166,6 @@ extern __m128 DAT_145adb0a0, DAT_142c49380;
 class TESObjectREFR;
 class Actor;
 extern unsigned DAT_1438cce04;
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -212,9 +208,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

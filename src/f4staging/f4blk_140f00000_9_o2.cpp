@@ -111,12 +111,6 @@ public:
 
 // ---- handles and smart pointers -----------------------------------------------------------------------
 
-// A handle to an object of type T: an index into the handle manager's table.  src: PDB 1.10.155
-template <uint32_t SIZE, uint32_t FREE_LIST_SIZE>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;   // 0x00
-};
 
 
 // A counted pointer to an object.  src: PDB 1.10.155

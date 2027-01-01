@@ -7,6 +7,9 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140d97020
 namespace f4m_140d97020 {
@@ -336,9 +339,6 @@ namespace f4m_140d979b0 {
 // src: PC_PDB_2019 0x140d979b0
 // Actor::GetFireNode(BGSEquipIndex) const
 
-class NiAVObject {};
-class NiNode : public NiAVObject {};
-class TBO_InstanceData {};
 class BipedAnim {};
 struct BSTSmartPointerIntrusiveRefCount {};
 

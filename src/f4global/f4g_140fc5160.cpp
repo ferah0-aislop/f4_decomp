@@ -2,6 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -18,6 +19,7 @@
 #include "Actor.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "NiUpdateData.h"
 
 class NiNode;
 class NiTimeController;
@@ -103,17 +105,6 @@ public:
     float m_fScale;
 };
 
-// src: PC_PDB_2019 class NiUpdateData (size 0x20)
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObject : public NiRefObject
 {

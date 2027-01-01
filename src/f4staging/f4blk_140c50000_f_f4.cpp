@@ -11,6 +11,10 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x140c5f210
 namespace f4m_140c5f210 {
@@ -128,28 +132,14 @@ ActiveEffect* GuideEffect::Instantiate(Actor* apCaster, MagicItem* apSpell, Effe
 
 // @f4 0x140c5f3f0
 namespace f4m_140c5f3f0 {
-class Actor;
 class EffectItem;
 class HandleManager;
 class MagicItem;
 class MagicTarget;
-class TESBoundObject;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
@@ -189,20 +179,9 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not used here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer: its BGSSaveGameBuffer base is at 0; its own members are not used here)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
+
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)
@@ -299,22 +278,8 @@ void GuideEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 // @f4 0x140c5f5b0
 namespace f4m_140c5f5b0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
 
-    Handle kHandle;
-};
 
 
 // src: Gamebryo (NiPointer)

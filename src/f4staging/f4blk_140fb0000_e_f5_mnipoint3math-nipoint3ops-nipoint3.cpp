@@ -14,6 +14,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fbe300
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -78,12 +79,6 @@ public:
     unsigned int uiRefCount;   // 0x8 in TBO_InstanceData
 };
 
-// src: PDB 1.10.155
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155
 template <class T>

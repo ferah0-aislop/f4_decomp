@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "TESForm.h"
+#include "NiNode.h"
 
 // @f4 0x140bf3410
 namespace f4m_140bf3410 {
@@ -64,72 +65,7 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class TESBoundObject;
-class TESObjectREFR;
 
-class NiAVObject;
-class NiNode {
-public:
-  virtual void Unk_00();
-  virtual void Unk_01();
-  virtual void Unk_02();
-  virtual void Unk_03();
-  virtual void Unk_04();
-  virtual void Unk_05();
-  virtual void Unk_06();
-  virtual void Unk_07();
-  virtual void Unk_08();
-  virtual void Unk_09();
-  virtual void Unk_0a();
-  virtual void Unk_0b();
-  virtual void Unk_0c();
-  virtual void Unk_0d();
-  virtual void Unk_0e();
-  virtual void Unk_0f();
-  virtual void Unk_10();
-  virtual void Unk_11();
-  virtual void Unk_12();
-  virtual void Unk_13();
-  virtual void Unk_14();
-  virtual void Unk_15();
-  virtual void Unk_16();
-  virtual void Unk_17();
-  virtual void Unk_18();
-  virtual void Unk_19();
-  virtual void Unk_1a();
-  virtual void Unk_1b();
-  virtual void Unk_1c();
-  virtual void Unk_1d();
-  virtual void Unk_1e();
-  virtual void Unk_1f();
-  virtual void Unk_20();
-  virtual void Unk_21();
-  virtual void Unk_22();
-  virtual void Unk_23();
-  virtual void Unk_24();
-  virtual void Unk_25();
-  virtual void Unk_26();
-  virtual void Unk_27();
-  virtual void Unk_28();
-  virtual void Unk_29();
-  virtual void Unk_2a();
-  virtual void Unk_2b();
-  virtual void Unk_2c();
-  virtual void Unk_2d();
-  virtual void Unk_2e();
-  virtual void Unk_2f();
-  virtual void Unk_30();
-  virtual void Unk_31();
-  virtual void Unk_32();
-  virtual void Unk_33();
-  virtual void Unk_34();
-  virtual void Unk_35();
-  virtual void Unk_36();
-  virtual void Unk_37();
-  virtual void Unk_38();
-  virtual void Unk_39();
-  virtual void AttachChild(NiAVObject *child, bool firstAvail);
-};
 extern void FUN_141b98df0(NiNode *self);
 
 struct WorkshopMenuGeometry {

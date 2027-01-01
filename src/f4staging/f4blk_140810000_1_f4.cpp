@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -9,6 +10,8 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140811490
 namespace f4m_140811490 {
@@ -240,23 +243,9 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class BGSSynchronizedAnimationInstance;
 
@@ -343,29 +332,11 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
-	bool operator!=(const BSUntypedPointerHandle& arOther) const { return iHandle != arOther.iHandle; }
-
-	uint32_t iHandle;
-};
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;   // the invalid handle
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle() : H(DAT_1438cce04) {}
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class BGSSynchronizedAnimationInstance;
 
@@ -495,23 +466,9 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class TESObjectREFR
 {
@@ -600,25 +557,9 @@ struct BSAutoLockReadLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	bool operator==(const BSUntypedPointerHandle& arOther) const { return iHandle == arOther.iHandle; }
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class TESObjectREFR
 {
@@ -725,23 +666,9 @@ struct BSAutoLockWriteLockPolicy
 	static void Unlock(T& arLock) { arLock.UnlockWrite(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 class BGSSynchronizedAnimationInstance
 {

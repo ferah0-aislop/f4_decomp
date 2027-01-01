@@ -9,6 +9,8 @@
 #include <cstdint>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1411150b0
 namespace f4m_1411150b0 {
@@ -747,13 +749,7 @@ void FUN_141115a10(void* unused, LookupSource* source, void* arg)
 
 // @f4 0x141115a30
 namespace f4m_141115a30 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;
@@ -846,13 +842,7 @@ extern "C" void FUN_141115a70(uint8_t* param_rcx, uint8_t* param_rdx, void* para
 
 // @f4 0x141115ac0
 namespace f4m_141115ac0 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

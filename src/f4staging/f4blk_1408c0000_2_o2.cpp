@@ -9,6 +9,9 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
 
 // @f4 0x1408c2090
 namespace f4m_1408c2090 {
@@ -103,19 +106,7 @@ public:
     T* m_pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle Untyped;
-};
 
 class HandleManager;
 
@@ -392,15 +383,8 @@ uint32_t FUN_1408c2370(CollisionPairQuery* query, CollisionShapeHeader* shape)
 
 // @f4 0x1408c23e0
 namespace f4m_1408c23e0 {
-class BGSSaveGameBuffer;
 class CombatPosition;
-class TESForm;
 uint64_t FUN_1408c23e0(uint64_t *a1,uint32_t *a2,uint8_t *a3);
-class BGSSaveGameBuffer {
-public:
-    void SaveFormID(TESForm const *, unsigned int);
-    void SaveDataEndian(void const *, unsigned int, unsigned int, unsigned int);
-};
 class CombatPosition {
 public:
     void SaveGame(BGSSaveGameBuffer *) const;

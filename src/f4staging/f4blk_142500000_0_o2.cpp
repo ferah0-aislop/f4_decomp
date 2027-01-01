@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142500020
 namespace f4m_142500020 {
@@ -155,27 +157,10 @@ void FUN_142500020(Object2* apArg1, Object* apArg2)
 namespace f4m_142500190 {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 9 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 0.
@@ -191,27 +176,10 @@ bool FUN_142500190(MovementPathManagerArbiter* object)
 namespace f4m_1425001e0 {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 10 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 3.
@@ -308,27 +276,10 @@ bool FUN_142500290(MovementPathManagerArbiter* self)
 namespace f4m_1425002e0 {
 class MovementPathManagerArbiter;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 13 of MovementPathManagerArbiter's vtable); the function's name is not known. Under the read lock
 // at +0x48, answers whether there is a current request (+0x30) and the path state (+0x28) is 1.

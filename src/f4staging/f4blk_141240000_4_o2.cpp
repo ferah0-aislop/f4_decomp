@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1412441e0
 namespace f4m_1412441e0 {
@@ -245,11 +246,6 @@ public:
     NiPoint3 geometryOffset;
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class TESObjectWEAP {
 public:
@@ -268,7 +264,7 @@ class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT() {
         typename T::InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

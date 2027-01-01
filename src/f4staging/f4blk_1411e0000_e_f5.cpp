@@ -23,11 +23,6 @@ class CombatPathBuilder;
 class CombatPathingSearchArea;
 class IMovementParameters;
 
-template <unsigned int UI_INDEX_BITS, unsigned int UI_GEN_BITS>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {};

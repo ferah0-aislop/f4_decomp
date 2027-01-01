@@ -741,11 +741,6 @@ namespace f4m_1407789b0 {
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 extern BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
@@ -753,8 +748,8 @@ template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
 public:
     BSPointerHandle() {}
-    void Reset() { this->iHandle = DAT_1438cce04.iHandle; }
-    bool operator==(const BSUntypedPointerHandle<21, 5>& arOther) const { return this->iHandle == arOther.iHandle; }
+    void Reset() { this->iBits = DAT_1438cce04.iBits; }
+    bool operator==(const BSUntypedPointerHandle<21, 5>& arOther) const { return this->iBits == arOther.iBits; }
 };
 
 class HandleManager;

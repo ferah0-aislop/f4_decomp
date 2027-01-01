@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 class BSTArrayIteratorBase
 {
@@ -119,19 +120,6 @@ public:
     BSScrapArray() {}
 };
 
-// A scoped read lock: locks on construction, unlocks on destruction.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 class ExtraDataList

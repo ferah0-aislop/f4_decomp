@@ -4,21 +4,13 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x140e91510
 namespace f4m_140e91510 {
 class NiRTTI;
 class NiCamera;
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObject
 {

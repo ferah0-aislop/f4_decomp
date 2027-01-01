@@ -5,6 +5,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141d91140
 namespace f4m_141d91140 {
@@ -239,35 +242,13 @@ namespace f4m_141d91fe0 {
 // BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::ScaleDynamicMassFunctor>: visits an object and,
 // for a node, every child depth-first until the functor stops; this functor scales the mass of each dynamic body.
 
-class NiNode;
-class NiAVObject;
 
-// src: modding community (NiObject virtuals: GetRTTI, then IsNode const / non-const)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const void* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
-class NiAVObject : public NiObject
-{
-};
 
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, reduced)
 
 
-// src: modding community (NiNode: the children array at +0x120)
-class NiNode : public NiAVObject
-{
-public:
-    char unk008[0x120 - 0x8];
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 120
-};
 
 // src: PC_PDB_2019 (bhkNPCollisionObject)
 class bhkNPCollisionObject

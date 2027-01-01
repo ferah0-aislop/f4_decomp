@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "TESObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140b0b070
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -14,11 +15,6 @@
 namespace f4m_140b0b070 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class NiAVObject;
 class TESWaterForm;
 template <class T> class NiPointer;
@@ -35,7 +31,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *old = instanceData;
-    if (old && !_InterlockedDecrement(&old->refCount))
+    if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)))
       delete old;
   }
   const TBO_InstanceData *GetInstanceData() const {

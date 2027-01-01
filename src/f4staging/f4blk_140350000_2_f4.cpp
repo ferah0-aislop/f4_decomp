@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140352780
 namespace f4m_140352780 {
@@ -84,11 +85,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

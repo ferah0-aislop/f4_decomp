@@ -6,6 +6,8 @@
 #include <math.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d8bdc0
 namespace f4m_140d8bdc0 {
@@ -60,10 +62,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -86,16 +84,11 @@ public:
 class PlayerCharacter : public Actor {};
 extern PlayerCharacter* DAT_145aa4388;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
     static void Release(T* object) {
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     }
 };

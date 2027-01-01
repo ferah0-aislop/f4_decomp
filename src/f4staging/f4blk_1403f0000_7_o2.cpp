@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1403f7040
 namespace f4m_1403f7040 {
@@ -175,11 +176,6 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BaseExtraList
 {

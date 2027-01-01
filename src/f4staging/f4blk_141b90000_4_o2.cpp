@@ -7,6 +7,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
 
 // @f4 0x141b94010
 namespace f4m_141b94010 {
@@ -827,13 +829,7 @@ namespace f4m_141b94a90 {
 
 
 // Private stand-ins until include/ has the types.
-// src: CommonLibF4 NiRTTI.h
-class NiRTTI
-{
-public:
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
+
 class NiNode;
 class NiSwitchNode;
 class BSFadeNode;
@@ -906,8 +902,8 @@ bool NiObject::FUN_141b94a90(NiObject* object)
 {
     if (!object)
         return false;
-    const char* otherName = object->GetRTTI()->name;
-    if (strcmp(GetRTTI()->name, otherName) != 0)
+    const char* otherName = object->GetRTTI()->m_pcName;
+    if (strcmp(GetRTTI()->m_pcName, otherName) != 0)
         return false;
     return true;
 }
@@ -1101,17 +1097,8 @@ void NiObject::ProcessClone(NiCloningProcess& kCloning)
 namespace f4m_141b94d80 {
 extern const unsigned char DAT_142e14428[];
 
-struct NiObject;
 
 
-struct NiObject
-{
-    virtual void Unused0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-
-    void CreateDeepCopy(NiPointer<NiObject>& aspObject); // src: PC_PDB_2019 0x141b94d80
-};
 
 struct DeepCopyStream_141b94d80
 {
@@ -1128,8 +1115,10 @@ void FUN_141bb9730(DeepCopyStream_141b94d80* stream, void* buffer, unsigned __in
 void FUN_141bb91c0(DeepCopyStream_141b94d80* stream);
 void FUN_141b3d920(void* ptr);
 
+}
 void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 {
+    using namespace f4m_141b94d80;
     DeepCopyStream_141b94d80 stream;
     FUN_141bb8f90(&stream);
     stream.vtable = DAT_142e14428;
@@ -1142,7 +1131,7 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 
     NiObject* copy = *stream.topObject;
     if (copy)
-        _InterlockedIncrement(&copy->m_uiRefCount);
+        _InterlockedIncrement(reinterpret_cast<long*>(&copy->m_uiRefCount));
 
     FUN_141b3d920(buffer);
 
@@ -1150,11 +1139,11 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
     if (previous != copy)
     {
         if (copy)
-            _InterlockedIncrement(&copy->m_uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&copy->m_uiRefCount));
         aspObject.m_pObject = copy;
         if (previous)
         {
-            uint32_t newRefCount = _InterlockedDecrement(&previous->m_uiRefCount);
+            uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->m_uiRefCount));
             if (newRefCount == 0)
                 previous->DeleteThis();
         }
@@ -1162,14 +1151,13 @@ void NiObject::CreateDeepCopy(NiPointer<NiObject>& aspObject)
 
     if (copy)
     {
-        uint32_t newRefCount = _InterlockedDecrement(&copy->m_uiRefCount);
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&copy->m_uiRefCount));
         if (newRefCount == 0)
             copy->DeleteThis();
     }
 
     FUN_141bb91c0(&stream);
 }
-}   // namespace f4m_141b94d80
 
 // @f4 0x141b94e70
 namespace f4m_141b94e70 {

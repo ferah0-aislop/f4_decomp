@@ -482,16 +482,7 @@ void ExtraDataList::FUN_140094cc0(NiRefObject* object)
 
 // @f4 0x140094dc0
 namespace f4m_140094dc0 {
-// src: PDB 1.10.155 (base)
-// src: PDB 1.10.155 (base)
-class NiObjectNET : public NiObject
-{
-};
 
-// src: PDB 1.10.155 (base)
-class NiAVObject : public NiObjectNET
-{
-};
 
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion, Acquire, Release and their parameters)

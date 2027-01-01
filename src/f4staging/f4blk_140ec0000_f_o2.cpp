@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ecf290
 namespace f4m_140ecf290 {
@@ -250,12 +251,6 @@ namespace f4m_140ecf600 {
 class TESBoundObject;
 class TESObjectREFR;
 
-template <int iFreeListBits, int iRefCountBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle

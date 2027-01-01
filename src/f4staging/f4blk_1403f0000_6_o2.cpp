@@ -7,11 +7,11 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x1403f62f0
 namespace f4m_1403f62f0 {
 class NiNode;
-struct NiRTTI { const char* name; const NiRTTI* base; };
 extern NiRTTI DAT_145fff100;
 class NiAVObject;
 struct SceneMethods {
@@ -43,7 +43,7 @@ bool TESObjectREFR::AddMasterParticleAddonNodes(NiNode* apNode,bool abUsePosAdju
 {
     bool added=false;
     if (apNode) {
-        for (const NiRTTI* type=apNode->methods->GetRTTI(apNode);type;type=type->base) {
+        for (const NiRTTI* type=apNode->methods->GetRTTI(apNode);type;type=type->m_pkBaseRTTI) {
             if (type!=&DAT_145fff100) continue;
             BSValueNode* node=static_cast<BSValueNode*>(apNode);
             BGSAddonNode* addon=DAT_1458cf080->GetAddonNode(node->value);
@@ -196,11 +196,6 @@ bool FUN_1403f6440(Node_1403f6440* node)
 
 // @f4 0x1403f6520
 namespace f4m_1403f6520 {
-struct NiRTTI
-{
-    const char* pName;
-    const NiRTTI* pBaseRTTI;
-};
 
 extern NiRTTI DAT_145fff100;
 
@@ -278,7 +273,7 @@ static inline bool IsKindOf(const NiRTTI* apRTTI, const NiRTTI* apTarget)
         {
             return true;
         }
-        apRTTI = apRTTI->pBaseRTTI;
+        apRTTI = apRTTI->m_pkBaseRTTI;
     }
     return false;
 }
@@ -613,10 +608,6 @@ void FUN_1403f6940(void* a, bool flag)
 
 // @f4 0x1403f6960
 namespace f4m_1403f6960 {
-struct NiRTTI {
-  const char *pcName;
-  const NiRTTI *pkBaseRTTI;
-};
 
 class NiNode;
 class NiAVObject {
@@ -627,7 +618,7 @@ public:
   virtual void *IsFadeNode();
   virtual NiNode *IsNode();
   bool IsKindOf(const NiRTTI *pkRTTI) const {
-    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->pkBaseRTTI)
+    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->m_pkBaseRTTI)
       if (pkType == pkRTTI)
         return true;
     return false;

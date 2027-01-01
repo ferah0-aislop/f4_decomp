@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BSFixedString.h"
 #include "BSTSingletonImplicit.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140efce90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -23,11 +24,6 @@ class TESAmmo : public TESBoundObject {
 public:
   char formData[0x168 - sizeof(TESBoundObject)];
   unsigned uiHealth;
-};
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
 };
 class TESObjectWEAP : public TESBoundObject {
 public:

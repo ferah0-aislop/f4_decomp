@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
@@ -922,13 +923,6 @@ extern MenuTopicManager *DAT_1458ceb30;
 extern PlayerCharacter *DAT_145aa4388;
 extern unsigned DAT_145aa4390;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_142800000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14280f220
 namespace f4m_14280f220 {
@@ -353,29 +356,8 @@ void FUN_14280fb60(SceneNode_14280fb60* node, Decal_14280fb60* decal)
 
 // @f4 0x14280fc30
 namespace f4m_14280fc30 {
-class NiRTTI {public:
-	const char* name;
-	const NiRTTI* parent;
-	bool IsKindOf(const NiRTTI* target) const
-	{
-		const NiRTTI* rtti = this;
-		while (rtti) {
-			if (rtti == target)
-				return true;
-			rtti = rtti->parent;
-		}
-		return false;
-	}
-};
 extern const NiRTTI DAT_145c09018;
 
-class NiUpdateData {public:
-	float fTime;
-	void* pCamera;
-	void* pExtra;
-	unsigned int uiFlags;
-	NiUpdateData() : fTime(0.0f), pCamera(0), pExtra(0), uiFlags(0) {}
-};
 
 struct NiPoint3 {
 	float x, y, z;

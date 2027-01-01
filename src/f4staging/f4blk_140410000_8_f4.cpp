@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140418140
 namespace f4m_140418140 {
@@ -23,23 +25,7 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& arLock) : m_pLock(&arLock) { m_pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (m_pLock) m_pLock->UnlockRead(); }
-    BSReadWriteLock* m_pLock;
-};
 
 class BSAutoWriteLock {
 public:

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d60000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
@@ -52,15 +53,6 @@ public:
 
 BSExtraData* GetDismemberedLimbsExtraData(const ExtraDataList* apList);
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iHandle(arHandle.iHandle) {}
-
-	uint32_t iHandle;
-};
 
 class Actor;
 
@@ -437,7 +429,7 @@ public:
 		if ((uiRefCount & 0x3ff) == 0)
 		{
 			ActorHandle h;
-			h.iHandle = DAT_1438cce04;
+			h.iBits = DAT_1438cce04;
 			return h;
 		}
 		return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(this);

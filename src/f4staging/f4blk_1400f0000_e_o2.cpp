@@ -7,6 +7,7 @@
 #include <atomic>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "NiRTTI.h"
 
 // @f4 0x1400fe060
 namespace f4m_1400fe060 {
@@ -537,7 +538,6 @@ void FUN_1400fe760(uint8_t *self,uint8_t *a1,bool a2,bool a3)
 
 // @f4 0x1400fe870
 namespace f4m_1400fe870 {
-class NiRTTI;
 class BSPortal;
 class BSPortalGraph;
 class BSPortalGraphEntry;
@@ -548,13 +548,6 @@ class BSMultiBoundRoom;
 class ShadowSceneNode;
 class BSCullingProcess;
 
-// src: PDB 1.10.155
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PDB 1.10.155
 template <class T>

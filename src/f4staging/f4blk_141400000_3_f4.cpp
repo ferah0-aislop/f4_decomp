@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141403b10
 namespace f4m_141403b10 {
@@ -175,11 +176,6 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle {

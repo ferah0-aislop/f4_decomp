@@ -10,6 +10,8 @@
 #include "TESObjectREFR.h"
 #include "BGSInventoryItem.h"
 #include "BGSObjectInstance.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -40,7 +42,6 @@ bool FUN_14000ab60(Handle &aHandle, RefPointer &spSmartPointerOut) {
   return spSmartPointerOut != 0;
 }
 
-class NiAVObject;
 class BGSLocation;
 class TESTopicInfo;
 class TESPackage;
@@ -160,8 +161,6 @@ public:
 };
 class TESModel;
 class TBO_InstanceData;
-class NiObjectNET : public NiRefObject {};
-class NiAVObject : public NiObjectNET {};
 struct BIPOBJECT {
   BGSObjectInstance Parent;
   class BGSObjectInstanceExtra *pModExtra;

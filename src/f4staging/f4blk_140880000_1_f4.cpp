@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140880000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,13 +17,6 @@ namespace f4m_140881840 {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle();
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -211,13 +205,6 @@ template <> void CombatSharedPathT<CombatCoveredPath>::UpdatePath() {
 // @f4 0x140881b10
 namespace f4m_140881b10 {
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle();
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

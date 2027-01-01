@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140c60000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -406,19 +407,6 @@ class TESBoundObject;
 namespace MagicSystem {
 enum CastingSource { kAny = 4 };
 }
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class H> class BSPointerHandle {
-public:
-  bool operator==(const BSPointerHandle &other) const {
-    return handle.value == other.handle.value;
-  }
-  H handle;
-  BSPointerHandle() { handle.value = 0; }
-  BSPointerHandle(const BSPointerHandle &h) : handle(h.handle) {}
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 class MagicTarget {
 public:
@@ -516,13 +504,6 @@ class Actor;
 class MagicTarget;
 class ActiveEffectList;
 
-template <unsigned int FREE_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-	BSUntypedPointerHandle() : m_bits(0) {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-	unsigned int m_bits;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

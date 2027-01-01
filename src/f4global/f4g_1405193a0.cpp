@@ -1,84 +1,17 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "BSScrapArray.h"
+#include "NiNode.h"
 
 struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
-class NiNode;
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject() throw() {}
-    uint8_t pad08[0x20];
-    NiNode* m_parent; // 0x28
-};
 
-class NiNode : public NiAVObject {
-public:
-    virtual void vfunc01() {}
-    virtual void vfunc02() {}
-    virtual void vfunc03() {}
-    virtual void vfunc04() {}
-    virtual void vfunc05() {}
-    virtual void vfunc06() {}
-    virtual void vfunc07() {}
-    virtual void vfunc08() {}
-    virtual void vfunc09() {}
-    virtual void vfunc10() {}
-    virtual void vfunc11() {}
-    virtual void vfunc12() {}
-    virtual void vfunc13() {}
-    virtual void vfunc14() {}
-    virtual void vfunc15() {}
-    virtual void vfunc16() {}
-    virtual void vfunc17() {}
-    virtual void vfunc18() {}
-    virtual void vfunc19() {}
-    virtual void vfunc20() {}
-    virtual void vfunc21() {}
-    virtual void vfunc22() {}
-    virtual void vfunc23() {}
-    virtual void vfunc24() {}
-    virtual void vfunc25() {}
-    virtual void vfunc26() {}
-    virtual void vfunc27() {}
-    virtual void vfunc28() {}
-    virtual void vfunc29() {}
-    virtual void vfunc30() {}
-    virtual void vfunc31() {}
-    virtual void vfunc32() {}
-    virtual void vfunc33() {}
-    virtual void vfunc34() {}
-    virtual void vfunc35() {}
-    virtual void vfunc36() {}
-    virtual void vfunc37() {}
-    virtual void vfunc38() {}
-    virtual void vfunc39() {}
-    virtual void vfunc40() {}
-    virtual void vfunc41() {}
-    virtual void vfunc42() {}
-    virtual void vfunc43() {}
-    virtual void vfunc44() {}
-    virtual void vfunc45() {}
-    virtual void vfunc46() {}
-    virtual void vfunc47() {}
-    virtual void vfunc48() {}
-    virtual void vfunc49() {}
-    virtual void vfunc50() {}
-    virtual void vfunc51() {}
-    virtual void vfunc52() {}
-    virtual void vfunc53() {}
-    virtual void vfunc54() {}
-    virtual void vfunc55() {}
-    virtual void vfunc56() {}
-    virtual void vfunc57() {}
-    virtual void vfunc58() {}
-    virtual void vfunc59() {}
-    virtual void vfunc60() {}
-    virtual void DetachChild(NiAVObject* apChild) throw(); // 0x1e8 (slot 61)
-};
 
 class BSFadeNode {
 public:
@@ -87,15 +20,6 @@ public:
 };
 
 
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() throw() : allocator(0), data(0), capacity(0) {}
-    void Deallocate() throw();
-
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-};
 
 class Script {
 public:
@@ -213,7 +137,7 @@ bool Script::ShowLightBounds(
 
     for (BSScrapArray<NiAVObject*>::iterator it = old.begin(), itEnd = old.end(); it != itEnd; ++it) {
         NiAVObject* obj = *it;
-        NiNode* parent = obj->m_parent;
+        NiNode* parent = obj->m_pkParent;
         if (parent) {
             parent->DetachChild(obj);
             BSFadeNode* fadeNode = BSFadeNode::FindParentFadeNode(parent);

@@ -13,6 +13,8 @@
 #include "TESForm.h"
 #include <new>
 #include "NiTObjectArray.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 template <int N>
 struct BSIntToType {};
 namespace BSCRC32
@@ -62,45 +64,6 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 public:
     void* pImpl;
-};
-class NiAVObject;
-class NiAVObject
-{
-public:
-    void* m_vftable;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    NiTransform m_kWorld;
-};
-class NiNode : public NiAVObject
-{
-public:
-    void* unkB0;
-    void* unkB8;
-    void* unkC0;
-    void* unkC8;
-    void* unkD0;
-    void* unkD8;
-    void* unkE0;
-    void* unkE8;
-    void* unkF0;
-    void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    NiTObjectArray<NiAVObject*> m_kChildren;
 };
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "NiRTTI.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141c640b0
 namespace f4m_141c640b0 {
@@ -1296,7 +1298,6 @@ namespace f4m_141c64c50 {
 // NiPSysModifierCtlr::InterpTargetIsCorrectType
 // src: PC_PDB_2019 0x141c64c50
 
-struct NiRTTI;
 
 // Q5: the Gamebryo particle classes are not in the shared headers yet.
 struct BSFixedString
@@ -1309,35 +1310,8 @@ struct BSFixedString
     }
 };
 
-struct NiObject : NiRefObject
-{
-    virtual const NiRTTI* GetRTTI() const;  // vtable slot 2
-};
 
-struct NiRTTI
-{
-    const char* m_pcName;           // 0x00
-    const NiRTTI* m_pkBaseRTTI;     // 0x08
 
-    bool IsKindOf(const NiRTTI* pkRTTI) const
-    {
-        const NiRTTI* pkTest = this;
-        while (pkTest != NULL)
-        {
-            if (pkTest == pkRTTI)
-                return true;
-            pkTest = pkTest->m_pkBaseRTTI;
-        }
-        return false;
-    }
-};
-
-struct NiObjectNET : NiObject
-{
-    BSFixedString m_kName;          // 0x10
-    void* m_spControllers;          // 0x18
-    void* pExtra;                   // 0x20
-};
 
 struct NiTimeController : NiObject
 {

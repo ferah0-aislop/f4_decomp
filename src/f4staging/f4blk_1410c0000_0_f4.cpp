@@ -10,6 +10,9 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410c00d0
 namespace f4m_1410c00d0 {
@@ -257,7 +260,6 @@ namespace f4m_1410c0570 {
 class CombatBehaviorController;
 class CombatBehaviorTreeNode;
 class CombatController;
-class ScrapHeap;
 class BSFixedString {
 public:
   BSFixedString();
@@ -269,12 +271,6 @@ public:
   }
 };
 class BSFixedStringCS : public BSFixedString {};
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *, unsigned, unsigned);
-  unsigned LoadVariableSizedValue();
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 extern void FUN_140d06d40(BGSLoadGameBuffer *, BSFixedStringCS &);
 class MemoryManager {
 protected:
@@ -510,12 +506,6 @@ void CombatBehaviorController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 namespace f4m_1410c0ca0 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -548,7 +538,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.m_handle.iBits;
         if (uiHandle) {
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
@@ -585,7 +575,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle.m_handle) {
+        if (arPtr.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;
         } else {

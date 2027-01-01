@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -13,6 +14,7 @@
 #include "HandleManager.h"
 #include "TESWorldSpace.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403c23e0
 namespace f4m_1403c23e0 {
@@ -61,15 +63,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -173,12 +166,6 @@ void TESObjectCELL::AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR, BSU
 
 // @f4 0x1403c2470
 namespace f4m_1403c2470 {
-class NiNode;
-class NiAVObject {
-public:
-  char objectState[0x28];
-  NiNode *m_parent;
-};
 class TESObjectREFR;
 class BSOcclusionShape;
 class BSPortalGraph {
@@ -316,7 +303,7 @@ void TESObjectCELL::AttachObjectToMultibounds(TESObjectREFR *apRef,
     return;
   TESForm *object = apRef->pObjectReference;
   if (object == DAT_1459d6f08 || object == DAT_1459d6f00 ||
-      child->m_parent == DynamicNode())
+      child->m_pkParent == DynamicNode())
     return;
   bool testRooms = false;
   if (DAT_1436e9c30 && !apRef->spExtraList->GetMultiBoundRef()) {

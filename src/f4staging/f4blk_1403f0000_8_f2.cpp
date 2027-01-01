@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1403f0000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 #include "TESObjectCELL.h"
 #include "OBJ_REFR.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1403f8480
 namespace f4m_1403f8480 {
@@ -123,18 +125,6 @@ namespace f4m_1403f85b0 {
 class TESObjectREFR;
 class TESForm;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData(float afTime = 0.0f, uint32_t auiFlags = 0) throw()
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-
-    float fTime;
-    void* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiRenderObjects;
-    uint32_t uiFadeNodeDepth;
-};
 
 extern float FUN_1403f8540(TESObjectREFR const* self) throw();                  // TESObjectREFR::GetScale
 extern void FUN_141ba3c40(NiAVObject* self, NiUpdateData& arData) throw();     // NiAVObject::UpdateSelected

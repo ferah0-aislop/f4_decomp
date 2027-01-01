@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -17,15 +18,10 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "BGSObjectInstance.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410cf900
 namespace f4m_1410cf900 {
-template <int I, int J> class BSUntypedPointerHandle {
-  public:
-    unsigned int iBits;
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
-};
 template <class T, class H> class BSPointerHandle : public H {
   public:
     BSPointerHandle() {}
@@ -397,25 +393,9 @@ static_assert(sizeof(BSScrapArray<AnimationSystemUtils::UtilsClipData>) == 32, "
 namespace f4m_1410cfdf0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : m_handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
-
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const Handle& arHandle) : Handle(arHandle) {}
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; 0x110 bytes)
@@ -503,7 +483,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.m_handle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & 0x1fffff;
@@ -545,7 +525,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle)
+        if (arPtr.hObject.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;

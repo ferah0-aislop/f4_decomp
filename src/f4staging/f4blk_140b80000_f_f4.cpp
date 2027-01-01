@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b8f220
 namespace f4m_140b8f220 {
@@ -118,14 +120,12 @@ void PipboyInventoryMenu::UseItem(unsigned int handleID, unsigned int stackIndex
 namespace f4m_140b8f370 {
 // src: PC_PDB_2019 0x140b8f370
 
-class BGSInventoryItem { public: TESBoundObject* object; };
-class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long refCount; };
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm*,TBO_InstanceData*);
     TESForm* form;
     TBO_InstanceData* instance;
-    ~BGSObjectInstance() { TBO_InstanceData* data = instance; if (data && !_InterlockedDecrement(&data->refCount)) delete data; }
+    ~BGSObjectInstance() { TBO_InstanceData* data = instance; if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) delete data; }
 };
 void FUN_141b10d00(BSTArrayBase*);
 void FUN_141b10fc0(BSTArrayBase*);
@@ -185,7 +185,7 @@ void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned
                 StackData stackDataA;
                 StackVisitor visitor = {stackDataA};
                 FUN_140b92590(stackIDs,visitor);
-                BGSObjectInstance instance(item->object,0);
+                BGSObjectInstance instance(item->pObject,0);
                 DropHandle result;
                 DAT_145aa4388->methods->Drop(DAT_145aa4388,&result,instance,stackDataA,auiCount,0,0);
             }

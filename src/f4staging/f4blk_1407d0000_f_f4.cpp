@@ -8,13 +8,15 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiPoint2.h"
 
 // @f4 0x1407df1d0
 namespace f4m_1407df1d0 {
 class TESWaterObject; class TESWaterReflections; class TESWaterNormals; class TESWaterDisplacement;
-class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class BSFixedString;
-class NiAVObject; class NiNode; class BSMultiBoundAABB;
-class NiPoint2 {public:float x,y;};
+class TESWaterForm; class TESObjectCELL; class TESWorldSpace; 
+  class BSMultiBoundAABB;
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
 
@@ -39,76 +41,6 @@ public:
 };
 template<>void BSTArray<NiPointer<TESWaterDisplacement>,BSTArrayHeapAllocator>::RemoveFast(unsigned int,unsigned int);
 
-class NiObject:public NiRefObject {};
-class NiObjectNET:public NiObject {};
-class NiAVObject:public NiObjectNET
-{
-public:
- virtual void ReservedSceneVirtual02();
- virtual void ReservedSceneVirtual03();
- virtual void ReservedSceneVirtual04();
- virtual void ReservedSceneVirtual05();
- virtual void ReservedSceneVirtual06();
- virtual void ReservedSceneVirtual07();
- virtual void ReservedSceneVirtual08();
- virtual void ReservedSceneVirtual09();
- virtual void ReservedSceneVirtual10();
- virtual void ReservedSceneVirtual11();
- virtual void ReservedSceneVirtual12();
- virtual void ReservedSceneVirtual13();
- virtual void ReservedSceneVirtual14();
- virtual void ReservedSceneVirtual15();
- virtual void ReservedSceneVirtual16();
- virtual void ReservedSceneVirtual17();
- virtual void ReservedSceneVirtual18();
- virtual void ReservedSceneVirtual19();
- virtual void ReservedSceneVirtual20();
- virtual void ReservedSceneVirtual21();
- virtual void ReservedSceneVirtual22();
- virtual void ReservedSceneVirtual23();
- virtual void ReservedSceneVirtual24();
- virtual void ReservedSceneVirtual25();
- virtual void ReservedSceneVirtual26();
- virtual void ReservedSceneVirtual27();
- virtual void ReservedSceneVirtual28();
- virtual void ReservedSceneVirtual29();
- virtual void ReservedSceneVirtual30();
- virtual void ReservedSceneVirtual31();
- virtual void ReservedSceneVirtual32();
- virtual void ReservedSceneVirtual33();
- virtual void ReservedSceneVirtual34();
- virtual void ReservedSceneVirtual35();
- virtual void ReservedSceneVirtual36();
- virtual void ReservedSceneVirtual37();
- virtual void ReservedSceneVirtual38();
- virtual void ReservedSceneVirtual39();
- virtual void ReservedSceneVirtual40();
- virtual void ReservedSceneVirtual41();
- virtual void ReservedSceneVirtual42();
- virtual void ReservedSceneVirtual43();
- virtual void ReservedSceneVirtual44();
- virtual void SetAppCulled(bool);
-};
-class NiNode:public NiAVObject
-{
-public:
- virtual void ReservedNodeVirtual46();
- virtual void ReservedNodeVirtual47();
- virtual void ReservedNodeVirtual48();
- virtual void ReservedNodeVirtual49();
- virtual void ReservedNodeVirtual50();
- virtual void ReservedNodeVirtual51();
- virtual void ReservedNodeVirtual52();
- virtual void ReservedNodeVirtual53();
- virtual void ReservedNodeVirtual54();
- virtual void ReservedNodeVirtual55();
- virtual void ReservedNodeVirtual56();
- virtual void ReservedNodeVirtual57();
- virtual void ReservedNodeVirtual58();
- virtual void ReservedNodeVirtual59();
- virtual void ReservedNodeVirtual60();
- virtual void DetachChild(NiAVObject*);
-};
 class TESWaterReflections:public NiRefObject {};
 class TESWaterNormals:public NiRefObject {};
 class TESWaterDisplacement:public NiRefObject

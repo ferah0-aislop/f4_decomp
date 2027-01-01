@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ac8cd0
 namespace f4m_140ac8cd0 {
@@ -23,13 +24,6 @@ public:
     BSHandleRefObject handleRef;   // 20
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<T>)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e2c3e0
 namespace f4m_140e2c3e0 {
@@ -25,17 +26,12 @@ public:
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot*) const;
 };
 class Actor : public TESObjectREFR {};
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance&);
     ~BGSObjectInstance() {
         TBO_InstanceData* instance = spInstanceData;
-        if (instance && _InterlockedDecrement(&instance->refCount) == 0) delete instance;
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0) delete instance;
     }
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;

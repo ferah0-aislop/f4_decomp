@@ -9,6 +9,9 @@
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "MagicItem.h"
+#include "BSSoundHandle.h"
+#include "NiTransform.h"
 
 // @f4 0x140fd33e0
 namespace f4m_140fd33e0 {
@@ -26,37 +29,20 @@ namespace f4m_140fd33f0 {
 class TESObjectREFR;
 
 // src: PC_PDB_2019 CreateHandle signature
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiValue;
-};
+
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
-// src: PC_PDB_2019
-class __declspec(align(16)) NiTransform {
-public:
-    void MakeIdentity();
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 // src: RTTI
-class EffectSetting;
+
 // src: RTTI
-class TESBoundObject;
+
 // src: RTTI
 class TESAmmo;
 class ProjectileLaunchData;
 
-// src: RTTI
-class MagicItem {
-public:
-    EffectSetting* GetAVEffect();
-};
 
 // src: reasoned from the weapon projectile-count lookup
 struct RangedWeaponData {
@@ -285,16 +271,9 @@ class bhkNPCollisionObject;
 class NiLight;
 class ActorCause;
 class BGSExplosion;
-class QueuedFile;
 class NiNode;
 class BSMagicShaderParticles;
-class NiAVObject;
 
-// src: PC_PDB_2019 layout
-struct BSSoundHandle {
-    unsigned int soundID;
-    unsigned int state;
-};
 
 // src: PC_PDB_2019 layout
 

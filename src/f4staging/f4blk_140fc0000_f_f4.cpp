@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140fcf690
 namespace f4m_140fcf690 {
@@ -16,13 +17,6 @@ class HandleManager;
 class TESFaction;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -38,12 +32,12 @@ public:
     template <class U>
     bool operator==(const BSPointerHandle<U, Handle>& arHandle) const
     {
-        return m_handle.m_handle == arHandle.m_handle.m_handle;
+        return m_handle.iBits == arHandle.m_handle.iBits;
     }
     template <class U>
     bool operator!=(const BSPointerHandle<U, Handle>& arHandle) const
     {
-        return m_handle.m_handle != arHandle.m_handle.m_handle;
+        return m_handle.iBits != arHandle.m_handle.iBits;
     }
 
     Handle m_handle;

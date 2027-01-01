@@ -576,13 +576,7 @@ void LoadedObject_141180b00::FUN_141180b00(LoadSource* a_source)
 // @f4 0x141180b70
 namespace f4m_141180b70 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
@@ -1006,13 +1000,7 @@ void CombatPathT::FUN_141180d10(void* arg) {
 // @f4 0x141180e80
 namespace f4m_141180e80 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

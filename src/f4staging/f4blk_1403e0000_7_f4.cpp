@@ -3,16 +3,12 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403e7710
 namespace f4m_1403e7710 {
 class TESObjectREFR;
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class H>
 class BSPointerHandle {

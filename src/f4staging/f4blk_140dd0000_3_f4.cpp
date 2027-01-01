@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dd3630
 namespace f4m_140dd3630 {
@@ -88,29 +90,7 @@ uint32_t RefrInteractionArray::FUN_140dd3630(const Lambda& functor) const
 
 // @f4 0x140dd3b50
 namespace f4m_140dd3b50 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class UnequipObjectFunctor;
 

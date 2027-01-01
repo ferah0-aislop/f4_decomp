@@ -150,10 +150,6 @@ struct OBJ_REFR {
     TESBoundObject* objectReference;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 
 
 class TESObjectREFR;
@@ -196,14 +192,14 @@ void UnregisterRepeaterRef(TESObjectREFR& arMarkerRef)
     if (arMarkerRef.data.objectReference && arMarkerRef.data.objectReference->formType == TESBoundObject::kSoundMarker) {
         const ObjectRefHandle markerHndl = arMarkerRef.GetHandle();
         unsigned hash;
-        BSCRC32::GenerateCRC(hash, markerHndl.value, 0);
+        BSCRC32::GenerateCRC(hash, markerHndl.iBits, 0);
         RepeaterEntry* table = DAT_1437881e8;
         if (table) {
             RepeaterEntry* entry = table + (hash & (DAT_1437881cc - 1));
             if (entry->next) {
                 RepeaterEntry* previous = nullptr;
                 do {
-                    if (entry->key.value == markerHndl.value) {
+                    if (entry->key.iBits == markerHndl.iBits) {
                         RepeaterEntry* next = entry->next;
                         if (next == DAT_1437881d8) {
                             if (previous)

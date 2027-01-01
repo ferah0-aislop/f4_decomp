@@ -71,14 +71,6 @@ public:
     }
 };
 
-// A handle into the object handle table.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    bool operator==(const BSUntypedPointerHandle& other) const { return iHandle == other.iHandle; }
-
-    uint32_t iHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown14080d000Handle;

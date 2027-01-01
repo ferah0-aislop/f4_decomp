@@ -22,6 +22,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140bd78c0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -122,10 +123,6 @@ public:
   T* pPtr;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 class TESObjectWEAP {
 public:
   struct InstanceData : public TBO_InstanceData {

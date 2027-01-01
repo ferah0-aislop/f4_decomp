@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140e00000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140e081c0
@@ -9,20 +11,7 @@ namespace f4m_140e081c0 {
 // src: PC_PDB_2019 0x140e081c0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData
 {

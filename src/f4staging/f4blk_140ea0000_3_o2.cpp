@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include <xmmintrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ea38b0
 namespace f4m_140ea38b0 {
@@ -75,9 +76,6 @@ class TESFileArray;
 
 
 class HandleManager;
-template <unsigned int IndexBits, unsigned int GenerationBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
 public:

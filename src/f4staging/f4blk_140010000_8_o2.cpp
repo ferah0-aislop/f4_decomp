@@ -551,10 +551,7 @@ private:
 };
 
 // src: PC_PDB_2019 (handle and event types)
-template <unsigned int IndexBits, unsigned int AgeShift>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
+
 
 
 template <class T, class Manager>

@@ -296,12 +296,6 @@ public:
     OBJ_REFR data;
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

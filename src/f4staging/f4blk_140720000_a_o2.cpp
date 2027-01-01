@@ -4,26 +4,20 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14072a110
 namespace f4m_14072a110 {
 class TESObjectREFR;
 
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = 0; }
+    BSPointerHandle() { m_handle.iBits = 0; }
     Handle m_handle;
 };
 
@@ -84,7 +78,7 @@ void PackageTarget::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         {
             BSPointerHandle<TESObjectREFR> href;
             apLoadGameBuffer->LoadFormID(href);
-            iRefHandle = href.m_handle.m_handle;
+            iRefHandle = href.m_handle.iBits;
         }
         break;
     case 1:

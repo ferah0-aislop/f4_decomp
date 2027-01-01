@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x1427d3090
 namespace f4m_1427d3090 {
@@ -135,7 +136,6 @@ extern "C" long _InterlockedDecrement(long volatile* value);
 
 
 
-class BSGeometry : public NiRefObject {};
 class NiBound {
 public:
     NiPoint3 center;

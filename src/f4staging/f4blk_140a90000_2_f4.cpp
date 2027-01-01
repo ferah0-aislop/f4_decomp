@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140a92350
 namespace f4m_140a92350 {
@@ -423,11 +424,6 @@ class PlayerCharacter;
 class Actor;
 class BGSObjectInstance;
 struct NiPoint3;
-template <unsigned I, unsigned A>
-class BSUntypedPointerHandle {
-public:
-  unsigned bits;
-};
 template <class T, class B>
 class BSPointerHandle : public B {
 public:

@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "Actor.h"
 #include "NiTransform.h"
+#include "TBO_InstanceData.h"
 
 class NiAVObject;
 class PlayerCharacter;
@@ -73,11 +74,6 @@ class TESModel : public BaseFormComponent
     virtual const char* GetModel() const;
     virtual void SetModel(const char*);
     virtual BGSModelMaterialSwap* GetMaterialSwap();
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
 };
 class BGSObjectInstance
 {

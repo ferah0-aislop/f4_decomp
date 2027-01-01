@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BGSLocation.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1404d3030
 namespace f4m_1404d3030 {
@@ -20,20 +21,13 @@ public:
 
 int16_t FUN_14013f770(TESForm* item);              // the item type a condition reports for a form
 
-// stand-in: TBO_InstanceData (reference counted)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: BSTSmartPointer<TBO_InstanceData>
 struct InstanceDataPointer {
     ~InstanceDataPointer()
     {
         TBO_InstanceData* ptr = m_ptr;
-        if (ptr && _InterlockedDecrement(&ptr->m_refCount) == 0)
+        if (ptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&ptr->uiRefCount)) == 0)
             delete ptr;
     }
 

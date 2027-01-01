@@ -12,6 +12,7 @@
 #include "BSPointerHandleManager.h"
 #include "NiTArray.h"
 #include "BGSObjectInstance.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401c2e60
 namespace f4m_1401c2e60 {
@@ -142,13 +143,6 @@ namespace BSVisit
     };
 }
 
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 template <class T>
 class NiTNewInterface;
@@ -463,12 +457,6 @@ class TESObjectARMA;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
 
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 
 

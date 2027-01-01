@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141b99060
 namespace f4m_141b99060 {
@@ -266,13 +267,6 @@ class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-};
 
 class NiObjectNET;
 
@@ -445,7 +439,6 @@ void NiNode::UpdateDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 namespace f4m_141b99400 {
 // NiNode::UpdateSelectedDownwardPass  // src: PDB 1.10.155
 
-struct NiUpdateData;
 struct NiTimeController;
 struct NiAVObject;
 
@@ -459,13 +452,6 @@ struct NiBound {
 
 struct NiCamera;
 
-struct NiUpdateData {
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 struct NiTimeController {
     virtual void unk00() = 0;

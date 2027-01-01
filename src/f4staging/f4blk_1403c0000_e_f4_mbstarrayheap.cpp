@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1403ce980
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,13 +31,7 @@ enum ForEachResult
 // (0x140011fe0); the game's code inlines it.
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (member, the copy constructor and the destructor)
 template <class T>
@@ -189,13 +185,7 @@ enum ForEachResult
 // (0x140011fe0); the game's code inlines it.
 
 
-class NiAVObject : public NiRefObject
-{
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (member, the copy constructor and the destructor)
 template <class T>

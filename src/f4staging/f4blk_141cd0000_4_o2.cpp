@@ -157,7 +157,6 @@ void FUN_141cd4a20(DispatchObject141cd4a20* self)
 namespace f4m_141cd4a40 {
 class NiTimeController;
 class NiExtraDataContainer;
-class NiAVObject : public NiObjectNET {};
 class BSNiNode {
 public:
     static void SetNewName(NiNode* apNode, const char* apAppend);

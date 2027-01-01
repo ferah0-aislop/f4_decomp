@@ -1,10 +1,12 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
+#include "NiUpdateData.h"
 extern __declspec(thread) bool DAT_146a8d539;
 class hknpBSWorld;
 class bhkWorld {
@@ -50,13 +52,6 @@ class BGSProjectile {
     } Data;
 };
 class TESObjectCELL;
-class NiUpdateData {
-  public:
-    float fTime;
-    void *pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 class Projectile;
 struct RenderDispatch {
     void (*slots[140])();

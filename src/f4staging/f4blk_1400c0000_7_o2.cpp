@@ -5,6 +5,10 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
+#include "BSExtraData.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400c7130
 namespace f4m_1400c7130 {
@@ -57,26 +61,10 @@ void FloatRecord::FUN_1400c7130(SaveBuffer* buffer) {
 
 // @f4 0x1400c71e0
 namespace f4m_1400c71e0 {
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1400c71e0 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
 
 // A BSTArray<float> on the heap allocator.  src: f4decomp_symbols.json (FloatArray::SetSize)
 class FloatArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -283,57 +271,6 @@ public:
 
 
 class NiNode;
-class BSFixedString;
-class NiAVObject {
-public:
-  virtual void ObjectMethod0();
-  virtual void ObjectMethod1();
-  virtual void ObjectMethod2();
-  virtual void ObjectMethod3();
-  virtual void ObjectMethod4();
-  virtual void ObjectMethod5();
-  virtual void ObjectMethod6();
-  virtual void ObjectMethod7();
-  virtual void ObjectMethod8();
-  virtual void ObjectMethod9();
-  virtual void ObjectMethod10();
-  virtual void ObjectMethod11();
-  virtual void ObjectMethod12();
-  virtual void ObjectMethod13();
-  virtual void ObjectMethod14();
-  virtual void ObjectMethod15();
-  virtual void ObjectMethod16();
-  virtual void ObjectMethod17();
-  virtual void ObjectMethod18();
-  virtual void ObjectMethod19();
-  virtual void ObjectMethod20();
-  virtual void ObjectMethod21();
-  virtual void ObjectMethod22();
-  virtual void ObjectMethod23();
-  virtual void ObjectMethod24();
-  virtual void ObjectMethod25();
-  virtual void ObjectMethod26();
-  virtual void ObjectMethod27();
-  virtual void ObjectMethod28();
-  virtual void ObjectMethod29();
-  virtual void ObjectMethod30();
-  virtual void ObjectMethod31();
-  virtual void ObjectMethod32();
-  virtual void ObjectMethod33();
-  virtual void ObjectMethod34();
-  virtual void ObjectMethod35();
-  virtual void ObjectMethod36();
-  virtual void ObjectMethod37();
-  virtual void ObjectMethod38();
-  virtual void ObjectMethod39();
-  virtual void ObjectMethod40();
-  virtual void ObjectMethod41();
-  virtual void ObjectMethod42();
-  virtual void ObjectMethod43();
-  virtual void ObjectMethod44();
-  virtual void ObjectMethod45();
-  virtual NiAVObject *GetObjectByName(const BSFixedString &) throw();
-};
 class TESObjectREFR {
 public:
   virtual void RefMethod0();
@@ -521,13 +458,6 @@ public:
         FUN_141d6d8b0(world);
     }
   }
-};
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  BSExtraData *next;
-  unsigned short flags;
-  unsigned char type;
 };
 class HealthArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:

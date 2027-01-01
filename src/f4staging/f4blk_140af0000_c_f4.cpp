@@ -11,6 +11,8 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140afc450
 namespace f4m_140afc450 {
@@ -339,12 +341,6 @@ BSPointerHandle<TESObjectREFR> BarterMenu::GetVendorContainer() const
 
 // @f4 0x140afc610
 namespace f4m_140afc610 {
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 // A handle to an object of one type.  src: PC_PDB_2019 (class name)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -352,7 +348,7 @@ public:
     BSPointerHandle() { Handle::handle = 0; }
     // A handle to a derived type.  src: PC_PDB_2019 (class template)
     template <class Y>
-    BSPointerHandle(const BSPointerHandle<Y, Handle>& other) { Handle::handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle<Y, Handle>& other) { Handle::iBits = other.iBits; }
 };
 
 
@@ -362,20 +358,13 @@ enum ENUM_FORM_ID {
     kACHR = 0x41,
 };
 
-// Data that an instance of an object adds (the mods on a weapon).  src: PC_PDB_2019 (class name); layout src:
-// modding community (CommonLibF4: a counted object)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;   // +08
-};
 // A counted pointer to an object with its own count.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTSmartPointer {
 public:
     ~BSTSmartPointer()
     {
-        if (ptr && _InterlockedExchangeAdd(&ptr->refCount, -1) - 1 == 0) {
+        if (ptr && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&ptr->uiRefCount), -1) - 1 == 0) {
             delete ptr;
         }
     }

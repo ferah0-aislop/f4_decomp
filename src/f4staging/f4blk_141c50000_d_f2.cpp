@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "NiRefObject.h"
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c5d050
 namespace f4m_141c5d050 {
@@ -219,14 +221,7 @@ void NiPSysEmitterCtlr::LinkObject(NiStream &kStream)
 namespace f4m_141c5d540 {
 
 // src: Gamebryo 2.6 NiMain/NiRTTI.h (NiRTTI, NiObject::IsKindOf)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
 
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // NiBlendBoolInterpolator::ms_RTTI and NiBlendFloatInterpolator::ms_RTTI
 extern const NiRTTI DAT_145c0b8d0;
@@ -529,11 +524,6 @@ public:
     float m_fLifeSpanVar;
 };
 
-class NiUpdateData
-{
-public:
-    float fTime;
-};
 
 // src: Gamebryo 2.6 NiMain/NiTimeController.h (flags and members)
 class NiTimeController : public NiObject

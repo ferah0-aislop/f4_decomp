@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f0d1d0
 namespace f4m_140f0d1d0 {
@@ -399,16 +401,6 @@ static __forceinline void* MemoryManagerAllocate(size_t aSize) throw()
     return reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Allocate(aSize, 0, false);
 }
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-    BSPointerHandle() throw() { this->uiHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    bool operator==(const BSPointerHandle& o) const throw() { return this->uiHandle == o.uiHandle; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESObjectREFR {
@@ -594,16 +586,6 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(BSJobs::JobList &arJobList, floa
 
 // @f4 0x140f0d770
 namespace f4m_140f0d770 {
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
-template <class T, class H> class BSPointerHandle : public H {
-public:
-  BSPointerHandle() throw() { this->uiHandle = 0; }
-  BSPointerHandle(const BSPointerHandle &o) throw() { this->uiHandle = o.uiHandle; }
-  bool operator==(const BSPointerHandle &o) const throw() { return this->uiHandle == o.uiHandle; }
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESObjectREFR {

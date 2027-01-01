@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1405b81b0
 namespace f4m_1405b81b0 {
@@ -175,7 +176,6 @@ public:
     uint64_t destructionData;
 };
 class BGSSkinForm : public BaseFormComponent { public: TESObjectARMO* skin; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual void CopyComponent(BaseFormComponent* source);

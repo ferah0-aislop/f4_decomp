@@ -628,13 +628,6 @@ bool FUN_140c86b40(SummonPlacementEffect_140c86b40* self, float afTimeDelta) {
 
 // @f4 0x140c86c20
 namespace f4m_140c86c20 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

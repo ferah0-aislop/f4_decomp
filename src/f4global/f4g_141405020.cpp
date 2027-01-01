@@ -5,13 +5,8 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
-template<unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : protected Handle

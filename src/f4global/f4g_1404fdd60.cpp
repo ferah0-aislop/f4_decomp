@@ -1,8 +1,10 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "NiTransform.h"
 #include "ExtraDataList.h"
+#include "NiUpdateData.h"
 
 class TESWorldSpace;
 
@@ -59,13 +61,6 @@ static __forceinline void CopyRotation(NiMatrix3 &dst, const NiMatrix3 &src) {
     CopyRow(dst.m_pEntry[i], src.m_pEntry[i]);
 }
 
-class NiUpdateData {
-public:
-  float fTime;
-  void *pCamera;
-  unsigned Flags, RenderObjects, FadeNodeDepth;
-  NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 class NiAVObject {
 public:
   char objectData[0x30];

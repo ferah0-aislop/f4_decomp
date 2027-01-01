@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1402c76a0
 namespace f4m_1402c76a0 {
@@ -18,24 +19,9 @@ class BGSSoundDescriptorForm;
 class BGSSoundOutput;
 class BGSKeyword;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 class ExtraSayToTopicInfo;
@@ -282,15 +268,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 
@@ -397,11 +374,6 @@ public:
     void* pHead;
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {

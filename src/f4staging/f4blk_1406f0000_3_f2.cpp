@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <math.h>
 #include <cmath>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406f3470
 namespace f4m_1406f3470 {
@@ -42,19 +44,7 @@ struct BGSProcessParams
     BGSPackage* package;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() { this->handle = 0; }
-};
 
 class ExtraDataList;
 
@@ -151,7 +141,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer)
 {
-    const uint32_t value = handle.handle;
+    const uint32_t value = handle.iBits;
     if (value == 0)
     {
         pointer = 0;

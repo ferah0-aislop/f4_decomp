@@ -444,36 +444,11 @@ namespace BSCRC32
 
 void* NiMalloc(unsigned __int64 uiSize);
 
-class NiAVObject;
 class NiCloningProcess;
 
-class NiTransform
-{
-public:
-    float m_fRotate[12];
-    float m_fTranslate[3];
-    float m_fScale;
-};
 
 
 
-class NiAVObject : public NiObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    NiTransform m_kWorld;  // +0x70
-};
 
 class NiSkinData : public NiObject
 {

@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include <algorithm>
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "BSGeometry.h"
 
 // @f4 0x14285d000
 namespace f4m_14285d000 {
@@ -262,7 +264,6 @@ namespace f4m_14285d4f0 {
 // partial: only the slots this function and its helpers reach are declared)
 
 class BSFadeNode;
-class BSGeometry;
 class BSMultiBoundRoom;
 class NiCamera;
 class NiLight;
@@ -312,13 +313,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 and 2 to 6, the overload pair in descending slot order, the size, 0x10)
 class NiObject : public NiRefObject
@@ -379,13 +373,6 @@ public:
     uint8_t unknown160[0x10];
 };
 
-// src: PDB 1.10.155 (base, member at its offset, the size, 0x160)
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    uint8_t unknown130[0x30];
-};
 
 // src: PDB 1.10.155 (the array interface template: its layout)
 template <class TOwner>

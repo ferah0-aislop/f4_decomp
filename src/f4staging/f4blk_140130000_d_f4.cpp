@@ -10,11 +10,6 @@
 // @f4 0x14013d180
 namespace f4m_14013d180 {
 
-template <uint32_t T_BITS, uint32_t T_AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_uiHandle;
-};
 
 class TESObjectREFR;
 extern "C" uint32_t DAT_1438cce04;
@@ -24,10 +19,10 @@ class BSPointerHandle {
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& arOther) {
-        m_kHandle.m_uiHandle = arOther.m_kHandle.m_uiHandle;
+        m_kHandle.iBits = arOther.m_kHandle.iBits;
     }
     explicit BSPointerHandle(uint32_t auiHandle) {
-        m_kHandle.m_uiHandle = auiHandle;
+        m_kHandle.iBits = auiHandle;
     }
 
     Handle m_kHandle;
@@ -47,7 +42,7 @@ public:
             return BSPointerHandle<TESObjectREFR>(DAT_1438cce04);
         }
         BSPointerHandle<TESObjectREFR> tmp = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
-        return BSPointerHandle<TESObjectREFR>(tmp.m_kHandle.m_uiHandle);
+        return BSPointerHandle<TESObjectREFR>(tmp.m_kHandle.iBits);
     }
 
     void* refrState[28];

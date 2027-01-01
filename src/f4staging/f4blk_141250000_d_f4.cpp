@@ -1,32 +1,17 @@
 // src/f4staging/f4blk_141250000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14125d2b0
 namespace f4m_14125d2b0 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& aRhs)
-    {
-        iBits = aRhs.iBits;
-        return *this;
-    }
-    bool operator==(const BSUntypedPointerHandle& aRhs) const { return iBits == aRhs.iBits; }
 
-    unsigned int iBits;   // 0x0
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
 
 
 class NiAVObject;

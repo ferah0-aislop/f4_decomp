@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "NiUpdateData.h"
 
 // @f4 0x14283d740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -370,14 +371,6 @@ public:
     static void ProcessBuffers(VertexBufferCSData& data);
 };
 
-struct NiUpdateData
-{
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 extern "C" void FUN_141b8f880(const NiPoint3* point, NiTransform* transform, NiPoint3* result); // NiPoint3::TransformPoint (src: PC_PDB_2019)
 extern NiObject* DAT_145c08f08; // combined-shape factory singleton (src: PC_PDB_2019)

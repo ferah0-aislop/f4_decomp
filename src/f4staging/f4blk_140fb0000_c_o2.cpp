@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fb0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -8,6 +9,8 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fbc000
 namespace f4m_140fbc000 {
@@ -805,22 +808,8 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -1104,15 +1093,6 @@ bool FUN_140fbcc10(ManagedObject* const& object)
 // @f4 0x140fbcce0
 namespace f4m_140fbcce0 {
 class Hazard : public TESObjectREFR {};
-template<unsigned IndexBits, unsigned AgeBits>
-struct BSUntypedPointerHandle {
-    unsigned value;
-};
-template<class T, class Handle>
-struct BSPointerHandle : Handle {
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
-};
 typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
 extern HazardHandle DAT_1438cce04;
 extern HazardHandle FUN_140c5ee30(Hazard* apPtr);
@@ -1124,8 +1104,8 @@ static inline HazardHandle GetHandle(Hazard* ptr) {
 }
 template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(T handle, U ptr) const {
-        return (ptr && GetHandle(ptr).value == handle.value) ||
-               (!ptr && handle.value == DAT_1438cce04.value);
+        return (ptr && GetHandle(ptr).iBits == handle.iBits) ||
+               (!ptr && handle.iBits == DAT_1438cce04.iBits);
     }
 };
 template<class T, class F, class A, class U>

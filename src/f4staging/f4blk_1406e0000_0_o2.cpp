@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406e01a0
 namespace f4m_1406e01a0 {
@@ -54,11 +55,6 @@ public:
 };
 
 
-template <unsigned int Index, unsigned int Age> class BSUntypedPointerHandle
-{
-public:
-	unsigned int iBits;
-};
 
 template <class T, class Untyped> class BSPointerHandle
 {

@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_141180000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -12,6 +14,10 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141188010
 namespace f4m_141188010 {
@@ -748,14 +754,10 @@ public:
     }
   }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -768,9 +770,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                               NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -794,7 +796,7 @@ struct ActorRef {
   Actor *actor;
   ~ActorRef() throw() {}
   explicit ActorRef(const ActorSource &source) throw() {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else {
@@ -807,17 +809,6 @@ extern float DAT_145ac7a08;
 extern const float DAT_14371e380;
 class TESAmmo;
 class BGSProjectile;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refs;
-};
-class BGSObjectInstance {
-public:
-  TESForm *pObject;
-  TBO_InstanceData *spInstanceData;
-  BGSObjectInstance(const BGSObjectInstance &);
-};
 class CombatInventoryItem {
 public:
   struct Methods {
@@ -897,7 +888,7 @@ CombatBehaviorContextBow::CombatBehaviorContextBow(const CombatInventoryItem *ap
 
   BGSObjectInstance item(apEquippedItem->Item);
   TBO_InstanceData *retainedData = item.spInstanceData;
-  if (retainedData && !_InterlockedDecrement(&retainedData->refs))
+  if (retainedData && !_InterlockedDecrement(reinterpret_cast<long*>(&retainedData->uiRefCount)))
     delete retainedData;
   Actor *attacker = spattacker.actor;
   TESObjectWEAP::InstanceData *instanceData =
@@ -931,22 +922,8 @@ CombatBehaviorContextBow::CombatBehaviorContextBow(const CombatInventoryItem *ap
 // @f4 0x1411889b0
 namespace f4m_1411889b0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 
@@ -988,7 +965,7 @@ class CombatTargetPtr
 public:
     explicit CombatTargetPtr(const CombatTargetPtrProxy& arProxy)
     {
-        if (arProxy.hActor.kHandle.uiBits)
+        if (arProxy.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.hActor, spActor);
             pActor = spActor;
@@ -1086,22 +1063,8 @@ bool CombatBehaviorContextBow::ReleaseBow()
 // @f4 0x141188ab0
 namespace f4m_141188ab0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 
@@ -1153,7 +1116,7 @@ class CombatTargetPtr
 public:
     explicit CombatTargetPtr(const CombatTargetPtrProxy& arProxy)
     {
-        if (arProxy.hActor.kHandle.uiBits)
+        if (arProxy.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.hActor, spActor);
             pActor = spActor;

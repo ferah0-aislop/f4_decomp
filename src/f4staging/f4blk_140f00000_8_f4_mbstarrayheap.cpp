@@ -10,6 +10,8 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "HandleManager.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f08030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -352,7 +354,6 @@ class Actor;
 class AIProcess;
 class CombatController;
 class ExtraDataList;
-class HandleManager;
 class PackageLocation;
 class PackageTarget;
 class ProcessLists;
@@ -454,14 +455,6 @@ public:
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSExtraData
 {
@@ -477,14 +470,6 @@ public:
     unsigned char unknown000[0x18];
 };
 
-// scoped read lock over the extra list's lock: locks at once, unlocks when the pointer is set
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 class ExtraDataList
 {

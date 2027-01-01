@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "Actor.h"
 #include <emmintrin.h>
 #include "BGSObjectInstance.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401bd020
 namespace f4m_1401bd020 {
@@ -894,17 +896,13 @@ public:
         partClone(0), handleList(0), spare40(0), spare48(0), skinned(false) {}
   void Clear() throw();
 };
-struct NiRTTI {
-  const char *pcName;
-  const NiRTTI *pkBaseRTTI;
-};
 class NiAVObject {
 public:
   virtual ~NiAVObject();
   virtual void DeleteThis();
   virtual const NiRTTI *GetRTTI() const;
   bool IsKindOf(const NiRTTI *pkRTTI) const {
-    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->pkBaseRTTI)
+    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->m_pkBaseRTTI)
       if (pkType == pkRTTI)
         return true;
     return false;
@@ -926,13 +924,6 @@ public:
 };
 class Actor : public TESObjectREFR {};
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle() : value(0) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
@@ -941,7 +932,7 @@ public:
 static __forceinline BSPointerHandle<TESObjectREFR> GetHandle(TESObjectREFR *apRef) {
   if (apRef && (apRef->uiRefCount & 0x3ff) == 0) {
     BSPointerHandle<TESObjectREFR> null;
-    null.value = DAT_1438cce04;
+    null.iBits = DAT_1438cce04;
     return null;
   }
   return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);

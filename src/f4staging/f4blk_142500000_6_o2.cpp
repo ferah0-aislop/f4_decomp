@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142506460
 namespace f4m_142506460 {
@@ -87,20 +89,7 @@ void FUN_141b10bf0(void*);
 float FUN_14250a360(const void*, float);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) { FUN_141b10930(lock); }
-    ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-};
 
 struct PathingData {
     uint8_t m00[0xa0];
@@ -149,27 +138,10 @@ bool fn_142506780(const PathFollowerSub* self, float* afDist) {
 
 // @f4 0x142506830
 namespace f4m_142506830 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class MovementAgentPathFollowerStandard;
 
@@ -329,27 +301,10 @@ bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A& arRetStoppin
 
 // @f4 0x1425069b0
 namespace f4m_1425069b0 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class MovementAgentPathFollowerStandard;
 

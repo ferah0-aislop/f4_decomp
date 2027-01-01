@@ -18,6 +18,7 @@
 #include "BGSEquipIndex.h"
 #include "TESObjectCELL.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -115,11 +116,6 @@ public:
 template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template<> struct BSTSmartPointerIntrusiveRefCount<TBO_InstanceData>
 {

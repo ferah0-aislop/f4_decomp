@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1401a0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
@@ -13,14 +14,6 @@ namespace f4m_1401abfb0 {
 class TESBoundObject;
 class TESObjectREFR;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : uiHandle(other.uiHandle) {}
-
-    unsigned int uiHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -74,7 +67,7 @@ protected:
 
     void ResetWeight()
     {
-        if (hOwner.uiHandle == DAT_145aa4390 && fCachedWeight != DAT_142c4b1f0)
+        if (hOwner.iBits == DAT_145aa4390 && fCachedWeight != DAT_142c4b1f0)
             DAT_1458d4a60 = fCachedWeight;
         fCachedWeight = -1.0f;
     }

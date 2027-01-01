@@ -18,6 +18,8 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14034a9d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -39,9 +41,6 @@ class TESObjectREFR;
 class Actor;
 class PlayerCharacter;
 class AIProcess;
-class NiNode;
-class NiAVObject;
-class TESBoundObject;
 
 class TBO_InstanceData
 {
@@ -126,18 +125,7 @@ public:
     TESModel ShellCasing;           // 0x180
 };
 
-// src: PC_PDB_2019 class NiAVObject (m_kWorld@0x70)
-class NiAVObject
-{
-public:
-    unsigned char pad_0000[0x70];   // 0x00
-    NiTransform m_kWorld;           // 0x70
-};
 
-// src: PC_PDB_2019 class NiNode
-class NiNode : public NiAVObject
-{
-};
 
 // src: PC_PDB_2019 class TESObjectREFR (TESForm@0, pParentCell@0xb8, data@0xc0, size 0x110)
 // Private stand-in needed for vtable slots 142 (+0x470), 163 (+0x518), 172 (+0x560) and private static pPlayerRefr.

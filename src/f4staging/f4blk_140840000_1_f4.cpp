@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140841c60
 namespace f4m_140841c60 {
@@ -16,14 +18,7 @@ enum ForEachResult {
 };
 }
 
-class NiNode;
 
-class NiAVObject {
-public:
-    void** vftable;
-    uint8_t unk08[0x20];
-    NiNode* m_parent;
-};
 
 struct NiNodeVtbl {
     void* slots[58];
@@ -32,20 +27,6 @@ struct NiNodeVtbl {
     void (*DetachChild)(NiNode* apThis, NiAVObject* apChild);
 };
 
-class NiNode {
-public:
-    NiNodeVtbl* vftable;
-
-    __forceinline void AttachChild(NiAVObject* apChild, bool abFirstAvail)
-    {
-        vftable->AttachChild(this, apChild, abFirstAvail);
-    }
-
-    __forceinline void DetachChild(NiAVObject* apChild)
-    {
-        vftable->DetachChild(this, apChild);
-    }
-};
 
 class TESBoundObject {
 public:
@@ -90,7 +71,7 @@ public:
     {
         if (apRef && apRef->pObjectReference->IsMarker()) {
             NiAVObject* p3D = apRef->Get3D();
-            p3D->m_parent->DetachChild(p3D);
+            p3D->m_pkParent->DetachChild(p3D);
             pTargetNode->AttachChild(p3D, true);
         }
         return BSContainer::kContinue;

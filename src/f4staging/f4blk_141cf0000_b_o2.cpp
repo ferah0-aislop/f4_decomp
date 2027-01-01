@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141cfb010
 namespace f4m_141cfb010 {
@@ -808,10 +809,6 @@ BSNodeReferences* FUN_141cfbaa0()
 
 // @f4 0x141cfbb30
 namespace f4m_141cfbb30 {
-struct NiRTTI {
-    const char* m_name;
-    const NiRTTI* m_base;
-};
 
 extern "C" const NiRTTI DAT_145c08f38;  // NiAVObject RTTI.
 
@@ -820,7 +817,7 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 
     bool IsKindOf(const NiRTTI* type) const {
-        for (const NiRTTI* candidate = GetRTTI(); candidate; candidate = candidate->m_base) {
+        for (const NiRTTI* candidate = GetRTTI(); candidate; candidate = candidate->m_pkBaseRTTI) {
             if (candidate == type)
                 return true;
         }

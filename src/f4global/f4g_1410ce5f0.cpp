@@ -23,6 +23,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 0x1410ce5f0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -90,12 +91,6 @@ public:
     TPointerTarget* pPtr;
 };
 
-// src: PDB 1.10.155 (base, virtual slots 0 to 18, the destructor, the size, 0x10)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (base, the constructors, the destructor, members at their offsets, the size, 0x10)
 class BGSObjectInstance

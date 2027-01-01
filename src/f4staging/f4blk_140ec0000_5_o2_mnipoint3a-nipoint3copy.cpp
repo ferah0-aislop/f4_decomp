@@ -8,6 +8,8 @@
 #include "NiPoint3A.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140ec58c0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -16,16 +18,6 @@ namespace f4m_140ec58c0 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiNode;
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual const void *GetRTTI() const;
-    virtual void *IsFadeNode();
-    virtual NiNode *IsNode();
-    char objectData[0x120 - 8];
-};
 
 
 template <class T> struct NiTObjectArray {
@@ -39,10 +31,6 @@ template <class T> struct NiTObjectArray {
     T &GetAt(unsigned int i) { return m_pBase[i]; }
 };
 
-class NiNode : public NiAVObject {
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_children;
-};
 
 class BSISoundOutputModel {
 public:
@@ -72,8 +60,8 @@ namespace {
 inline NiAVObject *GetFirstChild(NiAVObject *apObj) {
     if (!apObj) return 0;
     NiNode* node = apObj->IsNode();
-    if (!node || node->m_children.GetSize() <= 0) return 0;
-    return node->m_children.GetAt(0);
+    if (!node || node->m_kChildren.GetSize() <= 0) return 0;
+    return node->m_kChildren.GetAt(0);
 }
 
 // src: PC_PDB_2019 0x140ec58c0

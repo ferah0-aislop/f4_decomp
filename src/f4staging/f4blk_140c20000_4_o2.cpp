@@ -48,10 +48,6 @@ public:
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
@@ -68,7 +64,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
 {
-    const unsigned iBits = aHandle.value;
+    const unsigned iBits = aHandle.iBits;
     if (iBits) {
         const unsigned iIndex = iBits & 0x1fffff;
         const unsigned iAge = iBits & 0x3e00000;

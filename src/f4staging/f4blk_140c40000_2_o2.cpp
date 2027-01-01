@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BGSInventoryItem.h"
+#include "MagicItem.h"
+#include "TESForm.h"
 
 // @f4 0x140c421c0
 namespace f4m_140c421c0 {
@@ -687,124 +689,12 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (class names)
-class TESForm {
-public:
-    virtual void VirtualFunction00();
-    virtual void VirtualFunction01();
-    virtual void VirtualFunction02();
-    virtual void VirtualFunction03();
-    virtual void VirtualFunction04();
-    virtual void VirtualFunction05();
-    virtual void VirtualFunction06();
-    virtual void VirtualFunction07();
-    virtual void VirtualFunction08();
-    virtual void VirtualFunction09();
-    virtual void VirtualFunction0A();
-    virtual void VirtualFunction0B();
-    virtual void VirtualFunction0C();
-    virtual void VirtualFunction0D();
-    virtual void VirtualFunction0E();
-    virtual void VirtualFunction0F();
-    virtual void VirtualFunction10();
-    virtual void VirtualFunction11();
-    virtual void VirtualFunction12();
-    virtual void VirtualFunction13();
-    virtual void VirtualFunction14();
-    virtual void VirtualFunction15();
-    virtual void VirtualFunction16();
-    virtual void VirtualFunction17();
-    virtual void VirtualFunction18();
-    virtual void VirtualFunction19();
-    virtual void VirtualFunction1A();
-    virtual void VirtualFunction1B();
-    virtual void VirtualFunction1C();
-    virtual void VirtualFunction1D();
-    virtual void VirtualFunction1E();
-    virtual void VirtualFunction1F();
-    virtual void VirtualFunction20();
-    virtual void VirtualFunction21();
-    virtual void VirtualFunction22();
-    virtual void VirtualFunction23();
-    virtual void VirtualFunction24();
-    virtual void VirtualFunction25();
-    virtual void VirtualFunction26();
-    virtual void VirtualFunction27();
-    virtual void VirtualFunction28();
-    virtual void VirtualFunction29();
-    virtual void VirtualFunction2A();
-    virtual void VirtualFunction2B();
-    virtual void VirtualFunction2C();
-    virtual void VirtualFunction2D();
-    virtual void VirtualFunction2E();
-    virtual void VirtualFunction2F();
-    virtual void VirtualFunction30();
-    virtual void VirtualFunction31();
-    virtual void VirtualFunction32();
-    virtual void VirtualFunction33();
-    virtual void VirtualFunction34();
-    virtual void VirtualFunction35();
-    virtual void VirtualFunction36();
-    virtual void VirtualFunction37();
-    virtual void VirtualFunction38();
-    virtual void VirtualFunction39();
-    virtual void VirtualFunction3A();
-    virtual void VirtualFunction3B();
-    virtual void VirtualFunction3C();
-    virtual void VirtualFunction3D();
-    virtual void VirtualFunction3E();
-    virtual void VirtualFunction3F();
-    virtual void VirtualFunction40();
-    virtual void VirtualFunction41();
-    virtual void VirtualFunction42();
-    virtual void VirtualFunction43();
-    virtual void VirtualFunction44();
-    virtual void VirtualFunction45();
-    virtual void VirtualFunction46();
-    virtual void VirtualFunction47();
-    virtual void VirtualFunction48();
-    virtual void VirtualFunction49();
-    virtual void VirtualFunction4A();
-    virtual void VirtualFunction4B();
-    virtual void VirtualFunction4C();
-    virtual void VirtualFunction4D();
-    virtual void VirtualFunction4E();
-    virtual void VirtualFunction4F();
-    virtual void VirtualFunction50();
-    virtual void VirtualFunction51();
-    virtual void VirtualFunction52();
-    virtual void VirtualFunction53();
-    virtual void VirtualFunction54();
-    virtual void VirtualFunction55();
-    virtual void VirtualFunction56();
-    virtual void VirtualFunction57();
-    virtual void VirtualFunction58();
-    virtual void VirtualFunction59();
-    virtual void VirtualFunction5A();
-    virtual void VirtualFunction5B();
-    virtual void VirtualFunction5C();
-    virtual void VirtualFunction5D();
-    virtual void VirtualFunction5E();
-    virtual void VirtualFunction5F();
-    virtual void VirtualFunction60();
-    virtual void VirtualFunction61();
-    virtual void VirtualFunction62();
-    virtual void VirtualFunction63();
-    virtual void VirtualFunction64();
-    virtual void VirtualFunction65();
-    virtual void VirtualFunction66();
-};
 
 // The spell type an active effect reports.  Reasoned name; 10 marks an addiction.
 enum SPELL_TYPE {
     SPELL_TYPE_ADDICTION = 10
 };
 
-// src: PC_PDB_2019 (class name); the spell type is read through the vtable.
-class MagicItem : public TESForm {
-public:
-    virtual SPELL_TYPE GetSpellType() const;
-};
 
 // src: PC_PDB_2019 (class name)
 class EffectSetting {

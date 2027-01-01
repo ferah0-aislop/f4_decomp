@@ -6,18 +6,13 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140598b30
 namespace f4m_140598b30 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -32,7 +27,7 @@ public:
         return *this;
     }
 
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
+    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.iBits == ahHandle.kHandle.iBits; }
 
     Handle kHandle;
 };
@@ -94,7 +89,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -241,13 +236,9 @@ class TESTopic;
 class ViewCasterBase;
 
 extern unsigned DAT_1438cce04;
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle() { this->value = DAT_1438cce04; }
+  BSPointerHandle() { this->iBits = DAT_1438cce04; }
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
@@ -388,9 +379,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -600,7 +591,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
             FUN_140e452b0(process, actor, sphead.ptr);
             Actor *headActor = sphead.ptr->AsActor();
             if (headActor)
-              actor->hDialogueTarget.value = headActor->GetHandle().value;
+              actor->hDialogueTarget.iBits = headActor->GetHandle().iBits;
             fHeadTrackChangeTimer = FUN_1406606a0(DAT_14371aa60, DAT_14371aa48);
             FUN_140da7430(actor, QFaceHeadTrackTarget(apParentScene));
           } else

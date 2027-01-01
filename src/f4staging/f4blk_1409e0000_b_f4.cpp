@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409eb680
 namespace f4m_1409eb680 {
@@ -70,11 +71,6 @@ protected:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

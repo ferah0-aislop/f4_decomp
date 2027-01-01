@@ -77,7 +77,6 @@ public:
 	int m_initialCapacity;
 };
 
-class NiRTTI;
 
 // src: PDB 1.10.155 (the virtual slots up to IsNode, by their names)
 class NiObject
@@ -90,15 +89,7 @@ public:
 	virtual const NiNode* IsNode() const;
 };
 
-// src: PDB 1.10.155 (the base chain only)
-class NiObjectNET : public NiObject
-{
-};
 
-// src: PDB 1.10.155 (the base chain only)
-class NiAVObject : public NiObjectNET
-{
-};
 
 
 // src: PDB 1.10.155 (the base and the scene-object member)

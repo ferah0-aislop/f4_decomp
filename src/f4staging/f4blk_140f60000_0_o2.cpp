@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "NiPoint3.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f60040
 namespace f4m_140f60040 {
@@ -294,11 +295,6 @@ public:
     unsigned nVisFlags;
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -308,7 +304,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* p = spInstanceData;
-        if (p && !_InterlockedDecrement(&p->refCount))
+        if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
             delete p;
     }
 };

@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -118,19 +120,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 TESForm* FUN_140152c90(unsigned int auiFormID);
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class HandleManager;
 

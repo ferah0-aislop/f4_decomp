@@ -6,16 +6,13 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14058e050
 namespace f4m_14058e050 {
 class Actor;
 class TESObjectREFR;
 class TESObjectCELL;
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() { value = 0; }

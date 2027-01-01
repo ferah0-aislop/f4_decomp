@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c44010
 namespace f4m_141c44010 {
@@ -355,14 +356,6 @@ public:
 
 class NiCamera;
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAnimationKey {
 public:

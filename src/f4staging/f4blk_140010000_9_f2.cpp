@@ -3,23 +3,19 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400197e0
 namespace f4m_1400197e0 {
 class Actor;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

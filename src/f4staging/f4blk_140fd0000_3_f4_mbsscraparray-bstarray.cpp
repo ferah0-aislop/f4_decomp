@@ -8,6 +8,9 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140fd3680
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -73,29 +76,7 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-
-// Holds a read lock for its scope.
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Holds a write lock for its scope.
 class BSAutoWriteLock {
@@ -143,19 +124,11 @@ public:
     uint32_t uiHandle;
 };
 
-class TESBoundObject;
 class TESObjectCELL;
 class TESAmmo;
 class TESContainer;
 class TESObjectREFR;
 
-class BGSInventoryItem {
-public:
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 struct InventoryItemArray {
     BGSInventoryItem* pItems;

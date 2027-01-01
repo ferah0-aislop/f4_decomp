@@ -218,13 +218,6 @@ public:
     Table<Key, Value> kTable;
 };
 
-class NiObjectNET
-{
-public:
-    void* vtable;
-    unsigned __int64 uiRefCount;
-    BSFixedString m_kName;
-};
 
 
 class NiObject

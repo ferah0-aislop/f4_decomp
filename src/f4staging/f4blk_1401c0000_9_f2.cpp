@@ -4,14 +4,13 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 // @f4 0x1401c9860
 namespace f4m_1401c9860 {
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion
 {
@@ -39,50 +38,8 @@ public:
     float m_fScale;
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // +0x00
-    NiPoint3 m_Translate;   // +0x30
-    float m_fScale;         // +0x3c
-};
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    uint64_t unk8;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    NiTransform m_kLocal;   // +0x30
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t m_uFlags;      // +0x108
-};
 
 class NiBlendTransformInterpolator
 {

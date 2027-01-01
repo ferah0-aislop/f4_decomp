@@ -7,6 +7,8 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "Setting.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14051f4b0
 namespace f4m_14051f4b0 {
@@ -494,17 +496,7 @@ struct SCRIPT_PARAMETER;
 class TESObjectREFR;
 class ScriptLocals;
 
-template <unsigned int INDEX_BITS, unsigned int FLAG_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

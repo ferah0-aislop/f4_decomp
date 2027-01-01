@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_140370000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14037d010
 namespace f4m_14037d010 {
@@ -354,17 +356,12 @@ struct BSSpinLockMember : BSSpinLock {
     }
 };
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned uiHandle;
-    BSUntypedPointerHandle() throw() : uiHandle(0) {}
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
 public:
     Handle hHandle;
     BSPointerHandle() throw() {}
     BSPointerHandle &operator=(const BSPointerHandle &h) throw() {
-        hHandle.uiHandle = h.hHandle.uiHandle;
+        hHandle.iBits = h.hHandle.iBits;
         return *this;
     }
 };

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1402c2af0
 namespace f4m_1402c2af0 {
@@ -84,27 +85,22 @@ private:
 
 bool ResolveHandle_14000ac90(const unsigned int* handle, SmartPtr_14000ac90& ref);
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-    explicit BSPointerHandle(unsigned int value) { handle.value = value; }
+    explicit BSPointerHandle(unsigned int value) { handle.iBits = value; }
 
-    unsigned int GetValue() const { return handle.value; }
+    unsigned int GetValue() const { return handle.iBits; }
     TESObjectREFR* AcquireReference() const {
         SmartPtr_14000ac90 ref;
-        ResolveHandle_14000ac90(&handle.value, ref);
+        ResolveHandle_14000ac90(&handle.iBits, ref);
         return ref.ptr;
     }
 
     SmartPtr_14000ac90 ResolveReference() const {
         SmartPtr_14000ac90 ref;
-        ResolveHandle_14000ac90(&handle.value, ref);
+        ResolveHandle_14000ac90(&handle.iBits, ref);
         return ref;
     }
 
@@ -372,13 +368,9 @@ class TESQuest;
 class TESTopic;
 
 extern unsigned DAT_1438cce04;
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle() { this->value = DAT_1438cce04; }
+  BSPointerHandle() { this->iBits = DAT_1438cce04; }
   BSPointerHandle(const BSPointerHandle &other) { this->value = other.value; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -488,9 +480,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

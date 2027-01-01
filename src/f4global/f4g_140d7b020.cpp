@@ -15,6 +15,7 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -174,7 +175,6 @@ class TESPackage;
 class TESProgress;
 class TESRace;
 class TESWaterForm;
-class TBO_InstanceData;
 class BSISoundDescriptor;
 
 
@@ -551,12 +551,6 @@ class Pathing
 {
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: its reference count at 0x8)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019 (BGSObjectInstance, 16 bytes)
 class BGSObjectInstance

@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140e70000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
 #include "BSFaceGenAnimationData.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140e78010
 namespace f4m_140e78010 {
@@ -491,13 +494,7 @@ void FUN_140e78340(void* object)
 
 // @f4 0x140e783c0
 namespace f4m_140e783c0 {
-class NiAVObject
-{
-};
 
-class NiNode : public NiAVObject
-{
-};
 class BGSBodyPart;
 class MiddleHighProcessData;
 
@@ -1242,15 +1239,6 @@ extern "C" uint8_t FUN_140e78da0()
 // @f4 0x140e78dd0
 namespace f4m_140e78dd0 {
 class Actor;
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-    bool operator==(const BSUntypedPointerHandle& other) const { return value == other.value; }
-private:
-    uint32_t value;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;

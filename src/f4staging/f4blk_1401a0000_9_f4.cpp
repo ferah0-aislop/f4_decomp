@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1401a96e0
 namespace f4m_1401a96e0 {
@@ -18,11 +19,6 @@ namespace BSContainer {
 
 class BGSEquipSlot;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 
 class ExtraDataList {
 public:
@@ -37,7 +33,7 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
         TBO_InstanceData* p = pInstanceData;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
+        if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0) {
             delete p;
         }
     }

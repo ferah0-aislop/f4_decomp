@@ -965,12 +965,6 @@ inline const T& FieldAt(const void* object, size_t offset)
     return *reinterpret_cast<const T*>(static_cast<const char*>(object) + offset);
 }
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t value;
-};
 
 
 class TESObjectREFR;
@@ -1005,7 +999,7 @@ bool Actor::CanRotate()
         const unsigned fly = FlyState();
         if (fly == 0 || fly == 3) {
             const AIProcess* process = FieldAt<AIProcess*>(this, 0x300);
-            if (GetCurrentProcessType() != kHighProcess || process->GetPathLookAtTarget().value == 0)
+            if (GetCurrentProcessType() != kHighProcess || process->GetPathLookAtTarget().iBits == 0)
                 return true;
         }
     }

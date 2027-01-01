@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e40000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
@@ -26,22 +27,18 @@ class TESObjectREFR;
 class TESPackage;
 struct REFR_LOCK;
 template <class T> class NiPointer;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
 template <class T, class Handle> class BSPointerHandle {
 public:
   Handle hHandle;
   BSPointerHandle();
-  BSPointerHandle(const BSPointerHandle &h) { hHandle.uiHandle = h.hHandle.uiHandle; }
+  BSPointerHandle(const BSPointerHandle &h) { hHandle.iBits = h.hHandle.iBits; }
   inline NiPointer<T> get() const;
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 extern const unsigned DAT_1438cce04;
 template <class T, class Handle> inline BSPointerHandle<T, Handle>::BSPointerHandle() {
-  hHandle.uiHandle = DAT_1438cce04;
+  hHandle.iBits = DAT_1438cce04;
 }
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -133,7 +130,7 @@ extern BSHandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  unsigned uiHandle = aHandle.hHandle.uiHandle;
+  unsigned uiHandle = aHandle.hHandle.iBits;
   if (uiHandle) {
     unsigned uiIndex = uiHandle & 0x1fffff;
     unsigned uiAge = uiHandle & 0x3e00000;
@@ -150,7 +147,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  unsigned uiHandle = aHandle.hHandle.uiHandle;
+  unsigned uiHandle = aHandle.hHandle.iBits;
   if (uiHandle) {
     unsigned uiIndex = uiHandle & 0x1fffff;
     unsigned uiAge = uiHandle & 0x3e00000;
@@ -400,13 +397,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;

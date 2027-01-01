@@ -6,12 +6,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSGeometry.h"
 
 // @f4 0x140649190
 namespace f4m_140649190 {
-class BSGeometry : public NiRefObject
-{
-};
 
 
 struct TextureEntry;

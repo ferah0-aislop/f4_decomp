@@ -15,6 +15,8 @@
 #include <string.h>
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
 
 // @f4 0x140518080
 namespace f4m_140518080 {
@@ -318,18 +320,8 @@ bool FUN_140518300()
 
 // @f4 0x140518310
 namespace f4m_140518310 {
-class NiNode;
-class NiTimeController;
-class NiExtraData;
-class NiCollisionObject;
-class NiRTTI;
-class NiStream;
-class NiCloningProcess;
-class NiObjectGroup;
 class NiViewerStringsArray;
-class NiUpdateData;
 class NiCullingProcess;
-class NiAVObject;
 class BSFlattenedBoneTree;
 class BSFlattenedBoneRef;
 
@@ -372,13 +364,6 @@ public:
 
 };
 
-class NiTransform
-{
-public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
 class NiBound
 {
@@ -387,82 +372,8 @@ public:
     float m_fRadius;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual void* IsSwitchNode();
-    virtual void* IsFadeNode();
-    virtual void* IsMultiBoundNode();
-    virtual void* IsGeometry();
-    virtual void* IsTriShape();
-    virtual void* IsDynamicTriShape();
-    virtual void* IsSegmentedTriShape();
-    virtual void* IsSubIndexTriShape();
-    virtual void* IsEffect();
-    virtual void* IsLight();
-    virtual void* IsNiCamera();
-    virtual void* IsBoneNode();
-    virtual void* IsParticleSystem();
-    virtual void* IsLODNode();
-    virtual void* IsBSLODTriShape();
-    virtual void* IsFlattenedBoneTree();
-    virtual void* IsShaderProperty();
-    virtual void* IsAlphaProperty();
-    virtual void* IsVertexDesc();
-    virtual void* IsWaterObject();
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-    virtual void LoadBinary(NiStream& arStream);
-    virtual void LinkObject(NiStream& arStream);
-    virtual bool RegisterStreamables(NiStream& arStream);
-    virtual void SaveBinary(NiStream& arStream);
-    virtual bool IsEqual(NiObject* apObject);
-    virtual void ProcessClone(NiCloningProcess& arCloning);
-    virtual void PostLinkObject(NiStream& arStream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual uint32_t GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup* apGroup);
-    virtual void* IsControllerManager();
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    virtual void UpdateControllers(NiUpdateData& arData);
-    virtual void PerformOp(void* apOp);
-    virtual void AttachProperty(void* apProperty);
-    virtual void SetMaterialNeedsUpdate(bool abNeedsUpdate);
-    virtual void SetDefaultMaterialNeedsUpdateFlag(bool abFlag);
-    virtual void SetSelectiveUpdateFlags(bool& arSelectiveUpdate, bool abSelectiveUpdateTransforms, bool& arRigid);
-    virtual void SetSelectiveUpdatePropertyControllers(bool abFlag);
-    virtual void SetAppCulled(bool abAppCulled);
-    virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
-
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiCollisionObject* m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 class NiCamera : public NiAVObject
 {
@@ -475,7 +386,6 @@ public:
     NiCamera* spCamera;
 };
 
-class TESObjectREFR;
 class TESWorldSpace;
 class TES;
 class PlayerCharacter
@@ -660,7 +570,7 @@ bool Script::ToggleLODLandFunction(SCRIPT_PARAMETER const* apParameters, char co
                 }
                 pManager->SetCullState(cs);
                 BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_TYPE_2;
-                pManager->Update(DAT_145aa4358->spCamera->m_kWorld.translate, eType, false);
+                pManager->Update(DAT_145aa4358->spCamera->m_kWorld.m_Translate, eType, false);
             }
         }
     }

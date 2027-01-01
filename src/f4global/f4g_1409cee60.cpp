@@ -24,11 +24,6 @@ class TESObjectARMO;
 class TESObjectCELL;
 class TESWorldSpace;
 
-template<int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;

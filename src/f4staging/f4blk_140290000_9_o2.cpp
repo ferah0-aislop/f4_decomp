@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140290000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -8,6 +10,11 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include "NiRefObject.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint4.h"
+#include "NiTransform.h"
 
 // @f4 0x140299090
 namespace f4m_140299090 {
@@ -108,31 +115,8 @@ bool FUN_140299200(void* context, ManagedObject* const& object)
 
 // @f4 0x140299250
 namespace f4m_140299250 {
-struct NiNode;
-struct NiAVObject;
-struct __declspec(align(16)) NiPoint4 {
-    NiPoint4& operator=(const NiPoint4& src) { Set(src.x, src.y, src.z, src.w); return *this; }
-    void Set(float fX, float fY, float fZ, float fW) { x = fX; y = fY; z = fZ; w = fW; }
-    float x, y, z, w;
-};
-struct NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
-struct NiAVObject : NiRefObject {
-    char pad[0x60];
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
-struct NiUpdateData {
-    float fTime;
-    void* pCamera;
-    void* pReserved;
-    int uiFlags;
-    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
-};
 
 struct ArgsType {
     void* pExtra;
@@ -174,7 +158,7 @@ bool FUN_140299250(Actor* apActor, const BSFixedString& arBoneName, NiTransform&
         FUN_141ba3be0(spskeleton.p, update);
         NiAVObject* bone = FUN_141c93980(spskeleton.p, arBoneName, true, true);
         if (bone) {
-            arReferencePose = bone->m_kLocal;
+            arReferencePose = bone->m_kWorld;
             result = true;
         }
     }

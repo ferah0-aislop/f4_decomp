@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1401a8050
 namespace f4m_1401a8050 {
@@ -284,12 +285,6 @@ public:
     T* pPtr;
 };
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iBits;
-};
 
 template <class T, class Base>
 class BSPointerHandle : public Base

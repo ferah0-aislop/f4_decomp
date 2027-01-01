@@ -10,6 +10,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411df190
 namespace f4m_1411df190 {
@@ -101,21 +103,9 @@ void CombatPathManager::RemovePath(const CombatPath* apPath)
 namespace f4m_1411df560 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
 class Actor : public TESObjectREFR

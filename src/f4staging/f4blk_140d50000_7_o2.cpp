@@ -16,6 +16,8 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d570c0
 namespace f4m_140d570c0 {
@@ -723,15 +725,7 @@ extern const NiPoint3 DAT_145c08da0;
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 extern uint32_t DAT_1438cce04;
 
@@ -743,7 +737,7 @@ public:
     static BSPointerHandle<T> GetHandle(T* apObject) {
         if (apObject && !(apObject->uiRefCount & 0x3ff)) {
             BSPointerHandle<T> hNone;
-            hNone.uiHandle = DAT_1438cce04;
+            hNone.iBits = DAT_1438cce04;
             return hNone;
         }
         return CreateHandle(apObject);
@@ -789,10 +783,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

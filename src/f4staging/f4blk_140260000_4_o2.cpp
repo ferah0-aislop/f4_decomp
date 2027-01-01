@@ -12,6 +12,9 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x140264050
 namespace f4m_140264050 {
@@ -88,18 +91,7 @@ uint32_t FUN_140264090(ArrayCollector* collector, RefCountedObject* object)
 
 // @f4 0x140264110
 namespace f4m_140264110 {
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class NiAVObject : public NiObject
 {
@@ -925,9 +917,6 @@ class ScrapHeap;
 void FUN_141b10fc0(BSTArrayBase* array);
 
 
-// src: RTTI (class key)
-class BSGeometry : public NiRefObject {
-};
 
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 

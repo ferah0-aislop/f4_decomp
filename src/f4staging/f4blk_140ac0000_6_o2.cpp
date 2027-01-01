@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ac63e0
 namespace f4m_140ac63e0 {
@@ -226,12 +227,6 @@ namespace f4m_140ac6600 {
 // Types used by this function (stand-ins at their real sizes and offsets).
 // ---------------------------------------------------------------------------
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_Handle;      // 00
-};
 
 class TESObjectREFR;
 

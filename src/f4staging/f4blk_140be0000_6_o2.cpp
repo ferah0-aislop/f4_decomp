@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -894,18 +895,6 @@ extern __declspec(align(16)) const __m128 DAT_145a68fd0;
 extern __declspec(align(16)) const __m128 DAT_142c49380;
 extern float DAT_145a68f88;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     NiPoint3A() {}
     hkVector4f ToHavok() const {
@@ -915,16 +904,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     }
 };
 
-struct NiTransform {
-    float rotate[12];
-    NiPoint3 translate;
-    float scale;
-};
-class NiAVObject : public NiRefObject {
-public:
-    char pad10[0x70 - 0x10];
-    NiTransform world;
-};
 
 class PlayerCamera {
 public:
@@ -1036,9 +1015,9 @@ void VATSMenuPrivate::PartInfo::IssueRaycast() {
         NiPoint3A camPos;
         DAT_1458ceb28->GetCameraPosition(camPos, true);
         hkVector4f raycastToHK;
-        raycastToHK(0) = spPartObj->world.translate.x * DAT_145a68f88;
-        raycastToHK(1) = spPartObj->world.translate.y * DAT_145a68f88;
-        raycastToHK(2) = spPartObj->world.translate.z * DAT_145a68f88;
+        raycastToHK(0) = spPartObj->m_kWorld.m_Translate.x * DAT_145a68f88;
+        raycastToHK(1) = spPartObj->m_kWorld.m_Translate.y * DAT_145a68f88;
+        raycastToHK(2) = spPartObj->m_kWorld.m_Translate.z * DAT_145a68f88;
         raycastToHK(3) = 0.0f;
         hknpRayCastQuery raycastInput(camPos.ToHavok(), raycastToHK);
         raycastInput.m_filterData.m_collisionFilterInfo = DAT_145aa4388->GetCollisionFilter().group << 16;

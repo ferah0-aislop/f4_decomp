@@ -1,6 +1,8 @@
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 extern __declspec(align(16)) const float DAT_142c48f50[4];
 
@@ -43,13 +45,6 @@ inline NiMatrix3 &NiMatrix3::Transpose(NiMatrix3 &result) const {
 }
 
 class NiCamera;
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera *pCamera;
-    unsigned int Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 class NiAVObject;
 struct NodeMethods {

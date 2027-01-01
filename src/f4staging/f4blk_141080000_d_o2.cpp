@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14108d250
 namespace f4m_14108d250 {
@@ -27,11 +28,7 @@ enum ACTOR_LOS_LOCATION : int;
 class Actor;
 
 // src: PC_PDB_2019 0x140023870
-template <int IndexBits, int AgeShift>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
+
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle {
@@ -363,7 +360,7 @@ public:
     CombatTargetPointer(const CombatTargetHandle& target, Actor*& owned)
     {
         owned = nullptr;
-        if (target.handle.handle.value) {
+        if (target.handle.handle.iBits) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(target.handle, ownedActor);
             actor = ownedActor.get();
             owned = actor;

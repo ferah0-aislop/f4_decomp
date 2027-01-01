@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140eacef0
 namespace f4m_140eacef0 {
@@ -66,17 +68,7 @@ public:
 
 class TESNPC : public TESForm {};
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-public:
-    bool operator==(const BSPointerHandle& other) const { return this->value == other.value; }
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 extern const ObjectRefHandle DAT_1438cce04;

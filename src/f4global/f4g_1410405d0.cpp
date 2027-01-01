@@ -11,6 +11,8 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include <new>
+#include "BSAutoReadLock.h"
+#include "TBO_InstanceData.h"
 
 class Actor;
 class SpellItem;
@@ -24,12 +26,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }
 
-// Stand-in: the instance data of an object (reference counted, virtual destructor).
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // Stand-in: the intrusive smart pointer over BSIntrusiveRefCounted.
 template <class T> class BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>
@@ -499,19 +495,6 @@ struct TESContainer
     uint32_t numContainerObjects;       // 0x10
 };
 
-// Stand-in: the scoped read lock.
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class Actor : public TESObjectREFR
 {

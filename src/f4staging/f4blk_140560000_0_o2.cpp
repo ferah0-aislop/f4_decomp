@@ -9,6 +9,7 @@
 #include <stdarg.h>
 #include "TESForm.h"
 #include "FORM.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140560060
 namespace f4m_140560060 {
@@ -1374,11 +1375,6 @@ bool FUN_140560cb0(void* unused, Record** recordSlot) {
 
 // @f4 0x140560d00
 namespace f4m_140560d00 {
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class ExtraDataList {
 public:
   TBO_InstanceData *GetInstanceData() const throw();
@@ -1397,7 +1393,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
 };

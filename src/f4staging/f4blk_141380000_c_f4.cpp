@@ -6,6 +6,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 
 // @f4 0x14138c440
@@ -293,11 +295,7 @@ enum ENUM_FORM_ID {
     kFormType_None = 0
 };
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject {};
 
-// src: PC_PDB_2019 (class name)
-class NiNode : public NiAVObject {};
 
 
 

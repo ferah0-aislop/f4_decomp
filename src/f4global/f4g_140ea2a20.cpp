@@ -26,6 +26,7 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "BGSObjectInstance.h"
+#include "IKeywordFormBase.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -296,14 +297,6 @@ public:
     unsigned char unknown01b[0x5];
 };
 
-// src: PDB 1.10.155 (class: the destructor, virtual slots 0 to 2; the size, 0x8)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apData) const = 0;
-};
 
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 class TESObjectREFR;
 template <>
@@ -225,12 +226,6 @@ public:
     unsigned int uiRefCount;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    unsigned int uiRefCount;
-};
 
 class BGSObjectInstance
 {

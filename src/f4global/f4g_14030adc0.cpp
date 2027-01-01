@@ -2,6 +2,9 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSScrapArray.h"
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -31,26 +34,6 @@ inline void* operator new[](size_t size)
     return MemoryManager::GetSingleton().Allocate(size, 0, false);
 }
 
-// A lock with readers and writers.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint8_t pad00[8];
-};
-// Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->UnlockRead();
-        }
-    }
-    BSReadWriteLock* lock;
-};
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
@@ -74,15 +57,7 @@ void FUN_141b10fc0(BSTArrayBase* array);
 
 // A BSTArray block taken from a scrap heap.  src: PC_PDB_2019 (class name); layout src: modding community (the
 // scrap_ctor family)
-class BSScrapArrayAllocator {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate();
 
-    ScrapHeap* heap;
-    void* data;
-    uint32_t capacity;
-};
 
 // A BSTArray in scrap memory.  src: PC_PDB_2019 (class name)
 template <class T>

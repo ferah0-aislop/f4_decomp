@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESFaction.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413ea350
 namespace f4m_1413ea350 {
@@ -46,8 +48,6 @@ public:
     T* m_pObject;
 };
 
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface
 {

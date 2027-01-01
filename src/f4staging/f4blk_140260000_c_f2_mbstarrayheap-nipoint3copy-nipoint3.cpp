@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -13,6 +14,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14026ca90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -28,7 +30,6 @@ namespace f4m_14026ca90 {
 
 
 class TESObjectCELL;
-struct NiUpdateData;
 
 // src: PDB 1.10.155 (the local transform at 0x30 and the virtual slots); a private stand-in until include/ has it
 class NiAVObject : public NiRefObject
@@ -183,17 +184,6 @@ bool WithinTolerance(const float* pfA, const float* pfB, float fEps)
     return true;
 }
 
-// The update data this function passes zeroed; the field names are ours.
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-
-    float fTime;
-    void* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiRenderObjects;
-    uint32_t uiFadeNodeDepth;
-};
 
 // Only the point at 0x700 is used here; the holder's name is ours.
 struct PlayerPositionHolder

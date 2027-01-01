@@ -6,6 +6,7 @@
 #include <atomic>
 #include "BaseFormComponent.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e1f180
 namespace f4m_140e1f180 {
@@ -1393,14 +1394,14 @@ int FUN_140e1ff60(SearchList* list, SearchData* search)
 // @f4 0x140e1ffd0
 namespace f4m_140e1ffd0 {
 // src: PC_PDB_2019 0x140e1ffd0
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
+
 struct BGSObjectInstanceT { void* field00; TBO_InstanceData* instance; };
 struct ObjectEquipParams { const TBO_InstanceData* GetInstanceData(const BGSObjectInstanceT& aEquipItem); };
 struct P { TBO_InstanceData* ptr; };
 const TBO_InstanceData* ObjectEquipParams::GetInstanceData(const BGSObjectInstanceT& aEquipItem)
 {
     P h = { aEquipItem.instance };
-    if (h.ptr != nullptr && _InterlockedDecrement(&h.ptr->refCount) == 0) delete h.ptr;
+    if (h.ptr != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&h.ptr->uiRefCount)) == 0) delete h.ptr;
     return h.ptr;
 }
 }   // namespace f4m_140e1ffd0

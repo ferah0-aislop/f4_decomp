@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "MagicItem.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f48930
 namespace f4m_140f48930 {
@@ -159,14 +160,6 @@ class TESObjectWEAP : public TESBoundObject
 {
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: intrusively counted, count at +8, virtual destructor in slot 0)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BGSObjectInstanceT: the object and its instance data)
 template <class T>
@@ -527,7 +520,7 @@ void AttackBlockHandler::DoRightAttack()
                 FUN_140dffd00(DAT_145aa4388.m_pObject, &currentWeapon, DAT_1458e2998);
                 FUN_140438a10((TESBoundObject*)currentWeapon.pObject);
                 TBO_InstanceData* instanceData = currentWeapon.spInstanceData;
-                if (instanceData != nullptr && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
+                if (instanceData != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0)
                     delete instanceData;
                 DAT_145aa4388->fFireWeaponEventTimer = DAT_14372a8c0;
             }

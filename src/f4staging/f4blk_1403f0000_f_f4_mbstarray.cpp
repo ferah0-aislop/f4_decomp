@@ -8,6 +8,9 @@
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1403ff2d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -53,11 +56,6 @@ public:
 class TESObjectREFR;
 class TESObjectARMO : public TESForm {};
 enum BIPED_OBJECT : int;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -67,7 +65,7 @@ public:
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
     if (data) {
-      long n = _InterlockedDecrement(&data->refCount);
+      long n = _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount));
       if (n == 0)
         delete data;
     }
@@ -284,7 +282,6 @@ namespace f4m_1403ff5c0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESForm;
-class TESBoundObject;
 class TESAmmo;
 class TESContainer;
 
@@ -292,14 +289,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-// Instance data shared by object instances; intrusively reference counted (count at 0x08).
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 0x08
-};
 
 template <class T>
 class BSTSmartPointer
@@ -308,7 +297,7 @@ public:
     ~BSTSmartPointer()
     {
         T* object = pObject;
-        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     }
 
@@ -331,28 +320,7 @@ public:
     void* FUN_140154b60(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -656,11 +624,6 @@ enum BIPED_OBJECT : int;
 enum COMBAT_WEAPON_TYPE : int;
 enum WEAPON_TYPE : int;
 extern const BIPED_OBJECT DAT_1436e5538[12];
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -670,7 +633,7 @@ public:
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
     if (data) {
-      long n = _InterlockedDecrement(&data->refCount);
+      long n = _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount));
       if (n == 0)
         delete data;
     }
@@ -898,7 +861,6 @@ namespace f4m_1403ffbd0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESForm;
-class TESBoundObject;
 class TESObjectLIGH;
 class TESContainer;
 
@@ -906,14 +868,6 @@ namespace BSContainer {
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-// Instance data shared by object instances; intrusively reference counted (count at 0x08).
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 0x08
-};
 
 template <class T>
 class BSTSmartPointer
@@ -922,7 +876,7 @@ public:
     ~BSTSmartPointer()
     {
         T* object = pObject;
-        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
             delete object;
     }
 
@@ -945,28 +899,7 @@ public:
     void* FUN_140154b60(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase

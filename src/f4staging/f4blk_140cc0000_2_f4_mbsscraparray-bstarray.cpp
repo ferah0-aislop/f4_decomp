@@ -6,6 +6,7 @@
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <string.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140cc2340
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -36,18 +37,13 @@ public:
 
 class TESObjectREFR;
 
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) { this->handle = arOther.handle; }
-    bool operator==(const BSPointerHandle& arOther) const { return this->handle == arOther.handle; }
+    BSPointerHandle(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; }
+    bool operator==(const BSPointerHandle& arOther) const { return this->iBits == arOther.iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -240,7 +236,7 @@ struct BSTScatterTableDefaultHashPolicy<ObjectRefHandle> {
     static unsigned int Hash(const ObjectRefHandle& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };

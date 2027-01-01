@@ -17,6 +17,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -269,13 +270,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (members, the copy constructor)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (base, the copy constructor)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

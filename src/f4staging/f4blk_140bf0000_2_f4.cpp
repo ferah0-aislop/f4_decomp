@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bf0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -95,11 +96,6 @@ public:
     operator T *() const { return m_pObject; }
     T *operator->() const { return m_pObject; }
     T &operator*() const { return *m_pObject; }
-};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    unsigned int iBits;
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 template <class Handle> class BSPointerHandleManager {

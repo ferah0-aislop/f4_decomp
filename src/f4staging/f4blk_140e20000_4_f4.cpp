@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e24290
 namespace f4m_140e24290 {
@@ -37,17 +38,12 @@ class BGSAttackDataMap : public NiRefObject {
 public:
     bool FindAttackData(const BSFixedString &arEvent, NiPointer<BGSAttackData> &arspAttackData) const;
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 template <class T> class BSTSmartPointer {
 public:
     ~BSTSmartPointer() {
         T *ptr = p;
         if (ptr) {
-            unsigned int uiCount = _InterlockedDecrement(&ptr->refCount);
+            unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount));
             if (uiCount == 0)
                 delete ptr;
         }

@@ -9,6 +9,9 @@
 #include "TESFileContainer.h"
 #include <intrin.h>
 #include "BGSLoadGameBuffer.h"
+#include "TBO_InstanceData.h"
+#include "BGSInventoryItem.h"
+#include "BSIntrusiveRefCounted.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -17,11 +20,9 @@ class BGSSoundTagComponent;
 class BSFixedString;
 struct FORM;
 struct FORM_GROUP;
-class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
 class TESObjectREFR;
-class BGSInventoryItem;
 namespace BGSMod { namespace Template {
     class Items;
 }}
@@ -105,26 +106,10 @@ public:
     const BGSInventoryItem* GetInventoryItem(const TESBoundObject* apObject) const;   // src: PC_PDB_2019 (map)   // src: reasoned (parameter name)
 };
 
-// src: PC_PDB_2019 BGSInventoryItem (map ?GetInstanceData@BGSInventoryItem@@QEBAPEAVTBO_InstanceData@@I@Z)
-class BGSInventoryItem
-{
-public:
-    TBO_InstanceData* GetInstanceData(unsigned int auiStackID) const;   // src: reasoned (parameter name)
-};
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;   // 0x0
-};
 
 // src: PC_PDB_2019 TBO_InstanceData (shared/tesforms/objects/tesobject.h:160, size 0x10, BSIntrusiveRefCounted at 0x8)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();   // slot 0: deleting destructor, called with 1 on the last release
-};
+
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 

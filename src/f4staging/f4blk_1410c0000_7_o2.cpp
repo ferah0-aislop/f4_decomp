@@ -672,23 +672,7 @@ CombatBehaviorThread::~CombatBehaviorThread()
 // @f4 0x1410c7930
 namespace f4m_1410c7930 {
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void FUN_140d06d40(BSFixedString& string);     // loads a pooled string
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 
 // src: symbol map (SaveGameWarning)
@@ -1361,23 +1345,7 @@ bool AreBehaviorNodesRelated(const void *first, const void *second) {
 // @f4 0x1410c7de0
 namespace f4m_1410c7de0 {
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void FUN_140d06d40(BSFixedString& string);     // loads a pooled string
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 
 // src: symbol map (SaveGameWarning)
@@ -1572,23 +1540,7 @@ void Node::FUN_1410c7ec0() {
 // @f4 0x1410c7f30
 namespace f4m_1410c7f30 {
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    uint32_t LoadVariableSizedValue();
-    void FUN_140d06d40(BSFixedString& string);     // loads a pooled string
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    uint8_t pad00[0x28];
-};
 
 
 // src: symbol map (SaveGameWarning)

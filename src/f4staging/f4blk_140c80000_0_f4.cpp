@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,14 +11,10 @@
 #include "TESObjectCELL.h"
 #include "HandleManager.h"
 #include "NiAVObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c800b0
 namespace f4m_140c800b0 {
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 
 template <class T> class NiPointer {
@@ -57,7 +54,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle,
                                                                   NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
@@ -205,11 +202,8 @@ ShaderReferenceEffect::ShaderReferenceEffect(ReferenceEffectController &arContro
 
 // @f4 0x140c80900
 namespace f4m_140c80900 {
-class NiNode;
-class NiRTTI;
 class TESObjectCELL;
 class BSEffectShaderData;
-class TESBoundObject;
 
 
 // src: RTTI (NiObject)
@@ -220,9 +214,6 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
-// src: RTTI (NiAVObject)
-class NiAVObject : public NiObject {
-};
 
 
 // src: RTTI (BaseFormComponent)
@@ -231,7 +222,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-class TESFile;
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm : public BaseFormComponent {
@@ -332,20 +322,9 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
+
 
 // The player.
 extern TESObjectREFR* DAT_1459d6fd0;

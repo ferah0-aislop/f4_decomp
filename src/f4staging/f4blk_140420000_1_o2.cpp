@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140420000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140421060
 namespace f4m_140421060 {
@@ -419,28 +422,7 @@ class TBO_InstanceData;
 // src: RTTI
 class TESObjectREFR;
 
-// A handle to a game object: an index and a use count in 32 bits.  src: modding community (CommonLibF4); layout src:
-// reasoned
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// A handle to an object of one type.  src: modding community (CommonLibF4)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : untyped(other.untyped) {}
-
-    bool operator==(const BSPointerHandle& other) const { return untyped.handle == other.untyped.handle; }
-
-    Handle untyped;
-};
 
 // src: RTTI
 class ExtraDataList {

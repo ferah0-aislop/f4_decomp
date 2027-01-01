@@ -9,6 +9,7 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 extern const __m128 DAT_142c49380;
 extern const __m128 DAT_142c49390;
@@ -67,14 +68,6 @@ static inline NiTransform Compose(const NiTransform &lhs, const NiTransform &rhs
   return result;
 }
 
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  explicit BSAutoReadLock(BSReadWriteLock *lock) : pLock(lock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-};
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;

@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <typeinfo>
 #include <stdint.h>
+#include "BGSKeyword.h"
+#include "TESForm.h"
 
 // @f4 0x1402f6010
 namespace f4m_1402f6010 {
@@ -860,15 +862,7 @@ uint64_t FUN_1402f6a70(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1402f6ac0
 namespace f4m_1402f6ac0 {
-class TESForm {
-public:
-    virtual void Unknown();
-};
 
-class BGSKeyword : public TESForm {
-public:
-    virtual void Unknown();
-};
 
 // The keyword slot table a form id is resolved through.
 struct KeywordSlotArray {

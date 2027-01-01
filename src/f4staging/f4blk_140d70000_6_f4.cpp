@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d70000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSFixedString.h"
@@ -14,6 +15,10 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140d76000
 namespace f4m_140d76000 {
@@ -104,15 +109,7 @@ class BSXFlags : public NiIntegerExtraData {
     static BSXFlags *Find(class NiObjectNET *apObject);
 };
 
-class NiObjectNET : public NiRefObject {
-  public:
-    bool RemoveExtraData(const BSFixedString &kKey);
-    bool AddExtraData(NiExtraData *pkExtra);
-    NiExtraData *GetExtraData(const BSFixedString &kKey) const;
-};
 
-class NiAVObject : public NiObjectNET {};
-class NiNode : public NiAVObject {};
 
 class BGSLoadGameSubBuffer {
   public:
@@ -443,15 +440,6 @@ struct AddRagdollToWorldFunctor {
 } // namespace RagdollSystemUtils
 
 class NiCamera;
-class NiUpdateData {
-  public:
-    float fTime;
-    NiCamera *pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 // Q14: constructor initializes closure fields directly, eliminating 5 assignment temps so fWater stays in Pool #1.
 struct DeadHavokParams {

@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401dc060
 namespace f4m_1401dc060 {
@@ -568,27 +571,13 @@ namespace f4m_1401dcba0 {
 extern const __m128 DAT_142c5aed0;
 extern const __m128 DAT_142c5af30;
 
-class NiCamera;
 class NiExtraDataContainer;
-class NiNode;
 class NiTimeController;
 class TESCameraState;
-class NiUpdateData;
 
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
 
-    void Update(NiUpdateData& arData);
-};
-
-class NiNode : public NiAVObject
-{
-};
 
 template <class T>
 class BSTPointDefaultOps;
@@ -646,15 +635,6 @@ public:
     float fZRotation;
 };
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 namespace DirectX
 {

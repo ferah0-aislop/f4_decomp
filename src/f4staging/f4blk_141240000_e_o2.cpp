@@ -446,12 +446,6 @@ struct BSTSingletonSDMOpStaticBuffer {};
 template <class T, class Storage>
 class BSTSingletonSDM {};
 
-// src: PC_PDB_2019 member type; handle value is inferred from its representation
-template <unsigned IndexBits, unsigned AgeBits>
-struct BSUntypedPointerHandle
-{
-    uint32_t value;
-};
 
 
 // src: PC_PDB_2019 layout through CameraStatesA

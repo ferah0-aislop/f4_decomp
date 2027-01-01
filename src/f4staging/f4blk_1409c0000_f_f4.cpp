@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1409c0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -10,6 +11,10 @@
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "NiUpdateData.h"
+#include "IKeywordFormBase.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1409cf570
 namespace f4m_1409cf570 {
@@ -18,8 +23,6 @@ class BSExtraData;
 class BSReadWriteLock;
 class BSScrapArrayAllocator;
 class MemoryManager;
-class NiAVObject;
-class NiUpdateData;
 class TESContainer;
 class TESObjectREFR;
 extern void FUN_1403fb9f0(TESObjectREFR *self, class BGSInventoryItem & arItem);
@@ -78,20 +81,6 @@ public:
     void* pValues;
     unsigned short usItemIndex;
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
-};
-class NiNode;
-class NiAVObject {
-public:
-    struct Methods { void* base[4]; NiNode* (*IsNode)(NiAVObject*); } *methods;
-    NiNode* IsNode() { return methods->IsNode(this); }
-};
-class NiNode : public NiAVObject {};
-class NiUpdateData {
-public:
-    float time;
-    void *parent, *camera;
-    unsigned flags;
-    NiUpdateData() : time(0), parent(0), camera(0), flags(0) {}
 };
 class BGSInventoryItem {
 public:
@@ -278,10 +267,6 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
 
 // @f4 0x1409cfe60
 namespace f4m_1409cfe60 {
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
 class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -327,19 +312,15 @@ struct HandleEntry {
   BSHandleRefObject *object;
 };
 extern HandleEntry DAT_1438cd030[];
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle,
                               NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

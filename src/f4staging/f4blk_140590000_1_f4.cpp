@@ -9,30 +9,17 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405915f0
 namespace f4m_1405915f0 {
 class HandleManager;
 class BGSScene;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -187,24 +174,9 @@ namespace f4m_1405916f0 {
 class HandleManager;
 class BGSScene;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -343,24 +315,9 @@ namespace f4m_140591900 {
 class HandleManager;
 class BGSScene;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
@@ -487,12 +444,6 @@ class Actor : public TESObjectREFR
 class BGSScenePhase;
 class BGSSceneAction;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase
@@ -552,24 +503,9 @@ class TESObjectCELL;
 class BGSLocation;
 class TESPackage;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
@@ -750,12 +686,6 @@ public:
 class BGSScenePhase;
 class BGSSceneAction;
 
-// src: PC_PDB_2019 (IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 (BGSScene: TESForm at 0, IKeywordFormBase at 20; members up to the template scene)
 class BGSScene : public TESForm, public IKeywordFormBase

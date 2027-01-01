@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -9,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiTransform.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1403bf170
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,16 +22,6 @@ namespace f4m_1403bf170 {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 class NiUpdateContext;
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0.0f), updateContext(0), flags(0), traversalState(0), updateState(0) {}
-
-    float time;
-    NiUpdateContext* updateContext;
-    unsigned int flags;
-    unsigned int traversalState;
-    unsigned int updateState;
-};
 
 class NiBound {
 public:

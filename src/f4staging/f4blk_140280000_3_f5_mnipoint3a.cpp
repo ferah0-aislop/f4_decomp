@@ -9,6 +9,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSIntrusiveRefCounted.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140283b00
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -155,14 +156,6 @@ extern float DAT_1436dec88, DAT_1436dec30, DAT_1436deca0, DAT_1436ded00, DAT_143
 // Both the walk threshold and the deceleration factor are read from memory at each use.
 extern const float DAT_142c4b1ac, DAT_142c4b1b8;
 
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-};
 
 extern const float DAT_142c49dd8;
 static __forceinline float NormalizeAngle(float afAngle) {

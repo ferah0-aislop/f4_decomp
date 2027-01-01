@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140db90f0
 namespace f4m_140db90f0 {
@@ -52,11 +53,6 @@ public:
 class TESObjectWEAP : public TESForm {
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -66,7 +62,7 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
         TBO_InstanceData* p = pInstanceData;
-        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
+        if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0) {
             delete p;
         }
     }

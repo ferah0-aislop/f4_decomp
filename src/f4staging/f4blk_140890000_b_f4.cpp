@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14089b500
 namespace f4m_14089b500 {
@@ -56,14 +57,6 @@ public:
 
 class TESObjectWEAP;
 
-// Instance data of a weapon; deleted through its virtual destructor when the last reference goes.
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long refCount;
-};
 
 template <class T>
 class BGSObjectInstanceT
@@ -74,7 +67,7 @@ public:
         TBO_InstanceData* current = instanceData;
         if (current)
         {
-            long count = _InterlockedDecrement(&current->refCount);
+            long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&current->uiRefCount));
             if (count == 0)
                 delete current;
         }

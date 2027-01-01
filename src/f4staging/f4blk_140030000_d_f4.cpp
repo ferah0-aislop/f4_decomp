@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include "BSFixedString.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14003d120
 namespace f4m_14003d120 {
@@ -14,8 +16,6 @@ class AIProcess;
 class BGSArtObject;
 class BGSExplosion;
 class BGSKeyword;
-class NiAVObject;
-class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESRace;
@@ -87,14 +87,7 @@ struct NiAVObjectVTable {
     NiAVObject* (*GetObjectByName)(NiAVObject*, const BSFixedString&);
 };
 
-class NiAVObject {
-public:
-    NiAVObjectVTable* vtable;
 
-    NiAVObject* GetObjectByName(const BSFixedString& name) { return vtable->GetObjectByName(this, name); }
-};
-
-class NiNode : public NiAVObject {};
 
 class NiExtraData {
 public:

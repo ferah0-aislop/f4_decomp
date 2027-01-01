@@ -6,6 +6,8 @@
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <new>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402003e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -23,8 +25,6 @@ class BGSSaveFormBuffer;
 class DialogueResponse;
 class MagicCaster;
 class MagicTarget;
-class NiAVObject;
-class NiPoint3;
 class TESFile;
 class TESForm;
 struct FORM;
@@ -177,16 +177,7 @@ public:
     void GetTransform(NiTransform& arTransform) const;
 };
 
-class NiObjectNET
-{
-public:
-    virtual ~NiObjectNET();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 namespace BSConnectPoint
 {

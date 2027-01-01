@@ -15,11 +15,11 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 class NiAVObject;
 class NiNode;
 class TESForm;
 class TESObjectWEAP;
-class TBO_InstanceData;
 class AIProcess;
 class BipedAnim;
 template<class TPointerTarget, template<class> class TRefManager> class BSTSmartPointer;
@@ -133,13 +133,6 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTestScenegraph, bool abNoFade);
 };
 extern BSFixedString ConnectPointParentsExtraNameC;   // 0x146542bc0
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long refCount8;   // 0x8
-    unsigned int unk0c;   // 0xc
-};
 class BGSObjectInstance
 {
 public:
@@ -147,7 +140,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->refCount8) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
     TESForm* pForm;   // 0x0

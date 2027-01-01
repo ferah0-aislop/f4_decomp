@@ -3,19 +3,11 @@
 #include "f4_common.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141264f40
 namespace f4m_141264f40 {
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 

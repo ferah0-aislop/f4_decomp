@@ -8,20 +8,12 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140cc60a0
 namespace f4m_140cc60a0 {
 // src: PC_PDB_2019 0x140cc60a0
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -222,13 +214,6 @@ void FUN_140cc60a0(const TransmitterData& arTransData)
 namespace f4m_140cc6e50 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

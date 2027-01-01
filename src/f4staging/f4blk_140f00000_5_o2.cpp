@@ -15,10 +15,6 @@
 
 // @f4 0x140f05030
 namespace f4m_140f05030 {
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-    uint32_t bits;
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface;
@@ -648,10 +644,6 @@ void FUN_140f05520()
 // @f4 0x140f05d90
 namespace f4m_140f05d90 {
 class Actor;
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
 
 class BSTArrayIteratorBase {

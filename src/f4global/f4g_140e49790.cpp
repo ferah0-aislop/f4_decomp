@@ -12,6 +12,8 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "BGSEquipIndex.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 class TESObjectREFR;
 
@@ -276,8 +278,6 @@ class MovementControllerNPC;
 class MovementMessageActorCollision;
 class MovementMessageNewPath;
 class MovementMessageUpdateRequestImmediate;
-class NiAVObject;
-class NiNode;
 class NiPoint3;
 class NiPoint3A;
 class NiTransform;
@@ -533,7 +533,6 @@ public:
 
 
 class PlayerCharacter;
-class NiNode;
 class bhkCollisionFilter;
 
 // src: PDB 1.10.155 (the gun states the actor state's nGunState holds)
@@ -606,33 +605,7 @@ public:
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
-// src: PDB 1.10.155 (the scene graph object: world transform and flags)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiNode* pParent;
-    NiTransform local;
-    NiTransform world;
-    uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t uiFlags;
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 // src: PDB 1.10.155 (the weapon form: the weapon type in its data)
 class TESObjectWEAP
@@ -1162,7 +1135,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
         }
         else
         {
-            if (arActor.Get3D() && !TestBit(arActor.Get3D()->uiFlags, 39))
+            if (arActor.Get3D() && !TestBit(arActor.Get3D()->m_uFlags, 39))
             {
                 BGSEquipIndex weaponEquipIndex = arActor.GetRangedWeaponEquipIndex();
                 TESObjectWEAP* pWeapon = arActor.GetCurrentWeapon(weaponEquipIndex).pObject;
@@ -1178,8 +1151,8 @@ void AIProcess::UpdateGunState(Actor& arActor)
                     bool bQuery = true;
                     if (!bGunDown && pFireNode && pWeaponBone)
                     {
-                        kStart = NiPoint3(pFireNode->world.m_Translate.x, pFireNode->world.m_Translate.y, pFireNode->world.m_Translate.z + verticalOffset.z);
-                        kEnd = pWeaponBone->world.m_Translate; kEnd.z = kStart.z;
+                        kStart = NiPoint3(pFireNode->m_kWorld.m_Translate.x, pFireNode->m_kWorld.m_Translate.y, pFireNode->m_kWorld.m_Translate.z + verticalOffset.z);
+                        kEnd = pWeaponBone->m_kWorld.m_Translate; kEnd.z = kStart.z;
                     }
                     else
                     {

@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include <float.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140fad140
 namespace f4m_140fad140 {
@@ -180,16 +181,11 @@ public:
     uint32_t uiPrevious;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-    BSPointerHandle() { kHandle.uiHandle = 0; }
+    BSPointerHandle() { kHandle.iBits = 0; }
 
     Handle kHandle;
 };
@@ -277,7 +273,7 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apRef, bool abFl
     BSSimpleList<ExplosionTarget*>* pNode = pList;
     BSPointerHandle<TESObjectREFR> hRef;
     if (apRef && apRef->QRefCount() == 0) {
-        hRef.kHandle.uiHandle = DAT_1438cce04;
+        hRef.kHandle.iBits = DAT_1438cce04;
     } else {
         BSPointerHandle<TESObjectREFR> hNew = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
         hRef = hNew;
@@ -287,7 +283,7 @@ Explosion::ExplosionTarget* Explosion::AddTarget(TESObjectREFR* apRef, bool abFl
             break;
         }
         ExplosionTarget* pTarget = pNode->m_item;
-        if (pTarget && pTarget->hRef.kHandle.uiHandle == hRef.kHandle.uiHandle) {
+        if (pTarget && pTarget->hRef.kHandle.iBits == hRef.kHandle.iBits) {
             if (abFlag1 && !pTarget->GetFlag1()) {
                 pTarget->SetFlag1(true);
             }

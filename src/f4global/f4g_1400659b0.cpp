@@ -16,6 +16,8 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // src: PC_PDB_2019 hkcdRay (fields)
 struct hkcdRay
@@ -60,18 +62,7 @@ class hknpSphereShape;
 class hknpShape;
 struct hknpBSMaterialProperties;
 
-class NiAVObject
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    NiAVObject* parent;
-};
 
-class NiNode : public NiAVObject {};
 
 
 class TESObjectLAND
@@ -532,7 +523,7 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                         {
                             NiNode* skyRoot = pSkyCell->Get3D();
                             bool bInCell = false;
-                            for (NiAVObject* ancestor = sceneObject; ancestor; ancestor = ancestor->parent)
+                            for (NiAVObject* ancestor = sceneObject; ancestor; ancestor = ancestor->m_pkParent)
                             {
                                 if (ancestor == cellRoot || ancestor == skyRoot)
                                 {

@@ -4,16 +4,11 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409ffbe0
 namespace f4m_1409ffbe0 {
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned uiHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 template <class T> class NiPointer {
 public:
@@ -55,7 +50,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut)
 {
-    const unsigned int iBits = aHandle.uiHandle;
+    const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;

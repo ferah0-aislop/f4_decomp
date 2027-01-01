@@ -1,25 +1,13 @@
 // src/f4staging/f4blk_140400000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TESWorldSpace.h"
+#include "NiPoint3.h"
 
 // @f4 0x14040f080
 namespace f4m_14040f080 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
@@ -28,7 +16,6 @@ struct OBJ_REFR {
     NiPoint3A location;
 };
 
-class BGSLocation;
 
 class BGSEncounterZone {
 public:
@@ -36,10 +23,6 @@ public:
     BGSLocation* pLocation;
 };
 
-class TESWorldSpace {
-public:
-    BGSLocation* GetLocationForWorldCoord(const NiPoint3& position) const;
-};
 
 class TESObjectCELL {
 public:

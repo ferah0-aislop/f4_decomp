@@ -328,13 +328,6 @@ namespace f4m_140487410 {
 class NiAVObject;
 class NiTransform;
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-
-    unsigned int m_uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {

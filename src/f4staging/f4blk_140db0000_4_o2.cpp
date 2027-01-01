@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140db47e0
 namespace f4m_140db47e0 {
@@ -901,24 +903,8 @@ namespace f4m_140db4ff0 {
 class Actor;
 class ExtraInteraction;
 
-template <class T, class Handle>
-class BSPointerHandle;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-	BSPointerHandle() {}
-
-	Handle handle;
-};
 
 class HandleManager;
 

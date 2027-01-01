@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -9,6 +10,8 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BGSInventoryItem.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1406d1740
 namespace f4m_1406d1740 {
@@ -76,7 +79,6 @@ class Actor;
 class BGSPackageDataList;
 class TESContainer;
 class TESWorldSpace;
-class TESBoundObject;
 
 
 template <class T> class NiPointer {
@@ -101,12 +103,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 template <class T, class Manager> class BSPointerHandleManagerInterface;
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
@@ -167,25 +163,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }
 };
 
-class BGSInventoryItem {
-public:
-  static BGSInventoryItem &GetScratchItem();
-  bool IsEquipped(unsigned int auiStackID) const;
-  TESBoundObject *pObject;
-  void *spStackData;
-};
 
 struct BGSInventoryItemIterator {
   BGSInventoryItemIterator(BGSInventoryItem *apItem) : pItem(apItem) {}

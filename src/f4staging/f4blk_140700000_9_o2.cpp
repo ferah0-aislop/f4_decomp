@@ -800,13 +800,6 @@ uint64_t FUN_140709910(uint64_t arg1)
 
 // @f4 0x140709980
 namespace f4m_140709980 {
-template <uint32_t Bits, uint32_t Age>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : handle(0) {}
-    uint32_t handle;
-};
 
 
 class TESObjectREFR
@@ -1267,21 +1260,9 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class TESObjectREFR;
 
@@ -1608,14 +1589,10 @@ namespace f4m_140709e50 {
 class Actor;
 class TESObjectREFR;
 
-template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Base> class BSPointerHandle : public Base {
 public:
     BSPointerHandle() throw() { this->value = 0; }
-    BSPointerHandle(const BSPointerHandle& other) throw() { this->value = other.value; }
+    BSPointerHandle(const BSPointerHandle& other) throw() { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 

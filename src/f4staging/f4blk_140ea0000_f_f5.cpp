@@ -321,10 +321,6 @@ public:
     bhkCharacterController *FUN_140d73a00() const;
 };
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    unsigned uiHandle;
-};
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:

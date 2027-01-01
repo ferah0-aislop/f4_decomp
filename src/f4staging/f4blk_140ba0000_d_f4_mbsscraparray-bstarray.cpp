@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "BSExtraData.h"
 #include <new>
+#include "BSAutoReadLock.h"
 
 // @f4 0x140bade50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -160,17 +161,6 @@ public:
     BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle) {
         Mgr::GetSmartPointer(arHandle, *this);
     }
-};
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) {
-        pLock->LockForRead();
-    }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-    BSReadWriteLock* pLock;
 };
 
 namespace BuildABot {

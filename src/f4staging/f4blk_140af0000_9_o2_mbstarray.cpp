@@ -6,6 +6,7 @@
 #include <new>
 #include "ExtraDataList.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140af9820
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ namespace f4m_140af9820 {
 #define BSTARRAY_SPECIAL_MEMBERS
 class TESObjectREFR;
 class TESBoundObject;
-template <int I, int A> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle(const BSPointerHandle &rhs) { iBits = rhs.iBits; }

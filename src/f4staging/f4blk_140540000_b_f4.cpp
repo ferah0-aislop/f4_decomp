@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14054baf0
 namespace f4m_14054baf0 {
@@ -116,12 +117,6 @@ public:
     T& operator*() const { return *pObject; }
 };
 
-template <int Bits, int Shift>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <typename T, typename Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -144,7 +139,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle != 0)
         {
             uint32_t uiIndex = uiHandle & 0x1FFFFF;
@@ -160,7 +155,7 @@ public:
                     return arSmartPointer != 0;
                 }
             }
-            arHandle.uiHandle = 0;
+            arHandle.iBits = 0;
             arSmartPointer = 0;
             return arSmartPointer != 0;
         }

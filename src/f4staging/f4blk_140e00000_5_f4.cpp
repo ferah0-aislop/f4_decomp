@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e05300
 namespace f4m_140e05300 {
@@ -23,17 +24,13 @@ class TESForm;
 class TESNPC;
 class TESObjectREFR;
 template <class T> class NiPointer;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-};
 template <class T, class Handle> class BSPointerHandle {
 public:
   Handle hHandle;
   BSPointerHandle();
   BSPointerHandle(const BSPointerHandle &h) { hHandle.uiHandle = h.hHandle.uiHandle; }
   bool operator==(const BSPointerHandle &h) const {
-    return hHandle.uiHandle == h.hHandle.uiHandle;
+    return hHandle.iBits == h.hHandle.iBits;
   }
   inline NiPointer<T> get() const;
 };
@@ -41,7 +38,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 template <class T, class Handle>
 inline BSPointerHandle<T, Handle>::BSPointerHandle() {
-  hHandle.uiHandle = DAT_1438cce04.hHandle.uiHandle;
+  hHandle.iBits = DAT_1438cce04.hHandle.iBits;
 }
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -281,7 +278,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
     NiPointer<T> &spSmartPointerOut) {
-  unsigned uiHandle = aHandle.hHandle.uiHandle;
+  unsigned uiHandle = aHandle.hHandle.iBits;
   if (uiHandle) {
     unsigned uiIndex = uiHandle & 0x1fffff;
     unsigned uiAge = uiHandle & 0x3e00000;

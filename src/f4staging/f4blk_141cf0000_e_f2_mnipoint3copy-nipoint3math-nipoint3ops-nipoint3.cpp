@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <float.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141cfed40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -111,16 +112,6 @@ public:
 class NiCamera;
 class NiNode;
 
-// src: PC_PDB_2019 (class NiUpdateData, 0x20 bytes)
-class NiUpdateData
-{
-public:
-    float fTime;                  // 0x0
-    NiCamera* pCamera;            // 0x8
-    unsigned int Flags;           // 0x10
-    unsigned int RenderObjects;   // 0x14
-    unsigned int FadeNodeDepth;   // 0x18
-};
 
 // src: PC_PDB_2019 (NiAVObject; only the parts used here)
 class NiAVObject : public NiRefObject

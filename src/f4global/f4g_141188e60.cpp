@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BSPointerHandle.h"
 
 class HandleManager;
 
@@ -23,8 +24,6 @@ public:
     unsigned int iBits;
 };
 
-template <class T, class H>
-class BSPointerHandle : public H {};
 
 
 class Actor;

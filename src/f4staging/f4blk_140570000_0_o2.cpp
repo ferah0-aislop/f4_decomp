@@ -182,12 +182,6 @@ void BGSEntryPointPerkEntry::FUN_140570280(Context_140570280* context)
 
 // @f4 0x140570300
 namespace f4m_140570300 {
-// The handle templates the actor API returns.  src: RTTI (specialisations)
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_uHandle;
-};
 
 
 class Actor;

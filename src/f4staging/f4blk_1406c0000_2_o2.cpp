@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406c0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406c2340
 namespace f4m_1406c2340 {
@@ -164,13 +166,6 @@ public:
     bool bSuccessCompletesPackage;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle();
-
-private:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>> class BSPointerHandle {
 public:

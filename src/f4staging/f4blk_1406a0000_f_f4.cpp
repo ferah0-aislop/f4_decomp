@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406af1a0
 namespace f4m_1406af1a0 {
@@ -35,15 +37,7 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;   // name is a guess
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 
@@ -80,11 +74,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

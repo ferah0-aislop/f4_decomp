@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -9,6 +10,8 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f5d220
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -113,29 +116,9 @@ public:
     long m_uiRefCount;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    unsigned int uiHandle;
-};
 
 class Actor;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& ahHandle) : kHandle(ahHandle.kHandle) {}
-    BSPointerHandle& operator=(const BSPointerHandle& ahHandle)
-    {
-        kHandle = ahHandle.kHandle;
-        return *this;
-    }
-    Handle kHandle;
-};
 
 extern const BSPointerHandle<Actor> DAT_1438cce04;   // the null handle
 

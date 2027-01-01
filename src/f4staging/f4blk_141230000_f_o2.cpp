@@ -14,6 +14,9 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -640,17 +643,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
 // @f4 0x14123fb70
 namespace f4m_14123fb70 {
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;  // guess
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 class BaseFormComponent
@@ -681,7 +674,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
@@ -948,12 +940,6 @@ public:
 
 class TESAmmo;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long uiRefCount;  // name is a guess
-};
 
 class TESObjectWEAP :
     public TESBoundObject,

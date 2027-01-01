@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410ae6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -13,10 +14,6 @@ namespace f4m_1410ae6b0 {
 
 class TESObjectWEAP;
 class BGSAttackData;
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

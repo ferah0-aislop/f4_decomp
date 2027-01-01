@@ -7,6 +7,7 @@
 #include <math.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141c4a170
 namespace f4m_141c4a170 {
@@ -828,7 +829,6 @@ public:
     NiCamera* m_pkTarget;
     NiTimeController* m_spNext;
 };
-class NiUpdateData { public: float fTime; };
 class BSFrustumFOVController : public NiTimeController {
     NiInterpolator* m_spInterpolator;
 public:

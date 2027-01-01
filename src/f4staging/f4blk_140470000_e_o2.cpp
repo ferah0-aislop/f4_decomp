@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,6 +10,9 @@
 #include "LOADED_REF_DATA.h"
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14047e1e0
 namespace f4m_14047e1e0 {
@@ -80,30 +84,8 @@ void FUN_14047e1e0(Owner_14047e1e0* owner, const uint64_t* key)
 
 // @f4 0x14047e380
 namespace f4m_14047e380 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
-// Holds a read lock for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;
-};
-
-class BSExtraData;
-class NiAVObject;
 class BGSSoundKeywordMapping;
 
 // src: PC_PDB_2019 (BSSoundHandle, 8 bytes)
@@ -1035,21 +1017,8 @@ TESGlobal_14047eed0* FUN_14047eed0(TESObjectREFR_14047eed0* refr)
 // @f4 0x14047efb0
 namespace f4m_14047efb0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 

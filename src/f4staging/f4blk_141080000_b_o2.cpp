@@ -13,12 +13,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class BGSSaveFormBuffer;
 
 class CombatObjectBase {
 public:
@@ -138,10 +132,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -407,10 +397,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -566,12 +552,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
-class BGSSaveFormBuffer;
 
 class CombatObjectBase {
 public:
@@ -686,10 +666,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -950,10 +926,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadGameBuffer {
-public:
-  void LoadDataEndian(void *apData, unsigned int auiSize, unsigned int auiAlign);
-};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {

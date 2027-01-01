@@ -1126,11 +1126,6 @@ private:
 
 // src: PC_PDB_2019 0x14000ab60
 class HandleManager;
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t bits;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -9,6 +9,8 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dd40f0
 namespace f4m_140dd40f0 {
@@ -924,20 +926,7 @@ void FUN_140dd47b0(char* arg0, char* arg1)
 
 // @f4 0x140dd47f0
 namespace f4m_140dd47f0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 namespace { struct CalculateFactionFightReactionFunctor; }
 

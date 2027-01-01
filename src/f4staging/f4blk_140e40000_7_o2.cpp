@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e47050
 namespace f4m_140e47050 {
@@ -942,12 +943,6 @@ namespace f4m_140e47c50 {
 // src: RTTI (class key)
 class Actor;
 
-// A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 // A typed handle.  src: modding community (Buffout 4 PDB)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

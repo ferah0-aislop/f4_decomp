@@ -7,27 +7,17 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ffbdf0
 namespace f4m_140ffbdf0 {
 class HandleManager;
 class TESObjectCELL;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: reasoned name (whether two points differ in any coordinate)
@@ -255,7 +245,7 @@ void CombatAreaReference::Update()
 {
     // Follow the reference only every quarter second.
     if (UpdateRefTimer.IsExpired()) {
-        if (hRef.m_handle.m_handle) {
+        if (hRef.iBits) {
             NiPointer<TESObjectREFR> spfound;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spfound);
             if (!spfound) {
@@ -264,7 +254,7 @@ void CombatAreaReference::Update()
             } else {
                 BSScopedHandleRef<TESObjectREFR> spref(spfound.m_pObject);
                 // When the reference is the combat attacker, the shape is left where it is.
-                if (hRef.m_handle.m_handle != pCombatController->hAttacker.m_handle.m_handle) {
+                if (hRef.iBits != pCombatController->hAttacker.iBits) {
                     // Move the shape to the reference when the reference has moved away from its centre.
                     NiPoint3 shapeLocation;
                     if (Shape.GetCenter(shapeLocation) && shapeLocation != spref->GetLocation()) {

@@ -2,13 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "NiRTTI.h"
 
 // @f4 0x140322080
 namespace f4m_140322080 {
-struct NiRTTI {
-  const char *pcName;
-  const NiRTTI *pkBaseRTTI;
-};
 
 class NiLight {
 public:
@@ -16,7 +13,7 @@ public:
   virtual void *GetFlattenedSceneGraph();
   virtual const NiRTTI *GetRTTI() const;
   bool IsKindOf(const NiRTTI *pkRTTI) const {
-    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->pkBaseRTTI)
+    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->m_pkBaseRTTI)
       if (pkType == pkRTTI)
         return true;
     return false;

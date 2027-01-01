@@ -5,6 +5,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "ActorValueInfo.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140e92220
 namespace f4m_140e92220 {
@@ -304,14 +306,7 @@ public:
 };
 
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& formId);
-    void LoadDataEndian(void* data, uint32_t size, uint32_t count);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 struct CachedValueData {
@@ -392,7 +387,6 @@ namespace f4m_140e92750 {
 // local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, the save helpers' layering)
 
-class TESForm;
 
 // src: PDB 1.10.155 (member)
 class BGSSaveLoadBuffer
@@ -460,17 +454,7 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 };
 
-// src: PDB 1.10.155 (the virtual destructor)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-};
 
-// src: PDB 1.10.155 (base)
-class ActorValueInfo : public TESForm
-{
-};
 
 
 // src: PDB 1.10.155 (members; the size, 0x8)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c60000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -737,13 +738,6 @@ public:
     bool Compare(const EffectItem* apOther) const;
 };
 
-template <int Bits, int Gen>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : m_uiHandle(arOther.m_uiHandle) {}
-    uint32_t m_uiHandle;
-};
 
 
 class ActiveEffect {
@@ -808,8 +802,8 @@ unsigned int DispelEffectFunctor::operator()(
     unsigned int uiResult = 0;
     if (pEffect && !pEffect->IsFlagSet(18)) {
         if (pEffect->pSpell == *ppSpell) {
-            uint32_t uiCaster = phCaster->m_uiHandle;
-            if (uiCaster == DAT_1438cce04 || pEffect->hCaster.m_uiHandle == uiCaster) {
+            uint32_t uiCaster = phCaster->iBits;
+            if (uiCaster == DAT_1438cce04 || pEffect->hCaster.iBits == uiCaster) {
                 int bMatches = 1;
                 if (*ppMatchEffect) {
                     bMatches = ((*ppMatchEffect)->pSource == pEffect->pSource);

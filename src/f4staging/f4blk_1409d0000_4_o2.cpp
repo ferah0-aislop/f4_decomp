@@ -9,6 +9,8 @@
 #include <new>
 #include "TESBoundObject.h"
 #include "NiNode.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409d4090
 namespace f4m_1409d4090 {
@@ -339,24 +341,7 @@ uint32_t ValueVisitor::FUN_1409d4c00(Item* item)
 
 // @f4 0x1409d4c70
 namespace f4m_1409d4c70 {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void FUN_141b10930() throw();
-    void FUN_141b10bf0() throw();
-};
 
-// Holds a lock for reading for as long as it lives.
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock& toLock) throw() : lock(&toLock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock() throw()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct Target;
 

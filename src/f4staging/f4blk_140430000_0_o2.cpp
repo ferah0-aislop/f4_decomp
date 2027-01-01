@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiNode.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140430510
 namespace f4m_140430510 {
@@ -300,15 +302,6 @@ public:
   bool operator==(const BSFixedString &rhs) const { return data == rhs.data; }
 };
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-public:
-  H handle;
-  BSPointerHandle() throw();
-};
 
 enum BSEventNotifyControl { BSEventNotifyControl_Continue };
 template <class E> class BSTEventSource;
@@ -333,7 +326,7 @@ struct BGSAnimSoundEvent {
   BSFixedString payload;
   BSPointerHandle<TESObjectREFR> hTarget;
   BGSAnimSoundEvent(const BSPointerHandle<TESObjectREFR> &ahRef, const BSFixedString &arTag, const BSFixedString &arPayload)
-      : uiRefHandle(ahRef.handle.uiHandle), tag(arTag), payload(arPayload), hTarget(ahRef) {}
+      : uiRefHandle(ahRef.iBits), tag(arTag), payload(arPayload), hTarget(ahRef) {}
 };
 
 namespace BGSAnimSoundStateManager {

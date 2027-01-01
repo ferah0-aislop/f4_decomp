@@ -29,6 +29,8 @@
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
 #include "ActorValueInfo.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiAVObject.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -77,7 +79,6 @@ class BGSInventoryList;
 class DialogueResponse;
 class MagicCaster;
 class MagicTarget;
-class NiAVObject;
 class TESActorBase;
 class TESPackage;
 class TESTopicInfo;
@@ -407,14 +408,6 @@ public:
 struct WeaponFiredEvent;
 struct TESContainerChangedEvent;
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the assignment and the conversion)
-// src: PDB 1.10.155 (class template, member)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (class template, base, the constructors and the assignments)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -711,23 +704,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (members, m_Translate and m_fScale; the size, 0x40)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3c
-};
 
-// src: PDB 1.10.155 (base, member; the size, 0x120)
-class NiAVObject : public NiRefObject
-{
-public:
-    uint8_t unknown010[0x60];
-    NiTransform m_kWorld;  // 70
-    uint8_t unknown0b0[0x70];
-};
 
 // src: PC_PDB_2019 0x1401a5f80; src: PDB 1.10.155 (members, the nested stack data class)
 class BGSInventoryItem

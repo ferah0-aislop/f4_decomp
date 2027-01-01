@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "TESFile.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // The thread's memory context.
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -213,18 +215,7 @@ public:
     unsigned int uiSize;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    char pad00[0x40];
-    unsigned int uiChangeFlags;
-};
 
 class TESFullName
 {
@@ -351,7 +342,7 @@ bool TESForm::CheckSaveGame(BGSSaveFormBuffer*) const
 
 void TESForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    if (apLoadGameBuffer->uiChangeFlags & 1) {
+    if (apLoadGameBuffer->iChangeFlags & 1) {
         uint32_t flags = 0;
         apLoadGameBuffer->LoadDataEndian(&flags, 4, 4);
         uint16_t lowFlags = 0;

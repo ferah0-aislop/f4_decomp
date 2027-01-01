@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 class Actor;
 class ActorValueInfo;
@@ -73,12 +74,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5> and BSPointerHandle over it)
-template <int kAgeBits, int kActiveBit>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
+
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle

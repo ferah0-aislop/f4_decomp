@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x141b4c090
 namespace f4m_141b4c090 {
@@ -819,19 +820,6 @@ namespace f4m_141b4cda0 {
 class BSSystemFile;
 class BSEventFlag;
 
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 namespace BSSystemFileStreamer

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -14,6 +15,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411bb010
 namespace f4m_1411bb010 {
@@ -21,25 +24,7 @@ class Actor;
 class CombatCoverLocation;
 class CombatSuppressiveFireBehavior;
 
-template <unsigned int IDBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
 
-    BSUntypedPointerHandle() : handle(0) {}
-    explicit BSUntypedPointerHandle(uint32_t value) : handle(value) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    explicit BSPointerHandle(uint32_t value) : Handle(value) {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
@@ -133,7 +118,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& outPtr)
     {
-        uint32_t raw = handle.handle;
+        uint32_t raw = handle.iBits;
         if (raw == 0)
         {
             outPtr = static_cast<T*>(0);
@@ -220,7 +205,7 @@ struct CachedActorPointer
     CachedActorPointer(const CachedActorSource& source)
         : spActor()
     {
-        if (source.hActor.handle)
+        if (source.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.hActor, spActor);
             pActor = spActor.Get();
@@ -994,17 +979,7 @@ float CombatBehaviorContextCover::CalcBlindFireChance() const
 
 // @f4 0x1411bb590
 namespace f4m_1411bb590 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -1044,7 +1019,7 @@ public:
 
     operator T*() const {
         LookupResult<T> result;
-        if (hHandle.m_uiHandle) {
+        if (hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(hHandle, result.spPtr);
             result.pPtr = result.spPtr;
         } else {
@@ -1254,25 +1229,9 @@ float CombatBehaviorContextCover::CalcCoverWaitTime() const
 namespace f4m_1411bb680 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // Q14: the copy constructor is written out; with the implicit one the handle is copied through other
-    // registers and the function comes out 3 bytes shorter.
-    BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
 
-    Handle m_handle;
-};
 
 
 
@@ -1422,7 +1381,7 @@ public:
     // src: PC_PDB_2019 0x140023870
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle) {
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
@@ -1465,7 +1424,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle.m_handle) {
+        if (arPtr.hObject.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;
         } else {
@@ -1733,17 +1692,7 @@ bool CombatBehaviorContextCover::CanBlindFire() const
 
 // @f4 0x1411bbf50
 namespace f4m_1411bbf50 {
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 
@@ -1783,7 +1732,7 @@ template <class T>
 class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
-        if (arProxy.hHandle.m_uiHandle) {
+        if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
             pPtr = spPtr;
         } else {

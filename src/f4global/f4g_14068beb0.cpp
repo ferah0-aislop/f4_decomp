@@ -1,7 +1,9 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include "NiUpdateData.h"
 
 class BGSHeadPart;
 class TESNPC;
@@ -33,17 +35,6 @@ public:
 
 class NiCamera;
 
-// The engine's per-frame update arguments
-class NiUpdateData {
-public:
-    NiUpdateData(float afTime = 0.0f, const NiCamera* apCamera = nullptr) : m_fTime(afTime), m_spCamera(apCamera), m_uiFlags(0), unk14(0), unk18(0) {}
-
-    float m_fTime;
-    const NiCamera* m_spCamera;
-    unsigned int m_uiFlags;
-    unsigned int unk14;
-    unsigned int unk18;
-};
 
 class NiAVObject {
 public:

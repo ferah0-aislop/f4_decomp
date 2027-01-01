@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14071d430
 namespace f4m_14071d430 {
@@ -417,21 +419,9 @@ bool FUN_14071d660(const Object* object)
 
 // @f4 0x14071d690
 namespace f4m_14071d690 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 class TESFile;
@@ -984,13 +974,6 @@ void FUN_14071dc40(Object* apThis, Arg1* apArg1)
 
 // @f4 0x14071dfa0
 namespace f4m_14071dfa0 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

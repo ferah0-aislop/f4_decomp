@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -21,6 +22,8 @@
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1407de5a0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -36,12 +39,6 @@ extern bool DAT_14374a6e0;
 extern bool DAT_14374a6c8;
 extern bool DAT_14374a878;
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 extern const NiRTTI DAT_145fff0c8;
 
@@ -53,17 +50,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
-};
 
 struct NiBound
 {

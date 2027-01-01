@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1411fd1a0
 namespace f4m_1411fd1a0 {
@@ -280,11 +281,6 @@ void BSTArray<PathTuple, BSTArrayHeapAllocator>::ConstructItems<const PathTuple&
 // @f4 0x1411fd700
 namespace f4m_1411fd700 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle>
 class BSPointerHandle {
 public:

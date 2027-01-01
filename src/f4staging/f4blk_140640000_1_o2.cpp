@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140640000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -195,14 +196,6 @@ struct hknpBodyId
     uint32_t m_serialAndIndex;
 };
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-    uint32_t uiHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -399,14 +392,7 @@ class hknpBSWorld : public hknpWorld {};
 // src: PC_PDB_2019 0x140640ae0, 0x140641850, 0x1406426a0
 class TESObjectREFR;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 
 namespace ActiveTriggers {
 void ContactEvent(const hknpEventHandlerInput& input, const hknpEvent& event);

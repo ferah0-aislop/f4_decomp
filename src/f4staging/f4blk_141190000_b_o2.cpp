@@ -28,11 +28,6 @@ public:
 };
 
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 class Actor;
@@ -244,15 +239,6 @@ bool CombatSearchLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor, BSTS
 
 // @f4 0x14119bb10
 namespace f4m_14119bb10 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int FreeListBits, int AgeShift>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_handle(other.m_handle) {}
-
-    uint32_t m_handle;
-};
 
 class Actor;
 

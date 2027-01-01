@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14126f220
 namespace f4m_14126f220 {
@@ -469,19 +470,12 @@ class TESObjectREFR;
 class TESBoundObject;
 class PipboyObject;
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle
-{
-public:
-    bool operator==(const BSUntypedPointerHandle& r) const { return uiHandle == r.uiHandle; }
-    uint32_t uiHandle;
-};
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H
 {
 public:
-    BSPointerHandle(const BSPointerHandle& r) { this->uiHandle = r.uiHandle; }
+    BSPointerHandle(const BSPointerHandle& r) { this->iBits = r.iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "BSPointerHandleManager.h"
+#include "TBO_InstanceData.h"
 
 enum RACE_SIZE : int;
 enum ACTOR_LOS_LOCATION : int;
@@ -164,11 +165,6 @@ class TESPackage
   public:
     unsigned char packageFields[0x20];
     PACKAGE_DATA PackData;
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
 };
 class BGSObjectInstance
 {

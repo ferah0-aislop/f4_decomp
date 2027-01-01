@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14125b230
 namespace f4m_14125b230 {
@@ -55,13 +56,6 @@ private:
 
 class TESObjectREFR;
 
-// An untyped reference handle: an index and an age packed into 32 bits.
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int handle;            // 0x00
-};
 
 // A typed reference handle. It is passed and returned through memory, so it has a copy constructor.
 template <class T, class HandleType>
@@ -447,15 +441,11 @@ class UI;
 class ConsoleLog;
 class BSPortalGraph;
 class TESObjectREFR;
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle() : H() {}
-  BSPointerHandle(const BSPointerHandle &rhs) { value = rhs.value; }
-  operator unsigned() const { return value; }
+  BSPointerHandle(const BSPointerHandle &rhs) { iBits = rhs.iBits; }
+  operator unsigned() const { return iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class BSHandleRefObject {

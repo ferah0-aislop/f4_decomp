@@ -8,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410302a0
 namespace f4m_1410302a0 {
@@ -34,11 +36,6 @@ struct NiPointer // src: PDB 1.10.155
     T* m_pObject;
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-struct BSUntypedPointerHandle // src: PDB 1.10.155
-{
-    uint32_t iBits;
-};
 
 template <class T, class Handle>
 struct BSPointerHandle // src: PDB 1.10.155
@@ -277,15 +274,6 @@ class Actor;
 class HandleManager;
 class CombatManager;
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-    BSUntypedPointerHandle() : m_handle(0) {}
-    BSUntypedPointerHandle(unsigned int h) : m_handle(h) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& o) { m_handle = o.m_handle; return *this; }
-};
 
 typedef BSUntypedPointerHandle<21, 5> ActorHandle;
 
@@ -575,21 +563,8 @@ void CombatGroup::FUN_141030a70()
 // @f4 0x141030b80
 namespace f4m_141030b80 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiBits == arOther.kHandle.uiBits; }
 
-    Handle kHandle;
-};
 
 
 

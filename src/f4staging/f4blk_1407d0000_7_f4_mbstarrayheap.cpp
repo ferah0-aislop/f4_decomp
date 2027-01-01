@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_7_f4_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <new>
@@ -46,16 +47,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-// A handle to an object in the handle table (the shared header has no members yet).
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-
-    unsigned int iBits;   // 0x0
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

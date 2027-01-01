@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140730000_a_f5_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -8,6 +9,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14073aee0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -19,13 +21,6 @@ namespace f4m_14073aee0 {
 class NiMatrix3 { public: float entry[3][3]; };
 class NiQuaternion { public: void ToRotation(NiMatrix3& m) const; float w, x, y, z; };
 
-struct NiUpdateData {
-    NiUpdateData() : fTime(0.0f), pCamera(0), pUnk(0), uiFlags(0) {}
-    float fTime;
-    void* pCamera;
-    void* pUnk;
-    unsigned int uiFlags;
-};
 
 class NiObjectNET : public NiRefObject { };
 class NiAVObject : public NiObjectNET {

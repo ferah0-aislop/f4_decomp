@@ -14,6 +14,9 @@
 #include "NiTArray.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -313,55 +316,14 @@ bool GetCurrentOrPendingNavmeshAndTask(BSNavmeshInfo* apNavmeshInfo, BSTScrapHas
 
 // @f4 0x14075d310
 namespace f4m_14075d310 {
-class NiNode;
-class NiCollisionObject;
-class NiExtraData;
-class NiTimeController;
-struct NiRTTI;
 
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual void ReservedVirtual();
-    virtual NiNode* IsNode();
-};
 
-class NiObjectNET : public NiObject {
-public:
-    const char* m_kName;
-    NiTimeController* m_spControllers;
-    NiExtraData* m_pkExtraData;
-};
 
-struct NiBound {
-    NiPoint3 center;
-    float radius;
-};
 
-struct __declspec(align(16)) NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
 
 // src: PC_PDB_2019 0x14075d310
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
+
 
 // src: RTTI for the scene graph child array and its allocator.
 template <class T>
@@ -371,11 +333,6 @@ class NiTNewInterface;
 template <class T>
 class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>> {};
 
-// src: Modding community child array layout.
-class NiNode : public NiAVObject {
-public:
-    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 // src: Reasoned name for the packed collision filter.
 class CFilter {

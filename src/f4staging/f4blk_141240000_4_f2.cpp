@@ -5,6 +5,8 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <float.h>
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
 
 // @f4 0x141244140
 namespace f4m_141244140 {
@@ -170,17 +172,7 @@ void SittingLook_141244610::FUN_141244610()
 
 // @f4 0x141244860
 namespace f4m_141244860 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-    bool ToEulerAnglesZXY(float& z, float& x, float& y) const;
-};
 
-class NiAVObject {
-public:
-    uint8_t pad00[0x70];
-    NiMatrix3 rotate;
-};
 
 class IAnimationGraphManagerHolder {
 public:
@@ -235,7 +227,7 @@ float FirstPersonState::GetInitialPitchOffsetMult() {
 
     float funused;
     float fpitch;
-    p1stPersonCameraObj->rotate.ToEulerAnglesZXY(funused, fpitch, funused);
+    p1stPersonCameraObj->m_kWorld.m_Rotate.ToEulerAnglesZXY(funused, fpitch, funused);
 
     fpitch += DAT_145aa4388->GetLooking();
     float mult;

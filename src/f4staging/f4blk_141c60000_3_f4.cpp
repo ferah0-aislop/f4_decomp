@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "NiObject.h"
 
 // @f4 0x141c638b0
 namespace f4m_141c638b0 {
@@ -28,7 +29,6 @@ protected:
 };
 
 
-class NiCloningProcess;
 void* NiMalloc(size_t bytes);
 void NiFree(void* data);
 
@@ -83,13 +83,6 @@ public:
     NiParticleInfo();
 private:
     unsigned char particleState[32];
-};
-class NiObject
-{
-public:
-    void CopyMembers(NiObject*, NiCloningProcess&);
-private:
-    unsigned char baseState[16];
 };
 
 template<class T, class Owner> class NiTFlags

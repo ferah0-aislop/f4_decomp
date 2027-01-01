@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
 
 // @f4 0x1428c9580
 namespace f4m_1428c9580 {
@@ -64,12 +66,6 @@ public:
     void SetUseExistingVis(bool use) { bUseExistingVis = use; }
 };
 
-class NiBound { float center[3], radius; };
-class NiAVObject {
-public:
-    char objectAndTransforms[0xb0];
-    NiBound m_kWorldBound;
-};
 class NiAccumulator {
 public:
     char refObject[16];

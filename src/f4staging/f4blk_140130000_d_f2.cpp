@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140130000_d_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14013d090
 namespace f4m_14013d090 {
@@ -108,15 +111,6 @@ inline bool TestBit(uint64_t auiFlags, int aiBit) { return (auiFlags >> aiBit) &
 inline bool TestBit32(uint32_t auiFlags, int aiBit) { return (auiFlags >> aiBit) & 1; }
 inline bool TestBit8(uint8_t auiFlags, int aiBit) { return (auiFlags >> aiBit) & 1; }
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iHandle(arHandle.iHandle) {}
-
-    uint32_t iHandle;
-};
 
 extern uint32_t DAT_1438cce04;
 
@@ -124,19 +118,12 @@ class TESForm;
 class TESObjectREFR;
 class QueuedReference;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 
 
 struct SmartPtr_14000ac90;
 template <class T>
-inline const unsigned int* HandleBits(const BSPointerHandle<T>& arHandle) { return &arHandle.iHandle; }
+inline const unsigned int* HandleBits(const BSPointerHandle<T>& arHandle) { return &arHandle.iBits; }
 __declspec(nothrow) bool ResolveHandle_14000ac90(const unsigned int* apHandle, SmartPtr_14000ac90& arSmartPointer);
 
 
@@ -407,7 +394,7 @@ inline BSPointerHandle<TESObjectREFR> GetHandleFor(TESObjectREFR* apRef)
     if ((apRef->m_uiRefCount & 0x3ff) == 0)
     {
         BSPointerHandle<TESObjectREFR> h;
-        h.iHandle = DAT_1438cce04;
+        h.iBits = DAT_1438cce04;
         return h;
     }
     return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRef);
@@ -484,7 +471,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
         {
             UpdateDamageStageNodes(apRef->TESObjectREFR::Get3D(), 0);
         }
-        if (!apRef->GetEnableStateParent().iHandle && TestBit32(apRef->iFormFlags, 11))
+        if (!apRef->GetEnableStateParent().iBits && TestBit32(apRef->iFormFlags, 11))
             apRef->Enable(true);
         BSPointerHandle<TESObjectREFR> href = GetHandleFor(apRef);
         Destructible::QDestructibleObjects().RemoveAt(href);

@@ -7,6 +7,8 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1411bc670
 namespace f4m_1411bc670 {
@@ -106,15 +108,7 @@ extern "C" void FUN_1411bc6c0(Src_1411bc6c0* src, Dst_1411bc6c0* dst)
 
 // @f4 0x1411bc7b0
 namespace f4m_1411bc7b0 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

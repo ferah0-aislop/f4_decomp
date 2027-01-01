@@ -10,6 +10,9 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14023d050
 namespace f4m_14023d050 {
@@ -51,10 +54,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -116,20 +115,7 @@ private:
 class HandleManager;
 class Actor;
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle {
-public:
-    bool operator==(const BSPointerHandle& other) const { return handle.value == other.handle.value; }
-
-private:
-    Handle handle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

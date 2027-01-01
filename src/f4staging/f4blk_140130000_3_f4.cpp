@@ -82,7 +82,6 @@ void FUN_140133170(unsigned int aiID, void* apFile)
 
 // @f4 0x140133420
 namespace f4m_140133420 {
-class TESFile;
 
 enum MEM_CONTEXT {
     MEM_CONTEXT_TESFILE = 0x61
@@ -297,27 +296,11 @@ extern OwnedIDMap* DAT_1458d3350;
 extern uint32_t DAT_1458d3358;
 }
 
-class TESFile {
-public:
-    void RemoveFromOwnedIDMap();
 
-    Block512 Chunk0;
-    Block64 Chunk1;
-    Block64 Chunk2;
-    Block64 Chunk3;
-    Block64 Chunk4;
-    uint64_t Field300;
-    uint64_t Field308;
-    uint64_t Field310;
-    uint64_t Field318;
-    uint64_t Field320;
-    uint64_t Field328;
-    uint32_t Field330;
-    uint32_t m_Flags;
-};
-
+}
 // src: PC_PDB_2019 0x140133420
 void TESFile::RemoveFromOwnedIDMap() {
+    using namespace f4m_140133420;
     AutoMemContext oMemContext(MEM_CONTEXT_TESFILE);
 
     if ((m_Flags & 0x20u) != 0) {
@@ -345,4 +328,3 @@ void TESFile::RemoveFromOwnedIDMap() {
         }
     }
 }
-}   // namespace f4m_140133420

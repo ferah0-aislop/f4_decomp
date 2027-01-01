@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_140c50000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c58020
 namespace f4m_140c58020 {
@@ -21,19 +24,7 @@ void FUN_140c58020(void** apThis)
 
 // @f4 0x140c58140
 namespace f4m_140c58140 {
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    H handle;
-};
 
 class Actor
 {
@@ -83,9 +74,9 @@ void CommandEffect::OnAdd(MagicTarget* apOriginalTarget)
     else
     {
         BSPointerHandle<Actor> h = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(pActor);
-        uiHandle = h.handle.uiHandle;
+        uiHandle = h.iBits;
     }
-    hCommandedActor.handle.uiHandle = uiHandle;
+    hCommandedActor.iBits = uiHandle;
     ActiveEffect::OnAdd(apOriginalTarget);
 }
 }   // namespace f4m_140c58140

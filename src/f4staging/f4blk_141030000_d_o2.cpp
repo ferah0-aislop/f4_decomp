@@ -12,6 +12,9 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14103d030
 namespace f4m_14103d030 {
@@ -930,31 +933,10 @@ extern "C" void FUN_14103de00(Cls_14103de00* self, void* arg)
 
 // @f4 0x14103de50
 namespace f4m_14103de50 {
-class TESForm;
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted instance data)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
 
-    volatile long m_refCount;   // 08
-};
 
-class BGSLoadFormBuffer;
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    uint32_t LoadVariableSizedValue();
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
-
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 namespace BSCRC32
 {
@@ -978,7 +960,7 @@ public:
     void ReleaseInstanceData()
     {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->m_refCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 

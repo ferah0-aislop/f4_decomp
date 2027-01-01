@@ -5,18 +5,12 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141d81170
 namespace f4m_141d81170 {
 // Scene-graph side (NetImmerse). Layouts as used by this function.
-class NiUpdateData {
-public:
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
+
 
 class __declspec(align(16)) NiMatrix3 {
 public:

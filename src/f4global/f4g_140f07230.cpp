@@ -2,6 +2,7 @@
 #include "AIProcess.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
 
 class PackageLocation;
 class PackageTarget;
@@ -176,15 +177,6 @@ template <class T> struct TargetArray : BSTArray<T, BSTArrayHeapAllocator> {
     T &operator[](unsigned int auiIndex) { return static_cast<T *>(data)[auiIndex]; }
 };
 
-class BSAutoReadLock {
-  public:
-    BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock *pLock;
-};
 
 struct FollowerInfo {
     ActorHandle hActor;

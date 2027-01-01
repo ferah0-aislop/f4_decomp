@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140df7080
 namespace f4m_140df7080 {
@@ -498,11 +499,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

@@ -22,6 +22,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <float.h>
+#include "BSAutoReadLock.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -393,14 +394,6 @@ public:
     bool bStopped;                      // 0x14
 };
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 class Calendar
 {

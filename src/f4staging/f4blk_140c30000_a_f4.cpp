@@ -6,12 +6,12 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c3af30
 namespace f4m_140c3af30 {
 class Calendar;
 class PipboyThrottleManager;
-class TBO_InstanceData;
 
 // callees that are members of kit classes without a declaration there, or free functions (PC_PDB_2019 names)
 extern void FUN_140c1ae50(void *self, void *pSink);            // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::RegisterSink
@@ -43,18 +43,13 @@ public:
 };
 extern ActorValue &FUN_14006b1f0();   // BSTSingletonImplicit<ActorValue>::QInstance
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;   // BSIntrusiveRefCounted, 0x8
-};
 
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
     ~BGSObjectInstance() {
         TBO_InstanceData *pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
     TESForm *pObject;                    // 0x0

@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1405112d0
 namespace f4m_1405112d0 {
@@ -39,19 +41,7 @@ public:
     T* pObject;
 };
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H kHandle;
-};
 
 class HandleManager;
 

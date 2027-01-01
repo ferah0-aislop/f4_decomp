@@ -502,10 +502,6 @@ public:
 };
 
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {

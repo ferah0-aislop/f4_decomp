@@ -17,6 +17,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include "havok_base.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409de450
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -243,7 +244,6 @@ class ReferenceBase {
     virtual void unknown_vfunc_191();
     virtual bool IsDead(bool abNotEssential) const;
 };
-class TBO_InstanceData;
 class KeywordForm {
   public:
     virtual ~KeywordForm();
@@ -380,10 +380,6 @@ struct Reference : ReferenceBase {
 inline Reference* ActorCast(Reference* ref) {
     return ref->formType == 0x41 ? ref : 0;
 }
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 typedef TBO_InstanceData Instance;
 // Q14: the instance release written as the owning object's destructor
 struct ObjectInstance {

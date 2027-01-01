@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_COUNTED_IN
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -13,6 +14,7 @@
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x14067f110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -70,17 +72,6 @@ struct NiTFlags
     unsigned __int64 Flags;
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject : public NiObjectNET
 {

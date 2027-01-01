@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140eca400
 namespace f4m_140eca400 {
@@ -79,17 +81,7 @@ void Array_140eca400::ForEachRemovable(Ctx_140eca400& ctx, bool fastRemove) {
 namespace f4m_140eca550 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle m_handle;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -121,7 +113,7 @@ inline bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPoint
     const BSPointerHandle<Actor>& arHandle,
     NiPointer<Actor>& arSmartPointer)
 {
-    uint32_t uiHandle = arHandle.m_handle.m_handle;
+    uint32_t uiHandle = arHandle.iBits;
     if (uiHandle) {
         uint32_t uiIndex = uiHandle & 0x1fffff;
         uint32_t uiAge = uiHandle & 0x3e00000;

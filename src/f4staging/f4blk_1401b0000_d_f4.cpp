@@ -10,6 +10,10 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "NiNode.h"
 
 // @f4 0x1401bd700
 namespace f4m_1401bd700 {
@@ -170,12 +174,6 @@ class TESObjectARMA;
 class TESModel;
 class BGSTextureSet;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    volatile long m_refCount;       // 0x08
-};
 
 class BGSObjectInstance
 {
@@ -185,7 +183,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* p = pInstanceData;
-        if (p && AtomicDecrement(&p->m_refCount) == 0)
+        if (p && AtomicDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0)
             delete p;
     }
 
@@ -279,15 +277,7 @@ class BGSLocation;
 class AIProcess;
 class HandleManager;
 class TESObjectCELL;
-class NiNode;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -295,18 +285,12 @@ class BSPointerHandle
 {
 public:
     // A handle is copied member by member; with this constructor it is passed and returned through memory.
-    BSPointerHandle(const BSPointerHandle& arHandle) { m_handle.m_handle = arHandle.m_handle.m_handle; }
+    BSPointerHandle(const BSPointerHandle& arHandle) { m_handle.iBits = arHandle.m_handle.iBits; }
 
     Handle m_handle;
 };
 
 
-// src: RTTI (IAnimationGraphManagerHolder)
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -432,40 +416,8 @@ public:
 // src: PC_PDB_2019 (NiAVObject)
 // src: modding-community layout (the parent at 28; 3c virtual functions before the node's DetachChild, none of them
 // used here)
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();                  // 00
-    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
-    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
-    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
-    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
-    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
-    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
-    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
-    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
-    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
-    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
-    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
-    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
-    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
-    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
-    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
 
-    void* pName;                // 08
-    void* spControllers;        // 10
-    void* ppExtra;              // 18
-    uint64_t extraCounts;       // 20
-    NiNode* m_pkParent;         // 28
-};
 
-// src: PC_PDB_2019 (NiNode)
-// src: modding-community layout (DetachChild in virtual slot 3d)
-class NiNode : public NiAVObject
-{
-public:
-    virtual void DetachChild(NiAVObject* apChild);   // 3d
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 

@@ -12,6 +12,9 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140fec3b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,8 +23,6 @@ namespace f4m_140fec3b0 {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
-class NiAVObject {};
-class NiNode : public NiAVObject {};
 class BGSBodyPart {
   public:
     BSFixedString NodeName;
@@ -66,10 +67,6 @@ class VATS {
 extern VATS* DAT_1458e2a30;
 extern float DAT_143726b88;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
   public:
     TESForm* pObject;

@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406f96a0
 namespace f4m_1406f96a0 {
@@ -44,27 +45,20 @@ public:
 
 
 
-// A reference handle (index and age bits).
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        this->handle = other.handle;
+        this->iBits = other.iBits;
         return *this;
     }
     template <class U>
-    BSPointerHandle(const BSPointerHandle<U>& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle<U>& other) { this->iBits = other.iBits; }
 };
 
 class Actor;
@@ -107,7 +101,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer)
 {
-    uint32_t value = handle.handle;
+    uint32_t value = handle.iBits;
     if (value == 0) {
         pointer = 0;
         return false;
@@ -120,7 +114,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         (pointer->refCount >> 11) == index)
         return true;
 
-    handle.handle = 0;
+    handle.iBits = 0;
     pointer = 0;
     return false;
 }
@@ -419,7 +413,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         ActorHandle ahuser = spcurrentTargetObject->GetMarkerUser(cCurrentTargetMarker, false);
         const ObjectRefHandle userHandle(ahuser);
         SmartPtr_14000ac90 spuser;
-        ResolveHandle_14000ac90(&userHandle.handle, spuser);
+        ResolveHandle_14000ac90(&userHandle.iBits, spuser);
         if (spuser) {
             if (spuser != actor) {
                 const uint32_t marker = spcurrentTargetObject->SetFirstFreeMarkerReserved(actor, false);

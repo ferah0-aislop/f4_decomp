@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NiRTTI.h"
 
 // @f4 0x142af1040
 namespace f4m_142af1040 {
@@ -320,10 +321,6 @@ void FUN_142af15b0()
 
 // @f4 0x142af15d0
 namespace f4m_142af15d0 {
-struct NiRTTI {
-    const char* name;
-    const NiRTTI* base;
-};
 
 extern NiRTTI DAT_145c0b948;
 extern const NiRTTI DAT_145c08e80;

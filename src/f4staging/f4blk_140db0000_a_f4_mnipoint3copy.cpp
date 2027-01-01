@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140dba280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -61,16 +62,11 @@ public:
     uint8_t padE0[0xe8 - 0xe0];
 };
 
-template <int N1, int N2>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public HandleT {
 public:
-    explicit BSPointerHandle(uint32_t h = 0) { this->handle = h; }
+    explicit BSPointerHandle(uint32_t h = 0) { this->iBits = h; }
     BSPointerHandle(const BSPointerHandle& o) { this->handle = o.handle; }
 };
 

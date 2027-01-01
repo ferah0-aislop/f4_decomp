@@ -8,6 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <new>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140339850
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -123,10 +124,6 @@ struct ReferenceMethods {
     ReferenceHandle* (*RemoveItem)(TESObjectREFR*, ReferenceHandle*, RemoveItemData*);
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

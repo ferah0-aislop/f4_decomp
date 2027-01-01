@@ -2,6 +2,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "MemoryManager.h"
@@ -14,6 +15,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "NiUpdateData.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -101,13 +103,6 @@ public:
 };
 
 class NiCamera;
-class NiUpdateData {
-public:
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-};
 
 class NiObject : public NiRefObject {
 public:

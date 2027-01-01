@@ -35,12 +35,6 @@ class NiExtraDataContainer;
 class NiColorA;
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-};
 
 
 class BSNiTriShapeConstructor

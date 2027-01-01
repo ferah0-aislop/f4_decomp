@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "LOADED_REF_DATA.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
 
 // @f4 0x140fa3310
 namespace f4m_140fa3310 {
@@ -38,14 +39,6 @@ struct NiTransform
 
 
 
-struct NiAVObject
-{
-    virtual void niav_slot00() {}
-    virtual void niav_slot01() {}
-    virtual void niav_slot02() {}
-    virtual void niav_slot03() {}
-    virtual NiNode* IsNode() { return 0; }
-};
 
 struct HavokExtraData
 {

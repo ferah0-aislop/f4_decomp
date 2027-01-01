@@ -9,6 +9,8 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14020e120
 namespace f4m_14020e120 {
@@ -418,19 +420,7 @@ public:
     uint32_t data[2];
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    H handle;
-};
 
 class TESObjectREFR
 {
@@ -569,11 +559,6 @@ bool ItemCanBeMoved(TESObjectREFR& arItem) // src: PC_PDB_2019 0x14020e4d0
 
 // @f4 0x14020eaa0
 namespace f4m_14020eaa0 {
-template <uint32_t Bits, uint32_t Mask>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 
 class TESObjectREFR {
@@ -606,7 +591,7 @@ extern uint32_t DAT_1458e07c0;
 
 static inline bool EqualHandle(RefHandle handle, uint32_t itemHandle)
 {
-    return itemHandle == (&handle.handle)[0];
+    return itemHandle == (&handle.iBits)[0];
 }
 
 static inline uint32_t FindStackedItem(const RefHandle& arHandle)
@@ -661,21 +646,7 @@ public:
   NiTransform() : m_fScale(1.0f) {}
 };
 class BSExtraData {};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 
-class BSAutoReadLock {
-public:
-  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 class BaseExtraList {
 public:
@@ -694,13 +665,6 @@ public:
   BSReadWriteLock ExtraRWLock;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &h) : value(h.value) {}
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char refData[0x100 - 0x30];
@@ -750,7 +714,7 @@ struct HandleEntry {
 extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
@@ -758,7 +722,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
-      aHandle.value = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {

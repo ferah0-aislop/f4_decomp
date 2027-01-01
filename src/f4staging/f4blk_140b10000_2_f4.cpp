@@ -3,14 +3,15 @@
 #include "f4_common.h"
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
+#include "TESDescription.h"
 
 
 // @f4 0x140b121b0
 namespace f4m_140b121b0 {
 // src: symbol map
-class BSString;
+
 // src: RTTI
-class TESForm;
+
 struct MenuValue_140b121b0;
 
 void FUN_1420b9c80(void* objectInterface, MenuValue_140b121b0* value, uint64_t data);
@@ -97,12 +98,6 @@ public:
 };
 
 
-// src: RTTI TESDescription
-class TESDescription
-{
-public:
-    void Get(BSString* text, TESForm* owner);
-};
 
 struct Conditions_140b121b0
 {

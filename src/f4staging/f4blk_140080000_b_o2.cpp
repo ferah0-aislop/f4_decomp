@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140080000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008b010
 namespace f4m_14008b010 {
@@ -482,25 +485,7 @@ namespace f4m_14008b620 {
 // src: RTTI (class key)
 class TESObjectREFR;
 
-// src: modding community (Buffout 4 PDB)
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// A handle to an object of type T.  src: modding community (Buffout 4 PDB)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : untyped(other.untyped) {}
-
-    Handle untyped;
-};
 
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;
@@ -543,25 +528,7 @@ namespace f4m_14008b660 {
 // src: RTTI (class key)
 class TESObjectREFR;
 
-// src: modding community (Buffout 4 PDB)
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// A handle to an object of type T.  src: modding community (Buffout 4 PDB)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : untyped(other.untyped) {}
-
-    Handle untyped;
-};
 
 // The handle that points at nothing.  src: reasoned (returned when the entry is missing)
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -13,6 +14,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1428dadd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -286,21 +288,6 @@ public:
     T Flags;
 };
 
-// src: PDB 1.10.155 (members, the constructor and its parameters)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags)
-        : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    float fTime;
-    class NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (members, APP_CULLED_MASK, TOP_FADENODE, GetParent, SetTranslate, SetRotate, GetWorldTranslate,
 // GetWorldRotate, GetWorldBound, GetAppCulled, QTopFadeNode, IsTopFadeNode, QFadeAmount, Update and their parameters);

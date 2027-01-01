@@ -19,6 +19,8 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1403e30d0
 namespace f4m_1403e30d0 {
@@ -163,10 +165,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -336,14 +334,6 @@ class NiBound {
     float m_fRadius;
 };
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

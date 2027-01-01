@@ -9,18 +9,8 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 enum EXTRA_DATA_TYPE {
     EXTRA_USED_MARKERS = 0x12,

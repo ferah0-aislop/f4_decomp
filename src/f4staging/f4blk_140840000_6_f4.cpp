@@ -7,6 +7,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1408460d0
 namespace f4m_1408460d0 {
@@ -133,27 +138,13 @@ void CombatProblematicTargets::Update()
 namespace f4m_1408461d0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
+
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -182,20 +173,9 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer; its members are not used here)
-class BGSSaveGameBuffer
-{
-public:
-    // src: PC_PDB_2019 0x140d09c70
-    void SaveVariableSizedValue(unsigned int auiValue);
-    // src: PC_PDB_2019 0x140d09aa0
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-};
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer: its BGSSaveGameBuffer base is at 0; its own members are not used here)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
+
 
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes, as CombatProblematicTargets::Target is 8 bytes with the stamp at 04)
 // src: reasoned layout (the time it was stamped at)
@@ -270,13 +250,6 @@ void CombatProblematicTargets::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) con
 namespace f4m_140846dc0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -377,7 +350,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.m_handle.iBits;
         if (uiHandle) {
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
@@ -420,7 +393,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
     {
-        if (arPtr.hObject.m_handle.m_handle) {
+        if (arPtr.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
             pObject = spObject;
         } else {

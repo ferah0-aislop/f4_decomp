@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "BSGeometry.h"
 
 // The aliases, triangle and texture types, and unbound helper names are ours.
 // The target uses the six recorded local names. Other local names are ours.
@@ -79,17 +80,6 @@ public:
 };
 class NiNode;
 namespace BSSkin { class Instance; }
-class BSGeometry : public NiAVObject {
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void *pRendererData;
-    VertexDesc uiVertexDesc;
-    Byte ucType;
-    bool Registered;
-    VertexDesc GetVertexDesc() const;
-};
 class __declspec(align(16)) BSTriShape : public BSGeometry {
 public:
     unsigned TriangleCount;

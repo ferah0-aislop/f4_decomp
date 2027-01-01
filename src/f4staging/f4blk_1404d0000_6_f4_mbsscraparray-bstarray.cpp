@@ -8,6 +8,8 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1404d6eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -16,18 +18,7 @@ namespace f4m_1404d6eb0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// Reference-counted instance data of a form object.  src: PC_PDB_2019
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
-// src: PC_PDB_2019
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019
 template <class T>
@@ -37,7 +28,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
 

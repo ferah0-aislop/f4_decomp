@@ -5,16 +5,11 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140ae1380
 namespace f4m_140ae1380 {
-class TESBoundObject;
-class ExtraDataList;
 
-class BGSInventoryItem {
-public:
-    static const char* GetDisplayFullName(TESBoundObject& arObject, const ExtraDataList& arExtra);
-};
 
 
 struct HUDInventoryChangeMessageEvent {

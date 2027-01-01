@@ -808,12 +808,6 @@ void* KeyedStore::FUN_140dd8b10(void* a_value)
 namespace f4m_140dd8b30 {
 class TESObjectREFR;
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 
 class ExtraDataList
@@ -876,11 +870,11 @@ int Owner_140dd8b30::FUN_140dd8b30(Query_140dd8b30* query)
         if (!node)
             break;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle = node->list->GetOriginalReferenceHandle();
-        if (handle.bits != DAT_1438cce04)
+        if (handle.iBits != DAT_1438cce04)
         {
             SmartPtr_14000ac90 sp;
             sp.ptr = 0;
-            FUN_14000ab60(&handle.bits, &sp);
+            FUN_14000ab60(&handle.iBits, &sp);
             TESObjectREFR_140dd8b30* refr = sp.ptr;
             if (refr)
             {

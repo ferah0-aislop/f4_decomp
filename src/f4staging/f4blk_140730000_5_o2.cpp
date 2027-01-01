@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
 #include "NiNode.h"
+#include "NiRTTI.h"
 
 // @f4 0x140735040
 namespace f4m_140735040 {
@@ -53,9 +54,6 @@ public:
     T* m_pObject;   // 0x0
 };
 
-class NiAVObject : public NiRefObject
-{
-};
 
 
 namespace BSResource
@@ -618,12 +616,6 @@ void CloneFromModelHandle(IntrusivePtr_140735650* self, Source_140735650* source
 // @f4 0x1407357e0
 namespace f4m_1407357e0 {
 class NiNode;
-struct NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 extern const NiRTTI DAT_145c0bd50; // NiParticleSystem
 extern const NiRTTI DAT_145c0bdd0; // NiPSysGravityModifier
 class NiTimeController;

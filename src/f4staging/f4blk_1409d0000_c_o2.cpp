@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include <new>
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409dc010
 namespace f4m_1409dc010 {
@@ -900,24 +902,7 @@ void NiCamera::FUN_1409dcbe0(bool enable)
 
 // @f4 0x1409dcc40
 namespace f4m_1409dcc40 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 // BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR>, BSTDefaultScatterTable>
 struct ReferenceMap_1409dcc40

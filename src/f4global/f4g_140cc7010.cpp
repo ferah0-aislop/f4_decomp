@@ -14,6 +14,7 @@
 #include <string.h>
 #include <new>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -33,17 +34,6 @@ public:
     uint32_t previous;
 };
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& target) : lock(&target) { lock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class BSAutoWriteLock {
 public:

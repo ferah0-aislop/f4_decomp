@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x141cd60a0
 namespace f4m_141cd60a0 {
@@ -766,11 +767,7 @@ bool FUN_141cd6830(Object* object,void* context){if(!object)return false;if(obje
 // @f4 0x141cd6950
 namespace f4m_141cd6950 {
 // src: modding community and the named scene graph and particle layouts.
-struct NiRTTI
-{
-    const char* m_pcName;         // 0x00
-    const NiRTTI* m_pkBaseRTTI;   // 0x08
-};
+
 
 
 class NiAVObject;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140efb010
 namespace f4m_140efb010 {
@@ -579,10 +580,6 @@ public:
   char pad[0x18];
   unsigned uiTargetCount;
   void RemoveMember(Actor *apActor);
-};
-template <int INDEX_BITS, int AGE_BITS> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
 };
 template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {

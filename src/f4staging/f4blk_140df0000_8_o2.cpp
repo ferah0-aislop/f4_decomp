@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "ActorValueInfo.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140df8010
 namespace f4m_140df8010 {
@@ -211,11 +212,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

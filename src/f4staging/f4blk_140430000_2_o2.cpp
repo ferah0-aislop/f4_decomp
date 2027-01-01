@@ -12,6 +12,11 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "NiTObjectArray.h"
+#include "IKeywordFormBase.h"
+#include "NiObjectNET.h"
+#include "ActorValueOwner.h"
+#include "NiAVObject.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x140432170
 namespace f4m_140432170 {
@@ -86,9 +91,6 @@ extern "C" int FUN_1404321f0(Cls_1404321f0* self, void** other)
 // @f4 0x140432270
 namespace f4m_140432270 {
 class TESObjectREFR;
-class TESObjectCELL;
-class TESBoundObject;
-class TESFile;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 struct BSActiveGraphIfInactiveEvent;
@@ -137,29 +139,9 @@ class BSTEventSource
     bool notifying;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
-// src: PC_PDB_2019, reference placement and base object
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
 
-struct OBJ_REFR
-{
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject* objectReference;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -170,13 +152,7 @@ public:
     T* object;
 };
 
-class NiObjectNET : public NiObject
-{
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 // src: reasoned name, form layout and virtual dispatch for the reference's 3D root
 class TESForm

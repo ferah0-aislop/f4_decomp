@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14003a0f0
 namespace f4m_14003a0f0 {
@@ -215,24 +217,10 @@ UintBSTArrayDynamicIdleDataSingletonHelper_FileInfoBSTArrayHeapAllocatorEntry* U
 
 // @f4 0x14003a5e0
 namespace f4m_14003a5e0 {
-class BSReadWriteLock {
-  unsigned state, writer;
-};
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern void FUN_141b10bf0(BSReadWriteLock *self);
 extern void FUN_141b107a0(unsigned &aiCRC, unsigned auiData,
                           unsigned aInitialValue);
-class BSAutoReadLock {
-public:
-  BSReadWriteLock *pLock;
-  explicit BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) {
-    FUN_141b10930(pLock);
-  }
-  ~BSAutoReadLock() {
-    if (pLock)
-      FUN_141b10bf0(pLock);
-  }
-};
 
 namespace BSResource {
 struct ID {

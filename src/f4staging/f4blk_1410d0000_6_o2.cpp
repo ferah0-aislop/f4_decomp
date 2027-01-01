@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410d6080
 namespace f4m_1410d6080 {
@@ -1387,12 +1388,6 @@ void* FUN_1410d6eb0(void* apArg1, int apArg2)
 
 // @f4 0x1410d6f10
 namespace f4m_1410d6f10 {
-// src: PDB 1.10.155
-struct TBO_InstanceData
-{
-	virtual ~TBO_InstanceData();       // vtable slot 0: scalar deleting destructor
-	volatile long refCount;            // 0x08
-};
 
 // src: PDB 1.10.155
 struct CombatAcquireSearchDebugData_ObjectData
@@ -1412,11 +1407,11 @@ extern void FUN_141b0f2e0(void* pBuffer, void* pMemory, bool bAligned);
 CombatAcquireSearchDebugData_ObjectData* FUN_1410d6f10(CombatAcquireSearchDebugData_ObjectData* pObjectData, int uiFlags)
 {
 	TBO_InstanceData* pInstanceData = pObjectData->pSecondaryData;
-	if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->refCount) == 0)
+	if (pInstanceData != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstanceData->uiRefCount)) == 0)
 		delete pInstanceData;
 
 	pInstanceData = pObjectData->pObjectData;
-	if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->refCount) == 0)
+	if (pInstanceData != nullptr && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstanceData->uiRefCount)) == 0)
 		delete pInstanceData;
 
 	if ((uiFlags & 1) != 0)

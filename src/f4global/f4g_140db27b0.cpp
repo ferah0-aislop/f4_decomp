@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <DirectXMath.h>
 #include "BSHandleRefObject.h"
+#include "BSAutoReadLock.h"
 
 class Actor;
 class TESObjectREFR;
@@ -388,13 +389,6 @@ extern void FUN_1401e4420(Counted*, bool*);
 extern void FUN_140811bc0(void*, unsigned*), FUN_140d79c90(Actor*);
 extern void* FUN_140d6fdc0(Actor*);
 extern void FUN_14055d170(void*, Actor*);
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-private:
-    BSReadWriteLock* pLock;
-};
 extern bool FUN_140080710(void*, unsigned char);
 extern void FUN_14000ab60(unsigned*, Actor**);
 struct ActionTarget { Actor* target; bool secondary, queued, force; };

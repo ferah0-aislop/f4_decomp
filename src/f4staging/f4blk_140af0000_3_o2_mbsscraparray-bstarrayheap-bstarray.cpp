@@ -10,6 +10,7 @@
 #include <new>
 #include "BSPointerHandle.h"
 #include <stddef.h>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140af3ca0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -32,7 +33,6 @@ enum ForEachResult
 };
 }
 
-class TESBoundObject;
 class TESObjectREFR;
 
 
@@ -266,14 +266,6 @@ public:
     BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> aEntries;
 };
 
-class BGSInventoryItem
-{
-public:
-    class Stack;
-
-    TESBoundObject* pObject;
-    void* spStackDataUnknown010;
-};
 
 // @f4-second-body 0x140a980e0
 template <class T, class TCompare, class TAllocator, class TValue>

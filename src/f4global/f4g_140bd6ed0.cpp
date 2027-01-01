@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 class BGSBodyPart;
 class BGSKeyword;
@@ -36,14 +38,6 @@ public:
     unsigned char cellState;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:

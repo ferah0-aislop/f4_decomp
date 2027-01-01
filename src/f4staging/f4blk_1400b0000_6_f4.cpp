@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "TESTexture.h"
 
 
 // @f4 0x1400b6840
@@ -19,19 +20,12 @@ struct MemoryContextScope {
 // class key unknown (no RTTI)
 
 
-// src: RTTI (class key)
-class TESTexture {
-public:
-    void SetTextureName(char* value);
 
-    uint8_t pad00[0x8];
-    BSFixedString bSFixedString;
-};
-
+}
 // Forwards to the bSFixedString in memory context 98.  src: modding community (Buffout 4 PDB)
 void TESTexture::SetTextureName(char* value)
 {
+    using namespace f4m_1400b6840;
     MemoryContextScope context(98);
-    bSFixedString.operator<<(value);
+    TextureName.operator<<(value);
 }
-}   // namespace f4m_1400b6840

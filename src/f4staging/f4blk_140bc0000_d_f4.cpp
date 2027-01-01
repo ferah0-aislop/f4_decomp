@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140bcd3f0
 namespace f4m_140bcd3f0 {
@@ -89,10 +90,6 @@ void HackingGame::SetHighlight(int auiIndexMain, char const* apSelectionMain, in
 namespace f4m_140bcd500 {
 class TESObjectWEAP;
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  uint32_t uiHandle;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle() { this->uiHandle = 0; }

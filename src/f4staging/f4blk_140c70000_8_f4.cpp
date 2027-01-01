@@ -9,11 +9,7 @@ namespace f4m_140c780d0 {
 class TESObjectREFR;  // src: PC_PDB_2019 0x140c780d0
 
 // src: PC_PDB_2019 0x140c780d0
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;  // src: reasoned name for the packed handle value
-};
+
 
 // src: PC_PDB_2019 0x140c780d0
 
@@ -33,7 +29,7 @@ struct StopAtReference {
 
     RemoveResult operator()(const ReferenceHandle& handle) const
     {
-        return handle.value == target.value ? Stop : Keep;
+        return handle.iBits == target.iBits ? Stop : Keep;
     }
 };
 

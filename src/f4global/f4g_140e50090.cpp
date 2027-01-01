@@ -1,3 +1,4 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -39,12 +40,6 @@ public:
     const NiPoint3 GetLocationCoord(Actor*);
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 
 

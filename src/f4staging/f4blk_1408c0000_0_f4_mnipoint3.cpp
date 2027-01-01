@@ -3,6 +3,10 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1408c0660
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -15,30 +19,7 @@ inline void CopyPoint(NiPoint3& arTo, const NiPoint3& arFrom)
     arTo = NiPoint3(arFrom.x, arFrom.y, arFrom.z);
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    long iLock;
-};
-
-// Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSCRC32
 {
@@ -46,19 +27,8 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 // src: PC_PDB_2019 (Actor)
 class Actor
@@ -81,7 +51,7 @@ private:
     // An actor's reservation of one position slot (the table's key).
     struct ReservationKey
     {
-        ReservationKey(const BSPointerHandle<Actor>& ahActor, POSITION aePosition) : uiActorHandle(ahActor.kHandle.uiBits), ePosition(aePosition) {}
+        ReservationKey(const BSPointerHandle<Actor>& ahActor, POSITION aePosition) : uiActorHandle(ahActor.iBits), ePosition(aePosition) {}
 
         bool operator==(const ReservationKey& arOther) const { return uiActorHandle == arOther.uiActorHandle && ePosition == arOther.ePosition; }
 

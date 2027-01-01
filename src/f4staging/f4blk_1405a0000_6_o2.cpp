@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "TESFullName.h"
+#include "TESFaction.h"
 
 // @f4 0x1405a6080
 namespace f4m_1405a6080 {
@@ -85,7 +86,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A form.  src: RTTI
-class TESForm;
+
 
 // Checks the reactions of one faction (a function of an unnamed namespace); 0 stops the walk.  src: modding community
 // (Buffout 4 PDB)
@@ -100,23 +101,18 @@ struct TESDataHandler {
 // The data handler.  src: reasoned
 extern TESDataHandler* DAT_1458cf080;
 
-// A faction.  src: RTTI
-class TESFaction {
-public:
-    // TESFaction::CheckFactionReactions  // src: modding community (Buffout 4 PDB)
-    static void CheckFactionReactions();
-};
 
+}
 // Checks the reactions of every faction, until one check fails.
 void TESFaction::CheckFactionReactions()
 {
+    using namespace f4m_1405a6160;
     for (TESForm* faction : DAT_1458cf080->factions) {
         if (faction && !FUN_1405a65c0(faction)) {
             break;
         }
     }
 }
-}   // namespace f4m_1405a6160
 
 // @f4 0x1405a61c0
 namespace f4m_1405a61c0 {

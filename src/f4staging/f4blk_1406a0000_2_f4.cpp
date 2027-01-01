@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406a23e0
 namespace f4m_1406a23e0 {
@@ -20,17 +22,7 @@ class HandleManager;
 class TESQuest;
 class PackageTarget;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
 
 
 

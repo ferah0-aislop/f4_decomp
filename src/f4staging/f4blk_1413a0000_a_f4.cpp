@@ -221,12 +221,7 @@ namespace f4m_1413aa9c0 {
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BGSKeyword;
-class BGSLocation;
-class BSTArrayHeapAllocator;
-struct SpecialRefMetaData;
 class TBO_InstanceData;
-class TESObjectREFR;
 template <class T0, class T1> class BSPointerHandle;
 template <class T0> class BSScrapArray;
 template <class T0, class T1> class BSTArray;
@@ -647,26 +642,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 
 
-// src: PDB 1.10.155 (bases, the constructor, methods FindLocationWithKeyword, parameter names, the members used, at their offsets, static members, the size, 0x140, gaps named by their offset)
-class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
-{
-public:
-    struct EnableParentData;
-
-    BGSLocation();
-
-    BGSLocation* FindLocationWithKeyword(const BGSKeyword* arg2);
-
-    static const unsigned int uiTypeID;
-    static BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int, BSTDefaultScatterTable> PluginLocData;
-    static BSTHashMap<unsigned int, BGSLocation::EnableParentData, BSTDefaultScatterTable> EnableParentMap;
-    static BSTHashMap<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator>*, BSTDefaultScatterTable> LocLinkMap;
-    static BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> InitDisableMap;
-    static BSTHashMap<unsigned int, SpecialRefMetaData, BSTDefaultScatterTable> MetaDataMap;
-
-    BGSLocation* pParentLoc;
-    unsigned char unknown058[0xe8];
-};
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x4)
 struct BSIntrusiveRefCounted

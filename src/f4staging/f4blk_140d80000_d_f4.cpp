@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "BGSInventoryItem.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140d8dd60
 namespace f4m_140d8dd60 {
@@ -119,10 +120,6 @@ public:
     virtual ~IAnimationGraphManagerHolder() {}
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
-};
 
 class ActorValueOwner {
 public:

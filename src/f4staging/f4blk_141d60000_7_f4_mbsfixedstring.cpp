@@ -11,13 +11,14 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiObjectNET.h"
+#include "NiNode.h"
 
 // @f4 0x141d67e20
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_141d67e20 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class NiAVObject;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 template <class T>
@@ -73,18 +74,7 @@ public:
     T* pPtr;
 };
 
-// src: PC_PDB_2019 NiExtraData
-// src: PC_PDB_2019 NiObjectNET
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-};
 
-// src: PC_PDB_2019 NiNode
-class NiNode : public NiObjectNET
-{
-};
 
 namespace BSConnectPoint
 {

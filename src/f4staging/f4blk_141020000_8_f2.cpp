@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <float.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141028210
 namespace f4m_141028210 {
@@ -51,12 +52,6 @@ unsigned int FUN_141028210(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 
 // @f4 0x141028280
 namespace f4m_141028280 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -372,12 +367,6 @@ public:
 	TESForm* pSpace;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iHandle;
-};
 
 template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

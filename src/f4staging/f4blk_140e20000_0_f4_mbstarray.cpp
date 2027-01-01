@@ -12,6 +12,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e20060
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,10 +22,6 @@ namespace f4m_140e20060 {
 
 
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -33,17 +31,12 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
     T* pPtr;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 enum ENUM_FORM_ID
 {

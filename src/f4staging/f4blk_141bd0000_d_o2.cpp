@@ -10,6 +10,8 @@
 #include "NiObjectNET.h"
 #include "NiTArray.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
+#include "NiNode.h"
 
 // @f4 0x141bdd000
 namespace f4m_141bdd000 {
@@ -656,7 +658,7 @@ int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDelta
 namespace f4m_141bdd670 {
 // Gamebryo scene-graph and collision types used by the traversal helpers.
 // src: PDB 1.10.155
-struct NiAVObject;
+
 
 
 template <class T>
@@ -669,11 +671,6 @@ struct NiTArray {
     uint16_t m_usGrowBy;
 };
 
-struct NiNode {
-    void* vftable;        // NiRefObject
-    uint8_t pad8[0x118];  // NiObjectNET / NiAVObject members
-    NiTArray<NiPointer<NiAVObject>> m_kChildren;
-};
 
 struct NiCollisionGroup {
     struct Record {
@@ -732,16 +729,6 @@ namespace f4m_141bdd740 {
 class NiNode;
 class NiCollisionObject;
 
-// src: PDB 1.10.155 (members, GetBaseRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI DAT_145c09000;
@@ -928,16 +915,6 @@ namespace f4m_141bdd930 {
 class NiNode;
 class NiCollisionObject;
 
-// src: PDB 1.10.155 (members, GetBaseRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // NiSwitchNode::ms_RTTI (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiRTTI DAT_145c09000;

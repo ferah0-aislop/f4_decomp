@@ -8,6 +8,9 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "ActorValueInfo.h"
+#include "BSAutoReadLock.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140e25010
 namespace f4m_140e25010 {
@@ -741,15 +744,7 @@ void Modifiers_140e258d0::FUN_140e258d0(BGSSaveGameBuffer_140e258d0* apSaveGameB
 
 // @f4 0x140e25980
 namespace f4m_140e25980 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 // The three actor value modifiers.  src: PC_PDB_2019 Modifiers
 class Modifiers {
@@ -894,17 +889,6 @@ extern "C" bool FUN_140e25af0(TargetStruct* self)
 
 // @f4 0x140e25b10
 namespace f4m_140e25b10 {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t owner;
-    volatile long count;
-};
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock& l) : p(&l) { p->LockForRead(); }
-    ~BSAutoReadLock() { if (p) p->UnlockRead(); }
-    BSReadWriteLock* p;
-};
 struct AVTuple { uint32_t key; float value; };
 struct AVIter { AVTuple* p; AVIter(AVTuple* q) : p(q) {} bool operator!=(const AVIter& o) const { return p != o.p; } AVIter& operator++() { ++p; return *this; } AVTuple& operator*() const { return *p; } };
 struct AVArr : BSTArrayHeapAllocator, BSTArrayBase {

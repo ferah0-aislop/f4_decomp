@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -60,11 +61,6 @@ public:
 };
 
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -163,7 +159,7 @@ void QueuedCharacter::QueueModels()
 {
     MemoryContextScope scope(uiMemContext);
     SmartPtr_14000ac90 spref;
-    uint32_t handle = hRef.uiHandle;
+    uint32_t handle = hRef.iBits;
     ResolveHandle_14000ac90(&handle, spref);
     if (spref) {
         TESNPC* pnpc = spref->pObjectReference;

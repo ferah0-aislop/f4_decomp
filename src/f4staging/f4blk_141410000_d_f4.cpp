@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14141d5f0
 namespace f4m_14141d5f0 {
@@ -21,11 +24,6 @@ public:
     T* p;
     NiPointer() : p(0) {}
     ~NiPointer() { if (p) p->handleRef.DecRefCount(); }
-};
-template<unsigned int Bits, unsigned int Age> class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
 };
 template<class T, class H> class BSPointerHandle : public H { public: NiPointer<T> get() const; };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > Handle;
@@ -83,26 +81,7 @@ namespace f4m_14141dbf0 {
 struct TESContainer;
 struct BGSInventoryItem;
 
-// Reader/writer lock guarding an inventory list.
-struct BSReadWriteLock {  // src: PDB 1.10.155
-    void FUN_141b10930();  // BSReadWriteLock::LockForRead  // src: PDB 1.10.155
-    void FUN_141b10bf0();  // BSReadWriteLock::UnlockRead  // src: PDB 1.10.155
 
-    unsigned uiWriterThread;  // src: PDB 1.10.155
-    unsigned iLock;           // src: PDB 1.10.155
-};
-
-// Holds a read lock for the lifetime of the scope.
-struct BSAutoReadLock {  // src: PDB 1.10.155
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock != 0)
-            pLock->FUN_141b10bf0();
-    }
-
-    BSReadWriteLock* pLock;  // src: PDB 1.10.155
-};
 
 // The read-inventory script command's per-item callback.
 struct ReadInventoryObjFunctor;  // GameScript::ReadInventoryObj lambda  // src: PDB 1.10.155

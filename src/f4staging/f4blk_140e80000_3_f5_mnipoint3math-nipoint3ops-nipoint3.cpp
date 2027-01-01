@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -12,6 +13,7 @@
 #include "ActorValueOwner.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -427,23 +429,6 @@ namespace
     void DoKnockAction(Actor& arActor);
 }
 
-class NiUpdateData
-{
-public:
-    NiUpdateData()
-        : fTime(0.0f)
-        , pCamera(0)
-        , Flags(0)
-        , RenderObjects(0)
-        , FadeNodeDepth(0)
-    {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 void ProcessForwardableRequest(void* apObject, void* apData);
 

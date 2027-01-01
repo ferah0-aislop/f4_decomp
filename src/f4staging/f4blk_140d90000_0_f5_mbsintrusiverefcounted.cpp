@@ -7,6 +7,7 @@
 #include "ActorValue.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d906e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -112,11 +113,6 @@ static inline NiPointer<Actor> GetCommandingActor(const Actor* actor)
 }
 
 class TESFaction;
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance
 {
   public:

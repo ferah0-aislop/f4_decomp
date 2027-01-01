@@ -16,6 +16,7 @@
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
@@ -176,12 +177,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -395,11 +390,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-// src: PC_PDB_2019 IKeywordFormBase
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 // src: PC_PDB_2019 ActorValueOwner
 class ActorValueOwner {
@@ -471,15 +461,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -636,19 +617,6 @@ public:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -659,10 +627,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -672,7 +636,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -683,7 +647,7 @@ public:
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
                 || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
-                ahHandle.iHandle = 0;
+                ahHandle.iBits = 0;
                 arspObject = 0;
             }
         }
@@ -738,7 +702,7 @@ BSContainer::ForEachResult lambda_ada1221760370fee7fc2d726353515a2::operator()(
     if (ref && (!ref->IsDeleted() || FUN_1403f4da0(ref)) && FUN_1403f4d70(ref))
     {
         if (jobList)
-            jobList->AddJob(FUN_140c77b50, reinterpret_cast<void*>(uintptr_t(arhItem.iHandle)), 0);
+            jobList->AddJob(FUN_140c77b50, reinterpret_cast<void*>(uintptr_t(arhItem.iBits)), 0);
         else
             DAT_145ac64f0->QueueNonActorMagicCasterUpdate(*ref, deltaTime);
     }

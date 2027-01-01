@@ -3,11 +3,12 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
 
 
 // @f4 0x1401ea820
 namespace f4m_1401ea820 {
-class NiAVObject;
 class NiCamera;
 class BSCullingProcess;
 class BSShaderAccumulator;
@@ -118,12 +119,7 @@ public:
         EShaderPropertyFlag aeMaskFlag);
 };
 
-class NiAVObject {};
 
-class BSGeometry : public NiAVObject {
-public:
-    unsigned int UpdateShaderProperty();
-};
 
 class BSShaderUtil {
 public:

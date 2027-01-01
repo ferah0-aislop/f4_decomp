@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141280000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiUpdateData.h"
 
 
 // @f4 0x14128e9b0
@@ -97,13 +99,6 @@ public:
   virtual void DetachChild(NiAVObject *child);
 };
 
-struct NiUpdateData {
-  float time;
-  void *a;
-  void *b;
-  unsigned flags;
-  NiUpdateData() : time(0), a(0), b(0), flags(0) {}
-};
 
 class ScrapHeap;
 class MemoryManager {

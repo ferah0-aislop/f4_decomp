@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140822510
 namespace f4m_140822510 {
@@ -31,18 +33,6 @@ struct BSAnimationGraphEvent
     const BSFixedString PayloadC;
 };
 
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle
-{
-public:
-    enum {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-    unsigned int uiHandle; // name inferred
-};
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
@@ -70,7 +60,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.uiHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle) {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
             unsigned int uiAge = iHandle & Handle::AGE_MASK;
@@ -79,7 +69,7 @@ public:
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
                 || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex) {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         } else {
@@ -101,7 +91,7 @@ struct BGSAnimSoundEvent
     ObjectRefHandle hOwner;
 
     BGSAnimSoundEvent(ObjectRefHandle owner, const BSAnimationGraphEvent& event)
-        : uiHolderID(owner.uiHandle), Tag(event.TagC), Payload(event.PayloadC), hOwner(owner) {}
+        : uiHolderID(owner.iBits), Tag(event.TagC), Payload(event.PayloadC), hOwner(owner) {}
 };
 enum BSEventNotifyControl { kContinue };
 namespace BGSAnimSoundStateManager

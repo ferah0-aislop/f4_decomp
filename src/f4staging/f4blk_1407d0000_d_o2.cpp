@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiNode.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1407dd080
 namespace f4m_1407dd080 {
@@ -65,7 +66,6 @@ public:
   char pad2[4];
 };
 
-class NiAVObject : public NiRefObject {};
 class TESWaterObject;
 class TESWaterReflections;
 class TESWaterNormals;
@@ -76,14 +76,10 @@ class TESObjectCELL;
 class Actor;
 class WadingWaterData;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   BSPointerHandle &operator=(unsigned bits) throw() {
-    this->value = bits;
+    this->iBits = bits;
     return *this;
   }
 };

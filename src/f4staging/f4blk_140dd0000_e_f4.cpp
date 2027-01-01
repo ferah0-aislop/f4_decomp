@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dde860
 namespace f4m_140dde860 {
@@ -197,29 +199,7 @@ void BGSInventoryItem::Unequip<UnequipObjectFunctor>(UnequipObjectFunctor& arPos
 
 // @f4 0x140dde9b0
 namespace f4m_140dde9b0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 class UnequipObjectFunctor;
 

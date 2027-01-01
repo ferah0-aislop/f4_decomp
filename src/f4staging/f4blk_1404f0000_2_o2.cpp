@@ -1,8 +1,13 @@
 // src/f4staging/f4blk_1404f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint4.h"
 
 // @f4 0x1404f2400
 namespace f4m_1404f2400 {
@@ -15,13 +20,6 @@ class TESObjectREFR;
 bool FUN_1404e37d0(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);  // parses the command's parameters
 
-// stand-in: TBO_InstanceData (refcounted instance data of an object)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: BGSObjectInstance (an object with its instance data)
 struct BGSObjectInstance {
@@ -402,7 +400,7 @@ bool Cmd_KillActor_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
                 actor->FUN_140d9da90(hit, weapon, 0, false, false, false);
                 hit.FUN_140fbdef0();
                 TBO_InstanceData* instanceData = weapon.m_instanceData;
-                if (instanceData && _InterlockedDecrement(&instanceData->m_refCount) == 0)
+                if (instanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0)
                     delete instanceData;
             }
         }
@@ -1165,25 +1163,8 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: NiPoint4
-struct __declspec(align(16)) NiPoint4 {
-    void Set(float x_, float y_, float z_, float w_) { x = x_; y = y_; z = z_; w = w_; }
-    NiPoint4& operator=(const NiPoint4& p) { Set(p.x, p.y, p.z, p.w); return *this; }
 
-    float x, y, z, w;
-};
 
-// stand-in: NiMatrix3
-struct NiMatrix3 {
-    NiPoint4 entry[3];
-};
-
-// stand-in: NiAVObject (only the local rotation is used here)
-class NiAVObject {
-public:
-    uint8_t pad00[0x30];
-    NiMatrix3 m_localRotate;            // 30
-};
 
 // stand-in: TESObjectREFR (virtuals up to the 3D getter)
 class TESObjectREFR {
@@ -1269,7 +1250,7 @@ bool Cmd_Rotate_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptDat
             case 'Y': thisObj->FUN_14040bf00(angle); break;
             case 'Z': thisObj->FUN_14040bf90(angle); break;
             }
-            obj->m_localRotate = thisObj->FUN_140408790();
+            obj->m_kLocal.m_Rotate = thisObj->FUN_140408790();
         }
     }
     return true;

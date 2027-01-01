@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "ActorValueInfo.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140faca20
 namespace f4m_140faca20 {
@@ -430,12 +431,6 @@ public:
     static float GetDamageSkillMultiplier(const ActorValueOwner* owner, float skill);
 };
 
-// Instance data of a form; reference counted.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;   // +0x08
-};
 
 class WeaponInstanceData : public TBO_InstanceData {
 public:
@@ -457,7 +452,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pOld = pInstanceData;
-        if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
+        if (pOld && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pOld->uiRefCount)) == 0)
             delete pOld;
     }
     TESForm* pObject;                  // +0x00

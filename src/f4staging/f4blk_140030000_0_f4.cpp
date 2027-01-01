@@ -8,6 +8,8 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140030140
 namespace f4m_140030140 {
@@ -1088,20 +1090,7 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 
 template <class K, class V>
 class BSTHashMap {

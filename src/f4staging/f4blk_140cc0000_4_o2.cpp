@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140cc0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -236,14 +237,6 @@ void GenerateCRC(unsigned int& arCRC, unsigned int auiVal, unsigned int auiStart
 
 class TESObjectREFR;
 
-template <uint32_t IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : uiHandle(other.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& other) const { return uiHandle == other.uiHandle; }
-
-    uint32_t uiHandle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -271,7 +264,7 @@ struct TransmitterTable {
 
     bool GetAt(const ObjectRefHandle& arKey, TransmitterData*& arOut) const {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, arKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, arKey.iBits, 0);
 
         TransmitterEntry* pFound = nullptr;
         if (pEntries) {

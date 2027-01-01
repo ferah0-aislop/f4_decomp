@@ -7,19 +7,15 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411fbc00
 namespace f4m_1411fbc00 {
 class HandleManager;
 class CombatPathingGoalPolicyFollow;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 class BSHandleRefObject {
 public:
@@ -194,17 +190,7 @@ void CombatPathingGoalPolicyFollow::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
 
 // @f4 0x1411fbd40
 namespace f4m_1411fbd40 {
-// src: PC_PDB_2019 (BSUntypedPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 

@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include "ExtraDataList.h"
 #include "BSExtraData.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140099210
 namespace f4m_140099210 {
@@ -254,16 +256,7 @@ void ExtraDataList::SetInteraction(const InteractionPtr_1400995b0& arspInteracti
 
 // @f4 0x1400998b0
 namespace f4m_1400998b0 {
-template <unsigned int BITS, unsigned int GEN>
-class BSUntypedPointerHandle {
-public:
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return uiHandle == arOther.uiHandle; }
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 

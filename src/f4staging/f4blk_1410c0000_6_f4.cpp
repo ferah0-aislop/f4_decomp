@@ -10,15 +10,14 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1410c6740
 namespace f4m_1410c6740 {
 // src: PC_PDB_2019 0x1410c6740
 // CombatBehaviorAcquireResource::LoadGame
 
-class BGSLoadGameBuffer;
-class BGSLoadFormBuffer;
-class BGSLoadFormData;
 class CombatBehaviorResource;
 class CombatBehaviorThread;
 class CombatBehaviorController;
@@ -27,16 +26,8 @@ class CombatBehaviorTreeNode;
 
 extern void FUN_140d06d40(BGSLoadGameBuffer* buffer, BSFixedString* out);
 
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* data, unsigned int size, unsigned int count);
-};
 
-class BGSLoadFormData {
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
-};
 
 
 template <class T>
@@ -115,16 +106,7 @@ namespace f4m_1410c6990 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 
 
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-public:
-    // Reads a pooled string.  src: PC_PDB_2019 0x140d06d40 (BGSLoadGameBuffer::LoadStringA)
-    void FUN_140d06d40(BSFixedString& arFixedString);
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 
 

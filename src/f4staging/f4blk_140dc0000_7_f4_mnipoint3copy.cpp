@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140dc0000_7_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "NiTObjectArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140dc74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -86,16 +88,6 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>; copied through a temporary, as in the game)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 template <class T, class Manager> class BSPointerHandleManagerInterface;
 

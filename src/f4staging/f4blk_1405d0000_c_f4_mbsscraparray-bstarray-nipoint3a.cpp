@@ -69,12 +69,6 @@ public:
 };
 
 
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

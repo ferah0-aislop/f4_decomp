@@ -4,6 +4,8 @@
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140e87020
 namespace f4m_140e87020 {
@@ -341,18 +343,9 @@ bool ReportValue(ValueHolder* self, void* unused, TargetRecord* record)
 
 // @f4 0x140e87a90
 namespace f4m_140e87a90 {
-class NiExtraData;
 class BSClothExtraData;
 
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 enum BSVisitControl
 {

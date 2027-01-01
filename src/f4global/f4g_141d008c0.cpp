@@ -12,12 +12,15 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiNode.h"
+#include "BSGeometry.h"
 
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 class NiProperty;
-class NiNode;
 namespace BSSkin { class Instance; }
 namespace BSTextureArray { class StaticTexture; }
 namespace BSGraphics { class StructuredBuffer; class Texture; }
@@ -33,16 +36,6 @@ public:
 
 
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 template<class T, class C> class NiTFlags
 {
@@ -50,35 +43,7 @@ public:
     T Flags;
 };
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
-class BSGeometry : public NiAVObject
-{
-public:
-    NiBound kModelBound;
-    NiPointer<NiProperty> spProperties[2];
-    NiPointer<BSSkin::Instance> spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-    unsigned char ucType;
-    bool Registered;
-};
 
 class BSTriShape : public BSGeometry
 {
@@ -87,9 +52,6 @@ public:
     unsigned short VertexCount;
 };
 
-class NiNode : public NiAVObject
-{
-};
 
 class BSCombinedTriShape : public BSTriShape
 {

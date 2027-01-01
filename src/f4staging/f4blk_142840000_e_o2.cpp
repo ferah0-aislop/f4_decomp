@@ -7,6 +7,11 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiNode.h"
+#include "NiObject.h"
 
 // @f4 0x14284ef00
 namespace f4m_14284ef00 {
@@ -46,43 +51,7 @@ int32_t FUN_14284ef40(void* param_rcx, void* param_rdx)
 
 // @f4 0x14284ef70
 namespace f4m_14284ef70 {
-class NiNode;
-class BSGeometry;
 class NiCamera;
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
-class NiRTTI;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class NiObject : public NiRefObject {
-public:
-  virtual const NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-};
-class NiAVObject : public NiObject {
-public:
-  char sceneTransforms[0xb0 - 0x10];
-  NiBound m_kWorldBound;
-  char previousTransformAndCollision[0x108 - 0xc0];
-  uint64_t m_uFlags, uiUserData;
-  float fFadeAmount;
-  unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel,
-      ucPreviousMeshLODLevel;
-};
-class BSGeometry : public NiAVObject {};
-class NiNode : public NiAVObject {
-public:
-  NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-};
 class BSCullingGroup {
 public:
   void StartAdding(const NiCamera *);

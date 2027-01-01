@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141248500
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -43,15 +45,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const;
 };
 
-class NiUpdateData {
-public:
-  NiUpdateData()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-};
 struct NiTransform {
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;

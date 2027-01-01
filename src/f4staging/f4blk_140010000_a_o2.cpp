@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14001a710
 namespace f4m_14001a710 {
@@ -13,8 +15,6 @@ class RangeFollowerInfo;
 class RangeLeaderInfo;
 class HandleManager;
 class BSTSingletonSDMOpStaticBuffer;
-template <unsigned int BITS_PER_INDEX, unsigned int BITS_PER_HANDLE> class BSUntypedPointerHandle;
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle;
 
 class BGSSaveGameBuffer
 {
@@ -53,20 +53,7 @@ public:
     BSRefObject refCounted;   // 0x20
 };
 
-// A handle to an actor, and the smart pointer the handle manager resolves it into
-template <unsigned int BITS_PER_INDEX, unsigned int BITS_PER_HANDLE>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int handle;
-};
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 // The part of the engine's smart pointer that the handle manager fills (the release is written out below)
 
@@ -273,11 +260,11 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
         RangeFollowerInfo* pInfo = nullptr;
         if (auto pEntry = iter.operator->())
         {
-            handleValue = pEntry->key.handle.handle;
+            handleValue = pEntry->key.iBits;
             pInfo = pEntry->value;
         }
         BSPointerHandle<Actor> handle;
-        handle.handle.handle = handleValue;
+        handle.iBits = handleValue;
         NiPointer<Actor> actor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
 
@@ -296,11 +283,11 @@ void BGSRangeFormationsSingleton::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) 
         RangeLeaderInfo* pInfo = nullptr;
         if (auto pEntry = iter.operator->())
         {
-            handleValue = pEntry->key.handle.handle;
+            handleValue = pEntry->key.iBits;
             pInfo = pEntry->value;
         }
         BSPointerHandle<Actor> handle;
-        handle.handle.handle = handleValue;
+        handle.iBits = handleValue;
         NiPointer<Actor> actor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
 

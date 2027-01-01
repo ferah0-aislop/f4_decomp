@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140010000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,8 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14001a300
 namespace f4m_14001a300 {
@@ -181,22 +184,9 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 class Actor;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-    bool operator==(const BSPointerHandle& aRhs) const { return this->uiHandle == aRhs.uiHandle; }
-};
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
@@ -279,7 +269,7 @@ public:
     static unsigned int CalculateHash(const Key& aKey)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, aKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(hash, aKey.iBits, 0);
         return hash;
     }
     bool GetAt(const Key& aKey, Value& arValue) const
@@ -388,20 +378,7 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return uiHandle == arHandle.uiHandle; }
 
-    unsigned int uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PC_PDB_2019 (class AITimeStamp, 4 bytes)
 class AITimeStamp
@@ -438,7 +415,7 @@ template <class K> struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const K& akKey) const
     {
         unsigned int uiCRC;
-        BSCRC32::GenerateCRC(uiCRC, akKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiCRC, akKey.iBits, 0);
         return uiCRC;
     }
 };
@@ -584,19 +561,7 @@ struct BSTDefaultScatterTable;
 
 class Actor;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
-};
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
@@ -650,7 +615,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };

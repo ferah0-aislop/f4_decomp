@@ -603,13 +603,6 @@ void SimpleList::FUN_140025760(NodeCallback callback, void* argument)
 namespace f4m_140025830 {
 class Actor;
 
-// The packed index and age of a handle.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
@@ -837,9 +830,6 @@ void FUN_140025af0(void* storage, uint32_t first, uint32_t count)
 // @f4 0x140025b50
 namespace f4m_140025b50 {
 class Actor;
-template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
-    unsigned value;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template<class T> class BSTArrayIterator {

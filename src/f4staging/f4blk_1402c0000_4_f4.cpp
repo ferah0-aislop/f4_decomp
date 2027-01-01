@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402c0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -12,23 +13,8 @@
 // @f4 0x1402c4550
 namespace f4m_1402c4550 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-
-    Handle kHandle;
-};
 
 
 
@@ -115,15 +101,6 @@ void BGSSceneActionPlayerDialogue::SendHasSpeechChallenge(BGSScene* apParentScen
 namespace f4m_1402c4d80 {
 class TESObjectREFR;
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-  BSUntypedPointerHandle() : uiHandle(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
-      : uiHandle(other.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public H {};
 
 template <class T> class NiPointer {
 public:
@@ -166,7 +143,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T> &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

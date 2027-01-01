@@ -8,6 +8,11 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiNode.h"
+#include "NiTransform.h"
 
 // @f4 0x140488030
 namespace f4m_140488030 {
@@ -65,75 +70,16 @@ bool FUN_1404880d0(void* const& item)
 // @f4 0x140488100
 namespace f4m_140488100 {
 // src: PC_PDB_2019 class layout and scene graph type names
-class NiAVObject;
-class NiNode;
-class NiTimeController;
-class NiExtraData;
-class NiCollisionObject;
-struct NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiAVObject* IsAVObject();
-    virtual NiNode* IsNode();
-};
-
-class NiObjectNET : public NiObject
-{
-public:
-    const char* m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
-};
-
-class NiMatrix3
-{
-public:
-    float m_aafEntry[3][4];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    NiPointer<NiCollisionObject> m_spCollisionObject;
-    uint64_t m_uFlags;
-    uint64_t uiUserData;
-    float fFadeAmount;
-    uint8_t eMultType;
-    uint8_t cMeshLODFadingLevel;
-    uint8_t ucCurrentMeshLODLevel;
-    uint8_t ucPreviousMeshLODLevel;
-};
 
 
-class NiNode : public NiAVObject
-{
-public:
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
+
+
+
+
+
+
 
 namespace BSVisit
 {

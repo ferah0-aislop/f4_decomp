@@ -388,7 +388,6 @@ namespace f4m_140d5d960 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 template <class T> class BSUntypedPointerHandle_ {};
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { public: uint32_t handle; };
 
 class TESObjectREFR {
 public:
@@ -433,7 +432,7 @@ void TaskQueueInterface::FUN_140d5d960(TESObjectREFR* a_ref, void* a_object, boo
     task.type = 0x50;
     task.object = a_object;
     task.flag = a_flag;
-    task.handle = a_ref->GetHandle().handle;
+    task.handle = a_ref->GetHandle().iBits;
     if (DAT_1437905d8) {
         const uint32_t owner = DAT_145ac64e8;
         if (owner != GetCurrentThreadId()) {
@@ -521,21 +520,9 @@ class SpellItem;
 class VATSCommand;
 class TESAmmo;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,6 +10,8 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410a82a0
 namespace f4m_1410a82a0 {
@@ -481,19 +484,7 @@ namespace f4m_1410a8980 {
 // NiPoint3 zero vector (symbol not bound in the map).
 extern const NiPoint3 DAT_145c08da0;
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahRhs) : uiHandle(ahRhs.uiHandle) {}
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR
 {
@@ -648,22 +639,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 };
 
-template <int Bits, int Gen>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aOther) : m_handle(aOther.m_handle) {}
-
-    Handle m_handle;
-};
 
 class TESObjectREFR
 {
@@ -764,21 +740,7 @@ float CombatThreatMap::FindThreats(
 namespace f4m_1410a8c00 {
 class Actor;
 
-template <uint32_t IDBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : uiHandle(other.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 namespace CombatMathUtilities {
     class Shape {
@@ -1180,17 +1142,7 @@ namespace f4m_1410a8f90 {
 
 extern uint8_t DAT_145a5cfb4;
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { uiHandle = other.uiHandle; }
-};
 
 class Actor;
 

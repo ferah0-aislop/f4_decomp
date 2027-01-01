@@ -1289,13 +1289,7 @@ bool FUN_1404d1f30(const ConditionSubject& subject, const Location* location,
 
 // @f4 0x1404d1fb0
 namespace f4m_1404d1fb0 {
-class TESObjectREFR;
 
-// src: PC_PDB_2019 BGSLocation
-class BGSLocation : public TESForm {
-public:
-    bool IsRefAtLocation(const TESObjectREFR* apRef, bool abCheckChildren) const;
-};
 
 // A position in a BSTArray.
 class Unknown1404d1fb0Iterator {

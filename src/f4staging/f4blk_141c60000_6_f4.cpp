@@ -262,7 +262,6 @@ NiMeshPSysData::NiMeshPSysData(unsigned short usMaxNumParticles,
 // @f4 0x141c66a60
 namespace f4m_141c66a60 {
 void NiFree(void*);
-class NiAVObject:public NiRefObject {};
 template<class T> class NiTObjectArray {public:virtual ~NiTObjectArray();};
 template<class T> class NiTMallocInterface {};
 template<class T,class Alloc> class NiTArray {

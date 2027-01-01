@@ -99,14 +99,10 @@ struct SmartPtr_14000ac90 {
 bool ResolveHandle_14000ac90(const uint32_t*, SmartPtr_14000ac90&);
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void*, uint32_t*);
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
-    explicit BSPointerHandle(uint32_t value) { this->value = value; }
+    explicit BSPointerHandle(uint32_t value) { this->iBits = value; }
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 };
 
@@ -408,15 +404,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle

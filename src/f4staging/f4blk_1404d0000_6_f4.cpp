@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1404d66a0
 namespace f4m_1404d66a0 {
@@ -46,20 +48,7 @@ public:
     BSTArrayBase base;
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() { this->iBits = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
-};
 
 class Actor;
 

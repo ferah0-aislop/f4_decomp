@@ -2,11 +2,14 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411bb150
 namespace f4m_1411bb150 {
@@ -108,21 +111,7 @@ bool CombatBehaviorContextCover::FUN_1411bbbc0() const
 namespace f4m_1411bbc10 {
 class Actor;
 
-template <uint32_t IDBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
@@ -166,7 +155,7 @@ struct ScopedActorPtr {
     ScopedActorPtr(const CachedActorRef& arRef) {
         spActor.m_pObject = 0;
         Actor* pRes = arRef.pCached;
-        if (arRef.hActor.uiHandle != 0) {
+        if (arRef.hActor.iBits != 0) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arRef.hActor, spActor);
             pRes = spActor.m_pObject;
         }
@@ -302,22 +291,8 @@ start:
 // @f4 0x1411bbdc0
 namespace f4m_1411bbdc0 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 // src: Gamebryo (NiPointer)
@@ -375,7 +350,7 @@ class CombatTargetPtr
 public:
     explicit CombatTargetPtr(const CombatTargetPtrProxy& arProxy)
     {
-        if (arProxy.hActor.kHandle.uiBits)
+        if (arProxy.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.hActor, spActor);
             pActor = spActor;

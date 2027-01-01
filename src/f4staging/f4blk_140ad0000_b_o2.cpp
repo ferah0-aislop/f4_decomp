@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140adb050
 namespace f4m_140adb050 {
@@ -465,13 +466,6 @@ enum EnemyHealthTargetType
     NO_TARGET = 3
 };
 
-// src: PDB 1.10.155 (class template, member)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // BSUntypedPointerHandle<21,5>::hNull (src: PDB 1.10.155), the null handle: one instance of a class-template static the
 // shared map does not name, read through its placeholder

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "BGSLocation.h"
 
 // @f4 0x1403800f0
 namespace f4m_1403800f0 {
@@ -291,12 +292,10 @@ struct RefFlags {
 extern Table<ParentData> DAT_1436e8cb8;
 extern Table<RefFlags> DAT_1436e8d48;
 extern Table<bool> DAT_1436e8d18;
-class BGSLocation {
-public:
-  static bool IsRefDisabled(unsigned);
-};
+}
 // src: PC_PDB_2019 0x140380600
 bool BGSLocation::IsRefDisabled(unsigned auiRefID) {
+    using namespace f4m_140380600;
   bool disabled = false;
   ParentData parentdata;
   if (DAT_1436e8cb8.get(auiRefID, parentdata)) {
@@ -321,7 +320,6 @@ bool BGSLocation::IsRefDisabled(unsigned auiRefID) {
   }
   return disabled;
 }
-}   // namespace f4m_140380600
 
 // @f4 0x140380a10
 namespace f4m_140380a10 {

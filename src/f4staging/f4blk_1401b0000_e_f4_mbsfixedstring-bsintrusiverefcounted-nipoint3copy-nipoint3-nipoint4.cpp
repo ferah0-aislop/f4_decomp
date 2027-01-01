@@ -17,6 +17,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1401becb0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -57,7 +58,6 @@ class BGSModelMaterialSwap;
 class BGSObjectInstanceExtra;
 class BSTempEffect;
 class ModelReferenceEffect;
-class TBO_InstanceData;
 class TESObjectWEAP;
 class TESObjectLIGH;
 class TESAmmo;
@@ -316,11 +316,6 @@ public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 inline BGSObjectInstance::~BGSObjectInstance()
 {

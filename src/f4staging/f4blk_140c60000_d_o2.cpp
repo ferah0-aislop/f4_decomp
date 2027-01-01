@@ -13,6 +13,7 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "MagicItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140c6d090
 namespace f4m_140c6d090 {
@@ -577,12 +578,6 @@ extern "C" void FUN_140c6daa0(Cls_140c6da30* self, void* arg)
 
 // @f4 0x140c6db10
 namespace f4m_140c6db10 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iHandle;
-};
 
 template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -851,13 +846,6 @@ protected:
     static void FUN_141b0f450(char* a, unsigned* b);
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& r) : uiHandle(r.uiHandle) {}
-    unsigned int uiHandle;
-};
 
 class Actor;
 

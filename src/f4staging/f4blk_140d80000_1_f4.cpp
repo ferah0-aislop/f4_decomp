@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d81060
 namespace f4m_140d81060 {
@@ -1575,12 +1576,6 @@ class BGSLocation;
 class ActorValueInfo;
 class TBO_InstanceData;
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle

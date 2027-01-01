@@ -4,26 +4,12 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSAutoReadLock.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410a92f0
 namespace f4m_1410a92f0 {
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  volatile unsigned int uiWriterThread;
-  volatile unsigned int uiLockValue;
-};
-// BSAutoReadLock: scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock, 8 bytes: pLock)
-class BSAutoReadLock {
-public:
-  explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-  BSReadWriteLock *pLock;
-};
 
 class CombatThreat;
 
@@ -100,10 +86,6 @@ struct BSTSingletonSDMBase {};
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase {};
 
-class AITimeStamp {
-public:
-  float fTime;
-};
 
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer> {
 public:

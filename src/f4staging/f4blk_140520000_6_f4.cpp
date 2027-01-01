@@ -5,24 +5,15 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140526080
 namespace f4m_140526080 {
-class BSReadWriteLock {
-public:
-    unsigned state[2];
-};
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern void FUN_141b10bf0(BSReadWriteLock *self);
 
-struct BSAutoReadLock {
-    BSReadWriteLock *pLock;
-    explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { FUN_141b10930(pLock); }
-    ~BSAutoReadLock() {
-        if (pLock)
-            FUN_141b10bf0(pLock);
-    }
-};
 
 class VirtualMachine {
 public:
@@ -69,8 +60,6 @@ public:
 extern GameVM *DAT_1458d3308;
 inline GameVM *GameVM::GetSingleton() { return DAT_1458d3308; }
 
-class BGSInventoryItem;
-class TESBoundObject;
 class TESContainer;
 
 struct InventoryVarsFunctor {
@@ -85,12 +74,6 @@ struct StackVarsFunctor {
     char (&rBuffer)[0x200];
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject *pObject;
-    void *pStackData;
-    static BGSInventoryItem &GetScratchItem();
-};
 extern BGSInventoryItem &FUN_1401a5f80();
 
 struct BGSInventoryList {

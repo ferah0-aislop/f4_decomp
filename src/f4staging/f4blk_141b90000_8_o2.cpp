@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141b98000
 namespace f4m_141b98000 {
@@ -82,20 +83,16 @@ NiObjectNET* NiObjectNET::FUN_141b98190(unsigned flags){vtable=DAT_142e14668;FUN
 
 // @f4 0x141b98380
 namespace f4m_141b98380 {
-struct NiRTTI;
 extern const NiRTTI DAT_145c08ea8;
 
-class NiObjectNET {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
+}
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiObjectNET::GetRTTI() const
 {
+    using namespace f4m_141b98380;
     return &DAT_145c08ea8;
 }
-}   // namespace f4m_141b98380
 
 // @f4 0x141b98390
 namespace f4m_141b98390 {
@@ -479,71 +476,9 @@ namespace f4m_141b98650 {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
+
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
-class NiLight;
-class bhkNiCollisionObject;
-class bhkBlendCollisionObject;
-class bhkRigidBody;
-class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    unsigned char unknown008[0x8];
-};
 
 // The base class's own registration (NiAVObject::RegisterStreamables).
 class NiAVObject : public NiObject

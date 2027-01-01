@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14002a000
 namespace f4m_14002a000 {
@@ -117,12 +119,6 @@ void FUN_14002a210(uint8_t* self, uint8_t* a1)
 
 // @f4 0x14002a290
 namespace f4m_14002a290 {
-// An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 
 class Actor;
@@ -368,15 +364,7 @@ uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
 
 // @f4 0x14002a610
 namespace f4m_14002a610 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;   // name is a guess
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class Actor;
 
@@ -384,7 +372,7 @@ class BGSSceneFillerData {
 public:
     struct MatchFunctor {
         bool operator()(const BGSSceneFillerData& arData, const BSPointerHandle<Actor>& arHandle) const {
-            return arData.hActor.uiHandle == arHandle.uiHandle;
+            return arData.hActor.iBits == arHandle.iBits;
         }
     };
 
@@ -802,22 +790,12 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-};
 
 // BGSLoadGameBuffer::LoadString (src: PC_PDB_2019)
 void FUN_140d06d40(BGSLoadGameBuffer* apBuffer, BSFixedString& arString);
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 class BGSSaveFormBuffer;
-class TESObjectREFR;
 class TESWorldSpace;
 class BGSWorldLocation;
 

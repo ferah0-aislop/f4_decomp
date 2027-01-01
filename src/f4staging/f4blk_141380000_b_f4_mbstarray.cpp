@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14138bfb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -110,7 +111,6 @@ public:
 class TESBoundObject;
 class BGSEquipSlot;
 class BGSInventoryList;
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 (TESForm)
 class TESForm
@@ -269,14 +269,6 @@ public:
     void UpdatePlayer3d();
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer<TBO_InstanceData,BSTSmartPointerIntrusiveRefCount>)
 template <class T> class BSTSmartPointer

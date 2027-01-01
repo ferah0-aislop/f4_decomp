@@ -4,12 +4,14 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14127b640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,18 +43,6 @@ public:
 
 class NiCamera;
 
-// Per-frame update request block passed to the 3D processing helper.
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-
-    float fTime;                // 00
-    NiCamera* pCamera;          // 08
-    uint32_t uiFlags;           // 10
-    uint32_t uiRenderObjects;   // 14
-    uint32_t uiFadeNodeDepth;   // 18
-};
 
 class NiAVObject
 {

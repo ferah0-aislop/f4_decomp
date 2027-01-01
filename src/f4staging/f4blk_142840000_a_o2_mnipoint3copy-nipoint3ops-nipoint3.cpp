@@ -24,7 +24,6 @@ float Float(float aMin, float aMax);
 
 static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
 
-class NiAVObject;
 template <class T> class NiPointer;
 
 template <> class NiPointer<NiNode> {
@@ -42,14 +41,6 @@ template <class T> class NiTObjectArray {
     unsigned short m_usGrowBy;
 };
 
-class NiAVObject {
-  public:
-    unsigned char objectState[0x28];
-    NiNode *m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    unsigned char worldState[0x70];
-};
 
 
 class BSParticleShaderCollisionEmitter {

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSGeometry.h"
 
 // @f4 0x142976030
 namespace f4m_142976030 {
@@ -458,17 +459,11 @@ BSLines* FUN_142976800(BSLines* self)
 // @f4 0x142976910
 namespace f4m_142976910 {
 class BSDynamicLines;
-class BSGeometry;
-class NiCloningProcess;
 void * NiMalloc(unsigned __int64);
 void NiFree(void *);
 class BSDynamicLines {
 public:
     void CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCloning);
-};
-class BSGeometry {
-public:
-    void CopyMembers(BSGeometry *, NiCloningProcess &);
 };
 
 extern int64_t * DAT_145c08f08;

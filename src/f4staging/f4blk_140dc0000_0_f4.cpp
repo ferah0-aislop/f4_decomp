@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dc0050
 namespace f4m_140dc0050 {
@@ -56,28 +58,7 @@ struct BSTTuple
     T2 second;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class NiRTTI;
 class NiObject

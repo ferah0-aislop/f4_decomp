@@ -1,3 +1,4 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <intrin.h>
 #include <math.h>
@@ -9,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "NiUpdateData.h"
 
 class BSFadeNode;
 class NiRTTI;
@@ -116,13 +118,6 @@ public:
     void IncRefCount() { _InterlockedIncrement(&refCount); }
 };
 } // namespace nsInventory3DManager
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera *pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 struct NodeMethods {
     void *inherited[58];
     void (*AttachChild)(NiNode *, NiAVObject *, bool);

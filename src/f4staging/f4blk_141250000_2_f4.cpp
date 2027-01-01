@@ -25,10 +25,6 @@ public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(BGSKeyword *, const TBO_InstanceData *) const;
 };
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class AIProcess;

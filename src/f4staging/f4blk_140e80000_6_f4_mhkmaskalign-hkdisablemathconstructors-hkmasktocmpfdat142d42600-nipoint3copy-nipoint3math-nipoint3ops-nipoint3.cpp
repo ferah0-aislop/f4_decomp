@@ -260,18 +260,6 @@ public:
     bool FUN_14081d3f0(const BSFixedString& arVariable, int aiValue);
 };
 
-// src: PDB 1.10.155 (size 0x10, members at their offsets, the constructor and its parameters)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags) : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (Update and its parameter)
 // src: PDB 1.10.155 (the virtual destructor, member cFormType; the size, 0x20); its other slots by their offset

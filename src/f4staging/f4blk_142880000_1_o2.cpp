@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSGeometry.h"
+#include "NiBound.h"
 
 // @f4 0x1428810c0
 namespace f4m_1428810c0 {
@@ -115,17 +117,8 @@ namespace f4m_1428813f0 {
 // src: PC_PDB_2019 0x1428813f0
 
 // The world bound of a geometry: its center and its radius.  src: PC_PDB_2019 layout (BSGeometry + 0xb0)
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
-class BSGeometry {
-public:
-    char unk00[0xb0];
-    NiBound kWorldBound;
-};
+
 
 class BSRenderPass {
 public:
@@ -165,7 +158,7 @@ float BSBatchRenderer::GetNextAlphaDepth(const NiPoint3& arViewDir, float afRadi
     BSRenderPass* pPass = pAlphaGroup->pPassListHead;
     if (pPass && pPass->pGeometry) {
         // depth of the bound's nearest point along the view direction
-        const NiBound& kBound = pPass->pGeometry->kWorldBound;
+        const NiBound& kBound = pPass->pGeometry->m_kWorldBound;
         fDepth = fViewX * kBound.m_kCenter.x + fViewY * kBound.m_kCenter.y + fViewZ * kBound.m_kCenter.z - afRadiusMultiplier * kBound.m_fRadius;
         if (uiGroupingAlphasGroupCount) {
             float fLastDepth = pGroupingAlphasGroup[uiGroupingAlphasGroupCount - 1].fDepth;

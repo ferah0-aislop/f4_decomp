@@ -17,6 +17,8 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409ef090
 namespace f4m_1409ef090 {
@@ -689,12 +691,6 @@ uint32_t FUN_1409ef830(const EntryArray* array, EntryVisitor* visitor)
 
 // @f4 0x1409ef8a0
 namespace f4m_1409ef8a0 {
-class NiAVObject
-{
-};
-class BSGeometry : public NiAVObject
-{
-};
 
 
 namespace BSCRC32

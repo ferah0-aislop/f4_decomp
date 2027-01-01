@@ -2,25 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140057080
 namespace f4m_140057080 {
-struct BSReadWriteLock {
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
 
-// Holds a read lock for the scope.  src: modding community (BSAutoReadLock)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock() {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct ExtraEntry;
 struct ExtraPart;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "BSTSingletonImplicit.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1401e4420
 namespace f4m_1401e4420 {
@@ -228,18 +230,9 @@ class NiObjectNET : public NiRefObject {
 public:
   NiExtraData *GetExtraData(const BSFixedString &) const;
 };
-class NiUpdateData;
 class NiAVObject : public NiObjectNET {
 public:
   void Update(NiUpdateData &);
-};
-class NiUpdateData {
-public:
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-  NiUpdateData(float t, unsigned f)
-      : time(t), camera(0), flags(f), renderObjects(0), fadeNodeDepth(0) {}
 };
 class NiNode : public NiAVObject {
 public:
@@ -356,13 +349,6 @@ public:
     };
     Dispatch* methods;
 };
-class NiUpdateData {
-public:
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-};
 extern NiNode* FUN_1401e5280(unsigned short);
 extern bool FUN_141b978c0(NiObjectNET*, NiExtraData*);
 extern void FUN_141b97820(NiObjectNET*, BSFixedString&&);
@@ -452,12 +438,6 @@ template<class T> struct NiPointer {
             }
         }
     }
-};
-struct NiUpdateData {
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 struct NiFrustum {
     float left, right, top, bottom, nearPlane, farPlane;

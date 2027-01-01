@@ -5,6 +5,11 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d8e290
 namespace f4m_140d8e290 {
@@ -19,13 +24,6 @@ enum COMBAT_WEAPON_TYPE {
 enum WEAPON_TYPE {
 };
 
-// Instance data shared between object instances (reference count at +8).
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    long refCount;
-};
 
 template <class T>
 class BSTSmartPointer {
@@ -33,7 +31,7 @@ public:
     ~BSTSmartPointer()
     {
         T* current = pObject;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->uiRefCount)) == 0)
             delete current;
     }
 
@@ -106,30 +104,7 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class Actor;
 class TESBoundObject;
@@ -237,11 +212,6 @@ public:
     void ProcessShouldEquipItems(BSScrapArray<BSTTuple<uint32_t, uint32_t>>& items);
 };
 
-template <uint32_t IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
@@ -356,28 +326,7 @@ public:
 
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class TESForm;
 class Actor;
@@ -592,14 +541,7 @@ public:
 };
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class AIProcess {
 public:

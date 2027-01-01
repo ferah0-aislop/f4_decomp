@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1410d3050
 namespace f4m_1410d3050 {
@@ -17,14 +18,6 @@ namespace f4m_1410d3050 {
 
 class TESObjectREFR;
 
-// A handle's packed index/age bits.  src: PC_PDB_2019 (name)
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    uint32_t uiHandle;
-};
 
 // A typed handle to a game object.  src: PC_PDB_2019 (BSPointerHandle<T, Handle> : Handle)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -738,11 +731,6 @@ TargetObject* FUN_1410d3da0(TargetObject* self, void* param_rdx, void* param_r8)
 // @f4 0x1410d3dd0
 namespace f4m_1410d3dd0 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 template<class T, class Handle>
 class BSPointerHandle {
 public:

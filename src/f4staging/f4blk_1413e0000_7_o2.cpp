@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1413e7040
 namespace f4m_1413e7040 {
@@ -280,11 +281,6 @@ public:
 
 class TESObjectREFR;
 
-template <int N1, int N2>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {

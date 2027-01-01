@@ -71,14 +71,7 @@ void TaskQueueInterface::QueueRebuildBendableSpline(TESObjectREFR* ref, bool cre
 namespace f4m_140d5f230 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class TESObjectREFR {
 public:
@@ -159,11 +152,6 @@ extern bool DAT_1437905d8;
 extern unsigned long DAT_145ac64e8;
 extern BSSpinLock DAT_145ac6528;
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 
 class TESObjectREFR {
@@ -435,11 +423,6 @@ extern bool DAT_1437905d8;
 extern unsigned long DAT_145ac64e8;
 extern BSSpinLock DAT_145ac6528;
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
 
 
 class Actor {

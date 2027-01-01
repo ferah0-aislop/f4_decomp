@@ -8,6 +8,8 @@
 #include "NiObject.h"
 #include <windows.h>
 #include <emmintrin.h>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x141195030
 namespace f4m_141195030 {
@@ -684,13 +686,7 @@ uint64_t FUN_1411959e0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x141195a20
 namespace f4m_141195a20 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

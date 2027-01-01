@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiTransform.h"
+#include "NiRTTI.h"
 struct ID3D11Buffer;
 struct ID3D11DomainShader;
 struct ID3D11HullShader;
@@ -493,10 +494,6 @@ struct BSFadeNode : NiAVObject {
     float nearDistSqr, farDistSqr, currentFade, decalFade, boundRadius, timeSinceUpdate;
     int frameCounter;
     float previousMaxA, currentShaderLOD, previousShaderLOD;
-};
-struct NiRTTI {
-    const char *name;
-    const NiRTTI *base;
 };
 class BSShaderProperty {
 public:

@@ -7,6 +7,7 @@
 #include <new>
 #include "BGSEquipIndex.h"
 #include "TESObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140a19c00
 namespace f4m_140a19c00 {
@@ -14,7 +15,6 @@ extern BGSEquipIndex DAT_1458e2998;
 class TESWaterForm;
 class NiAVObject;
 template <class T> class NiPointer;
-class TBO_InstanceData;
 class TESBoundObject : public TESObject {
 public:
   virtual TBO_InstanceData *
@@ -29,11 +29,6 @@ public:
   unsigned char flags;
   static bool GetReloadsWithAmmoRef(const TESAmmo *);
   bool IsPlayable() const { return !((flags >> 1) & 1); }
-};
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
 };
 class TESObjectWEAP : public TESBoundObject {
 public:
@@ -56,7 +51,7 @@ public:
   TESObjectWEAP::InstanceData *spInstanceData;
   ~BGSObjectInstanceT() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
   TESAmmo *GetAmmo() {

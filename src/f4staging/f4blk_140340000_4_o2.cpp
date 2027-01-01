@@ -15,6 +15,7 @@
 #include "TESFullName.h"
 #include "TESFile.h"
 #include "TESBoundObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -604,7 +605,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectCELL;
 struct NiPoint3A { __m128 value; };

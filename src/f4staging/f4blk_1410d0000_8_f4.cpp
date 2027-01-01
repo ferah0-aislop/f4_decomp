@@ -11,17 +11,11 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSObjectInstance.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410d8860
 namespace f4m_1410d8860 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};
@@ -49,7 +43,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 
@@ -173,15 +166,8 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAcquireObject>::Lo
 
 // @f4 0x1410d8960
 namespace f4m_1410d8960 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveGameBuffer;
 
 
 
@@ -297,7 +283,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TESForm;
 class TBO_InstanceData;
 
 
@@ -340,15 +325,8 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireFurniture>::LoadGame(
 
 // @f4 0x1410d89f0
 namespace f4m_1410d89f0 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveGameBuffer;
 
 
 
@@ -471,7 +449,6 @@ public:
     uint32_t uiHandle;
 };
 
-class TESForm;
 class TBO_InstanceData;
 
 

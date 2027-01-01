@@ -11,6 +11,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "FORM.h"
+#include "TESFile.h"
 
 // @f4 0x140132000
 namespace f4m_140132000 {
@@ -29,15 +30,8 @@ bool FUN_140132000(const Flags* apThis)
 
 // @f4 0x140132020
 namespace f4m_140132020 {
-// TESFile: plugin file state. Only the members needed here are named; the rest of the object is padding.
-// src: PDB 1.10.155
-struct TESFile
-{
-    char pad[0x334];
-    unsigned int m_Flags; // src: PDB 1.10.155
-    void SetChecked(bool abChecked);
-};
 
+}
 void TESFile::SetChecked(bool abChecked)
 {
     if (abChecked)
@@ -45,7 +39,6 @@ void TESFile::SetChecked(bool abChecked)
     else
         m_Flags &= 0xFFFFFFF3u;
 }
-}   // namespace f4m_140132020
 
 // @f4 0x140132040
 namespace f4m_140132040 {

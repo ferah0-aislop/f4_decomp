@@ -104,10 +104,6 @@ public:
   T *m_pObject;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -288,13 +284,7 @@ public:
 };
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {
-};
 
 class HandleManager;
 

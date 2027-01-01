@@ -215,8 +215,6 @@ bool FUN_141cbd210(const Item_141cbd210* item, const Ref_141cbd210* ref)
 
 // @f4 0x141cbd230
 namespace f4m_141cbd230 {
-// src: modding community, scene graph inheritance
-class NiObjectNET : public NiObject {};
 
 class NiNode;
 class BSMultiBoundRoom;

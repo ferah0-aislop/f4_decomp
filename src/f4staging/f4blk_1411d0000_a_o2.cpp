@@ -218,11 +218,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1411da690. The following data types use the storage implied by the path layout.
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-    uint32_t value;
-};
+
 
 
 class AITimer

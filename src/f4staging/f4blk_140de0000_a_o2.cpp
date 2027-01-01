@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dea020
 namespace f4m_140dea020 {
@@ -477,11 +478,6 @@ void BSTArray<f4m_140dea580::IdleEntry, BSScrapArrayAllocator>::DestructItems(un
 // @f4 0x140dea610
 namespace f4m_140dea610 {
 class TESBoundObject;
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -491,7 +487,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* instance = instanceData;
-        if (instance && _InterlockedDecrement(&instance->refCount) == 0)
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 };

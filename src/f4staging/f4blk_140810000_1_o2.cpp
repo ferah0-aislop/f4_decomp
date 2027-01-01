@@ -28,12 +28,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 // src: PC_PDB_2019, handle types in the CreateHandle signature
-template <unsigned int IndexBits, unsigned int AgeShift>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
+
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -53,12 +48,12 @@ public:
         ObjectRefHandle handle;
         if (reference && !reference->HasReferences())
         {
-            handle.iHandle = DAT_1438cce04;
+            handle.iBits = DAT_1438cce04;
         }
         else
         {
             ObjectRefHandle created = CreateHandle(reference);
-            handle.iHandle = created.iHandle;
+            handle.iBits = created.iBits;
         }
         return handle;
     }

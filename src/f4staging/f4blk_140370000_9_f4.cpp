@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403795d0
 namespace f4m_1403795d0 {
@@ -114,12 +115,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t iBits;
-};
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;   // the invalid handle
 

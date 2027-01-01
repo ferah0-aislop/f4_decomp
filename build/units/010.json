@@ -3612,7 +3612,7 @@
 "symbols":{
 "??$PostErrorToLogger@$$BY0CJ@$$CBD@IVirtualMachine@BSScript@f4m_141446900@@QEBAXAEAY0CJ@$$CBDIW4Severity@ErrorLogger@12@@Z":"0x1413947a0",
 "??0?$NativeFunction2@VTESObjectWEAP@f4m_141446aa0@@XPEAVTESObjectREFR@2@PEAVTESAmmo@2@@BSScript@f4m_141446aa0@@QEAA@PEBD0P6AXPEAVIVirtualMachine@12@IPEAVTESObjectWEAP@2@PEAVTESObjectREFR@2@PEAVTESAmmo@2@@ZAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@f4m_141446aa0@@UBSTSmartPointerIntrusiveRefCount@3@@2@@Z":"0x141447280",
-"??0BGSObjectInstance@f4m_141446900@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@1@@Z":"0x1402f7b50",
+"??0BGSObjectInstance@f4m_141446900@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z":"0x1402f7b50",
 "??0BSFixedString@@QEAA@XZ":"0x141b41ca0",
 "??0ICachedErrorMessage@BSScript@f4m_141446900@@QEAA@XZ":"0x14270a120",
 "??0NativeFunctionBase@NF_util@BSScript@f4m_141446aa0@@IEAA@PEBD0_NI@Z":"0x14270da50",
@@ -14863,8 +14863,8 @@
 "?FUN_141b0f450@f4m_14147b6c0@@YAXPEADPEAI@Z":"0x141b0f450",
 "?FUN_14270a120@f4m_14147b6c0@@YAXPEAX@Z":"0x14270a120",
 "?FUN_14270a140@f4m_14147b6c0@@YAXPEAX@Z":"0x14270a140",
-"?GetAliasedRef@TESQuest@f4m_14147bbd0@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@f4m_14147bbd0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@I@Z":"0x1405dcf60",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_14147bbd0@@VHandleManager@2@@f4m_14147bbd0@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_14147bbd0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_14147bbd0@@@@@Z":"0x14000ac90",
+"?GetAliasedRef@TESQuest@f4m_14147bbd0@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@f4m_14147bbd0@@V?$BSUntypedPointerHandle@$0BF@$04@@@@I@Z":"0x1405dcf60",
+"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_14147bbd0@@VHandleManager@2@@f4m_14147bbd0@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_14147bbd0@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@f4m_14147bbd0@@@@@Z":"0x14000ac90",
 "?GetThreadScrapHeap@MemoryManager@f4m_14147bf20@@QEAAPEAVScrapHeap@2@XZ":"0x141b0e470",
 "?IncRef@Object@BSScript@f4m_14147b260@@QEAAXXZ":"0x1426ed160",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
@@ -50578,7 +50578,7 @@
 "?GenerateCRC@BSCRC32@f4m_14160ed40@@YAXAEAI_KI@Z":"0x141b10830",
 "?GetLine@BSResourceNiBinaryStream@f4m_14160e050@@QEAAIPEADIH@Z":"0x141b93c40",
 "?GetStream@BSResource@f4m_14160e050@@YA?AW4ErrorCode@12@AEBUID@12@AEAV?$BSTSmartPointer@VStream@BSResource@f4m_14160e050@@UBSTSmartPointerIntrusiveRefCount@3@@2@@Z":"0x141b7d3f0",
-"?LockForRead@BSReadWriteLock@f4m_14160ed40@@QEAAXXZ":"0x141b10930",
+"?LockForRead@BSReadWriteLock@@QEAAXXZ":"0x141b10930",
 "?LockForWrite@BSReadWriteLock@@QEAAXXZ":"0x141b109b0",
 "?LockForWrite@BSReadWriteLock@f4m_14160e050@@QEAAXXZ":"0x141b109b0",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
@@ -50589,7 +50589,7 @@
 "?ReserveImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@USubgraphIdentifier@f4m_14160e050@@PEAUSubgraphClipData@2@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@USubgraphIdentifier@f4m_14160e050@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@USubgraphIdentifier@f4m_14160e050@@PEAUSubgraphClipData@2@UBSTScatterTableDefaultKVStorage@2@@f4m_14160e050@@@2@$07@f4m_14160e050@@@f4m_14160e050@@IEAAXI@Z":"0x14161a220",
 "?ReserveImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@VBSFixedString@@PEBULoadedGraphData@f4m_14160e050@@UBSTScatterTableDefaultKVStorage@3@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@3@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEBULoadedGraphData@f4m_14160e050@@UBSTScatterTableDefaultKVStorage@3@@f4m_14160e050@@@3@$07@f4m_14160e050@@@f4m_14160e050@@IEAAXI@Z":"0x14161a2e0",
 "?Rstrip@BSStringUtilities@f4m_14160e050@@YAPEADPEAD@Z":"0x141b13c20",
-"?UnlockRead@BSReadWriteLock@f4m_14160ed40@@QEAAXXZ":"0x141b10bf0",
+"?UnlockRead@BSReadWriteLock@@QEAAXXZ":"0x141b10bf0",
 "?UnlockWrite@BSReadWriteLock@@QEAAXXZ":"0x141b10c00",
 "?UnlockWrite@BSReadWriteLock@f4m_14160e050@@QEAAXXZ":"0x141b10c00",
 "FUN_1414aeb40":"0x1414aeb40",
@@ -54633,7 +54633,7 @@
 "?DAT_1438ccfd0@f4m_1416297c0@@3PEAUHandleEntry@1@EA":"0x1438ccfd0",
 "?DAT_1438ccfd0@f4m_141629850@@3PEAXEA":"0x1438ccfd0",
 "?DAT_1438ccfd0@f4m_1416298a0@@3PEAXEA":"0x1438ccfd0",
-"?DAT_146543d88@f4m_1416296c0@@3UNiRTTI@1@A":"0x146543d88",
+"?DAT_146543d88@f4m_1416296c0@@3VNiRTTI@@A":"0x146543d88",
 "?FUN_1400041b0@f4m_141629850@@YAXPEAXPEAUManagedObject@1@@Z":"0x1400041b0",
 "?FUN_1400041b0@f4m_1416298a0@@YAXPEAXPEAUManagedObject@1@@Z":"0x1400041b0",
 "?FUN_140006a20@f4m_1416297c0@@YAXPEAX0I@Z":"0x140006a20",
@@ -61434,11 +61434,11 @@
 "?DAT_145b02ec0@f4m_14164c3c0@@3PEAVAnimationSpeedInformationHelperSingleton@1@EA":"0x145b02ec0",
 "?GenerateCRC@BSCRC32@f4m_14164c7c0@@YAXAEAI_KI@Z":"0x141b10830",
 "?LoadBinary@AnimationSpeedInformation@f4m_14164c3c0@@QEAA_NAEAVNiBinaryStream@2@@Z":"0x1416ebb00",
-"?LockForRead@BSReadWriteLock@f4m_14164c7c0@@QEAAXXZ":"0x141b10930",
+"?LockForRead@BSReadWriteLock@@QEAAXXZ":"0x141b10930",
 "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@USubgraphIdentifier@f4m_14164c7c0@@PEBVAnimationSpeedInformation@2@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@USubgraphIdentifier@f4m_14164c7c0@@@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@USubgraphIdentifier@f4m_14164c7c0@@PEBVAnimationSpeedInformation@2@UBSTScatterTableDefaultKVStorage@2@@f4m_14164c7c0@@@2@$07@f4m_14164c7c0@@@f4m_14164c7c0@@AEAAXXZ":"0x14164c6b0",
 "?SplitExt@FilePathUtilities@f4m_14164c3c0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@1@Z":"0x141b458a0",
 "?SplitPath@FilePathUtilities@f4m_14164c3c0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@1@Z":"0x141b457e0",
-"?UnlockRead@BSReadWriteLock@f4m_14164c7c0@@QEAAXXZ":"0x141b10bf0",
+"?UnlockRead@BSReadWriteLock@@QEAAXXZ":"0x141b10bf0",
 "DAT_142c4bb83":"0x142c4bb83",
 "__imp__strtoui64":"0x142c17970"
 }
@@ -78958,7 +78958,7 @@
 "functions":[
 {
 "address":"0x141704710",
-"symbol":"?SetupBoneLODArray@BShkbUtils@f4m_141704710@@YAXAEBVhkaSkeleton@2@AEAVNiAVObject@2@GAEAV?$BSTArray@UBSBoneLODSetting@f4m_141704710@@VBSTArrayHeapAllocator@@@2@@Z",
+"symbol":"?SetupBoneLODArray@BShkbUtils@f4m_141704710@@YAXAEBVhkaSkeleton@2@AEAVNiAVObject@@GAEAV?$BSTArray@UBSBoneLODSetting@f4m_141704710@@VBSTArrayHeapAllocator@@@2@@Z",
 "size":552
 }
 ],
@@ -78969,7 +78969,7 @@
 "??_7IAllocatorFunctor@BSTArrayBase@@6B@":"0x142c496c8",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?DAT_14609bdd8@f4m_141704710@@3VBSFixedString@@B":"0x14609bdd8",
-"?GetExtraData@NiObjectNET@f4m_141704710@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
 "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z":"0x141b10f40",
 "__imp__stricmp":"0x142c18038"

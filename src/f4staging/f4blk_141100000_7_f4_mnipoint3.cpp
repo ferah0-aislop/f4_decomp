@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141107a40
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -74,10 +75,6 @@ class Actor : public TESObjectREFR, public IMovementState {
 public:
   bool IsMovementAnimationDriven() const;
   bool IsPointInAimCone(const NiPoint3 &arPoint, float afFOV) const;
-};
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
 };
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:

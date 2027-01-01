@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141210000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <float.h>
@@ -96,11 +97,6 @@ public:
 };
 
 class Actor;
-template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
-    unsigned value;
-public:
-    BSUntypedPointerHandle() : value(0) {}
-};
 template<class T> class CombatFlagsT {
     T flags;
 public:
@@ -976,11 +972,6 @@ public:
 };
 
 class Actor;
-template<unsigned Bits, unsigned AgeShift> class BSUntypedPointerHandle {
-    unsigned value;
-public:
-    BSUntypedPointerHandle() : value(0) {}
-};
 template<class T> class CombatFlagsT {
     T flags;
 public:

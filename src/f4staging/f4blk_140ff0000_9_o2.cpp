@@ -10,6 +10,9 @@
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
+#include "BGSSaveGameBuffer.h"
+#include "NiPoint2.h"
 
 // @f4 0x140ff9030
 namespace f4m_140ff9030 {
@@ -358,46 +361,32 @@ unsigned int FUN_140ff92e0(UnkObject* self) {
 
 // @f4 0x140ff92f0
 namespace f4m_140ff92f0 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 0x140ff92f0
-class BGSSaveGameBuffer
-{
-public:
-    void SaveData(const NiPoint2* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
 
-    void* vtable;                     // 0x00
-    char* pBuffer;                    // 0x08
-    unsigned int uiBufferSize;        // 0x10
-    unsigned int uiBufferPosition;    // 0x14
-};
 
 void FUN_140d0a110(BGSSaveGameBuffer* buffer, unsigned int newSize);  // ExpandBuffer
 void FUN_140d09eb0(BGSSaveGameBuffer* buffer, const void* data, unsigned int size, unsigned int elementSize, unsigned int metaData);  // SaveDataEndian
 
+}
 // Writes the point directly when the caller passes its exact size, otherwise saves it element by element.
 void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
 {
+    using namespace f4m_140ff92f0;
     if (auiSize == sizeof(NiPoint2))
     {
         NiPoint2 point = *apData;
-        unsigned int newPosition = uiBufferPosition + auiSize;
-        if (newPosition > uiBufferSize)
+        unsigned int newPosition = iBufferPosition + auiSize;
+        if (newPosition > iBufferSize)
             FUN_140d0a110(this, newPosition);
-        *(NiPoint2*)(pBuffer + uiBufferPosition) = point;
-        uiBufferPosition = newPosition;
+        *(NiPoint2*)(m_buffer + iBufferPosition) = point;
+        iBufferPosition = newPosition;
     }
     else
     {
         FUN_140d09eb0(this, apData, auiSize, 4, aiUnusuedMetaDataArg);
     }
 }
-}   // namespace f4m_140ff92f0
 
 // @f4 0x140ff9380
 namespace f4m_140ff9380 {
@@ -1116,11 +1105,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140490000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -237,16 +238,6 @@ void TESWorldSpace::SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer) {
 
 // @f4 0x140496c20
 namespace f4m_140496c20 {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    unsigned uiAllocSize;
-
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
-    void Deallocate() throw();
-};
 
 extern void FUN_141b10d00(BSTArrayBase*) throw();
 extern void FUN_141b10fc0(BSTArrayBase*) throw();
@@ -258,87 +249,17 @@ public:
     BSTArray() { FUN_141b10d00(this); }
     ~BSTArray()
     {
-        if (pBuffer) {
+        if (this->data) {
             Deallocate();
             size = 0;
         }
         FUN_141b10fc0(this);
     }
     bool SetSize(unsigned aiNewSize) { return FUN_14049e6d0(this, aiNewSize); }
-    T* GetData() { return static_cast<T*>(pBuffer); }
+    T* GetData() { return static_cast<T*>(this->data); }
     T& operator[](unsigned aiIndex) { return GetData()[aiIndex]; }
 };
 
-class TESForm {
-public:
-    virtual void Pad00();
-    virtual void Pad01();
-    virtual void Pad02();
-    virtual void Pad03();
-    virtual void Pad04();
-    virtual void Pad05();
-    virtual void Pad06();
-    virtual void Pad07();
-    virtual void Pad08();
-    virtual void Pad09();
-    virtual void Pad0a();
-    virtual void Pad0b();
-    virtual void Pad0c();
-    virtual void Pad0d();
-    virtual void Pad0e();
-    virtual void Pad0f();
-    virtual void Pad10();
-    virtual void Pad11();
-    virtual void Pad12();
-    virtual void Pad13();
-    virtual void Pad14();
-    virtual void Pad15();
-    virtual void Pad16();
-    virtual void Pad17();
-    virtual void Pad18();
-    virtual void Pad19();
-    virtual void Pad1a();
-    virtual void Pad1b();
-    virtual void Pad1c();
-    virtual void Pad1d();
-    virtual void Pad1e();
-    virtual void Pad1f();
-    virtual void Pad20();
-    virtual void Pad21();
-    virtual void Pad22();
-    virtual void Pad23();
-    virtual void Pad24();
-    virtual void Pad25();
-    virtual void Pad26();
-    virtual void Pad27();
-    virtual void Pad28();
-    virtual void Pad29();
-    virtual void Pad2a();
-    virtual void Pad2b();
-    virtual void Pad2c();
-    virtual void Pad2d();
-    virtual void Pad2e();
-    virtual void Pad2f();
-    virtual void Pad30();
-    virtual void Pad31();
-    virtual void Pad32();
-    virtual void Pad33();
-    virtual void Pad34();
-    virtual void Pad35();
-    virtual void Pad36();
-    virtual void Pad37();
-    virtual void Pad38();
-    virtual void Pad39();
-    virtual void Pad3a();
-    virtual void Pad3b();
-    virtual void Pad3c();
-    virtual void Pad3d();
-    virtual void Pad3e();
-    virtual void Pad3f();
-    virtual void Pad40();
-    virtual void SetFormID(unsigned aiFormID, bool abUpdateFile);
-    static TESForm* GetFormByNumericID(unsigned aiSearchID) throw();
-};
 class BGSSaveLoadGame {
 public:
     void ClearFormID(unsigned aiFormID) throw();
@@ -346,14 +267,6 @@ public:
 };
 extern BGSSaveLoadGame* DAT_145a73360;
 
-class TESWorldSpace : public TESForm {
-public:
-    char pad08[0x80];
-    unsigned char cFlags;
-    unsigned short sParentUseFlags;
-    TESObjectCELL* GetSkyCell() throw();
-    static void LoadAllSkyCellIDs(BGSLoadGameBuffer* apLoadGameBuffer);
-};
 
 namespace {
 struct WorldSkyCellSaveData {
@@ -362,9 +275,12 @@ struct WorldSkyCellSaveData {
 };
 }
 
+}
 // src: PC_PDB_2019 0x140496c20
 void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* apLoadGameBuffer)
 {
+    using namespace f4m_140496c20;
+    using f4m_140496c20::BSTArray;
     BSTArray<WorldSkyCellSaveData, BSScrapArrayAllocator> savedataA;
     unsigned uiCount = apLoadGameBuffer->LoadVariableSizedValue();
     savedataA.SetSize(uiCount);
@@ -389,4 +305,3 @@ void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* apLoadGameBuffer)
         }
     }
 }
-}   // namespace f4m_140496c20

@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 class TESObjectREFR;
 class Actor;
@@ -41,12 +42,6 @@ public:
 };
 
 
-template <int Bits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int handle;
-};
 
 
 template <class T, class Handle>
@@ -328,7 +323,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(const hkbContext& arContext,
     }
     if (!arHasTarget) {
         ObjectRefHandle htarget;
-        htarget.handle = DAT_1438cce04;
+        htarget.iBits = DAT_1438cce04;
         ptarget->extraList->GetDirectAtTarget(htarget);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);

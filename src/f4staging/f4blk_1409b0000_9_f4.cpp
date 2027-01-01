@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -16,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409b97a0
 namespace f4m_1409b97a0 {
@@ -194,11 +196,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -595,11 +592,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -855,13 +847,6 @@ extern const unsigned DAT_1438cce04;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
     DAT_1438cd030[];

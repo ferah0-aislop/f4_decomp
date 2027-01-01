@@ -74,12 +74,6 @@ namespace BSContainer {
         }
     };
 }
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 

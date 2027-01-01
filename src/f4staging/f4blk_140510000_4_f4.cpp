@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
+#include "ExtraDataList.h"
 
 // @f4 0x140514700
 namespace f4m_140514700 {
@@ -11,12 +14,6 @@ namespace BSContainer {
     enum ForEachResult { kStop, kContinue };
 }
 
-struct FORM;
-class BaseFormComponent;
-class TESFile;
-class BGSSaveFormBuffer;
-class BGSLoadFormBuffer;
-class BSFixedString;
 template <class Key, class Value, class Table> class BSTHashMap;
 struct BSTDefaultScatterTable;
 class TESForm {
@@ -86,20 +83,8 @@ public:
 class TESBoundObject : public TESForm {};
 class BGSEquipSlot : public TESForm {};
 
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
-class ExtraDataList {
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
 
 class BGSInventoryItem {
 public:
@@ -119,7 +104,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = spInstanceData;
-        if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

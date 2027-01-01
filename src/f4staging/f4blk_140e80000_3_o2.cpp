@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e833e0
 namespace f4m_140e833e0 {
@@ -27,20 +29,7 @@ class CachedValues;
 class TESBoundObject;
 class HandleManager;
 
-// The handle types and the smart pointer the handle manager fills
-template <unsigned int BITS_PER_INDEX, unsigned int BITS_PER_HANDLE>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 
 // Without aliasing: the callers of the game keep the resolved pointer in a register across their later calls

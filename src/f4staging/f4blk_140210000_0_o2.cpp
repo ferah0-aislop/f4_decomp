@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402100f0
 namespace f4m_1402100f0 {
@@ -160,14 +162,6 @@ public:
 class ExtraDataList {
 public:
   TESObjectREFR *GetLinkedRef(BGSKeyword *apKeyword, bool abWarn) const throw();
-};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Storage {
-public:
-  BSPointerHandle() {}
 };
 class TESObjectREFR : public TESForm {
 public:

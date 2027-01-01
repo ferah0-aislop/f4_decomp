@@ -53,10 +53,6 @@ public:
   T *m_pObject;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {

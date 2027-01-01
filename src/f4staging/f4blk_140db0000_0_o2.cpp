@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140db01c0
 namespace f4m_140db01c0 {
@@ -468,11 +469,6 @@ class TBO_InstanceData;
 class TESBoundObject;
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
-};
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
 template<class T> class BSTEventSource {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <stdint.h>
+#include "NiRTTI.h"
 
 // @f4 0x140ec5090
 namespace f4m_140ec5090 {
@@ -407,12 +408,7 @@ uint64_t FUN_140ec5ca0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 namespace f4m_140ec5d30 {
 // <lambda_72a26a413cb70dcf0f29017c9129f7af>::operator()
 // src: PC_PDB_2019 0x140ec5d30
-class NiRTTI
-{
-public:
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
+
 
 extern NiRTTI DAT_145fff100; // BSValueNode::ms_RTTI
 
@@ -468,7 +464,7 @@ BSVisit::BSVisitControl Lambda_140ec5d30::operator()(NiAVObject_140ec5d30* apObj
 {
     if (apObject)
     {
-        for (const NiRTTI* rtti = apObject->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
+        for (const NiRTTI* rtti = apObject->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI)
         {
             if (rtti == &DAT_145fff100)
             {

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14080f830
 namespace f4m_14080f830 {
@@ -62,9 +64,7 @@ class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
 class NiTransform { public: NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: unsigned uiHandle; };
 class TESObjectREFR;
-template<class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;
 
 class CFilter { public: uint16_t sCollisionLayer; uint16_t sGroup; };
@@ -104,7 +104,7 @@ void BGSSynchronizedAnimationInstance::SetTransformDeltaSource(Actor& arActor, B
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(CharacterALock);
     for (CharacterArray::iterator it = CurSceneCharactersA.begin(), end = CurSceneCharactersA.end(); it != end; ++it) {
-        if (arActor.GetHandle().uiHandle == it->hRefr.uiHandle) {
+        if (arActor.GetHandle().iBits == it->hRefr.iBits) {
             it->Sources.push_back(apSource);
             bhkCharacterController* pController = arActor.GetCharController();
             if (pController) {

@@ -9,6 +9,7 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x140226040
 namespace f4m_140226040 {
@@ -904,19 +905,6 @@ public:
 };
 
 
-class BSAutoReadLock {
-public:
-    BSReadWriteLock* m_lock;
-
-    BSAutoReadLock(BSReadWriteLock& arLock) : m_lock(&arLock) {
-        m_lock->LockForRead();
-    }
-    ~BSAutoReadLock() {
-        if (m_lock) {
-            m_lock->UnlockRead();
-        }
-    }
-};
 
 
 struct LinkedRefChild {

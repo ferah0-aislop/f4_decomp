@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f00000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
@@ -68,23 +69,15 @@ namespace f4m_140f06210 {
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiBits == arOther.kHandle.uiBits; }
-    bool operator!() const { return !kHandle.uiBits; }
-    operator bool() const { return kHandle.uiBits != 0; }
+    bool operator==(const BSPointerHandle& arOther) const { return kHandle.iBits == arOther.kHandle.iBits; }
+    bool operator!() const { return !kHandle.iBits; }
+    operator bool() const { return kHandle.iBits != 0; }
 
     Handle kHandle;
 };
@@ -102,7 +95,7 @@ extern HandleEntry DAT_1438cd030[];   // the handle table
 template <class T>
 inline bool IsHandleValid(BSPointerHandle<T> arHandle)
 {
-    const unsigned int uiHandle = arHandle.kHandle.uiBits;
+    const unsigned int uiHandle = arHandle.kHandle.iBits;
     const unsigned int uiIndex = uiHandle & 0x1fffff;
     const unsigned int uiEntryBits = DAT_1438cd030[uiIndex].uiBits;
     if (!(uiEntryBits & 0x4000000))
@@ -311,23 +304,8 @@ namespace f4m_140f066d0 {
 class Actor;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiBits == arOther.kHandle.uiBits; }
-
-    Handle kHandle;
-};
 
 // One slot of the handle table: the handle bits (index 0-20, age 21-25, in use 26) and the object.
 struct HandleEntry
@@ -342,7 +320,7 @@ extern HandleEntry DAT_1438cd030[];   // the handle table
 template <class T>
 inline bool IsHandleValid(BSPointerHandle<T> arHandle)
 {
-    const unsigned int uiHandle = arHandle.kHandle.uiBits;
+    const unsigned int uiHandle = arHandle.iBits;
     const unsigned int uiIndex = uiHandle & 0x1fffff;
     const unsigned int uiEntryBits = DAT_1438cd030[uiIndex].uiBits;
     if (!(uiEntryBits & 0x4000000))

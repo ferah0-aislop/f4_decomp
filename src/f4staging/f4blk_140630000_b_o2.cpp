@@ -10,6 +10,8 @@
 #include "havok_base.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x14063b030
 namespace f4m_14063b030 {
@@ -1068,16 +1070,11 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 class BGSLocation;
-class NiPoint3;
-class NiPoint3A;
-class NiTransform;
-class NiNode;
 class DialogueResponse;
 class ActorCause;
 class BGSObjectInstance;
 class BGSEquipSlot;
 class BGSEquipIndex;
-class TESBoundObject;
 class ExtraDataList;
 class MagicCaster;
 class MagicTarget;
@@ -1086,7 +1083,6 @@ class BipedAnim;
 class TESObjectWEAP;
 class TESContainer;
 class TESObjectCELL;
-class NiAVObject;
 template <class Key, class Value, class Table> class BSTHashMap;
 template <class T, class RefManager> class BSTSmartPointer;
 template <class T> class BSScrapArray;
@@ -1234,8 +1230,6 @@ public:
     bool IsKnockedOut() const;
 };
 
-class NiObjectNET {};
-class NiAVObject : public NiObjectNET {};
 
 class NiIntegerExtraData : public NiExtraData
 {

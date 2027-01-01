@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141400000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdlib.h>
@@ -9,6 +10,8 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141404520
 namespace f4m_141404520 {
@@ -32,18 +35,7 @@ protected:
     static void UpdateInitState(char* buffer, unsigned* initFence);
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : m_uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_uiHandle(other.m_uiHandle) {}
-    uint32_t m_uiHandle;
-};
 
-// A handle to a reference of a given class.
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class TESObjectREFR {
 public:
@@ -166,17 +158,7 @@ namespace f4m_141404960 {
 // hand-written noneVar static (DAT_145a69250 / guard DAT_145a69260 / atexit stub DAT_142bd23c0).
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 struct BSIntrusiveRefCounted
 {
@@ -505,18 +487,12 @@ namespace BSScript
     };
 }
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    operator bool() const { return kHandle.iHandle != 0; }
+    operator bool() const { return kHandle.iBits != 0; }
 
     Handle kHandle;
 };

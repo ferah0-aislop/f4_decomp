@@ -12,11 +12,6 @@
 // @f4 0x140703940
 namespace f4m_140703940 {
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : iBits(other.iBits) {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
 class TESObjectCELL;
 class TESWorldSpace;
@@ -279,18 +274,13 @@ class TESPackage;
 class TESObjectREFR;
 
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
 template <class T, class Base>
 class BSPointerHandle : protected Base {
 public:
     BSPointerHandle() { this->handle = 0; }
     BSPointerHandle(const BSPointerHandle &other) { this->handle = other.handle; }
-    const unsigned *Raw() const { return &this->handle; }
+    const unsigned *Raw() const { return &this->iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;

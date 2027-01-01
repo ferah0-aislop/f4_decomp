@@ -4,11 +4,13 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140ae9fb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -27,14 +29,6 @@ static inline void SetRow(NiPoint4 &row, const NiPoint3 &point) {
     row.v.z = point.z;
     row.v.w = 0.f;
 }
-class NiUpdateData {
-public:
-    float fTime;
-    class NiCamera *pCamera;
-    unsigned Flags, RenderObjects;
-    unsigned FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 struct NiBound {
     NiPoint3 m_kCenter;
     float m_fRadius;

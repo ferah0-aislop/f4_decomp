@@ -216,11 +216,6 @@ private:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 
 class HandleManager;
@@ -270,7 +265,7 @@ void ExtraDataList::GetDroppedShieldTorchStaff(NiPointer<TESObjectREFR>& aspDrop
     ExtraDroppedItemList* extra = static_cast<ExtraDroppedItemList*>(GetByType(kDroppedItemList));
     if (extra) {
         DroppedItemList* item = &extra->items;
-        while (!sptemp && item && (item->m_pkNext || item->m_item.handle)) {
+        while (!sptemp && item && (item->m_pkNext || item->m_item.iBits)) {
             TESObjectREFR* reference = nullptr;
             FUN_14000ac90(item->m_item, reference);
             if (reference) {
@@ -291,7 +286,7 @@ void ExtraDataList::GetDroppedShieldTorchStaff(NiPointer<TESObjectREFR>& aspDrop
                     FUN_1400b4c40(next, nullptr, nullptr);
                     MemoryManager::GetSingleton().Deallocate(next, false);
                 } else {
-                    item->m_item.handle = 0;
+                    item->m_item.iBits = 0;
                 }
                 continue;
             }
@@ -936,8 +931,6 @@ public:
     BSHandleRefObject m_refObject;
 };
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle { public: unsigned int m_handle; };
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
@@ -1126,18 +1119,13 @@ public:
     BSReadWriteLock* pLock;
 };
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class H> class BSPointerHandle : public H
 {
 public:
     BSPointerHandle() throw() { this->uiHandle = 0; }
     BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    bool operator==(const BSPointerHandle& o) const throw() { return this->uiHandle == o.uiHandle; }
+    bool operator==(const BSPointerHandle& o) const throw() { return this->iBits == o.iBits; }
 };
 
 class TESObjectREFR;
@@ -1214,7 +1202,7 @@ extern BSExtraData* FUN_140080530(BaseExtraList* self, uint8_t acType) throw(); 
 // src: PC_PDB_2019 0x14008df50
 void ExtraDataList::RemoveLinkedRefChild(ObjectRefHandle ahChild, BGSKeyword* apKeyword)
 {
-    if (!ahChild.uiHandle)
+    if (!ahChild.iBits)
         return;
     ScopedMemoryContext scope(0x5e);
     ExtraLinkedRefChildren* pExtra = (ExtraLinkedRefChildren*)GetByType(0x51);

@@ -3,28 +3,22 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1409cfa50
 namespace f4m_1409cfa50 {
-template <int A, int B> class BSUntypedPointerHandle {
-  public:
-    unsigned handle;
-};
 template <class T, class U> class BSPointerHandle {
   public:
     unsigned handle;
     BSPointerHandle() : handle(0) {}
     BSPointerHandle(const BSPointerHandle &o) : handle(o.handle) {}
 };
-class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-class TESForm;
 class TESObject;
-class TESBoundObject;
 class BGSKeyword;
 class BGSSoundDescriptorForm;
-class ExtraDataList;
 class PlayerCharacter;
 class ActorValueInfo;
 class BSScrapArrayAllocator;
@@ -241,10 +235,6 @@ class Actor {
     ActorValueOwner avOwner;
 };
 
-class BGSInventoryItem {
-  public:
-    TESBoundObject *object;
-};
 class ActorValue {
   public:
     char pad[0x190];
@@ -307,13 +297,13 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                     apActor->avOwner.ModifyValue(2, modInfo, full * healthPerc - full);
                 }
                 if (apActor == DAT_1459d6fd0) {
-                    FUN_140e9f180(DAT_145aa4388, reinterpret_cast<TESObject *>(item->object), 0, 0, 2);
+                    FUN_140e9f180(DAT_145aa4388, reinterpret_cast<TESObject *>(item->pObject), 0, 0, 2);
                     if (FUN_1401e2bf0())
                         FUN_1409cdf90(*FUN_1401e2bf0());
                     if (FUN_1401e2b90())
                         FUN_1409cdf90(*FUN_1401e2b90());
                 }
-                RemoveItemData data(item->object, 1, 0, 0);
+                RemoveItemData data(item->pObject, 1, 0, 0);
                 data.stackData.push(0);
                 apActor->RemoveItem(data);
             }

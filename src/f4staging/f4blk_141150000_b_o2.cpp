@@ -7,6 +7,8 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x14115b0e0
 namespace f4m_14115b0e0 {
@@ -567,13 +569,7 @@ void FUN_14115b6b0(void* apUnused, char* apThis, void* apArg)
 
 // @f4 0x14115b6d0
 namespace f4m_14115b6d0 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

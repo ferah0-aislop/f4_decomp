@@ -6,6 +6,8 @@
 #include <new>
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14118a170
 namespace f4m_14118a170 {
@@ -246,14 +248,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::Enter(Combat
 
 // @f4 0x14118aab0
 namespace f4m_14118aab0 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};
@@ -281,7 +275,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apBuffer);
 };
 
-class BGSSaveGameBuffer;
 class CombatObjectSaveLoadManager;
 class CombatObjectSharedSaveLoadManager;
 

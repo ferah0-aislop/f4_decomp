@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "NiAVObject.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c81400
 namespace f4m_140c81400 {
@@ -100,12 +102,7 @@ template <class First, class Second> struct BSTTuple {
 };
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 class BSTempEffect : public NiRefObject {
@@ -242,13 +239,13 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
     const TESEffectShader* shader = other->effectShader;
     const bool hasMembrane = shader && !shader->LacksMembraneShader();
     const bool nonStackable = static_cast<unsigned char>(other->shaderFlags >> 6) & 1;
-    if (nonStackable || !hasMembrane || target.value != other->target.value)
+    if (nonStackable || !hasMembrane || target.iBits != other->target.iBits)
         return false;
 
     bool match = true;
     const ObjectRefHandle targetHandle = target;
     SmartPtr_14000ac90 reference;
-    ResolveHandle_14000ac90(&targetHandle.value, reference);
+    ResolveHandle_14000ac90(&targetHandle.iBits, reference);
     const Actor* actor = reference.object
         ? (reference.object->GetFormType() == TESForm::kActorReference ? static_cast<Actor*>(reference.object) : 0)
         : 0;
@@ -262,15 +259,6 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
 // @f4 0x140c81520
 namespace f4m_140c81520 {
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-  BSUntypedPointerHandle() : uiHandle(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
-      : uiHandle(other.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 
 template <class T> class NiPointer {
@@ -314,7 +302,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T> &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
@@ -659,19 +647,14 @@ namespace f4m_140c81cf0 {
 class HandleManager;
 class NiAVObject;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {
 public:
     BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
 
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
-    bool operator!=(const BSPointerHandle& other) const { return this->handle != other.handle; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
+    bool operator!=(const BSPointerHandle& other) const { return this->iBits != other.iBits; }
 };
 
 

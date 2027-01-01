@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1407a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 
 // @f4 0x1407a8330
@@ -14,14 +16,6 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class NiUpdateData {
-public:
-  NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-};
 
 class BSGeometrySegmentData {
 public:

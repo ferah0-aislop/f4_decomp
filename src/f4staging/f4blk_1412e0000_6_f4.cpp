@@ -7,6 +7,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412e6140
 namespace f4m_1412e6140 {
@@ -19,21 +21,7 @@ enum ForEachResult {
 
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle m_handle;
-
-    BSPointerHandle() {
-        m_handle.m_handle = 0;
-    }
-};
 
 template <class T>
 class NiPointer {
@@ -77,7 +65,7 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject) {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.iBits;
         if (uiHandle != 0) {
             uint32_t uiIndex = uiHandle & 0x1FFFFF;
             uint32_t uiAge = uiHandle & 0x3E00000;
@@ -319,22 +307,7 @@ class TESObjectREFR : public TESForm, public NiRefObject
 };
 
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iHandle;
-};
 
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle.Handle) {}
-
-	HANDLE Handle;
-};
 
 class HandleManager;
 

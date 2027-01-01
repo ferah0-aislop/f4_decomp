@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140e73370
 namespace f4m_140e73370 {
@@ -1083,10 +1084,6 @@ struct Event;
 struct BGSActorCellEvent;
 
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();

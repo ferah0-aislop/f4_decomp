@@ -98,10 +98,6 @@ extern
     __declspec(align(8)) unsigned char DAT_145a658f0[sizeof(QuickEventSource)];
 extern bool DAT_14379a690;
 class Actor;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class PlayerInputHandler;
 class HeldStateHandler;
 class PlayerControls : public BSInputEventReceiver,

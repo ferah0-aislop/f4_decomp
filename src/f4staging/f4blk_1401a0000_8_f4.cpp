@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401a81b0
 namespace f4m_1401a81b0 {
@@ -98,29 +100,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-
-// Holds a read lock for its scope.
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Holds a write lock for its scope.
 class BSAutoWriteLock {

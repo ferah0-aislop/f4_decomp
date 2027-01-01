@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6eaf0
 namespace f4m_140f6eaf0 {
@@ -117,8 +118,7 @@ struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*)
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
 enum ENUM_FORM_ID { FormNone };
-class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long references; };
-class BGSObjectInstance { TESForm* form; TBO_InstanceData* data; public: BGSObjectInstance(TESForm*,TBO_InstanceData*); ~BGSObjectInstance() { TBO_InstanceData* held=data; if(held && !_InterlockedDecrement(&held->references)) delete held; } };
+class BGSObjectInstance { TESForm* form; TBO_InstanceData* data; public: BGSObjectInstance(TESForm*,TBO_InstanceData*); ~BGSObjectInstance() { TBO_InstanceData* held=data; if(held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) delete held; } };
 class AIProcess { public: TESForm* GetCurrentRetrieveTarget() const; void SetCurrentRetrieveTarget(TESForm*,Actor*); };
 class ExtraDataList { public: TBO_InstanceData* GetInstanceData() const; };
 class TESObjectREFR : public TESForm { public:

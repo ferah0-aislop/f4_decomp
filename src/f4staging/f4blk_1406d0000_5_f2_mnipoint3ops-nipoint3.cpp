@@ -21,7 +21,6 @@
 namespace f4m_1406d5660 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-template <unsigned, unsigned> class BSUntypedPointerHandle;
 template <class, class> class BSPointerHandle;
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -79,10 +78,6 @@ public:
   T *m_pObject;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   explicit BSPointerHandle(unsigned bits) { this->iBits = bits; }

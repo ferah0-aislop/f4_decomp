@@ -8,6 +8,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x14005a020
 namespace f4m_14005a020 {
@@ -1015,22 +1017,7 @@ int FUN_14005ac00(void* self) { return 1; }
 
 // @f4 0x14005ac10
 namespace f4m_14005ac10 {
-// src: symbol map (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
-    void FUN_140d06d40(BSFixedString& string);     // loads a pooled string
 
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-public:
-    uint8_t pad28[0x50 - 0x28];
-};
 
 // src: Havok (hkVector4f)
 class hkVector4f

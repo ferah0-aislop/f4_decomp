@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "Setting.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140113d40
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -50,11 +51,10 @@ public:
 };
 extern TES* DAT_145aa4288;
 extern const NiPoint3 DAT_145c08da0;
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle { public: unsigned value; };
 template<class T, class Base = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Base {
 public:
-    BSPointerHandle() { this->value = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->value = other.value; }
+    BSPointerHandle() { this->iBits = 0; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 class ExtraDataList;

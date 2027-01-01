@@ -10,6 +10,10 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x1408902a0
 namespace f4m_1408902a0 {
@@ -86,15 +90,8 @@ uint64_t FUN_140890470(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1408904f0
 namespace f4m_1408904f0 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class BGSSaveGameBuffer;
 
 
 
@@ -116,18 +113,8 @@ public:
 class CombatProjectileAimController : public CombatObject {
 };
 
-class TESForm;
 class TESObjectWEAP;
-class TBO_InstanceData;
 
-// An object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    TESForm* pObject;
-    TBO_InstanceData* spInstanceData;
-};
 
 // An object instance of one form type.  src: PC_PDB_2019 BGSObjectInstanceT
 template <class T>
@@ -228,15 +215,11 @@ public:
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-  explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
+  explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -274,7 +257,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
@@ -294,7 +277,7 @@ struct ActorRef {
   NiPointer<Actor> held;
   Actor *actor;
   explicit ActorRef(const ActorSource &source) throw() {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else {

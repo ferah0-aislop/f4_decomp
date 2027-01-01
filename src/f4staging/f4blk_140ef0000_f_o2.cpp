@@ -9,6 +9,7 @@
 #include <float.h>
 #include <type_traits>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140eff6c0
 namespace f4m_140eff6c0 {
@@ -598,13 +599,6 @@ public:
 class TESObjectREFR : public TESForm {
 };
 
-// src: reasoned from intrusive reference release
-class TBO_InstanceData {
-public:
-    __declspec(nothrow) virtual ~TBO_InstanceData() throw();
-
-    volatile long refCount;
-};
 
 // src: PC_PDB_2019 0x14034c870
 class TESObjectWEAP : public TESForm {
@@ -634,7 +628,7 @@ public:
     __declspec(nothrow) ~BGSObjectInstance() throw()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0) {
+        if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0) {
             delete data;
         }
     }

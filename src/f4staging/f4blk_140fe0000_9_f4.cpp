@@ -1,37 +1,21 @@
 // src/f4staging/f4blk_140fe0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
+#include "NiPoint3.h"
 
 // @f4 0x140fe9340
 namespace f4m_140fe9340 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 extern const NiPoint3 DAT_145c08da0;
 extern unsigned DAT_1438cce04;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-  BSUntypedPointerHandle() : uiHandle(DAT_1438cce04) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
-      : uiHandle(other.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public H {};
 
 template <class T> class NiPointer {
 public:
@@ -74,7 +58,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T> &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
@@ -145,11 +129,6 @@ public:
   void Move(float);
   void RemoveImpacts();
 };
-class NiAVObject {
-public:
-  char transformData[160];
-  NiPoint3 translate;
-};
 class Actor : public TESObjectREFR {};
 extern Actor *DAT_145aa4388;
 extern unsigned DAT_1458e2998;
@@ -175,7 +154,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
   if (!(arProjectile.uiFlags & 1)) {
     while (!impact && arProjectile.fDistanceMoved <= arProjectile.fRange &&
            !(elapsed >= 10.0f)) {
-      if (arProjectile.hDesiredTarget.uiHandle) {
+      if (arProjectile.hDesiredTarget.iBits) {
         NiPoint3 targetLoc = DAT_145c08da0;
         BSPointerHandleSmartPointer<TESObjectREFR> sptarget(
             arProjectile.hDesiredTarget);
@@ -196,7 +175,7 @@ void SimulatePredictionProjectile(Projectile &arProjectile,
       if (arProjectile.GetProjectileBase()->IsBeamLike()) {
         NiAVObject *node = FUN_140d979b0(DAT_145aa4388, DAT_1458e2998);
         if (node) {
-          NiPoint3 testLocFrom3rdP = node->translate;
+          NiPoint3 testLocFrom3rdP = node->m_kWorld.m_Translate;
           NiPoint3 collideeAnticipatedLoc = DAT_145c08da0;
           Actor *actor = aspCollidedRef.pObject->cFormType == 65
                              ? static_cast<Actor *>(

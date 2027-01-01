@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ea0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -32,13 +33,6 @@ public:
 };
 extern unsigned int DAT_1438cce04;
 template<class T> class NiPointer;
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() throw() : iBits(DAT_1438cce04) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) throw() : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 
 
 template <class T>

@@ -159,11 +159,6 @@ class BGSOpenCloseForm {
 public:
     virtual ~BGSOpenCloseForm();
 };
-// The keyword lookups of a form.  src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 // A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSPropertySheet : public BaseFormComponent {
 public:

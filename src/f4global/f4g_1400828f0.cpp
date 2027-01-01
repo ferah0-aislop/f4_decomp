@@ -12,18 +12,14 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BaseExtraList.h"
-template <unsigned InvalidValue, unsigned AgeBits> class BSUntypedPointerHandle
-{
-public:
-    unsigned i;
-};
+#include "BSUntypedPointerHandle_21_5.h"
 
 template <class T, class H> class BSPointerHandle
 {
 public:
     H handle;
-    explicit BSPointerHandle(unsigned value) throw() { handle.i = value; }
-    BSPointerHandle(const BSPointerHandle& other) throw() { handle.i = other.handle.i; }
+    explicit BSPointerHandle(unsigned value) throw() { handle.iBits = value; }
+    BSPointerHandle(const BSPointerHandle& other) throw() { handle.iBits = other.handle.iBits; }
 };
 enum OBJECT_ACTION : int;
 class TESGlobal; class TESObjectREFR; class TESLevItem; class TESWorldSpace; class TESObjectCELL;
@@ -565,7 +561,7 @@ public:
     };
     __forceinline void AddLinkedRoom(const RefHandle& handle)
     {
-        if (linkedRoom.handle.i) {
+        if (linkedRoom.handle.iBits) {
             LinkedRoom* linked = new LinkedRoom(linkedRoom);
             linked->next = pLinkedRooms;
             pLinkedRooms = linked;

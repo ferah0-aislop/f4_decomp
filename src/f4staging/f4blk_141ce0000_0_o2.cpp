@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141ce01a0
 namespace f4m_141ce01a0 {
@@ -288,10 +289,6 @@ void RegisterBethesdaSceneObjectFactories()
 
 // @f4 0x141ce0770
 namespace f4m_141ce0770 {
-struct NiRTTI {
-    const char* name;      // src: PDB 1.10.155
-    const NiRTTI* base;    // src: PDB 1.10.155
-};
 extern const NiRTTI DAT_145c08ea8;
 
 struct NiObject;
@@ -347,7 +344,7 @@ NiObject* FUN_141ce1930(BSStream*, const char*) throw();
 
 static __forceinline bool IsNamedObject(NiObject* object) throw()
 {
-    for (const NiRTTI* type = object->methods->GetRTTI(object); type != nullptr; type = type->base) {
+    for (const NiRTTI* type = object->methods->GetRTTI(object); type != nullptr; type = type->m_pkBaseRTTI) {
         if (type == &DAT_145c08ea8)
             return true;
     }

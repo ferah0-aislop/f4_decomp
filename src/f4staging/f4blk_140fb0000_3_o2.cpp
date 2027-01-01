@@ -5,6 +5,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140fb34c0
 namespace f4m_140fb34c0 {
@@ -510,14 +511,6 @@ int FUN_140fb3c00(Pool* pool, Node** slot, void* context, bool release) {
 namespace f4m_140fb3d90 {
 class TESObjectREFR;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : iBits(arRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -583,14 +576,10 @@ int FUN_140fb3e50(Arr* arr, Key* key, uint32_t start)
 // @f4 0x140fb3ea0
 namespace f4m_140fb3ea0 {
 class Explosion : public TESObjectREFR {};
-template<unsigned IndexBits, unsigned AgeBits>
-struct BSUntypedPointerHandle {
-    unsigned value;
-};
 template<class T, class Handle>
 struct BSPointerHandle : Handle {
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
 };
 typedef BSPointerHandle<Explosion, BSUntypedPointerHandle<21,5> > ExplosionHandle;
 extern ExplosionHandle DAT_1438cce04;
@@ -603,8 +592,8 @@ static inline ExplosionHandle GetHandle(Explosion* ptr) {
 }
 template<class T, class U> struct ArrayEqualFunctor {
     bool operator()(T handle, U ptr) const {
-        return (ptr && GetHandle(ptr).value == handle.value) ||
-               (!ptr && handle.value == DAT_1438cce04.value);
+        return (ptr && GetHandle(ptr).iBits == handle.iBits) ||
+               (!ptr && handle.iBits == DAT_1438cce04.iBits);
     }
 };
 template<class T, class F, class A, class U>

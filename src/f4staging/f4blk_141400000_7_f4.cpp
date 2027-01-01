@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1414070f0
 namespace f4m_1414070f0 {
@@ -219,10 +220,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

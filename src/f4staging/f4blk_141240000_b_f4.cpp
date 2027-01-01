@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -21,10 +22,6 @@ class TESObjectREFR;
 class TESFurniture;
 class HUDModeType;
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 
 class BSHandleRefObject {
 public:
@@ -109,9 +106,9 @@ public:
 };
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const H &h, NiPointer<T> &out) {
-  if (h.value) {
-    unsigned index = h.value & 0x1fffff;
-    unsigned age = h.value & 0x3e00000;
+  if (h.iBits) {
+    unsigned index = h.iBits & 0x1fffff;
+    unsigned age = h.iBits & 0x3e00000;
     HandleEntry &entry = DAT_1438cd030[index];
     out.Set(static_cast<T *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -207,12 +204,6 @@ class TESObjectREFR;
 class TESFurniture;
 class HUDModeType;
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
-};
 
 class BSHandleRefObject {
 public:
@@ -282,9 +273,9 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const H &h, NiPointer<T> &out) {
-  if (h.value) {
-    unsigned index = h.value & 0x1fffff;
-    unsigned age = h.value & 0x3e00000;
+  if (h.iBits) {
+    unsigned index = h.iBits & 0x1fffff;
+    unsigned age = h.iBits & 0x3e00000;
     HandleEntry &entry = DAT_1438cd030[index];
     out.Set(static_cast<T *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -631,14 +622,6 @@ public:
     unsigned char cFormType;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

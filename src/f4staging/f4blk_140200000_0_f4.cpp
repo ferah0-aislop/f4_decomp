@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1402007d0
 namespace f4m_1402007d0 {
@@ -14,11 +15,6 @@ namespace f4m_1402007d0 {
 
 class ExtraDataList;
 
-template <int ID, int Version>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_value;
-};
 
 class TESObjectREFR;
 
@@ -97,27 +93,11 @@ bool GetLinkTypes(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
 
 // @f4 0x1402008c0
 namespace f4m_1402008c0 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle;
 
 class TESObjectREFR;
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
-
-    Handle kHandle;
-};
 
 
 template <class T>
@@ -179,7 +159,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -189,7 +169,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.iBits = 0;
             arspPointer = 0;
         }
     }
@@ -358,27 +338,11 @@ BSContainer::ForEachResult FindSplineLambda::operator()(BSPointerHandle<TESObjec
 
 // @f4 0x140200d30
 namespace f4m_140200d30 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle;
 
 class TESObjectREFR;
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
-template <class T, class Handle>
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& ahHandle) const { return kHandle.uiHandle == ahHandle.kHandle.uiHandle; }
-
-    Handle kHandle;
-};
 
 
 template <class T>
@@ -440,7 +404,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -450,7 +414,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.iBits = 0;
             arspPointer = 0;
         }
     }

@@ -12,6 +12,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14113ac90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -417,24 +419,7 @@ public:
 	NiPointer<CombatDisableAimController> spAimController;
 };
 
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
 
-	uint32_t uiThreadID;
-	volatile uint32_t uiLockCount;
-};
-
-class BSAutoReadLock
-{
-public:
-	BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-	~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-	BSReadWriteLock* pLock;
-};
 
 template <class K, class V, class S>
 struct BSTScatterTableEntry

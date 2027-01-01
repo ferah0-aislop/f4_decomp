@@ -14,11 +14,6 @@ class Actor;
 class TESForm;
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
 
 template <class T>

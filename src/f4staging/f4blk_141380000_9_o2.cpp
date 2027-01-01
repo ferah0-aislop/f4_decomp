@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141380000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "Actor.h"
@@ -1122,14 +1123,6 @@ void FUN_141389b80(void* object, uint32_t value, void* object2, void* object3)
 namespace f4m_141389e50 {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-template <uint32_t Bits, uint32_t Age>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) throw() : handle(o.handle) {}
-    uint32_t handle;
-};
 
 
 class BSStorage;

@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1424ff000
 namespace f4m_1424ff000 {
@@ -570,27 +572,10 @@ void FUN_1424ffb30_Inner::FUN_1424ffb30()
 
 // @f4 0x1424ffcc0
 namespace f4m_1424ffcc0 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (.?AVMovementPathManagerArbiter@@); fields from these functions
 class MovementPathManagerArbiter {
@@ -719,27 +704,10 @@ uint32_t MovementPathManagerArbiter::FUN_1424ffdb0(const MovementPathPointer& pa
 
 // @f4 0x1424ffe30
 namespace f4m_1424ffe30 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: reasoned layout. A path request handle (the request pointer first).
 struct PathRequestHandle {

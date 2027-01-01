@@ -19,6 +19,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NiRTTI.h"
 
 // @f4 0x141ba13a0
 namespace f4m_141ba13a0 {
@@ -731,12 +732,6 @@ namespace f4m_141ba1eb0 {
 
 class NiNode;
 
-// Run-time type information of a scene graph class.  src: modding community (class name)
-class NiRTTI {
-public:
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 // Base of the scene graph objects.  src: PC_PDB_2019 (class name)
 class NiAVObject {

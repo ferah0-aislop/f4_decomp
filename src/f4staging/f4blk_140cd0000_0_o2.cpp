@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140cd0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cd0010
 namespace f4m_140cd0010 {
@@ -419,19 +422,7 @@ class TESObjectREFR;
 
 extern const unsigned int DAT_1438cce04; // the empty handle value
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(DAT_1438cce04) {}
 
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 
 template <class Key, class Value>

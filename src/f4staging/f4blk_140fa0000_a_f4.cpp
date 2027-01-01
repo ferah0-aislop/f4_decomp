@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140faa010
 namespace f4m_140faa010 {
@@ -259,15 +261,7 @@ public:
 	T* m_pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS> class BSUntypedPointerHandle
-{
-public:
-	uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

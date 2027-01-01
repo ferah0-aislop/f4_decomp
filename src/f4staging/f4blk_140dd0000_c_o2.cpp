@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ddc1f0
 namespace f4m_140ddc1f0 {
@@ -22,11 +23,6 @@ public:
     uint8_t pad00[8];
 };
 
-template <int Bits, int Generation>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class H>
 class BSPointerHandle {

@@ -398,11 +398,6 @@ bool ActorMover::ComputeDistanceFromPathAndGoal(const BSPathingLocation& arLocat
 namespace f4m_140f214a0 {
 class TESObjectREFR;
 
-template <unsigned int N, unsigned int I>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {};

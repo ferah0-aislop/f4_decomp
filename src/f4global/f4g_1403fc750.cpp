@@ -3,15 +3,10 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned bits;
-};
-template <class T, class Base> class BSPointerHandle : public Base {
-public:
-  BSPointerHandle() {}
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern unsigned DAT_1438cce04;
 extern ObjectRefHandle FUN_14000a8a0(TESObjectREFR *) throw();
@@ -28,17 +23,6 @@ public:
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }
-};
-class BGSInventoryItem {
-public:
-  struct Stack {
-    char refState[16];
-    Stack *spNextStack;
-    ExtraDataList *spExtra;
-  };
-  TESBoundObject *pObject;
-  Stack *spStackData;
-  static BGSInventoryItem &GetScratchItem() throw();
 };
 class BGSInventoryList {
 public:
@@ -152,7 +136,7 @@ public:
   static ObjectRefHandle GetHandle(TESObjectREFR *ref) {
     ObjectRefHandle result;
     if (ref && !(ref->handleRefCount & 0x3ff))
-      result.bits = DAT_1438cce04;
+      result.iBits = DAT_1438cce04;
     else
       return FUN_14000a8a0(ref);
     return result;
@@ -161,8 +145,8 @@ public:
 inline void FindInventoryRef::operator()(BGSInventoryItem::Stack &stack, VisitResult &result) {
   ExtraDataList *extra = stack.spExtra;
   result = Continue;
-  unsigned handle = TESObjectREFR::GetHandle(pRef).bits;
-  if (extra->GetOriginalReferenceHandle().bits == handle) {
+  unsigned handle = TESObjectREFR::GetHandle(pRef).iBits;
+  if (extra->GetOriginalReferenceHandle().iBits == handle) {
     found = true;
     result = Stop;
     return;
@@ -181,7 +165,7 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
       for (; it != end; ++it) {
         if (it->pObject != findRef.pRef->data.pObjectReference)
           continue;
-        BGSInventoryItem::Stack *stack = it->spStackData;
+        BGSInventoryItem::Stack *stack = it->pStackData;
         VisitResult result = Continue;
         for (; result == Continue && stack; stack = stack->spNextStack)
           findRef(*stack, result);

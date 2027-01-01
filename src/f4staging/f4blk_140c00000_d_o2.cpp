@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140c0d000
 namespace f4m_140c0d000 {
@@ -627,13 +628,9 @@ struct PipboyObjectBody : PipboyObject {
   MemberMap members;
 };
 
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned bits;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle(const BSPointerHandle &h) throw() { this->bits = h.bits; }
+  BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>

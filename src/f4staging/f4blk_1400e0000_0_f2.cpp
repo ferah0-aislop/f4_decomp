@@ -9,11 +9,6 @@ namespace f4m_1400e0660 {
 class TESObjectCELL;
 class TESObjectREFR;
 
-template <unsigned int A, unsigned int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iPtr;
-};
 
 
 class DoorTeleportData {
@@ -30,7 +25,7 @@ public:
 // src: PC_PDB_2019 0x1400e0660
 bool DoorTeleportData::Compare(DoorTeleportData* apCompare)
 {
-    if (hLinkedDoor.iPtr != apCompare->hLinkedDoor.iPtr
+    if (hLinkedDoor.iBits != apCompare->hLinkedDoor.iBits
         || pTransitionCell != apCompare->pTransitionCell
         || position.x != apCompare->position.x
         || position.y != apCompare->position.y

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14034c0b0
 namespace f4m_14034c0b0 {
@@ -324,11 +325,6 @@ void TESObjectWEAP::CopyFromTemplate()
 
 // @f4 0x14034c570
 namespace f4m_14034c570 {
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    uint8_t unk08[8];
-};
 
 class TESObjectWEAP {
 public:
@@ -1223,15 +1219,6 @@ public:
     bool GetHasExplosion() const { return ((Data.iFlags >> 2) & 1) != 0; }
 };
 
-// src: PC_PDB_2019 (class layout): the base of every instance data: its vtable and the reference count (0x10 bytes)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-private:
-    unsigned int uiRefCount;          // 0x08
-};
 
 // src: PC_PDB_2019 0x14034ce10 (class layout of TESObjectWEAP, the size 0x300): TESForm at 0, then TESBoundObject and the
 // thirteen form components up to 0x198 (not in the shared headers yet: each keeps its size under its own name), then

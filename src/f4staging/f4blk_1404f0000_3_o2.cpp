@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1404f0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "Actor.h"
@@ -9,6 +11,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1404f3160
 namespace f4m_1404f3160 {
@@ -708,50 +711,9 @@ void FUN_1404f3c30(TESObjectREFR* apRefObject, char acAxis, float afValue)
 
 // @f4 0x1404f3d70
 namespace f4m_1404f3d70 {
-class NiPoint4 {
-public:
-    NiPoint4& operator=(const NiPoint4& arPt)
-    {
-        Set(arPt.x, arPt.y, arPt.z, arPt.w);
-        return *this;
-    }
-    void Set(float fX, float fY, float fZ, float fW)
-    {
-        x = fX;
-        y = fY;
-        z = fZ;
-        w = fW;
-    }
 
-    float x;
-    float y;
-    float z;
-    float w;
-};
 
-// A rotation matrix: three rows of three floats, each padded to four.
-class NiMatrix3 {
-public:
-    NiPoint4 entry[3];
-};
 
-// Parameters of a scene graph update.
-struct NiUpdateData {
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
-
-    float fTime;
-    void* pCamera;
-    void* pCuller;
-    uint32_t uiFlags;
-};
-
-class NiAVObject {
-public:
-    void FUN_141ba3be0(NiUpdateData& arData);  // Update
-
-    uint8_t objectData[0x30];
-    NiMatrix3 localRotate;
-};
 
 class bhkNPCollisionObject {
 public:
@@ -805,10 +767,10 @@ void Script::SetAngleBase(TESObjectREFR* apRefObject, char acAxis, float afValue
     NiAVObject* p3D = apRefObject->Get3D();
     if (p3D) {
         NiMatrix3 rot;
-        p3D->localRotate = apRefObject->GetOrientation(rot);
+        p3D->m_kLocal.m_Rotate = apRefObject->GetOrientation(rot);
         bhkNPCollisionObject::ResetSim(p3D, true);
         NiUpdateData UpdateData;
-        p3D->FUN_141ba3be0(UpdateData);
+        p3D->Update(UpdateData);
     }
 }
 }   // namespace f4m_1404f3d70

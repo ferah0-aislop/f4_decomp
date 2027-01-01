@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
 #include "ExtraDataList.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -26,7 +27,6 @@ class BGSKeyword;
 class BGSLocation;
 class BGSDefaultObjectManager;
 class AIProcess;
-class TBO_InstanceData;
 class Crime;
 class ProcessLists;
 class TESDataHandler;
@@ -104,24 +104,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
 };
 
-class TBO_InstanceData {
-public:
-    virtual void VF0();
-    virtual void VF1();
-    virtual void VF2();
-    virtual void VF3();
-    virtual void VF4();
-    virtual void VF5();
-    virtual void VF6();
-    virtual void VF7();
-    virtual void VF8();
-    virtual void VF9();
-    virtual void VF10();
-    virtual void VF11();
-    virtual void VF12();
-    virtual void VF13();
-    virtual int GetValue() const; // +0x70
-};
 
 
 class TESValueForm {

@@ -6,30 +6,15 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x1427bd9e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_1427bd9e0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class NiTimeController;
-class NiExtraDataContainer;
 class BSGeometry;
-class NiObject : public NiRefObject {
-public:
-  virtual const NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-};
 
 inline bool operator==(const NiPoint2 &l, const NiPoint2 &r) {
   return l.x == r.x && l.y == r.y;
@@ -40,12 +25,6 @@ public:
   NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];
 };
 
-class NiObjectNET : public NiObject {
-public:
-  BSFixedString m_kName;
-  NiTimeController *m_spControllers;
-  NiExtraDataContainer *pExtra;
-};
 
 class NiProperty : public NiObjectNET {};
 

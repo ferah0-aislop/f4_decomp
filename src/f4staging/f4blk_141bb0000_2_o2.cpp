@@ -736,13 +736,7 @@ public:
 
 class NiAVObject;
 class NiPoint3A;
-class NiCloningProcess;
 
-class NiObject : public NiRefObject
-{
-public:
-    void CopyMembers(NiObject* apDest, NiCloningProcess& arProcess);
-};
 
 namespace BSSkin
 {

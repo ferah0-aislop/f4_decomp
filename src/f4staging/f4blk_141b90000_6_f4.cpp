@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "BSAutoReadLock.h"
+#include "NiExtraData.h"
 
 // @f4 0x141b96520
 namespace f4m_141b96520 {
@@ -69,39 +71,8 @@ namespace f4m_141b969f0 {
 // src: PC_PDB_2019 0x141b969f0
 
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
-// Keeps the read lock for as long as the guard lives.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : m_pkLock(apLock)
-    {
-        m_pkLock->LockForRead();
-    }
 
-    ~BSAutoReadLock()
-    {
-        if (m_pkLock)
-        {
-            m_pkLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* m_pkLock;
-};
-
-class NiExtraData
-{
-public:
-    uint8_t m_auUnknown00[0x10];
-    BSFixedString m_kName;  // +0x10
-};
 
 class NiExtraDataContainer
 {
@@ -302,30 +273,7 @@ void NiExtraDataContainer::LinkObject(NiStream& arStream, unsigned int auiNumLin
 
 // @f4 0x141b96d70
 namespace f4m_141b96d70 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -352,59 +300,7 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 };
 
-// src: Gamebryo (NiObject: slot 42 tells whether the object is saved)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void Unknown008();
-    virtual void Unknown010();
-    virtual void Unknown018();
-    virtual void Unknown020();
-    virtual void Unknown028();
-    virtual void Unknown030();
-    virtual void Unknown038();
-    virtual void Unknown040();
-    virtual void Unknown048();
-    virtual void Unknown050();
-    virtual void Unknown058();
-    virtual void Unknown060();
-    virtual void Unknown068();
-    virtual void Unknown070();
-    virtual void Unknown078();
-    virtual void Unknown080();
-    virtual void Unknown088();
-    virtual void Unknown090();
-    virtual void Unknown098();
-    virtual void Unknown0a0();
-    virtual void Unknown0a8();
-    virtual void Unknown0b0();
-    virtual void Unknown0b8();
-    virtual void Unknown0c0();
-    virtual void Unknown0c8();
-    virtual void Unknown0d0();
-    virtual void Unknown0d8();
-    virtual void Unknown0e0();
-    virtual void Unknown0e8();
-    virtual void Unknown0f0();
-    virtual void Unknown0f8();
-    virtual void Unknown100();
-    virtual void Unknown108();
-    virtual void Unknown110();
-    virtual void Unknown118();
-    virtual void Unknown120();
-    virtual void Unknown128();
-    virtual void Unknown130();
-    virtual void Unknown138();
-    virtual void Unknown140();
-    virtual void Unknown148();
-    virtual bool IsStreamable() const throw();   // slot 42 (+0x150)
-};
 
-// src: Gamebryo (NiExtraData)
-class NiExtraData : public NiObject
-{
-};
 
 // src: Gamebryo (NiBinaryStream: the absolute position at 0x8; slot 6 writes)
 class NiBinaryStream

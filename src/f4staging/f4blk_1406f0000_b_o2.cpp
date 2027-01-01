@@ -330,12 +330,6 @@ unsigned int FUN_1406fbb60(Object* apThis, unsigned int auiArg1)
 namespace f4m_1406fbbc0 {
 class TESObjectREFR;
 
-template <int IndexBits, int FlagBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 
 namespace BGSSandbox
@@ -357,7 +351,7 @@ public:
 
     bool operator==(const SandBoxTarget& arOther) const
     {
-        return hTarget.uiHandle == arOther.hTarget.uiHandle && eProcedure == arOther.eProcedure;
+        return hTarget.iBits == arOther.hTarget.iBits && eProcedure == arOther.eProcedure;
     }
 };
 

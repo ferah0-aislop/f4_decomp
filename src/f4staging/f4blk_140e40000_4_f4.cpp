@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e44930
 namespace f4m_140e44930 {
@@ -25,23 +27,7 @@ public:
     bool CanAttackActor(Actor* apTarget) throw();
 };
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
-// src: PC_PDB_2019 (BSPointerHandle<T>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& rhs) throw() : handle(rhs.handle) {}
-
-    Handle handle;
-};
 
 // src: Gamebryo NiPointer<T> (for references released through the handle ref count)
 template <class T>
@@ -140,7 +126,7 @@ void AIProcess::NotifyGuardAboutActivation(Actor* apActor, TESObjectREFR* apActi
                 for (__int64 i = 0; i < 2; ++i)
                 {
                     TESPackage* pPackage = apPackages[i]->pPackage;
-                    NiPointer<TESObjectREFR> spTarget(ResolveReference(apPackages[i]->hTarget.handle.iHandle));
+                    NiPointer<TESObjectREFR> spTarget(ResolveReference(apPackages[i]->hTarget.iBits));
                     if (pPackage && pPackage->eProcedureType == TESPackage::kGuard && spTarget.ptr == apActivated &&
                         apActor->CanAttackActor(pActionActor))
                     {

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1402f0000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
@@ -8,6 +9,8 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESFile.h"
+#include "BGSObjectInstance.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1402f7940
 namespace f4m_1402f7940 {
@@ -266,11 +269,7 @@ void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
 // @f4 0x1402f7c70
 namespace f4m_1402f7c70 {
 
-// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-};
 
-class BGSSaveGameBuffer;
 
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
@@ -306,14 +305,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -384,7 +375,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-class TBO_InstanceData;
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 struct BSTSmartPointerIntrusiveRefCount {
@@ -397,23 +387,15 @@ public:
     T* pObject;
 };
 
-// A base object with its instance data.  src: PC_PDB_2019 BGSObjectInstance
-class BGSObjectInstance {
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
-    // src: PC_PDB_2019 0x1402f7d70
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectREFR* apRef, bool abIgnoreFailure) const;
 
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
-};
-
+}
 // Saves the instance for the reference the handle points at.
 // src: PC_PDB_2019 0x1402f7c70
 void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const
 {
+    using namespace f4m_1402f7c70;
+    using f4m_1402f7c70::NiPointer;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     SaveGame(apSaveGameBuffer, spref, false);
 }
-}   // namespace f4m_1402f7c70

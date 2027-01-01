@@ -13,6 +13,8 @@
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include <intrin.h>
 #include <new>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x140f28eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,20 +27,9 @@ namespace f4m_140f28eb0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class Actor;
 // The animation test takes the actor returned by the buffer as its only argument.
 extern bool FUN_140d7dd80(const Actor *self);
-class TESForm;
-class TESObjectREFR;
 
-class BGSSaveGameBuffer {
-public:
-  virtual ~BGSSaveGameBuffer();
-  virtual TESForm *GetForm();
-  virtual TESObjectREFR *GetReference();
-  virtual Actor *GetActor();
-};
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 namespace BSPathingStream { template <class T> struct Trait; }
 class BSPathingStreamWrite {

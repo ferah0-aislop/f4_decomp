@@ -3,6 +3,8 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 class BGSPrimitiveBox;
 class ExtraDataList;
@@ -16,10 +18,6 @@ public:
       MemoryManager::Instance().Deallocate(this, false);
     }
   }
-};
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
 };
 template <class T> class NiPointer;
 template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
@@ -53,18 +51,13 @@ public:
     bool IsSet(unsigned bit) const { return ((iFlags >> bit) & 1) != 0; }
   } Data;
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   BGSObjectInstance(const BGSObjectInstance &);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
   TESForm *pObject;
@@ -193,7 +186,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;

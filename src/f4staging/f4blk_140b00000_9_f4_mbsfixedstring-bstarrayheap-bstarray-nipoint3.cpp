@@ -5,6 +5,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -16,6 +18,9 @@
 #include <memory>
 #include <new>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b09860
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -47,18 +52,6 @@ public:
 };
 
 
-class NiUpdateData {
-public:
-    NiUpdateData(float aTime, unsigned int aFlags) : fTime(aTime), pCamera(0), uiFlags(aFlags), uiUpdateMask(0), uiRenderObjects(0) {}
-
-    float fTime;
-    void* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiUpdateMask;
-    uint32_t uiRenderObjects;
-    uint32_t unknown001c;
-    void* unknown0020;
-};
 
 class NiAVObject : public NiObject {
 public:
@@ -407,14 +400,6 @@ public:
 };
 }
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle();
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 template <>
 class BSUntypedPointerHandle<21, 5> {
@@ -428,12 +413,6 @@ public:
 
 class TESObjectREFR;
 
-template <class THandleObject, class THandleType = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public THandleType {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aRhs) : THandleType(aRhs) {}
-};
 
 class TESObjectREFR {
 public:

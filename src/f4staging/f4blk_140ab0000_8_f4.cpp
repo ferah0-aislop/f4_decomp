@@ -6,6 +6,8 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ab8390
 namespace f4m_140ab8390 {
@@ -118,23 +120,7 @@ namespace f4m_140ab8c90 {
 
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21, 5>)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;    // 00
-};
 
-// src: PC_PDB_2019 (BSPointerHandle<T, Handle>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { Handle.iBits = 0; }
-
-    Handle Handle;    // 00
-};
 
 
 class HandleManager;

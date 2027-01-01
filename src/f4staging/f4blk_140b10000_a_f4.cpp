@@ -7,6 +7,9 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140b1a7b0
 namespace f4m_140b1a7b0 {
@@ -89,19 +92,7 @@ public:
 class IUIMessageData : public UIMessage {
 };
 
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iHandle;
-};
 
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-public:
-    BSPointerHandle(const BSPointerHandle& other) { iHandle = other.iHandle; }
-};
 
 // A placed object.  src: PC_PDB_2019 (class name)
 class TESObjectREFR {
@@ -699,11 +690,6 @@ struct ModelArray : BSTArrayHeapAllocator, BSTArrayBase {
     return static_cast<ArmorAddon *>(data)[i];
   }
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class TESObjectARMO : public TESBoundObject {
 public:
   struct InstanceData : TBO_InstanceData {
@@ -720,7 +706,7 @@ public:
   InstancePtr() : ptr(0) {}
   ~InstancePtr() {
     TESObjectARMO::InstanceData *data = ptr;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
       delete data;
   }
 };

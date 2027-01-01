@@ -1,11 +1,15 @@
 // src/f4staging/f4blk_141040000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x141042080
 namespace f4m_141042080 {
@@ -28,33 +32,13 @@ class HandleManager;
 
 
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 
-class BGSObjectInstance {
-public:
-    TESForm *pObject;
-    TBO_InstanceData *spInstanceData;
-    BGSObjectInstance(TESForm *apForm, TBO_InstanceData *apData) throw();
-    ~BGSObjectInstance() throw() {
-        TBO_InstanceData *pdata = spInstanceData;
-        if (pdata && _InterlockedDecrement(&pdata->refCount) == 0)
-            delete pdata;
-    }
-};
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
-    explicit BSPointerHandle(unsigned bits = 0) throw() { this->value = bits; }
-    BSPointerHandle(const BSPointerHandle &h) throw() { this->value = h.value; }
+    explicit BSPointerHandle(unsigned bits = 0) throw() { this->iBits = bits; }
+    BSPointerHandle(const BSPointerHandle &h) throw() { this->iBits = h.iBits; }
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -89,7 +73,7 @@ struct ActorRef {
     Actor *actor;
     ~ActorRef() throw() {}
     explicit ActorRef(const ActorSource &source) throw() {
-        if (source.handle.value) {
+        if (source.handle.iBits) {
             ActorManager::GetSmartPointer(source.handle, held);
             actor = held.m_pObject;
         } else {

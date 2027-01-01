@@ -5,6 +5,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140ca70c0
 namespace f4m_140ca70c0 {
@@ -294,12 +295,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-// src: PDB 1.10.155 (class IKeywordFormBase)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 // src: PDB 1.10.155 (class and the first bases; the size, 0x110)

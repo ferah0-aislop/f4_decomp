@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141020000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <float.h>
@@ -372,12 +373,6 @@ public:
 
 class HandleManager;
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-    BSUntypedPointerHandle() : handle(0) {}
-};
 
 
 template <class T, class Manager>
@@ -408,7 +403,7 @@ public:
 void CombatGroup::RemoveTarget(Actor* apActor) {
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
     if (apActor && (apActor->flags & 0x3FF) == 0) {
-        hActor.handle = DAT_1438cce04;
+        hActor.iBits = DAT_1438cce04;
     } else {
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > tmp =
             BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
@@ -417,7 +412,7 @@ void CombatGroup::RemoveTarget(Actor* apActor) {
 
     uint32_t count = TargetArray.size;
     for (uint32_t i = 0; i < count; ++i) {
-        if (TargetArray[i].targetHandle == hActor.handle) {
+        if (TargetArray[i].targetHandle == hActor.iBits) {
             RemoveTarget(i);
             return;
         }

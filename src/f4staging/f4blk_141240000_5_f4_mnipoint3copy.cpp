@@ -2,11 +2,13 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1412453d0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -82,16 +84,6 @@ class NiExtraData;
 class NiNode;
 class NiAVObject;
 
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
-
-private:
-    float time;
-    const NiAVObject* camera;
-    void* context;
-    uint32_t flags;
-};
 
 class NiAVObject : public NiRefObject {
 public:

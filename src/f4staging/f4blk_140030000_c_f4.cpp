@@ -7,6 +7,9 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14003c3f0
 namespace f4m_14003c3f0 {
@@ -162,10 +165,8 @@ unsigned int BGSObjectInstanceExtra::RemoveMod(const BGSMod::Attachment::Mod* ap
 // @f4 0x14003ca50
 namespace f4m_14003ca50 {
 class TESBoundObject;
-class TBO_InstanceData;
 class NiPoint3;
 class BGSAttachParentArray;
-class BaseFormComponent;
 class TESObjectREFR;
 struct AttachModFunctor;
 
@@ -173,26 +174,7 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 
 enum IO_TASK_PRIORITY {};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
 
-    volatile int32_t iWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSAutoWriteLock
 {
@@ -409,9 +391,7 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
 
 // @f4 0x14003ce90
 namespace f4m_14003ce90 {
-class ActorValueInfo;
 class BGSBodyPartData;
-class NiNode;
 
 namespace BGSMod
 {
@@ -430,61 +410,7 @@ enum LIMB_ENUM
 }
 
 
-class NiAVObject
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& name);
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 class NiTransform
 {

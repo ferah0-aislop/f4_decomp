@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -10,6 +11,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
 
 class BSFixedString {
 public:
@@ -185,11 +188,6 @@ public:
     virtual void DetachChild(NiAVObject*);
 };
 
-template <unsigned int IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -197,7 +195,7 @@ public:
     BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
     template <class U>
     BSPointerHandle(const BSPointerHandle<U, Handle>& rhs) {
-        this->value = rhs.value;
+        this->iBits = rhs.iBits;
     }
 };
 
@@ -217,10 +215,10 @@ class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspSmartPointerOut)
     {
-        if (arHandle.value)
+        if (arHandle.iBits)
         {
-            const unsigned int uiEntryIndex = arHandle.value & 0x1fffff;
-            const unsigned int uiEntryAge = arHandle.value & 0x3e00000;
+            const unsigned int uiEntryIndex = arHandle.iBits & 0x1fffff;
+            const unsigned int uiEntryAge = arHandle.iBits & 0x3e00000;
             const HandleEntry& rEntry = DAT_1438cd030[uiEntryIndex];
             arspSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
             if (!rEntry.IsValid(uiEntryAge) || (static_cast<unsigned long>(arspSmartPointerOut->m_uiRefCount) >> 11) != uiEntryIndex)
@@ -236,7 +234,7 @@ public:
     }
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& reference)
     {
-        const unsigned int bits = handle.value;
+        const unsigned int bits = handle.iBits;
         if (bits) {
             const unsigned int index = bits & 0x1fffff;
             const unsigned int generation = bits & 0x3e00000;
@@ -244,7 +242,7 @@ public:
             reference = static_cast<T*>(static_cast<BSHandleRefObject*>(entry.spPointer));
             if (!(entry.iHandleEntryBits & (1u << 26)) || (entry.iHandleEntryBits & 0x3e00000) != generation ||
                 (static_cast<unsigned long>(reference.operator->()->m_uiRefCount) >> 11) != index) {
-                handle.value = 0;
+                handle.iBits = 0;
                 reference = 0;
             }
         } else {
@@ -622,17 +620,6 @@ public:
 
 extern VATS* DAT_1458e2a30;
 
-class NiUpdateData {
-public:
-    float time;
-    uint16_t pad_04;
-    int16_t pad_04_hi;
-    void* ptr1;
-    void* ptr2;
-    uint32_t flags;
-
-    NiUpdateData() : time(0.0f), ptr1(0), ptr2(0), flags(0) {}
-};
 
 class BSPhysicsWorldLock {
 public:

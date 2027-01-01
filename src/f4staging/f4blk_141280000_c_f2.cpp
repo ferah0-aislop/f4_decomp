@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_141280000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <float.h>
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x14128cf00
 namespace f4m_14128cf00 {
@@ -42,14 +44,6 @@ public:
   float m_fW, m_fX, m_fY, m_fZ;
   NiQuaternion() {}
   void FromRotation(const NiMatrix3 &);
-};
-class NiUpdateData {
-public:
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-  NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 class NiAVObject {
 public:

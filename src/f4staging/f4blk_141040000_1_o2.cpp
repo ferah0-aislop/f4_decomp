@@ -16,6 +16,10 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
+#include "MagicItem.h"
 
 // @f4 0x1410413c0
 namespace f4m_1410413c0 {
@@ -157,11 +161,6 @@ class ScrollItem;
 class AlchemyItem;
 class TESObjectLIGH;
 class TESObjectARMO;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
-};
 class TESObjectWEAP : public TESForm {
 public:
   enum WEAPON_TYPE {
@@ -184,7 +183,7 @@ public:
   T *pointer;
   ~BSTSmartPointer() throw() {
     T *old = pointer;
-    if (old && _InterlockedDecrement(&old->refCount) == 0)
+    if (old && _InterlockedDecrement(reinterpret_cast<volatile long*>(&old->uiRefCount)) == 0)
       delete old;
   }
   operator T *() const { return pointer; }
@@ -342,12 +341,7 @@ bool Object_1410419b0::FUN_1410419b0(Form_1410419b0** form)
 // @f4 0x1410419f0
 namespace f4m_1410419f0 {
 // src: PC_PDB_2019 0x1410419f0
-class Actor;
-class MagicItem
-{
-public:
-    float GetCost(Actor* apCaster) const;
-};
+
 
 class TESForm
 {
@@ -653,19 +647,8 @@ public:
 };
 
 // src: PC_PDB_2019 smart pointer and handle types
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
+
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -794,7 +777,7 @@ bool CombatInventory::AddRangedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& a
     // Q14: Keep the handle reference separate from the borrowed actor.
     Actor* referencedAttacker = nullptr;
     spattacker.owner.m_pObject = nullptr;
-    if (spattacker.source.handle.handle.value)
+    if (spattacker.source.handle.iBits)
     {
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
             spattacker.source.handle, spattacker.owner);

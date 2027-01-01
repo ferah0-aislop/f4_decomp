@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1146,7 +1147,6 @@ public:
 // src: PC_PDB_2019 vtable bases of TESObjectREFR
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }

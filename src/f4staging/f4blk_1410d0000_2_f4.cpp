@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1410d28f0
 namespace f4m_1410d28f0 {
@@ -156,17 +158,7 @@ template CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, NiPointer<
 namespace f4m_1410d2d60 {
 class TESForm;
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;  // +00
-};
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BSTSmartPointerIntrusiveRefCount;
 
@@ -177,7 +169,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1401a7190
 namespace f4m_1401a7190 {
@@ -165,12 +166,6 @@ public:
   T *pPointer;
 };
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : value(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) : value(other.value) {}
-  unsigned value;
-};
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {
@@ -237,7 +232,7 @@ private:
     WriteStackData(BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount>(pStack), arWriteFunc);
     if (!abManualMerge) {
       MergeStacks();
-      if (ahListOwner.value != DAT_1438cce04.value)
+      if (ahListOwner.iBits != DAT_1438cce04.iBits)
         DAT_145ac64f0->QueueInventoryItemStackUpdated(ahListOwner, pObject);
     }
     return true;
@@ -729,18 +724,12 @@ public:
     T* m_pObject;
 };
 
-template <int Size, int Bits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_uiHandle;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle
 {
 public:
-    BSPointerHandle(const BSPointerHandle& arOther) { m_uiHandle = arOther.m_uiHandle; }
+    BSPointerHandle(const BSPointerHandle& arOther) { this->iBits = arOther.iBits; }
 };
 
 class TaskQueueInterface
@@ -825,7 +814,7 @@ public:
         {
             MergeStacks();
 
-            if (ahListOwner.m_uiHandle != DAT_1438cce04)
+            if (ahListOwner.iBits != DAT_1438cce04)
                 DAT_145ac64f0->QueueInventoryItemStackUpdated(ahListOwner, pObject);
         }
 

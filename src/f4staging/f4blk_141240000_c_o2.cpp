@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14124c020
 namespace f4m_14124c020 {
@@ -194,15 +195,11 @@ class TESObjectREFR;
 class BGSScene;
 class Actor;
 extern unsigned DAT_1438cce04;
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
-  BSPointerHandle(unsigned v = DAT_1438cce04) { this->value = v; }
+  BSPointerHandle(unsigned v = DAT_1438cce04) { this->iBits = v; }
   BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
-  bool valid() const { return this->value != DAT_1438cce04; }
+  bool valid() const { return this->iBits != DAT_1438cce04; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> Handle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -290,9 +287,9 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -303,15 +300,15 @@ public:
     return out.ptr != 0;
   }
   static bool GetSmartPointer(H &h, NiPointer<T> &out) {
-    if (h.value) {
-      unsigned index = h.value & 0x1fffff;
-      unsigned age = h.value & 0x3e00000;
+    if (h.iBits) {
+      unsigned index = h.iBits & 0x1fffff;
+      unsigned age = h.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
         out.Set(0);
-        h.value = 0;
+        h.iBits = 0;
       }
     } else
       out.Set(0);
@@ -415,7 +412,7 @@ void PlayerCamera::CollideAndFadeOutActor(NiPoint3 &arCollisionPoint,
         FUN_140d96ff0(arCollidedActorP);
       hSavedCollidedActor = GetActorHandle(arCollidedActorP);
     } else if (abFadeOutCloseActors) {
-      hSavedCollidedActor.value = DAT_1438cce04;
+      hSavedCollidedActor.iBits = DAT_1438cce04;
     }
     bSavedFadeOutCloseActors = abFadeOutCloseActors;
   }

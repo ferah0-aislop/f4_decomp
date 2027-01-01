@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141ba7020
 namespace f4m_141ba7020 {
@@ -1416,13 +1417,7 @@ class NiObjectGroup;
 class NiControllerManager;
 
 // Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiUpdateData
-{
-public:
-    float time;
-    unsigned char unknown004[0xC];
-    uint32_t flags;
-};
+
 
 class NiBound
 {
@@ -1524,24 +1519,24 @@ public:
 
 void NiSwitchNode::FUN_141ba7dd0(NiUpdateData& data, uint32_t updateFlags)
 {
-    lastUpdateTime = data.time;
+    lastUpdateTime = data.fTime;
     if (switchFlags & 1)
     {
         ++revision;
-        bool selective = (data.flags & 1) != 0;
+        bool selective = (data.Flags & 1) != 0;
         if (TestFlag(3))
-            data.flags |= 1;
+            data.Flags |= 1;
         else
-            data.flags &= ~1;
-        if (data.flags & 1)
+            data.Flags &= ~1;
+        if (data.Flags & 1)
         {
             for (NiTimeController* controller = controllers; controller; controller = controller->next)
                 controller->unknown150(data);
         }
         if (selective)
-            data.flags |= 1;
+            data.Flags |= 1;
         else
-            data.flags &= ~1;
+            data.Flags &= ~1;
         UpdateWorldData(&data);
         int32_t selected = index;
         if (selected >= 0)

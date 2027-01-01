@@ -11,6 +11,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e203a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,16 +21,9 @@ namespace f4m_140e203a0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class TESBoundObject;
 class AIProcess;
 class Actor;
 
-// src: PC_PDB_2019 (BSIntrusiveRefCounted: the intrusive reference count)
-class BSIntrusiveRefCounted
-{
-public:
-    long uiRefCount;
-};
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<T>: static Release; verified form, see 0x14000d7d0's users)
 template <class T>
@@ -36,7 +31,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static void Release(T* apPtr)
     {
-        if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0)
             delete apPtr;
     }
 };
@@ -56,11 +51,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TBO_InstanceData : BSIntrusiveRefCounted, virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
+
 
 // src: PC_PDB_2019 (BGSObjectInstance: an object and its instance data)
 class BGSObjectInstance

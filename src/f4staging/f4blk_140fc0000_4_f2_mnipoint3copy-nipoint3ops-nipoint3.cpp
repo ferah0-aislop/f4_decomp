@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "LOADED_REF_DATA.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140fc4b80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -68,15 +69,6 @@ public:
 
 class NiCamera;
 
-class NiUpdateData  // src: PDB 1.10.155
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiCollisionObject  // src: PDB 1.10.155
 {

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 // @f4 0x142b14060
 namespace f4m_142b14060 {
@@ -665,12 +666,6 @@ void FUN_142b14cb0()
 
 // @f4 0x142b14ce0
 namespace f4m_142b14ce0 {
-// Runtime class information of the Ni object system (NiRTTI): name and parent.
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern NiRTTI DAT_146577338;
 extern NiRTTI DAT_145c08e80;

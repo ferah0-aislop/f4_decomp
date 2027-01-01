@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BGSKeyword.h"
 
 // @f4 0x140568140
 namespace f4m_140568140 {
@@ -1037,10 +1038,10 @@ void FUN_140568f60(void)
 // @f4 0x140568f70
 namespace f4m_140568f70 {
 // src: RTTI (class key)
-class BGSAttractionRule;
+
 
 // src: RTTI (class key)
-class BGSKeyword;
+
 
 // CRC-32 hashes.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
@@ -1091,15 +1092,12 @@ struct AttractionRuleMap {
 // The keyword to its attraction rule table.  src: reasoned (read by the getter below)
 extern AttractionRuleMap DAT_143713b68;
 
-// src: RTTI
-class BGSKeyword {
-public:
-    static BGSAttractionRule* GetAttractionRuleForKeyword(const BGSKeyword* keyword);
-};
 
+}
 // The attraction rule of a keyword, or none.  src: modding community (Buffout 4 PDB)
 BGSAttractionRule* BGSKeyword::GetAttractionRuleForKeyword(const BGSKeyword* keyword)
 {
+    using namespace f4m_140568f70;
     BGSAttractionRule* result = 0;
     AttractionRuleEntry* entry = DAT_143713b68.Find(keyword);
     if (entry) {
@@ -1107,7 +1105,6 @@ BGSAttractionRule* BGSKeyword::GetAttractionRuleForKeyword(const BGSKeyword* key
     }
     return result;
 }
-}   // namespace f4m_140568f70
 
 // @f4 0x140568ff0
 namespace f4m_140568ff0 {

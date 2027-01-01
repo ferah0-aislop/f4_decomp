@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407e0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1407e0160
 namespace f4m_1407e0160 {
@@ -450,13 +452,6 @@ extern NiObject *FUN_141b94be0(NiObject *self, NiCloningProcess &kCloning) throw
 
 
 
-class NiUpdateData {
-public:
-  NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  void *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-};
 
 class NiProperty : public NiObject {};
 class BSShaderProperty : public NiProperty {

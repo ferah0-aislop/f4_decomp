@@ -13,6 +13,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BGSKeyword.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409e8210
 namespace f4m_1409e8210 {
@@ -561,8 +563,6 @@ uint32_t FUN_1409e89a0(VisitedItem* const& item)
 // @f4 0x1409e8a80
 namespace f4m_1409e8a80 {
 
-class NiAVObject : public NiRefObject {};
-class BSGeometry : public NiAVObject {};
 
 
 class VatsEffectControl

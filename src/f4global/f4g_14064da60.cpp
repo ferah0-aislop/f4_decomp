@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -9,12 +10,14 @@
 #include "Actor.h"
 #include "Setting.h"
 #include "ExtraDataList.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // src: PC_PDB_2019 0x14064da60 (function name, parameters and locals; the Sky layout)
 
 class BSMultiBoundNode;
 class BSMultiBoundRoom;
-class NiNode;
 class NiCamera;
 class NiTexture : public NiRefObject
 {
@@ -222,26 +225,7 @@ public:
 };
 extern BGSSaveLoadGame* DAT_145a73360;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
-};
-
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-};
-class NiNode : public NiAVObject
-{
-};
 
 struct NiColor
 {

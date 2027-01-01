@@ -271,11 +271,6 @@ extern "C" void FUN_140e146f0(Cls_140e146f0* self, int index, uint8_t flag1, uin
 
 // @f4 0x140e149e0
 namespace f4m_140e149e0 {
-template<int Bits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

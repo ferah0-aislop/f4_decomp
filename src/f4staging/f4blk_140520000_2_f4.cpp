@@ -70,10 +70,6 @@ public:
   TESObject *object;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -92,7 +88,7 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
       NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {

@@ -4,6 +4,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include "Setting.h"
+#include "TBO_InstanceData.h"
 
 class BGSEquipSlot;
 class PlayerCharacter;
@@ -82,12 +83,6 @@ typedef BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> ExtraLi
 void FUN_1403fbb00(TESObjectREFR*, TESBoundObject*, const ExtraListPtr&, unsigned int,
                    TESObjectREFR*, const INSTANCE_FILTER*, const TESObjectREFR*);
 
-// src: reasoned from the refcount release and virtual deletion of the instance data.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 // src: PC_PDB_2019, BGSObjectInstance constructor and equip manager signature.
 class BGSObjectInstance {
@@ -96,7 +91,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
     TESForm* object;

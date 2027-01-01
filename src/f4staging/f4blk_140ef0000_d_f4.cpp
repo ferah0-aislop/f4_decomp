@@ -5,21 +5,18 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140efd1b0
 namespace f4m_140efd1b0 {
 class Actor;
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   explicit BSPointerHandle(unsigned bits = 0) { value = bits; }
   BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
   BSPointerHandle &operator=(const BSPointerHandle &h) {
-    value = h.value;
+    iBits = h.iBits;
     return *this;
   }
 };
@@ -70,9 +67,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -86,14 +83,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -182,13 +179,13 @@ void PlayerCharacter::UpdateHomingTargetActor() {
   if (homing && !DAT_1458e2a30->mode) {
 
     if (spautoAimActor.ptr &&
-        hHomingTarget.value != spautoAimActor.ptr->GetHandle().value &&
+        hHomingTarget.iBits != spautoAimActor.ptr->GetHandle().iBits &&
         aiming()) {
       fHomingTargetTimer = 0;
-      hHomingTarget.value = spautoAimActor.ptr->GetHandle().value;
+      hHomingTarget.iBits = spautoAimActor.ptr->GetHandle().iBits;
       FUN_1412be320("UIVATSTargetLock");
-    } else if (hHomingTarget.value != DAT_1438cce04.value) {
-      if (aiming() && hHomingTarget.value == hAutoAimActor.value)
+    } else if (hHomingTarget.iBits != DAT_1438cce04.iBits) {
+      if (aiming() && hHomingTarget.iBits == hAutoAimActor.iBits)
         fHomingTargetTimer = 0;
       else
         fHomingTargetTimer += DAT_145b5b6d0;

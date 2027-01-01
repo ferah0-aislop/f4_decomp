@@ -1,29 +1,24 @@
 // src/f4staging/f4blk_140840000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140849de0
 namespace f4m_140849de0 {
 // src: PC_PDB_2019 0x140849de0
 class Actor;
-template <int BITS, int GEN>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : handle(rhs.handle) {}
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
     Handle handle;
 
-    bool IsValid() const { return handle.handle != 0; }
+    bool IsValid() const { return handle.iBits != 0; }
 };
 
 typedef BSPointerHandle<Actor> ActorHandle;
@@ -82,7 +77,7 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& out) {
-        uint32_t bits = handle.handle.handle;
+        uint32_t bits = handle.handle.iBits;
         if (bits != 0) {
             uint32_t index = bits & 0x1fffff;
             uint32_t gen = bits & 0x3e00000;

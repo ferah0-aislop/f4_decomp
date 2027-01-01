@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
@@ -10,6 +11,8 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -645,17 +648,7 @@ public:
     bool GetTargetAsActor(NiPointer<Actor>&) const;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-    bool operator==(const BSUntypedPointerHandle& other) const { return value == other.value; }
 
-private:
-    uint32_t value;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 class HandleManager;

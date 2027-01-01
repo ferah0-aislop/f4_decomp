@@ -1156,10 +1156,6 @@ public:
     TESObjectARMO* pFormSkin;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class BGSAttackDataForm : public BaseFormComponent {

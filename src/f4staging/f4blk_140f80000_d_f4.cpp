@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f80000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -66,26 +67,7 @@ public:
     uint32_t uiLock;
 };
 
-template <int Bits, int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther)
-        : iHandle(arOther.iHandle) {}
 
-    bool operator==(const BSUntypedPointerHandle& arOther) const {
-        return iHandle == arOther.iHandle;
-    }
-
-    uint32_t iHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 
 
@@ -338,7 +320,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
         }
     }
 
-    if (!DAT_1458cf080->bClearingData && ahRef.iHandle == DAT_145aa4390 && bRemoved) {
+    if (!DAT_1458cf080->bClearingData && ahRef.iBits == DAT_145aa4390 && bRemoved) {
         BSInputEnableLayer* pLayer = pInputEnableLayer.pObject;
         if (pLayer) {
             pInputEnableLayer.pObject = 0;

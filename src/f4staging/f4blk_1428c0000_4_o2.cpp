@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1428c4290
 namespace f4m_1428c4290 {
@@ -589,10 +590,6 @@ struct BSLightingShaderProperty
     float alpha;                          // +0xc8
 };
 
-struct NiUpdateData
-{
-    float time;
-};
 
 struct BSLightingShaderPropertyFloatController
 {
@@ -622,7 +619,7 @@ void BSLightingShaderPropertyFloatController::Update(NiUpdateData& data)
     {
         scaledTime = DAT_142e1cc08;
     }
-    else if (FUN_141c25c70(this, data.time))
+    else if (FUN_141c25c70(this, data.fTime))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;

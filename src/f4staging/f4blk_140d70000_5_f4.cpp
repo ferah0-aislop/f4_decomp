@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
@@ -40,12 +41,6 @@ template <class T> class NiPointer {
     T *m_pObject;
 };
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-  public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 class TESObjectREFR;
 class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

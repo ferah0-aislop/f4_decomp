@@ -8,14 +8,11 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
+#include "NiAVObject.h"
 
 // @f4 0x140ec1110
 namespace f4m_140ec1110 {
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  long refCount;
-};
 class TESObjectWEAP {
 public:
   class InstanceData : public TBO_InstanceData {
@@ -39,7 +36,7 @@ public:
   }
   ~BGSObjectInstanceT() {
     TBO_InstanceData *p = pInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
 };
@@ -235,8 +232,6 @@ void FUN_140ec13a0(void* base, bool flag)
 
 // @f4 0x140ec1450
 namespace f4m_140ec1450 {
-class NiNode;
-class NiAVObject;
 template <class T> class NiPointer {
 public:
   T *object;
@@ -254,12 +249,6 @@ public:
   T *get() const { return object; }
 };
 
-class NiAVObject : public NiRefObject {
-public:
-  virtual const class NiRTTI *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual const NiNode *IsNode() const;
-};
 
 class BipedAnim;
 struct BIPOBJECT {

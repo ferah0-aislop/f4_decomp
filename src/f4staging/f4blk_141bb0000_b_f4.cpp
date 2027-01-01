@@ -6,6 +6,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141bbb300
 namespace f4m_141bbb300 {
@@ -797,11 +798,6 @@ public:
         : NiTStringTemplateMap<NiTPointerMap<const char*, V>, V>(uiHashSize, bCopy) {}
 };
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-};
 
 class NiObject
 {

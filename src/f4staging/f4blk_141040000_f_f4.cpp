@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141040000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,6 +11,8 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14104f360
 namespace f4m_14104f360 {
@@ -63,15 +66,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -235,11 +229,6 @@ public:
     uint32_t uiRefCount;
 };
 
-// The per-instance data of an object.  src: PC_PDB_2019 TBO_InstanceData
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<TBO_InstanceData,BSTSmartPointerIntrusiveRefCount>
 template <class T>
@@ -395,23 +384,7 @@ class CombatViewController;
 class HandleManager;
 class TESCombatStyle;
 
-template <int Bits1, int Bits2>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandle;
 
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther)
-        : m_uiHandle(arOther.m_uiHandle)
-    {
-    }
-};
-
-template <typename T, typename HandleType = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleType
-{
-};
 
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 
@@ -468,7 +441,7 @@ extern HandleEntry DAT_1438cd030[];
 template <typename T, typename Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPtr)
 {
-    const uint32_t uiValue = arHandle.m_uiHandle;
+    const uint32_t uiValue = arHandle.iBits;
     if (uiValue == 0)
     {
         arSmartPtr = 0;
@@ -688,7 +661,7 @@ struct CachedActorPtr
 
     CachedActorPtr(const CachedActorHandle& arSource)
     {
-        if (arSource.hHandle.m_uiHandle != 0)
+        if (arSource.hHandle.iBits != 0)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arSource.hHandle, spSmartPtr);
             pActor = spSmartPtr.get();
@@ -868,11 +841,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueInfo;
 
@@ -903,22 +871,6 @@ class Actor : public TESObjectREFR
 };
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
-
-    BSUntypedPointerHandle() : iHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& ahHandle) : iHandle(ahHandle.iHandle) {}
-
-    unsigned int iHandle;  // guess
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry
@@ -929,10 +881,6 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];  // the handle table of HandleManager
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -942,7 +890,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int iHandle = ahHandle.iHandle;
+        unsigned int iHandle = ahHandle.iBits;
         if (iHandle)
         {
             unsigned int uiIndex = iHandle & Handle::INDEX_MASK;
@@ -985,7 +933,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hHandle.iHandle)
+        if (arProxy.hHandle.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
             pPointer = spPointer;
@@ -1128,23 +1076,7 @@ class HandleManager;
 class TESCombatStyle;
 class TESForm;
 
-template <int Bits1, int Bits2>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandle;
 
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther)
-        : m_uiHandle(arOther.m_uiHandle)
-    {
-    }
-};
-
-template <typename T, typename HandleType = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleType
-{
-};
 
 extern const BSPointerHandle<Actor> DAT_1438cce04;
 
@@ -1332,7 +1264,7 @@ struct CachedActorPtr
 
     CachedActorPtr(const CachedActorHandle& arSource)
     {
-        if (arSource.hHandle.m_uiHandle != 0)
+        if (arSource.hHandle.iBits != 0)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arSource.hHandle, spSmartPtr);
             pActor = spSmartPtr.get();

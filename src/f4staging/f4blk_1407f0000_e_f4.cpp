@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1407fecd0
 namespace f4m_1407fecd0 {
@@ -106,7 +108,6 @@ bool QueueAnimationsForProject(const char* pBehaviorProjectPath,
 
 // @f4 0x1407feeb0
 namespace f4m_1407feeb0 {
-class NiAVObject;
 extern void FUN_141b41ca0(BSFixedString*);
 extern void FUN_141b41e60(BSFixedString*);
 extern const char* FUN_141b41fe0(const BSFixedString*);
@@ -167,8 +168,6 @@ public:
         return handles;
     }
 };
-class NiAVObject {};
-class NiNode : public NiAVObject {};
 namespace TESModelDB {
 struct Resource {
     char NameID[12];

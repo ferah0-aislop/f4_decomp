@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1400cb060
 namespace f4m_1400cb060 {
@@ -452,11 +453,6 @@ struct AllocatorFunctorStorage
 };
 
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* vftable;
-};
 
 // TESObjectREFR  // src: PDB 1.10.155
 struct TESObjectREFR

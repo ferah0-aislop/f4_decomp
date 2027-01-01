@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f60000_c_f4_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -12,6 +13,8 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140f6c690
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -31,7 +34,6 @@ class NiCloningProcess;
 class NiControllerManager;
 class NiGeometry;
 class NiLight;
-class NiNode;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -48,7 +50,6 @@ struct bhkNiCollisionObject;
 struct bhkRigidBody;
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
-class NiAVObject;
 class TESObjectCELL;
 class BSTempEffect : public NiObject
 {
@@ -103,11 +104,6 @@ public:
     }
     T* m_pObject;
 };
-template<int Bits, int Age> class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& rhs) : iBits(rhs.iBits) {}
-    unsigned iBits;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -158,8 +154,6 @@ class Actor : public TESObjectREFR {
 public:
     CFilter GetCollisionFilter() const;
 };
-class NiAVObject : public NiObject {};
-class NiNode : public NiAVObject {};
 class BSPathingLocation { public: NiPoint3 Location; };
 class BSPathingGoal {
 public:

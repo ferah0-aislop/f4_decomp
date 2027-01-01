@@ -9,6 +9,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14034d040
 namespace f4m_14034d040 {
@@ -810,7 +811,6 @@ enum WEAPON_TYPE
 };
 
 class QueuedFile;
-class TBO_InstanceData;
 class TESAmmo;
 class BGSProjectile;
 class BGSImpactDataSet;
@@ -1042,11 +1042,6 @@ public:
     TESModel ShellCasing;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class TESObjectWEAP
     : public TESBoundObject

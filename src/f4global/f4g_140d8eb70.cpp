@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
+#include "TBO_InstanceData.h"
 
 class BGSKeywordForm;
 
@@ -55,11 +56,6 @@ struct WeaponFlags
     unsigned int bCantDrop : 1;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class WeaponInstanceData : public TBO_InstanceData
 {

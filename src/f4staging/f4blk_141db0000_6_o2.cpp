@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "NiRTTI.h"
 
 // @f4 0x141db6000
 #pragma push_macro("hkSse_floatTwo")
@@ -327,12 +328,6 @@ done:
 namespace f4m_141db6a60 {
 // src: PC_PDB_2019 0x141db6a60
 
-class NiRTTI
-{
-public:
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
 
 class NiAVObject;
 
@@ -350,7 +345,7 @@ static __forceinline bool IsKindOf(const NiRTTI& arRTTI, const NiObject* apObjec
 {
     if (apObject)
     {
-        for (const NiRTTI* pRTTI = apObject->GetRTTI(); pRTTI; pRTTI = pRTTI->pBaseRTTI)
+        for (const NiRTTI* pRTTI = apObject->GetRTTI(); pRTTI; pRTTI = pRTTI->m_pkBaseRTTI)
         {
             if (pRTTI == &arRTTI)
                 return true;

@@ -4,16 +4,15 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 // @f4 0x141cff370
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_141cff370 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
 
 class NiQuaternion {
 public:
@@ -29,17 +28,7 @@ public:
     }
 };
 
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
 
-class NiAVObject {
-public:
-    char base[0x30];
-    NiTransform local;
-};
 
 class NiTimeController {
 protected:
@@ -59,10 +48,10 @@ protected:
 // src: PC_PDB_2019 0x141cff370
 void BSLagBoneController::SetTargetLocalData() {
     if (target) {
-        const NiPoint3& position = target->local.translate;
+        const NiPoint3& position = target->m_kLocal.m_Translate;
         // Q14: Construct the point from its components to load all three before storing.
         LocalPosition = NiPoint3(position.x, position.y, position.z);
-        LocalRotation.FromRotation(target->local.rotate);
+        LocalRotation.FromRotation(target->m_kLocal.m_Rotate);
         LocalRotation.Normalize();
     }
 }

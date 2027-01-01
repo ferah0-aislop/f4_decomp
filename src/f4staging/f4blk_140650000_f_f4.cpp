@@ -18,6 +18,7 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14065f340
 namespace f4m_14065f340 {
@@ -124,10 +125,6 @@ extern SettingT<GameSettingCollection> fDispRoFShotsPerFile;
 
 class TESObjectWEAP;
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 template<class T>
 struct BSTSmartPointerIntrusiveRefCount {

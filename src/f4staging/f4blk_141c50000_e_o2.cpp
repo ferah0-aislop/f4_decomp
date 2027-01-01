@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c5e020
 namespace f4m_141c5e020 {
@@ -292,11 +293,6 @@ namespace f4m_141c5e380 {
 // check must pass, and the target particle system must have a modifier with this
 // controller's modifier name that is an NiPSysEmitter.
 
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 
 extern NiRTTI DAT_145c0be60;
 
@@ -339,7 +335,7 @@ inline bool IsKindOfEmitter(const PSysModifier* a_object)
     if (!a_object) {
         return false;
     }
-    for (const NiRTTI* rtti = a_object->GetRTTI(); rtti; rtti = rtti->baseRTTI) {
+    for (const NiRTTI* rtti = a_object->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI) {
         if (rtti == &DAT_145c0be60) {
             return true;
         }
@@ -365,7 +361,7 @@ bool NiPSysEmitterCtlr::FUN_141c5e380(ParticleSystemTarget* a_target)
                 if (rtti == &DAT_145c0be60) {
                     return true;
                 }
-                rtti = rtti->baseRTTI;
+                rtti = rtti->m_pkBaseRTTI;
             } while (rtti);
             return false;
         }
@@ -380,13 +376,6 @@ namespace f4m_141c5e420 {
 // NiPSysEmitterCtlr::TargetIsRequiredType (Gamebryo/CoreLibs/NiParticle/NiPSysEmitterCtlr.cpp): the target must be
 // a particle system whose modifier of this controller's name is an emitter.
 
-// src: Gamebryo (NiRTTI)
-class NiRTTI
-{
-public:
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 extern const NiRTTI DAT_145c0be60;   // NiPSysEmitter::ms_RTTI
 
@@ -630,18 +619,6 @@ Container* Container::FUN_141c5e850(unsigned int a2)
 
 // @f4 0x141c5e8d0
 namespace f4m_141c5e8d0 {
-struct NiRTTI {
-    const char* m_name;
-    const NiRTTI* m_base;
-
-    bool IsKindOf(const NiRTTI* type) const {
-        for (const NiRTTI* current = this; current; current = current->m_base) {
-            if (current == type)
-                return true;
-        }
-        return false;
-    }
-};
 
 extern const NiRTTI DAT_145c0a880; // NiFloatInterpolator RTTI.
 extern const NiRTTI DAT_145c0a920; // NiBlendFloatInterpolator RTTI.

@@ -7,6 +7,9 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1404f01a0
 namespace f4m_1404f01a0 {
@@ -32,8 +35,6 @@ template<class T, class Alloc = BSTArrayHeapAllocator>
 class BSTArray : public Alloc, public BSTArrayBase {};
 
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle { public: uint32_t iBits; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 template <class Event> class BSTEventSink { public: virtual ~BSTEventSink(); };
@@ -48,7 +49,6 @@ public:
     bool bNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 struct OBJ_REFR

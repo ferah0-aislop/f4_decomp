@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include <string.h>
 #include "Actor.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1404cc030
 namespace f4m_1404cc030 {
@@ -63,13 +64,6 @@ bool Cmd_GetKnockStateEnum_Eval(ConditionCheckParams& params, void* param1, void
 namespace f4m_1404cc0c0 {
 class TESForm;
 
-// stand-in: TBO_InstanceData (refcounted instance data of an object)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: BGSObjectInstance (an object with its instance data)
 struct BGSObjectInstance {
@@ -128,7 +122,7 @@ bool Cmd_GetAttackState_Eval(ConditionCheckParams& params, void* param1, void* p
             weapon.FUN_1402f7b50(0, 0);
             result = (float)actor->FUN_140e007c0(actor->FUN_140dffdd0(weapon).m_value);
             TBO_InstanceData* data = weapon.m_instanceData;
-            if (data && _InterlockedDecrement(&data->m_refCount) == 0)
+            if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
                 delete data;
         }
     }

@@ -971,11 +971,6 @@ class TESObjectREFR;
 struct MiddleLowProcessData;
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -1025,9 +1020,9 @@ private:
 void AIProcess::RemoveHeadTrackTarget(Actor* actor, TESObjectREFR* target)
 {
     if (middleHigh) {
-        const uint32_t targetHandle = target->GetHandle().value;
+        const uint32_t targetHandle = target->GetHandle().iBits;
         for (int i = 0; i < 6; ++i) {
-            if (middleHigh->headTrackTargets[i].value == targetHandle) {
+            if (middleHigh->headTrackTargets[i].iBits == targetHandle) {
                 middleHigh->headTrackTargets[i] = DAT_1438cce04;
                 middleHigh->headTrackTargetSet[i] = false;
             }
@@ -1213,10 +1208,6 @@ ObjectRefHandle AIProcess::GetCurrentHeadTrackTarget() const
 // @f4 0x140e45db0
 namespace f4m_140e45db0 {
 class TESObjectREFR;
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 class MiddleLowProcessData;
 class MiddleHighProcessData;

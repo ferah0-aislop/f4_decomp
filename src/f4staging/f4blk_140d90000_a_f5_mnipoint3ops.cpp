@@ -393,9 +393,6 @@ public:
   virtual ~IAnimationGraphManagerHolder();
   bool HasAnimationGraphManager() const;
 };
-struct IKeywordFormBase {
-  virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
   virtual void OwnerMethod0();

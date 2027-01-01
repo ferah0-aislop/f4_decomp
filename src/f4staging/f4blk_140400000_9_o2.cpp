@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x140409470
 namespace f4m_140409470 {
@@ -602,15 +603,8 @@ public:
     enum CAUSE_OF_DEATH { COD_NONE = 0 };
 };
 
-class TESForm;
 class TESObjectREFR;
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;           // 0x00
-    void* spInstanceData;       // 0x08
-};
 
 class ExtraDismemberedLimbs
 {

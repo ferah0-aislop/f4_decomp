@@ -8,17 +8,10 @@
 #include "TESBoundObject.h"
 #include "ExtraDataList.h"
 #include "BSExtraData.h"
+#include "TBO_InstanceData.h"
 
 class HandleManager;
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted instance data, 16 bytes)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;   // 0x08
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

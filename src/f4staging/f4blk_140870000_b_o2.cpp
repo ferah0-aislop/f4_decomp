@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x14087b090
 namespace f4m_14087b090 {
@@ -245,13 +247,7 @@ void RecordCopier::FUN_14087b2e0(const RecordInput& input, RecordOutput& output)
 
 // @f4 0x14087b340
 namespace f4m_14087b340 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

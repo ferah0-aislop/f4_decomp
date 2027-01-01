@@ -12,6 +12,9 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -118,22 +121,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : kHandle(arOther.kHandle) {}
-
-    Handle kHandle;
-};
 
 class TESBoundObject;
 
@@ -141,13 +129,6 @@ class TESBoundObject : public TESForm
 {
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 08
-};
 
 template <class T>
 class BSTSmartPointer
@@ -158,7 +139,7 @@ public:
         T* p = pPtr;
         if (p)
         {
-            if (_InterlockedDecrement(&p->uiRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
                 delete p;
         }
     }

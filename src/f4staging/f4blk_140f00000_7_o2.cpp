@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140f00000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140f070d0
 namespace f4m_140f070d0 {
@@ -80,15 +82,6 @@ class Actor;
 class HandleManager;
 class AIProcess;
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-    BSUntypedPointerHandle() : m_handle(0) {}
-    BSUntypedPointerHandle(unsigned int h) : m_handle(h) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : m_handle(o.m_handle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& o) { m_handle = o.m_handle; return *this; }
-};
 
 typedef BSUntypedPointerHandle<21, 5> ActorHandle;
 

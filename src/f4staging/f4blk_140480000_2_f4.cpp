@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define TESFORM_HELPERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -17,6 +18,10 @@
 #include "LOADED_REF_DATA.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "NiUpdateData.h"
+#include "IKeywordFormBase.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -25,12 +30,6 @@ class ExtraDataList;
 class MemoryManager;
 class TESObjectREFR;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
@@ -204,17 +203,6 @@ public:
 
 
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObject : public NiRefObject
 {
@@ -264,11 +252,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -448,25 +431,10 @@ class ExtraDataList;
 class MemoryManager;
 class TESObjectREFR;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >
     ObjectRefHandle;
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 
-class NiMatrix3 {
-public:
-  float entry[3][4];
-  bool ToEulerAnglesXYZ(float &rfXAngle, float &rfYAngle, float &rfZAngle) const throw();
-};
-class NiAVObject {
-public:
-  char pad00[0x70];
-  NiMatrix3 worldRotate;
-  NiPoint3 worldTranslate;
-};
 
 struct LOADED_REF_DATA {
   char pad00[0x20];
@@ -578,9 +546,9 @@ void TESObjectREFR::UpdateChildMarkerPositions() {
       if (spref) {
         if (spref->IsMarker() && spref->Get3D()) {
           bUpdated = true;
-          spref->SetLocationOnReference(spref->Get3D()->worldTranslate);
+          spref->SetLocationOnReference(spref->Get3D()->m_kWorld.m_Translate);
           NiPoint3 angle;
-          spref->Get3D()->worldRotate.ToEulerAnglesXYZ(angle.x, angle.y, angle.z);
+          spref->Get3D()->m_kWorld.m_Rotate.ToEulerAnglesXYZ(angle.x, angle.y, angle.z);
           spref->SetAngleOnReference(angle);
         }
         pIter = pIter->m_pkNext;
@@ -609,17 +577,7 @@ class BGSKeyword;
 class HandleManager;
 class TBO_InstanceData;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 
 

@@ -16,6 +16,9 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -23,19 +26,7 @@ class HandleManager;
 class BGSKeyword;
 struct BSTSmartPointerIntrusiveRefCount;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
 
 struct BSHandleEntry
@@ -112,7 +103,7 @@ public:
 
 bool FUN_140023870(const BSPointerHandle<Actor>& arHandle, NiPointer<Actor>& arSmartPointer)
 {
-    unsigned int uiHandle = arHandle.m_handle.m_handle;
+    unsigned int uiHandle = arHandle.iBits;
     if (uiHandle != 0)
     {
         unsigned int uiIndex = uiHandle & 0x1fffff;
@@ -319,11 +310,6 @@ static inline NiAVObject* Get3D(const Actor* apActor, bool abFirstPerson) {
     return (*reinterpret_cast<ActorVirtuals* const*>(apActor))->Get3D(apActor, abFirstPerson);
 }
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     uint32_t state;
@@ -336,7 +322,7 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
     {
-        unsigned value = aHandle.uiHandle;
+        unsigned value = aHandle.iBits;
         if (!value) {
             spSmartPointerOut.Set(0);
         } else {
@@ -345,7 +331,7 @@ public:
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
                 (static_cast<unsigned>(spSmartPointerOut.get()->m_uiRefCount) >> 11) != index) {
-                aHandle.uiHandle = 0;
+                aHandle.iBits = 0;
                 spSmartPointerOut.Set(0);
             }
         }
@@ -471,22 +457,7 @@ void PassengerInteraction::FinishLoadGameImpl()
 
 // @f4 0x1409c65f0
 namespace f4m_1409c65f0 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class NiRefObject
 {
@@ -539,11 +510,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -601,7 +567,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -612,7 +578,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -692,14 +658,6 @@ void PassengerInteraction::EndMountState()
 // @f4 0x1409c6870
 namespace f4m_1409c6870 {
 
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void* GetRTTI() const;
-    virtual NiNode* IsNodeConst() const;
-    virtual NiNode* IsNode();
-};
 
 
 

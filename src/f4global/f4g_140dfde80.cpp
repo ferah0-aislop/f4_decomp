@@ -18,6 +18,7 @@
 #include "TESBoundObject.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "TBO_InstanceData.h"
 
 class TESAmmo : public TESForm {
 public:
@@ -47,12 +48,6 @@ class TESObjectSTAT;
 class TESLevItem;
 
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;
-};
 
 namespace BGSMod {
     namespace Template {

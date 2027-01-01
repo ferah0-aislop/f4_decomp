@@ -16,15 +16,6 @@
 
 // @f4 0x14020f640
 namespace f4m_14020f640 {
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle(const BSPointerHandle &rhs) { handle = rhs.handle; }
-};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -64,7 +55,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) {
-  unsigned bits = aHandle.handle;
+  unsigned bits = aHandle.iBits;
   if (bits) {
     unsigned index = bits & 0x1fffff;
     unsigned age = bits & 0x3e00000;
@@ -73,7 +64,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (!(entry.iHandleEntryBits & 0x4000000) ||
         (entry.iHandleEntryBits & 0x3e00000) != age ||
         (spSmartPointerOut.ptr->m_uiRefCount >> 11) != index) {
-      aHandle.handle = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
@@ -294,12 +285,6 @@ struct NiTransform
     float m_fScale;
 };
 
-// src: PDB 1.10.155
-template <int Bits, int Shift>
-struct BSUntypedPointerHandle
-{
-    unsigned int m_handle;
-};
 
 
 // src: PDB 1.10.155

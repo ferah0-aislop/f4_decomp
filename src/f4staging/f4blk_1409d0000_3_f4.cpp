@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiAVObject.h"
@@ -8,18 +9,11 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "NiNode.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1409d3700
 namespace f4m_1409d3700 {
 
-struct NiUpdateData {
-    float time;
-    void* parent;
-    void* camera;
-    uint32_t flags;
-
-    NiUpdateData() : time(0.0f), parent(0), camera(0), flags(0) {}
-};
 
 class BSScrapArrayAllocator {
 public:

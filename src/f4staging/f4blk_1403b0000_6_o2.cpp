@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403b6160
 namespace f4m_1403b6160 {
@@ -296,14 +297,10 @@ class BGSLoadedReferenceCollection;
 class BGSObjectVisibilityManager;
 class TESWorldSpace;
 class ExtraDataList;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  BSPointerHandle(const BSPointerHandle &h) { iBits = h.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class OcclusionPlaneLinkedRefData {
@@ -391,14 +388,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -498,7 +495,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
     OcclusionPlaneLinkedRefData *links = FUN_1400911f0(apRef->extraList);
     if (links) {
       for (int i = 0; i < 4; ++i) {
-        if (!links->linked[i].value)
+        if (!links->linked[i].iBits)
           continue;
         NiPointer<TESObjectREFR> splinkedRef;
         RefManager::GetSmartPointer(links->linked[i], splinkedRef);
@@ -509,7 +506,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
             NiPointer<TESObjectREFR> splinkedRef2;
             RefManager::GetSmartPointer(links->linked[j], splinkedRef2);
             if (splinkedRef2.ptr == apRef)
-              other->linked[j].value = 0;
+              other->linked[j].iBits = 0;
           }
         }
       }

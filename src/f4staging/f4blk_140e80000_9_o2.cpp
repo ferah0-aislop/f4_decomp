@@ -8,6 +8,9 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSKeywordForm.h"
+#include "BGSObjectInstance.h"
+#include "BSScrapArray.h"
 
 // @f4 0x140e89020
 namespace f4m_140e89020 {
@@ -530,15 +533,7 @@ namespace f4m_140e89470 {
 extern const void* DAT_142c49db8[];
 extern const void* DAT_142c496c8[];
 
-class TESForm;
 
-// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown140e89470Functor {
@@ -546,11 +541,6 @@ struct Unknown140e89470Functor {
     BSScrapArrayAllocator* allocator;
 };
 
-// A keyword list.  src: f4decomp_symbols.json (BGSKeywordForm::GetFormAsKeywordForm)
-class BGSKeywordForm {
-public:
-    static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
-};
 
 // src: f4decomp_symbols.json (QueryObjectOrFallback)
 void* QueryObjectOrFallback(void* apObject, void* apFallback);
@@ -577,10 +567,10 @@ public:
         Unknown140e89470Functor functor;
         functor.vtable = DAT_142c49db8;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), uiAllocSize, sizeof(Unknown140e89470Part*));
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), this->capacity, sizeof(Unknown140e89470Part*));
         functor.vtable = DAT_142c496c8;
         if (index != 0xffffffff) {
-            Unknown140e89470Part** slot = static_cast<Unknown140e89470Part**>(pBuffer) + index;
+            Unknown140e89470Part** slot = static_cast<Unknown140e89470Part**>(this->data) + index;
             if (slot) {
                 *slot = apPart;
             }
@@ -605,11 +595,6 @@ public:
     uint32_t uiFlags;
 };
 
-// An object and its instance data.  src: PC_PDB_2019 BGSObjectInstance
-struct BGSObjectInstance {
-    TESForm* pObject;
-    void* spInstanceData;
-};
 
 // One equipped item.  src: PC_PDB_2019 EquippedItem
 struct EquippedItem {

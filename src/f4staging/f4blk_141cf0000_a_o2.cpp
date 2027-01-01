@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141cfa100
 namespace f4m_141cfa100 {
@@ -107,12 +109,6 @@ void FUN_141cfa270(Data* data, float* value, int index)
 namespace f4m_141cfa320 {
 class NiCamera;
 
-class NiUpdateData {
-public:
-    float fTime;            // 0x00
-    NiCamera* pCamera;      // 0x08
-    uint32_t Flags;         // 0x10
-};
 
 class NiNode {
 public:
@@ -381,10 +377,6 @@ struct NiPoint3 {
     return dx * dx + dy * dy + dz * dz;
   }
 };
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *parent;
-};
 extern NiRTTI DAT_145fff100;
 extern const NiPoint3 DAT_145c08e30;
 struct SceneObject;
@@ -407,7 +399,7 @@ struct SceneObject {
   char renderState[0x140 - 0x10c];
   unsigned localFlags;
   bool isKindOf(const NiRTTI *type) {
-    for (const NiRTTI *r = methods->getType(this); r; r = r->parent)
+    for (const NiRTTI *r = methods->getType(this); r; r = r->m_pkBaseRTTI)
       if (r == type)
         return true;
     return false;

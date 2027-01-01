@@ -173,7 +173,6 @@ template <class T0> class BSTEventSource;
 template <class T0, int I1> class BSTSmallArray;
 template <class T0, template <class> class TSecond> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;
-template <int I0, int I1> class BSUntypedPointerHandle;
 template <class T0> class SettingT;
 class IMovementState;
 class MovementHandlerOutputDataSmallDelta;
@@ -549,16 +548,7 @@ public:
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, QIndex and QAge); the bodies as the game's own copies
 // of the 21 / 5 instance (0x14000aec0, 0x14000aff0, 0x14000afb0) have them
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    bool IsBitwiseNull() const { return iBits == 0; }
-    unsigned int QIndex() const { return iBits & ((1 << iIndexBits) - 1); }
-    unsigned int QAge() const { return iBits & (((1 << iAgeBits) - 1) << iIndexBits); }
 
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (the class template and its base)
 template <class T, class TUntyped>

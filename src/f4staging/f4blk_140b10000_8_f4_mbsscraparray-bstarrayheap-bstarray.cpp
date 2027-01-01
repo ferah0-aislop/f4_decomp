@@ -20,6 +20,8 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "BGSInventoryList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -332,24 +334,10 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (members, the copy constructor)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-// src: PDB 1.10.155 (base, the copy constructor)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
 
 // src: PDB 1.10.155 (member, the conversion)
-class TESObjectREFR;
+
 
 namespace BSStringPool
 {
@@ -384,7 +372,6 @@ class BGSPickupPutdownSounds : public BaseFormComponent { public: uint64_t unk00
 // src: PDB 1.10.155 (class, base, size)
 class TESDescription : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; };
 
-class TBO_InstanceData;
 
 // src: PDB 1.10.155 (virtual slots 0 and 1)
 class IKeywordFormBase
@@ -449,16 +436,6 @@ public:
 // A default object (its form is the keyword the scrap check tests); the shared map does not name it
 extern BGSDefaultObject DAT_1459dc7d8;
 
-// src: PDB 1.10.155 (members; GetInstanceData and GetDisplayFullName)
-class BGSInventoryItem
-{
-public:
-    TBO_InstanceData* GetInstanceData(unsigned int auiStackID) const;
-    const char* GetDisplayFullName(unsigned int auiStackID) const;
-
-    TESBoundObject* pObject;
-    uint64_t unk008;
-};
 
 // src: PC_PDB_2019 (the shared map's names for the three settings)
 extern SettingT<INISettingCollection> fInspect3DScreenPositionX;
@@ -714,7 +691,6 @@ namespace BGSMod
 }
 
 class BGSPerk;
-class TBO_InstanceData;
 
 
 // src: PDB 1.10.155 (base, the required-item array member)
@@ -805,9 +781,6 @@ enum EQUIP_TYPE
     ET_BOTH_HAND_EQUIP = 4,
     ET_WILL_EQUIP_AGAIN = 5
 };
-class BGSObjectInstanceExtra;
-class ExtraDataList;
-class NiAVObject;
 
 namespace Scaleform
 {

@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14058ce60
 namespace f4m_14058ce60 {
@@ -64,21 +65,12 @@ struct NiTFlags {
     TStorage Flags;
 };
 
-template <unsigned int UI_BITS, unsigned int UI_TAG_BITS>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
 
 struct TESCondition {
     TESConditionItem* pHead;
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class BGSStoryManagerTreeForm : public TESForm {

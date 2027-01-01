@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 // @f4 0x1404a3100
 namespace f4m_1404a3100 {
@@ -27,10 +28,6 @@ struct FixedString {
 };
 extern void FUN_141b41ed0(FixedString *, const FixedString *);
 extern unsigned FUN_141b42170(const FixedString *);
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *parent;
-};
 extern NiRTTI DAT_145c0a0c8, DAT_145c0a8b0, DAT_145c0a8c8, DAT_145c0a8e0;
 struct NiTransformData {
   char objectState[16];
@@ -43,7 +40,7 @@ public:
   virtual const NiRTTI *GetRTTI() const;
   volatile long references;
   bool IsKindOf(const NiRTTI *type) const {
-    for (const NiRTTI *it = GetRTTI(); it; it = it->parent)
+    for (const NiRTTI *it = GetRTTI(); it; it = it->m_pkBaseRTTI)
       if (it == type)
         return true;
     return false;

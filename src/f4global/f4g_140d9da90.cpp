@@ -4,6 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
+#include "TBO_InstanceData.h"
 
 namespace BGSBodyPartDefs {
 enum CAUSE_OF_DEATH : int;
@@ -11,7 +12,6 @@ enum CAUSE_OF_DEATH : int;
 using BGSBodyPartDefs::CAUSE_OF_DEATH;
 class TESRace;
 class TESForm;
-class TBO_InstanceData;
 class SpellItem;
 class TESBoundObject;
 class Explosion;
@@ -111,10 +111,6 @@ bool FUN_14000ac90(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spS
     return spSmartPointerOut != 0;
 }
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-  public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
   public:
     TESForm *object;

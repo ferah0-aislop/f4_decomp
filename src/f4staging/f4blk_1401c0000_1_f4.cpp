@@ -16,27 +16,11 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "BGSObjectInstance.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1401c12c0
 namespace f4m_1401c12c0 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << INDEX_BITS) - 1,
-        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
-        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 class HandleManager;
 
 
@@ -63,17 +47,7 @@ protected:
 };
 
 
-class NiNode;
-class NiLight;
 class BSLight;
-class NiRTTI;
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
 class TESFile;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -101,7 +75,7 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
         typedef BSUntypedPointerHandle<21, 5> Handle;
-        uint32_t uiHandle = ahHandle.uiHandle;
+        uint32_t uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -112,7 +86,7 @@ public:
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
                 || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
             {
-                ahHandle.uiHandle = 0;
+                ahHandle.iBits = 0;
                 aspObject = 0;
             }
         }
@@ -124,7 +98,6 @@ public:
     }
 };
 
-class TBO_InstanceData;
 class BGSObjectInstanceExtra;
 struct BIPOBJECT
 {
@@ -140,17 +113,13 @@ struct BIPOBJECT
     unsigned char uiUnknown50; // meaning unknown
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&uiRefCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0)
         {
             this->~BipedAnim();
             MemoryManager::GetSingleton().Deallocate(this, false);
@@ -173,7 +142,7 @@ public:
     BSTSmartPointer(T* p) : pPtr(p)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
     ~BSTSmartPointer()
     {
@@ -218,7 +187,7 @@ void BipedAnim::RemoveBipedTorch(BGSEquipIndex aEquipIndex)
     }
     if (!DAT_1459d6ee1)
         RemovePart(&object[slot], true);
-    if (hActorRef.uiHandle == DAT_145aa4390.uiHandle)
+    if (hActorRef.iBits == DAT_145aa4390.iBits)
     {
         BSTSmartPointer<BipedAnim> spthis(this);
         PlayerCharacter* pPlayer = DAT_145aa4388;

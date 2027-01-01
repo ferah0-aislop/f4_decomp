@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include <new>
 #include "BGSSaveGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140535cb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -118,15 +120,7 @@ public:
     T* m_pObject;
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HANDLE {
-};
 
 class HandleManager;
 
@@ -353,14 +347,14 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class MANAGER>
 bool BSPointerHandleManagerInterface<T, MANAGER>::GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut)
 {
-    uint32_t uiHandle = arHandle.iHandle;
+    uint32_t uiHandle = arHandle.iBits;
     if (uiHandle) {
         uint32_t uiIndex = uiHandle & 0x1FFFFF;
         uint32_t uiAge = uiHandle & 0x3E00000;
         HandleEntry& rEntry = DAT_1438cd030[uiIndex];
         arSmartPointerOut = static_cast<T*>(rEntry.pPointer);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge || arSmartPointerOut->GetIndex() != uiIndex) {
-            arHandle.iHandle = 0;
+            arHandle.iBits = 0;
             arSmartPointerOut = 0;
         }
     } else {

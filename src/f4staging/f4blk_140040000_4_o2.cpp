@@ -12,6 +12,9 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "ExtraDataList.h"
+#include "BSAutoReadLock.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140044040
 namespace f4m_140044040 {
@@ -660,15 +663,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 // @f4 0x140044cb0
 namespace f4m_140044cb0 {
 
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -856,17 +850,9 @@ void ExtraInitActions::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140044f50
 namespace f4m_140044f50 {
-class TESObjectREFR;
-class BGSSaveFormBuffer;
 class ExtraInitActions;
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiEndianSize);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
 namespace BSCRC32
 {
@@ -958,13 +944,6 @@ public:
     BSTStaticHashMapBase<K, const C*, N> creators;
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    BSExtraData* pNext;
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class ExtraInitActions : public BSExtraData
 {

@@ -72,11 +72,6 @@ public:
 };
 
 
-template <int SIZE, int AGE>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 class HandleManager;

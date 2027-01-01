@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "TBO_InstanceData.h"
 
 class Actor;
 class AIProcess;
@@ -68,12 +69,6 @@ public:
 };
 
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    unsigned int refCount;
-};
 
 struct InstanceDataPtr
 {
@@ -82,7 +77,7 @@ struct InstanceDataPtr
     ~InstanceDataPtr()
     {
         TBO_InstanceData* instance = object;
-        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->refCount)) == 0)
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 };

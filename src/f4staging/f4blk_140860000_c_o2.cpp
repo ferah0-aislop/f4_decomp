@@ -10,6 +10,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14086c050
 namespace f4m_14086c050 {
@@ -1458,11 +1459,6 @@ void FUN_14086ce00(void* target, float value, void* extra)
 // @f4 0x14086ce20
 namespace f4m_14086ce20 {
 class TESObjectREFR;
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
 template<class T, class Handle>
 class BSPointerHandle : public Handle {

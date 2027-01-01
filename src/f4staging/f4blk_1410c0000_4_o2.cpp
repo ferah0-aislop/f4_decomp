@@ -6,6 +6,8 @@
 #include <type_traits>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410c4040
 namespace f4m_1410c4040 {
@@ -455,17 +457,9 @@ namespace f4m_1410c4750 {
 class CombatBehaviorController;
 class CombatBehaviorTreeNode;
 
-// src: PC_PDB_2019 0x140d06dc0
-class BGSLoadGameBuffer
-{
-public:
-    unsigned int LoadVariableSizedValue();
-};
 
 // src: PC_PDB_2019 0x1410c4750
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
+
 
 // src: PC_PDB_2019 0x1408ab020
 template <class T>

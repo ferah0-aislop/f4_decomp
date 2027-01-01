@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140cc5430
 namespace f4m_140cc5430 {
@@ -332,18 +333,13 @@ void FUN_140cc5e20(bool discovered, void* obj) {
 namespace f4m_140cc5ea0 {
 class TESObjectREFR;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
     BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 namespace BSCRC32 {
@@ -394,7 +390,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };

@@ -17,6 +17,7 @@
 #include <new>
 #include "BGSEquipIndex.h"
 #include "BSPointerHandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14034d490
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -327,12 +328,6 @@ public:
     AMMO_DATA data;
 };
 
-// src: PDB 1.10.155 (class, base)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (class, members, the assignment)
 class BGSObjectInstance

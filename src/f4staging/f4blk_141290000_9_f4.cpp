@@ -8,6 +8,8 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1412999d0
 namespace f4m_1412999d0 {
@@ -15,7 +17,6 @@ namespace f4m_1412999d0 {
 
 class BGSLocation;
 class TESLoadScreen;
-class NiAVObject;
 class BGSModelMaterialSwap;
 
 extern "C" bool DAT_1458df4c2;
@@ -65,13 +66,7 @@ public:
 };
 
 
-class NiAVObject {
-public:
-    uint64_t unk00[2];
-};
 
-class NiNode : public NiAVObject {
-};
 
 class VatsEffectTarget : public BSIntrusiveRefCounted {
 public:

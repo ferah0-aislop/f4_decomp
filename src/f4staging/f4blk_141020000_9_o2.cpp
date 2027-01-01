@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1410291b0
 namespace f4m_1410291b0 {
@@ -183,17 +185,7 @@ public:
     T* operator->() const throw() { return m_pObject; }
 };
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    Handle m_handle;
-};
 
 typedef BSPointerHandle<Actor> ActorPtrHandle;
 
@@ -355,7 +347,6 @@ public:
     NiPointer() : p(0) {}
 };
 
-template <unsigned A, unsigned B> class BSUntypedPointerHandle { uint32_t h; };
 template <class T, class U> class BSPointerHandle { public: uint32_t h; };
 class HandleManager;
 template <class T, class M> class BSPointerHandleManagerInterface {

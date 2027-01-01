@@ -6,6 +6,9 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e1c0b0
 namespace f4m_140e1c0b0 {
@@ -124,19 +127,13 @@ class SpellItem : public TESForm
 {
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;   // BSIntrusiveRefCounted
-};
 
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData = 0);
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->iRefCount) == 0) {
+        if (pData && _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0) {
             delete pData;
         }
     }
@@ -190,30 +187,7 @@ enum ENUM_FORM_ID
 {
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>

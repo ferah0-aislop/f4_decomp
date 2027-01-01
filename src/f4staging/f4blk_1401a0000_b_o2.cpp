@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401ab030
 namespace f4m_1401ab030 {
@@ -373,7 +374,6 @@ void BGSInventoryList::AddItem(const BGSInventoryItem& arItem)  // src: PC_PDB_2
 
 // @f4 0x1401abc40
 namespace f4m_1401abc40 {
-class TESBoundObject;
 
 // src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
 class BSReadWriteLock
@@ -412,26 +412,6 @@ public:
 
 namespace BGSInventoryListEvent { struct Event; }
 
-// src: PC_PDB_2019 (class BGSInventoryItem, 0x10 bytes: the object, then its stack list).
-class BGSInventoryItem
-{
-public:
-	// src: PC_PDB_2019 (BGSInventoryItem::Stack: vtable, ref count, next stack at 0x10, extra list at 0x18, count at 0x20).
-	class Stack
-	{
-	public:
-		virtual ~Stack();
-
-		uint32_t uiRefCount;
-		Stack* spNextStack;
-		ExtraDataList* spExtra;
-		uint32_t iCount;
-		uint16_t usFlags;
-	};
-
-	TESBoundObject* pObject;
-	Stack* spStackData;
-};
 
 // src: PC_PDB_2019 (class BGSInventoryList, 0x80 bytes).
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>

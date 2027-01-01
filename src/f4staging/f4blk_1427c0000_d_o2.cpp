@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiTArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x1427cd200
 namespace f4m_1427cd200 {
@@ -39,12 +40,6 @@ void BSLightingShaderProperty::LoadTextureSet(uint32_t unk1)
 namespace f4m_1427cd220 {
 extern unsigned char DAT_146721908[];
 
-class NiRTTI
-{
-public:
-	const char* m_pcName;
-	const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiAVObject;
 class NiNode;

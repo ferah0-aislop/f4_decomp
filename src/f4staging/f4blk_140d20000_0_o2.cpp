@@ -75,13 +75,6 @@ void FUN_140d204a0(void* apArg1)
 
 // @f4 0x140d20770
 namespace f4m_140d20770 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

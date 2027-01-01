@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include "Actor.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14033fce0
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -38,14 +40,6 @@ struct PackedRow
     template <int N> PackedRow splat() const { return _mm_shuffle_ps(lanes, lanes, _MM_SHUFFLE(N, N, N, N)); }
 };
 
-class NiUpdateData
-{
-  public:
-    float fTime;
-    void* pCamera;
-    unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 
 // TESObjectREFR and Actor virtual slots used here; the shared headers omit the virtual table past TESForm.
 struct RefMethods

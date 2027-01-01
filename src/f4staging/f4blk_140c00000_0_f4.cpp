@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,6 +10,10 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSLocation.h"
+#include "TESForm.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
@@ -150,16 +155,7 @@ private:
     unsigned short sMaxLen;
 };
 
-template<unsigned Bits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-private:
-    unsigned uiHandle;
-};
 class TESObjectREFR;
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle { Handle handle; };
 
 namespace nsWS_Caravan {
 // Payload member names are inferred from ShowMenu.
@@ -340,19 +336,7 @@ public:
 };
 
 
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 class HandleManager;
 
@@ -441,14 +425,7 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
 namespace f4m_140c00f70 {
 // src: PC_PDB_2019 0x140c00f70
 
-class BSFixedString;
-class TESForm {
-public:
-  static TESForm* GetFormByNumericID(uint32_t auiID);
-};
-class BGSLocation : public TESForm {};
 class BGSKeyword;
-class TESObjectREFR;
 
 namespace Scaleform {
 namespace GFx {

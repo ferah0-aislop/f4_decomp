@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c0b4a0
 namespace f4m_140c0b4a0 {
@@ -16,11 +17,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -30,7 +26,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* const data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 

@@ -4,10 +4,12 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x14129ccc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -27,12 +29,6 @@ class NiColor {
     NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
 };
 
-struct NiUpdateData {
-    float fTime;
-    void *pCamera;
-    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 
 struct NiNode {
     struct Dispatch {

@@ -721,21 +721,9 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 class TESObjectREFR;
 
@@ -1255,11 +1243,6 @@ public:
     unsigned char state[12];
 };
 class TESObjectREFR;
-template<unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle
-{
-public:
-    unsigned int value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 extern void FUN_140e2a2f0(ActorProcess*, const ReferenceHandle&);

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141243040
 namespace f4m_141243040 {
@@ -331,15 +332,6 @@ void FirstPersonState::GetTranslation(NiPoint3& a_translation) const
 namespace f4m_141243c40 {
 class NiNode;
 
-// src: PC_PDB_2019 (NiRTTI: the class name and the base class's RTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 (NiObject: GetRTTI and the IsNode pair follow the NiRefObject slots)
 class NiObject : public NiRefObject

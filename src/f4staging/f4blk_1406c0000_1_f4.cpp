@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406c1780
 namespace f4m_1406c1780 {
@@ -97,19 +99,7 @@ public:
     T* m_pObject;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -296,19 +286,7 @@ class VTablePad<Base, 0> : public Base
 
 
 
-template <unsigned int UI_BITS, unsigned int UI_AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iBits;
-};
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    HandleT handle;
-};
 
 template <class T, class ManagerT>
 class BSPointerHandleManagerInterface

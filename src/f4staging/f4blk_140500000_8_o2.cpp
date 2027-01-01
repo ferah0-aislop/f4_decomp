@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140508090
 namespace f4m_140508090 {
@@ -21,14 +22,6 @@ namespace f4m_1405080a0 {
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() throw();
-
-    unsigned int uiRefCount;     // 0x08
-};
 
 inline void DeletePointer(TBO_InstanceData* apData) { delete apData; }
 

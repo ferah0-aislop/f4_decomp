@@ -1,18 +1,14 @@
 // src/f4staging/f4blk_140170000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRTTI.h"
 
 
 // @f4 0x140171b80
 namespace f4m_140171b80 {
 // <lambda_588fdbb5bb064797202acd47243c5d9e>::operator()
 // src: PC_PDB_2019 0x140171b80
-class NiRTTI
-{
-public:
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
+
 
 extern NiRTTI DAT_145c09018; // RTTI the light must derive from
 
@@ -62,7 +58,7 @@ BSVisit::BSVisitControl Lambda_140171b80::operator()(NiAVObject_140171b80* apObj
         NiLight* light = apObject->IsLight();
         if (light && !rpNode->GetLight(light))
         {
-            for (const NiRTTI* rtti = light->GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
+            for (const NiRTTI* rtti = light->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI)
             {
                 if (rtti == &DAT_145c09018)
                 {

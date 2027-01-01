@@ -300,14 +300,6 @@ public:
     uint8_t unknown008[0x10];
 };
 
-// src: PDB 1.10.155 (class IKeywordFormBase: the virtual slots)
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const = 0;
-    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apInstanceData) const = 0;
-};
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)
 class IPostAnimationChannelUpdateFunctor

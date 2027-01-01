@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoReadLock.h"
 
 class BGSSaveGameBuffer {
 public:
@@ -53,19 +54,6 @@ public:
     }
 };
 
-struct BSAutoReadLock {
-    BSReadWriteLock* pLock;
-
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) {
-        pLock->LockForRead();
-    }
-
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-};
 
 struct TESQuestStage {
     uint8_t cPad00[0x18];

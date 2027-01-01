@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14140a4f0
 namespace f4m_14140a4f0 {
@@ -50,15 +52,7 @@ public:
     BSString(const char* apString = DAT_142c4bb83) : BSStringT<char, -1, DynamicMemoryManagementPol>(apString) {}
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;   // name is a guess
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class TESForm
 {

@@ -3,10 +3,12 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiTransform.h"
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141c94140
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -35,14 +37,6 @@ public:
   NiFrustum m_kViewFrustum;
 };
 
-class NiUpdateData {
-public:
-  float time;
-  NiCamera *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
-  NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-};
 
 extern void FUN_141bac520(NiCamera *self, const NiFrustum &kFrustum);
 extern void FUN_141ba3be0(NiAVObject *self, NiUpdateData &arData);

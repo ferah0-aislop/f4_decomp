@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_140e50000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e5a7d0
 namespace f4m_140e5a7d0 {
@@ -80,15 +82,7 @@ public:
 
 // The handle classes have copy constructors of their own in the game (a handle travels through a temporary, never
 // in a register), which the shared layout-only headers cannot express.
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
 
-    unsigned int iBits;
-};
 
 template <class T, class Handle>
 class BSPointerHandle;

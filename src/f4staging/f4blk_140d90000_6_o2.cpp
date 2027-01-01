@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "TESFaction.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d96030
 namespace f4m_140d96030 {
@@ -248,10 +249,6 @@ extern SettingT<GameSettingCollection> iAttackOnSightNonViolent;
 extern SettingT<GameSettingCollection> iCrimeValueAttackValue;
 extern unsigned DAT_1438cce04;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  unsigned iBits;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:

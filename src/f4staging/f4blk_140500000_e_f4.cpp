@@ -1,32 +1,15 @@
 // src/f4staging/f4blk_140500000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x14050e6b0
 namespace f4m_14050e6b0 {
-struct BSReadWriteLock {
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
 
-// Holds a read lock for the scope.  src: modding community (BSAutoReadLock)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock() {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
 
-    BSReadWriteLock* lock;
-};
-
-// src: RTTI (BSExtraData)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-};
 
 // src: RTTI (MagicCaster)
 class MagicCaster {

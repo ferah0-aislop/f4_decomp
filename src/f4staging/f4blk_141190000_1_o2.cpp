@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141191160
 namespace f4m_141191160 {
@@ -53,10 +54,6 @@ public:
 class Actor : public TESObjectREFR {};
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-	unsigned int handle;
-};
 
 template <class T, class U> class BSPointerHandle {
 public:

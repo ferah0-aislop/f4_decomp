@@ -11,6 +11,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveLoadScrapBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d12410
 namespace f4m_140d12410 {
@@ -108,16 +110,7 @@ public:
     iterator end() { return iterator(!size ? 0 : data() + size); }
 };
 
-template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
 
 
 
@@ -196,15 +189,7 @@ namespace f4m_140d12630 {
 
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 template <class T, class M = HandleManager>
@@ -403,14 +388,7 @@ public:
     T& operator*() const { return *m_pObject; }
 };
 
-template <int N1, int N2>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 struct HandleEntry {
     void* pObject;
@@ -428,7 +406,7 @@ public:
     static bool GetSmartPointer(
         const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
         NiPointer<T>& arOutPtr) {
-        uint32_t uiRaw = arHandle.uiHandle;
+        uint32_t uiRaw = arHandle.iBits;
         if (!uiRaw) {
             arOutPtr = 0;
             return false;

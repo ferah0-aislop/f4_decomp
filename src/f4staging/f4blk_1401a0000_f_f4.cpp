@@ -6,6 +6,9 @@
 #include "TESForm.h"
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
+#include "BSAutoReadLock.h"
+#include "BGSInventoryItem.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401afbd0
 namespace f4m_1401afbd0 {
@@ -14,31 +17,8 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
-
-class BGSSaveFormBuffer;
 
 class SaveGameFunctor
 {
@@ -46,14 +26,6 @@ public:
     BGSSaveFormBuffer* pSaveGameBuffer;
 };
 
-class BGSInventoryItem
-{
-public:
-    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
-
-    void* pObject;
-    void* pStackData;
-};
 
 class BGSInventoryList
 {

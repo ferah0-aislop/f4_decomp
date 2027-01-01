@@ -16,6 +16,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14076c070
 namespace f4m_14076c070 {
@@ -505,7 +506,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class NiPoint3A {

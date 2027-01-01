@@ -33,6 +33,7 @@
 #include "LOADED_REF_DATA.h"
 #include "BGSEquipIndex.h"
 #include "NiNode.h"
+#include "TBO_InstanceData.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -293,7 +294,6 @@ class Projectile;
 enum RESET_3D_FLAGS;
 enum SIT_SLEEP_STATE;
 class SpellItem;
-class TBO_InstanceData;
 class TESActorBase;
 class TESBoundObject;
 class TESContainer;
@@ -592,12 +592,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the instance data of a weapon, reference counted)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (an object with its instance data)
 template <class T0>

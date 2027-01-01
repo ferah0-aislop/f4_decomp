@@ -7,6 +7,7 @@
 #include <limits.h>
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "TBO_InstanceData.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > ActorHandle;
@@ -26,10 +27,6 @@ public:
     BGSProjectileData Data;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm*, TBO_InstanceData*);

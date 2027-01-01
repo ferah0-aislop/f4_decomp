@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140160000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140162040
 namespace f4m_140162040 {
@@ -76,14 +78,6 @@ public:
     virtual NiNode *IsNode();
 };
 
-class NiUpdateData {
-public:
-    float fTime;
-    void *pCamera;
-    void *pCallback;
-    unsigned int uiFlags;
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCallback(0), uiFlags(0) {}
-};
 
 class NiAVObject : public NiObject {
 public:

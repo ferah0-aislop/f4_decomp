@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1409c5210
 namespace f4m_1409c5210 {
@@ -804,12 +805,6 @@ unsigned int FUN_1409c5a20(const PassengerInteraction*)
 namespace f4m_1409c5a30 {
 extern unsigned int DAT_1438cce04;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 class Actor;
 

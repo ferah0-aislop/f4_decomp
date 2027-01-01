@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -9,6 +10,10 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint4.h"
+#include "NiTransform.h"
 
 // @f4 0x140d9ed50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -23,7 +28,6 @@ namespace f4m_140d9ed50 {
 
 class BGSBodyPart;
 
-class NiNode;
 
 class NiTimeController;
 
@@ -49,79 +53,16 @@ struct NiPoint4Struct {
 
 // src: PC_PDB_2019 NiPoint4 (16 bytes; 16-byte alignment: src: reasoned, the game moves it with movaps)
 
-class __declspec(align(16)) NiPoint4 {
-
-public:
-
-    // src: PC_PDB_2019 NiPoint4::operator= (kept copy 0x140042b20); body from its disassembly
-
-    NiPoint4& operator=(const NiPoint4& kPt) {
-
-        Set(kPt.v.x, kPt.v.y, kPt.v.z, kPt.v.w);
-
-        return *this;
-
-    }
-
-
-
-    // src: reasoned (sets the four components; the kept copy of operator= reads all four before it writes)
-
-    void Set(float fX, float fY, float fZ, float fW) {
-
-        v.x = fX;
-
-        v.y = fY;
-
-        v.z = fZ;
-
-        v.w = fW;
-
-    }
-
-
-
-    union {
-
-        NiPoint4Struct v;   // 0x0
-
-        float m_pt[4];   // 0x0
-
-    };
-
-};
 
 
 
 // src: PC_PDB_2019 NiMatrix3
 
-class NiMatrix3 {
-
-public:
-
-    NiPoint4 m_pEntry[3];   // 0x0
-
-};
 
 
 
 // src: PC_PDB_2019 NiTransform
 
-class NiTransform {
-
-public:
-
-    NiTransform operator*(const NiTransform& kXform) const;   // src: PC_PDB_2019 (map 0x1401a0d00)
-
-
-
-    NiMatrix3 m_Rotate;   // 0x0
-
-    NiPoint3 m_Translate;   // 0x30
-
-    float m_fScale;   // 0x3c
-
-};
 
 
 
@@ -139,17 +80,6 @@ public:
 
 // src: PC_PDB_2019 NiAVObject (fields up to the last one used)
 
-class NiAVObject : public NiObjectNET {
-
-public:
-
-    NiNode* m_pkParent;   // 0x28
-
-    NiTransform m_kLocal;   // 0x30
-
-    NiTransform m_kWorld;   // 0x70
-
-};
 
 
 

@@ -182,11 +182,6 @@ CombatPath *CombatSharedPath::CreatePartnerPath(const Actor &arActor, Actor &arP
 // @f4 0x1409b4350
 namespace f4m_1409b4350 {
 class Actor;
-template <unsigned A, unsigned B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t id;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -713,12 +708,6 @@ public:
     long refCount;   // 0x08
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 class Actor;
 
@@ -892,21 +881,9 @@ void FUN_1409b4f20(CombatSuppressiveFireBehavior_1409b4f20* self) {
 namespace f4m_1409b4fc0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0)
@@ -983,17 +960,17 @@ public:
 bool CombatSuppressiveFireBehavior::CheckReady() const
 {
     // One member is needed when the suppressor also made the request, two otherwise.
-    uint32_t uiNeeded = (hSuppressor.m_handle.m_handle == hRequester.m_handle.m_handle) ? 1 : 2;
+    uint32_t uiNeeded = (hSuppressor.iBits == hRequester.iBits) ? 1 : 2;
     // Q14: the result is assigned in every branch; with it preset to true and only cleared when the wait is not
     // over, the 'true' return is placed after the 'false' return.
     bool bReady;
-    if (!hSuppressor.m_handle.m_handle || uiRefCount < uiNeeded) {
+    if (!hSuppressor.iBits || uiRefCount < uiNeeded) {
         // No suppressor yet, or not enough members: nothing to wait for.
         bReady = true;
     } else if (DAT_145ac7a08 - WaitTimer.fStartTime >= WaitTimer.fTargetTime) {
         // The wait is over. A suppressor that made the request itself must not be starting an attack.
         bReady = true;
-        if (hSuppressor.m_handle.m_handle == hRequester.m_handle.m_handle) {
+        if (hSuppressor.iBits == hRequester.iBits) {
             CombatHandlePtrProxy<Actor> suppressor(hSuppressor);
             // Q14: the looked-up pointer is copied out and its reference dropped by hand; with an owning holder
             // that drops it in its destructor, the saved registers for the actor and the result are exchanged.

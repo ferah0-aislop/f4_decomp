@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406efd40
 namespace f4m_1406efd40 {
@@ -153,14 +155,7 @@ public:
 };
 
 
-template <int A, int B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H kHandle;
-};
 
 class HandleManager;
 template <class T, class M>

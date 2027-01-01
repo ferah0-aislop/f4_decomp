@@ -3,17 +3,12 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 
 class TESObjectWEAP;
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long uiRefCount;  // +08
-};
 
 class BGSObjectInstance
 {
@@ -23,7 +18,7 @@ public:
     {
         TBO_InstanceData* data = spInstanceData;
         if (data) {
-            if (_InterlockedDecrement(&data->uiRefCount) == 0)
+            if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
                 delete data;
         }
     }
@@ -52,11 +47,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

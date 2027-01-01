@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e2fa20
 namespace f4m_140e2fa20 {
@@ -55,17 +57,7 @@ private:
     T* ptr;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-private:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

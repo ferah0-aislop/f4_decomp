@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140f03160
 namespace f4m_140f03160 {
@@ -294,13 +295,6 @@ namespace f4m_140f03790 {
 class Actor;
 class HandleManager;
 
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-    BSUntypedPointerHandle() : m_handle(0) {}
-    BSUntypedPointerHandle(unsigned int h) : m_handle(h) {}
-};
 
 typedef BSUntypedPointerHandle<21, 5> ActorHandle;
 
@@ -370,14 +364,6 @@ void ProcessLists::AddReferenceUnique(ActorPtrHandle ahActor, PROCESS_TYPE aWhic
 
 // @f4 0x140f03850
 namespace f4m_140f03850 {
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& r) : uiHandle(r.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& r) const { return uiHandle == r.uiHandle; }
-    uint32_t uiHandle;
-};
 
 class Actor;
 
@@ -409,7 +395,7 @@ struct HandleArray : BSTArrayHeapAllocator, BSTArrayBase
         {
             T* p = (T*)data + idx;
             if (p)
-                *(uint32_t*)p = item.uiHandle;
+                *(uint32_t*)p = item.iBits;
         }
     }
 };

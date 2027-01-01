@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiNode.h"
+#include "BSGeometry.h"
 
 // @f4 0x1402af400
 namespace f4m_1402af400 {
@@ -56,16 +57,12 @@ struct QueueGuard {
 };
 
 class TESObjectREFR;
-template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public Handle {
 public:
   BSPointerHandle(const BSPointerHandle &h) : Handle(h) {}
   bool operator==(const BSPointerHandle &other) const {
-    return this->value == other.value;
+    return this->iBits == other.iBits;
   }
 };
 typedef BSPointerHandle<TESObjectREFR> ActorHandle;
@@ -179,7 +176,7 @@ public:
   Entry *entries;
   static unsigned Hash(const typename Traits::Key &key) {
     unsigned hash;
-    FUN_141b107a0(hash, key.value, 0);
+    FUN_141b107a0(hash, key.iBits, 0);
     return hash;
   }
   Entry *GetNewEntry(Entry *);
@@ -282,7 +279,6 @@ public:
 class MemoryManager;
 extern char DAT_1438cc980[];
 extern unsigned DAT_1438cce00;
-class BSGeometry : public NiAVObject {};
 struct MarkGeometry {
   int operator()(BSGeometry *geometry) const {
     geometry->m_uFlags |= 0x100000;

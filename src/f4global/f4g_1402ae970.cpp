@@ -20,6 +20,8 @@
 #include <emmintrin.h>
 
 #include <DirectXMath.h>
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // src: PC_PDB_2019 0x1402ae970 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -35,7 +37,6 @@ class ActorValueInfo;
 class MagicItem;
 class EffectItem;
 class MagicCaster;
-class NiNode;
 class Actor;
 
 namespace BGSBodyPartDefs
@@ -50,81 +51,7 @@ namespace BGSBodyPartDefs
     };
 }
 
-// src: PDB 1.10.155 (class NiAVObject: the parent and the world transform at their offsets, GetObjectByName)
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0A0();
-    virtual void unknown0A8();
-    virtual void unknown0B0();
-    virtual void unknown0B8();
-    virtual void unknown0C0();
-    virtual void unknown0C8();
-    virtual void unknown0D0();
-    virtual void unknown0D8();
-    virtual void unknown0E0();
-    virtual void unknown0E8();
-    virtual void unknown0F0();
-    virtual void unknown0F8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 
-    uint8_t gap010[0x18];
-    NiNode* m_pkParent;  // 28
-    NiTransform m_kLocal;  // 30
-    NiTransform m_kWorld;  // 70
-};
-
-class NiNode : public NiAVObject
-{
-public:
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1A0();
-    virtual void unknown1A8();
-    virtual void unknown1B0();
-    virtual void unknown1B8();
-    virtual void unknown1C0();
-    virtual void unknown1C8();
-    virtual void unknown1D0();
-    virtual void unknown1D8();
-    virtual void unknown1E0();
-    virtual void DetachChild(NiAVObject* apChild);
-};
 
 // src: PDB 1.10.155 (class NiObjectGarbage, Add)
 class NiObjectGarbage

@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140ca6590
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -26,13 +27,6 @@ class TESForm;
 
 class ActorEquipManager;
 
-// Instance data of an object instance, reference counted.
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    unsigned int refCount;
-};
 
 // Counted reference to instance data: releases it when the count drops to zero.
 struct InstanceDataPtr
@@ -42,7 +36,7 @@ struct InstanceDataPtr
     ~InstanceDataPtr() throw()
     {
         TBO_InstanceData* instance = object;
-        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->refCount)) == 0)
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 };

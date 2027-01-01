@@ -12,6 +12,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401ab1c0
 namespace f4m_1401ab1c0 {
@@ -362,28 +364,7 @@ unsigned int BGSInventoryList::GetCount(const TESBoundObject* apObject) const
 namespace f4m_1401abbb0 {
 class TESObjectREFR;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class ExtraDataList
 {

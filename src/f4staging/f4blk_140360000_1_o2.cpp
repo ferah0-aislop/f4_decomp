@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSGeometry.h"
 
 // @f4 0x140361000
 namespace f4m_140361000 {
@@ -977,8 +978,6 @@ namespace f4m_140361ff0 {
 // BSVisit::TraverseScenegraphGeometries<<lambda_1fdfd57842a6e6bc8ee9d2d490e05701> >
 // src: PC_PDB_2019 0x140361ff0
 class NiNode;
-class BSGeometry;
-class BSTriShape;
 
 class NiAVObject
 {
@@ -991,7 +990,6 @@ public:
     virtual BSTriShape* IsTriShape();  // slot 10
 };
 
-class BSGeometry : public NiAVObject {};
 
 template <class T> class NiTObjectArray
 {

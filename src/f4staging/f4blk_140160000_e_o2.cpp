@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14016e0a0
 namespace f4m_14016e0a0 {
@@ -516,10 +518,6 @@ inline MemoryManager& GetMemoryManager() {
 extern char DAT_140170490[];   // inner table functor: void(const BSFixedString&, const BSTSmartPointer<AnimSoundEntry>&)
 void FUN_14016e550(void* apTable, void* apFunctor, bool abFreeMemory);   // inner BSTScatterTableBase<BSFixedString, AnimSoundEntry...>::KillTable
 
-template <uint32_t A, uint32_t B> class BSUntypedPointerHandle { public: uint32_t iHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {
-};
 class TESObjectREFR;
 
 struct BSTSmartPointerIntrusiveRefCount {

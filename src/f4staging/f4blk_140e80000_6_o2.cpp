@@ -5,25 +5,15 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "TESBoundObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140e86090
 namespace f4m_140e86090 {
 // src: PC_PDB_2019 0x140e86090
 
-class BGSLoadGameBuffer {
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiCount);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    static TESForm* GetFormByNumericID(uint32_t auiFormID);
-};
 
 
 struct ObjectEquipParams {

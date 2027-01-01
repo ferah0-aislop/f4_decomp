@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_1406f0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406f5e30
 namespace f4m_1406f5e30 {
@@ -30,28 +33,7 @@ namespace BGSSandbox
     };
 }
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
 
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
-    BSPointerHandle& operator=(const BSPointerHandle& aRhs)
-    {
-        this->iBits = aRhs.iBits;
-        return *this;
-    }
-};
 
 namespace BSCRC32
 {

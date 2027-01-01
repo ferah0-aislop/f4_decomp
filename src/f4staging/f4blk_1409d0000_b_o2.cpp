@@ -9,6 +9,8 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "TESDescription.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -1117,30 +1119,9 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSet
 // @f4 0x1409dbbd0
 namespace f4m_1409dbbd0 {
 class BSExtraData;
-class TBO_InstanceData;
 class BGSMod;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-    BSReadWriteLock* pLock;
-};
 
 class BaseExtraList
 {

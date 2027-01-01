@@ -352,9 +352,6 @@ class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
 };
-struct IKeywordFormBase {
-  virtual ~IKeywordFormBase();
-};
 class ActorValueOwner {
 public:
   virtual void OwnerMethod0();

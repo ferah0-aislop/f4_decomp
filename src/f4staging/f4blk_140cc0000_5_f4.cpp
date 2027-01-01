@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cc57a0
 namespace f4m_140cc57a0 {
@@ -124,19 +126,7 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
-};
 
 class HandleManager;
 
@@ -157,7 +147,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -219,7 +209,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };
@@ -559,18 +549,13 @@ public:
     T* m_pObject;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 class HandleManager;
@@ -592,7 +577,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;
@@ -649,7 +634,7 @@ struct BSTScatterTableEntry {
 };
 
 inline unsigned int HashKey(unsigned int key) { return key; }
-inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.handle; }
+inline unsigned int HashKey(const BSPointerHandle<TESObjectREFR>& key) { return key.iBits; }
 
 template <class K>
 struct BSTScatterTableDefaultHashPolicy {

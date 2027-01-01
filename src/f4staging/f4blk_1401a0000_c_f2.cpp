@@ -2,28 +2,15 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401ac960
 namespace f4m_1401ac960 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) {
-        FUN_141b10930(lock);
-    }
-    ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-};
 
 extern const float DAT_142c4b1f0;
 

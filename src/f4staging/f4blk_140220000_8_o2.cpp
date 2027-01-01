@@ -30,11 +30,6 @@ class BGSEncounterZone;
 struct UniqueNPCData;
 struct OverrideData;
 
-template<int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 class TESObjectREFR : public TESForm {
@@ -56,10 +51,6 @@ struct SpecialRefData {
 
 template<class T, class U> struct BSTTuple;
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:
     BGSLocation* pParentLoc;

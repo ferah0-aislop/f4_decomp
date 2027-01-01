@@ -8,6 +8,10 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14051d020
 namespace f4m_14051d020 {
@@ -152,21 +156,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 class HandleManager;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    bool operator==(const BSUntypedPointerHandle& other) const { return bits == other.bits; }
 
-private:
-    uint32_t bits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-public:
-    bool operator==(const BSPointerHandle& other) const { return handle == other.handle; }
-
-private:
-    Handle handle;
-};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -489,30 +479,7 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (ActorKnowledge)
 class ActorKnowledge
@@ -742,23 +709,8 @@ uint8_t FUN_14051ddb0()
 // @f4 0x14051de20
 namespace f4m_14051de20 {
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
-
-    Handle kHandle;
-};
 
 
 

@@ -15,6 +15,8 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -295,19 +297,7 @@ class BGSNote : public TESBoundObject
 {
 };
 
-// src: PDB 1.10.155 (members, the copy constructor)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-// src: PDB 1.10.155 (base)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class TESObjectREFR;
 

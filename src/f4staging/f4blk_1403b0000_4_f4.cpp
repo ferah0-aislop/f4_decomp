@@ -7,40 +7,15 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESFullName.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1403b42e0
 namespace f4m_1403b42e0 {
 extern __declspec(thread) bool DAT_146a8d539; // thread flag at TLS offset 0x1539: the world is already locked
 
-class NiAVObject;
 
-class NiNode : public NiRefObject
-{
-public:
-    virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
-    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09();
-    virtual void vf0a(); virtual void vf0b(); virtual void vf0c(); virtual void vf0d();
-    virtual void vf0e(); virtual void vf0f(); virtual void vf10(); virtual void vf11();
-    virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15();
-    virtual void vf16(); virtual void vf17(); virtual void vf18(); virtual void vf19();
-    virtual void vf1a(); virtual void vf1b(); virtual void vf1c(); virtual void vf1d();
-    virtual void vf1e(); virtual void vf1f(); virtual void vf20(); virtual void vf21();
-    virtual void vf22(); virtual void vf23(); virtual void vf24(); virtual void vf25();
-    virtual void vf26(); virtual void vf27(); virtual void vf28(); virtual void vf29();
-    virtual void vf2a(); virtual void vf2b(); virtual void vf2c(); virtual void vf2d();
-    virtual void vf2e(); virtual void vf2f(); virtual void vf30(); virtual void vf31();
-    virtual void vf32(); virtual void vf33(); virtual void vf34(); virtual void vf35();
-    virtual void vf36(); virtual void vf37(); virtual void vf38(); virtual void vf39();
-    virtual void vf3a(); virtual void vf3b(); virtual void vf3c();
-    virtual void DetachChild(NiAVObject* apChild); // slot 61 (+0x1e8)
-};
 
-class NiAVObject : public NiRefObject
-{
-public:
-    uint8_t aObjectPad[0x18];   // +0x10..0x27
-    NiNode* pParent;            // +0x28
-};
 
 template <class T>
 class NiPointer
@@ -335,8 +310,8 @@ void TESObjectCELL::DetachCombinedObjectArt()
         NiPointer<NiAVObject> spObj(*iter);
         if (spObj.m_pObject)
         {
-            if (spObj.m_pObject->pParent)
-                spObj.m_pObject->pParent->DetachChild(spObj.m_pObject);
+            if (spObj.m_pObject->m_pkParent)
+                spObj.m_pObject->m_pkParent->DetachChild(spObj.m_pObject);
             else if (pPortalGraph)
                 pPortalGraph->DetachAlwaysRenderChild(spObj.m_pObject);
 

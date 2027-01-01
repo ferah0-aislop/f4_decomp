@@ -32,6 +32,7 @@
 #include "TESDescription.h"
 #include "TESTexture.h"
 #include "BGSInventoryItem.h"
+#include "TBO_InstanceData.h"
 
 class TESRace;
 
@@ -39,7 +40,6 @@ class BGSAction;
 class BGSEquipSlot;
 class BGSPackageDataList;
 class ExtraDataList;
-class TBO_InstanceData;
 // src: PC_PDB_2019 TESBoundObject and its embedded components
 class NiNPShortPoint3 {
 public:
@@ -71,10 +71,6 @@ public:
   ~BSTSmartPointer() { Release(); }
   void Release() { RefManager<T>::Release(pPtr); }
   T *pPtr;
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
 };
 
 class BGSObjectInstance {

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include <new>
+#include "MagicItem.h"
 
 // @f4 0x140e16060
 namespace f4m_140e16060 {
@@ -747,15 +748,10 @@ bool MatchesRequestedSelectionMode(void *object, uint32_t mode) {
 // @f4 0x140e16900
 namespace f4m_140e16900 {
 // src: RTTI
-class Actor;
-// src: RTTI
-class MagicItemTraversalFunctor;
 
-// src: PC_PDB_2019 0x1400793b0
-class MagicItem {
-public:
-    void Traverse(MagicItemTraversalFunctor& functor) const;  // src: PC_PDB_2019 0x1400793b0
-};
+// src: RTTI
+
+
 
 // Virtual table of the stop/start equip ability functor.
 extern void* DAT_142d418a8;

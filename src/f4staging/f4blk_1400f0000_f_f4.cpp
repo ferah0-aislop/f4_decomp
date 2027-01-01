@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_1400f0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NiUpdateData.h"
+#include "NiAVObject.h"
 
 // @f4 0x1400ff970
 namespace f4m_1400ff970 {
@@ -47,27 +50,7 @@ public:
 
 template <class T, class Allocator, class U> bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const U& arValue);
 
-// src: PC_PDB_2019 (NiUpdateData)
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
 
-    float fTime;
-    void* pCamera;
-    void* pVisibleSet;
-    unsigned int uiFlags;
-};
-
-// src: PC_PDB_2019 (NiAVObject)
-class NiAVObject
-{
-public:
-    // NiAVObject::Update.
-    void FUN_141ba3be0(NiUpdateData& arData);
-
-    char pad00[0xa0];
-    NiPoint3 kWorldTranslate;
-};
 
 // src: PC_PDB_2019 (GridCellArray)
 class GridCellArray
@@ -224,7 +207,7 @@ void TES::ReloadGridCells(bool abFullreload)
             pGridCellA->DetachAll();
             pWorldSpace->GetTerrainManager(false)->UnloadAll(true, false);
             BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_FORCE;
-            pWorldSpace->GetTerrainManager(false)->Update(DAT_145aa4358->pCameraRoot->kWorldTranslate, eType, false);
+            pWorldSpace->GetTerrainManager(false)->Update(DAT_145aa4358->pCameraRoot->m_kWorld.m_Translate, eType, false);
             pGridCellA->SetCenter(iCurrentGridX, iCurrentGridY);
             TESWorldSpace* pOldWorldSpace = pWorldSpace;
             for (unsigned int i = 0; i < DAT_1436d4880.uValue.u; ++i)
@@ -268,7 +251,7 @@ void TES::ReloadGridCells(bool abFullreload)
             GridArrayLoad();
         }
         NiUpdateData UpdateData;
-        pLODLandRoot->FUN_141ba3be0(UpdateData);
+        pLODLandRoot->Update(UpdateData);
         if (bAllowUnusedPurge)
             BSTextureDB::PurgeUnusedTextures(false);
         DAT_1458cf080->CloseAllTES(false);
@@ -285,13 +268,6 @@ public:
     char loadState[0x360];
     unsigned flags;
     bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
-};
-class NiUpdateData {
-public:
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
 };
 class NiAVObject {};
 class NiNode : public NiAVObject {

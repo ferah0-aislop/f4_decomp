@@ -5,6 +5,9 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiNode.h"
 
 // @f4 0x14281b3c0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -13,7 +16,6 @@ namespace f4m_14281b3c0 {
 #define NIPOINT4_SPECIAL_MEMBERS
 
 class NiCamera;
-class NiCullingProcess;
 class NiProperty;
 class NiTexture;
 class BSShaderAccumulator;
@@ -36,12 +38,6 @@ namespace CullingJob
     struct SubGroup;
 }
 
-class __declspec(align(16)) NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiColor
 {
@@ -51,22 +47,7 @@ public:
     float b;
 };
 
-class NiAVObject : public NiRefObject
-{
-public:
-    unsigned char pad10[0x60];
-    NiTransform m_kWorld;       // 0x70
-    NiBound m_kWorldBound;      // 0xb0
-    unsigned char padC0[0x48];
-    unsigned __int64 m_uFlags;  // 0x108
-    unsigned char pad110[0x10];
-};
 
-class NiNode : public NiAVObject
-{
-public:
-    unsigned char pad120[0x20];
-};
 
 class NiLight : public NiAVObject
 {

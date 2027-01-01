@@ -1,4 +1,5 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -7,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -60,13 +62,6 @@ public:
   void AddItem(TESBoundObject *, unsigned, ExtraDataList *,
                unsigned short) throw();
 };
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle() throw() : value(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &other) throw()
-      : value(other.value) {}
-};
 template <class T, class H> class BSPointerHandle : public H {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     DropHandle;
@@ -82,9 +77,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -178,7 +173,7 @@ inline void DroppedItems::RemoveFront() throw() {
     FUN_1400b4c40(removed, 0, 0);
     MemoryManager::Instance().Deallocate(removed, false);
   } else {
-    this->m_item.value = 0;
+    this->m_item.iBits = 0;
   }
 }
 // src: PC_PDB_2019 0x14040e690

@@ -5,26 +5,14 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d60040
 namespace f4m_140d60040 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	unsigned int iHandle;
-};
 
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-	BSPointerHandle() {}
-
-	HANDLE Handle;
-};
 
 class TESObjectREFR
 {

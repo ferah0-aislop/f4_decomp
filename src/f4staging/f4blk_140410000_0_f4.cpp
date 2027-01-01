@@ -3,17 +3,12 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x140410740
 namespace f4m_140410740 {
 // Walks a 3D tree and attaches (or detaches) the sound handle extra data of every addon node in it.
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiNode;
 class NiExtraData;

@@ -13,6 +13,9 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "NiTObjectArray.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -609,37 +612,12 @@ int FUN_140692570(Object_140692570* object, void* visitor)
 
 // @f4 0x140692630
 namespace f4m_140692630 {
-class NiNode;
-class BSGeometry;
-class BSTriShape;
 
-class NiAVObject {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual NiNode* IsNode();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual BSGeometry* IsGeometry();
-    virtual void Unk09();
-    virtual BSTriShape* IsTriShape();
 
-    uint8_t pad08[0x118];
-};
-
-class BSGeometry : public NiAVObject {
-};
 
 // The child list of a node: a NiTObjectArray of NiAVObject pointers.
 
 
-class NiNode : public NiAVObject {
-public:
-    NiTObjectArray<NiAVObject*> m_kChildren;
-};
 
 class BSFaceGenManager {
 public:

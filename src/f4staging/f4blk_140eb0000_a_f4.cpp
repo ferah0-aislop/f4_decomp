@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140eb0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -9,6 +10,8 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140ebaa70
 namespace f4m_140ebaa70 {
@@ -27,24 +30,7 @@ public:
 // The engine's intrusive smart pointer.
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return iBits == arOther.iBits; }
 
-    unsigned int iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 

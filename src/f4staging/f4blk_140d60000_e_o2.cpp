@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d6e0c0
 namespace f4m_140d6e0c0 {
@@ -117,13 +118,6 @@ public:
     void SetWeaponIdleSound(BGSEquipIndex equipIndex, const BSSoundHandle& handle);
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t refCount;
-};
 
 class TESObjectWEAP
 {

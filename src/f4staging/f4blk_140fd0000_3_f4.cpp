@@ -27,10 +27,6 @@ public:
     unsigned uiSystemBodyIdx;
 };
 struct BodyCinfo { char bodyData[0x14]; CFilter collisionFilter; };
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
 extern const ObjectHandle DAT_1438cce04;
 struct Explosion;

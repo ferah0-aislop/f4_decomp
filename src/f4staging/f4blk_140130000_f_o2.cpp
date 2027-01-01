@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "TESForm.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14013f040
 namespace f4m_14013f040 {
@@ -409,15 +410,8 @@ void* FUN_14013f630(TESForm* form, TESForm* target)
 
 // @f4 0x14013f670
 namespace f4m_14013f670 {
-class TESForm;
-class TBO_InstanceData;
 class BGSEquipSlot;
 
-struct BGSObjectInstance
-{
-    TESForm* pObject;               // 0x00
-    TBO_InstanceData* spInstanceData;   // 0x08
-};
 
 class BGSEquipType
 {

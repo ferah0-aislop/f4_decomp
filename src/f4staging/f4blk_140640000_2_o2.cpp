@@ -807,12 +807,6 @@ public:
 };
 
 
-template <unsigned int Index, unsigned int Age>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int m_handleEntryIndex;
-};
 
 
 class HandleManager;

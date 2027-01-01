@@ -291,10 +291,6 @@ void FUN_1405f3330(Container_1405f3330* container, uint32_t index, uint32_t coun
 // @f4 0x1405f3370
 namespace f4m_1405f3370 {
 class TESObjectREFR;
-template <unsigned int FreeListBits, unsigned int AgeShift>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
 
 
 extern void FUN_141b10d00(BSTArrayBase* array) throw();

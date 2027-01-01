@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410d3250
 namespace f4m_1410d3250 {
@@ -119,11 +120,6 @@ void* FUN_1410d33d0(void* result, const char* name, const NodeData* data, Owner*
 namespace f4m_1410d3520 {
 class TESForm;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -133,7 +129,7 @@ public:
     BGSObjectInstance(const BGSObjectInstance& arOther);
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) {
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0) {
             delete pData;
         }
     }
@@ -332,13 +328,6 @@ public:
     float z;
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle  (bsmain/bspointerhandle.h)
-template <unsigned int AGE_SHIFT, unsigned int AGE_WIDTH>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class TESObjectREFR;
@@ -773,15 +762,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aHandle) : iBits(aHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 
@@ -936,11 +916,6 @@ template CombatUtilities::CheckDistanceProxy CombatUtilities::CheckDistance<BSPo
 
 // @f4 0x1410d3e90
 namespace f4m_1410d3e90 {
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class TESForm;
 class BGSObjectInstance {
     TESForm* pObject;
@@ -948,7 +923,7 @@ class BGSObjectInstance {
 public:
     ~BGSObjectInstance() {
         TBO_InstanceData* instance = spInstanceData;
-        if (instance && _InterlockedDecrement(&instance->refCount) == 0)
+        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
             delete instance;
     }
 };

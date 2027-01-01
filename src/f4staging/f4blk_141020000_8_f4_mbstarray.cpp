@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141028eb0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,19 +49,7 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& rhs) { uiHandle = rhs.uiHandle; return *this; }
 
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 extern unsigned int DAT_1438cce04;   // the value of an invalid handle
 
@@ -74,7 +64,7 @@ public:
     {
         if (apObject && !(apObject->uiRefCount & 0x3ff)) {
             BSPointerHandle<T> hNone;
-            hNone.uiHandle = DAT_1438cce04;
+            hNone.iBits = DAT_1438cce04;
             return hNone;
         }
         return CreateHandle(apObject);
@@ -164,7 +154,7 @@ void CombatGroup::BuildTargetLastSeenLocationArray(BSTArray<NiPoint3, BSTArrayHe
     hignoreActor = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apIgnoreActor);
     for (unsigned int i = 0; i < TargetArray.size; ++i) {
         const CombatTarget& kTarget = TargetArray[i];
-        if (DAT_145ac7a08 - kTarget.fLastSeenTimeStamp >= afMaxTime || kTarget.hTarget.uiHandle == hignoreActor.uiHandle)
+        if (DAT_145ac7a08 - kTarget.fLastSeenTimeStamp >= afMaxTime || kTarget.hTarget.iBits == hignoreActor.iBits)
             continue;
         arLastSeenLocationArray.Add(kTarget.LastSeenLocation);
     }

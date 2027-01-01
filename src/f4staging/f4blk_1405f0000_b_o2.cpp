@@ -112,27 +112,13 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : kHandle(arHandle.kHandle) {}
 
-    Handle kHandle;
-};
 
 template <class T, class Handle>
 inline bool operator==(const BSPointerHandle<T, Handle>& arLhs, const BSPointerHandle<T, Handle>& arRhs)
 {
-    return arLhs.kHandle.uiBits == arRhs.kHandle.uiBits;
+    return arLhs.iBits == arRhs.iBits;
 }
 
 // src: PC_PDB_2019 (TESObjectREFR)

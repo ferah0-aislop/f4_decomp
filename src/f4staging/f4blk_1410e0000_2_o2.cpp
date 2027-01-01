@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410e2810
 namespace f4m_1410e2810 {
@@ -33,8 +35,6 @@ void FUN_1410e2810(uint64_t *arg1,uint64_t arg2)
 // @f4 0x1410e2890
 namespace f4m_1410e2890 {
 class AITimer;
-class BGSLoadFormBuffer;
-class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatBehaviorAvoidThreatBase;
 class CombatObjectSaveLoadManager;
@@ -95,13 +95,7 @@ public:
     static CombatObject* Load(BGSLoadGameBuffer*);
 };
 
-class BGSLoadGameBuffer
-{
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019 0x1410e2890 (function name)
 // src: PDB 1.10.155 (parameter names, class names, member names, member types, base classes)

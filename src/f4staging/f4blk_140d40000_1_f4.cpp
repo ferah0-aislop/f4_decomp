@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d41170
 namespace f4m_140d41170 {
@@ -307,15 +309,7 @@ void FUN_140d41330(Source_140d41330* source, Holder_140d41330* holder)
 
 // @f4 0x140d41c00
 namespace f4m_140d41c00 {
-template <unsigned Bits, unsigned Age>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
 
-template <class T, class U = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public U {
-};
 
 
 class TESNPC {

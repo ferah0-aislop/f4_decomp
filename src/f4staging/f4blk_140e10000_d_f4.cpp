@@ -3,16 +3,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e1d780
 namespace f4m_140e1d780 {
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;  // 08
-};
 
 struct InstanceDataPointer
 {
@@ -21,7 +16,7 @@ struct InstanceDataPointer
     ~InstanceDataPointer()
     {
         TBO_InstanceData* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
+        if (current && _InterlockedDecrement(reinterpret_cast<long*>(&current->uiRefCount)) == 0)
             delete current;
     }
 };

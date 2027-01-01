@@ -5,6 +5,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include "NiAVObject.h"
+#include "NiTransform.h"
 
 // @f4 0x141c5cbb0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,22 +18,7 @@ namespace f4m_141c5cbb0 {
 class NiPSysData;
 class NiColorA;
 
-// A rotation (three rows padded to four floats), a translation and a uniform scale.
-class NiTransform
-{
-public:
-    float rotate[3][4];   // 0x00
-    NiPoint3 translate;   // 0x30
-    float scale;          // 0x3c
-};
 
-// The part of NiAVObject this function reads: the world transform.
-class NiAVObject
-{
-public:
-    char unknown_0000[0x70];
-    NiTransform world;   // 0x70
-};
 
 // Stand-in for the particle modifier base class: its size and the function overridden below.
 class NiPSysModifier
@@ -67,11 +54,11 @@ bool BSPSysInheritVelocityModifier::Update(float afTime, NiPSysData*, NiPoint3*,
     {
         if (fPreviousUpdateTime != FLT_MAX)
         {
-            NiPoint3 kMoved = pEmitter->world.translate - PreviousPosition;
+            NiPoint3 kMoved = pEmitter->m_kWorld.m_Translate - PreviousPosition;
             float fInverseElapsed = 1.0f / (afTime - fPreviousUpdateTime);
             CurrentVelocity = kMoved * fInverseElapsed;
         }
-        PreviousPosition = pEmitter->world.translate;
+        PreviousPosition = pEmitter->m_kWorld.m_Translate;
         fPreviousUpdateTime = afTime;
     }
     return true;

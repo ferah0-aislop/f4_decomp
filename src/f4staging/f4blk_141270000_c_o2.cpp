@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141270000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiAVObject.h"
@@ -11,6 +12,7 @@
 #include <new>
 #include <intrin.h>
 #include "NiNode.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14127c250
 namespace f4m_14127c250 {
@@ -19,13 +21,6 @@ class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
 class Sky;
 
-struct NiUpdateData {
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData(float t, unsigned f)
-      : fTime(t), pCamera(0), uiFlags(f), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-};
 
 
 struct TESWeather {

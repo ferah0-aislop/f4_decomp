@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141cfa180
 namespace f4m_141cfa180 {
@@ -14,14 +15,6 @@ class NiParticles;
 
 
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiNode {
 public:

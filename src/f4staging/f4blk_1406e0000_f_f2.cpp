@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406e0000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -51,13 +52,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) throw()
-      : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 
 template <class Handle> class BSPointerHandleManager {
@@ -398,17 +392,7 @@ struct NiPoint3 {
   }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 
-template <class T, class Handle> class BSPointerHandle : public Handle {
-public:
-  BSPointerHandle() {}
-  BSPointerHandle(const BSPointerHandle &o) { handle = o.handle; }
-  bool operator==(const BSPointerHandle &o) const { return handle == o.handle; }
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -452,7 +436,7 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
                   NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {
@@ -463,7 +447,7 @@ public:
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
-        aHandle.handle = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }
@@ -473,7 +457,7 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
       NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {

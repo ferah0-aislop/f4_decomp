@@ -5,6 +5,11 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BGSKeyword.h"
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
+#include "BSExtraData.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1400c80a0
 namespace f4m_1400c80a0 {
@@ -80,25 +85,10 @@ void FUN_1400c8120(Obj* self, unsigned __int64 a) { FUN_1400cd480(a, self->m_arr
 
 // @f4 0x1400c8140
 namespace f4m_1400c8140 {
-class TESForm;
-class BGSKeyword;
-
-class BGSSaveGameBuffer
-{
-public:
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
-    void SaveVariableSizedValue(unsigned int auiValue);
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();
-    char pad08[0x10];
-};
+
+
 
 class ExtraIgnoredAttractKeywords : public BSExtraData
 {
@@ -143,17 +133,7 @@ public:
     T& operator[](unsigned int auiIndex) { T* pData = (T*)this->data; return pData[auiIndex]; }
 };
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer, reduced)
-class BGSLoadGameBuffer
-{
-public:
-    unsigned int LoadVariableSizedValue();
-    bool LoadFormID(unsigned int& auiFormID);
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 // src: PC_PDB_2019 (BSExtraData, reduced)
 class BSExtraData

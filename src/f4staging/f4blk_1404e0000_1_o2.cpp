@@ -7,6 +7,9 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "TESFile.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x1404e10a0
 namespace f4m_1404e10a0 {
@@ -54,8 +57,6 @@ bool FUN_1404e10a0(Object* object, uint32_t value)
 
 // @f4 0x1404e1320
 namespace f4m_1404e1320 {
-class TESForm;
-class TESObjectREFR;
 class Script;
 
 // src: symbol map (MemoryManager::UpdateInitState)
@@ -70,34 +71,8 @@ __forceinline MemoryManager& GetMemoryManager()
     return DAT_1438cc980;
 }
 
-// src: PC_PDB_2019 (BGSLoadGameBuffer)
-class BGSLoadGameBuffer
-{
-public:
-    // src: symbol map (BGSLoadGameBuffer::LoadDataEndian)
-    void FUN_140d06e20(void* data, uint32_t size, uint32_t elementSize);
-    // src: symbol map (BGSLoadGameBuffer::LoadVariableSizedValue)
-    uint32_t FUN_140d06dc0();
-    // src: symbol map (BGSLoadGameBuffer::LoadFormID)
-    bool FUN_140d06bc0(uint32_t& formID);
 
-    uint8_t pad00[0x28];
-};
 
-// src: PC_PDB_2019 (BGSLoadFormData)
-class BGSLoadFormData
-{
-public:
-    // src: symbol map (BGSLoadFormData::GetReference)
-    TESObjectREFR* FUN_140d06470();
-
-    uint8_t pad00[0x28];
-};
-
-// src: PC_PDB_2019 (BGSLoadFormBuffer)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 // src: PC_PDB_2019 (SCRIPT_LOCAL)
 struct SCRIPT_LOCAL
@@ -193,31 +168,31 @@ public:
 // src: PC_PDB_2019 0x1404e1320
 void ScriptLocals::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    const uint32_t count = apLoadGameBuffer->FUN_140d06dc0();
+    const uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
     for (uint32_t i = 0; i < count; ++i) {
         float value = 0.0f;
         uint32_t id = 0;
-        apLoadGameBuffer->FUN_140d06e20(&id, 4, 4);
+        apLoadGameBuffer->LoadDataEndian(&id, 4, 4);
         if (id & 0x80000000) {
             id &= ~0x80000000;
             uint32_t formID = 0;
-            apLoadGameBuffer->FUN_140d06bc0(formID);
+            apLoadGameBuffer->LoadFormID(formID);
             value = *(float*)&formID;
         } else {
-            apLoadGameBuffer->FUN_140d06e20(&value, 4, 4);
+            apLoadGameBuffer->LoadDataEndian(&value, 4, 4);
         }
         SetVariable(id, value);
     }
     bool hasEffectData = false;
-    apLoadGameBuffer->FUN_140d06e20(&hasEffectData, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&hasEffectData, 1, 1);
     if (hasEffectData) {
         m_pScriptEffectData = (SCRIPT_EFFECT_DATA*)GetMemoryManager().Allocate(sizeof(SCRIPT_EFFECT_DATA), 0, false);
-        apLoadGameBuffer->FUN_140d06e20(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1);
+        apLoadGameBuffer->LoadDataEndian(m_pScriptEffectData, sizeof(SCRIPT_EFFECT_DATA), 1);
     }
     bool actionFlag = false;
-    apLoadGameBuffer->FUN_140d06e20(&actionFlag, 1, 1);
+    apLoadGameBuffer->LoadDataEndian(&actionFlag, 1, 1);
     if (!m_pActionList) {
-        TESObjectREFR* ref = apLoadGameBuffer->FUN_140d06470();
+        TESObjectREFR* ref = apLoadGameBuffer->GetReference();
         ScriptRunManager::FUN_140557580()->FUN_140557820(m_pMasterScript, ref, this);
     } else {
         for (BSSimpleList<ACTION_OBJECT*>* node = m_pActionList; node; ) {

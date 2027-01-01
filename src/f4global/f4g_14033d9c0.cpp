@@ -4,6 +4,8 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
 
 class BGSSoundDescriptorForm;
 class BGSTerrainManager;
@@ -34,16 +36,7 @@ public:
     static void DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData);
 };
 
-struct NiTransform {
-    float m_Rotate[12];
-    NiPoint3 m_Translate;   // 0x30
-    float m_fScale;
-};
 
-struct NiAVObject {
-    unsigned char pad_0000[0x70];
-    NiTransform m_kWorld;   // 0x70
-};
 
 
 class BSSceneGraph {

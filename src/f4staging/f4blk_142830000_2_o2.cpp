@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "BSGeometry.h"
 
 // @f4 0x142832030
 namespace f4m_142832030 {
@@ -174,31 +175,7 @@ class BSLight;
 class BSShaderProperty;
 
 
-class NiAVObject : public NiObjectNET {
-public:
-    void* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiBound m_kWorldBound;
-    NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
-    unsigned __int64 m_uFlags;
-    unsigned __int64 uiUserData;
-    float fFadeAmount;
-    unsigned char eMultType;
-    unsigned char cMeshLODFadingLevel;
-    unsigned char ucCurrentMeshLODLevel;
-    unsigned char ucPreviousMeshLODLevel;
-};
 
-class BSGeometry : public NiAVObject {
-public:
-    NiBound kModelBound;
-    void* spProperties[2];
-    void* spSkinInstance;
-    void* pRendererData;
-    unsigned __int64 uiVertexDesc;
-};
 
 class BSRenderPass {
 public:

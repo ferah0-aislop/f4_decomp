@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140201010
 namespace f4m_140201010 {
@@ -284,14 +286,6 @@ public:
         }
     }
 };
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
-template<class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Storage {
-public:
-    BSPointerHandle() {}
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     void Enable(bool aResetInventory) throw();
@@ -328,7 +322,7 @@ struct HandleEntry {
 extern HandleEntry DAT_1438cd030[];
 template<class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut) throw() {
-    const unsigned iBits = aHandle.value;
+    const unsigned iBits = aHandle.iBits;
     if (iBits) {
         const unsigned iIndex = iBits & 0x1fffff;
         const unsigned iAge = iBits & 0x3e00000;
@@ -336,7 +330,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         spSmartPointerOut = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
             (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) != iIndex) {
-            aHandle.value = 0;
+            aHandle.iBits = 0;
             spSmartPointerOut = 0;
         }
     } else {
@@ -391,7 +385,7 @@ void EnableSparks(bool abEnable, const Workshop::ContextData& arContext);
 // src: PC_PDB_2019 0x1402013c0
 void PowerUtils::EnableSparks(bool abEnable, const Workshop::ContextData& arContext)
 {
-    if (DAT_1458df968.value == DAT_1438cce04.value && DAT_1458df990) {
+    if (DAT_1458df968.iBits == DAT_1438cce04.iBits && DAT_1458df990) {
         NEW_REFR_DATA refData(arContext.kPosition, DAT_145c08da0, DAT_1458df990, arContext.pInterior, arContext.pWorld);
         DAT_1458df968 = DAT_1458cf080->CreateReferenceAtLocation(refData);
     }

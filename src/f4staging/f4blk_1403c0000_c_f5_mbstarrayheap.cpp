@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiExtraData.h"
@@ -17,6 +18,7 @@
 #include "TESFullName.h"
 #include "NiTArray.h"
 #include "TESTexture.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1403cc5c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -204,23 +206,6 @@ public:
     float m_fRadius;
 };
 
-// src: PDB 1.10.155 (members, the default constructor; the size, 0x20)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime = 0.0f, unsigned int aFlags = 0)
-        : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    float fTime;
-    unsigned char unknown004[4];
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-    unsigned char unknown01c[4];
-};
 
 // src: PDB 1.10.155 (base, virtual slots 40 to 57 with their parameters, members m_pkParent, m_kWorldBound and
 // m_uFlags, Update and its parameter; the size, 0x120)

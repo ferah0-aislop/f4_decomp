@@ -4,6 +4,7 @@
 // collision root and refreshes the combined references and visibility.
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -13,6 +14,7 @@
 #include "BaseFormComponent.h"
 #include <new>
 #include "TESFullName.h"
+#include "NiUpdateData.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -453,15 +455,6 @@ public:
 
 void FUN_141d81150(NiAVObject* apObject, bool abReset);   // bhkNPCollisionObject::ResetSim
 
-struct NiUpdateData
-{
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-    float fTime;
-    void* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
-};
 void FUN_141ba3be0(NiAVObject* apObject, NiUpdateData& arData);   // NiAVObject::Update
 
 

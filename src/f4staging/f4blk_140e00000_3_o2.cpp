@@ -1,15 +1,11 @@
 // src/f4staging/f4blk_140e00000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 
 // @f4 0x140e03ce0
 namespace f4m_140e03ce0 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -18,7 +14,7 @@ public:
     BSPointerHandle(const Handle& aRhs) : Handle(aRhs) {}
     BSPointerHandle& operator=(const Handle& aRhs)
     {
-        this->uiHandle = aRhs.uiHandle;
+        this->iBits = aRhs.iBits;
         return *this;
     }
 };

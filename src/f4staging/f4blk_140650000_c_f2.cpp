@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x14065c080
 namespace f4m_14065c080 {
@@ -218,11 +219,6 @@ struct DetectionFormulaData {
   bool bFlying;
 };
 class Actor : public TESForm {};
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *object;
@@ -230,7 +226,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() {
     TBO_InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
       delete p;
   }
 };

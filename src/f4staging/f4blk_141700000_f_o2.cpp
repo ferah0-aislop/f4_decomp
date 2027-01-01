@@ -354,12 +354,6 @@ void FUN_14170f710(HashMap_14170f710* map, void** key, void** value)
 
 // @f4 0x14170f7d0
 namespace f4m_14170f7d0 {
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x1401ac270
 namespace f4m_1401ac270 {
@@ -144,8 +145,6 @@ void BGSInventoryList::FUN_1401ac2d0(float a_timeLeft)
 
 // @f4 0x1401ac760
 namespace f4m_1401ac760 {
-class TESBoundObject;
-class EnchantmentItem;
 
 struct BSReadWriteLock1401ac760 {
     uint8_t data[8];
@@ -184,15 +183,12 @@ struct ReadLockGuard1401ac760 {
     BSReadWriteLock1401ac760* lock;
 };
 
-class BGSInventoryList
-{
-public:
-    void EnchantObject(TESBoundObject* apTargetObj, EnchantmentItem* apEnchantment);
-};
 
+}
 // src: PC_PDB_2019 0x1401ac760
 void BGSInventoryList::EnchantObject(TESBoundObject* apTargetObj, EnchantmentItem* apEnchantment)
 {
+    using namespace f4m_1401ac760;
     BGSInventoryList1401ac760* self = reinterpret_cast<BGSInventoryList1401ac760*>(this);
     ReadLockGuard1401ac760 guard(&self->lock);
 
@@ -211,7 +207,6 @@ void BGSInventoryList::EnchantObject(TESBoundObject* apTargetObj, EnchantmentIte
         }
     }
 }
-}   // namespace f4m_1401ac760
 
 // @f4 0x1401ac880
 namespace f4m_1401ac880 {

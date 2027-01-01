@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x14082dbe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -22,20 +24,6 @@ namespace f4m_14082dbe0 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 
-class NiAVObject : public NiRefObject {
-public:
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
-    uint64_t uiUnk28;   // 0x28
-    uint64_t uiUnk30;   // 0x30
-    uint64_t uiUnk38;   // 0x38
-    uint64_t uiUnk40;   // 0x40
-    uint64_t uiUnk48;   // 0x48
-    uint64_t uiUnk50;   // 0x50
-    uint64_t uiUnk58;   // 0x58
-    NiPoint3 kLocalTranslate;   // 0x60
-};
 
 template <class T>
 class NiTObjectArray {
@@ -55,11 +43,6 @@ public:
     unsigned short m_usGrowBy;    // 0x16
 };
 
-class NiNode : public NiAVObject {
-public:
-    uint64_t uiUnk70[22];         // 0x70
-    NiTObjectArray<NiAVObject*> m_kChildren;   // 0x120
-};
 
 struct CameraShakeData {
     uint64_t uiUnk00;                 // 0x0
@@ -97,7 +80,7 @@ void ShakeCamera(float afMult, const NiPoint3& arPos, float afDuration, float af
                 pCamera = 0;
             else
                 pCamera = DAT_145aa4358->m_kChildren.m_pBase[0];
-            const NiPoint3 kCameraPos = pCamera->kLocalTranslate;
+            const NiPoint3 kCameraPos = pCamera->m_kLocal.m_Translate;
             const float fDistance = (kCameraPos - arPos).Length();
             float fFadeStart = fCameraShakeDistFadeStart.uValue.f * afMult;
             float fFadeDelta = fCameraShakeDistFadeDelta.uValue.f * afMult;

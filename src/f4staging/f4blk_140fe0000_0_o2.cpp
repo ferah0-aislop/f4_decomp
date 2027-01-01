@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140fe0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -460,15 +461,6 @@ void VATS_140fe04d0::FUN_140fe04d0(const SmartPointerCommand_140fe04d0& aspSight
 
 // @f4 0x140fe05b0
 namespace f4m_140fe05b0 {
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-	BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arOther) { iHandle = arOther.iHandle; return *this; }
-
-	uint32_t iHandle;
-};
 
 class TESObjectREFR;
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140d80000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -10,6 +11,9 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140d8c020
 namespace f4m_140d8c020 {
@@ -260,7 +264,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 struct OBJ_REFR {
@@ -597,19 +600,7 @@ enum EXTRA_FLAGS_ENUM {
     EXTRA_FLAG_2 = 2
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
 
 class HandleManager;
 class Actor;

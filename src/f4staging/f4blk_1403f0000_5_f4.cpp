@@ -18,6 +18,9 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403f5d70
 namespace f4m_1403f5d70 {
@@ -127,7 +130,6 @@ struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
 class TESObjectCELL;
-class TESBoundObject;
 namespace BGSInventoryListEvent {
     struct Event;
 }
@@ -150,25 +152,7 @@ enum EXTRA_DATA_TYPE {
     EXTRA_ALIAS_INSTANCE_ARRAY = 0x88   // src: reasoned (the extra this function looks for: an aliased object)
 };
 
-// BSReadWriteLock.h layout, plus its members (Q5 debt: flag-only; the PDB marks uiLock volatile, the shared header leaves it out)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
-
-class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-
-    BSReadWriteLock* pLock;   // 0x0
-};
 
 // shared/misc/bgsinventoryitem.h (PDB size 0x10)
 class BGSInventoryItem
@@ -308,11 +292,6 @@ bool TESObjectREFR::HasAliasedObject() const
 
 // @f4 0x1403f5fa0
 namespace f4m_1403f5fa0 {
-struct NiRTTI
-{
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 class NiNode;
 class NiControllerManager;
 class TESDataHandler;

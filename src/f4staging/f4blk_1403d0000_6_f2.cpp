@@ -2,18 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiNode.h"
+#include "NiUpdateData.h"
 
 
 // @f4 0x1403d6de0
 namespace f4m_1403d6de0 {
 struct NiAVObject;
 
-// src: PDB 1.10.155 - NiUpdateData carries a flag word at +0x10.
-struct NiUpdateData
-{
-    char pad[0x10];
-    unsigned int Flags;
-};
 
 // src: PDB 1.10.155 - the animated-reference job data read by the functor.
 struct AnimatedRefJobData

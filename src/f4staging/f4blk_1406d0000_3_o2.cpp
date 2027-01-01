@@ -5,6 +5,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1406d3000
 namespace f4m_1406d3000 {
@@ -280,14 +282,8 @@ public:
 };
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
 
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
 
-    TESBoundObject* object;
-    void* stacks;
-};
 
 // src: modding community (Buffout 4 PDB)
 bool HasIndexedStackActivity(const void* item, uint32_t stackIndex);
@@ -299,7 +295,7 @@ struct ValidateAndAddToObjectListFunctor {
 
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        TESBoundObject* object = item.object;
+        TESBoundObject* object = item.pObject;
         if (FUN_1406d2bb0(object, HasIndexedStackActivity(&item, 0)) && stopAtFirst) {
             return BSContainer::kStop;
         }
@@ -1516,10 +1512,6 @@ class TESPackage;
 class TESObjectREFR;
 class ObjectListIterInterface;
 
-template <unsigned Bits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle() {}

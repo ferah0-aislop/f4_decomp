@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410f8180
 namespace f4m_1410f8180 {
@@ -257,13 +259,7 @@ void FUN_1410f8440(ValueQuad* self, void* collector)
 
 // @f4 0x1410f8490
 namespace f4m_1410f8490 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

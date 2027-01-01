@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140730000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -8,6 +9,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140737090
 namespace f4m_140737090 {
@@ -653,26 +655,6 @@ void FUN_140737940(uint64_t arg1)
 namespace f4m_1407379b0 {
 class NiNode;
 
-struct NiUpdateData
-{
-    NiUpdateData()
-        : fTime(0.0f)
-        , uiFlags08(0)
-        , uiFlags0C(0)
-        , uiFlags10(0)
-        , uiFlags14(0)
-        , uiFlags18(0)
-    {
-    }
-
-    float fTime;
-    uint32_t uiUnk04;
-    uint32_t uiFlags08;
-    uint32_t uiFlags0C;
-    uint32_t uiFlags10;
-    uint32_t uiFlags14;
-    uint32_t uiFlags18;
-};
 
 void ProcessForwardableRequest(void* apObject, void* apData);
 

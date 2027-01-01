@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -29,13 +30,6 @@ public:
     BSHandleRefObject refObj;
 };
 
-template <int I1, int I2>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : m_handle(0) {}
-    uint32_t m_handle;
-};
 
 
 bool FUN_14000ac90(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle, TESObjectREFR*& arOut) throw();

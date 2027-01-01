@@ -150,7 +150,6 @@ public:
     RefObject ref;
 };
 
-template <unsigned int I, unsigned int G> class BSUntypedPointerHandle { public: unsigned int value; };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 
@@ -206,20 +205,20 @@ void BGSRefAlias::UpdateFromExternalAlias() const throw() {
     RefHandle hnewref;
 
     if (externalQuest->flags & 1) {
-        hnewref.value = DAT_1438cce04;
-        kb.key = hnewref.value;
+        hnewref.iBits = DAT_1438cce04;
+        kb.key = hnewref.iBits;
         if (externalQuest->refState == 0) {
             unsigned int id = (aliasType == 5) ? externalAliasID : 0xffffffff;
             hnewref = externalQuest->GetAliasedRef(id);
-            kb.key = hnewref.value;
+            kb.key = hnewref.iBits;
         }
     } else {
-        hnewref.value = DAT_1438cce04;
-        kb.key = hnewref.value;
+        hnewref.iBits = DAT_1438cce04;
+        kb.key = hnewref.iBits;
     }
 
     RefHandle hcurrref = pQuest->GetAliasedRef(aliasID);
-    if (hcurrref.value == kb.key) return;
+    if (hcurrref.iBits == kb.key) return;
 
     NiPointer<TESObjectREFR> spnew;
     TESObjectREFR* pObj;

@@ -16,6 +16,7 @@
 //      inline helpers are written from the game's own out-of-line copies of them)
 // src: Microsoft DirectXMath (the SDK's own <DirectXPackedVector.h>: XMConvertHalfToFloatStream,
 //      XMConvertFloatToHalfStream; <DirectXMath.h>: XMVECTOR)
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 // The game is a release build: the SDK's inline asserts are compiled out.
@@ -27,6 +28,7 @@
 #include <DirectXMath.h>
 #include <DirectXPackedVector.h>
 #include "BSTArray_inst.h"
+#include "NiUpdateData.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -136,20 +138,6 @@ public:
     float m_fRadius;     // C
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData(float afTime = 0.0f, unsigned int auiFlags = 0)
-        : fTime(afTime), pCamera(nullptr), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    float fTime;                 // 00
-    NiCamera* pCamera;           // 08
-    unsigned int Flags;          // 10
-    unsigned int RenderObjects;  // 14
-    unsigned int FadeNodeDepth;  // 18
-};
 
 class NiRefObject
 {

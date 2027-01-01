@@ -15,6 +15,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x140c74070
 namespace f4m_140c74070 {
@@ -839,8 +841,6 @@ namespace f4m_140c74c00 {
 // src: PC_PDB_2019 for symbol names, with reasoned names for the partial layouts.
 
 
-class NiObjectNET {};
-class NiAVObject : public NiObjectNET {};
 class TESFile;
 class TESObjectCELL;
 class BSAnimationGraphManager;
@@ -919,10 +919,6 @@ private:
     T* object;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    unsigned int handle;
-};
 
 
 class HandleManager;

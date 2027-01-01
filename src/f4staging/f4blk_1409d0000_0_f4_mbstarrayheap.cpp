@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1409d05d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -80,14 +81,6 @@ namespace BGSTypedFormValuePair
     void ForEachPair(const TFunctor& arFunc, const BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs);
 }
 
-// src: PDB 1.10.155 (class TBO_InstanceData: the virtual destructor; its base BSIntrusiveRefCounted at 0x08 is a gap)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class TESObjectARMO, the class of its nested struct; struct TESObjectARMO::InstanceData: the base,
 // the members up to the damage types and the member template ForEachDamageType; the size, 0x58)

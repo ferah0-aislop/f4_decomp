@@ -31,7 +31,6 @@ public:
 };
 class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 class ReferenceEffectController { public: virtual ~ReferenceEffectController(); };
-template<int I,int A> class BSUntypedPointerHandle { public: unsigned int iBits; };
 class TESObjectREFR; class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {
 public: ActiveEffect* pEffect; NiPoint3 WindPoint; BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hTarget;

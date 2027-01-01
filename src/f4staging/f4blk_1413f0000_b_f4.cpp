@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -873,20 +874,7 @@ public:
     void FUN_14141daf0(const Unknown1413fbbe0AddListItem& arFunctor);
 };
 
-// A handle.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() { this->iHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iHandle = other.iHandle; }
-};
 
 // A reference in the world.  src: PC_PDB_2019 TESObjectREFR
 class TESObjectREFR : public TESForm {
@@ -1038,14 +1026,6 @@ public:
 class TESContainer;
 
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
-
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 

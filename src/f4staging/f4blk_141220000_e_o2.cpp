@@ -143,13 +143,7 @@ void CombatPathT::FUN_14122e050(void* arg) {
 // @f4 0x14122e1c0
 namespace f4m_14122e1c0 {
 // src: symbol map (BGSLoadGameBuffer)
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
+
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

@@ -4,6 +4,9 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140514080
 namespace f4m_140514080 {
@@ -108,29 +111,7 @@ uint32_t FUN_140514170(EntryArray* entries, void* context)
 
 // @f4 0x1405141e0
 namespace f4m_1405141e0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class EntryVisitor;
 class EntryKeyVisitor;  // compares each entry's first field with the key it holds
@@ -203,30 +184,7 @@ public:
     BSContainer::ForEachResult ForEach(F& functor) const;
 };
 
-class TESBoundObject;
-class ExtraDataList;
 
-// src: PC_PDB_2019 (class and member names).  Reasoned layout of a stack.
-class BGSInventoryItem {
-public:
-    class Stack {
-    public:
-        enum {
-            kFlag_EquippedMask = 7
-        };
-
-        uint8_t unk00[0x10];
-        Stack* pNextStack;
-        ExtraDataList* pExtra;
-        unsigned int uiCount;
-        uint8_t cFlags;
-    };
-
-    unsigned int SumStackCounts() const;
-
-    TESBoundObject* pObject;
-    Stack* pStackData;
-};
 
 // BGSInventoryItem::IsEquipped (bound in the shared symbol map under another name)
 bool FUN_1401a6c20(const BGSInventoryItem* apItem, unsigned int auiStack);
@@ -275,29 +233,7 @@ template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAlloc
 
 // @f4 0x1405142d0
 namespace f4m_1405142d0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void FUN_141b10930();  // LockForRead: re-entrant for the thread that holds the write lock
-    void FUN_141b10bf0();  // UnlockRead
 
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class EntryVisitor;
 class EntryKeyVisitor;  // compares each entry's first field with the key it holds

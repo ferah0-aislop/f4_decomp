@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e0d250
 namespace f4m_140e0d250 {
@@ -18,37 +21,8 @@ class TESForm;
 class TESBoundObject;
 class BGSEquipSlot;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-// src: PC_PDB_2019 (TBO_InstanceData: virtual destructor, then the intrusive count)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -60,7 +34,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
 

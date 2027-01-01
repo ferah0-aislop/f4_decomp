@@ -14,6 +14,9 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "NiObjectNET.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140fd55f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -340,11 +343,6 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -377,17 +375,7 @@ public:
     bool bPredestroyed;                                                  // +10B
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 struct BSSoundHandle
 {
@@ -446,7 +434,7 @@ public:
     // @f4-second-body 0x14000ac90
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
     {
-        unsigned int uiHandle = ahHandle.uiHandle;
+        unsigned int uiHandle = ahHandle.iBits;
         if (uiHandle)
         {
             unsigned int uiIndex = uiHandle & 0x1fffff;
@@ -624,7 +612,7 @@ void Projectile::GetRotation(NiMatrix3& arRotation, NiAVObject* apFireNode)
 {
     arRotation = DAT_143848810;
 
-    if (hDesiredTarget.uiHandle != DAT_1438cce04.uiHandle && ShouldUseDesiredTarget())
+    if (hDesiredTarget.iBits != DAT_1438cce04.iBits && ShouldUseDesiredTarget())
     {
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(hDesiredTarget), sptarget);

@@ -764,9 +764,6 @@ uint32_t FUN_14127ac80(char* p0)
 // @f4 0x14127aca0
 namespace f4m_14127aca0 {
 
-// src: RTTI and modding community
-class NiObjectNET : public NiObject {};
-class NiAVObject : public NiObjectNET {};
 class TESImageSpaceModifier;
 
 

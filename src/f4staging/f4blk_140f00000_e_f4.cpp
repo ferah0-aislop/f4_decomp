@@ -12,23 +12,16 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "NiObject.h"
 
 // @f4 0x140f0e060
 namespace f4m_140f0e060 {
-struct NiRTTI;
 extern const NiRTTI DAT_145a6ada0;
 
 class TESEffectShader;
 class TESObjectCELL;
 class ReferenceEffectController;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-
-    bool operator==(const BSUntypedPointerHandle& other) const { return handle == other.handle; }
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
@@ -45,10 +38,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class BSTempEffect : public NiObject {
 private:
@@ -119,20 +108,12 @@ void ProcessLists::FinishShaderEffect(TESObjectREFR* target, TESEffectShader* sh
 
 // @f4 0x140f0e180
 namespace f4m_140f0e180 {
-struct NiRTTI;
 extern const NiRTTI DAT_145a6aab0;
 
 class BGSArtObject;
 class TESObjectCELL;
 class ReferenceEffectController;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-
-    bool operator==(const BSUntypedPointerHandle& other) const { return handle == other.handle; }
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
@@ -149,10 +130,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 class BSTempEffect : public NiObject {
 private:
@@ -225,23 +202,9 @@ void ProcessLists::FinishModelEffect(TESObjectREFR* target, BGSArtObject* artObj
 namespace f4m_140f0e660 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    // Q14: the handle has no constructor; a default constructor that zeroes it adds a second zero store of the
-    // loop's handle in front of the loop.
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 
@@ -489,21 +452,9 @@ void ProcessLists::StopAllActorsInDialog()
 namespace f4m_140f0e7c0 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 
 
@@ -962,10 +913,6 @@ public:
     }
   }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 class BSTArrayIteratorBase {
 public:
     ~BSTArrayIteratorBase() {}
@@ -1034,14 +981,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -1061,7 +1008,7 @@ public:
 // src: PC_PDB_2019 0x140f0edf0
 void ProcessLists::ProcessHighActorsForFastTravel() {
   for (ActorHandle hactor : HighActorHandleArray) {
-    if (hactor.value != DAT_145aa4390) {
+    if (hactor.iBits != DAT_145aa4390) {
       NiPointer<Actor> spactor;
       ActorManager::GetSmartPointer(hactor, spactor);
       Actor *actor = spactor.ptr;
@@ -1128,14 +1075,6 @@ static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
 static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "pCurrentProcess");
 
 
-template <unsigned int FREE, unsigned int AGE>
-class BSUntypedPointerHandle {
-public:
-	BSUntypedPointerHandle() {}
-	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-
-	unsigned int m_bits;
-};
 
 
 template <class T, class Manager>
@@ -1207,7 +1146,7 @@ void ProcessLists::RemoveDetectionEventsOnActors()
 {
 	for (unsigned int& bits : HighActorHandleArray) {
 		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
-		hactor.m_bits = bits;
+		hactor.iBits = bits;
 		NiPointer<Actor> spactor;
 		spactor.m_pObject = 0;
 		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);

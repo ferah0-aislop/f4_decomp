@@ -522,12 +522,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -624,8 +618,6 @@ void Workshop::ToggleDropMode()
 
 // @f4 0x140208b30
 namespace f4m_140208b30 {
-template <uint32_t A, uint32_t B>
-class BSUntypedPointerHandle { public: uint32_t m_uiHandleValue; };
 
 
 class HandleManager;

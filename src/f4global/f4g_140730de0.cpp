@@ -1,5 +1,6 @@
 #define NDEBUG
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiMatrix3.h"
@@ -9,6 +10,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <new>
+#include "NiUpdateData.h"
 
 class ScrapHeap {
 public:
@@ -163,15 +165,6 @@ public:
     BSEffectShaderProperty();
 };
 
-class NiUpdateData {
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-    float fTime;                  // 0x00
-    void *pCamera;                // 0x08
-    unsigned int uiFlags;         // 0x10
-    unsigned int uiRenderObjects; // 0x14
-    unsigned int uiFadeNodeDepth; // 0x18
-};
 
 class NiAVObject : public NiObjectNET {
 public:

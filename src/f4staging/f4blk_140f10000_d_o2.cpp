@@ -9,6 +9,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BaseExtraList.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140f1d210
 namespace f4m_140f1d210 {
@@ -281,18 +283,7 @@ struct FormTypeScope
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: PC_PDB_2019
-class BGSLoadGameBuffer
-{
-public:
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
-// src: PC_PDB_2019
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 
 // src: PC_PDB_2019 (BSHandleRefObject; vtable slots from the code)
@@ -342,20 +333,13 @@ struct HandleEntry
 
 extern HandleEntry DAT_1438cd030[];     // the handle manager's table
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
     BSPointerHandle& operator=(const BSPointerHandle& other) { m_handle = other.m_handle; return *this; }
@@ -395,7 +379,7 @@ public:
     // src: symbol map (body reconstructed from its out-of-line copy)
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPointer)
     {
-        const uint32_t handle = arHandle.m_handle.m_handle;
+        const uint32_t handle = arHandle.m_handle.iBits;
         if (handle) {
             const uint32_t index = handle & 0x1fffff;
             const uint32_t age = handle & 0x3e00000;
@@ -403,7 +387,7 @@ public:
             arPointer = entry.m_pointer ? static_cast<T*>(entry.m_pointer) : 0;
             if (!(entry.m_flags & 0x4000000) || (entry.m_flags & 0x3e00000) != age
                 || arPointer.m_pObject->GetHandleIndex() != index) {
-                arHandle.m_handle.m_handle = 0;
+                arHandle.m_handle.iBits = 0;
                 arPointer = 0;
             }
         } else {
@@ -596,8 +580,8 @@ void RefrInteraction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     LoadHandle(apLoadGameBuffer, htarget);
     bool bsync = true;
     apLoadGameBuffer->LoadDataEndian(&bsync, sizeof(bsync), sizeof(bsync));
-    if (spinteraction.m_pointer && spinteraction->LoadGameImpl(apLoadGameBuffer) && hactor.m_handle.m_handle
-        && htarget.m_handle.m_handle) {
+    if (spinteraction.m_pointer && spinteraction->LoadGameImpl(apLoadGameBuffer) && hactor.m_handle.iBits
+        && htarget.m_handle.iBits) {
         spinteraction->bSynced = bsync;
         RefrInteraction& interaction = *spinteraction.m_pointer;
         interaction.hActor = hactor;

@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412b4380
 namespace f4m_1412b4380 {
@@ -13,18 +15,6 @@ namespace f4m_1412b4380 {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 class TESObjectREFR;
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-    bool operator==(const BSUntypedPointerHandle& o) const { return uiHandle == o.uiHandle; }
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) : H(o) {}
-};
 
 class TESQuest
 {

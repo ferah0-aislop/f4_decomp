@@ -14,6 +14,8 @@
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1402276a0
 namespace f4m_1402276a0 {
@@ -120,13 +122,6 @@ void FUN_1402276a0(Owner* owner, Visitor* visitor)
 namespace f4m_140227770 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -145,18 +140,7 @@ extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;     // 00
-};
 
 
 
@@ -469,14 +453,6 @@ void FUN_1402278c0(Owner* owner, Visitor* visitor)
 
 // @f4 0x140227a60
 namespace f4m_140227a60 {
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-
-    uint32_t uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
@@ -537,10 +513,10 @@ struct lambda_f072903c9f43c7a96682e3ea14407c08 {
 
     void operator()(const BSPointerHandle<TESObjectREFR>& ahHandle, uint32_t auiValue) const
     {
-        if (rhFirst.uiHandle == DAT_1438cce04.uiHandle) {
+        if (rhFirst.iBits == DAT_1438cce04.iBits) {
             rhFirst = ahHandle;
             ruiFirst = auiValue;
-        } else if (rhSecond.uiHandle == DAT_1438cce04.uiHandle) {
+        } else if (rhSecond.iBits == DAT_1438cce04.iBits) {
             rhSecond = ahHandle;
             ruiSecond = auiValue;
         }

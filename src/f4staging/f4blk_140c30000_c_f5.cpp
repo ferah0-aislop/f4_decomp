@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c3c870
 namespace f4m_140c3c870 {
@@ -304,17 +305,6 @@ public:
 };
 
 class TESForm;
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    void DecRef()
-    {
-        if (!_InterlockedDecrement(&lRefCount))
-            delete this;
-    }
-    long lRefCount;
-};
 
 class BGSObjectInstance
 {
@@ -323,7 +313,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* p = pInstanceData;
-        if (p && !_InterlockedDecrement(&p->lRefCount))
+        if (p && !_InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)))
             delete p;
     }
 

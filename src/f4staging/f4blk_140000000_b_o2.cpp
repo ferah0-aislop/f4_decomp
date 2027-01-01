@@ -15,6 +15,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14000b000
 namespace f4m_14000b000 {
@@ -420,13 +423,6 @@ namespace f4m_14000b2b0 {
 // The reference-counted pointer the constructor takes.
 
 
-// A handle into the game's reference table.
-template <unsigned int Bits, unsigned int Shift>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int handle;  // 0x00
-};
 
 template <class T, class Handle>
 class BSPointerHandle
@@ -619,17 +615,6 @@ public:
     virtual bool IsHeadingMarker() const;
 };
 
-// A handle (an index into the handle table) that finds an object while it exists.  src: PC_PDB_2019 (class names);
-// layout src: modding community (CommonLibF4)
-template <int FreeListBits, int AgeShift>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    uint32_t uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 // A reference: one placed instance of a base object.  src: PC_PDB_2019 (class name); layout src: reasoned
 class TESObjectREFR {
@@ -1499,15 +1484,7 @@ BGSAIWorldLocationRefRadius* FUN_14000be80(const RefPointer& aspRef, float afRad
 
 // @f4 0x14000bfd0
 namespace f4m_14000bfd0 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;   // name is a guess
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class TESFile;
 
@@ -1587,11 +1564,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {

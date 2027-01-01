@@ -98,10 +98,6 @@ public:
   operator T *() const { return object; }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 extern const ActorHandle DAT_1438cce04;
 
@@ -184,13 +180,13 @@ void CombatController::UpdateTarget() {
     if (pSelector->IsEnabled() && pSelector->IsUnblocked()) {
       ActorHandle hSelected;
       hNewTarget = pSelector->SelectTarget(hSelected);
-      if (hNewTarget.value) {
+      if (hNewTarget.iBits) {
         pActiveTargetSelector = TargetSelectorArray[i];
         break;
       }
     }
   }
-  if (hNewTarget.value != hTarget.value && CanChangeTarget()) {
+  if (hNewTarget.iBits != hTarget.iBits && CanChangeTarget()) {
     ActorHandle hSmartTarget = hNewTarget;
     NiPointer<Actor> spTarget;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hSmartTarget, spTarget);

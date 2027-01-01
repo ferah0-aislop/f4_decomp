@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14129d520
 namespace f4m_14129d520 {
@@ -98,10 +100,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -123,10 +121,6 @@ class TESObjectREFR
 
 class Actor : public TESObjectREFR {};
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

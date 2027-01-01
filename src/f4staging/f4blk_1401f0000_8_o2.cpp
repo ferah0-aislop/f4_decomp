@@ -9,6 +9,8 @@
 #include <string.h>
 #include "TESFile.h"
 #include "BGSKeyword.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1401f8020
 namespace f4m_1401f8020 {
@@ -51,19 +53,9 @@ void FUN_141b10fd0(BSTArrayHeapAllocator* allocator) throw();
 void FUN_141b10d00(BSTArrayBase* base) throw();
 bool FUN_141b10f40(BSTArrayBase* base, const Unknown1401f8020Functor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
-public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
-
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
-};
 
 // The save game buffer of one form.  src: PC_PDB_2019 0x1401f8020 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
+
 
 // The end marker of an empty scatter table.
 extern uint8_t DAT_1436dc3a4;

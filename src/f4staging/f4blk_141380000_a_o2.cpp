@@ -568,11 +568,6 @@ int FUN_14138acd0(void* apArg1, void* apArg2, Object_14138acd0* apArg3, unsigned
 namespace f4m_14138acf0 {
 extern "C" unsigned int DAT_1438cce04;
 
-template<int A, int B>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template<class T, class H>
 class BSPointerHandle {

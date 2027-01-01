@@ -77,10 +77,6 @@ public:
     void DamagedByAttacker(Actor* aggressor, float damage);
 };
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 template <class T, class Storage> class BSPointerHandle : public Storage {
 public:

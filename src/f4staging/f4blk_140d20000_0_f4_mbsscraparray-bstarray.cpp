@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d20b90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,17 +25,12 @@ class NiPointer;
 
 class Actor;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
         this->handle = other.handle;
@@ -60,14 +56,14 @@ template <class T, class Handle>
 inline BSPointerHandle<T, Handle>& BSPointerHandle<T, Handle>::operator=(T* object)
 {
     BSPointerHandle created = BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(object);
-    this->handle = created.handle;
+    this->iBits = created.iBits;
     return *this;
 }
 
 template <class T, class Handle>
 inline BSPointerHandle<T, Handle>::operator bool() const
 {
-    return this->handle != DAT_1438cce04;
+    return this->iBits != DAT_1438cce04;
 }
 
 template <class T>
@@ -365,7 +361,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
+    uint32_t bits = handle.iBits;
     if (bits) {
         uint32_t index = bits & 0x1fffff;
         uint32_t age = bits & 0x3e00000;

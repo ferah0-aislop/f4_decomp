@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiNode.h"
+#include "NiTransform.h"
 
 // @f4 0x142841650
 namespace f4m_142841650 {
@@ -33,23 +37,9 @@ public:
     NiPoint3A(const NiPoint3& kPoint) : NiPoint3(kPoint) {}
 };
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float m_pEntry[3][4];
-};
 
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;    // 00
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3C
-};
 
-class NiAVObject {
-};
 
-class NiNode : public NiAVObject {
-};
 
 class BSMaterialObject {
 public:

@@ -14,6 +14,8 @@
 #include <cstring>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1409e9110
 namespace f4m_1409e9110 {
@@ -594,7 +596,6 @@ uint32_t FUN_1409e9620(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1409e9710
 namespace f4m_1409e9710 {
-class NiExtraData;
 // The NiExtraData subclass behind DAT_146542bd8; only its +0x20 pointer is read here.
 class BuildABotExtraData_1409e9710
 {
@@ -603,15 +604,7 @@ public:
     void* pData;   // +0x20
 };
 
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-};
 
-class NiAVObject : public NiObjectNET
-{
-};
 
 enum BSVisitControl
 {

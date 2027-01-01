@@ -3,25 +3,12 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiAVObject.h"
+#include "NiTransform.h"
 
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
 
-// src: PC_PDB_2019 (NiTransform: rotation, translation, uniform scale)
-class NiTransform
-{
-public:
-    float m_Rotate[3][4];    // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3C
-};
 
-// src: PC_PDB_2019 (NiAVObject; only the local transform is modelled)
-class NiAVObject
-{
-public:
-    uint8_t aUnknown00[0x30];   // 0x00
-    NiTransform m_kLocal;       // 0x30
-};
 
 // src: PC_PDB_2019 (AnimationStanceNodeLocationData<T>: one location per stance)
 template <class T>

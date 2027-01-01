@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142820000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "BSFixedString.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTransform.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1428201f0
 namespace f4m_1428201f0 {
@@ -67,16 +69,7 @@ class NiObjectNET : public NiObject
 };
 
 // src: Inferred update parameters for NiAVObject::Update.
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pUpdateContext(0), uiFlags(0) {}
 
-    float fTime;
-    NiCamera* pCamera;
-    void* pUpdateContext;
-    unsigned int uiFlags;
-};
 
 // src: Project bounds declaration for NiAVObject.
 class NiBound

@@ -15,6 +15,8 @@
 #include "BSReadWriteLock.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -25,13 +27,6 @@ class BGSInventoryList;
 class HandleManager;
 struct LOADED_REF_DATA;
 
-// src: PC_PDB_2019 (reference handle layout)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
@@ -121,7 +116,7 @@ public:
     // src: PC_PDB_2019 0x14000ab60
     static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& result)
     {
-        uint32_t value = handle.handle;
+        uint32_t value = handle.iBits;
         if (value) {
             uint32_t index = value & 0x1fffff;
             uint32_t age = value & 0x3e00000;
@@ -129,7 +124,7 @@ public:
             result = static_cast<T*>(entry.object);
             if (!(entry.handle & 0x4000000) || (entry.handle & 0x3e00000) != age ||
                 result->QHandleEntryIndex() != index) {
-                handle.handle = 0;
+                handle.iBits = 0;
                 result = nullptr;
             }
         } else {
@@ -141,18 +136,7 @@ public:
 
 
 // src: reasoned name (holds a read lock on a BSReadWriteLock for its scope)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;     // 00
-};
 
 
 
@@ -235,11 +219,11 @@ namespace SplineUtils
 
         BSContainer::ForEachResult operator()(ObjectRefHandle reference, unsigned int linkType)
         {
-            if (reference.handle != hEndpoint.handle) {
+            if (reference.iBits != hEndpoint.iBits) {
                 hOtherEnd = reference;
                 uiOtherLinkType = linkType;
             }
-            return hOtherEnd.handle != DAT_1438cce04.handle ? BSContainer::kStop : BSContainer::kContinue;
+            return hOtherEnd.iBits != DAT_1438cce04.iBits ? BSContainer::kStop : BSContainer::kContinue;
         }
 
         ObjectRefHandle hEndpoint;

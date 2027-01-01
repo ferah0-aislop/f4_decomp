@@ -4,14 +4,9 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "ExtraDataList.h"
+#include "TBO_InstanceData.h"
 
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance
 {
@@ -20,7 +15,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
     TESForm* object;

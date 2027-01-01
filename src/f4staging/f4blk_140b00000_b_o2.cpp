@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "BGSInventoryItem.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b0b010
 namespace f4m_140b0b010 {
@@ -97,27 +99,7 @@ void FUN_140b0b810(char* arg0, uint32_t arg1)
 
 // @f4 0x140b0ba00
 namespace f4m_140b0ba00 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoReadLock
-{
-    explicit BSAutoReadLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForRead(); }
-    ~BSAutoReadLock() throw()
-    {
-        if (lock)
-            lock->UnlockRead();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct Entry_140b0ba00
 {

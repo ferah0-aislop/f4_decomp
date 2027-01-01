@@ -10,6 +10,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x1403c5080
 namespace f4m_1403c5080 {
@@ -226,17 +227,7 @@ extern "C" void FUN_1403c57e0(Cls_1403c57e0* self, Cls_1403c57e0_arg* arg)
 
 // @f4 0x1403c5840
 namespace f4m_1403c5840 {
-class NiNode;
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void Unused08();
-    virtual void Unused10();
-    virtual void Unused18();
-    virtual NiNode* IsNode();
-};
 
 
 struct ObjectRefLoadedData

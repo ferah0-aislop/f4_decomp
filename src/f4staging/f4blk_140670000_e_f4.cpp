@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x14067e8b0
 namespace f4m_14067e8b0 {
@@ -214,8 +215,6 @@ namespace f4m_14067ecc0 {
 class BSShaderMaterial;
 class BSShaderProperty;
 class MemoryManager;
-class NiExtraData;
-class NiObjectNET;
 bool FUN_14067ecc0(uint8_t *self,uint8_t *a1);
 class BSShaderProperty {
 public:
@@ -227,10 +226,6 @@ public:
     void * Allocate(unsigned __int64, unsigned int, bool);
 protected:
     static void UpdateInitState(char *, unsigned int *);
-};
-class NiObjectNET {
-public:
-    bool AddExtraData(NiExtraData *);
 };
 
 extern uint8_t DAT_1438cc980;

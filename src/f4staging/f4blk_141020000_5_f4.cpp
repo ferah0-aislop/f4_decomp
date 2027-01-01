@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x141025150
 namespace f4m_141025150 {
@@ -71,19 +73,7 @@ inline MemoryManager& MemoryManager::Instance()
     return DAT_1438cc980;
 }
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 
 class Actor;
@@ -144,13 +134,7 @@ CombatCluster* CombatCluster::Clone() const
 namespace f4m_141025460 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : private Handle {};
 
 
 
@@ -279,10 +263,6 @@ void CombatCluster::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 namespace f4m_141025e60 {
 class HandleManager;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : private Handle {

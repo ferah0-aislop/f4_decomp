@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140f13180
 #pragma push_macro("VF1")
@@ -21,11 +22,6 @@ class Actor;
 class TESObjectREFR;
 class HandleManager;
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-};
 
 template <class T, class Base>
 class BSPointerHandle : public Base {

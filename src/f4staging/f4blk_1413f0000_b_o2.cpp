@@ -11,6 +11,7 @@
 #include <type_traits>
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1413fb050
 namespace f4m_1413fb050 {
@@ -590,10 +591,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

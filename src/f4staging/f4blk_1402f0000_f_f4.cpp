@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_1402f0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NINODE_CONSTRUCTOR
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -8,6 +10,10 @@
 #include <new>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x1402ff190
 namespace f4m_1402ff190 {
@@ -328,26 +334,7 @@ extern hknpCompressedMeshShape* FUN_141d8c7a0(void* arCombinedBodies, hkVector4f
 // Scene graph
 
 
-class NiObjectNET : public NiObject {
-public:
-    char m_reserved[0x50];
-};
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    float x;
-    float y;
-    float z;
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiPoint3 m_translate;
-};
-class NiNode : public NiAVObject {
-public:
-    NiNode(unsigned int uiArrayLength);
-};
 
 class NiCollisionObject : public NiObject {
 };
@@ -504,7 +491,7 @@ int FUN_1402ff190(BuildLambda* self, unsigned aLayer)
             translate.x = combinedBodyPos.getComponent(DAT_142c72ce0) * DAT_1436e2584;
             translate.y = combinedBodyPos.getComponent(DAT_142c72cf0) * DAT_1436e2584;
             translate.z = combinedBodyPos.getComponent(DAT_142c72d10) * DAT_1436e2584;
-            node.m_pObject->m_translate = translate;
+            node.m_pObject->m_kLocal.m_Translate = translate;
 
             NiPointer<NiNode>* slot = arena->FUN_140305770();
             if (slot) {

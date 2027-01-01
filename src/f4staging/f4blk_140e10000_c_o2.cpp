@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e1c040
 namespace f4m_140e1c040 {
@@ -480,11 +481,6 @@ enum CastingSource { kLeftHand, kRightHand, kOther, kInstant };
 
 enum ENUM_FORM_ID { SPEL = 0x19, SCRL = 0x1a, ARMO = 0x1d, WEAP = 0x2b };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 
 class TESForm {
 public:
@@ -655,7 +651,7 @@ public:
     BGSObjectInstance(const BGSObjectInstance &) throw();
     ~BGSObjectInstance() throw() {
         TBO_InstanceData *pdata = spInstanceData;
-        if (pdata && _InterlockedDecrement(&pdata->refCount) == 0)
+        if (pdata && _InterlockedDecrement(reinterpret_cast<long*>(&pdata->uiRefCount)) == 0)
             delete pdata;
     }
 };

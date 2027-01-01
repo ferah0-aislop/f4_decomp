@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESBoundObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1401c2420
 namespace f4m_1401c2420 {
@@ -350,17 +352,7 @@ NiObject* GetSkinBipedObject(NiAVObject* apObj)
 
 // @f4 0x1401c25e0
 namespace f4m_1401c25e0 {
-class NiNode;
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual NiNode* IsNode();
-};
 
 template <class T>
 struct NiTObjectArray
@@ -374,12 +366,6 @@ struct NiTObjectArray
     T GetAt(uint32_t index) const { return data[index]; }
 };
 
-class NiNode : public NiAVObject
-{
-public:
-    uint8_t unk08[0x118];
-    NiTObjectArray<NiAVObject*> children;
-};
 
 void* FUN_1401c2570(NiAVObject* object);
 
@@ -394,8 +380,8 @@ uint32_t FUN_1401c25e0(NiAVObject* object)
     NiNode* node = object->IsNode();
     if (node)
     {
-        for (uint32_t i = 0; i < node->children.GetSize(); ++i)
-            result |= FUN_1401c25e0(node->children.GetAt(i));
+        for (uint32_t i = 0; i < node->m_kChildren.GetSize(); ++i)
+            result |= FUN_1401c25e0(node->m_kChildren.GetAt(i));
     }
     return result;
 }

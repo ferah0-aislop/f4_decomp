@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "MagicItem.h"
+#include "TBO_InstanceData.h"
 
 class AIProcess;
 class Actor;
@@ -37,7 +38,6 @@ class MovementMessageUpdateRequestImmediate;
 class NiAVObject;
 class NiNode;
 class SpellItem;
-class TBO_InstanceData;
 class TESFaction;
 class TESPackage;
 class TESWaterForm;
@@ -93,11 +93,7 @@ namespace MagicSystem
 
 
 // src: PC_PDB_2019 0x1402f7b50
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
+
 
 // src: PC_PDB_2019 0x1402f7b50
 class BGSObjectInstance

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140d30000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x140d3c380
 namespace f4m_140d3c380 {
@@ -40,14 +42,6 @@ public:
 class BSFogProperty;
 class ShadowSceneNode;
 class NiAVObject;
-struct NiUpdateData {
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
-};
 class BSMultiBoundNode;
 struct NiNodeOps {
   void *objectMethods[58];

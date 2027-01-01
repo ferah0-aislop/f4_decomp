@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413fc6c0
 namespace f4m_1413fc6c0 {
@@ -46,7 +48,6 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t size);
 };
 
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
 template <class T, class U> class BSPointerHandle { public: unsigned int h; };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -122,8 +123,6 @@ public:
 };
 
 class TESObjectREFR;
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 namespace BSScript
 {

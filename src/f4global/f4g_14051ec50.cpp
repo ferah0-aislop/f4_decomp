@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NiRTTI.h"
 class BSSystemFile;
 class ModelLoader;
 class NiBinaryStream;
@@ -87,10 +88,6 @@ struct OutputFaceGenModelsToFile {
     char line[520];
     NiBinaryStream *stream;
 };
-struct NiRTTI {
-    const char *name;
-    const NiRTTI *base;
-};
 class NiTexture : public NiRefObject {
 public:
     virtual const NiRTTI *GetRTTI() const;
@@ -103,7 +100,7 @@ public:
 extern NiTexture *DAT_145c08f60;
 extern NiRTTI DAT_145c08f78;
 inline bool NiTexture::isSource() const {
-    for (const NiRTTI *r = GetRTTI(); r; r = r->base)
+    for (const NiRTTI *r = GetRTTI(); r; r = r->m_pkBaseRTTI)
         if (r == &DAT_145c08f78) return true;
     return false;
 }
@@ -229,7 +226,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
             else if (strstr(filename,"\\lod\\")) category = "LOD";
             else category = !strstr(filename,"\\water\\") ? "MISCREF" : "WATER";
         }
-        const char *type = tex->GetRTTI()->name;
+        const char *type = tex->GetRTTI()->m_pcName;
         TextureHandle texHandle;
         bool cached = false;
         unsigned handleCount = 0;

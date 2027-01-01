@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403c0000_f_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include <new>
+#include "NiUpdateData.h"
 
 // @f4 0x1403cf160
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -48,7 +50,6 @@ class NiCullingProcess;
 class NiObject;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiUpdateData;
 class PerformOpFunc;
 class NiAVObject;
 class NiCamera;
@@ -176,13 +177,6 @@ class LeafAnimationData : public NiExtraData {
     char animationData[0x90];
     float amplitude;
     float frequency;
-};
-class NiUpdateData {
-  public:
-    float fTime;
-    NiCamera *pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class BSPortalGraph;
 class TESWorldSpace;

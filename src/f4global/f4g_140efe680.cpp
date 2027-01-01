@@ -23,6 +23,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include <float.h>
+#include "TBO_InstanceData.h"
 
 class Actor;
 class PlayerCharacter;
@@ -154,10 +155,6 @@ public:
     unsigned int uiIndex;
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <cstring>
 #include <math.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d21e00
 namespace f4m_140d21e00 {
@@ -32,19 +34,10 @@ __forceinline float Unitize(NiPoint3& arPoint) {
     return fLength;
 }
 
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
 // the null handle
 extern "C" BSUntypedPointerHandle<21, 5> DAT_1438cce04;
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-};
 
 class HandleManager;
 
@@ -288,7 +281,7 @@ struct ActorHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
                 }
                 const unsigned char* pBytes = static_cast<const unsigned char*>(data);
                 const Handle& rElement = *reinterpret_cast<const Handle*>(pBytes + byteOffset);
-                if (rElement.uiHandle == arHandle.uiHandle) {
+                if (rElement.iBits == arHandle.iBits) {
                     uiFoundIndex = uiIndex;
                 }
                 ++uiIndex;
@@ -328,7 +321,7 @@ namespace {
         }
         BSPointerHandle<Actor> hactor;
         if (apActor && !(apActor->uiRefCountAndHandleBits & 0x3FF)) {
-            hactor.uiHandle = DAT_1438cce04.uiHandle;
+            hactor.iBits = DAT_1438cce04.iBits;
         } else {
             BSPointerHandle<Actor> hnew = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
             hactor = hnew;

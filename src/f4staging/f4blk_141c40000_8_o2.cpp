@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
 
 // @f4 0x141c48030
 namespace f4m_141c48030 {
@@ -168,15 +169,10 @@ BSAnimNotes* FUN_141c48190(BSAnimNotes* self)
 
 // @f4 0x141c481a0
 namespace f4m_141c481a0 {
-class NiCloningProcess;
 class BSAnimNote;
 
 // src: PC_PDB_2019 0x141c481a0
-class NiObject : public NiRefObject
-{
-public:
-    void CopyMembers(NiObject* pDest, NiCloningProcess& arCloneData);
-};
+
 
 class BSAnimNotes : public NiObject
 {

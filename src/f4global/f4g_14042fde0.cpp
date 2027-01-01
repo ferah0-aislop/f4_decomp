@@ -5,12 +5,9 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
-class BGSSaveGameBuffer {
-public:
-  void SaveString(const char *, unsigned);
-};
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
 class IAnimationStreamWrite {
 public:

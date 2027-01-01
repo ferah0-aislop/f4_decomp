@@ -6,6 +6,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSGeometry.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObject.h"
 
 // @f4 0x140371380
 namespace f4m_140371380 {
@@ -16,46 +20,12 @@ __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore, long lRel
 __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 }
 
-class NiNode;
-class NiRTTI;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-
-// src: reasoned (Gamebryo NiObject type queries; MSVC orders the IsNode overloads in reverse)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-};
-
-class NiAVObject : public NiObject
-{
-};
-
-class BSGeometry : public NiAVObject
-{
-};
 
 
 
-class NiNode : public NiAVObject
-{
-public:
-    unsigned char pad_0010[0x110];
-    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120
-};
+
+
+
 
 namespace BSGraphics
 {

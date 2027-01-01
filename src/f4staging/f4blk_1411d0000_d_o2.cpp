@@ -13,6 +13,8 @@
 #include "BSHandleRefObject.h"
 #include "BGSSaveGameBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411dd000
 namespace f4m_1411dd000 {
@@ -1054,17 +1056,8 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 
 
 // src: PC_PDB_2019 0x1411dddd0
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle; // src: reasoned name for the encoded handle
-};
 
-template <class T, class Storage = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Storage
-{
-};
+
 
 // src: PC_PDB_2019 0x14000ac90
 class HandleManager;

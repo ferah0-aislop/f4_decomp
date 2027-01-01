@@ -8,6 +8,8 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140c6cd10
 #pragma push_macro("GetFormByNumericID")
@@ -45,11 +47,6 @@ public:
   void EvaluateSpellConditions();
   void Dispel(EffectItem *, MagicItem *, Actor *, bool);
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refs;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -57,17 +54,13 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *ptr = spInstanceData;
-    if (ptr && !_InterlockedDecrement(&ptr->refs))
+    if (ptr && !_InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)))
       delete ptr;
   }
 };
 class MagicCaster {
 public:
   void CastAddiction(MagicItem *, bool);
-};
-template <int Index, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned bits;
 };
 template <class T, class H> class BSPointerHandle : public H {
 public:

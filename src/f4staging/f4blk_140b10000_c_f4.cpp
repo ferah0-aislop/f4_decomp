@@ -10,6 +10,9 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140b1c160
 namespace f4m_140b1c160 {
@@ -765,21 +768,9 @@ public:
 }
 }
 
-class NiNode;
-class NiRTTI;
 
 
-// The base of the scene graph objects.  src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
-// A scene graph object.  src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObject {
-};
 
 
 // A BSTArray<NiPointer<NiAVObject> > on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
@@ -1258,17 +1249,8 @@ void FUN_141b0f450(MemoryManager* apManager, uint32_t* apState);
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 
 
-class NiNode;
-class NiRTTI;
 
 
-// The base of the scene graph objects.  src: PC_PDB_2019 NiObject, RTTI (vtable order)
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
 // Data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
 // The extra data that names the node a part was moved to.
@@ -1278,19 +1260,7 @@ public:
     NiNode* pParent;
 };
 
-// A named scene graph object.  src: PC_PDB_2019 NiObjectNET
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
 
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
-};
-
-// A scene graph object with a transform.  src: PC_PDB_2019 NiAVObject
-class NiAVObject : public NiObjectNET {
-};
 
 
 // An array of children.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
@@ -1305,42 +1275,6 @@ public:
     uint16_t m_usGrowBy;
 };
 
-// A scene graph node.  src: PC_PDB_2019 NiNode
-class NiNode : public NiAVObject {
-public:
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    Unknown140b1ce50ChildArray m_kChildren;
-};
 
 // A BSTArray<NiPointer<NiAVObject> > on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown140b1ce50ObjectArray : public BSTArrayHeapAllocator, public BSTArrayBase {

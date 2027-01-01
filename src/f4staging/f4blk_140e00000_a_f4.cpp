@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e0ab30
 namespace f4m_140e0ab30 {
@@ -9,12 +10,11 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long lRefCount; };
 struct TESForm;
 struct BGSObjectInstance {
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->lRefCount) == 0) delete pData;
+        if (pData && _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0) delete pData;
     }
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;

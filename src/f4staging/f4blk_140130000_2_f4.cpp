@@ -4,10 +4,10 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESFile.h"
 
 // @f4 0x140132430
 namespace f4m_140132430 {
-class TESFile;
 struct ThreadSafeFileTable;
 struct DeleteThreadSafeFile;
 
@@ -28,14 +28,12 @@ private:
 struct DeleteThreadSafeFile {};
 void FUN_140133ce0(ThreadSafeFileTable* table, DeleteThreadSafeFile& deleteFile, bool releaseStorage);
 
-class TESFile {
-public:
-    void ClearThreadSafeFiles();
-};
 
+}
 // src: PC_PDB_2019 0x140132430
 void TESFile::ClearThreadSafeFiles()
 {
+    using namespace f4m_140132430;
     const size_t threadSafeFilesOffset = 0x18;
     const size_t capacityOffset = 4;
     const size_t freeEntriesOffset = 8;
@@ -52,7 +50,6 @@ void TESFile::ClearThreadSafeFiles()
     DeleteThreadSafeFile deleteFile;
     FUN_140133ce0(reinterpret_cast<ThreadSafeFileTable*>(table), deleteFile, true);
 }
-}   // namespace f4m_140132430
 
 // @f4 0x140132500
 namespace f4m_140132500 {

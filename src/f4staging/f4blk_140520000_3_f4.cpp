@@ -5,28 +5,13 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
 
 // @f4 0x140523c40
 namespace f4m_140523c40 {
 extern const char *FUN_141b41fe0(const BSFixedString *);
 
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *base;
-};
-class NiObject {
-public:
-  virtual ~NiObject();
-  virtual void DeleteThis();
-  virtual const NiRTTI *GetRTTI() const;
-  long m_uiRefCount;
-  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (newRefCount == 0)
-      DeleteThis();
-  }
-};
 struct GraphicsTexture {
   char pad[0x3d];
   unsigned char levels;
@@ -197,7 +182,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
       char name[260];
       bool rendered = false;
       bool source = false;
-      for (const NiRTTI *rtti = tex->GetRTTI(); rtti; rtti = rtti->base) {
+      for (const NiRTTI *rtti = tex->GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI) {
         if (rtti == &DAT_145c08f78) {
           source = true;
           break;
@@ -247,7 +232,7 @@ bool Script::DumpTexturePalette(const SCRIPT_PARAMETER *apParameters,
                        "%d:\t%s\t%s\t%ux%u\t%u\t%s\trefcount %u\t%u\t%s\r\n",
                        i + 1, category, name, uiw, uih, ulscratch, format,
                        tex->m_uiRefCount - 1, levels,
-                       tex->GetRTTI()->name);
+                       tex->GetRTTI()->m_pcName);
       unsigned __int64 written;
       outfile.setStatus(
           FUN_141b47920(&outfile, buf, strlen(buf) + 1, written));

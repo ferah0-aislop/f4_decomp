@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e58310
 namespace f4m_140e58310 {
@@ -96,15 +98,7 @@ private:
 // The handle manager retains the resolved object. This local ABI view leaves release to the caller.
 
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
 
-template <class T, class Storage = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle {
-    Storage value;
-};
 
 class HandleManager;
 

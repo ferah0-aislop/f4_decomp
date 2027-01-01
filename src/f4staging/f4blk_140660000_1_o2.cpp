@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSObjectInstance.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140661300
 namespace f4m_140661300 {
@@ -183,10 +185,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:
@@ -779,11 +777,6 @@ float FUN_140661be0(ObjectReference* subject, float magnitude)
 // @f4 0x140661c40
 namespace f4m_140661c40 {
 class TESForm;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 struct TESFormVtbl {
   void *slots[0x57];
   TBO_InstanceData *(*GetBaseInstanceData)(const TESForm *);
@@ -858,7 +851,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = pInstanceData;
-    if (data && _InterlockedDecrement(&data->refCount) == 0)
+    if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
       delete data;
   }
   TBO_InstanceData *GetInstanceData() const {

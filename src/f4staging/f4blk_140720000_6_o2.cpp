@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
 #include "TESFaction.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -316,27 +318,9 @@ class TESObjectCELL;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
-    BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
-
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
 enum PACKAGE_OBJECT_TYPE
@@ -470,27 +454,9 @@ class TESObjectCELL;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
-    BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
-
-    Handle m_handle;
-};
 
 // src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
 enum PACKAGE_OBJECT_TYPE
@@ -1183,24 +1149,17 @@ class TESObjectCELL;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
     bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
+    bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -1257,7 +1216,7 @@ private:
     {
         BSPointerHandle<TESObjectREFR> handle;
         if (eLocType == 0)
-            handle.m_handle.m_handle = iRefHandle;
+            handle.m_handle.iBits = iRefHandle;
         return handle;
     }
 
@@ -1572,20 +1531,13 @@ class TESObjectREFR;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
     bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
@@ -1677,7 +1629,7 @@ public:
     {
         BSPointerHandle<TESObjectREFR> handle;
         if (eLocType == 0)
-            handle.m_handle.m_handle = iRefHandle;
+            handle.m_handle.iBits = iRefHandle;
         return handle;
     }
 

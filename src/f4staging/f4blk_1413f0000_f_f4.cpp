@@ -14,6 +14,8 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1413ff920
 #pragma push_macro("VSLOT")
@@ -120,19 +122,7 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class TESObjectCELL;
 class TESWorldSpace;
@@ -248,7 +238,7 @@ BSScript::Variable GameScript::MoveToNearestNavmeshLocFunctor::MoveObject(TESObj
     if (location.ResolveToClosestNavmeshAndTriangle(filter))
     {
         BSPointerHandle<TESObjectREFR> hNone;
-        hNone.kHandle.iHandle = DAT_1438cce04;
+        hNone.iBits = DAT_1438cce04;
         TESObjectCELL* pcell = arObj.pParentCell;
         FUN_1413fe7e0(&arObj, hNone, pcell, arObj.GetWorldspace(), location, arObj.data.angle);
     }
@@ -374,19 +364,7 @@ namespace BSScript
 }
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
 
 class HandleManager;
 

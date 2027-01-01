@@ -106,11 +106,6 @@ struct BaseFormComponent
     void* __vftable;
 };
 
-// IKeywordFormBase  // src: PDB 1.10.155
-struct IKeywordFormBase
-{
-    void* __vftable;
-};
 
 // BGSKeywordForm : BaseFormComponent, IKeywordFormBase  // src: PDB 1.10.155
 

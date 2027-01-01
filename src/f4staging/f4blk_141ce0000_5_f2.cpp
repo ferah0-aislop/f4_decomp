@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <float.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141ce5610
 namespace f4m_141ce5610 {
@@ -171,15 +172,6 @@ public:
     virtual bool Update(float afTime, NiObjectNET* apInterpTarget, float& arValue);
 };
 
-class NiUpdateData {
-public:
-    float fTime;
-    uint32_t uiPad04;
-    NiCamera* pCamera;
-    uint32_t Flags;
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-};
 
 class NiPSysEmitterCtlr {
 public:

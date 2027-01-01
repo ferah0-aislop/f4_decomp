@@ -6,10 +6,11 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140404320
 namespace f4m_140404320 {
-class NiAVObject;
 
 namespace TESModelDB
 {
@@ -37,27 +38,7 @@ namespace BGSMod
     }
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 
-// Holds a read lock for its scope.
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (TESForm: its type at 0x1a)
 class TESForm

@@ -7,6 +7,11 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSSaveGameBuffer.h"
+#include "Actor.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x14116e420
 namespace f4m_14116e420 {
@@ -14,26 +19,10 @@ class HandleManager;
 class BGSLoadGameBuffer;
 class CombatObjectSaveLoadManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
 
-// src: RTTI (Actor: its TESObjectREFR base is at 0)
-class Actor : public TESObjectREFR
-{
-};
+
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
@@ -61,18 +50,9 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: PC_PDB_2019 (BGSSaveGameBuffer)
-class BGSSaveGameBuffer
-{
-public:
-    void SaveVariableSizedValue(unsigned int auiValue);             // src: PC_PDB_2019 0x140d09c70
-    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);  // src: PC_PDB_2019 0x140d09aa0
-};
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer: its BGSSaveGameBuffer base is at 0; its own members are not needed here)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-};
+
 
 // src: PC_PDB_2019 (AITimer; 8 bytes)
 // src: reasoned name (the two times the timer keeps)

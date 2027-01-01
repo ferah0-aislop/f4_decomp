@@ -65,12 +65,6 @@ public:
     T* m_pObject;
 };
 
-// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 
 // A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
 
@@ -345,11 +339,7 @@ public:
     T* const ptr;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Storage {};
 
 class HandleManager;
 

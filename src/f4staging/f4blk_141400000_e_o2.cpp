@@ -5,6 +5,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14140e300
 namespace f4m_14140e300 {
@@ -408,12 +410,6 @@ namespace BSScript
     class IVirtualMachine;
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle
@@ -508,8 +504,6 @@ public:
 };
 
 class TESObjectREFR;
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 namespace GameScript {
 

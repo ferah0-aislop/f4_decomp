@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <xmmintrin.h>
@@ -11,6 +12,7 @@
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1401ddf10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29,13 +31,6 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 
-class NiUpdateData {
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned Flags, RenderObjects, FadeNodeDepth;
-    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 class NiFrustum {
 public:

@@ -1,53 +1,25 @@
 // src/f4staging/f4blk_1401a0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x1401ac3e0
 namespace f4m_1401ac3e0 {
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
 
-    BSReadWriteLock* pLock;
-};
-
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iHandle(arOther.iHandle) {}
-    uint32_t iHandle;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
-};
 
 extern "C" BSPointerHandle<TESObjectREFR> DAT_1438cce04;
 
@@ -306,17 +278,7 @@ public:
     BSReadWriteLock* pLock;
 };
 
-class TESBoundObject;
 
-// src: PC_PDB_2019 (BGSInventoryItem::GetDisplayFullName)
-class BGSInventoryItem
-{
-public:
-    const char* GetDisplayFullName(unsigned int auiStackID) const;
-
-    TESBoundObject* pObject;
-    void* spStack;
-};
 
 // The engine's dynamic array over the shared allocator and base.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>)
 template <class T>
@@ -449,27 +411,8 @@ void FUN_1401ac6c0(Table_1401ac6c0* table, void* key, void* arg, uint32_t flags)
 namespace f4m_1401ac7f0 {
 // src: PC_PDB_2019 0x1401ac7f0
 
-class TESBoundObject;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriter;
-    long iCount;
-};
 
-// Holds a read lock for the lifetime of the scope.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock* pLock;
-};
 
 class BGSInventoryItem {
 public:
@@ -529,19 +472,7 @@ namespace f4m_1401acaa0 {
 class TESForm;
 class BGSInventoryItem;
 
-template <uint32_t IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
-};
 
 class TESObjectREFR;
 

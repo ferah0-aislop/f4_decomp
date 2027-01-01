@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -109,13 +110,6 @@ struct BSTTuple
 };
 
 
-// src: PDB 1.10.155 (the handle template and the inventory interface's handle type)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 namespace InventoryInterface
 {

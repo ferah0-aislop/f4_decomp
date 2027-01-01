@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,12 +24,6 @@ namespace f4m_140bf3d80 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-template <int tiIndexBits, int tiAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
 
 template <class T, class THandle>
@@ -316,7 +311,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject)
     {
-        const unsigned int uiBits = arHandle.uiBits;
+        const unsigned int uiBits = arHandle.iBits;
         if (uiBits != 0)
         {
             const unsigned int uiIndex = uiBits & HandleEntry::INDEX_MASK;
@@ -326,7 +321,7 @@ public:
             if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
                 || arspObject.m_pObject->QHandleEntryIndex() != uiIndex)
             {
-                arHandle.uiBits = 0;
+                arHandle.iBits = 0;
                 arspObject = 0;
             }
         }
@@ -632,13 +627,13 @@ extern const char* DAT_1436dbb88;    // "Output"
 inline NiPointer<TESObjectREFR> QWireEnd(const TESObjectREFR& arWire, TESObjectREFR& arGate)
 {
     ObjectRefHandle hStart, hEnd;
-    hStart.uiBits = 0;
-    hEnd.uiBits = 0;
+    hStart.iBits = 0;
+    hEnd.iBits = 0;
     int iStartIndex = 0;
     int iEndIndex = 0;
     SplineUtils::GetEndPointsForSpline(arWire, hStart, iStartIndex, hEnd, iEndIndex);
     NiPointer<TESObjectREFR> spOther;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hStart.uiBits != arGate.GetHandle().uiBits ? hStart : hEnd, spOther);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hStart.iBits != arGate.GetHandle().iBits ? hStart : hEnd, spOther);
     return spOther;
 }
 

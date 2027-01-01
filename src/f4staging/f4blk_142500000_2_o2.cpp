@@ -6,6 +6,8 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1425020a0
 namespace f4m_1425020a0 {
@@ -665,27 +667,10 @@ void FUN_142502b70(Self_142502b70* object, void* context)
 namespace f4m_142502c60 {
 class MovementAgentActorState;
 
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
-// src: modding community (BSAutoReadLock: locks for reading for its lifetime)
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { FUN_141b10930(lock); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 // src: RTTI (slot 1 of MovementAgentActorState's vtable); the function's name is not known. Takes and drops the read
 // lock at +0x40 and returns the interface at +0x8.

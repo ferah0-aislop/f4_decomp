@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140080000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
@@ -459,15 +460,6 @@ void FUN_140087cd0(ExtraDataList* list, const ReferenceHandle& handle)
 namespace f4m_140087dd0 {
 class TESObjectREFR;
 
-template <uint32_t Bits, uint32_t GenBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t handle;
-
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
-};
 
 
 class BSExtraData
@@ -541,7 +533,7 @@ void ExtraDataList::SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, B
     scope.Enter(0x5e);
 
     ExtraReferenceHandles* extra = static_cast<ExtraReferenceHandles*>(FUN_1400436a0(this, 0x1c));
-    if (!extra && ahContRef.handle != 0)
+    if (!extra && ahContRef.iBits != 0)
     {
         void* memory = AllocateExtra(sizeof(ExtraReferenceHandles));
         extra = memory ? new (memory) ExtraReferenceHandles() : 0;
@@ -550,7 +542,7 @@ void ExtraDataList::SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, B
 
     if (extra)
     {
-        extra->containerHandle = ahContRef.handle;
+        extra->containerHandle = ahContRef.iBits;
     }
 
     scope.Leave();

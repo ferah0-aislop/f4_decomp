@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1403a0000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "NiUpdateData.h"
 
 // @f4 0x1403a18f0
 namespace f4m_1403a18f0 {
@@ -42,16 +44,6 @@ struct HeightBounds {
     float maxZ;
 };
 
-struct NiUpdateData {
-    float time;
-    uint32_t pad04;
-    void* camera;
-    uint32_t flags10;
-    uint32_t flags14;
-    uint32_t flags18;
-
-    NiUpdateData() : time(0.0f), camera(0), flags10(0), flags14(0), flags18(0) {}
-};
 
 struct LandCallback {
     void (*callback)();

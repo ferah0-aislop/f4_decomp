@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140a90000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140a93040
 namespace f4m_140a93040 {
@@ -127,18 +130,6 @@ void FUN_140a930b0(Container_140a930b0* self)
 
 // @f4 0x140a93220
 namespace f4m_140a93220 {
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    bool operator==(const BSUntypedPointerHandle& other) const { return iHandle == other.iHandle; }
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 class TESObjectREFR;
 
 // The state of the HUD's quick container view.  src: PC_PDB_2019 (struct name); layout src: reasoned (the container
@@ -198,12 +189,6 @@ namespace f4m_140a93640 {
 // Reference handles and smart pointers, with BSPointerHandleManagerInterface::GetSmartPointer's body visible as in the
 // game's headers (its callers are compiled knowing it does not keep the pointer it fills).
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
@@ -303,7 +288,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arspPointer)
 {
-    unsigned int uiHandle = ahHandle.kHandle.uiHandle;
+    unsigned int uiHandle = ahHandle.kHandle.iBits;
     if (uiHandle)
     {
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
@@ -313,7 +298,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
             (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
         {
-            ahHandle.kHandle.uiHandle = 0;
+            ahHandle.kHandle.iBits = 0;
             arspPointer = 0;
         }
     }
@@ -386,7 +371,7 @@ BSPointerHandle<TESObjectREFR> QuickContainerRefLambda::operator()() const
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hContainer, spcontainer);
     if (!spcontainer)
         hContainer = DAT_1438cce04;
-    else if (TESObjectREFR::IsAshPile(*spcontainer) && spcontainer->QExtraList()->GetAshPileRef().kHandle.uiHandle)
+    else if (TESObjectREFR::IsAshPile(*spcontainer) && spcontainer->QExtraList()->GetAshPileRef().kHandle.iBits)
         hContainer = spcontainer->QExtraList()->GetAshPileRef();
     return hContainer;
 }

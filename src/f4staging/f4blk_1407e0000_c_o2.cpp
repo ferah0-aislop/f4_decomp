@@ -511,18 +511,12 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 
 extern uint32_t DAT_1438cce04;
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-	BSPointerHandle() { handle.handle = DAT_1438cce04; }
+	BSPointerHandle() { handle.iBits = DAT_1438cce04; }
 
 	Handle handle;
 };
@@ -623,7 +617,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* buffer)
 				buffer->LoadFormID(formID);
 				TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(formID));
 				BSPointerHandle<TESObjectREFR> handle = BSPointerHandleManagerInterface<TESObjectREFR>::GetHandle(ref);
-				memberData[i] = handle.handle.handle;
+				memberData[i] = handle.handle.iBits;
 			}
 			break;
 		case 1:

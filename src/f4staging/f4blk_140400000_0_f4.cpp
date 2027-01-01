@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140400370
 namespace f4m_140400370 {
@@ -212,25 +214,9 @@ float fn_1404006e0(Obj4006e0* self, Arg4006e0* arg) {
 
 // @f4 0x140400aa0
 namespace f4m_140400aa0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockValue;
-};
 void FUN_141b10930(BSReadWriteLock* lock);
 void FUN_141b10bf0(BSReadWriteLock* lock);
 
-struct BSAutoReadLock {
-    __forceinline explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) {
-        FUN_141b10930(lock);
-    }
-    __forceinline ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
 
 struct ValueKey;
 struct ValueTable;

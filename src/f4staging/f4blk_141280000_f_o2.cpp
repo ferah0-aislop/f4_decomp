@@ -6,32 +6,16 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiAVObject.h"
 
 // @f4 0x14128f020
 namespace f4m_14128f020 {
-// A runtime type information node; the base-type chain hangs off it.  // src: PDB 1.10.155
-struct NiRTTI {
-    const char* m_pcName;       // 0x00
-    const NiRTTI* m_pkBaseRTTI; // 0x08
-};
 
 // An interned string holding an object's name.  // src: PDB 1.10.155
 
 
-struct NiTimeController;
-struct NiNode;
-struct NiAVObject;
 
-// A scene-graph object: reference count at 0x08, name at 0x10, parent node at 0x28.  // src: PDB 1.10.155
-struct NiAVObject {
-    void** m_pVtbl;                    // 0x00  ReleaseRef, DeleteThis, ...
-    volatile long m_uiRefCount;        // 0x08
-    int m_iPad0C;                      // 0x0C
-    BSFixedString m_kName;             // 0x10
-    NiTimeController* m_pkControllers; // 0x18
-    void* pExtra;                      // 0x20
-    NiNode* m_pkParent;                // 0x28
-};
 
 // One slot of the scatter table: the key, its value and the next slot in its chain.  // src: PDB 1.10.155
 struct ScatterTableEntry {
@@ -104,7 +88,7 @@ __int64 __fastcall FUN_14128f020(SceneGraphVisitor* apVisitor, NiAVObject* apObj
 add_entry:
     aKey.m_pObject = apObject;
     aValue = apObject->m_pkParent;
-    _InterlockedIncrement(&apObject->m_uiRefCount);
+    _InterlockedIncrement(reinterpret_cast<volatile long*>(&apObject->m_uiRefCount));
 
     SceneGraphMap* pMap = &apVisitor->m_pCollector->m_kMap;
     FUN_141b10830(&aiCRC, (__int64)apObject, 0);
@@ -113,7 +97,7 @@ add_entry:
         (NoOpPreviousValueFunctor*)&cPrevious))
         FUN_141295a60(pMap);
 
-    if (_InterlockedDecrement(&apObject->m_uiRefCount) == 0)
+    if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&apObject->m_uiRefCount)) == 0)
         ((void (__fastcall*)(NiAVObject*))(*(void***)apObject)[0x08 / 8])(apObject);
 
     return 0;

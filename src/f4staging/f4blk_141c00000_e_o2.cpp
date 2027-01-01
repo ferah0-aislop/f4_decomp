@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c0e1e0
 namespace f4m_141c0e1e0 {
@@ -456,15 +457,6 @@ extern "C" bool FUN_141c0e690(Cls_141c0e690* self, Cls_141c0e690* a, Cls_141c0e6
 namespace f4m_141c0e6e0 {
 // src: PC_PDB_2019 0x141c0e6e0 (Gamebryo/CoreLibs/NiAnimation/NiControllerManager.cpp)
 
-// src: PC_PDB_2019 (NiRTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;          // 00
-    const NiRTTI* m_pkBaseRTTI;    // 08
-};
 
 // src: PC_PDB_2019 (NiObject, reduced: the RTTI vslot)
 class NiObject
@@ -641,13 +633,6 @@ void NiControllerManager::ClearCumulativeAnimations()
 
 // @f4 0x141c0e7c0
 namespace f4m_141c0e7c0 {
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject {
 public:
@@ -896,11 +881,6 @@ namespace f4m_141c0e8b0 {
 // When enabled, takes the first child of the node, looks up its named extra object, asks that for its controller and,
 // when the controller is of the expected NiRTTI type, passes it the argument.
 
-struct NiRTTI
-{
-	const char* name;        // 00
-	const NiRTTI* baseRTTI;  // 08
-};
 
 extern const NiRTTI DAT_145c0a9e0;  // RTTI of the controller type
 extern const char DAT_145c0a960;    // name of the extra object
@@ -966,7 +946,7 @@ public:
 
 	bool IsKindOf(const NiRTTI& a_rtti)
 	{
-		for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->baseRTTI) {
+		for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI) {
 			if (rtti == &a_rtti)
 				return true;
 		}

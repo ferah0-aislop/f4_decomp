@@ -5,6 +5,7 @@
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
+#include "NiRTTI.h"
 
 // @f4 0x140418060
 namespace f4m_140418060 {
@@ -294,12 +295,6 @@ bool HasSafeLinkData(const ExtraDataList& arExtra)
 
 // @f4 0x140418490
 namespace f4m_140418490 {
-class NiRTTI
-{
-public:
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
 
 class NiTimeController;
 class NiSwitchNode;
@@ -334,7 +329,7 @@ public:
 
     bool IsKindOf(const NiRTTI* apRTTI) const
     {
-        for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->pBaseRTTI)
+        for (const NiRTTI* rtti = GetRTTI(); rtti; rtti = rtti->m_pkBaseRTTI)
         {
             if (rtti == apRTTI)
                 return true;

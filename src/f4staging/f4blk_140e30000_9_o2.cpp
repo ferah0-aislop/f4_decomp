@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140e30000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1287,14 +1288,6 @@ void Owner::Remove(void* obj)
 namespace f4m_140e39c40 {
 class Actor;
 
-template <unsigned int FREE_LIST_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
-    uint32_t iBits;
-};
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -1858,8 +1851,6 @@ bool Handler_140e39e10::FUN_140e39e10(Actor_140e39e10* actor)
 namespace f4m_140e39f20 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class Actor;
-template<unsigned IndexBits,unsigned AgeBits>class BSUntypedPointerHandle {public:unsigned iBits;BSUntypedPointerHandle(const BSUntypedPointerHandle&o):iBits(o.iBits){}};
-template<class T,class H=BSUntypedPointerHandle<21,5> >class BSPointerHandle:public H {public:BSPointerHandle(const BSPointerHandle&o):H(o){}};
 typedef BSPointerHandle<Actor> ActorHandle;
 namespace {struct RandomDialogueFunctor {Actor*pStartActor;};}
 extern BSContainer::ForEachResult FUN_140e61b60(RandomDialogueFunctor*,ActorHandle);

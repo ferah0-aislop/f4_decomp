@@ -371,10 +371,6 @@ bool Actor::FUN_140daeab0(const NiPoint3& position, void* target, float speed)
 
 // @f4 0x140daeb70
 namespace f4m_140daeb70 {
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
 
 class TESObjectREFR;
@@ -417,7 +413,7 @@ public:
             const unsigned flyState = (stateFlags >> 14) & 7;
             if (flyState == kNotFlying || flyState == kHovering) {
                 const AIProcess* process = pCurrentProcess;
-                if (GetCurrentProcessType() != kHighProcess || !process->GetPathLookAtTarget().value)
+                if (GetCurrentProcessType() != kHighProcess || !process->GetPathLookAtTarget().iBits)
                     return true;
             }
         }

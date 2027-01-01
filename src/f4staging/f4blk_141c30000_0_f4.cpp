@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c30300
 namespace f4m_141c30300 {
@@ -30,13 +31,6 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 inline const BSFixedString& BSFixedString::QEmptyString() { return BSShaderDataEmptyPath(); }
 
 
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject : public NiRefObject {
 public:
@@ -436,13 +430,6 @@ void NiOldAnimationConverter::ConvertLookAtController(NiLookAtController* pkCont
 namespace f4m_141c306f0 {
 
 
-class NiRTTI {
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 class NiObject : public NiRefObject {
 public:

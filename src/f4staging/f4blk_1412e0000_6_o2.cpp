@@ -5,6 +5,8 @@
 #include <new>
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1412e6000
 namespace f4m_1412e6000 {
@@ -132,8 +134,6 @@ namespace f4m_1412e6080 {
 namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
 
 class TESObjectREFR;
-template <unsigned B, unsigned S> class BSUntypedPointerHandle { public: unsigned int bits; };
-template <class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle { public: H h; };
 
 class ExtraDataList {
 public:

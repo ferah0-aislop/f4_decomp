@@ -27,6 +27,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14047d030
 namespace f4m_14047d030 {
@@ -86,13 +88,7 @@ class TESFileArray;
 
 
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
-    Handle handle;
-};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

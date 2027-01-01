@@ -1,7 +1,10 @@
 // src/f4staging/f4blk_1409f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1409f8790
 namespace f4m_1409f8790 {
@@ -33,16 +36,7 @@ public:
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-template <unsigned int A, unsigned int B> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iHandle(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &arOther)
-      : iHandle(arOther.iHandle) {}
-  unsigned int iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class TESObjectREFR;
 
@@ -111,7 +105,7 @@ public:
 const PipboyCommandResult *FastTravelCommand::DoExecute() {
   BSPointerHandle<TESObjectREFR> locationHandle =
       DAT_1458d0af0->MapData.GetTravelLocationRefr(uiMarkerId);
-  if (locationHandle.iHandle != DAT_1438cce04.iHandle)
+  if (locationHandle.iBits != DAT_1438cce04.iBits)
     DAT_145aa4388->QueueFastTravel(locationHandle, true);
   return new FastTravelCommandResult(uiCommandId, true, true, BSString());
 }

@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14073b2c0
 namespace f4m_14073b2c0 {
@@ -22,11 +23,6 @@ class NiQuaternion;
 class TES;
 class HandleManager;
 
-template <unsigned int BITS, unsigned int SHIFT>
-class BSUntypedPointerHandle {
-public:
-    unsigned int m_handle;
-};
 
 template <class T, class H>
 class BSPointerHandle {

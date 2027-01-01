@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e1c390
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,17 +22,12 @@ class SpellItem : public TESForm {
 public:
     enum { FormType = 0x19 };
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    volatile long uiRefCount;
-};
 template<class T> class BSTSmartPointer {
 public:
     T* ptr;
     ~BSTSmartPointer() {
         T* instance = ptr;
-        if (instance && _InterlockedExchangeAdd(&instance->uiRefCount, -1) - 1 == 0)
+        if (instance && _InterlockedExchangeAdd(reinterpret_cast<volatile long*>(&instance->uiRefCount), -1) - 1 == 0)
             delete instance;
     }
 };

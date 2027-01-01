@@ -675,13 +675,6 @@ namespace f4m_14080a780 {
 class TESObjectREFR;
 class bhkWorld;
 
-// Handle to an object in the handle table: 21 index bits, 5 age bits.
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 class hkbSpatialQueryInterface
@@ -798,12 +791,6 @@ class hkbCharacter;
 // src: PC_PDB_2019
 class TESObjectREFR;
 
-// src: PC_PDB_2019
-template <uint32_t IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 
 // src: PC_PDB_2019

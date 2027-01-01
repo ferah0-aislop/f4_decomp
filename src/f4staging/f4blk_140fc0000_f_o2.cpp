@@ -1,45 +1,25 @@
 // src/f4staging/f4blk_140fc0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiPoint3.h"
+#include "NiTransform.h"
 
 
 // @f4 0x140fcf5a0
 namespace f4m_140fcf5a0 {
 // src: PC_PDB_2019 0x140fcf5a0
 
-struct NiPoint3 {
-	float x, y, z;
-	NiPoint3() {}
-	NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-	NiPoint3& operator=(const NiPoint3& o)
-	{
-		x = o.x;
-		y = o.y;
-		z = o.z;
-		return *this;
-	}
-};
 
-struct NiMatrix3 {
-	float m_pEntry[3][3];
-};
 
-struct NiTransform {
-	NiMatrix3 m_Rotate;
-	char _pad24[12];
-	NiPoint3 m_Translate;
-	float m_fScale;
-};
 
-struct NiRTTI {
-	const char* m_pcName;
-	const NiRTTI* m_pkBaseRTTI;
-};
 
-class NiAVObject;
-class NiNode;
 
 
 template <class T>
@@ -53,33 +33,9 @@ public:
 	unsigned short _pad;
 };
 
-class NiObject {
-public:
-	virtual void* DeleteThis(unsigned int);
-	virtual void Unk01();
-	virtual const NiRTTI* GetRTTI() const;
-	virtual void Unk03();
-	virtual NiNode* IsNode();
-};
 
-class NiObjectNET : public NiObject {
-public:
-	char _pad08[40 - 8];
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-	NiNode* m_pkParent;
-	NiTransform m_kLocal;
-	NiTransform m_kWorld;
-	char _pad_rest[288 - 176];
-};
 
-class NiNode : public NiAVObject {
-public:
-	NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-	char _pad[320 - 312];
-};
 
 extern const NiRTTI g_146098ca8;
 

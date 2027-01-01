@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x140644a50
 namespace f4m_140644a50 {
@@ -17,11 +18,6 @@ namespace f4m_140644a50 {
 class NiNode;
 class NiAVObject;
 
-struct NiRTTI
-{
-    const char*  pName;       // 0x00
-    const NiRTTI* pBaseRTTI;  // 0x08
-};
 
 extern const NiRTTI DAT_145c0a160;   // run-time type the model itself must have when it is not a node
 
@@ -89,7 +85,7 @@ public:
     // The object itself when it is of, or derives from, the given type; else null.
     static NiObject* DynamicCast(const NiRTTI* apRTTI, NiObject* apObject)
     {
-        for (const NiRTTI* pRTTI = apObject->GetRTTI(); pRTTI; pRTTI = pRTTI->pBaseRTTI)
+        for (const NiRTTI* pRTTI = apObject->GetRTTI(); pRTTI; pRTTI = pRTTI->m_pkBaseRTTI)
         {
             if (pRTTI == apRTTI)
                 return apObject;

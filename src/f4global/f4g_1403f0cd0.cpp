@@ -16,6 +16,7 @@
 #include "TESObjectCELL.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "NiUpdateData.h"
 class TESObjectREFR;
 #include "BSPointerHandle.h"
 template <>
@@ -119,15 +120,6 @@ public:
 };
 extern const NiQuaternion DAT_143848c00;
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject
 {

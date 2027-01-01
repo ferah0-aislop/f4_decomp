@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
+#include "NiAVObject.h"
 
 // @f4 0x141bcd180
 namespace f4m_141bcd180 {
@@ -531,8 +532,6 @@ unsigned __int64 FUN_141bcdab0(unsigned __int64 auiArg0, unsigned __int64 auiArg
 
 // @f4 0x141bcdb60
 namespace f4m_141bcdb60 {
-class NiCloningProcess;
-class NiObject;
 
 
 
@@ -540,14 +539,6 @@ class NiSkinInstance;
 struct NiSkinData;
 struct NiSkinPartition;
 
-class NiObject
-{
-public:
-    // src: PC_PDB_2019 0x141b949a0
-    void CopyMembers(NiObject*, NiCloningProcess&);
-
-    uint8_t unknown000[0x10];
-};
 
 class NiSkinInstance : public NiObject
 {
@@ -714,31 +705,7 @@ namespace f4m_141bcdd60 {
 
 
 // Private stand-ins until include/ has the types.
-class NiRTTI;
-class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class BSGeometry;
-class NiTriStrips;
-class BSTriShape;
-class BSDynamicTriShape;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class NiGeometry;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiParticles;
-class NiParticleSystem;
-class BSLines;
-class NiLight;
-class bhkNiCollisionObject;
-class bhkBlendCollisionObject;
-class bhkRigidBody;
-class bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-class NiCloningProcess;
-class NiStream;
+
 
 // Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
 class NiObject
@@ -782,9 +749,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-class NiAVObject : public NiObject
-{
-};
 
 // src: RTTI (NiSkinData); the bone count at +0x58.
 class NiSkinData : public NiObject
@@ -1010,47 +974,6 @@ class bhkNPCollisionObject;
 class NiCloningProcess;
 class NiStream;
 
-// Gamebryo's base object: its virtual slots 00-1F after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& cloneData);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* object);
-
-    bool FUN_141b94a90(NiObject* object);   // NiObject::IsEqual, the base class's own
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiSkinInstance); a private stand-in until include/ has the type.
 class NiSkinInstance : public NiObject
@@ -1064,7 +987,7 @@ public:
 
 bool NiSkinInstance::FUN_141bcdec0(NiObject* object)
 {
-    if (!NiObject::FUN_141b94a90(object))
+    if (!NiObject::IsEqual(object))
         return false;
     NiSkinInstance* other = static_cast<NiSkinInstance*>(object);
     if (!skinData->IsEqual(other->skinData))

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "TESDescription.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1401f4010
 namespace f4m_1401f4010 {
@@ -263,11 +264,6 @@ public:
     uint32_t flags;
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle_1401f44d0 {
-public:
-    uint32_t bits;
-};
 
 class TESObjectREFR_1401f44d0;
 

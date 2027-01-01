@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "NiRTTI.h"
 
 // @f4 0x1404b1d50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -28,15 +29,6 @@ public:
     uint32_t uiPrevious;
 };
 
-// src: PC_PDB_2019 (NiRTTI: the class name and the base class's RTTI)
-class NiRTTI
-{
-public:
-    const NiRTTI* GetBaseRTTI() const { return m_pkBaseRTTI; }
-
-    const char* m_pcName;          // 0x00
-    const NiRTTI* m_pkBaseRTTI;    // 0x08
-};
 
 // src: PC_PDB_2019 (NiObject; slot 2 is GetRTTI)
 class NiObject : public NiRefObject

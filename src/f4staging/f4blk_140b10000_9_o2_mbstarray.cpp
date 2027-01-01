@@ -7,13 +7,12 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b19080
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140b19080 {
 #define BSTARRAY_SPECIAL_MEMBERS
-class TESBoundObject;
-class ExtraDataList;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
@@ -23,23 +22,7 @@ public:
 };
 struct INSTANCE_FILTER;
 class TESObjectREFR;
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned bits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectHandle;
-class BGSInventoryItem {
-public:
-  struct Stack {
-    char refState[16];
-    Stack *spNextStack;
-    ExtraDataList *spExtra;
-    int uiCount;
-    unsigned short usFlags;
-  };
-  TESBoundObject *object;
-  Stack *stackData;
-};
 class BGSInventoryInterface {
 public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned &) const;
@@ -247,7 +230,7 @@ inline void VisitInventoryStacks(SelectStack &visitStack) {
     visitStack.entryIndex = 0;
     unsigned stackIndex = 0;
     int result = 1;
-    BGSInventoryItem::Stack *stack = current->stackData;
+    BGSInventoryItem::Stack *stack = current->pStackData;
     while (result == 1 && stack) {
       result = visitStack(*stack, stackIndex);
       stack = stack->spNextStack;
@@ -267,7 +250,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
   unsigned uistackToUse = entry.usStackIndexA.data()[0];
   SelectStack visitStack(entry, uistackToUse);
   VisitInventoryStacks(visitStack);
-  RemoveItemData remdata(item->object, 1, 0, uistackToUse, 0, 0, 0);
+  RemoveItemData remdata(item->pObject, 1, 0, uistackToUse, 0, 0, 0);
   DAT_145aa4388->RemoveItem(remdata);
   UpdateOptimizedAutoBuildInv();
   methods->UpdateItemList(this, false);

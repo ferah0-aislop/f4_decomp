@@ -13,6 +13,7 @@
 #include <math.h>
 #include <float.h>
 #include "ExtraDataList.h"
+#include "BSAutoReadLock.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 
@@ -68,16 +69,6 @@ template <class T> static inline void DestroyEntry(T* item) { item->~T(); }
 static inline void DestroyEntry(BSPathingLocation* item) { FUN_1424891c0(item); }
 
 float GetAngleDelta(float afStartAngle, float afTargetAngle);
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-    BSReadWriteLock* pLock;
-};
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {

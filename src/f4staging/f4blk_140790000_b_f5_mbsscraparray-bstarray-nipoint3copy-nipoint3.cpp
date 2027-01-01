@@ -14,6 +14,7 @@
 #include <math.h>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14079b500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,11 +29,6 @@ namespace f4m_14079b500 {
 
 extern const NiPoint3 DAT_145c08da0; // NiPoint3::ZERO
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 
 
 template <class T> class NiPointer {
@@ -74,7 +70,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut)
 {
-    const unsigned int iBits = aHandle.uiHandle;
+    const unsigned int iBits = aHandle.iBits;
     if (iBits) {
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;

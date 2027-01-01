@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x142830180
 namespace f4m_142830180 {
@@ -794,7 +795,6 @@ public:
     template<class P0> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0);
 };
 
-class BSGeometry : public NiRefObject {};
 
 template<class T> class NiPointer {
     T* ptr;

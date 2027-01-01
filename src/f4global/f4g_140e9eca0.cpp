@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -20,6 +21,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandleManager.h"
 #include "BGSObjectInstance.h"
+#include "NiUpdateData.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -447,7 +449,6 @@ public:
     float m_fRadius;         // 0C
 };
 
-class NiUpdateData;
 
 // src: PDB 1.10.155 (members, the size, Update)
 class NiAVObject
@@ -462,23 +463,6 @@ public:
     uint8_t unknown0C0[0x120 - 0xC0];
 };
 
-// src: PDB 1.10.155 0x1400d2800 (the constructor, with its parameters); src: PDB 1.10.155 (class and members)
-class NiUpdateData
-{
-public:
-    NiUpdateData(float aTime, unsigned int aFlags)
-        : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0)
-    {
-    }
-
-    void SetCamera(NiCamera* apCamera) { pCamera = apCamera; }
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (base TESForm)
 class TESObject : public TESForm

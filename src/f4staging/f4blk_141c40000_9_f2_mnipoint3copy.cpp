@@ -11,6 +11,9 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
 
 // @f4 0x141c49640
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -20,25 +23,8 @@ namespace f4m_141c49640 {
 // src: PC_PDB_2019 0x141c49640
 
 
-class NiPoint4
-{
-public:
-    float x, y, z, w;
-};
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
 
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 class NiQuaternion
 {
@@ -142,15 +128,8 @@ public:
 
 class NiTimeController;
 class NiExtraDataContainer;
-class NiNode;
 
 
-class NiAVObject : public NiObjectNET
-{
-public:
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-};
 
 class NiTransformData : public NiObject
 {

@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "TESForm.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x1402f3290
 namespace f4m_1402f3290 {
@@ -766,12 +768,6 @@ int FUN_1402f3e40(Holder_1402f3e40* self, Mod_1402f3e40* mod)
 namespace f4m_1402f3f20 {
 extern BSFixedString DAT_146542bc0;
 
-class NiObjectNET
-{
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
-class NiAVObject : public NiObjectNET {};
 
 namespace BSConnectPoint { struct Parent; }
 typedef BSConnectPoint::Parent* Entry;

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "Setting.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 class Actor;
 class ActorValueInfo;
@@ -155,12 +156,6 @@ public:
     TObject* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: a reference-counted instance record)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019 (BGSTypedFormValuePair arrays read from the instance data)
 struct BGSTypedFormValuePairArray;

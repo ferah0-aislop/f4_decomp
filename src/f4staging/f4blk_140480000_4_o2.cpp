@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "LOADED_REF_DATA.h"
+#include "NiObject.h"
 
 // @f4 0x140484360
 namespace f4m_140484360 {
@@ -40,23 +41,9 @@ uint32_t FUN_140484390(uint64_t arg1)
 
 // @f4 0x1404843d0
 namespace f4m_1404843d0 {
-class NiRTTI;
 class NiTimeController;
 class NiExtraData;
-class BSFadeNode;
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual BSFadeNode* IsFadeNode() throw();
-
-    char pad08[0x08];
-};
 
 class NiObjectNET : public NiObject {
 public:

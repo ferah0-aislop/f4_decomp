@@ -1175,10 +1175,6 @@ public:
     }
   }
 };
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 class HandleManager;
@@ -1191,9 +1187,9 @@ template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -1318,7 +1314,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, TESTopic *apGreetTopic,
           } else {
             voice.RunResult(EndScript, false);
             voice.RunStartSceneOnEndResult();
-            apActor->hDialogueItemTarget.value = DAT_1438cce04;
+            apActor->hDialogueItemTarget.iBits = DAT_1438cce04;
           }
         }
       } else

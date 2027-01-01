@@ -10,6 +10,7 @@
 #include "TESFaction.h"
 #include "BGSSaveGameBuffer.h"
 #include "TESObjectCELL.h"
+#include "BGSLocation.h"
 
 // @f4 0x140385060
 namespace f4m_140385060 {
@@ -56,13 +57,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-    uint8_t pad1B[0x5];
-};
 
 // Form types.  src: modding community (CommonLibF4 ENUM_FORM_ID values)
 enum ENUM_FORM_ID {
@@ -70,9 +64,6 @@ enum ENUM_FORM_ID {
     kLCTN = 0x6b
 };
 
-// A location.  src: RTTI
-class BGSLocation : public TESForm {
-};
 
 // _lambda_15106a3c1d8b865cc749c66cef9b00d1_: the work done on each location (its type has no name in C++).
 struct LocationWork15106a3c {

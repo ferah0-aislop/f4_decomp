@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14142a3f0
 namespace f4m_14142a3f0 {
@@ -106,8 +108,6 @@ extern void* DAT_142da7638;          // DisableFunctor vtable
 extern unsigned __int64 DAT_145b5b6d8; // current time stamp
 
 class TESObjectREFR;
-template <int A, int B> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class TESObjectREFR
 {

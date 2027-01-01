@@ -8,6 +8,10 @@
 #include "TESObjectREFR.h"
 #include "TESBoundObject.h"
 #include "BGSObjectInstance.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
+#include "BGSInventoryItem.h"
 
 // @f4 0x140de5030
 namespace f4m_140de5030 {
@@ -438,21 +442,6 @@ namespace BSContainer
 	};
 }
 
-class TBO_InstanceData
-{
-public:
-	virtual ~TBO_InstanceData();
-
-	void DecRefCount()
-	{
-		if (!_InterlockedDecrement(&refCount))
-		{
-			delete this;
-		}
-	}
-
-	volatile long refCount;
-};
 
 
 class Actor;
@@ -464,7 +453,7 @@ public:
 	~BSTSmartPointer()
 	{
 		T* pObj = pObject;
-		if (pObj && _InterlockedDecrement(&pObj->refCount) == 0)
+		if (pObj && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pObj->uiRefCount)) == 0)
 		{
 			delete pObj;
 		}
@@ -482,15 +471,6 @@ public:
 	BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
-class BGSInventoryItem
-{
-public:
-	TBO_InstanceData* GetInstanceData(unsigned auiStackIndex) const throw();
-	unsigned GetEquippedCount() const throw();
-
-	TESBoundObject* pObject;
-	void* spStackData;
-};
 
 class TESWeightForm
 {
@@ -805,17 +785,8 @@ namespace f4m_140de5f60 {
 // to detect the criminal (and the victim, when the victim is an actor) and is collected as a crime responder.
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21, 5>, BSPointerHandle<T>)
-template <int FREE_LIST_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return iBits == arOther.iBits; }
 
-    uint32_t iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 class Actor;
 

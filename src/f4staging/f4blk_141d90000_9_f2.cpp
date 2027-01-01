@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiAVObject.h"
+#include "NiBound.h"
 
 // @f4 0x141d99310
 namespace f4m_141d99310 {
@@ -51,19 +53,7 @@ float FUN_141d99310(Obj* self)
 
 // @f4 0x141d997a0
 namespace f4m_141d997a0 {
-// The world bounding sphere of a scene graph object.
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
 
-class NiAVObject
-{
-public:
-    char m_pad[0xb0];
-    NiBound worldBound;  // +0xb0
-};
 
 // Holds the distance from a point to the edge of an object's bound.
 class BoundDistanceTracker
@@ -80,10 +70,10 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& point, const NiAVObjec
 {
     if (object)
     {
-        float dx = point.x - object->worldBound.center.x;
-        float dy = point.y - object->worldBound.center.y;
-        float dz = point.z - object->worldBound.center.z;
-        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - object->worldBound.radius;
+        float dx = point.x - object->m_kWorldBound.m_kCenter.x;
+        float dy = point.y - object->m_kWorldBound.m_kCenter.y;
+        float dz = point.z - object->m_kWorldBound.m_kCenter.z;
+        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - object->m_kWorldBound.m_fRadius;
         distanceToBound = distance > 0.0f ? distance : 0.0f;
     }
 }

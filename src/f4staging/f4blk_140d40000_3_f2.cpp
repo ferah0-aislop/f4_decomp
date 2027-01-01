@@ -8,10 +8,6 @@
 // @f4 0x140d43060
 namespace f4m_140d43060 {
 class Actor;
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    unsigned handle;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 template <class K, class V>

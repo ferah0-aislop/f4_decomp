@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141260000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -16,6 +17,9 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -91,18 +95,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 };
 
-class TESForm;
-class TBO_InstanceData;
 
 
 // A placed object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: BSHandleRefObject at
 // +20)
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-    uint8_t pad08[0x18];
-    BSHandleRefObject handleRef;   // +20
-};
+
 
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -112,7 +109,7 @@ public:
     ~NiPointer()
     {
         if (ptr) {
-            ptr->handleRef.DecRefCount();
+            ptr->BSHandleRefObject::DecRefCount();
         }
     }
     T* ptr;
@@ -140,15 +137,6 @@ public:
     static float GetFormWeight(const TESForm* form, const TBO_InstanceData* instance);
 };
 
-// An item in an inventory.  src: PC_PDB_2019 (class name)
-class BGSInventoryItem {
-public:
-    // src: PC_PDB_2019 (bound names)
-    TBO_InstanceData* GetInstanceData(unsigned int stack) const;
-    int GetInventoryValue(unsigned int stack, bool scaled) const;
-
-    TESForm* object;
-};
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
 // handle +0, the stack indexes as a small array +8)
@@ -281,7 +269,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
             }
             arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(true));
             unsigned int stack = arEntry.GetFirstStack();
-            TESForm* object = item->object;
+            TESForm* object = item->pObject;
             arMenuObj.SetMember("suppressQuantityMenu",
                 Scaleform::GFx::Value(!(TESWeightForm::GetFormWeight(object, item->GetInstanceData(stack)) > 0.0f)));
         } else if (eMode == 4 || ShouldPlantExplosiveWeapon(*item)) {
@@ -959,16 +947,6 @@ void ContainerMenu::UpdateList(bool abInContainer)
 
 // @f4 0x141265810
 namespace f4m_141265810 {
-// The handle of a pointer, split into an index and an age.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int handle;
-};
-// A handle to an object of one type.  src: PC_PDB_2019 (class name)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 

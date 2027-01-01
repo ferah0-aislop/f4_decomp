@@ -1,22 +1,15 @@
 // src/f4staging/f4blk_140620000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14062fc60
 namespace f4m_14062fc60 {
-// src: PDB 1.10.155 (class and members)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (class and members)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

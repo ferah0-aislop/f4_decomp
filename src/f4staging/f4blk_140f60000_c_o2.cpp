@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6c060
 namespace f4m_140f6c060 {
@@ -848,13 +849,6 @@ public:
     const char* pString;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // A reference-counted pointer: the object is deleted when its count drops to zero.
 template <class T>
@@ -868,7 +862,7 @@ public:
 
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 
@@ -1026,13 +1020,6 @@ public:
     const char* pString;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // Release policy of the game's intrusively counted objects: the object is deleted when its count drops to zero.
 struct BSTSmartPointerIntrusiveRefCount
@@ -1040,7 +1027,7 @@ struct BSTSmartPointerIntrusiveRefCount
     template <class T>
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 };
@@ -1384,13 +1371,6 @@ public:
     const char* pString;
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // Release policy of the game's intrusively counted objects: the object is deleted when its count drops to zero.
 struct BSTSmartPointerIntrusiveRefCount
@@ -1398,7 +1378,7 @@ struct BSTSmartPointerIntrusiveRefCount
     template <class T>
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 };

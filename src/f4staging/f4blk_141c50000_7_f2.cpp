@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c57850
 #pragma push_macro("NI_INFINITY")
@@ -254,12 +255,6 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
 // @f4 0x141c57fa0
 namespace f4m_141c57fa0 {
 class NiNode;
-struct NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 extern const NiRTTI DAT_145c0bd50; // NiParticleSystem
 extern const NiRTTI DAT_145c0bef8; // NiPSysModifierCtlr
 class NiTimeController;

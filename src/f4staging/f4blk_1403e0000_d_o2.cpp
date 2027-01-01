@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1403ed9e0
 namespace f4m_1403ed9e0 {
@@ -347,22 +349,7 @@ namespace f4m_1403edba0 {
 // src: PC_PDB_2019 0x1403edba0 (name, declaration, local spdoor, TESObjectREFR layout)
 
 
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() throw() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) throw() : handle(arHandle.handle) {}
-
-    Handle handle;
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;

@@ -1,24 +1,23 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <math.h>
+#include "NiRTTI.h"
+#include "NiUpdateData.h"
 
 class NiNode;
 class TESModel;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPointer;
 
-struct NiRTTI {
-  const char *pName;
-  const NiRTTI *pBaseRTTI;
-};
 extern const NiRTTI DAT_145c0a058;
 
 class NiObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;
   __forceinline bool IsKindOf(const NiRTTI *apRTTI) const {
-    for (const NiRTTI *pRTTI = GetRTTI(); pRTTI; pRTTI = pRTTI->pBaseRTTI) {
+    for (const NiRTTI *pRTTI = GetRTTI(); pRTTI; pRTTI = pRTTI->m_pkBaseRTTI) {
       if (pRTTI == apRTTI)
         return true;
     }
@@ -351,14 +350,6 @@ struct ExtraDataFinder {
 };
 struct Unculler {
   NiAVObject *pRoot;
-};
-class NiUpdateData {
-public:
-  NiUpdateData(float afTime, unsigned auiFlags)
-      : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
 };
 
 enum WEAPON_TYPE {};

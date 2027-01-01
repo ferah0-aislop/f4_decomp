@@ -7,10 +7,10 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSGeometry.h"
 
 // @f4 0x140649480
 namespace f4m_140649480 {
-class BSGeometry : public NiRefObject {};
 
 
 class NiNode {

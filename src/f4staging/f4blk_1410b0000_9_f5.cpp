@@ -13,6 +13,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1410b9320
 namespace f4m_1410b9320 {
@@ -275,11 +276,6 @@ class TESObjectREFR {};
 class EquippedItem;
 class AIProcess;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -288,7 +284,7 @@ public:
 
     ~BGSObjectInstance() {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 };
@@ -384,11 +380,6 @@ public:
     }
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -397,7 +388,7 @@ public:
 
     ~BGSObjectInstance() {
         TBO_InstanceData* data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
             delete data;
     }
 };

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
+#define BGSOBJECTINSTANCE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -889,13 +890,6 @@ public:
     uint32_t uiHandle;
 };
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(const BGSObjectInstance& aRhs);
-    void* pObject;
-    void* spInstanceData;
-};
 
 class NiPoint3
 {

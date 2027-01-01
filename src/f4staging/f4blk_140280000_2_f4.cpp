@@ -97,11 +97,6 @@ public:
 class TESObjectREFR : public TESObjectREFRBase, public NiRefObject {};
 
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-	unsigned int bits;
-};
 
 
 class HandleManager;

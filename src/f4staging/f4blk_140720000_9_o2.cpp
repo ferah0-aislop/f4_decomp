@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140720000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 
 // @f4 0x140729020
@@ -926,20 +927,13 @@ class TESObjectREFR;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
     bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
@@ -973,7 +967,7 @@ public:
     void SetTargReference(BSPointerHandle<TESObjectREFR> ahRef)
     {
         if (eTargType == 0)
-            iRefHandle = ahRef.m_handle.m_handle;
+            iRefHandle = ahRef.m_handle.iBits;
     }
     void SetTargObject(TESForm* apObject)
     {
@@ -1034,7 +1028,7 @@ private:
     {
         if (eTargType == 0) {
             BSPointerHandle<TESObjectREFR> handle;
-            handle.m_handle.m_handle = iRefHandle;
+            handle.m_handle.iBits = iRefHandle;
             return handle;
         }
         return BSPointerHandle<TESObjectREFR>();
@@ -1079,24 +1073,17 @@ class TESObjectREFR;
 // src: reasoned name (the invalid handle value a default handle copies)
 extern uint32_t DAT_1438cce04;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
 
     bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
-    bool operator!=(const BSPointerHandle& other) const { return m_handle.m_handle != other.m_handle.m_handle; }
+    bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -1124,7 +1111,7 @@ private:
     {
         if (eTargType == 0) {
             BSPointerHandle<TESObjectREFR> handle;
-            handle.m_handle.m_handle = iRefHandle;
+            handle.m_handle.iBits = iRefHandle;
             return handle;
         }
         return BSPointerHandle<TESObjectREFR>();
@@ -1270,13 +1257,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 };
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -1307,7 +1287,7 @@ inline BSPointerHandle<T, Handle>::BSPointerHandle(T* apPointer)
         BSPointerHandle<T, Handle> handle = BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(apPointer);
         m_handle = handle.m_handle;
     } else {
-        m_handle.m_handle = DAT_1438cce04;
+        m_handle.iBits = DAT_1438cce04;
     }
 }
 
@@ -1364,7 +1344,7 @@ void PackageTarget::InitItem(TESForm* apOwner)
                 BSPointerHandle<TESObjectREFR> check(ref);
             }
             BSPointerHandle<TESObjectREFR> handle(ref);
-            iRefHandle = handle.m_handle.m_handle;
+            iRefHandle = handle.m_handle.iBits;
         }
         break;
     case 1:
@@ -1399,13 +1379,6 @@ namespace f4m_140729fe0 {
 class TESForm;
 class TESObjectREFR;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -1509,7 +1482,7 @@ void PackageTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     case 0:
         {
             BSPointerHandle<TESObjectREFR> handle;
-            handle.m_handle.m_handle = iRefHandle;
+            handle.m_handle.iBits = iRefHandle;
             apSaveGameBuffer->SaveFormID(handle, 0);
         }
         break;

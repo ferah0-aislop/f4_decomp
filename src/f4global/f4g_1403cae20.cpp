@@ -1,3 +1,4 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -28,6 +29,7 @@
 #include <emmintrin.h>
 #include <DirectXMath.h>
 #include "TESFullName.h"
+#include "NiUpdateData.h"
 
 class ScrapHeap {
 public:
@@ -213,14 +215,6 @@ public:
     BSSimpleList<void*> controllers;
     void SetName(BSFixedString&& newName) { FUN_141b97820(this, newName); }
     void SetName(const BSFixedString& newName) { FUN_141b97810(this, newName); }
-};
-struct NiUpdateData {
-    float time;
-    void* camera;
-    unsigned uflags;
-    unsigned ufade;
-    unsigned flags;
-    NiUpdateData() : time(0.0f), camera(0), uflags(0), ufade(0), flags(0) {}
 };
 extern "C" void FUN_141ba3be0(NiAVObject*, NiUpdateData&);
 class NiAVObject : public NiObjectNET {

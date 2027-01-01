@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1402a4050
 namespace f4m_1402a4050 {
@@ -632,11 +634,6 @@ struct Unknown1402a4d40Functor {
 
 extern const float DAT_142c4b7a8;
 
-class BGSLoadGameBuffer {
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
-};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 
 namespace BGSCharacterTint {
 namespace Template {

@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140b831d0
 namespace f4m_140b831d0 {
@@ -536,22 +538,7 @@ class TESObjectREFR;
 class TESBoundObject;
 class HandleManager;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : m_kHandle(other.m_kHandle) {}
-
-    Handle m_kHandle;
-};
 
 
 template <class T, class Manager>
@@ -703,15 +690,7 @@ class TESObjectREFR;
 template <class T> class NiPointer;
 class HandleManager;
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle&);
-    unsigned int iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {

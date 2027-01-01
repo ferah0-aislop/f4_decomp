@@ -17,20 +17,6 @@ namespace f4m_140dcd7d0 {
 extern BSFixedString DAT_145ac67a8;  // FXPickEndNode prefix
 
 class NiRTTI;
-class NiAVObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-
-    BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
 
 
 namespace BSContainer

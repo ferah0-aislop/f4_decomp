@@ -7,6 +7,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140d3a5a0
 namespace f4m_140d3a5a0 {
@@ -35,17 +36,12 @@ public:
     }
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {
 public:
     explicit BSPointerHandle(unsigned bits = 0) { this->value = bits; }
-    BSPointerHandle(const BSPointerHandle &h) { this->value = h.value; }
+    BSPointerHandle(const BSPointerHandle &h) { this->iBits = h.iBits; }
 };
 
 struct HandleEntry {
@@ -82,15 +78,15 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out) {
-        if (handle.value) {
-            unsigned index = handle.value & 0x1fffff;
-            unsigned age = handle.value & 0x3e00000;
+        if (handle.iBits) {
+            unsigned index = handle.iBits & 0x1fffff;
+            unsigned age = handle.iBits & 0x3e00000;
             HandleEntry &entry = DAT_1438cd030[index];
             out.Set(static_cast<T *>(entry.object));
             if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
                 (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
                 out.Set(0);
-                handle.value = 0;
+                handle.iBits = 0;
             }
         } else
             out.Set(0);

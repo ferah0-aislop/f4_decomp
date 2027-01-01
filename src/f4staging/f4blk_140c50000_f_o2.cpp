@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "HandleManager.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140c5f0a0
 namespace f4m_140c5f0a0 {
@@ -99,13 +101,6 @@ public:
 	T* m_pObject;	// 0x00
 };
 
-// A handle: 21 bits of slot index, 5 bits of age and a used flag.
-template <int kBlockBits, int kHandleBits>
-class BSUntypedPointerHandle
-{
-public:
-	uint32_t uiHandle;	// 0x00
-};
 
 
 struct HandleEntry
@@ -133,7 +128,7 @@ public:
 template <>
 bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer_140c5f0e0(Handle& aHandle, NiPointer<TESObjectREFR>& spSmartPointerOut)
 {
-	uint32_t uiHandle = aHandle.uiHandle;
+	uint32_t uiHandle = aHandle.iBits;
 	if (uiHandle)
 	{
 		uint32_t uiIndex = uiHandle & 0x1fffff;
@@ -144,7 +139,7 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 			|| (pEntry->uiHandle & 0x3e00000) != uiAge
 			|| static_cast<TESObjectREFR*>(spSmartPointerOut)->QHandleEntryIndex() != uiIndex)
 		{
-			aHandle.uiHandle = 0;
+			aHandle.iBits = 0;
 			spSmartPointerOut = 0;
 		}
 	}
@@ -158,12 +153,6 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 
 // @f4 0x140c5f300
 namespace f4m_140c5f300 {
-// src: PC_PDB_2019 (BSUntypedPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 
 class Hazard;
@@ -875,15 +864,7 @@ void* CreateEffect_140c5ff00(void* a, void* b, void* c) {
 // @f4 0x140c5ffc0
 namespace f4m_140c5ffc0 {
 
-class BGSLoadFormData
-{
-public:
-    Actor* GetActor();
-};
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
-{
-};
 
 namespace MagicSystem
 {

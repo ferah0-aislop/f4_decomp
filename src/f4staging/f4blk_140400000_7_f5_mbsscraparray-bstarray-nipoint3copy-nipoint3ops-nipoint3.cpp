@@ -14,6 +14,7 @@
 #include "NiTransform.h"
 #include "NiPointer.h"
 #include <xmmintrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1404076a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -55,18 +56,6 @@ public:
     unsigned int uiFilter;
 };
 
-// src: PDB 1.10.155 (members, the two-argument constructor)
-class NiUpdateData
-{
-public:
-    float fTime;
-    uint32_t unk004;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-    uint32_t unk01c;
-};
 
 namespace BSCurrent
 {

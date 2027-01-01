@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BGSSaveLoadScrapBuffer.h"
+#include "BGSLoadFormData.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x140d06080
 namespace f4m_140d06080 {
@@ -309,21 +311,8 @@ void FUN_140d06410_Object::FUN_140d06410(void* target, int32_t reference) const
 // @f4 0x140d06430
 namespace f4m_140d06430 {
 
-class BGSLoadFormData
-{
-public:
-    TESForm* GetForm();
 
-    unsigned int iFormID;                   // +0x00
-    unsigned int uiDataSize;                // +0x04
-    unsigned int uiUncompressedSize;        // +0x08
-    unsigned char m_pad_000c[4];            // +0x0c
-    TESForm* pForm;                         // +0x10
-    unsigned char m_pad_0018[8];            // +0x18
-    unsigned short usFlags;                 // +0x20
-    unsigned char m_pad_0022[6];            // +0x22
-};
-
+}
 // src: PC_PDB_2019 0x140d06430
 TESForm* BGSLoadFormData::GetForm()
 {
@@ -336,7 +325,6 @@ TESForm* BGSLoadFormData::GetForm()
 
     return pForm;
 }
-}   // namespace f4m_140d06430
 
 // @f4 0x140d06470
 namespace f4m_140d06470 {
@@ -703,20 +691,12 @@ namespace f4m_140d06b20 {
 
 void FUN_141b14580(void* heap, void* pData);
 
-class BGSLoadGameBuffer
-{
-public:
-    virtual void Unk00();
-    void SetBufferSize(unsigned int auiSize);
 
-    BGSSaveLoadScrapBuffer Buffer;
-    unsigned int iBufferSize;
-    unsigned int iBufferPosition;
-};
-
+}
 // src: PC_PDB_2019 0x140d06b20
 void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
 {
+    using namespace f4m_140d06b20;
     BGSSaveLoadScrapBuffer* buffer = &Buffer;
     if (buffer->uiSize < auiSize)
     {
@@ -734,7 +714,6 @@ void BGSLoadGameBuffer::SetBufferSize(unsigned int auiSize)
     iBufferSize = auiSize;
     iBufferPosition = 0;
 }
-}   // namespace f4m_140d06b20
 
 // @f4 0x140d06ba0
 namespace f4m_140d06ba0 {

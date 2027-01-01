@@ -2,16 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1412b1510
 namespace f4m_1412b1510 {
 class BSFixedString;
 class TESObjectREFR;
 
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
@@ -161,10 +158,6 @@ private:
 
 class TESObjectREFR;
 
-template <unsigned IndexBits, unsigned GenerationBits>
-class BSUntypedPointerHandle {
-    unsigned int value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle {

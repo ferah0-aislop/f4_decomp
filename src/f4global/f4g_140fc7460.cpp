@@ -1,8 +1,10 @@
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include <xmmintrin.h>
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "NiTransform.h"
 #include "TESObjectREFR.h"
 #include "TESObjectCELL.h"
+#include "NiUpdateData.h"
 
 extern __declspec(align(16)) const float DAT_142c48f50[4];
 extern const __m128 DAT_142c48f60;
@@ -77,12 +79,6 @@ static inline void CopyTransform(NiTransform &dest, const NiTransform &src) {
     dest.m_fScale = src.m_fScale;
 }
 
-struct NiUpdateData {
-    float time;
-    void *camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-};
 class NiNode;
 class NiAVObject {
   public:

@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140c75940
 namespace f4m_140c75940 {
@@ -162,7 +165,6 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 // @f4 0x140c75c20
 namespace f4m_140c75c20 {
 
-class NiNode;
 class TESRace;
 class bhkWorld;
 class BGSArtObject;
@@ -218,19 +220,8 @@ public:
     virtual NiNode* IsNode();       // +0x20 (slot 4)
 };
 
-class NiObjectNET : public NiObject {
-public:
-    unsigned char pad_0010[0x18];
-};
 
-class NiAVObject : public NiObjectNET {
-public:
-    NiNode* pParent;                        // +0x28
-};
 
-class NiNode : public NiAVObject {
-public:
-};
 
 class BSXFlags {
 public:
@@ -413,7 +404,7 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
 
     NiNode* pTargetNode = pAttachRoot->IsNode();
     if (!pTargetNode) {
-        pTargetNode = pAttachRoot->pParent;
+        pTargetNode = pAttachRoot->m_pkParent;
     }
     HitEffectArtData.spAttachRoot = NiPointer<NiNode>(pTargetNode);
 

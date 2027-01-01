@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "NiRefObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x140410b80
 namespace f4m_140410b80 {
@@ -87,10 +88,6 @@ struct NiBound {
   float radius;
 };
 
-struct NiRTTI {
-  const char *name;
-  const NiRTTI *base;
-};
 extern const NiRTTI DAT_14609a070;
 extern const NiPoint3 DAT_145c08da0;
 class NiNode;
@@ -108,7 +105,7 @@ public:
   NiTransform world;
   NiBound worldBound;
   bool isMultiBoundNode() {
-    for (const NiRTTI *type = methods->getRTTI(this); type; type = type->base)
+    for (const NiRTTI *type = methods->getRTTI(this); type; type = type->m_pkBaseRTTI)
       if (type == &DAT_14609a070)
         return true;
     return false;

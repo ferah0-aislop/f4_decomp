@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1406e0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1406ec780
 namespace f4m_1406ec780 {
@@ -14,12 +16,6 @@ class BGSPackageDataList;
 class BGSProcessContext;
 class IProcedureTreeExecState;
 
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() : iBits(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 class TESFormBase {
 public:

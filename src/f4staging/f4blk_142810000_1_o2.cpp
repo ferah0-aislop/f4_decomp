@@ -30,13 +30,7 @@ class BSDFDecal;
 
 
 // src: modding community (scene object layouts)
-class NiObjectNET : public NiObject {
-    BSFixedString m_kName;
-    NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
-    unsigned short m_usExtraDataSize;
-    unsigned short m_usMaxSize;
-};
+
 
 class NiBound {
     NiPoint3 m_kCenter;

@@ -4,23 +4,13 @@
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "NiAVObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiNode.h"
+#include "NiPoint2.h"
+#include "NiTransform.h"
 
 class NiQuaternion;
-class NiPoint2 { public: float x, y; };
-class NiTransform {
-public:
-    float rotate[3][4];
-    NiPoint3 translate;
-    float scale;
-};
-class NiAVObject : public NiRefObject {
-public:
-    char objectNetFields[0x28 - sizeof(NiRefObject)];
-    NiAVObject* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-};
-class NiNode : public NiAVObject {};
 
 class HandleManager;
 template<class T, class Manager> class BSPointerHandleManagerInterface {
@@ -52,7 +42,6 @@ public:
     virtual void HandleEvent(const ButtonEvent*);
     bool bInputEventHandlingEnabled;
 };
-struct BSIntrusiveRefCounted { mutable long refCount; };
 class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
 public:
     virtual void Begin();
@@ -72,10 +61,10 @@ public:
     BSTSmartPointer(const CameraStatePtr&);
     CameraStatePtr& operator=(const CameraStatePtr&);
     explicit BSTSmartPointer(TESCameraState* state) : pPtr(state) {
-        if (state) _InterlockedIncrement(&state->refCount);
+        if (state) _InterlockedIncrement(reinterpret_cast<long*>(&state->uiRefCount));
     }
     ~BSTSmartPointer() {
-        if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
+        if (pPtr && _InterlockedDecrement(reinterpret_cast<long*>(&pPtr->uiRefCount)) == 0)
             delete pPtr;
     }
 };
@@ -216,7 +205,7 @@ void PlayerCamera::UpdateCamera() throw() {
     TESCamera::Update();
     UpdateCameraHeading();
     if (spCameraRoot.m_pObject && !IsInState(Tween) && CameraBodyId.isValid()) {
-        NiPoint3 bodyTransl = spCameraRoot.m_pObject->m_kWorld.translate;
+        NiPoint3 bodyTransl = spCameraRoot.m_pObject->m_kWorld.m_Translate;
         if (spPhysicsWorld) {
             WorldLock lock(spPhysicsWorld);
             const float scale = DAT_145adb07c;

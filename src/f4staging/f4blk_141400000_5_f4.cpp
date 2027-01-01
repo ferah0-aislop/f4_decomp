@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141405300
 #pragma push_macro("VSLOT")
@@ -70,18 +71,12 @@ namespace BSScript
     };
 }
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    operator bool() const { return kHandle.iHandle != 0; }
+    operator bool() const { return kHandle.iBits != 0; }
 
     Handle kHandle;
 };

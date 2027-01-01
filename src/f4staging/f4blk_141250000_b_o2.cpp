@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_141250000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14125b370
 namespace f4m_14125b370 {
@@ -135,30 +138,7 @@ void FUN_14125bc80(void* rcx)
 
 // @f4 0x14125bc90
 namespace f4m_14125bc90 {
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
 
-    unsigned int uiBits;
-};
-
-// src: PC_PDB_2019 (BSPointerHandle<T, Handle>: the untyped handle as its base)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
-    {
-        this->uiBits = arHandle.uiBits;
-        return *this;
-    }
-};
 
 class TESObjectREFR;
 
@@ -201,7 +181,7 @@ BSPointerHandle<TESObjectREFR> Console::PickNextRef(bool abActorsOnly)
         unsigned int uiCurrent = (unsigned int)-1;
         for (unsigned int i = 0; i < uiSize && uiCurrent == (unsigned int)-1; ++i)
         {
-            if (pHandles[i].uiBits == DAT_145adb4a8.uiBits)
+            if (pHandles[i].iBits == DAT_145adb4a8.iBits)
                 uiCurrent = i;
         }
         if (uiCurrent < uiSize - 1)

@@ -41,10 +41,6 @@ public:
   char referenceState[160];
   NiPoint3 location;
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
 class NiAVObject {
@@ -114,14 +110,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -214,14 +210,14 @@ inline void OnNewHeadTrackTarget(HighProcessData &data,
                                  Actor *apForActor,
                                  BSFaceGenAnimationData *face) {
   RefHandle target = DAT_1438cce04;
-  for (int i = 5; i >= 0 && target.value == DAT_1438cce04.value; --i) {
+  for (int i = 5; i >= 0 && target.iBits == DAT_1438cce04.iBits; --i) {
     if (data.HeadTrackingTargetFlags[i])
       target = data.HeadTrackingTargets[i];
   }
   if (apForActor == DAT_1459d6fd0 && !DAT_145aa4388->IsThirdPerson() &&
-      target.value != DAT_1458ceb30->target.value)
+      target.iBits != DAT_1458ceb30->target.iBits)
     target = DAT_1438cce04;
-  if (data.hLastTarget.value == target.value)
+  if (data.hLastTarget.iBits == target.iBits)
     return;
   data.bForceRotate = false;
   data.hLastTarget = target;

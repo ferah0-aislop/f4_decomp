@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <xmmintrin.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 class NiPoint3A (gamebryo/corelibs/nimain/nipoint3.h:191, 16 bytes). The aligned point: the game
 // subtracts a NiPoint3A temporary through an aligned subps memory operand, so the class is 16-byte aligned. The
@@ -134,12 +135,6 @@ protected:
     T0* m_pObject;
 };
 
-// src: PC_PDB_2019 0x140169b10 (base) and 0x140324160 (destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PC_PDB_2019 0x140305270 (policy and method name)
 template<class T0>

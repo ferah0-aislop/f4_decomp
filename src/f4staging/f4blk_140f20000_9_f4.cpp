@@ -8,11 +8,11 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Actor.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140f29510
 namespace f4m_140f29510 {
-class BGSLoadGameBuffer {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BSPathingStreamRead {
 public:
   void Read(unsigned &value) { DoRead(value); }
@@ -100,16 +100,12 @@ struct OptWarpToMessage {
     stream.Read(uiMessageCount);
   }
 };
-struct IMovementInterface {
-  virtual ~IMovementInterface();
-};
 class IMovementMotionDrivenControl : public IMovementInterface {
 public:
   virtual ~IMovementMotionDrivenControl();
   virtual void SetAnimationDriven();
   virtual void SetMotionDriven();
 };
-class Actor;
 class MovementControllerNPC {
 public:
   virtual ~MovementControllerNPC();

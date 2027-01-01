@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140ebc170
 namespace f4m_140ebc170 {
@@ -25,11 +26,6 @@ public:
     char weaponComponents[0x198-0x20];
     struct Data { char properties[0x137]; char eType; } WeaponData;
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance&);
@@ -37,7 +33,7 @@ public:
     TBO_InstanceData* spInstanceData;
     ~BGSObjectInstance() {
         TBO_InstanceData* data = spInstanceData;
-        if (data && !_InterlockedDecrement(&data->refCount)) delete data;
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) delete data;
     }
 };
 struct HitData {

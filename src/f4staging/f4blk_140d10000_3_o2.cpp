@@ -12,11 +12,6 @@
 
 // @f4 0x140d131d0
 namespace f4m_140d131d0 {
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -25,7 +20,7 @@ class ASpaceRefData {
 public:
     RefHandle reference;
     unsigned data;
-    bool operator==(const RefHandle& other) const { return reference.value == other.value; }
+    bool operator==(const RefHandle& other) const { return reference.iBits == other.iBits; }
 };
 }
 
@@ -431,11 +426,6 @@ Iter Array::RemoveAt(Iter aWhere)
 
 // @f4 0x140d13720
 namespace f4m_140d13720 {
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
@@ -444,7 +434,7 @@ class ASpaceRefData {
 public:
     RefHandle reference;
     unsigned data;
-    bool operator==(const RefHandle& other) const { return reference.value == other.value; }
+    bool operator==(const RefHandle& other) const { return reference.iBits == other.iBits; }
 };
 }
 
@@ -516,11 +506,6 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
 namespace f4m_140d13840 {
 class TESObjectREFR;
 
-template <uint32_t N, uint32_t M>
-struct BSUntypedPointerHandle
-{
-    uint32_t iBits;
-};
 
 template <class T, class Untyped>
 struct BSPointerHandle

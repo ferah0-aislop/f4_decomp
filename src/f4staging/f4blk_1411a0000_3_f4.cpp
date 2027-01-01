@@ -19,10 +19,6 @@ public:
     CombatPathingGoalPolicy() : pSearch(0) {}
 };
 class Actor;
-template<int IndexBits,int GenerationBits> class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 class BSPathingLOSGridMap {
 public:

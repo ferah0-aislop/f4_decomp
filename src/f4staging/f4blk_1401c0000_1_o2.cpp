@@ -14,6 +14,7 @@
 #include "NiPoint4.h"
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "NiRTTI.h"
 
 // @f4 0x1401c15b0
 namespace f4m_1401c15b0 {
@@ -405,16 +406,12 @@ namespace f4m_1401c19e0 {
 class NiNode;
 class NiAVObject;
 class BSGeometry;
-struct NiRTTI {
-  const char *pName;
-  const NiRTTI *pBaseRTTI;
-};
 extern const NiRTTI DAT_146721a10;
 class NiObject : public NiRefObject {
 public:
   virtual const NiRTTI *GetRTTI() const;
   __forceinline bool IsKindOf(const NiRTTI *apRTTI) const {
-    for (const NiRTTI *pRTTI = GetRTTI(); pRTTI; pRTTI = pRTTI->pBaseRTTI) {
+    for (const NiRTTI *pRTTI = GetRTTI(); pRTTI; pRTTI = pRTTI->m_pkBaseRTTI) {
       if (pRTTI == apRTTI)
         return true;
     }

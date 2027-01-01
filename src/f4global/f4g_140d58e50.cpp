@@ -7,6 +7,9 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSObjectInstance.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -56,17 +59,7 @@ public:
 class Actor;
 class HandleManager;
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 extern BSPointerHandle<Actor> DAT_1438cce04;   // the invalid handle
 
@@ -126,12 +119,6 @@ public:
     T* pPtr;
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm* pObject;
-    BSTSmartPointer<TBO_InstanceData> spInstanceData;
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
@@ -226,7 +213,7 @@ void TaskQueueInterface::QueueActorHitMe(Actor* __restrict apTarget, HitData con
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.uiType = 14;
-    task.kArgs[0].uiValue = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apTarget).iHandle;
+    task.kArgs[0].uiValue = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apTarget).iBits;
     task.kArgs[1].pValue = new HitData(arHitData);
 
     bool bQueued = false;

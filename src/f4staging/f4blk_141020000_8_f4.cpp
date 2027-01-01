@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x141028db0
 namespace f4m_141028db0 {
@@ -44,12 +45,6 @@ public:
     void* pCell;
 };
 
-template <uint32_t T_BITS, uint32_t T_AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
 template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public THandle

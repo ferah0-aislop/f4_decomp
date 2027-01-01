@@ -55,16 +55,11 @@ public:
 
 extern unsigned int DAT_1438cce04;  // Inactive pointer handle value.
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
 template <class T, class Handle>
 class BSPointerHandle {
 public:
-    BSPointerHandle() { handle.value = DAT_1438cce04; }
+    BSPointerHandle() { handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
 
     Handle handle;
@@ -466,7 +461,7 @@ bool Actor::MovetoMiddleLow() {
                       currentProcess->currentPackage->type != kActivatePackage)) {
         EndInterruptPackage(false);
     }
-    if (currentProcess && currentProcess->FUN_140e75370().handle.value != 0)
+    if (currentProcess && currentProcess->FUN_140e75370().handle.iBits != 0)
         currentProcess->ClearFurniture(*this, kPreserveSitSleepState);
 
     DAT_1458cee98->AddReference(MakeProcessListHandle(), kMiddleLowProcess);

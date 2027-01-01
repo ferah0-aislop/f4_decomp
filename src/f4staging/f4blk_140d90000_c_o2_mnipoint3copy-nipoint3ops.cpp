@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "NiAVObject.h"
 
 // @f4 0x140d9c8e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -15,19 +16,7 @@ namespace f4m_140d9c8e0 {
 
 extern const float DAT_145ac66f4;  // bhkConvert fBS2HkScaleSC (.data, dynamic init)
 
-class NiNode;
 
-class NiAVObject
-{
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void* GetRTTI();
-    virtual void* Unused4();
-    virtual NiNode* IsNode();
-    char unk08[0x98];
-    NiPoint3 translate;
-};
 
 class hkSphere
 {
@@ -83,7 +72,7 @@ NiNode* Actor::GetClosestBone(NiPoint3& arImpactLocation, NiPoint3 const& arMove
         hitSphere.setPosition(NiToHk(arImpactLocation));
         hitSphere.setRadius(200.0f);
         pObj = TESHavokUtilities::GetClosestBipedAVObject(p3D, hitSphere, false);
-        if (pObj) arImpactLocation = pObj->translate;
+        if (pObj) arImpactLocation = pObj->m_kWorld.m_Translate;
     }
     return pObj ? pObj->IsNode() : 0;
 }

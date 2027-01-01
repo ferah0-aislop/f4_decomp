@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <float.h>
 #include <emmintrin.h>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1410f6190
 namespace f4m_1410f6190 {
@@ -1185,13 +1187,7 @@ void FUN_1410f6fb0()
 
 // @f4 0x1410f6fc0
 namespace f4m_1410f6fc0 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

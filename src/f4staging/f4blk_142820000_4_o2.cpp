@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "NiRTTI.h"
 
 // @f4 0x142824090
 namespace f4m_142824090 {
@@ -556,12 +557,6 @@ struct NiColorA
     float a;
 };
 
-// src: modding community (NiRTTI)
-struct NiRTTI
-{
-    const char*   name;
-    const NiRTTI* parent;
-};
 
 extern const NiRTTI DAT_146721908; // the RTTI of the first matching property class
 extern const NiRTTI DAT_146722d90; // the RTTI of the second matching property class

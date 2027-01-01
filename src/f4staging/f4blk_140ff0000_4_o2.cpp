@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ff46a0
 namespace f4m_140ff46a0 {
@@ -169,13 +170,6 @@ void FUN_140ff4c10(CombatAimController* controller)
 namespace f4m_140ff4c70 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -184,7 +178,7 @@ class BSPointerHandle
 public:
     // Q14: the copy constructor is written out; with the implicit one the saved registers are stored through rsp
     // instead of r11 and the function comes out 2 bytes longer.
-    BSPointerHandle() { m_handle.m_handle = 0; }
+    BSPointerHandle() { m_handle.iBits = 0; }
     BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
 
     Handle m_handle;
@@ -341,7 +335,7 @@ class CombatHandlePtrProxy
 public:
     CombatHandlePtrProxy(CombatHandlePtr<T> aPtr)
     {
-        if (aPtr.hObject.m_handle.m_handle) {
+        if (aPtr.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aPtr.hObject, spObject);
             pObject = spObject;
         } else {

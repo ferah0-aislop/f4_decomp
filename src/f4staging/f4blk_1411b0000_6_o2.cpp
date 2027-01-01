@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
+#include "BGSSaveGameBuffer.h"
+#include "BGSSaveFormBuffer.h"
 
 // @f4 0x1411b6120
 namespace f4m_1411b6120 {
@@ -568,13 +570,7 @@ void FUN_1411b6780(Context* context, Blob* blob, Arg* arg)
 
 // @f4 0x1411b67a0
 namespace f4m_1411b67a0 {
-// src: RTTI (class key)
-class BGSSaveGameBuffer {
-};
 
-// A save buffer for one form.  src: RTTI
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-};
 
 // src: RTTI (class key)
 class BGSLoadGameBuffer;

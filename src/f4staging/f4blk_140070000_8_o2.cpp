@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "TESBoundObject.h"
 #include "TESFullName.h"
+#include "TBO_InstanceData.h"
+#include "BGSKeywordForm.h"
 
 // @f4 0x140078040
 namespace f4m_140078040 {
@@ -966,13 +968,6 @@ public:
 
 
 
-struct BGSKeywordForm
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
@@ -1122,13 +1117,6 @@ public:
     T* Data() const { return static_cast<T*>(Allocator::data); }
 };
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long refCount;  // 0x08
-};
 
 class BGSObjectInstance
 {
@@ -1208,7 +1196,7 @@ float MagicItem::GetCost(Actor* apActor) const
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_Cost, apActor, &instanceData, &resultcost);
 
         TBO_InstanceData* pInstance = instanceData.spInstance;
-        if (pInstance && _InterlockedDecrement(&pInstance->refCount) == 0)
+        if (pInstance && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pInstance->uiRefCount)) == 0)
             delete pInstance;
     }
 

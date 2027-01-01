@@ -212,8 +212,6 @@ public:
     ExtraDataList* extraList;
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle { uint32_t bits; };
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 

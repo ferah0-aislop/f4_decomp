@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401a6dc0
 namespace f4m_1401a6dc0 {
@@ -12,27 +14,7 @@ enum EXTRA_DATA_TYPE
 
 class TESBoundObject;
 
-// src: modding community (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void FUN_141b10930();   // LockForRead
-    void FUN_141b10bf0();   // UnlockForRead
-};
 
-// src: modding community (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock()
-    {
-        if (lock)
-            lock->FUN_141b10bf0();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 
 // src: modding community (ExtraDataList)

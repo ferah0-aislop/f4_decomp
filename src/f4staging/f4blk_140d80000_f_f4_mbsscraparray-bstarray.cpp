@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140d8fd20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -106,14 +107,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 class BGSEquipSlot;
 
 
-// src: PC_PDB_2019 (TBO_InstanceData: virtual destructor, then the intrusive count)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;
-};
 
 // src: RTTI (EquippedItemData)
 class EquippedItemData : public NiRefObject
@@ -130,7 +123,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
 

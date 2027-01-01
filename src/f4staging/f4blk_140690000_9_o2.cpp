@@ -826,14 +826,6 @@ extern "C" void FUN_140699cc0(Cls_140699cc0* self)
 
 // @f4 0x140699e20
 namespace f4m_140699e20 {
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes: 21 index bits, 5 age bits)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() {}
-
-    uint32_t iBits;
-};
 
 
 class Actor;
@@ -953,13 +945,6 @@ void ActorCause::ClearActor(Actor* apActor)
 
 // @f4 0x140699f60
 namespace f4m_140699f60 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

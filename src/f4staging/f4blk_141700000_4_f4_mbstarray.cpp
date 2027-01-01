@@ -9,6 +9,8 @@
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
 
 // @f4 0x141704710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,13 +24,7 @@ namespace BSStringPool {
 }
 
 
-class NiObjectNET : public NiObject {
-public:
-    NiExtraData* GetExtraData(const BSFixedString& arKey) const;
-};
 
-class NiAVObject : public NiObjectNET {
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

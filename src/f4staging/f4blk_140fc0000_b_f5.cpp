@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BGSInventoryItem.h"
+#include "NiObjectNET.h"
 
 // @f4 0x140fcb850
 namespace f4m_140fcb850 {
@@ -29,21 +30,16 @@ inline void operator delete(void* apPtr)
 class ActorCause;
 class BGSAnimationSequencer;
 class BGSDialogueBranch;
-class BGSEquipSlot;
 class BGSLocation;
 class BGSObjectInstance;
 class BGSScene;
 class BSAnimationGraphManager;
 class BSFaceGenNiNode;
-class BSFixedString;
 class BGSOutfit;
 class DialogueResponse;
-class ExtraDataList;
 class MagicCaster;
 class MagicTarget;
 class NiAVObject;
-class NiNode;
-class NiRTTI;
 class TESActorBase;
 class TESPackage;
 class TESTopicInfo;
@@ -69,7 +65,6 @@ enum ITEM_REMOVE_REASON
     IRR_NONE = 0
 };
 class BGSExplosion;
-class TESBoundObject;
 
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -171,22 +166,7 @@ public:
     float m_fScale;
 };
 
-// src: PDB 1.10.155 (class, the new virtual functions up to IsNode in the PDB's order, overloads in descending slot order)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
 
-// src: PDB 1.10.155 (class, the base, the size, 0x28)
-class NiObjectNET : public NiObject
-{
-public:
-    uint8_t unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (class, the base, SetSelectiveUpdate with its parameter, members at their offsets, the size, 0x120)
 class NiAVObject : public NiObjectNET

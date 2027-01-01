@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140120010
 namespace f4m_140120010 {
@@ -457,19 +459,7 @@ uint32_t ItemContainer::FUN_140120570()
 
 // @f4 0x140120680
 namespace f4m_140120680 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_uiHandle;
-};
 
-// A handle to a reference of a given class.
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    bool operator==(const BSPointerHandle& akOther) const { return this->m_uiHandle == akOther.m_uiHandle; }
-    bool operator!=(const BSPointerHandle& akOther) const { return this->m_uiHandle != akOther.m_uiHandle; }
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;

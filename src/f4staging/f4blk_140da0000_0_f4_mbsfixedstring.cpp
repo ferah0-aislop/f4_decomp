@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_0_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -8,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "AIProcess.h"
 #include "BGSLoadFormBuffer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140da0660
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -358,10 +360,6 @@ struct LocalArr { void* data; int size; int cap; uint8_t* local; int n; int Cap(
 static inline void BufFree(void* al, void* p, int n) { VF(void (*)(void*, void*, int), al, 0x20)(al, p, n); }
 struct LifoHeap { void* v; void* f08; int slab; uint8_t* cur; uint8_t* end; uint8_t* first; };
 struct ArrFn { bhkWorld* w; bool b40; bool b41; LocalArr* arr; };
-struct NiUpdateData {
-    float fTime; void* pCamera; uint32_t Flags; uint32_t RenderObjects; uint32_t FadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 struct LifeFn { Actor* a; bool* pb; };
 
 static inline int Level(Actor* a) { AIProcess* p = a->pCurrentProcess; return p ? p->ucProcessLevel : -1; }

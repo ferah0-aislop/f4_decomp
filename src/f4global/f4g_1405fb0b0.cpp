@@ -1,8 +1,11 @@
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -11,19 +14,7 @@ namespace BSContainer {
     };
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& aOther) : iBits(aOther.iBits) {}
 
-    unsigned int iBits;
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
 
 template <class T>
 class NiPointer

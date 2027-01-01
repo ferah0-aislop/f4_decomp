@@ -4,6 +4,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140fa9d90
 namespace f4m_140fa9d90 {
@@ -31,26 +33,7 @@ private:
     int32_t m_iPrevious;
 };
 
-template <unsigned int BITS, unsigned int GEN>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : m_uiHandle(DAT_1438cce04) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : m_uiHandle(arOther.m_uiHandle) {}
 
-    bool operator==(const BSUntypedPointerHandle& arOther) const { return m_uiHandle == arOther.m_uiHandle; }
-    bool operator!=(const BSUntypedPointerHandle& arOther) const { return m_uiHandle != arOther.m_uiHandle; }
-
-    uint32_t m_uiHandle;
-};
-
-template <typename T, typename Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
-};
 
 class HandleManager;
 
@@ -135,7 +118,7 @@ void Explosion::Manager::Add(Explosion* apExplosion)
         {
             BSPointerHandle<Explosion> hCreated = BSPointerHandleManagerInterface<Explosion, HandleManager>::CreateHandle(apExplosion);
             BSPointerHandle<Explosion> hHandle(hCreated);
-            if (hHandle.m_uiHandle != DAT_1438cce04)
+            if (hHandle.iBits != DAT_1438cce04)
             {
                 if (listData.Find(hHandle) == 0xFFFFFFFF)
                 {
@@ -160,19 +143,14 @@ private:
     unsigned previous;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
     BSPointerHandle(const BSPointerHandle& other) : id(other.id) {}
-    explicit BSPointerHandle(unsigned value) { id.value = value; }
+    explicit BSPointerHandle(unsigned value) { id.iBits = value; }
     static BSPointerHandle FromPointer(T* object);
-    bool operator==(const BSPointerHandle& other) const { return id.value == other.id.value; }
+    bool operator==(const BSPointerHandle& other) const { return id.iBits == other.id.iBits; }
     Handle id;
 };
 

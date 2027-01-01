@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BGSObjectInstance.h"
 
 // @f4 0x140e1d070
 namespace f4m_140e1d070 {
@@ -44,10 +45,7 @@ uint64_t FUN_140e1d070(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x140e1d100
 namespace f4m_140e1d100 {
-class TESForm;
 class BGSKeyword;
-class TBO_InstanceData;
-class BSFixedString;
 
 class IKeywordFormBase
 {
@@ -68,12 +66,6 @@ public:
     static BGSKeywordForm* GetFormAsKeywordForm(TESForm* apForm);
 };
 
-class BGSObjectInstance
-{
-public:
-    TESForm*          pObject;        // +0x00
-    TBO_InstanceData* spInstanceData; // +0x08
-};
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance

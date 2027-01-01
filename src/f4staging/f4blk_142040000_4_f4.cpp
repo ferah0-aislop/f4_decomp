@@ -11,6 +11,8 @@
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142044260
 namespace f4m_142044260 {
@@ -108,30 +110,7 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
 
 // @f4 0x1420447e0
 namespace f4m_1420447e0 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
 template <class T>

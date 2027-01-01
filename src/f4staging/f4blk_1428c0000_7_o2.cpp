@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "NiRTTI.h"
 
 
 // @f4 0x1428c7080
@@ -175,12 +176,6 @@ Object* FUN_1428c74d0(Object* apThis)
 
 // @f4 0x1428c7520
 namespace f4m_1428c7520 {
-struct NiRTTI
-{
-    const char* name;
-    const NiRTTI* base;
-    const NiRTTI* GetBaseRTTI() const { return base; }
-};
 extern NiRTTI DAT_145c0bf40, DAT_145c0bf28;
 struct NiNode;
 struct BSGeometry;

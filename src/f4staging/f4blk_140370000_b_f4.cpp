@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x14037b140
 namespace f4m_14037b140 {
@@ -14,13 +15,6 @@ extern const void* DAT_142c496c8[];
 
 class TESForm;
 
-// Instance data of an object, reference counted at 0x08.  src: PC_PDB_2019 (TBO_InstanceData)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    uint32_t refCount;
-};
 
 // An object and its instance data.  src: PC_PDB_2019 (BGSObjectInstance), f4decomp_symbols.json (copy constructor)
 class BGSObjectInstance {
@@ -29,7 +23,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = pInstanceData;
-        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->refCount))) {
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) {
             delete data;
         }
     }

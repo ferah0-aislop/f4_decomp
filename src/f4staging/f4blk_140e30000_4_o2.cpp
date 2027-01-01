@@ -11,6 +11,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e34070
 namespace f4m_140e34070 {
@@ -238,11 +239,6 @@ void BSTArray<f4m_140e34200::ObjectstoAcquire, f4m_140e34200::BSScrapArrayAlloca
 // @f4 0x140e34290
 namespace f4m_140e34290 {
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 
 class EquippedItemData : public NiRefObject {};
 class TESForm;
@@ -255,7 +251,7 @@ public:
 
     ~BGSObjectInstance() throw() {
         TBO_InstanceData* old = instanceData;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount)) == 0)
             delete old;
     }
 };

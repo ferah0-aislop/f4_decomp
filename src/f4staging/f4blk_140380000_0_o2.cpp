@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1403800d0
 namespace f4m_1403800d0 {
@@ -841,13 +842,6 @@ extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
 class TESObjectREFR;
 
-// A raw pointer handle: the index into the engine's reference table plus a tag.
-template <int A, int B>
-class BSUntypedPointerHandle_140380f20
-{
-public:
-    unsigned int m_uiHandle;   // +0x00
-};
 
 // A typed wrapper around one of those handles, passed by address.
 template <class T, class H>
@@ -925,13 +919,13 @@ void BGSLocation_140380f20::SetPluginLocData(Handle_140380f20 ahRef, unsigned in
     if (auiLocID)
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, ahRef.m_uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, ahRef.iBits, 0);
         InsertLocData_140380f20(DAT_1436e8c88, uiHash, ahRef, auiLocID);
     }
     else
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, ahRef.m_uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, ahRef.iBits, 0);
         RemoveLocData_140380f20(DAT_1436e8c88, uiHash, ahRef, auiLocID);
     }
 }

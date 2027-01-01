@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
@@ -9,6 +10,8 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140bea0e0
 namespace f4m_140bea0e0 {
@@ -228,17 +231,6 @@ protected:
     static unsigned int DAT_1438cce00;
 };
 
-// The handle of a game object, without its type.  src: PC_PDB_2019 (class name)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 class TESObjectREFR;
 // The empty handle.  src: reasoned
 extern const BSPointerHandle<TESObjectREFR> DAT_1438cce04;

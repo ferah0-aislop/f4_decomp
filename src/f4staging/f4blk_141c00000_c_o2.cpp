@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiUpdateData.h"
 
 // @f4 0x141c0c090
 namespace f4m_141c0c090 {
@@ -452,16 +453,6 @@ namespace f4m_141c0cc40 {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiCamera;
 
-// src: PDB 1.10.155 (members)
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PDB 1.10.155 (member, GetBit)
 template <class T, class Owner>

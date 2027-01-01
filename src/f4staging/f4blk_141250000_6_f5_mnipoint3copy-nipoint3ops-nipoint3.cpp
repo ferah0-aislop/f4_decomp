@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -18,6 +19,7 @@
 #include <math.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1412565e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -237,15 +239,6 @@ class NiTimeController;
 class NiExtraData;
 class NiNode;
 
-class NiUpdateData {
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pContext(0), uiFlags(0) {}
-
-    float fTime;                  // 0x0
-    const class NiAVObject* pCamera;   // 0x8
-    void* pContext;               // 0x10
-    uint32_t uiFlags;             // 0x18
-};
 
 class NiAVObject : public NiRefObject {
 public:

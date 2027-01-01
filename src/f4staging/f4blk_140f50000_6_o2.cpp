@@ -620,13 +620,6 @@ void FUN_140f56950(Object* apThis)
 
 // @f4 0x140f56a10
 namespace f4m_140f56a10 {
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 

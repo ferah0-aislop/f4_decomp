@@ -11,9 +11,6 @@
 
 // @f4 0x1408770f0
 namespace f4m_1408770f0 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
 
 class BGSSaveGameBuffer;

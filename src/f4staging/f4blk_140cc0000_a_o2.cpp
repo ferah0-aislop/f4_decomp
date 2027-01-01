@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140cc0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140cca120
 namespace f4m_140cca120 {
@@ -1016,28 +1019,7 @@ struct ArrayElementDeleter {
 // src: RTTI
 class TESObjectREFR;
 
-// A handle to a game object: an index and a use count in 32 bits.  src: modding community (CommonLibF4); layout src:
-// reasoned
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// A handle to an object of one type.  src: modding community (CommonLibF4)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : untyped(other.untyped) {}
-
-    bool operator==(const BSPointerHandle& other) const { return untyped.handle == other.untyped.handle; }
-
-    Handle untyped;
-};
 
 
 // A hash table: a set of reference handles.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
@@ -1253,28 +1235,7 @@ struct ArrayElementDeleter {
 // src: RTTI
 class TESObjectREFR;
 
-// A handle to a game object: an index and a use count in 32 bits.  src: modding community (CommonLibF4); layout src:
-// reasoned
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : handle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : handle(other.handle) {}
 
-    uint32_t handle;
-};
-
-// A handle to an object of one type.  src: modding community (CommonLibF4)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) : untyped(other.untyped) {}
-
-    bool operator==(const BSPointerHandle& other) const { return untyped.handle == other.untyped.handle; }
-
-    Handle untyped;
-};
 
 
 // A hash table: a set of reference handles.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,

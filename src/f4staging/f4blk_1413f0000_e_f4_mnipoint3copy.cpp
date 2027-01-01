@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_e_f4_mnipoint3copy.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -9,6 +10,9 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "TESObjectCELL.h"
+#include "NiUpdateData.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1413fe7e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -66,18 +70,6 @@ public:
 
 class NiCamera;
 
-// src: PC_PDB_2019 (NiUpdateData)
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 // src: PC_PDB_2019 (NiAVObject)
 class NiAVObject
@@ -128,30 +120,7 @@ public:
     float w;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class BSExtraData;
 
@@ -183,7 +152,6 @@ public:
 };
 
 
-class TESWorldSpace;
 
 // src: PC_PDB_2019 (OBJ_REFR)
 struct OBJ_REFR
@@ -387,11 +355,6 @@ public:
     void WarpTo(const NiPoint3& arPos, float afAngleZ, float afAngleX, TESObjectCELL* apCell, TESWorldSpace* apWorld, bool abA, bool abB, bool abC);
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 
 // The null reference handle.  src: PC_PDB_2019 (static member)

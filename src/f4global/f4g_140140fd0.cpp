@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 
 // src: PC_PDB_2019 0x140140fd0
 // Shared/FormComponents/BGSKeywordForm.cpp
@@ -15,17 +16,6 @@ public:
     virtual void v08();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const void* apInstanceData) const = 0;
-    virtual void AddKeyword(BGSKeyword* apKeyword) = 0;
-    virtual void RemoveKeyword(BGSKeyword* apKeyword) = 0;
-    virtual void RemoveAllKeywords() = 0;
-    virtual void CollectAllKeywords(void* apKeywords, const void* apInstanceData) const = 0;
-    virtual const BGSKeyword* GetKeywordAt(unsigned int auiIndex) const = 0;
-    virtual unsigned int GetKeywordCount() const = 0;
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

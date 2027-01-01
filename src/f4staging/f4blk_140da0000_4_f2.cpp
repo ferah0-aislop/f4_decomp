@@ -6,12 +6,11 @@
 #include "BSSimpleList.h"
 #include "TESFullName.h"
 #include "TESReactionForm.h"
+#include "FACTION_CRIME_DATA.h"
+#include "TESFaction.h"
 
 // @f4 0x140da4150
 namespace f4m_140da4150 {
-class TESNPC;
-class BGSListForm;
-class BGSOutfit;
 struct GROUP_REACTION;
 
 namespace PackageNS {
@@ -33,37 +32,8 @@ struct FACTION_DATA
     unsigned int iFactionFlags;   // 0x0
 };
 
-struct FACTION_CRIME_DATA_VALUES
-{
-    bool bArrest;                          // 0x0
-    bool bAttackOnSight;                   // 0x1
-    unsigned short usMurderCrimeGold;      // 0x2
-    unsigned short usAssaultCrimeGold;     // 0x4
-    unsigned short usTrespassCrimeGold;    // 0x6
-    unsigned short usPickpocketCrimeGold;  // 0x8
-    unsigned short usUnused;               // 0xa
-    float fStealCrimeGoldMult;             // 0xc
-    unsigned short usEscapeCrimeGold;      // 0x10
-};
 
-struct FACTION_CRIME_DATA
-{
-    TESObjectREFR * pFactionJailMarker;               // 0x0
-    TESObjectREFR * pFactionWaitMarker;               // 0x8
-    TESObjectREFR * pFactionStolenContainer;          // 0x10
-    TESObjectREFR * pFactionPlayerInventoryContainer; // 0x18
-    BGSListForm * pCrimeGroup;                        // 0x20
-    BGSOutfit * pJailOutfit;                          // 0x28
-    FACTION_CRIME_DATA_VALUES CrimeValues;            // 0x30
-};
 
-class TESFaction : public TESForm, public TESFullName, public TESReactionForm
-{
-public:
-    BSTHashMap<TESNPC const *, unsigned int, BSTDefaultScatterTable> * pCrimeGoldMap;   // 0x50
-    FACTION_DATA Data;                                                                 // 0x58
-    FACTION_CRIME_DATA CrimeData;                                                      // 0x60
-};
 
 class Actor
 {
@@ -81,7 +51,7 @@ unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE eCrimeType, TESFa
     }
     unsigned short usGold = 0;
     if (pCrimeFaction) {
-        const FACTION_CRIME_DATA_VALUES & values = pCrimeFaction->CrimeData.CrimeValues;
+        const FACTION_CRIME_DATA_VALUES & values = pCrimeFaction->CrimeData.Crimevalues;
         switch (eCrimeType) {
         case PackageNS::CRIME_STEAL: {
             float fMult = values.fStealCrimeGoldMult;
@@ -94,19 +64,19 @@ unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE eCrimeType, TESFa
             break;
         }
         case PackageNS::CRIME_PICKPOCKET:
-            usGold = values.usPickpocketCrimeGold;
+            usGold = values.iPickpocketCrimeGold;
             break;
         case PackageNS::CRIME_ATTACK:
-            usGold = values.usAssaultCrimeGold;
+            usGold = values.iAssaultCrimeGold;
             break;
         case PackageNS::CRIME_MURDER:
-            usGold = values.usMurderCrimeGold;
+            usGold = values.iMurderCrimeGold;
             break;
         case PackageNS::CRIME_TRESPASS:
-            usGold = values.usTrespassCrimeGold;
+            usGold = values.iTrespassCrimeGold;
             break;
         case PackageNS::CRIME_ESCAPE:
-            usGold = values.usEscapeCrimeGold;
+            usGold = values.iEscapeCrimeGold;
             break;
         }
     }

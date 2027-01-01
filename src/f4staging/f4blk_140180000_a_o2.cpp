@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
 
 // @f4 0x14018a040
 namespace f4m_14018a040 {
@@ -954,11 +956,6 @@ void FUN_14018abb0(ObjectList* list, RefObject* object)
 
 // @f4 0x14018acc0
 namespace f4m_14018acc0 {
-struct NiRTTI
-{
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
 
 extern const NiRTTI DAT_145a05ea8;
 
@@ -1053,14 +1050,8 @@ extern "C" void FUN_14018ada0(Cls_14018ada0* self, uint32_t index)
 
 // @f4 0x14018ae10
 namespace f4m_14018ae10 {
-class NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 
 class BSTempEffect : public NiObject {};
@@ -1178,14 +1169,9 @@ template void RemoveFromDecalsListsWithFunctor<const RemoveDecalFunctor>(
 namespace f4m_14018af70 {
 // The class names and the RTTI test are from the symbols; the field at +0x48 and the manager's counter at +0x10
 // are reasoned names (guesses).
-class NiRTTI;
 
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
+
 
 
 class TESObjectCELL;
@@ -1202,7 +1188,6 @@ public:
 };
 
 class NiAVObject;
-class NiNode;
 
 class BSTempEffectGeometryDecal : public BSTempEffect
 {

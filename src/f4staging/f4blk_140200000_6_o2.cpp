@@ -17,10 +17,6 @@ public:
     NiPointer() throw() : ptr(0) {}
     ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

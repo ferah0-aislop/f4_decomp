@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1404d8040
 namespace f4m_1404d8040 {
@@ -864,13 +865,6 @@ bool GetInIronSights(AimContext* context, void* event, void* data, float& zoom)
 namespace f4m_1404d8b50 {
 class TESForm;
 
-// stand-in: TBO_InstanceData (refcounted instance data of an object)
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long m_refCount;           // 08
-};
 
 // stand-in: BGSObjectInstance (an object with its instance data)
 struct BGSObjectInstance {
@@ -931,7 +925,7 @@ bool Cmd_GetLoadedAmmoCount_Eval(ConditionCheckParams& params, void* param1, voi
         weapon.FUN_1402f7b50(0, 0);
         result = (float)actor->FUN_140d8ea40(actor->FUN_140dffdd0(weapon).m_value);
         TBO_InstanceData* data = weapon.m_instanceData;
-        if (data && _InterlockedDecrement(&data->m_refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)) == 0)
             delete data;
     }
     if (DAT_146a8c830)
@@ -1059,13 +1053,6 @@ bool Cmd_HasValidRumorTopic_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404d8db0
 namespace f4m_1404d8db0 {
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 // A reference-counted pointer: the object is deleted when its count drops to zero.
 template <class T>
@@ -1079,7 +1066,7 @@ public:
 
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
+        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
             delete apObject;
     }
 

@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bb0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -7,6 +8,7 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <math.h>
+#include "NiUpdateData.h"
 
 // @f4 0x140bb6df0
 namespace f4m_140bb6df0 {
@@ -90,13 +92,6 @@ public:
   MenuPointer<BSInputEnableLayer> spInputLayer;
   MenuPointer<ImageSpaceModifierInstance> spImageSpaceMod;
   bool bWasIn3rdPerson;
-};
-class NiUpdateData {
-public:
-  float time;
-  void *camera, *updateObjects;
-  unsigned flags;
-  NiUpdateData() : time(0), camera(0), updateObjects(0), flags(0) {}
 };
 class NiNode;
 class NiRTTI;

@@ -1,16 +1,12 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BaseExtraList.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
 
-template<unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned iBits;
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
-};
-template<class T, class Storage = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Storage {};
 
 class Actor;
 class RefrInteraction;
@@ -24,12 +20,6 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 template<class T> class NiPointer;
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    unsigned int threadID, lockValue;
-};
 class ExtraDataList {
 public:
     void SetInteraction(const BSTSmartPointer<RefrInteraction>&) throw();
@@ -39,12 +29,6 @@ public:
     mutable BSReadWriteLock lock;
 };
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock& lock) : pLock(&lock) { lock.LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;
-};
 inline bool ExtraDataList::HasType(unsigned char type) const throw() {
     BSAutoReadLock guard(lock);
     return list.HasExtra(type);

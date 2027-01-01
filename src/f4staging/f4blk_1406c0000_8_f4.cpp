@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1406c0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "HandleManager.h"
@@ -36,13 +37,6 @@ public:
     }
 };
 
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_bits;
-    BSUntypedPointerHandle() : m_bits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
-};
 
 template <class T, class H>
 class BSPointerHandle {

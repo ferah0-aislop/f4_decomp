@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BGSEquipIndex.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e79140
 namespace f4m_140e79140 {
@@ -178,15 +180,10 @@ namespace f4m_140e792b0 {
 // src: PC_PDB_2019 0x140e792b0 AIProcess::PlayFireSounds
 class Actor;
 class TESForm;
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    volatile long refCount;
-};
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* form, TBO_InstanceData* data) throw();
-    ~BGSObjectInstance() throw() { TBO_InstanceData* d = data; if (d) { if (_InterlockedDecrement(&d->refCount) == 0) delete d; } }
+    ~BGSObjectInstance() throw() { TBO_InstanceData* d = data; if (d) { if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&d->uiRefCount)) == 0) delete d; } }
     TESForm* form;
     TBO_InstanceData* data;
 };
@@ -870,12 +867,6 @@ namespace f4m_140e79500 {
 // src: RTTI (class key)
 class Actor;
 
-// A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 // A typed handle.  src: modding community (Buffout 4 PDB)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

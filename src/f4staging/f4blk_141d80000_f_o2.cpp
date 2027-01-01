@@ -9,6 +9,8 @@
 #include <DirectXMath.h>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x141d8f480
 namespace f4m_141d8f480 {
@@ -165,53 +167,7 @@ extern "C" void FUN_141d8f650()
 
 // @f4 0x141d8f670
 namespace f4m_141d8f670 {
-class NiNode;
 
-// A scene graph object.  src: PC_PDB_2019 NiAVObject
-class NiAVObject {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual NiNode* IsNode();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-};
 
 // The children of a scene graph node.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
 struct Unknown141d8f670Children {
@@ -223,11 +179,6 @@ struct Unknown141d8f670Children {
     uint16_t m_usGrowBy;
 };
 
-// A scene graph node.  src: PC_PDB_2019 NiNode
-class NiNode : public NiAVObject {
-public:
-    Unknown141d8f670Children m_children;
-};
 
 // The collision object of a scene graph object.  src: PC_PDB_2019 bhkNPCollisionObject, f4decomp_symbols.json
 class bhkNPCollisionObject {
@@ -290,8 +241,8 @@ bhkNPCollisionObject* FUN_141d8f670(NiAVObject* apObject, Unknown141d8f670Queue&
     if (!result) {
         if (apObject->IsNode() && auiCurLevel < auiMaxLevel) {
             NiNode* node = static_cast<NiNode*>(apObject);
-            for (uint32_t i = 0; i < node->m_children.m_usSize; ++i) {
-                NiAVObject* child = node->m_children.m_pBase[i];
+            for (uint32_t i = 0; i < node->m_kChildren.m_usSize; ++i) {
+                NiAVObject* child = node->m_kChildren.m_pBase[i];
                 if (child) {
                     Unknown141d8f670Level avchild;
                     avchild.pObject = child;

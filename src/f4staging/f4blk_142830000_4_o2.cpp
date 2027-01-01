@@ -8,6 +8,8 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "NiUpdateData.h"
+#include "BSGeometry.h"
 
 // @f4 0x142834060
 namespace f4m_142834060 {
@@ -333,22 +335,7 @@ void RenderObject::FUN_142834880(RenderUpdate* update, uint32_t phase)
 
 // @f4 0x1428348d0
 namespace f4m_1428348d0 {
-class NiUpdateData {
-public:
-    float fTime;
-    uint32_t pad04;
-    void* pCamera;
-    uint32_t Flags;
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-    uint32_t pad1C;
-};
 
-class BSGeometry {
-public:
-    uint64_t unk00[33];
-    uint64_t m_uFlags;
-};
 
 class NiNode {
 public:
@@ -387,15 +374,6 @@ void DebrisInstanceNode::UpdateSelectedDownwardPass(NiUpdateData& data, uint32_t
 
 // @f4 0x142834920
 namespace f4m_142834920 {
-class NiUpdateData
-{
-public:
-    float fTime;
-    void* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class BSNiNode
 {

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ca15d0
 namespace f4m_140ca15d0 {
@@ -183,10 +184,6 @@ public:
 };
 
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-  unsigned int uiHandle;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   NiPointer<T> get() const;
@@ -204,9 +201,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
       NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned int uiindex = aHandle.iBits & 0x1fffff;
+      unsigned int uiage = aHandle.iBits & 0x3e00000;
       BSHandleEntry &entry = DAT_1438cd030[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) ||

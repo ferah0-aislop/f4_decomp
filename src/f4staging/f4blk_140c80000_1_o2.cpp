@@ -15,6 +15,8 @@
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
 #include "NiNode.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
@@ -296,12 +298,7 @@ template <class First, class Second> struct BSTTuple {
 };
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 class BSTempEffect : public NiRefObject {

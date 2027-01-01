@@ -10,6 +10,7 @@
 #include "ExtraDataList.h"
 #include "TESFaction.h"
 #include "BGSInventoryItem.h"
+#include "BSPointerHandle.h"
 
 class Actor;
 extern TESObjectREFR* DAT_1459d6fd0;
@@ -72,10 +73,6 @@ public:
     unsigned int iBits; // 0x0
 };
 
-template<class RefClass, class HandleClass> class BSPointerHandle : public HandleClass
-{
-public:
-};
 
 class HandleManager;
 template<class RefClass, class ManagerClass> class BSPointerHandleManagerInterface

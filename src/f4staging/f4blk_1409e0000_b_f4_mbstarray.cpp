@@ -12,6 +12,7 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoReadLock.h"
 
 // @f4 0x1409ebba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,17 +40,6 @@ struct BSTTuple {
 };
 
 
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 

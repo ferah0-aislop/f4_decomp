@@ -14,6 +14,8 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -152,19 +154,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-// src: PDB 1.10.155 (class template BSUntypedPointerHandle: its member)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-// src: PDB 1.10.155 (class template BSPointerHandle: its base)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 // src: PDB 1.10.155 (class InventoryItemDisplayData: the first member; the size, 0x18)
 class InventoryItemDisplayData

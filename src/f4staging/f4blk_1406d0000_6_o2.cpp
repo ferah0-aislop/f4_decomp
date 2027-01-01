@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_1406d0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1406d6070
 namespace f4m_1406d6070 {
@@ -55,20 +58,7 @@ void FUN_1406d6070(Obj_1406d6070* pThis, const uint32_t* pVal) {
 namespace f4m_1406d6110 {
 class TESObjectREFR;
 
-template <uint32_t IndexBits, uint32_t AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
-    uint32_t value;
-};
 
-template <class T, class HandleT = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HandleT {
-public:
-    bool operator==(const BSPointerHandle& other) const {
-        return this->value == other.value;
-    }
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -15,6 +16,12 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -545,29 +552,9 @@ public:
 
 class NiCamera;
 
-class NiAVObject;
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
-class NiAVObject
-{
-public:
-    void Update(NiUpdateData& arData);
-};
-
-class NiNode : public NiAVObject
-{
-};
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
@@ -576,7 +563,6 @@ struct TESFileContainer { TESFile** pFiles; };
 // slots it does not name, and slots this function does not use, are UnknownVirtual<offset>.
 
 
-class TESBoundObject;
 class TESObjectCELL;
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -614,11 +600,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -949,21 +930,9 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
 namespace f4m_1403b9e00 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 // src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
 
@@ -1115,7 +1084,7 @@ void TESObjectCELL::UpdateActivateParents()
     while (pNode)
     {
         // An empty list is a head node without a handle and without a next node.
-        if (!pNode->m_pkNext && !pNode->m_item.m_handle.m_handle)
+        if (!pNode->m_pkNext && !pNode->m_item.iBits)
             break;
 
         // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
@@ -1144,7 +1113,7 @@ void TESObjectCELL::UpdateActivateParents()
                 }
                 else
                 {
-                    pNode->m_item.m_handle.m_handle = 0;
+                    pNode->m_item.iBits = 0;
                 }
             }
         }

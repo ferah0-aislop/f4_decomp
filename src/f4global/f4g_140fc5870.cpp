@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "ExtraDataList.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 namespace TransformMath {
 static inline __m128 SplatX(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(0,0,0,0)); }
 static inline __m128 SplatY(__m128 v) { return _mm_shuffle_ps(v, v, _MM_SHUFFLE(1,1,1,1)); }
@@ -29,7 +31,6 @@ static inline __m128 Neg(__m128 v) { return _mm_sub_ps(_mm_setzero_ps(), v); }
 #include "TESObjectREFR.h"
 #include "Actor.h"
 
-class NiNode;
 class BGSProjectile;
 class BGSKeyword;
 class TBO_InstanceData;
@@ -38,23 +39,7 @@ class HandleManager;
 class hknpBSWorld;
 class TaskQueueInterface;
 
-// Partial scene object layout through its transform and flags.
-class NiAVObject : public NiRefObject
-{
-public:
-    uint64_t padding10[3];
-    NiNode* m_pkParent;
-    NiTransform m_kLocal;
-    NiTransform m_kWorld;
-    NiTransform m_kPreviousWorld;
-    NiPoint4 kWorldBound;
-    uint64_t unk100;
-    uint64_t uiFlags;
-};
 
-class NiNode : public NiAVObject
-{
-};
 
 class PlayerCharacter : public Actor
 {
@@ -496,7 +481,7 @@ void MissileProjectile::ProcessStick()
             if (pactor)
             {
                 TurnOffParticles(false);
-                spprojectile3D->uiFlags |= 0x400;
+                spprojectile3D->m_uFlags |= 0x400;
                 if (!pactor->IsDead() && !FUN_140d71fa0(pactor, false))
                 {
                     TESAmmo* pammo = pAmmoSource;

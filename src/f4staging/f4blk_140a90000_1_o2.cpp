@@ -12,6 +12,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140a91080
 namespace f4m_140a91080 {
@@ -369,11 +370,6 @@ int FUN_140a918f0(Source* source, Event* event)
 
 // @f4 0x140a91a40
 namespace f4m_140a91a40 {
-// src: PC_PDB_2019 0x140a91a40 (reference handle types)
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
 template <class T, class Handle>
 class BSPointerHandle : public Handle {

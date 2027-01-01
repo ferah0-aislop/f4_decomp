@@ -6,6 +6,8 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "BGSObjectInstance.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403fe040
 namespace f4m_1403fe040 {
@@ -117,29 +119,8 @@ uint32_t FUN_1403fe0e0(SlotTableOwner* owner, void* key, uint32_t value)
 
 // @f4 0x1403fe140
 namespace f4m_1403fe140 {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
-// Holds a read lock for as long as it lives.
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* toLock) throw() : lock(toLock) { lock->LockForRead(); }
-    ~BSAutoReadLock() throw()
-    {
-        if (lock) {
-            lock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class TESBoundObject;
 
 // An object in an inventory with its stacks.  src: modding community
 class BGSInventoryItem {

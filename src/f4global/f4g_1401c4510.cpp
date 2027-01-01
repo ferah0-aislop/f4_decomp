@@ -15,6 +15,10 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiNode.h"
+#include "TBO_InstanceData.h"
 
 // src: PC_PDB_2019 0x1401c4510 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -37,7 +41,6 @@ inline void operator delete(void* apPtr)
 class TESObjectREFR;
 class HandleManager;
 class TESFile;
-class TBO_InstanceData;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -56,14 +59,6 @@ struct BSTDefaultScatterTable;
 template <class, class, template <class, class> class>
 class BSTHashMap;
 
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (Acquire and Release with their parameter)
 template <class T>
@@ -174,7 +169,6 @@ namespace MagicSystem
 }
 enum BIPED_OBJECT;
 enum IO_TASK_PRIORITY;
-class NiAVObject;
 enum ITEM_REMOVE_REASON;
 enum RESET_3D_FLAGS;
 
@@ -300,19 +294,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (base, the destructor; the size, 0x120)
-class NiAVObject : public NiObjectNET
-{
-public:
-    unsigned char unknown028[0xf8];
-};
 
-// src: PDB 1.10.155 (base; the size, 0x140)
-class NiNode : public NiAVObject
-{
-public:
-    unsigned char unknown120[0x20];
-};
 
 namespace BSModelDB
 {
@@ -532,12 +514,6 @@ class BGSObjectInstanceExtra;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
 
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (members, the constructor from a form, the assignment, IsValid, operator==, operator!=,
 // operator->)

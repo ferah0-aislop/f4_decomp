@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 
 // @f4 0x1408c1790
@@ -224,22 +225,17 @@ struct HandleEntry {
 };
 extern HandleEntry DAT_1438cd030[];
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t m_handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
     BSPointerHandle& operator=(const BSPointerHandle& other) { m_handle = other.m_handle; return *this; }
     bool IsValid() const {
-        const uint32_t index = m_handle.m_handle & 0x1fffff;
+        const uint32_t index = m_handle.iBits & 0x1fffff;
         const HandleEntry& entry = DAT_1438cd030[index];
-        if ((entry.m_flags & 0x4000000) && !((entry.m_flags ^ m_handle.m_handle) & 0x3e00000))
+        if ((entry.m_flags & 0x4000000) && !((entry.m_flags ^ m_handle.iBits) & 0x3e00000))
             return entry.m_pointer->GetHandleIndex() == index;
         return false;
     }
@@ -282,7 +278,7 @@ public:
     class Key {
     public:
         Key() : uiIndex(0) {}
-        bool operator==(const Key& o) const { return hActor.m_handle.m_handle == o.hActor.m_handle.m_handle && uiIndex == o.uiIndex; }
+        bool operator==(const Key& o) const { return hActor.m_handle.iBits == o.hActor.m_handle.iBits && uiIndex == o.uiIndex; }
         ActorHandle hActor;
         uint32_t uiIndex;
     };

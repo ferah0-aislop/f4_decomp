@@ -7,6 +7,9 @@
 #include <memory>
 #include <new>
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b7b280
 namespace f4m_140b7b280 {
@@ -117,32 +120,8 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
-// Holds a read lock for the lifetime of the object.
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

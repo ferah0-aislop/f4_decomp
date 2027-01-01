@@ -14,6 +14,8 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "MagicItem.h"
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -89,11 +91,6 @@ public:
     }
 };
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long iRefCount;   // 0x8
-};
 
 class BGSObjectInstance {
 public:
@@ -101,7 +98,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && !_InterlockedDecrement(&pData->iRefCount))
+        if (pData && !_InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)))
             delete pData;
     }
 
@@ -731,14 +728,6 @@ public:
     Actor* pActor;                      // 0x08
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData: reference counted, the count after the virtual table)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    unsigned int uiRefCount;   // 0x08
-};
 
 // src: PC_PDB_2019 (BSTSmartPointer with the intrusive reference count)
 struct BSTSmartPointerIntrusiveRefCount;
@@ -902,11 +891,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class ActorValueInfo;
@@ -1155,16 +1139,7 @@ public:
     ActorValue::AVType eAVType;  // +0x170
 };
 
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -1175,7 +1150,7 @@ public:
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0)
             delete pObject;
     }
     T* pPtr;

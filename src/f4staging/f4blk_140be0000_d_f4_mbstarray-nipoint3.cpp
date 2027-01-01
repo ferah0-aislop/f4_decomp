@@ -381,12 +381,6 @@ protected:
 };
 static_assert(sizeof(WorkshopMenu) == 0x440, "WorkshopMenu");
 
-template <int tiIndexBits, int tiAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
 
 class HandleManager;
@@ -407,7 +401,7 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject)
     {
-        const unsigned int uiBits = arHandle.uiBits;
+        const unsigned int uiBits = arHandle.iBits;
         if (uiBits != 0)
         {
             const unsigned int uiIndex = uiBits & HandleEntry::INDEX_MASK;
@@ -417,7 +411,7 @@ public:
             if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
                 || arspObject.m_pObject->QHandleEntryIndex() != uiIndex)
             {
-                arHandle.uiBits = 0;
+                arHandle.iBits = 0;
                 arspObject = 0;
             }
         }

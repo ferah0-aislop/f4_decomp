@@ -85,11 +85,6 @@ namespace BGSMod
 
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 
 class EffectItem;

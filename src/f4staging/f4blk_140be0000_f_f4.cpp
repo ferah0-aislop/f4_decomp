@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140be0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -8,6 +9,10 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "NiUpdateData.h"
+#include "BSPointerHandle.h"
+#include "NiAVObject.h"
 
 // @f4 0x140bef5e0
 namespace f4m_140bef5e0 {
@@ -267,17 +272,7 @@ class BGSLocation;
 class BGSKeyword;
 
 
-// The handle bits of a reference.  src: PC_PDB_2019 (class name)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int iHandle;
-};
 
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 
 class HandleManager;
 
@@ -304,13 +299,13 @@ public:
     // Q14: the engine's own body, defined so the caller knows what the out-of-line call may write
     static bool GetSmartPointer(BSPointerHandle<T>& aHandle, NiPointer<T>& spSmartPointerOut)
     {
-        if (aHandle.iHandle) {
-            const unsigned int uiEntryIndex = aHandle.iHandle & 0x1fffff;
-            const unsigned int uiEntryAge = aHandle.iHandle & 0x3e00000;
+        if (aHandle.iBits) {
+            const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
+            const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = DAT_1438cd030[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
             if (!rEntry.IsValid(uiEntryAge) || (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >> 11) != uiEntryIndex) {
-                aHandle.iHandle = 0;
+                aHandle.iBits = 0;
                 spSmartPointerOut = 0;
             }
         } else {
@@ -477,7 +472,6 @@ namespace Interface3D {
     };
 }
 
-class NiAVObject;
 
 // Owns an animation graph.  src: PC_PDB_2019 (class name)
 class IAnimationGraphManagerHolder {
@@ -528,7 +522,6 @@ public:
 typedef BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> FloatInterpolator;
 
 class TESBoundObject;
-class NiAVObject;
 
 // The inventory data of a menu item (16-byte aligned: the display tuple's stride is 0x60).  src: PC_PDB_2019
 struct __declspec(align(16)) BaseLoadedInventoryModel {
@@ -564,24 +557,7 @@ struct BSTTuple {
     T2 second;
 };
 
-// What an update of a scene graph needs.  src: PC_PDB_2019 (class name and layout)
-class NiUpdateData {
-public:
-    NiUpdateData(float afTime, unsigned int auiFlags)
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
-    float fTime;                  // +00
-    void* pCamera;                // +08
-    unsigned int uiFlags;         // +10
-    unsigned int uiRenderObjects; // +14
-    unsigned int uiFadeNodeDepth; // +18
-};
 
-// A node of a scene graph.  src: PC_PDB_2019 (class name)
-class NiAVObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void Update(NiUpdateData& updateData);
-};
 typedef BSTTuple<DisplayItemModel, TESObjectREFR*> DisplayItem;
 
 // A counted pointer to an object that counts its own references.  src: PC_PDB_2019 (class name)

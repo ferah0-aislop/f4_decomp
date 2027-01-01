@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <cstdint>
+#include "BGSInventoryItem.h"
 
 // @f4 0x1404dc040
 namespace f4m_1404dc040 {
@@ -141,23 +142,15 @@ public:
 };
 
 // A base object that can be placed in the world.  src: RTTI
-class TESBoundObject;
 
-// An item in an inventory.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
-struct BGSInventoryItem {
-    // BGSInventoryItem::SumStackCounts  // src: modding community (Buffout 4 PDB)
-    int32_t FUN_1401a61d0();
 
-    TESBoundObject* object;
-    void* stacks;
-};
 
 namespace {
 // Counts the items whose object is in a list.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct GetItemCountFunctor {
     BSContainer::ForEachResult operator()(BGSInventoryItem& item)
     {
-        TESBoundObject* object = item.object;
+        TESBoundObject* object = item.pObject;
         uint32_t index = 0xFFFFFFFF;
         for (int32_t i = 0; static_cast<uint32_t>(i) < objects.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<TESBoundObject**>(objects.data)[i] == object) {
@@ -165,7 +158,7 @@ struct GetItemCountFunctor {
             }
         }
         if (index < objects.size) {
-            count += item.FUN_1401a61d0();
+            count += item.SumStackCounts();
         }
         return BSContainer::kContinue;
     }

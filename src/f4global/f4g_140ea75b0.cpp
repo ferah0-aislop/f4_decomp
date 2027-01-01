@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 template <class Event> class BSTEventSink {
 public:
     virtual ~BSTEventSink();
@@ -15,11 +16,6 @@ template <class T> struct BSTOptional {
     bool engaged;
 };
 class Actor;
-template <unsigned int IndexBits, unsigned int GenerationBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t nativeHandle;
-};
 
 template <class T, class Storage = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle {
@@ -150,7 +146,7 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& result) {
-        const uint32_t bits = handle.storage.nativeHandle;
+        const uint32_t bits = handle.storage.iBits;
         if (bits != 0) {
             const uint32_t index = bits & HandleEntry::IndexMask;
             const uint32_t age = bits & HandleEntry::AgeMask;
@@ -158,7 +154,7 @@ public:
             result = static_cast<T*>(entry.object);
             if (!(entry.bits & HandleEntry::InUse) || (entry.bits & HandleEntry::AgeMask) != age
                 || result->HandleIndex() != index) {
-                handle.storage.nativeHandle = 0;
+                handle.storage.iBits = 0;
                 result = 0;
             }
         } else {

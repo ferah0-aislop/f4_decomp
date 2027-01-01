@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140bd0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -11,16 +12,11 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "TESDescription.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140bd5720
 namespace f4m_140bd5720 {
 class BGSKeyword;
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class IKeywordFormBase
 {
@@ -185,7 +181,7 @@ public:
     ~BGSObjectInstance()
     {
         TBO_InstanceData* data = instanceData;
-        if (data && _InterlockedDecrement(&data->refCount) == 0)
+        if (data && _InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)) == 0)
             delete data;
     }
 };
@@ -249,12 +245,6 @@ public:
   };
   Methods *methods;
   unsigned moveFlags, weaponFlags;
-};
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &o) : value(o.value) {}
 };
 
 class BSHandleRefObject {
@@ -323,9 +313,9 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const H &h, NiPointer<T> &out) {
-  if (h.value) {
-    unsigned index = h.value & 0x1fffff;
-    unsigned age = h.value & 0x3e00000;
+  if (h.iBits) {
+    unsigned index = h.iBits & 0x1fffff;
+    unsigned age = h.iBits & 0x3e00000;
     HandleEntry &entry = DAT_1438cd030[index];
     out.Set(static_cast<T *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "NiRTTI.h"
 class NiTimeController;
 class NiAVObject;
 class BSDynamicTriShape;
@@ -26,7 +27,6 @@ class NiObjectGroup;
 class NiObjectNET;
 class NiParticleSystem;
 class NiParticles;
-class NiRTTI;
 class NiStream;
 class NiSwitchNode;
 class NiTriBasedGeom;
@@ -39,11 +39,6 @@ struct bhkBlendCollisionObject;
 struct bhkLimitedHingeConstraint;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class NiRTTI {
-public:
-  const char *name;
-  const NiRTTI *base;
-};
 class NiObject : public NiRefObject {
 public:
   virtual NiRTTI const *GetRTTI() const;
@@ -85,7 +80,7 @@ public:
   virtual void SetGroup(NiObjectGroup *);
   virtual NiControllerManager *IsNiControllerManager();
   bool IsKindOf(const NiRTTI *type) const {
-    for (const NiRTTI *p = GetRTTI(); p; p = p->base)
+    for (const NiRTTI *p = GetRTTI(); p; p = p->m_pkBaseRTTI)
       if (p == type)
         return true;
     return false;

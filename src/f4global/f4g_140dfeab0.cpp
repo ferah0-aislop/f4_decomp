@@ -20,6 +20,10 @@
 #include "TESBoundObject.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "BGSKeywordForm.h"
 
 class AIProcess;
 class Actor;
@@ -106,11 +110,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
 
 class ActorValueOwner {
 public:
@@ -151,17 +150,7 @@ struct OBJ_REFR {
 
 
 
-template <unsigned int UI_BITS, unsigned int UI_TAG_BITS>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class THandle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    THandle kHandle;
-};
 
 class HandleManager;
 
@@ -290,11 +279,6 @@ public:
     BGSMaterialType* pAltBlockMaterialType;
 };
 
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywords;
-    uint32_t uiNumKeywords;
-};
 
 
 class BGSInstanceNamingRulesForm : public BaseFormComponent {

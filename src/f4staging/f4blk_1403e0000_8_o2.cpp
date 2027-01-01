@@ -21,11 +21,6 @@ extern "C" void* FUN_141b0efd0(void* cbuffer, size_t size, unsigned alignment, b
 
 struct TESObjectREFR;
 
-template <unsigned N, unsigned M>
-struct BSUntypedPointerHandle
-{
-    unsigned value;
-};
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -43,7 +38,7 @@ static inline RefList* InitRefListNode(RefList* node, const RefHandle& item)
 // src: PC_PDB_2019 0x1403e80b0
 void FUN_1403e80b0(RefList* self, const RefHandle& item, RefAllocFn apAllocateFn, void* apArg)
 {
-    if (item.value != 0)
+    if (item.iBits != 0)
     {
         RefList* last = self;
         RefList** next = &self->m_pkNext;
@@ -56,7 +51,7 @@ void FUN_1403e80b0(RefList* self, const RefHandle& item, RefAllocFn apAllocateFn
             } while (*next);
         }
 
-        if (last->m_item.value != 0)
+        if (last->m_item.iBits != 0)
         {
             if (apAllocateFn)
             {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x140dc8ed0
 namespace f4m_140dc8ed0 {
@@ -26,14 +27,6 @@ public:
     bool SetBipObjectGraphVar(BIPED_OBJECT aeObject, const BSFixedString& arVariable, float afValue);
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData, intrusively ref-counted)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData() throw();
-
-    volatile long iRefCount;   // 08
-};
 
 // src: PC_PDB_2019 (TESObjectWEAP::InstanceData), only the fields used here
 struct WeaponInstanceData
@@ -60,7 +53,7 @@ public:
     ~BGSObjectInstance() throw()
     {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->iRefCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 

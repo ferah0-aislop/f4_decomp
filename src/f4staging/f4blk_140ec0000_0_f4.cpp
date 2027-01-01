@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140ec0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140ec01a0
 namespace f4m_140ec01a0 {
@@ -175,13 +177,6 @@ enum PLAYER_ACTION : int;
 template<class T> class NiPointer;
 
 
-template<unsigned int IndexBits,unsigned int AgeBits> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
-    unsigned int iBits;
-};
 template<class T,class Base=BSUntypedPointerHandle<21,5> > class BSPointerHandle : public Base
 {
 public:

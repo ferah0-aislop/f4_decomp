@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "TESForm.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14116e350
 namespace f4m_14116e350 {
@@ -12,17 +14,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned int aData, unsigned int auiSeed);
 }
 
-// The bits of a handle.  src: PC_PDB_2019 (BSUntypedPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iBits;
-};
 
-// A typed handle.  src: PC_PDB_2019 (BSPointerHandle)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 // An actor.  src: PC_PDB_2019 (Actor)
 class Actor {
@@ -173,22 +165,15 @@ class Actor : public TESObjectREFR
 
 class HandleManager;
 
-// src: symbol map (BSUntypedPointerHandle<21, 5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle
 {
 public:
-    BSPointerHandle() { m_handle.m_handle = DAT_1438cce04; }
+    BSPointerHandle() { m_handle.iBits = DAT_1438cce04; }
 
-    bool operator==(const BSPointerHandle& other) const { return m_handle.m_handle == other.m_handle.m_handle; }
+    bool operator==(const BSPointerHandle& other) const { return m_handle.iBits == other.m_handle.iBits; }
 
     Handle m_handle;
 };
@@ -355,7 +340,7 @@ public:
     static uint32_t CalcHash(const typename Traits::KeyType& arKey)
     {
         uint32_t hash;
-        BSCRC32::GenerateCRC(hash, arKey.m_handle.m_handle, 0);
+        BSCRC32::GenerateCRC(hash, arKey.m_handle.iBits, 0);
         return hash;
     }
 

@@ -3,11 +3,13 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiObjectNET.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141bac740
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -68,17 +70,6 @@ public:
     float m_fScale;
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : m_fTime(0.0f), m_pkCamera(0), m_uiFlags(0), m_uiRenderObjects(0), m_uiFadeNodeDepth(0) {}
-
-    float m_fTime;
-    class NiCamera* m_pkCamera;
-    unsigned int m_uiFlags;
-    unsigned int m_uiRenderObjects;
-    unsigned int m_uiFadeNodeDepth;
-};
 
 
 class NiAVObject : public NiObjectNET

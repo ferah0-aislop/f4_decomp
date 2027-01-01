@@ -25,6 +25,7 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e76110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -128,34 +129,7 @@ public:
     T* pPtr;
 };
 
-class TBO_InstanceData;
 
-// src: PDB 1.10.155 (base, virtual slots 0 to 18, the size)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-
-    unsigned char unknown00c[0x4];
-};
 
 
 

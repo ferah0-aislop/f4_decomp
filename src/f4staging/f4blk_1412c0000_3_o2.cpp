@@ -442,7 +442,6 @@ uint32_t FUN_1412c36a0(RecordList* list, Holder* holder)
 namespace f4m_1412c3730 {
 namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
 class TESObjectREFR;
-template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
 class BaseFormComponent {public:virtual ~BaseFormComponent();};

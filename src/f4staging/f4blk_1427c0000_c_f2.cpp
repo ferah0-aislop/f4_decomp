@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiRTTI.h"
 
 // @f4 0x1427cc150
 namespace f4m_1427cc150 {
@@ -164,12 +165,6 @@ void FUN_1427ccb70(BSLightingShaderProperty *property, Geometry *geometry) {
 
 // @f4 0x1427cce90
 namespace f4m_1427cce90 {
-class NiRTTI
-{
-public:
-    const char* pcName;
-    const NiRTTI* pBaseRTTI;
-};
 
 extern NiRTTI DAT_146721908;   // BSLightingShaderProperty::ms_RTTI
 

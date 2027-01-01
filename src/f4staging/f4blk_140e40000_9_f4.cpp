@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiRefObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x140e494a0
 namespace f4m_140e494a0 {
@@ -13,12 +14,6 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 class Actor;
 
 
-class BSGeometry : public NiRefObject
-{
-public:
-    char pad[0xb0 - 0x10];
-    NiPoint3 m_kWorldTranslate;
-};
 
 template <class T>
 class NiPointer
@@ -47,7 +42,7 @@ bool AIProcess::GetActorEyeLocation(const Actor* apActor, NiPoint3& arEyeLocatio
     NiPointer<BSGeometry> speyeGeometry;
     FUN_140e62880(apActor, speyeGeometry);
     if (speyeGeometry.m_pObject)
-        arEyeLocation = speyeGeometry.m_pObject->m_kWorldTranslate;
+        arEyeLocation = speyeGeometry.m_pObject->m_kWorldBound.m_kCenter;
     return speyeGeometry.m_pObject != 0;
 }
 }   // namespace f4m_140e494a0

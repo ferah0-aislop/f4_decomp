@@ -10,15 +10,10 @@
 #include "Workshop_ExtraData.h"
 #include "NiPointer.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
 
 class BGSKeyword;
 
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock *pLock;
-};
 
 
 class ExtraDataList : public BSIntrusiveRefCounted {

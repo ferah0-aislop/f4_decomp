@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140830000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14083bbb0
 namespace f4m_14083bbb0 {
@@ -40,15 +42,6 @@ public:
   void ToRotation(NiMatrix3 &rot) const throw();
 };
 
-class NiUpdateData {
-public:
-  NiUpdateData() throw()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
-  float fTime;
-  void *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-};
 struct NiTransform {
   NiMatrix3 m_Rotate;
   NiPoint3 m_Translate;

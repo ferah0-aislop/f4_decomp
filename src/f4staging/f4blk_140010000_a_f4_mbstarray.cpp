@@ -10,6 +10,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14001a930
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -34,11 +35,6 @@ class Actor : public TESObjectREFR {
 
 extern uint32_t DAT_1438cce04;   // the null handle
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 class HandleManager;
 template <class T, class Handle>
@@ -53,7 +49,7 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle() { this->handle = DAT_1438cce04; }
+    BSPointerHandle() { this->iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
     static BSPointerHandle Make(T* object)
     {
@@ -64,15 +60,15 @@ public:
     BSPointerHandle(T* object)
     {
         BSPointerHandle created = Make(object);
-        this->handle = created.handle;
+        this->iBits = created.iBits;
     }
 
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        this->handle = other.handle;
+        this->iBits = other.iBits;
         return *this;
     }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
@@ -128,7 +124,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };

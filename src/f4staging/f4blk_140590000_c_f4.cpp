@@ -17,12 +17,7 @@ public:
 
 class TESFileArray;
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 struct SmartPtr_14000ac90 {
@@ -37,7 +32,7 @@ bool ResolveHandle_14000ac90(const uint32_t* handle, SmartPtr_14000ac90& result)
 inline SmartPtr_14000ac90 GetSmartPointer(const ObjectRefHandle& handle)
 {
     SmartPtr_14000ac90 result;
-    ResolveHandle_14000ac90(&handle.value, result);
+    ResolveHandle_14000ac90(&handle.iBits, result);
     return result;
 }
 

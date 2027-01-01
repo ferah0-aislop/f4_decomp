@@ -1,4 +1,5 @@
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -7,6 +8,7 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "NiObject.h"
+#include "NiUpdateData.h"
 class NiTimeController;
 class NiExtraDataContainer;
 #include <math.h>
@@ -72,18 +74,8 @@ class BSFixedString;
 class NiAlphaProperty;
 class NiCollisionObject;
 class NiCullingProcess;
-class NiUpdateData;
 class PerformOpFunc;
 class NiCamera;
-class NiUpdateData {
-public:
-  float fTime;
-  NiCamera *pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
-  NiUpdateData()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
-};
 class NiAVObject : public NiObject {
 public:
   virtual void UpdateControllers(NiUpdateData &arData);

@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1406a31d0
 namespace f4m_1406a31d0 {
@@ -133,7 +134,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder() {} };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase() {} };
 class ActorValueOwner { public: virtual ~ActorValueOwner() {} };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};

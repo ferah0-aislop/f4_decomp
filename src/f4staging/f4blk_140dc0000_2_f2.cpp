@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140dc25b0
 namespace f4m_140dc25b0 {
@@ -90,13 +92,6 @@ class TESObjectREFR : public TESForm {
 public:
   char referenceState[0x48 - 0x20];
   IAnimationGraphManagerHolder animationGraph;
-};
-template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
-  unsigned iBits;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-struct BSPointerHandle : Handle {
-  BSPointerHandle(const BSPointerHandle &other) { iBits = other.iBits; }
 };
 extern unsigned DAT_1438cce04;
 class AIProcess {
@@ -262,14 +257,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned uiHandle;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &h)
-      : uiHandle(h.uiHandle) {}
-};
-template <class T, class H = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public H {};
 class ActorValueInfo;
 class ActorValueOwner {
 public:
@@ -425,7 +412,7 @@ void Actor::UpdateSprinting() {
       (DoGetSprinting() && !IsOnMount() && !IsInvulnerable() &&
        (this == DAT_1459d6fd0 ||
         (TestBit(uiFlags, 1) &&
-         GetHandle().uiHandle == DAT_145aa4388->GetMountHandle().uiHandle)))) {
+         GetHandle().iBits == DAT_145aa4388->GetMountHandle().iBits)))) {
     const ActorValueInfo &cost = GetActionCostActorValue();
     float before = values.GetActorValue(cost);
     float fdamage = 1;

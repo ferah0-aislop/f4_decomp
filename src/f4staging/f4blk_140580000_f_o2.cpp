@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14058f050
 namespace f4m_14058f050 {
@@ -853,11 +854,6 @@ public:
     BGSScene* responseScene;
 };
 
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
 class TESCondition
 {
@@ -980,12 +976,6 @@ public:
     uint8_t stateFlags;
 };
 
-// src: PC_PDB_2019 scene base layout
-class IKeywordFormBase
-{
-protected:
-    virtual ~IKeywordFormBase();
-};
 
 // src: reasoned typed iteration over the shared array bases
 

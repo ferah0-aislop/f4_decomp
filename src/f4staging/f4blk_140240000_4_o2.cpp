@@ -6,6 +6,8 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x140244040
 namespace f4m_140244040 {
@@ -549,26 +551,7 @@ namespace f4m_140244dc0 {
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 
 
-// src: PC_PDB_2019 (class name)
-class BGSLoadGameBuffer
-{
-public:
-    virtual void Unk00();
-    // Returns the version of the save being read.  src: reasoned name
-    virtual uint8_t GetVersion();
 
-    // src: PC_PDB_2019 0x140d06e20
-    void LoadDataEndian(void* dest, uint32_t size, uint32_t elementSize);
-    // src: PC_PDB_2019 0x140d06bc0
-    bool LoadFormID(uint32_t& formID);
-    // src: PC_PDB_2019 0x140d06dc0
-    uint32_t LoadVariableSizedValue();
-};
-
-// src: PC_PDB_2019 (class name)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer
-{
-};
 
 namespace PowerUtils
 {

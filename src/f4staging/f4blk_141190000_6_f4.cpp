@@ -11,19 +11,13 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1411960d0
 namespace f4m_1411960d0 {
 class HandleManager;
 class CombatSearchLocation;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -96,7 +90,7 @@ public:
     // src: PC_PDB_2019 0x140023870
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.m_handle.m_handle;
+        uint32_t uiHandle = arHandle.m_handle.iBits;
         if (uiHandle) {
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
@@ -137,7 +131,7 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        if (arProxy.hObject.m_handle.m_handle) {
+        if (arProxy.hObject.m_handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, spObject);
             pObject = spObject;
         } else {
@@ -364,14 +358,10 @@ bool CombatBehaviorContextSearch::FindSearchLocation(CombatSearchLocation& arSea
 // @f4 0x1411963a0
 namespace f4m_1411963a0 {
 class Actor;
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
-  BSPointerHandle(unsigned v = 0) { value = v; }
-  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+  BSPointerHandle(unsigned v = 0) { iBits = v; }
+  BSPointerHandle(const BSPointerHandle &h) { iBits = h.iBits; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 extern const NiPoint3 DAT_145c08da0;
@@ -429,14 +419,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Assign(0);
       }
     } else
@@ -446,9 +436,9 @@ public:
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -477,7 +467,7 @@ struct ActorRef {
   NiPointer<Actor> held;
   Actor *actor;
   ActorRef(const ActorSource &source) {
-    if (source.handle.value) {
+    if (source.handle.iBits) {
       ActorHandleManager::GetSmartPointer(source.handle, held);
       actor = held.ptr;
     } else
@@ -637,7 +627,7 @@ public:
 class CombatSearchLockData : public PathingLockData {
 public:
   CombatSearchLockData(ActorHandle handle)
-      : PathingLockData(&handle.value, true) {}
+      : PathingLockData(&handle.iBits, true) {}
 };
 struct BSPathingRequest {
   virtual ~BSPathingRequest();
@@ -713,7 +703,7 @@ void CombatBehaviorSearch::Enter() {
     thread->Ascend();
     return;
   }
-  if (group->hSearchingMember.value) {
+  if (group->hSearchingMember.iBits) {
     DAT_146a8c8f0->Restart();
     return;
   }

@@ -11,6 +11,8 @@
 #include "BGSLocalizedString.h"
 #include "BaseExtraList.h"
 #include "TESFullName.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403add60
 namespace f4m_1403add60 {
@@ -18,7 +20,6 @@ class TESFile;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
-class BGSLoadFormBuffer;
 class BSExtraData;
 
 class NiPoint3 {
@@ -79,26 +80,10 @@ public:
 
 extern const NiPoint3 DAT_1438487b0;      // NiPoint3::UNIT_Y
 
-class BSReadWriteLock {
-public:
-    uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* self);
 extern void FUN_141b10bf0(BSReadWriteLock* self);
 
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { FUN_141b10930(pLock); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            FUN_141b10bf0(pLock);
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 extern BSExtraData* FUN_140080680(const BaseExtraList* self, unsigned char acType);
@@ -137,7 +122,6 @@ public:
 
 
 
-class TESBoundObject;
 
 class TESObjectREFR : public TESForm {
 public:

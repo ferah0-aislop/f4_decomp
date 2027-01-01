@@ -1,9 +1,11 @@
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 class Actor;
 class TESPackage;
@@ -38,13 +40,6 @@ public:
     T *m_pObject;
 };
 
-template <int I, int J>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-    unsigned int iBits;
-};
 
 
 template <class H>
@@ -125,18 +120,13 @@ public:
     TESForm *pBaseObject;
     ObjectHandle FUN_140411410();
 };
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 struct BGSObjectInstance {
     TESForm *pObject;
     TBO_InstanceData *instanceData;
     BGSObjectInstance(TESForm *, TBO_InstanceData *);
     ~BGSObjectInstance() {
         TBO_InstanceData *data = instanceData;
-        if (data && !_InterlockedDecrement(&data->refCount)) delete data;
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount))) delete data;
     }
 };
 class TESObjectWEAP;

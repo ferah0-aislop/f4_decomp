@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141280000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -10,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "ExtraDataList.h"
+#include "NiUpdateData.h"
 
 // @f4 0x14128d350
 namespace f4m_14128d350 {
@@ -472,7 +474,6 @@ void Inventory3DManager::UnloadModel(LoadedInventoryModel& aLoadedModel)
 // @f4 0x14128d460
 namespace f4m_14128d460 {
 class NiNode;
-class NiUpdateData;
 class NiAVObject {
 public:
   struct Methods {
@@ -492,14 +493,6 @@ public:
 };
 
 class NiCamera;
-class NiUpdateData {
-public:
-  float fTime;
-  NiCamera *pCamera;
-  unsigned Flags, RenderObjects, FadeNodeDepth;
-  NiUpdateData()
-      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-};
 
 class ScrapHeap;
 class MemoryManager {

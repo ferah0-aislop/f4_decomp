@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSGeometry.h"
 
 // @f4 0x1406459c0
 namespace f4m_1406459c0 {
@@ -37,9 +38,6 @@ public:
     T* m_pObject;
 };
 
-class BSGeometry : public NiRefObject
-{
-};
 
 class NiTexture : public NiRefObject
 {
@@ -150,7 +148,6 @@ template<> inline TextureHandle::~RHandleType() {
     }
 }
 
-class BSGeometry : public NiRefObject {};
 class NiTexture : public NiRefObject {};
 class SkyObject {
 public:

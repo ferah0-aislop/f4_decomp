@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e9f220
 namespace f4m_140e9f220 {
@@ -52,19 +54,12 @@ struct SmartPtr_14000ac90 {
 
 bool ResolveHandle_14000ac90(const unsigned int* handle, SmartPtr_14000ac90& result);
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 
 template <class T>
 Actor* ResolveOwner(const BSPointerHandle<T>& handle, SmartPtr_14000ac90& owner)
 {
-    const unsigned int value = handle.value;
+    const unsigned int value = handle.iBits;
     ResolveHandle_14000ac90(&value, owner);
     return static_cast<Actor*>(owner.get());
 }

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -40,13 +41,6 @@ public:
     static unsigned int ms_uiObjects;   // src: PC_PDB_2019 NiRefObject::ms_uiObjects (map name)
 };
 
-// src: PC_PDB_2019 BSUntypedPointerHandle<21,5> (flag-only copy of BSUntypedPointerHandle_21_5.h)
-template<int V0, int V1> class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    unsigned int iBits;   // 0x0
-};
 
 // src: PC_PDB_2019 BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > (flag-only copy of BSPointerHandle.h)
 

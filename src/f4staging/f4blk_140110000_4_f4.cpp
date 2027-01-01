@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_140110000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1401140b0
 #pragma push_macro("SLOT")
@@ -70,16 +72,6 @@ private:
     Row rows[3];
 };
 
-class NiUpdateData {
-public:
-    NiUpdateData() : deltaTime(0.0f), updateContext(nullptr), controllerContext(nullptr), flags(0) {}
-
-private:
-    float deltaTime;
-    void* updateContext;
-    void* controllerContext;
-    uint32_t flags;
-};
 
 class NiAVObject {
 public:

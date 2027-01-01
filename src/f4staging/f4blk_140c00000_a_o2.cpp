@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c0a000
 namespace f4m_140c0a000 {
@@ -1010,29 +1012,8 @@ void FUN_140c0ab70()
 
 // @f4 0x140c0abb0
 namespace f4m_140c0abb0 {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void FUN_141b10930() throw();
-    void FUN_141b10bf0() throw();
 
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
-// Holds a lock for reading for as long as it lives.
-struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock* toLock) throw() : lock(toLock) { lock->FUN_141b10930(); }
-    ~BSAutoReadLock() throw()
-    {
-        if (lock) {
-            lock->FUN_141b10bf0();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class TESBoundObject;
 struct InventoryStack;
 
 // An object in an inventory with its stacks.  src: modding community

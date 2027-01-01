@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141075070
 namespace f4m_141075070 {
@@ -319,11 +320,6 @@ void FUN_14108a530(__int64);                 // CombatObjectBase::~CombatObjectB
 void FUN_141b0f2e0(__int64, __int64, int);    // MemoryManager::Deallocate
 void FUN_141b0f450(__int64, __int64);         // MemoryManager::UpdateInitState
 
-struct TBO_InstanceData  // src: PDB 1.10.155
-{
-    virtual ~TBO_InstanceData();  // vtable slot 0: dtr_TBO_InstanceData
-    long refCount;                // BSIntrusiveRefCounted, offset 0x08 // src: PDB 1.10.155
-};
 
 struct CombatInventoryItemFields  // src: PDB 1.10.155
 {
@@ -335,7 +331,7 @@ struct CombatInventoryItemFields  // src: PDB 1.10.155
 CombatInventoryItemFields* FUN_141075370(CombatInventoryItemFields* self, int flags)
 {
     TBO_InstanceData* instance = self->itemInstance;
-    if (instance != nullptr && _InterlockedDecrement(&instance->refCount) == 0)
+    if (instance != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(&instance->uiRefCount)) == 0)
         delete instance;
 
     FUN_14108a530((__int64)self);

@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403bac30
 namespace f4m_1403bac30 {
@@ -18,21 +20,9 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-class BSReadWriteLock {
-public:
-  char lockData[8];
-};
 extern void FUN_141b10930(BSReadWriteLock *self) throw();
 extern void FUN_141b10bf0(BSReadWriteLock *self) throw();
 
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  explicit BSAutoReadLock(BSReadWriteLock *apLock) throw() : pLock(apLock) { FUN_141b10930(pLock); }
-  ~BSAutoReadLock() throw() {
-    if (pLock)
-      FUN_141b10bf0(pLock);
-  }
-};
 
 extern bool FUN_140080710(const BaseExtraList *self, unsigned char acType) throw();
 

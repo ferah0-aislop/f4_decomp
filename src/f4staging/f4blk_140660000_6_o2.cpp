@@ -12,6 +12,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "NiRTTI.h"
 
 // @f4 0x140666060
 namespace f4m_140666060 {
@@ -656,16 +657,10 @@ public:
     const char* pData;
 };
 
-class NiRTTI;
 extern const NiRTTI DAT_145a01260;   // BSFaceGenNiNode::ms_RTTI
 
 // The engine's runtime type record; IsKindOf walks the base chain.
-class NiRTTI  // src: CommonLibF4
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
+
 
 class NiObject : public NiRefObject  // src: CommonLibF4
 {

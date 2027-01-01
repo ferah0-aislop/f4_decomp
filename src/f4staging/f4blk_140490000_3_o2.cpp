@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "TESTexture.h"
+#include "TESWorldSpace.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -99,21 +100,13 @@ void SetByteBitAt88Mask2(uint8_t* fields, bool enabled) {
 
 // @f4 0x1404931a0
 namespace f4m_1404931a0 {
-// src: RTTI
-class TESWorldSpace {
-public:
-    bool GetCantWaitHere();
 
-    uint8_t pad00[0x10];
-    uint32_t flags;
-};
-
+}
 // Bit 19 of the flags at +0x10.  src: modding community (Buffout 4 PDB)
 bool TESWorldSpace::GetCantWaitHere()
 {
-    return ((flags >> 19) & 1) ? true : false;
+    return ((iFormFlags >> 19) & 1) ? true : false;
 }
-}   // namespace f4m_1404931a0
 
 // @f4 0x1404931b0
 namespace f4m_1404931b0 {

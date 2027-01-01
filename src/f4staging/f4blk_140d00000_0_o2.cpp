@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BGSSaveGameBuffer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d00110
 namespace f4m_140d00110 {
@@ -55,14 +57,7 @@ public:
 extern void FUN_140154060(TESForm* self, bool abValue) throw();
 
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 class HandleManager;
 template <class T, class Manager>

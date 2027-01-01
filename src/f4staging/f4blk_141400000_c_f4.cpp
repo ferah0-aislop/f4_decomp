@@ -14,6 +14,8 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14140c540
 namespace f4m_14140c540 {
@@ -47,17 +49,7 @@ public:
     static NiAVObject* GetObjectByName(NiAVObject* apRoot, const BSFixedString& arName, bool abTestScenegraph, bool abDepthFirst);
 };
 
-template <int I, int J> class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
-};
 
 // src: PC_PDB_2019 (CFilter)
 class CFilter
@@ -341,11 +333,6 @@ private:
     T* object;
 };
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-    unsigned int handle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : private Handle
@@ -666,12 +653,6 @@ namespace BSScript
 
 
 
-template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
@@ -10,6 +11,8 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008f050
 namespace f4m_14008f050 {
@@ -57,19 +60,7 @@ static __forceinline void* MemoryManagerAllocate(size_t size) throw()
     return ((MemoryManager*)&DAT_1438cc980)->Allocate(size, 0, false);
 }
 
-template <int A, int B> class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class H> class BSPointerHandle : public H
-{
-public:
-    BSPointerHandle() throw() { this->uiHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& o) throw() { this->uiHandle = o.uiHandle; return *this; }
-};
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -143,7 +134,7 @@ void ExtraDataList::AddActivateRefChild(TESObjectREFR* apChild)
         BSSimpleList<ActivateRefChild*>* node = head;
         while (node && (node->m_pkNext || node->m_item) && !bFound)
         {
-            if (node->m_item->hChild.uiHandle == hchild.uiHandle)
+            if (node->m_item->hChild.iBits == hchild.iBits)
                 bFound = true;
             node = node->m_pkNext;
         }
@@ -249,23 +240,7 @@ struct MemoryContextScope
 };
 
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<IndexBits, AgeBits>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() : uiHandle(0) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arOther) { uiHandle = arOther.uiHandle; return *this; }
 
-    uint32_t uiHandle;
-};
-
-// src: PC_PDB_2019 (BSPointerHandle<T, Handle>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
 
 class HandleManager;
 

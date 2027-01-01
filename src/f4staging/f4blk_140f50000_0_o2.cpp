@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f50000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -169,7 +170,6 @@ struct BSAutoReadLock {
 };
 
 class Actor;
-template <int A, int B> class BSUntypedPointerHandle { public: uint32_t handle; BSUntypedPointerHandle(const BSUntypedPointerHandle& r) : handle(r.handle) {} };
 
 class Crime {
 public:
@@ -199,7 +199,7 @@ public:
 bool Crime::DoesActorKnowaboutCrime(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
 {
     BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&lock));
-    return actors.Find(ahActor.handle) != 0xFFFFFFFF;
+    return actors.Find(ahActor.iBits) != 0xFFFFFFFF;
 }
 }   // namespace f4m_140f50380
 
@@ -248,10 +248,6 @@ public:
   T *operator->() const { return ptr; }
   operator T *() const { return ptr; }
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -268,7 +264,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
     NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.value;
+  const unsigned iBits = aHandle.iBits;
   if (iBits) {
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
@@ -277,7 +273,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
-      aHandle.value = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {

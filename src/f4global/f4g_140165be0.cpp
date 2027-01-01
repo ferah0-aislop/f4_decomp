@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "TESReactionForm.h"
 
 // src: PC_PDB_2019 0x140165be0
 // Shared/FormComponents/TESReactionForm.cpp
@@ -15,11 +16,6 @@ public:
     int iFightReaction;     // 0x0C
 };
 
-class BaseFormComponent
-{
-public:
-    void* pVftable;         // 0x00
-};
 
 extern "C"
 {
@@ -50,14 +46,6 @@ private:
     unsigned int m_uiPrevious;
 };
 
-class TESReactionForm : public BaseFormComponent
-{
-public:
-    void SetFightReaction(TESForm* apForm, int aiFightReaction);
-
-    BSSimpleList<GROUP_REACTION*> m_reactionList;   // 0x08
-    unsigned char m_cGroupFormType;                 // 0x18
-};
 
 // Allocates one list node holding the new reaction, or returns null.
 __forceinline BSSimpleList<GROUP_REACTION*>* NewReactionNode(GROUP_REACTION* apReaction)

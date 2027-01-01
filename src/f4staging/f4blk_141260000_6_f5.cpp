@@ -5,14 +5,11 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1412668d0
 namespace f4m_1412668d0 {
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
-};
 class ExtraDataList {
 public:
   TBO_InstanceData *GetInstanceData() const throw();
@@ -65,7 +62,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
+    if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0)
       delete p;
   }
 };
@@ -74,12 +71,6 @@ public:
   enum ENTRY_POINT {};
   static bool HandleEntryPoint(ENTRY_POINT aEntryPoint, Actor *apPerkOwner, ...) throw();
 };
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 template <class T> class NiPointer {
 public:
@@ -120,7 +111,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.value;
+  const unsigned int iBits = aHandle.iBits;
   if (iBits) {
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;

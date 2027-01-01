@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x1406cc180
 namespace f4m_1406cc180 {
@@ -95,11 +96,6 @@ public:
   enum { kEatPackageDefaultFood = 15 };
   TESForm *pObjects[394];
 };
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -108,7 +104,7 @@ public:
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
     if (data) {
-      if (!_InterlockedDecrement(&data->refCount))
+      if (!_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
         delete data;
     }
   }

@@ -242,12 +242,6 @@ template bool BSTArray<NiPointer<CombatInventoryItem> , BSTArrayHeapAllocator>::
 
 // @f4 0x14104d500
 namespace f4m_14104d500 {
-// src: PC_PDB_2019 (class names)
-template <int Bits, int Age>
-class BSUntypedPointerHandle {
-public:
-    uint32_t uiHandle;
-};
 
 
 

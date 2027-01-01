@@ -6,36 +6,30 @@
 #include <new>
 #include <string.h>
 #include <stdint.h>
+#include "TESFileArray.h"
 
 // @f4 0x1401510c0
 namespace f4m_1401510c0 {
-struct TESFile;
 
-struct TESFileArray {
-    TESFile** data;
-    uint32_t size;
 
-    bool WouldEqual(const TESFileArray& arArray, TESFile* apLast) const;
-};
-
+}
 // src: PC_PDB_2019 0x1401510c0
 bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) const
 {
-    uint32_t otherSize = arArray.size;
-    bool equal = (size - 1 == otherSize);
+    uint32_t otherSize = arArray.uiSize;
+    bool equal = (uiSize - 1 == otherSize);
     uint32_t index = 0;
     if (equal) {
         while (equal && index < otherSize) {
-            equal = (data[index] == arArray.data[index]);
+            equal = (pBuffer[index] == arArray.pBuffer[index]);
             ++index;
         }
         if (equal) {
-            equal = (data[index] == apLast);
+            equal = (pBuffer[index] == apLast);
         }
     }
     return equal;
 }
-}   // namespace f4m_1401510c0
 
 // @f4 0x140151330
 namespace f4m_140151330 {

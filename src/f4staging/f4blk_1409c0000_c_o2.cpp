@@ -8,6 +8,7 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "TESWorldSpace.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -92,13 +93,9 @@ public:
   T *operator->() const throw() { return ptr; }
 };
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
 public:
-  BSPointerHandle() throw() { this->value = 0; }
+  BSPointerHandle() throw() { this->iBits = 0; }
 };
 
 struct HandleEntry {
@@ -110,9 +107,9 @@ extern HandleEntry DAT_1438cd030[];
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-    if (aHandle.value) {
-      unsigned index = aHandle.value & 0x1fffff;
-      unsigned age = aHandle.value & 0x3e00000;
+    if (aHandle.iBits) {
+      unsigned index = aHandle.iBits & 0x1fffff;
+      unsigned age = aHandle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142505860
 namespace f4m_142505860 {
@@ -772,20 +774,7 @@ void FUN_14249e9d0(const void*, float, float, float&, void*);
 bool FUN_14249e0b0(const void*, float, void*);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
-struct BSAutoReadLock {
-    BSReadWriteLock* lock;
-    BSAutoReadLock(BSReadWriteLock* l) : lock(l) { FUN_141b10930(lock); }
-    ~BSAutoReadLock() {
-        if (lock) {
-            FUN_141b10bf0(lock);
-        }
-    }
-};
 
 struct SpeedProvider {
     virtual ~SpeedProvider();

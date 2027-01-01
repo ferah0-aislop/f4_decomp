@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1401e0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1401e3110
 namespace f4m_1401e3110 {
@@ -385,17 +387,6 @@ public:
     NiPoint4 m_pEntry[3];  // src: reasoned (Gamebryo NiMatrix3 rows)
 };
 
-class NiUpdateData
-{
-public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
-
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiObject : public NiRefObject
 {

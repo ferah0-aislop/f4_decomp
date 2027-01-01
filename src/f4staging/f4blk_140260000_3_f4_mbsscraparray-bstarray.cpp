@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSGeometry.h"
 
 // @f4 0x140263d10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,11 +25,7 @@ void FUN_141b10830(unsigned int* apCRC, unsigned __int64 auiData, unsigned int a
 
 class NiAVObject;
 class NiNode;
-class BSGeometry;
 
-class BSGeometry : public NiRefObject
-{
-};
 
 template <class T>
 class BSTArrayIterator

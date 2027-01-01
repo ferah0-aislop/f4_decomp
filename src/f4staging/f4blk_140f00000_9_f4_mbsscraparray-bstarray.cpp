@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
@@ -10,6 +11,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140f09ad0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -86,15 +88,6 @@ public:
   bool IsActorFollowingPlayer(Actor *);
 };
 extern PlayerCharacter *DAT_145aa4388;
-template <int Bits, int Age> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-  BSUntypedPointerHandle() : handle(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &rhs)
-      : handle(rhs.handle) {}
-};
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 template <class Handle> class BSPointerHandleManager {
 public:
   struct Entry {
@@ -121,7 +114,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
     NiPointer<T> &spSmartPointerOut) {
-  const unsigned int handle = aHandle.handle;
+  const unsigned int handle = aHandle.iBits;
   if (handle) {
     const unsigned int iIndex = handle & 0x1fffff;
     const unsigned int iAge = handle & 0x3e00000;
@@ -131,7 +124,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
-      aHandle.handle = 0;
+      aHandle.iBits = 0;
       spSmartPointerOut = nullptr;
     }
   } else {
@@ -144,7 +137,7 @@ template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
     NiPointer<T> &spSmartPointerOut) {
-  const unsigned int handle = aHandle.handle;
+  const unsigned int handle = aHandle.iBits;
   if (handle) {
     const unsigned int iIndex = handle & 0x1fffff;
     const unsigned int iAge = handle & 0x3e00000;

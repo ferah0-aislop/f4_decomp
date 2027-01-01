@@ -44,13 +44,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class template, member; the size, 0x4)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (class template, the comparison)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
@@ -313,12 +306,6 @@ public:
   T *m_pObject;
 };
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs) : iBits(aRhs.iBits) {}
-  unsigned int iBits;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:

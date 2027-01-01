@@ -263,7 +263,6 @@ public:
 }
 }
 
-class TESBoundObject;
 
 class TBO_InstanceData {
 public:
@@ -301,11 +300,6 @@ public:
     T* pPtr;
 };
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* pStackData;
-};
 
 class BGSInventoryInterface {
 public:

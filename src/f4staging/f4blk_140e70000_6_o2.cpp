@@ -3,18 +3,13 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140e76090
 namespace f4m_140e76090 {
 // src: RTTI (class key)
 class TESObjectREFR;
 
-// A handle into the object handle table: index and age bits.  src: modding community (Buffout 4 PDB)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 // A typed handle.  src: modding community (Buffout 4 PDB)
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >

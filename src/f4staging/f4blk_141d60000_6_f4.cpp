@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x141d66b40
 namespace f4m_141d66b40 {
@@ -155,15 +156,6 @@ public:
 
 class NiCamera;
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiNode;
 

@@ -1,10 +1,13 @@
 // src/f4staging/f4blk_140c90000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c90be0
 namespace f4m_140c90be0 {
@@ -369,23 +372,9 @@ void RegisterAcousticChildMarker(BSPointerHandle<TESObjectREFR> aSpaceRef, BSPoi
 namespace f4m_140c90e40 {
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<T, BSUntypedPointerHandle<21,5>>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
+
 
 namespace BSCRC32
 {
@@ -570,23 +559,9 @@ namespace
 namespace f4m_140c90ff0 {
 class TESObjectREFR;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, 4 bytes)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
-
-    unsigned int iBits;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<T, BSUntypedPointerHandle<21,5>>)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
-};
+
 
 namespace BSCRC32
 {

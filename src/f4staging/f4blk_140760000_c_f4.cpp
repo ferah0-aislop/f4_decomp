@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -18,6 +19,8 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -412,7 +415,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
 class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class NiPoint3A {
@@ -453,11 +455,6 @@ public:
 };
 
 
-template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-    uint32_t bits;
-public:
-    BSUntypedPointerHandle() : bits(0) {}
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
     Handle handle;

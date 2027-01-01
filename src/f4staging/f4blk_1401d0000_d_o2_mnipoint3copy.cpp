@@ -6,6 +6,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1401ddc10
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -51,14 +52,6 @@ struct BuildOverlayFunctor
     NiPoint3 maxExtent;             // +0x18
 };
 
-struct NiUpdateData
-{
-    float fTime;                    // +0x0
-    void* pCamera;                  // +0x8
-    uint32_t Flags;                 // +0x10
-    uint32_t RenderObjects;         // +0x14
-    uint32_t FadeNodeDepth;         // +0x18
-};
 
 struct LocalMapRenderer
 {

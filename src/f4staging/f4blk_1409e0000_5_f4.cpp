@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x1409e5100
 namespace f4m_1409e5100 {
@@ -274,15 +275,6 @@ struct NiTransform
 
 struct NiCamera;
 
-class NiUpdateData
-{
-public:
-    float fTime;
-    NiCamera* pCamera;
-    unsigned int Flags;
-    unsigned int RenderObjects;
-    unsigned int FadeNodeDepth;
-};
 
 class NiAVObject
 {

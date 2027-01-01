@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e7d130
 namespace f4m_140e7d130 {
@@ -106,17 +108,12 @@ private:
     TESObjectREFR* pointer;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-protected:
-    unsigned int bits;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    bool HasValue() const { return this->bits != 0; }
-    const unsigned int* GetUntypedHandle() const { return &this->bits; }
+    bool HasValue() const { return this->iBits != 0; }
+    const unsigned int* GetUntypedHandle() const { return &this->iBits; }
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
@@ -769,13 +766,7 @@ private:
     TESObjectREFR* reference;
 };
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public Handle {};
 
 class HandleManager;
 

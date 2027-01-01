@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1404fa070
 namespace f4m_1404fa070 {
@@ -941,14 +942,10 @@ class TESObjectREFR;
 class TESTopic;
 class TESTopicInfo;
 struct SCRIPT_PARAMETER;
-template <unsigned A, unsigned B> class BSUntypedPointerHandle {
-public:
-  unsigned handle;
-};
 template <class T, class Base> class BSPointerHandle : public Base {
 public:
   BSPointerHandle(const BSPointerHandle &h) throw() { this->handle = h.handle; }
-  BSPointerHandle(unsigned n) throw() { this->handle = n; }
+  BSPointerHandle(unsigned n) throw() { this->iBits = n; }
   BSPointerHandle() throw() { this->handle = 0; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
@@ -1227,7 +1224,7 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
                   NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {
@@ -1238,7 +1235,7 @@ public:
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
               index) {
-        aHandle.handle = 0;
+        aHandle.iBits = 0;
         spSmartPointerOut.Set(0);
       }
     }
@@ -1248,7 +1245,7 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
       NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
+    unsigned value = aHandle.iBits;
     if (!value) {
       spSmartPointerOut.Set(0);
     } else {

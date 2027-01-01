@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NiRTTI.h"
 
 // @f4 0x141c16430
 namespace f4m_141c16430 {
@@ -248,17 +249,11 @@ void Sequence_141c16910::FUN_141c16910(BinaryStream* stream)
 
 // @f4 0x141c169a0
 namespace f4m_141c169a0 {
-class NiRTTI {};
 class NiTimeController;
 class NiInterpolator;
 struct IDTag;
 struct InterpArrayItem;
 
-struct NiObjectNET
-{
-    void** vtable;
-    volatile long refCount;
-};
 
 
 struct BlendItem

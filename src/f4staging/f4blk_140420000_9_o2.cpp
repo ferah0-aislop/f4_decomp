@@ -13,6 +13,7 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "BaseExtraList.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -831,10 +832,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

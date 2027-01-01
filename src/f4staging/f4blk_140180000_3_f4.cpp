@@ -1,22 +1,17 @@
 // src/f4staging/f4blk_140180000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiAVObject.h"
+#include "NiBound.h"
+#include "NiPoint3.h"
 
 // @f4 0x140183be0
 namespace f4m_140183be0 {
 extern long DAT_145c08e70;
 extern const void* DAT_1458d45f0;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 struct __declspec(align(16)) NiPoint3A
 {
@@ -33,12 +28,6 @@ struct __declspec(align(16)) NiMatrix3
     NiPoint3A row2;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 center;
-    float radius;
-};
 
 class NiRefObject
 {
@@ -132,32 +121,6 @@ public:
     BSDFDecal* spDecal;
 };
 
-struct NiAVObject
-{
-    void* vftable;
-    uint64_t refCount;
-    uint64_t objectName;
-    uint64_t controllers;
-    uint64_t extraData;
-    uint64_t extraDataCount;
-    void* parentNode;
-    uint64_t collisionObject;
-    uint64_t localTransform0;
-    uint64_t localTransform1;
-    uint64_t localTransform2;
-    uint64_t localTransform3;
-    uint64_t localTransform4;
-    uint64_t localTransform5;
-    uint64_t worldTransform0;
-    uint64_t worldTransform1;
-    uint64_t worldTransform2;
-    uint64_t worldTransform3;
-    uint64_t worldTransform4;
-    uint64_t worldTransform5;
-    uint64_t worldTransform6;
-    uint64_t worldTransform7;
-    NiBound m_kWorldBound;
-};
 
 namespace BSContainer
 {

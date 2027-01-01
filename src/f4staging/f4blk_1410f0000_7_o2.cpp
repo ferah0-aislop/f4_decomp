@@ -8,6 +8,8 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BGSLoadGameBuffer.h"
+#include "BGSLoadFormBuffer.h"
 
 // @f4 0x1410f7010
 namespace f4m_1410f7010 {
@@ -564,13 +566,7 @@ void FUN_1410f7b10(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1410f7b50
 namespace f4m_1410f7b50 {
-// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
-class BGSLoadGameBuffer {
-};
 
-// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
 
 class BGSSaveGameBuffer;
 

@@ -204,10 +204,6 @@ public:
     T* operator->() const { return m_pObject; }
     T* m_pObject;
 };
-template<int I, int J> class BSUntypedPointerHandle {
-public:
-    unsigned int iBits;
-};
 struct HandleEntry {
     unsigned int iHandleEntryBits;
     BSHandleRefObject* pObject;

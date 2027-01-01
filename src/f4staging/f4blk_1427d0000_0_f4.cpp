@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTArray.h"
+#include "NiRTTI.h"
 
 // @f4 0x1427d04c0
 namespace f4m_1427d04c0 {
@@ -148,12 +149,6 @@ class NiCullingProcess;
 class NiExtraDataContainer;
 class BSLight;
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 
 // src: PC_PDB_2019 NiPointer<NiNode>

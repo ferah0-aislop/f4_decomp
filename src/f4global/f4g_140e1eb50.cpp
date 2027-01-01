@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "BGSEquipIndex.h"
+#include "TBO_InstanceData.h"
 
 class AIProcess;
 class TESBoundObject;
@@ -92,12 +93,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 {
 };
 
-// src: PDB 1.10.155 (class, the virtual destructor and the reference count)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 // src: PDB 1.10.155 (class, the members, the copy constructor and the destructor)
 class BGSObjectInstance

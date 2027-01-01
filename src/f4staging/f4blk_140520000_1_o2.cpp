@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1405211e0
 namespace f4m_1405211e0 {
@@ -118,7 +119,6 @@ class BSTEventSinkActiveGraph { public: virtual void Unk_00(); };
 class BSTEventSinkAnimationGraph { public: virtual void Unk_00(); };
 class BSTEventSinkInventoryList { public: virtual void Unk_00(); };
 class IAnimationGraphManagerHolder { public: virtual void Unk_00(); };
-class IKeywordFormBase { public: virtual void Unk_00(); };
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,            // 20

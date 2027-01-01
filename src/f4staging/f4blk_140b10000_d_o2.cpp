@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSInventoryList.h"
 
 // @f4 0x140b1d0c0
 namespace f4m_140b1d0c0 {
@@ -279,7 +280,6 @@ char* FUN_140b1d890(char* arg0)
 
 // @f4 0x140b1d8e0
 namespace f4m_140b1d8e0 {
-class TESBoundObject;
 
 // An item in an inventory.  src: PC_PDB_2019 (class name)
 class BGSInventoryItem {
@@ -321,12 +321,6 @@ public:
     };
 };
 
-// The items of a reference.  src: PC_PDB_2019 (class name)
-class BGSInventoryList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static bool StandardObjectCompareCallbackFn(TESBoundObject* apObject1, TESBoundObject* apObject2);
-};
 
 // A placed object.  src: PC_PDB_2019 (class name)
 class TESObjectREFR {

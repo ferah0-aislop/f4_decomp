@@ -18,6 +18,9 @@
 #include "TESBoundObject.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "IKeywordFormBase.h"
+#include "TBO_InstanceData.h"
+#include "BGSKeywordForm.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -36,7 +39,6 @@ class BGSZoomData;
 class ActorValueInfo;
 class TESObjectLIGH;
 class TESImageSpaceModifier;
-class TBO_InstanceData;
 namespace BSResource { struct ID; }
 namespace BGSMod { namespace Template { class Item; } }
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
@@ -48,17 +50,9 @@ public:
     TBO_InstanceData* pPtr;   // 0x0
 };
 
-// src: PC_PDB_2019 BSIntrusiveRefCounted (size 0x4)
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;   // 0x0
-};
 
 // src: PC_PDB_2019 TBO_InstanceData (size 0x10, vtable, BSIntrusiveRefCounted at 0x8)
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
+
 
 // src: PC_PDB_2019 BGSObjectInstance (size 0x10)
 class BGSObjectInstance {
@@ -138,15 +132,6 @@ class BGSBlockBashData : public BaseFormComponent {
 public:
     BGSImpactDataSet* pBlockBashImpactDataSet;   // 0x8
     BGSMaterialType* pAltBlockMaterialType;   // 0x10
-};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
-public:
-    BGSKeyword** pKeywordsA;   // 0x10
-    unsigned int uiNumKeywords;   // 0x18
 };
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:

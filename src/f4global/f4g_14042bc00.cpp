@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
+#include "TBO_InstanceData.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -67,11 +68,6 @@ class BGSObjectInstanceT : public BGSObjectInstance
 {
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
 
 
 namespace BGSMod

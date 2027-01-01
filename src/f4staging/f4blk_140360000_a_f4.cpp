@@ -8,6 +8,8 @@
 #include "BSTEventSink.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14036a400
 namespace f4m_14036a400 {
@@ -413,21 +415,7 @@ struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : BSTSDMTraits<T, Op>, Op {};
 template <class T, template <class> class Op>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> > > {};
 
-// BSReadWriteLock.h layout plus the members this function calls (Q5 debt: flag-only).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;   // 0x4
-};
 
-// src: map decorated names (struct BSAutoReadLock); members src: reasoned from the disassembly (lock on entry, null-checked unlock on exit)
-struct BSAutoReadLock {
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }   // apLock: src: reasoned (parameter name)
-    ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
-    BSReadWriteLock* pLock;   // src: reasoned (the lock the destructor releases)
-};
 
 // Layouts below: PC_PDB_2019 class layouts (bgscombinedcellgeometrydb.cpp, bstbtreefile.h)
 namespace BGSCombinedCellGeometryDB {

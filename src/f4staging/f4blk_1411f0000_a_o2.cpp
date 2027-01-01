@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1411f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1411fa240
 namespace f4m_1411fa240 {
@@ -77,13 +79,6 @@ public:
     uint32_t refCount;   // 0x08
 };
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() throw() : handle(0) {}
-    uint32_t handle;
-};
 
 class Actor;
 

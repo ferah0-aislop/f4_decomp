@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_140a00000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiUpdateData.h"
 
 // @f4 0x140a010f0
 namespace f4m_140a010f0 {
@@ -952,16 +954,6 @@ class NiNode : public NiAVObject
 {
 };
 
-// src: modding community (NiUpdateData)
-struct NiUpdateData
-{
-    NiUpdateData() : time(0.0f), camera(NULL), unk10(NULL), flags(0) {}
-
-    float    time;
-    void*    camera;
-    void*    unk10;
-    uint32_t flags;
-};
 
 void FUN_141ba3be0(NiAVObject* object, NiUpdateData* data); // updates the object's world data
 

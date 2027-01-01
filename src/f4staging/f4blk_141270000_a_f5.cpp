@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x14127a3e0
 namespace f4m_14127a3e0 {
@@ -138,11 +139,6 @@ public:
 };
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

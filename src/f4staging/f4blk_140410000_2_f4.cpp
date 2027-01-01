@@ -14,6 +14,7 @@
 #include "ActorValueOwner.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140412130
 namespace f4m_140412130 {
@@ -182,11 +183,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 
 extern uint32_t DAT_1438cce04;
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t handle;
-};
 
 class HandleManager;
 template <class T, class Handle>
@@ -201,7 +197,7 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle() { this->handle = DAT_1438cce04; }
+    BSPointerHandle() { this->iBits = DAT_1438cce04; }
     BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
     BSPointerHandle(T* object)
     {
@@ -213,7 +209,7 @@ public:
             return BSPointerHandle();
         return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(object);
     }
-    bool operator==(const BSPointerHandle& other) const { return this->handle == other.handle; }
+    bool operator==(const BSPointerHandle& other) const { return this->iBits == other.iBits; }
 };
 
 namespace BSCRC32 {
@@ -253,7 +249,7 @@ struct BSTScatterTableDefaultHashPolicy {
     static unsigned int Hash(const K& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        BSCRC32::GenerateCRC(hash, key.iBits, 0);
         return hash;
     }
 };

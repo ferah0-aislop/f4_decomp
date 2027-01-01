@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include "NiRefObject.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1406601f0
 namespace f4m_1406601f0 {
@@ -31,11 +32,6 @@ uint64_t FUN_1406601f0(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
 namespace f4m_140660220 {
 class TESForm;
 
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData() throw();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -43,7 +39,7 @@ public:
     ~BGSObjectInstance() throw()
     {
         TBO_InstanceData* pData = pInstanceData;
-        if (pData && _InterlockedDecrement(&pData->refCount) == 0)
+        if (pData && _InterlockedDecrement(reinterpret_cast<long*>(&pData->uiRefCount)) == 0)
             delete pData;
     }
 

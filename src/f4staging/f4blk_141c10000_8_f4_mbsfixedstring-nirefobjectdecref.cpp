@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdlib.h>
+#include "NiRTTI.h"
 
 // @f4 0x141c18270
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -44,11 +45,6 @@ public:
     T* m_p;
 };
 
-class NiRTTI {
-public:
-    const char* name;
-    NiRTTI* base;
-};
 
 extern NiRTTI DAT_145c0a860;   // NiMultiTargetTransformController
 extern NiRTTI DAT_145c0a818;   // BSMultiTargetTreadTransfController
@@ -283,7 +279,7 @@ static inline bool IsTreadTag(const BSFixedString& a_name)
 
 inline bool IsPaletteKind(NiAVObjectPalette* a_palette)
 {
-    for (const NiRTTI* r = a_palette->GetRTTI(); r; r = r->base) {
+    for (const NiRTTI* r = a_palette->GetRTTI(); r; r = r->m_pkBaseRTTI) {
         if (r == &DAT_145c0a268)
             return true;
     }

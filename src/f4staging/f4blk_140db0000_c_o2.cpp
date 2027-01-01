@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x140dbc770
 namespace f4m_140dbc770 {
@@ -257,11 +258,6 @@ public:
     bool HasAnimationGraphManager() const;
 };
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner
 {
@@ -503,10 +499,6 @@ public:
   virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool &arOut) const;
 };
 
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
 
 class ActorValueOwner {
 public:

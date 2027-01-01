@@ -7,6 +7,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "BGSInventoryList.h"
 
 // @f4 0x1414030e0
 namespace f4m_1414030e0 {
@@ -152,20 +155,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle / BSPointerHandle, reduced)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    BSPointerHandle();
-    Handle kHandle;
-};
+
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced)
 class TESObjectREFR : public TESForm
@@ -466,7 +457,6 @@ void PostModifyInventoryItemMod(Actor* apContainer, const TESBoundObject* apBoun
 
 // @f4 0x1414038b0
 namespace f4m_1414038b0 {
-class TESBoundObject;
 class TESObjectREFR;
 
 namespace BSScript
@@ -613,12 +603,6 @@ public:
     };
 };
 
-// src: PC_PDB_2019 (BGSInventoryList)
-class BGSInventoryList
-{
-public:
-    static bool StandardObjectCompareCallbackFn(TESBoundObject* apObj1, TESBoundObject* apObj2);
-};
 
 // src: PC_PDB_2019 (TESObjectREFR)
 class TESObjectREFR

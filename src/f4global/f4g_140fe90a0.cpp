@@ -21,6 +21,10 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "MagicItem.h"
+#include "NiAVObject.h"
+#include "NiMatrix3.h"
+#include "NiNode.h"
+#include "NiTransform.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -56,31 +60,9 @@ namespace MagicSystem {
     };
 }
 
-class NiMatrix3 {
-public:
-    bool ToEulerAnglesZXY(float& arfZAngle, float& arfXAngle, float& arfYAngle) const;   // src: reasoned parameter names
 
-    float entry[3][4];   // src: reasoned (rows padded to 16 bytes)
-};
 
-struct NiTransform {
-    NiMatrix3 m_Rotate;      // 0x00
-    NiPoint3 m_Translate;    // 0x30
-    float m_fScale;          // 0x3c
-};
 
-class NiAVObject : public NiRefObject {
-public:
-    void* m_kName;              // 0x10
-    void* m_spControllers;      // 0x18
-    void* m_spExtraData;        // 0x20
-    NiAVObject* m_pParent;      // 0x28
-    NiTransform m_kLocal;       // 0x30
-    NiTransform m_kWorld;       // 0x70
-};
-
-class NiNode : public NiAVObject {
-};
 
 class MagicCaster {
 public:

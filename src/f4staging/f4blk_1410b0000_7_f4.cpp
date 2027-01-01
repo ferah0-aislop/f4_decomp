@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1410b7f70
 namespace f4m_1410b7f70 {
@@ -16,23 +18,14 @@ public:
 };
 class TESAmmo : public TESForm {};
 class Actor : public TESForm {};
-class TESObjectREFR;
 
-class BSIntrusiveRefCounted {
-public:
-  volatile long uiRefCount;
-};
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-  virtual ~TBO_InstanceData();
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
   T *pointer;
   ~BSTSmartPointer() {
     T *p = pointer;
-    if (p && !_InterlockedDecrement(&p->uiRefCount))
+    if (p && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)))
       delete p;
   }
   operator T *() const { return pointer; }

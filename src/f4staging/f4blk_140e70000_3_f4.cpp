@@ -5,6 +5,8 @@
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140e73480
 #pragma push_macro("DUMMY_VFUNC")
@@ -35,19 +37,7 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_STATE_WANT_TO_WAKE = 8
 };
 
-template <unsigned int INDEX_BITS, unsigned int AGE_SHIFT>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    H handle;
-};
 
 
 template <class T>

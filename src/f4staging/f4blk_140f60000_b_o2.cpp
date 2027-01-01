@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f60000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -13,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BGSObjectInstance.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140f6b180
 namespace f4m_140f6b180 {
@@ -1267,13 +1269,6 @@ bool CameraOverrideStopHandler::FUN_140f6b8e0(void* event, void* source)
 // @f4 0x140f6b920
 namespace f4m_140f6b920 {
 
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long iRefCount;
-};
 
 
 template <class T>
@@ -1600,13 +1595,6 @@ class BGSKeyword;
 class TESObjectREFR;
 class TBO_InstanceData;
 
-template <int I, int J> class BSUntypedPointerHandle {
-public:
-  BSUntypedPointerHandle() {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
-      : iBits(aRhs.iBits) {}
-  unsigned iBits;
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
 extern const ObjectRefHandle DAT_1438cce04;

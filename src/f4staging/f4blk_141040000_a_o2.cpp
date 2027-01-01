@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "TBO_InstanceData.h"
+#include "BGSObjectInstance.h"
 
 // @f4 0x14104a030
 namespace f4m_14104a030 {
@@ -350,22 +352,7 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData, reduced: BSIntrusiveRefCounted with a virtual destructor)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
 
-    volatile long uiRefCount;   // 08
-};
-
-// src: PC_PDB_2019 (BGSObjectInstance, reduced)
-class BGSObjectInstance
-{
-public:
-    void* pObject;                      // 00
-    TBO_InstanceData* pInstanceData;    // 08
-};
 
 struct BGSObjectInstanceCountEntry
 {
@@ -404,9 +391,9 @@ BGSObjectInstanceCountMapBase::~BGSObjectInstanceCountMapBase()
             if (pEntry->pNext)
             {
                 FUN_14104c310(pEntry, &pEntry->value);
-                TBO_InstanceData* pData = pEntry->key.pInstanceData;
+                TBO_InstanceData* pData = pEntry->key.spInstanceData;
                 pEntry->pNext = 0;
-                if (pData && !_InterlockedDecrement(&pData->uiRefCount))
+                if (pData && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)))
                     delete pData;
             }
             ++pEntry;
@@ -453,22 +440,7 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
-// src: PC_PDB_2019 (TBO_InstanceData, reduced: BSIntrusiveRefCounted with a virtual destructor)
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
 
-    volatile long uiRefCount;   // 08
-};
-
-// src: PC_PDB_2019 (BGSObjectInstance, reduced)
-class BGSObjectInstance
-{
-public:
-    void* pObject;                      // 00
-    TBO_InstanceData* pInstanceData;    // 08
-};
 
 struct BGSObjectInstanceSetEntry
 {
@@ -506,9 +478,9 @@ BGSObjectInstanceSetBase::~BGSObjectInstanceSetBase()
             if (pEntry->pNext)
             {
                 FUN_14104c320(pEntry, pEntry);
-                TBO_InstanceData* pData = pEntry->value.pInstanceData;
+                TBO_InstanceData* pData = pEntry->value.spInstanceData;
                 pEntry->pNext = 0;
-                if (pData && !_InterlockedDecrement(&pData->uiRefCount))
+                if (pData && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&pData->uiRefCount)))
                     delete pData;
             }
             ++pEntry;

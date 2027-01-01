@@ -9,6 +9,8 @@
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
 #include "TESObjectCELL.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -453,10 +455,6 @@ public:
         }
     }
 };
-template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
-public:
-    unsigned value;
-};
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class TESDataHandler;
@@ -579,30 +577,7 @@ namespace BSContainer
     };
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T>
@@ -629,11 +604,8 @@ public:
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
 
-class TESBoundObject;
 
 class TESContainer;
-class TESObject;
-class TESBoundObject;
 
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
@@ -1000,26 +972,12 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 class TESBoundObject;
-class ExtraDataList;
 class BGSInventoryList {
 public:
   char pad00[0x58];
@@ -1027,7 +985,6 @@ public:
   char pad70[0x8];
   BSReadWriteLock Lock;
 };
-class BaseFormComponent;
 class TESContainer;
 class TESForm {
 public:
@@ -1135,25 +1092,11 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
-struct BSAutoReadLock {
-  BSReadWriteLock *pLock;
-  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
-  ~BSAutoReadLock() {
-    if (pLock)
-      pLock->UnlockRead();
-  }
-};
 
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class BaseFormComponent;
 class TESContainer;
 class TESForm {
 public:

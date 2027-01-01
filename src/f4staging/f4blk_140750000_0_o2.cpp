@@ -7,6 +7,8 @@
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "BSAutoReadLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140750930
 namespace f4m_140750930 {
@@ -204,33 +206,7 @@ template <class T, class Allocator> class BSTArray;
 class BSNavmeshInfo;
 typedef BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator> NavmeshInfoArray;
 
-// src: PC_PDB_2019 (class BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
 
-    unsigned int uiWriterThread;  // 00
-    long iLock;                   // 04
-};
-
-// src: PC_PDB_2019 (BSAutoReadLock: read-locks a non-null lock for its scope)
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock)
-    {
-        pLock->LockForRead();
-    }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo*>*>)
 struct CellKeyNavmeshEntry

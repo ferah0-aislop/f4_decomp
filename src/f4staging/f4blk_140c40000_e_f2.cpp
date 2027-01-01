@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -205,14 +206,6 @@ public:
     TESCondition Conditions;
 };
 
-// src: RTTI and the handle creation signature
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : value(0) {}
-
-    unsigned int value;
-};
 
 
 class HandleManager;
@@ -364,12 +357,12 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
 
     unsigned int casterHandle;
     if (apCaster && (apCaster->m_uiRefCount & 0x3FF) == 0) {
-        casterHandle = DAT_1438cce04.value;
+        casterHandle = DAT_1438cce04.iBits;
     } else {
         const ActorHandle handle = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apCaster);
-        casterHandle = handle.value;
+        casterHandle = handle.iBits;
     }
-    hCaster.value = casterHandle;
+    hCaster.iBits = casterHandle;
 
     const TESCondition* conditions = &apEffect->Conditions;
     if (conditions && conditions->head) {
@@ -681,19 +674,8 @@ extern unsigned int DAT_145a69f04;
 extern SettingT<GameSettingCollection> fActiveEffectConditionUpdateInterval;
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiBits;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle kHandle;
-};
+
 
 
 // src: Gamebryo (NiPointer)

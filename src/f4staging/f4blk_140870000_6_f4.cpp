@@ -7,13 +7,6 @@
 
 // @f4 0x140876fd0
 namespace f4m_140876fd0 {
-class BGSLoadGameBuffer {
-public:
-    virtual ~BGSLoadGameBuffer();
-    virtual uint8_t GetVersion();
-    void LoadDataEndian(void* apDst, uint32_t auiSize, uint32_t auiElemSize);
-    bool LoadFormID(uint32_t& aruiFormID);
-};
 class CombatBehaviorTreeNode;
 
 class CombatBehaviorContextBase {};

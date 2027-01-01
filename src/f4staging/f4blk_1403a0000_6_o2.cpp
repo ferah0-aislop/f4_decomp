@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <cstdint>
+#include "NiAVObject.h"
 
 // @f4 0x1403a60e0
 namespace f4m_1403a60e0 {
@@ -153,22 +154,7 @@ void MergeLandTextureLayers(const LandTexture *base, LandTexture **layers, LandW
 
 // @f4 0x1403a6a60
 namespace f4m_1403a6a60 {
-class BSGeometry;
 class NiNode;
-class NiSwitchNode;
-class BSFadeNode;
-class BSMultiBoundNode;
-class NiRTTI;
-class NiAVObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-};
 class NiNode {
 public:
     char sceneObject[0x128];

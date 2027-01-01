@@ -16,6 +16,7 @@
 #include <new>
 #include <string.h>
 #include <utility>
+#include "TBO_InstanceData.h"
 
 // @f4 0x141042a20
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -140,10 +141,6 @@ public:
 // Actor::CanMove  src: PC_PDB_2019 0x140d89c60
 bool FUN_140d89c60(const Actor* actor);
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 class BGSObjectInstance {
 public:

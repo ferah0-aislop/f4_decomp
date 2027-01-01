@@ -16,6 +16,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -108,21 +110,9 @@ struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle m_handle;
-};
+
 
 // src: PC_PDB_2019 (NiPoint3)
 class NiPoint3
@@ -401,8 +391,6 @@ namespace BSContainer
 }
 
 class TESObjectREFR;
-template <unsigned int N, unsigned int M> class BSUntypedPointerHandle { public: unsigned int uiHandle; };
-template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
 class PipboyObject;
 class PipboyValue
@@ -613,10 +601,6 @@ template <class T>
 class BSScrapList : public BSTList<T, BSTListScrapAllocator> {};
 
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-    uint32_t value;
-};
 
 template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle {
@@ -750,13 +734,9 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
     ExtraDataList *extraList;
     DoorTeleportData *GetTeleport() const throw();
 };
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-  public:
-    unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
   public:
-    BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
+    BSPointerHandle(const BSPointerHandle &other) { iBits = other.iBits; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 template <class T> class NiPointer {

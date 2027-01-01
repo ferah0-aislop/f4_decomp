@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140e94150
 namespace f4m_140e94150 {
@@ -77,10 +79,6 @@ public:
     }
   }
 };
-template <unsigned I, unsigned A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-};
 template <class T, class H> class BSPointerHandle : public H {
 public:
   BSPointerHandle(unsigned bits = 0) { value = bits; }
@@ -99,9 +97,9 @@ template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
   static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
@@ -114,15 +112,15 @@ public:
     return out.ptr != 0;
   }
   static bool GetSmartPointer(H &handle, NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (out.ptr->m_uiRefCount >> 11) != index) {
 
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -131,11 +129,6 @@ public:
   }
 };
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
-};
 class BGSObjectInstance {
 public:
   TESForm *pObject;
@@ -143,7 +136,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(reinterpret_cast<volatile long*>(&data->uiRefCount)))
       delete data;
   }
 };
@@ -248,7 +241,7 @@ void MountInteraction::BeginMountState() throw() {
           spmount.ptr->GetActorHandle());
     }
     PlayerCamera *camera = DAT_1458ceb28;
-    if (DAT_145aa4388->FUN_140d89690().value == camera->hCameraTarget.value)
+    if (DAT_145aa4388->FUN_140d89690().iBits == camera->hCameraTarget.iBits)
       DAT_1458ceb28->StartMountMode(spmount);
     if (FUN_140dadbf0(spmount.ptr) &&
         spmount.ptr->QSupportsMountDirectControl()) {

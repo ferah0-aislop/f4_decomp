@@ -77,28 +77,6 @@ MatcherNode* FUN_14037f0b0(MatcherNode* node, MatchKey* key)
 namespace f4m_14037f130 {
 // BGSLocation::SetLocationCleared  // src: PDB 1.10.155
 
-struct BGSLocation {
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void AddChange(uint32_t changeMask); // 0x68
-
-    char pad08[0x12c];
-    bool bCleared;     // 0x134
-    bool bEverCleared; // 0x135
-
-    void SetLocationCleared(bool val);
-};
 
 struct BGSClearLocationEvent {
     BGSLocation* pLocation;
@@ -111,7 +89,9 @@ void* FUN_14038ad70();
 void FUN_1407ed840(void* manager, unsigned int eventIndex, BGSClearLocationEvent* event);
 void FUN_1404366b0(BGSLocation* location);
 
+}
 void BGSLocation::SetLocationCleared(bool val) {
+    using namespace f4m_14037f130;
     bCleared = val;
     bEverCleared = bEverCleared || val;
     if (val) {
@@ -123,7 +103,6 @@ void BGSLocation::SetLocationCleared(bool val) {
     }
     FUN_1404366b0(this);
 }
-}   // namespace f4m_14037f130
 
 // @f4 0x14037f1b0
 namespace f4m_14037f1b0 {

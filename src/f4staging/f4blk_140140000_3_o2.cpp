@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
+#define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -15,6 +16,13 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "NiUpdateData.h"
+#include "IKeywordFormBase.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "ActorValueOwner.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "OBJ_REFR.h"
 
 // @f4 0x140143020
 namespace f4m_140143020 {
@@ -284,9 +292,6 @@ bool BGSOpenCloseForm::IsOpenCloseEvent(const BSFixedString& event, bool& open)
 
 // @f4 0x1401434c0
 namespace f4m_1401434c0 {
-class TESForm;
-struct NiObjectNET {};
-class NiAVObject : public NiObjectNET {};
 
 class BSFixedString {
 public:
@@ -397,7 +402,6 @@ class NiControllerManager;
 class NiControllerSequence;
 class NiObjectNET;
 class NiTransform;
-class NiUpdateData;
 class TESForm;
 class TESObjectREFR;
 extern bool FUN_140142ba0(class TESForm * apForm);
@@ -440,13 +444,6 @@ class NiAVObject : public NiObjectNET {
 public:
     char header[0x70];
     NiTransform m_kLocal;
-};
-class NiUpdateData {
-public:
-    float time;
-    void* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
 struct RefVTable {
     void* earlier[140];
@@ -753,13 +750,7 @@ extern "C" {
     extern BSFixedString DAT_1458d4ea0;
 }
 
-class NiObjectNET : public NiRefObject {
-public:
-    BSFixedString m_kName;
-    void* m_spControllers;
-};
 
-class NiAVObject : public NiObjectNET {};
 
 class NiControllerManager;
 
@@ -803,20 +794,8 @@ namespace BGSInventoryListEvent {
     struct Event;
 }
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-};
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 
 template <class T>
@@ -842,13 +821,7 @@ public:
     T* pObject;
 };
 
-class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 
-struct OBJ_REFR {
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 class TESObjectREFR
     : public TESForm

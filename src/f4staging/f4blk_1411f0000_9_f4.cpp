@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_1411f0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1411f9580
 namespace f4m_1411f9580 {
@@ -50,24 +53,7 @@ public:
     T* operator->() const { return pObject; }
 };
 
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iBits(0) {}
-    BSUntypedPointerHandle(uint32_t auiBits) : iBits(auiBits) {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
 
-    uint32_t iBits;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-    BSPointerHandle() : kHandle() {}
-    BSPointerHandle(uint32_t auiBits) : kHandle(auiBits) {}
-
-    Handle kHandle;
-};
 
 typedef BSPointerHandle<Actor> ActorHandle;
 
@@ -84,7 +70,7 @@ template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) {
-        const uint32_t iBits = arHandle.kHandle.iBits;
+        const uint32_t iBits = arHandle.iBits;
         if (iBits) {
             const uint32_t uiIndex = iBits & 0x1FFFFF;
             const uint32_t uiAge = iBits & 0x3E00000;
@@ -146,7 +132,7 @@ public:
         , hHandle(apCached ? *reinterpret_cast<const ActorHandle*>(&DAT_1438cce04) : arHandle)
     {
         spActor.pObject = 0;
-        if (hHandle.kHandle.iBits != 0) {
+        if (hHandle.iBits != 0) {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hHandle, spActor);
             pActor = spActor.pObject;
         } else {

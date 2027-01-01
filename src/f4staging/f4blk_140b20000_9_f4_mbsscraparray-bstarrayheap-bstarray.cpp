@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BGSInventoryItem.h"
 
 // @f4 0x140b29160
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,7 +19,6 @@ namespace f4m_140b29160 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 class TESObjectREFR;
-class TESBoundObject;
 
 template <int A, int B>
 class BSUntypedPointerHandle {};
@@ -102,11 +102,6 @@ public:
 };
 }
 
-class BGSInventoryItem {
-public:
-    TESBoundObject* pObject;
-    void* spStackData;
-};
 
 struct InvInterfaceStateChangeEvent {
     InvInterfaceStateChangeEvent(int aeChange, unsigned int auiIndex) : eChange(aeChange), uiIndex(auiIndex) {}

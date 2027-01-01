@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x141047240
 namespace f4m_141047240 {
@@ -136,18 +137,13 @@ template unsigned int Find<ResourceEntry, FindResourceFunctor, BSScrapArrayAlloc
 // @f4 0x1410475b0
 namespace f4m_1410475b0 {
 class TESForm;
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-    long refCount;
-};
 
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance&);
     ~BGSObjectInstance() {
         TBO_InstanceData* data = spInstanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        if (data && !_InterlockedDecrement(reinterpret_cast<long*>(&data->uiRefCount)))
             delete data;
     }
     TESForm* pObject;

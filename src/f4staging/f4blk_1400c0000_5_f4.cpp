@@ -12,10 +12,12 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSKeyword.h"
+#include "BSAutoReadLock.h"
+#include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400c5250
 namespace f4m_1400c5250 {
-class BGSKeyword;
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -23,36 +25,8 @@ struct BSTTuple {
     T2 second;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock) {
-            pLock->UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t ucType;
-};
 
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 
@@ -212,26 +186,7 @@ bool FUN_1400c5350(ExtraKeywordsState_1400c5350* self, void* arKeyword, bool aAl
 
 // @f4 0x1400c5450
 namespace f4m_1400c5450 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoReadLock {
-public:
-    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 template <class T>
@@ -250,15 +205,7 @@ struct BSTTuple {
     T2 second;
 };
 
-class BGSKeyword;
 
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk010;
-};
 
 class ExtraKeywords : public BSExtraData {
 public:

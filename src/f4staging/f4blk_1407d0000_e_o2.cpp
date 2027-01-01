@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1407de210
 namespace f4m_1407de210 {
@@ -94,22 +95,16 @@ extern float DAT_146732df4;
 extern float DAT_146732df8;
 extern float DAT_146732dfc;
 
-// A handle.  src: PC_PDB_2019 BSUntypedPointerHandle
-template <int A, int B>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
 
 // A handle to an actor.  src: PC_PDB_2019 BSPointerHandle
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
-    BSPointerHandle() { this->iHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iHandle = other.iHandle; }
+    BSPointerHandle() { this->iBits = 0; }
+    BSPointerHandle(const BSPointerHandle& other) { this->iBits = other.iBits; }
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        this->iHandle = other.iHandle;
+        this->iBits = other.iBits;
         return *this;
     }
 };

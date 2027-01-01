@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "TBO_InstanceData.h"
 
 // @f4 0x14103f760
 namespace f4m_14103f760 {
@@ -12,11 +13,6 @@ class TESAmmo;
 class TESObjectLIGH;
 class TESObjectARMO;
 
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
 
 class BGSObjectInstance {
 public:
@@ -25,7 +21,7 @@ public:
   BGSObjectInstance(TESForm *aForm, TBO_InstanceData *aData);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
+    if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
       delete p;
   }
 };

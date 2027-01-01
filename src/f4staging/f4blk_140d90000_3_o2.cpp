@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d93bf0
 namespace f4m_140d93bf0 {
@@ -17,14 +19,7 @@ class TESIdleForm;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    uint32_t value;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
@@ -37,7 +32,7 @@ bool ResolveHandle_14000ac90(const uint32_t* handle, SmartPtr_14000ac90& result)
 
 inline TESObjectREFR* ResolveTarget(const ObjectRefHandle& handle) {
     SmartPtr_14000ac90 result;
-    ResolveHandle_14000ac90(&handle.value, result);
+    ResolveHandle_14000ac90(&handle.iBits, result);
     return result.object;
 }
 

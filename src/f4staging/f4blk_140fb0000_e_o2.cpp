@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define BGSOBJECTINSTANCE_COPY_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -17,6 +18,8 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "BGSObjectInstance.h"
+#include "BSPointerHandle.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140fbe050
 namespace f4m_140fbe050 {
@@ -125,21 +128,7 @@ void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPoint
 namespace f4m_140fbe1d0 {
 // src: PC_PDB_2019 0x140fbe1d0
 
-template <int INDEX_BITS, int AGE_SHIFT>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : m_uiHandle(arHandle.m_uiHandle) {}
-    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle) {
-        m_uiHandle = arHandle.m_uiHandle;
-        return *this;
-    }
 
-    uint32_t m_uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-};
 
 
 template <class T>
@@ -352,12 +341,6 @@ struct __declspec(align(16)) DamageImpactData
 
 
 
-// src: PDB 1.10.155 (class, the size, 0x10)
-class TBO_InstanceData
-{
-public:
-    unsigned char unknown000[0x10];
-};
 
 // src: PDB 1.10.155 (class template over the shared BSUntypedPointerHandle<21,5>: base, the copy constructor and the
 // copy assignment with their parameters, the bodies of their kept copies 0x14001ea00 and 0x140020520)
@@ -734,21 +717,6 @@ void TargetState::FUN_140fbee30(void* first, void* second, SourceObject* source,
 // @f4 0x140fbef10
 namespace f4m_140fbef10 {
 enum STAGGER_MAGNITUDE { kNone };
-template <int IndexBits, int GenerationBits> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &r) : value(r.value) {}
-  BSUntypedPointerHandle &operator=(const BSUntypedPointerHandle &r) {
-    value = r.value;
-    return *this;
-  }
-};
-template <class T, class U = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle {
-public:
-  U handle;
-  BSPointerHandle(const BSPointerHandle &rhs) : handle(rhs.handle) {}
-};
 class ActorValueOwner {
 public:
   virtual ~ActorValueOwner();

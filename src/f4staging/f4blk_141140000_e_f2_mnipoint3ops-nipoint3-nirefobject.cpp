@@ -12,6 +12,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x14114ebf0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -69,10 +70,6 @@ public:
   NiPoint3A Location;
 };
 class Actor : public TESObjectREFR {};
-template <int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-public:
-  unsigned int iBits;
-};
 template <class T, class Handle> class BSPointerHandle : public Handle {
 public:
   BSPointerHandle(const BSPointerHandle &aRhs) throw() {

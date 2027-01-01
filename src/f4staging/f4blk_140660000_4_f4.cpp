@@ -7,6 +7,9 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
 
 // @f4 0x1406649f0
 namespace f4m_1406649f0 {
@@ -32,11 +35,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* instanceData) const;
-};
 
 class ActorValueOwner {
 public:
@@ -68,11 +66,7 @@ public:
     T* const ptr;
 };
 
-template <unsigned int IndexBits, unsigned int AgeBits> class BSUntypedPointerHandle {
-    uint32_t handle;
-};
 
-template <class T, class Storage = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Storage {};
 
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {

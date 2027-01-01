@@ -8,6 +8,9 @@
 #include <float.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NiRTTI.h"
+#include "NiObject.h"
+#include "NiObjectNET.h"
 
 // @f4 0x141b9b0a0
 namespace f4m_141b9b0a0 {
@@ -31,27 +34,11 @@ public:
     unsigned __int64 m_uiAbsoluteCurrentPos;   // +0x08
 };
 
-class NiRTTI
-{
-public:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 // BSFixedString::QString (the shared header does not declare it)
 const char* FUN_141b41fe0(const BSFixedString* pString);
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
-class NiObjectNET : public NiObject
-{
-public:
-    BSFixedString m_kName;   // +0x10
-};
 
 // NiObjectNET::ms_RTTI (no map name)
 extern "C" const NiRTTI DAT_145c08f38;

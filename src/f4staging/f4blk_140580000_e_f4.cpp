@@ -12,29 +12,19 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
+#include "IKeywordFormBase.h"
+#include "BGSLoadFormBuffer.h"
+#include "BGSLoadGameBuffer.h"
 
 // @f4 0x14058e330
 namespace f4m_14058e330 {
 class HandleManager;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 // src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
 
@@ -192,22 +182,7 @@ void BGSScene::RestartActiveActionForAlias(unsigned int auiID)
 
 // @f4 0x14058e930
 namespace f4m_14058e930 {
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    enum
-    {
-        INDEX_MASK = (1u << IndexBits) - 1,
-        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
-        IN_USE_BIT = 1u << (IndexBits + AgeBits)
-    };
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class NiRefObject
 {
@@ -257,47 +232,9 @@ private:
     T* m_pObject;
 };
 
-class BGSLoadGameBuffer
-{
-public:
-    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiCount);
-    bool LoadFormID(unsigned int& arFormID);
-};
-class BGSLoadFormData {};
-class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
-
-class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    // Placeholders for virtual slots this function does not use (keep the slot offsets).
-    virtual void Unused008(), Unused010(), Unused018(), Unused020(), Unused028(), Unused030();
-    virtual void Unused038(), Unused040(), Unused048(), Unused050(), Unused058(), Unused060();
-    virtual void Unused068(), Unused070(), Unused078(), Unused080(), Unused088();
-    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    virtual void Unused098(), Unused0A0(), Unused0A8(), Unused0B0(), Unused0B8(), Unused0C0();
-    virtual void Unused0C8(), Unused0D0(), Unused0D8(), Unused0E0(), Unused0E8(), Unused0F0();
-    virtual void Unused0F8(), Unused100(), Unused108(), Unused110(), Unused118(), Unused120();
-    virtual void Unused128(), Unused130(), Unused138(), Unused140(), Unused148(), Unused150();
-    virtual void Unused158(), Unused160(), Unused168(), Unused170(), Unused178(), Unused180();
-    virtual void Unused188(), Unused190(), Unused198(), Unused1A0(), Unused1A8(), Unused1B0();
-    virtual void Unused1B8(), Unused1C0(), Unused1C8(), Unused1D0(), Unused1D8(), Unused1E0();
-    virtual void Unused1E8(), Unused1F0(), Unused1F8(), Unused200(), Unused208(), Unused210();
-    virtual void Unused218(), Unused220(), Unused228(), Unused230(), Unused238(), Unused240();
-    virtual void Unused248();
-    static TESForm* GetFormByNumericID(unsigned int auiFormID);
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 
-class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 template <class T>
 class BSTEventSource
@@ -386,7 +323,7 @@ template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
 {
     typedef BSUntypedPointerHandle<21, 5> Handle;
-    uint32_t uiHandle = ahHandle.uiHandle;
+    uint32_t uiHandle = ahHandle.iBits;
     if (uiHandle)
     {
         uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
@@ -438,7 +375,6 @@ public:
     uint64_t uiUnknown10;   // meaning unknown
 };
 
-class TESQuest;
 class TESCondition { public: void* pHead; /* name is a guess */ };
 
 class BGSScene : public TESForm, public IKeywordFormBase
@@ -517,8 +453,8 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
-class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
+ class AIProcess; class ActorMover; class BGSKeyword;  class CombatController;
+  class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
 struct AITimeStamp { float fTimeStamp; };
@@ -639,9 +575,9 @@ enum DEFAULT_OBJECT {};
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
 class IMovementPlayerControlsFilter { public: virtual ~IMovementPlayerControlsFilter(); };
 class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;
-class TESQuestStageItem; class BGSInstancedQuestObjective; class TESQuest; class QuestTargetArray;
+class TESQuestStageItem; class BGSInstancedQuestObjective;  class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
-class Projectile; class TESImageSpaceModifier; class ImageSpaceModifierInstanceForm; class TESWorldSpace;
+ class TESImageSpaceModifier; class ImageSpaceModifierInstanceForm; class TESWorldSpace;
 class BSPathingSolution; class DialoguePackage; class ImageSpaceModifierInstanceDOF; class NiAVObject; class BGSNote;
 class NiNode; class TeleportPath; class TESClass; class AlchemyItem; class BSLight; class NiLight; class CombatGroup;
 class EquippedItem; class PlayerCommandTypeEvent; class PlayerAutoAimActorEvent;
@@ -924,24 +860,9 @@ namespace f4m_14058ed90 {
 class HandleManager;
 class BGSScene;
 
-// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t m_handle;
-};
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    // An empty handle; with a constructor of its own the handle is returned through memory, as the game does.
-    BSPointerHandle() {}
 
-    Handle m_handle;
-};
 
 // src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
 

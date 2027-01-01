@@ -156,12 +156,6 @@ namespace BSStringPool
 struct Entry;
 }
 
-// src: PC_PDB_2019 NiRTTI
-struct NiRTTI
-{
-    const char *m_pcName;
-    const NiRTTI *m_pkBaseRTTI;
-};
 
 // src: PC_PDB_2019 NiObject
 class NiColorA;

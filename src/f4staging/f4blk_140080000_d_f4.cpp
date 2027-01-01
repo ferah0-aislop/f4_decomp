@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x14008d460
 namespace f4m_14008d460 {
@@ -124,20 +126,7 @@ private:
 class HandleManager;
 class BGSKeyword;
 
-template<unsigned int uiBits, unsigned int uiTagBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int uiHandle;
-};
 
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiHandle == arOther.kHandle.uiHandle; }
-    Handle kHandle;
-};
 
 class TESObjectREFR
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x140348370
 namespace f4m_140348370 {
@@ -59,10 +60,6 @@ struct BGSTypedFormValuePair { union SharedVal; };
 template<class First, class Second> struct BSTTuple;
 template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray;
 
-struct TBO_InstanceData {
-    virtual ~TBO_InstanceData();
-    unsigned referenceCount;
-};
 class TESObjectWEAP {
 public:
     struct RangedData {

@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "TESObjectCELL.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x14050e120
 namespace f4m_14050e120 {
@@ -121,13 +122,6 @@ bool FUN_1404e37d0(const SCRIPT_PARAMETER* parameters, const char* compiledParam
 class ExtraDataList;
 class TESForm;
 
-// Shared, reference-counted instance data of an object (count at +8); the last release deletes it.
-class TBO_InstanceData {
-public:
-    virtual ~TBO_InstanceData();
-
-    volatile long refCount;  // 08
-};
 
 // An object together with its instance data, holding a reference on the data.
 class BGSObjectInstance {
@@ -141,7 +135,7 @@ public:
 // Drops one reference on instance data, deleting it with the last one.
 inline void ReleaseInstanceData(TBO_InstanceData* instanceData)
 {
-    if (instanceData && _InterlockedDecrement(&instanceData->refCount) == 0) {
+    if (instanceData && _InterlockedDecrement(reinterpret_cast<volatile long*>(&instanceData->uiRefCount)) == 0) {
         delete instanceData;
     }
 }

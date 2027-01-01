@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -97,21 +99,7 @@ public:
 
 
 
-// src: PDB 1.10.155 (member)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
-// src: PDB 1.10.155 (base, the copy constructor it declares, with its parameter)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped
-{
-public:
-    BSPointerHandle(const BSPointerHandle& ahThat) : Untyped(ahThat) {}
-};
 
 class Actor;
 class HandleManager;

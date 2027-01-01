@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140cc0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -263,20 +264,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiValue, unsigned int auiSeed);
 }
 
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
-    bool operator==(const BSUntypedPointerHandle& arHandle) const { return uiHandle == arHandle.uiHandle; }
 
-    uint32_t uiHandle;   // name is a guess
-};
-
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H
-{
-};
 
 class TESObjectREFR;
 
@@ -396,14 +384,14 @@ public:
     entry_type* Find(const key_type& aKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, aKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiHash, aKey.iBits, 0);
         return kernel_type::GetAt(pTable, uiHash, aKey);
     }
 
     void SetAt(const key_type& aKey, value_type aValue)
     {
         unsigned int uiCRC;
-        BSCRC32::GenerateCRC(uiCRC, aKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(uiCRC, aKey.iBits, 0);
         const unsigned int uiHash = uiCRC;
         typename kernel_type::NoOpPreviousValueFunctor kFunctor;
 
@@ -685,17 +673,7 @@ private:
 
 class TESObjectREFR;
 
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
 
-private:
-    unsigned value;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
@@ -807,13 +785,6 @@ void RadioManager::EnablePlayerRadio(bool enable, bool playMenuSound)
 namespace f4m_140cc1d40 {
 class TESObjectREFR;
 
-template <int A, int B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t iBits;
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
-};
 
 
 class BSReadWriteLock

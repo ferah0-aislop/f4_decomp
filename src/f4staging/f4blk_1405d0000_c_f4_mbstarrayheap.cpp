@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x1405dca50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -62,13 +63,6 @@ namespace BSCRC32
 
 
 
-// src: PDB 1.10.155 (the class template, its member)
-template <int iIndexBits, int iAgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
 
 // src: PDB 1.10.155 (base, the copy constructor)
 template <class T, class Handle>

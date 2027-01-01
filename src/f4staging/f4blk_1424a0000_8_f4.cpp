@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "BSAutoReadLock.h"
 
 // @f4 0x1424a8050
 namespace f4m_1424a8050 {
@@ -480,28 +481,7 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class IPathBuilder
 {

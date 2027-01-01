@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include "ExtraDataList.h"
+#include "BSUntypedPointerHandle_21_5.h"
 
 // @f4 0x140afe310
 namespace f4m_140afe310 {
@@ -56,12 +57,6 @@ namespace f4m_140afe3c0 {
 class TESObjectREFR;
 struct TESObjectREFR_140afe3c0;
 
-template <unsigned A, unsigned B>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t bits;
-};
 
 template <class T, class H>
 class BSPointerHandle : public H
@@ -105,7 +100,7 @@ template <class T, class H>
 inline void BSPointerHandle<T, H>::Get(SmartPtr_14000ac90& sp) const throw()
 {
     sp.ptr = 0;
-    ResolveHandle_14000ac90(&this->bits, sp);
+    ResolveHandle_14000ac90(&this->iBits, sp);
 }
 
 struct Context_140afe3c0

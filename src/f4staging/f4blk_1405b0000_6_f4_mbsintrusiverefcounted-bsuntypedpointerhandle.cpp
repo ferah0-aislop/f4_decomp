@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "TBO_InstanceData.h"
 
 // @f4 0x1405b6050
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -98,10 +99,6 @@ struct RemoveItemData {
     }
 };
 
-class TBO_InstanceData : public BSIntrusiveRefCounted {
-public:
-    virtual ~TBO_InstanceData();
-};
 
 struct ObjectInstance {
     void* object;

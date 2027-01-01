@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "NiUpdateData.h"
 
 // @f4 0x1428c6000
 namespace f4m_1428c6000 {
@@ -576,10 +577,6 @@ struct BSEffectShaderProperty
     BSEffectShaderMaterial* material;   // +0x58
 };
 
-struct NiUpdateData
-{
-    float time;
-};
 
 struct BSEffectShaderPropertyColorController
 {
@@ -607,7 +604,7 @@ void BSEffectShaderPropertyColorController::Update(NiUpdateData& data)
     {
         scaledTime = DAT_142e1cc08;
     }
-    else if (FUN_141c25c70(this, data.time))
+    else if (FUN_141c25c70(this, data.fTime))
     {
         if (!interp || !interp->vtbl->AlwaysUpdate(interp))
             return;

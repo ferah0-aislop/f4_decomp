@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d20000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -10,6 +11,8 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x140d20130
 namespace f4m_140d20130 {
@@ -398,16 +401,6 @@ public:
     BSTArrayBase base;
 };
 
-// A handle to a reference.  src: PC_PDB_2019 (class names)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle() : iHandle(0) {}
-    uint32_t iHandle;
-};
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
 
 // An explosion that jumps from target to target.  src: PC_PDB_2019 (class name, bases, fields and types)
 class ChainExplosion : public Explosion, public BSTEventSink<BeamProjectileImpactEvent> {
@@ -581,13 +574,7 @@ public:
 class Actor : public TESForm, public BSHandleRefObject {};
 
 
-template <unsigned int A, unsigned int B> class BSUntypedPointerHandle {
-public:
-  unsigned int iHandle;
-};
 
-template <class T, class H = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public H {};
 
 class HandleManager;
 
@@ -649,7 +636,7 @@ public:
     BSPointerHandle<Actor> hNext =
         BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(0);
     hCurrentTarget = hNext;
-    if (hCurrentTarget.iHandle != DAT_1438cce04.iHandle)
+    if (hCurrentTarget.iBits != DAT_1438cce04.iBits)
       hPastTargetsA.Add(hCurrentTarget);
   }
 
@@ -791,14 +778,6 @@ struct ProjectileLaunchData {
       bAllow3D, bPenetrates, bIgnoreNearCollisions;
   ProjectileLaunchData();
 };
-template <int N, int A> class BSUntypedPointerHandle {
-public:
-  unsigned value;
-  BSUntypedPointerHandle() : value(0) {}
-  BSUntypedPointerHandle(const BSUntypedPointerHandle &p) : value(p.value) {}
-};
-template <class T, class S = BSUntypedPointerHandle<21, 5>>
-class BSPointerHandle : public S {};
 template <class T> class NiPointer {
 public:
   T *ptr;
@@ -833,14 +812,14 @@ public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
                   NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        handle.value = 0;
+        handle.iBits = 0;
         out.Set(0);
       }
     } else
@@ -850,9 +829,9 @@ public:
   static bool GetSmartPointer(
       const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
       NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
+    if (handle.iBits) {
+      unsigned index = handle.iBits & 0x1fffff;
+      unsigned age = handle.iBits & 0x3e00000;
       HandleEntry &entry = DAT_1438cd030[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||

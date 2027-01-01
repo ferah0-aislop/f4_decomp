@@ -9,14 +9,15 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSObjectInstance.h"
+#include "NiObjectNET.h"
+#include "NiAVObject.h"
+#include "NiNode.h"
 
 // @f4 0x1402b0280
 namespace f4m_1402b0280 {
 // src: PC_PDB_2019 0x1402b0280
 
 
-class NiExtraData;
-class NiNode;
 class BGSBodyPart;
 class HandleManager;
 
@@ -28,21 +29,8 @@ public:
     unsigned int m_uiRefCount;
 };
 
-class NiAVObject : public NiRefObjectT {
-public:
-    virtual void V002();
-    virtual void V003();
-    virtual NiNode* IsNode();
-};
 
-class NiObjectNET {
-public:
-    bool RemoveExtraData(const BSFixedString& arName);
-    bool AddExtraData(NiExtraData* apExtraData);
-};
 
-class NiNode : public NiObjectNET {
-};
 
 
 namespace BGSBodyPartDefs {
@@ -220,10 +208,6 @@ public:
     void ProcessNonLethalDismemberment(BGSBodyPart* apBodyPart);
 };
 
-template <int A, int B> class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
 
 
 template <class T, class M> class BSPointerHandleManagerInterface {

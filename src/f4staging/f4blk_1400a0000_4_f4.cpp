@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSUntypedPointerHandle_21_5.h"
+#include "BSPointerHandle.h"
 
 // @f4 0x1400a43c0
 namespace f4m_1400a43c0 {
@@ -82,19 +84,7 @@ namespace BSContainer
 }
 
 class Actor;
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    uint32_t uiHandle;
-};
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle
-{
-public:
-    Handle handle;
-};
 
 class SyncQueueObj
 {
@@ -205,7 +195,7 @@ struct lambda_d55fd5cec22e87b015e1b64071368245
 
     BSContainer::ForEachResult operator()(const InteractionPtr& interaction, bool& remove) const
     {
-        remove = interaction->hActor.handle.uiHandle == hActor.handle.uiHandle;
+        remove = interaction->hActor.iBits == hActor.iBits;
         return remove ? BSContainer::Stop : BSContainer::Continue;
     }
 };

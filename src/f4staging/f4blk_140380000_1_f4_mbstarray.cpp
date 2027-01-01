@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BGSKeyword.h"
+#include "BGSLocation.h"
 
 // @f4 0x1403810b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -251,7 +252,6 @@ public:
 };
 
 
-class BGSLocation;
 
 namespace LocationLinked {
 struct Event {
@@ -282,15 +282,13 @@ typedef BSTArray<LocationLink, BSTArrayHeapAllocator> LocationLinkArray;
 // links between locations, by keyword form ID
 extern BSTHashMap<unsigned int, LocationLinkArray*, BSTDefaultScatterTable> DAT_1436e8ce0;
 
-class BGSLocation : public TESForm {
-public:
-    static void AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& arLoc2, const BGSKeyword& arKey);
-};
 
+}
 // src: PC_PDB_2019 0x1403810b0
 // Records that two locations are linked by a keyword (higher form ID first) and announces it.
 void BGSLocation::AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& arLoc2, const BGSKeyword& arKey)
 {
+    using namespace f4m_1403810b0;
     unsigned int uiID1 = arLoc1.iFormID;
     unsigned int uiID2 = arLoc2.iFormID;
     LocationLink link;
@@ -314,5 +312,4 @@ void BGSLocation::AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& 
         pcurrdata->Add(link);
     FUN_1403826f0()->Notify(LocationLinked::Event(&arLoc1, &arLoc2, &arKey, true));
 }
-}   // namespace f4m_1403810b0
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

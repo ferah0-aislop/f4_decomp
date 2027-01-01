@@ -9,6 +9,7 @@
 #include <new>
 #include <utility>
 #include "NiPointer.h"
+#include "BSGeometry.h"
 
 // @f4 0x1427b2210
 namespace f4m_1427b2210 {
@@ -381,9 +382,6 @@ public:
     uint8_t unknown11c[0x4];
 };
 
-class BSGeometry : public NiAVObject
-{
-};
 
 class NiNode : public NiAVObject
 {
