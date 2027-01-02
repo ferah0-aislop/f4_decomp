@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420eb750
 namespace f4m_1420eb750 {
@@ -10,9 +11,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {
@@ -133,9 +132,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {
@@ -337,9 +334,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;  // Scaleform::Memory::pGlobalHeap
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {
@@ -568,10 +563,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420a8000
 namespace f4m_1420a8000 {
@@ -467,7 +468,7 @@ typedef long long SPInt;
 namespace Scaleform {
 
 template<class T, int SID> struct AllocatorGH {};
-struct ArrayDefaultPolicy { UPInt Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {

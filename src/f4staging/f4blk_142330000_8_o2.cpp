@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <d3d11.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142338010
 namespace f4m_142338010 {
@@ -66,9 +67,7 @@ public:
     char pad00[0x18];
 };
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Scaleform SDK (class shape): a local-heap array.  Reasoned layout.
 template <class T, int SID, class SizePolicy>
@@ -1190,14 +1189,7 @@ struct AllocatorLH
     static void Free(void* p) { DAT_146577eb0->Free(p); }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

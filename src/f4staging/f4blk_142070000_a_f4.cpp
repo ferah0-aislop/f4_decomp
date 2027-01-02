@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14207a290
 namespace f4m_14207a290 {
@@ -644,10 +645,7 @@ namespace Scaleform
 namespace f4m_14207a720 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, int SID>
 struct AllocatorLH
@@ -1076,10 +1074,7 @@ namespace Scaleform
     {
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -1282,12 +1277,7 @@ public:
     ListNode<B> Root;
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int Stat>
 struct AllocatorDH

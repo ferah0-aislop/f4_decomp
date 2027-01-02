@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "hkSerializeUtil_LoadOptionBits.h"
 #include "hkSerializeUtil_SaveOptionBits.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141dba420
 namespace f4m_141dba420 {
@@ -676,9 +677,6 @@ struct ScatterEntry
     ScatterEntry* next;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool FUN_141dbb320(void*, void*, uint32_t, const BSThread* const*, ThreadMemoryRouterValue*, NoOpPreviousValueFunctor*);
 

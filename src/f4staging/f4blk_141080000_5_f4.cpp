@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141085150
 namespace f4m_141085150 {
@@ -263,7 +264,6 @@ public:
 extern void FUN_141089ef0(void *);
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned);
 
-struct NoOpPreviousValueFunctor {};
 
 struct ActorTargetTable {
   struct Entry {
@@ -987,7 +987,6 @@ public:
 extern void FUN_141089ef0(void *);
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned);
 
-struct NoOpPreviousValueFunctor {};
 
 struct ActorTargetTable {
   struct Entry {

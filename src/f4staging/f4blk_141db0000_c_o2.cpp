@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141dbc050
 namespace f4m_141dbc050 {
@@ -434,10 +435,6 @@ template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T, class V, class S> struct BSTScatterTableEntry;
 template <class T, class V, int N, class H> struct BSTStaticHashMapBase;
 
-struct NoOpPreviousValueFunctor
-{
-    char unused;
-};
 
 struct BSThreadValue
 {

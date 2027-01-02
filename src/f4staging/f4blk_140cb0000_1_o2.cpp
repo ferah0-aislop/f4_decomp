@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cb11a0
 namespace f4m_140cb11a0 {
@@ -849,7 +850,6 @@ struct ChargenNPC
     const RaceChargenData* race;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 namespace BSCRC32
 {

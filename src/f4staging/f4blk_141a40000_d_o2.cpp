@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a4d000
 namespace f4m_141a4d000 {
@@ -84,15 +85,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void*  ptr;
-            double number;
-        } v;
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {

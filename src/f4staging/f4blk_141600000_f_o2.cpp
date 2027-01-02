@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14160fc90
 namespace f4m_14160fc90 {
@@ -168,7 +169,6 @@ struct LoadedGraphData {
   }
 };
 typedef ClipMap<const LoadedGraphData *> GraphMap;
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_141614740(GraphMap::Storage *, GraphMap::Entry *, unsigned,
                           const BSFixedString &, const LoadedGraphData *const &,
                           NoOpPreviousValueFunctor &);

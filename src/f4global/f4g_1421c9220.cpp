@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
@@ -165,12 +166,7 @@ protected:
 };
 
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_StackMemPool.h:30-45,84-138 and SF_Array.h (ArrayDefaultPolicy/ArrayDataBase/ArrayBase/ArrayPOD, reduced to layout)
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-private:
-    UPInt Capacity;
-};
+
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "TESFile.h"
 #include "COMMAND_TYPE.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14059c0e0
 namespace f4m_14059c0e0 {
@@ -1041,8 +1042,6 @@ struct TimerStageEntry {
     TimerStageEntry* next;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 extern bool FUN_14059db20(
     void* apTable,

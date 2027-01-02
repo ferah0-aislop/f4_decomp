@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142278150
 namespace f4m_142278150 {
@@ -110,10 +111,7 @@ namespace Scaleform
         C* pObject;
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorLH

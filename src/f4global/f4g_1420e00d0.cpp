@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1420e00d0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -42,12 +43,6 @@ namespace Scaleform
         static void operator delete(void* ptr) { Memory::Free(ptr); }
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-    private:
-        size_t Capacity;
-    };
 
     // src: PDB 1.10.155 (class template, Free: the dynamic-heap allocator frees in the global heap)
     template <int Tag>

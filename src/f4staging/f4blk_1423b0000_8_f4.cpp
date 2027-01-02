@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "Scaleform_PickType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423b8060
 namespace f4m_1423b8060 {
@@ -99,11 +100,7 @@ namespace Scaleform
     {
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct template, the allocator argument)
     template <class T, int StatTag>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_PickType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420e95a0
 namespace f4m_1420e95a0 {
@@ -182,10 +183,7 @@ protected:
 
 template<class T, int SID> struct AllocatorLH { };
 template<class T, int SID> struct AllocatorLH_POD { };
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420e4830
@@ -350,9 +351,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {

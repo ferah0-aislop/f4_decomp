@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14231e1d0
 namespace f4m_14231e1d0 {
@@ -350,7 +351,7 @@ namespace GFx {
 class CharacterDef : public RefCountVImpl {};
 struct ButtonRecord { uint8_t m_data[0x40]; Ptr<CharacterDef> pCharacterDef; uint64_t m_unk48, m_unk50, m_unk58; };
 }
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID>
 struct AllocatorLH {
     static void Free(void* p) { DAT_146577eb0->Free(p); }

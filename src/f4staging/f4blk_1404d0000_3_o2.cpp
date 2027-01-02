@@ -5,6 +5,7 @@
 #include <math.h>
 #include "BGSLocation.h"
 #include "TBO_InstanceData.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d3030
 namespace f4m_1404d3030 {
@@ -388,10 +389,6 @@ bool Cmd_GetInContainer_Eval(ConditionCheckParams& params, void* param1, void* p
 namespace f4m_1404d3650 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 
 // stand-in: the console log
@@ -463,10 +460,6 @@ bool Cmd_IsLocationAliasLoaded_Eval(ConditionCheckParams& params, void* param1, 
 namespace f4m_1404d3750 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 
 // stand-in: the console log
@@ -556,10 +549,6 @@ public:
 
 extern __declspec(thread) TESQuest* DAT_146a8c850;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -610,10 +599,6 @@ public:
 
 extern __declspec(thread) TESQuest* DAT_146a8c850;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

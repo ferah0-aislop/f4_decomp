@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142269070
 namespace f4m_142269070 {
@@ -11,13 +12,7 @@ namespace Scaleform
 {
     class MemoryHeap;
 
-    // src: PDB 1.10.155 (member, GetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <int Id>
     class AllocatorBaseDH

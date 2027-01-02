@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420d5960
 namespace f4m_1420d5960 {
@@ -87,10 +88,7 @@ public:
 
 template<class T, int SID> struct AllocatorLH { };
 template<class T, int SID> struct AllocatorLH_POD { };
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

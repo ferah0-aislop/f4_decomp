@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // src: PC_PDB_2019 0x14279adf0 (function name, parameter and local names)
 
@@ -19,9 +20,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 template <class TValue>
 struct ScrapEntry

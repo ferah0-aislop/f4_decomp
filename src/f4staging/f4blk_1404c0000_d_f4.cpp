@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "ACTOR_LOS_LOCATION.h"
 #include "DETECTION_PRIORITY.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404cddf0
 namespace f4m_1404cddf0 {
@@ -276,11 +277,6 @@ extern ConsoleLog* DAT_1458e0ae0;
 // src: reasoned name (the thread's switch for printing the results of condition functions to the console)
 extern __declspec(thread) bool DAT_146a8c830;
 
-// src: PC_PDB_2019 (ConditionCheckParams; 0x68 bytes, only the first member is declared, none is used here)
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;  // 00
-};
 
 // src: PC_PDB_2019 (Script)
 class Script

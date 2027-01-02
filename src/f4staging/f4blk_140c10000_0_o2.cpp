@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BGSLocalizedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 // @f4 0x140c10370
@@ -422,8 +423,6 @@ public:
     QueuedRepopulateCategorySet queuedRepopulateCategories;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 class PipboyInventoryData : public PipboyDataGroup {
 public:

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "NiNode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1403ca090
 namespace f4m_1403ca090 {
@@ -359,7 +360,6 @@ extern TESBoundObject* DAT_1459d6f08;
 extern void FUN_141b10830(unsigned&, uint64_t, unsigned) throw();
 extern void FUN_141b107a0(unsigned&, unsigned, unsigned) throw();
 struct NodeToRef;
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_1403d1760(NodeToRef*, void*, unsigned, NiNode* const&, TESObjectREFR* const&, NoOpPreviousValueFunctor&) throw();
 extern void FUN_1403dc250(NodeToRef*) throw();
 struct NodeToRef {

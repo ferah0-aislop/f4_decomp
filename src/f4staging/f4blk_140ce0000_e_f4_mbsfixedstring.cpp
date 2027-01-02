@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include <new>
 #include <stdlib.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140ceeb90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -130,7 +131,6 @@ extern void FUN_140cf4f10(SaveGameArray &, bool);
 extern void FUN_1401ed3e0(const unsigned &, const BSFixedString &);
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned);
 
-struct NoOpPreviousValueFunctor {};
 template <typename Key> struct SaveEntry {
   Key key;
   BSFixedString value;

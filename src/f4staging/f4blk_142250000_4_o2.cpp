@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142254070
 namespace f4m_142254070 {
@@ -327,14 +328,7 @@ namespace Scaleform {
 		static bool IsMovable() { return true; }
 	};
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {
@@ -411,14 +405,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -655,20 +642,7 @@ namespace Scaleform
         static bool IsMovable() { return false; }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        enum
-        {
-            Granularity = 4
-        };
-
-        bool NeverShrinking() const { return 0; }
-        UPInt GetGranularity() const { return Granularity; }
-        UPInt GetCapacity() const { return Capacity; }
-        void SetCapacity(UPInt capacity) { Capacity = capacity; }
-
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -1077,10 +1051,7 @@ struct AllocatorGH_CPP // src: PC_PDB_2019 0x142254c80
     }
 };
 
-struct ArrayDefaultPolicy // src: PC_PDB_2019 0x142254c80
-{
-    size_t Capacity; // src: reasoned from the reserve checks
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase // src: PC_PDB_2019 0x142254c80

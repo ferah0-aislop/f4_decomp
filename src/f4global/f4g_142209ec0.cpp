@@ -1,6 +1,8 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x142209ec0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method and enumerator names, layouts and template arguments of the stand-in types; unnamed virtual slots by offset)
@@ -100,22 +102,6 @@ class RefCountBaseWeakSupport : public RefCountBaseStatImpl<RefCountWeakSupportI
 {
 };
 
-// src: PDB 1.10.155 (struct, member Capacity, the constructors, the capacity rules)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-    unsigned __int64 GetMinCapacity() const { return 0; }
-    unsigned __int64 GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return 0; }
-
-    unsigned __int64 GetCapacity() const { return Capacity; }
-    void SetCapacity(unsigned __int64 room) { Capacity = room; }
-
-private:
-    unsigned __int64 Capacity;
-};
 
 // src: PDB 1.10.155 (class template)
 template <int StatTag>

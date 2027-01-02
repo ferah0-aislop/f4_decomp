@@ -9,6 +9,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BGSLoadGameBuffer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140d14030
 namespace f4m_140d14030 {
@@ -26,7 +27,6 @@ struct SetEntry {
     next = link;
   }
 };
-struct NoOpPreviousValueFunctor {};
 struct SetKernel;
 // Array insertion passes the same item address for the set key and value.
 extern bool FUN_140d16e60(SetKernel *self, SetEntry *apTable, unsigned int auiHashValue, MagicItem *const &aKey, MagicItem *const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler);

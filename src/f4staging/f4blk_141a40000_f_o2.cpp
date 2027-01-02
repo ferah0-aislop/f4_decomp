@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141a40000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a4f0e0
@@ -59,11 +61,7 @@ namespace f4m_141a4f200 {
 
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint64_t value0;
-        uint64_t value1;
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {
@@ -160,14 +158,9 @@ namespace hkbInternal
 namespace f4m_141a4f2b0 {
 namespace hkbInternal {
 
-struct HksValue {
-    uint64_t bits;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject {
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 

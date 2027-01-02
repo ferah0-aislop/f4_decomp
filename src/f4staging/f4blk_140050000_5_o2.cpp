@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "TESFile.h"
 #include "BGSSoundTagComponent.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140055000
 namespace f4m_140055000 {
@@ -258,10 +259,6 @@ struct SoundTagSetEntry
     SoundTagSetEntry* next;             // 10
 };
 
-// src: PC_PDB_2019 (BSTScatterTableKernel::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PC_PDB_2019 (the BSTScatterTableKernel of the component's tag-set map; layout from the code)
 struct SoundTagSetTable

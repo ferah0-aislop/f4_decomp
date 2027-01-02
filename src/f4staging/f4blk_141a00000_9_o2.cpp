@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <limits.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a09090
 namespace f4m_141a09090 {
@@ -353,17 +354,7 @@ namespace hkbInternal
 {
 struct lua_State;
 
-// src: PC_PDB_2019 (hkbInternal::HksObject, 16 bytes: the type tag and the value)
-struct HksObject
-{
-    unsigned int t;
-    union
-    {
-        void* ptr;
-        float number;
-        int boolean;
-    } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -555,7 +546,7 @@ namespace f4m_141a09780 {
 namespace hkbInternal {
 namespace hks { struct HksGlobal; }
 struct lua_State { void *chunk[2]; hks::HksGlobal *m_global; };
-struct HksObject { unsigned t; void *v; };
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct Method;
@@ -861,11 +852,7 @@ namespace f4m_141a09d50 {
 
 namespace hkbInternal {
 
-struct HksObject {
-    unsigned int type;
-    unsigned int aux;
-    unsigned __int64 value;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State {
     char pad0[0x10];
@@ -932,7 +919,7 @@ static __forceinline void ClearToLimit(lua_State* L)
 {
     HksObject* limit = L->m_base + 1;
     for (HksObject* p = L->m_top; p < limit; ++p)
-        p->type = 0;
+        p->t = 0;
     L->m_top = limit;
 }
 

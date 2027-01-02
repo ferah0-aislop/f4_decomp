@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141bc2040
 namespace f4m_141bc2040 {
@@ -612,9 +613,6 @@ struct PreviousValueReceiver
     NiAVObject** ppPrevious;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 class ScatterTableKernel;
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142060000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142067270
@@ -152,11 +153,7 @@ struct FillStyleType
 
 }
 
-// src: PDB 1.10.155 (member)
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int StatId>
 struct AllocatorLH;   // src: PDB 1.10.155

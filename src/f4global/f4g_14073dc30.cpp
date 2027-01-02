@@ -8,6 +8,7 @@
 #include <string.h>
 #include "ExtraDataList.h"
 #include "BSPointerHandleManager.h"
+#include "NoOpPreviousValueFunctor.h"
 
 class NavMesh;
 struct NAVMESH_PORTAL {
@@ -99,7 +100,6 @@ struct CoverEntry {
     unsigned short key, value;
     CoverEntry* next;
 };
-struct NoOpPreviousValueFunctor {};
 struct CoverTable;
 // The cover insertion passes the table, entry buffer and hash before the two word references.
 extern bool FUN_1407447f0(CoverTable*, CoverEntry*, unsigned int, const unsigned short&,

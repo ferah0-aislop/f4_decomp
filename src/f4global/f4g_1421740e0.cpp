@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1421740e0 (function name, parameter names result and s, local names outputVector, match, nameTable, nameEntrySize, nameCount, name and value)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -162,11 +163,6 @@ namespace Scaleform
         Pointee* pV;
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
 
     // src: PDB 1.10.155 (class template, Construct with a source): copies an element into raw storage
     template <class Elem>

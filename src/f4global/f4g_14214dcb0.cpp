@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_Render_RenderTargetUse.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x14214dcb0 (function name, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -107,10 +108,6 @@ namespace Scaleform
         size_t Capacity;
     };
 
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
 
     template <int StatTag>
     struct AllocatorBaseLH

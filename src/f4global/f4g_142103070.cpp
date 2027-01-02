@@ -2,6 +2,8 @@
 // Scaleform is built against the static C runtime: memmove is called directly, not through the import table, so this
 // unit declares it itself instead of including the CRT headers (f4_common.h includes <string.h>, whose dllimport
 // declaration gives the import-table call). Placement new is declared here for the same reason.
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#include "Scaleform_ArrayDefaultPolicy.h"
 extern "C" void* __cdecl memmove(void* dst, const void* src, size_t count);
 
 inline void* __cdecl operator new(size_t, void* where) { return where; }
@@ -184,17 +186,6 @@ struct AllocatorLH
     }
 };
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
-};
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
 struct ArrayConstPolicy

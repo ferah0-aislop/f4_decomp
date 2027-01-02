@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Scaleform::Render::TextureGlyph vftable (no symbol-map name)
 extern const void* const DAT_142eba348[];
@@ -64,10 +65,6 @@ namespace Scaleform
     {
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
 
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase

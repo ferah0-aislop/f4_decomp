@@ -6,6 +6,7 @@
 #include "TESFile.h"
 #include "BSEventNotifyControl.h"
 #include "BSResource_ErrorCode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14011d180
 namespace f4m_14011d180 {
@@ -224,7 +225,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 
 // src: reasoned names for the starts-enabled quest table and its insertion arguments.
 struct QuestEntry;
-struct NoOpPreviousValueFunctor {};
 
 struct StartsEnabledQuestTable : ScatterTableStorage<QuestEntry> {
     void SetAt(const unsigned int& formID, const bool& enabled)

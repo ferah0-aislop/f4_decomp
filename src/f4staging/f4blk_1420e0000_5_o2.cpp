@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420e51c0
@@ -365,9 +366,7 @@ void VM::exec_getproperty(VMFile& file, const Abc::Multiname& mn)
 namespace f4m_1420e53a0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {};

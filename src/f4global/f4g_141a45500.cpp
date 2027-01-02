@@ -1,12 +1,8 @@
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 namespace hkbInternal {
 
-struct HksObject
-{
-    uint32_t t;
-    uint64_t v;
-};
 
 struct hksInstruction
 {

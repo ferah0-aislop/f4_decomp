@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stddef.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421442b0
 namespace f4m_1421442b0 {
@@ -399,12 +400,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase

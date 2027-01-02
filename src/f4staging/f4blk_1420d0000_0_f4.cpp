@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420d0190
 namespace f4m_1420d0190 {
@@ -11,11 +12,7 @@ namespace Scaleform
     typedef size_t UPInt;
     typedef ptrdiff_t SPInt;
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, the construction of movable objects in place)
     template <class ElemT>

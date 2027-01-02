@@ -2,6 +2,7 @@
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421b1d40
@@ -73,12 +74,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorLH_POD : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity()    const      { return Capacity; }
-private:
-    UPInt Capacity;
-};
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;

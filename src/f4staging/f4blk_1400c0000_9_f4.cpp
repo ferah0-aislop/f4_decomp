@@ -6,6 +6,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1400c9ff0
 namespace f4m_1400c9ff0 {
@@ -83,7 +84,6 @@ struct Entry {
     BSTSmallArrayParticles* value;
     Entry* next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 extern bool FUN_1400d0080(Kernel* self, Entry* apTable, unsigned auiHashValue, const BGSMaterialType* const& aKey, BSTSmallArrayParticles* const& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
 extern void FUN_1400db360(Kernel* self);

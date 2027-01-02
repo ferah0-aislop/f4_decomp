@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142182050
 namespace f4m_142182050 {
@@ -441,7 +442,7 @@ bool Boolean::CoerceValue(const Value& value, Value& result) const
 namespace f4m_1421823a0 {
 namespace Scaleform {
 class MemoryHeap;
-class ArrayDefaultPolicy { size_t capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int Stat, class Policy> class ArrayLH {
     T* data;
     size_t size;

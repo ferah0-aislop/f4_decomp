@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "MovementAgent.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x142b3a100
 namespace f4m_142b3a100 {
@@ -19,9 +20,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x318];
@@ -89,9 +87,6 @@ void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x618];
@@ -170,9 +165,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x318];
@@ -240,9 +232,6 @@ void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x618];
@@ -310,9 +299,6 @@ void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x618];

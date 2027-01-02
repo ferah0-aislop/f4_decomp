@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRTTI.h"
 #include "NiAVObject.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14128f020
 namespace f4m_14128f020 {
@@ -47,9 +48,6 @@ struct SceneGraphVisitor {
     SceneGraphCollector* m_pCollector; // 0x00
 };
 
-// The insert's previous-value functor when no previous value is wanted.  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor {
-};
 
 
 extern const char DAT_142d898b0[];    // "TritiumDot"

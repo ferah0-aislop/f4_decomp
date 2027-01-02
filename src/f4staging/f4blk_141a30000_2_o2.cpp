@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a320b0
 namespace f4m_141a320b0 {
@@ -721,16 +722,12 @@ namespace f4m_141a329a0 {
 namespace hkbInternal {
 
 struct lua_State;
-struct HksObject;
+using ::hkbInternal::HksObject;
 
 void __cdecl hksi_lua_createtable(lua_State* state, int narr, int nrec);
 int __cdecl hks_obj_setmetatable(lua_State* state, const HksObject* object, const HksObject* table);
 void __cdecl hks_obj_rawset(lua_State* state, const HksObject* table, const HksObject* key, const HksObject* value);
 
-struct HksObject {
-    unsigned int m_tag;
-    unsigned char m_padding[12];
-};
 
 struct lua_State {
     unsigned char m_padding[0x48];
@@ -797,7 +794,7 @@ void Serializer::unpersistTable()
         lua_State* cur = m_state;
         uint64_t curTop = cur->m_top;
         HksObject* key = reinterpret_cast<HksObject*>(curTop - 0x10);
-        if (reinterpret_cast<uint64_t>(key) >= cur->m_stack && (key->m_tag & 0xf) == 0) {
+        if (reinterpret_cast<uint64_t>(key) >= cur->m_stack && (key->t & 0xf) == 0) {
             cur->m_top -= 0x10;
             break;
         }

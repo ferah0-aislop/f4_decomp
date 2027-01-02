@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422d7160
 namespace f4m_1422d7160 {
@@ -1444,11 +1445,7 @@ public:
 };
 
 template <class T, int SID> struct AllocatorLH {};
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 Capacity;
-    unsigned __int64 GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

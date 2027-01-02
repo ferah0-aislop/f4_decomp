@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkPlanarPrelude.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a38040
 namespace f4m_141a38040 {
@@ -228,10 +229,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-struct HksObject {
-	int type;
-	char pad[0xc];
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct CallStack {
@@ -457,12 +455,7 @@ int FUN_141a38600(Object* apArg1)
 namespace f4m_141a386b0 {
 namespace hkbInternal {
 
-struct HksObject
-{
-    uint32_t t;
-    uint32_t pad;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack
 {
@@ -655,7 +648,7 @@ namespace f4m_141a38950 {
 // hkbInternal::hks::coroutine_create (lib-coroutine.cpp), ref: Lua 5.1.5 lbaselib.c luaB_cocreate (MIT), the base of Havok Script
 namespace hkbInternal {
     struct lua_State;
-    struct HksObject { unsigned int t; unsigned int pad; unsigned __int64 v; };
+    using ::hkbInternal::HksObject;
     struct ApiStack { HksObject* top; HksObject* base; HksObject* alloc_top; HksObject* bottom; };
     struct lua_State { char pad[0x48]; ApiStack m_apistack; };
     void luaL_argcheck(hkbInternal::lua_State * s, int cond, int narg, const char * extramsg);

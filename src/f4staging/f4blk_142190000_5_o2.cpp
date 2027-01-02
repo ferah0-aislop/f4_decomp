@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142195000
 namespace f4m_142195000 {
@@ -1046,11 +1047,7 @@ namespace f4m_142195960 {
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, template arguments)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorDH

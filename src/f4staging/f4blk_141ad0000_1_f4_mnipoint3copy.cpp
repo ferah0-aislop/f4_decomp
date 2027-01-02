@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141ad17c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -106,7 +107,6 @@ template <class K, class T> struct SoundMapTable {
   }
 };
 typedef SoundMapTable<unsigned, NiPointer<NiAVObject>> MovingSoundTable;
-struct NoOpPreviousValueFunctor {};
 // SetAt takes the embedded kernel first, followed by its entry array and the key and value references.
 extern bool FUN_141ada450(MovingSoundTable::Kernel *, MovingSoundTable::Entry *, unsigned,
                           const unsigned &, const NiPointer<NiAVObject> &,

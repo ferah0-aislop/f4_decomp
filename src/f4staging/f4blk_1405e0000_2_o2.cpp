@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -123,13 +124,6 @@ bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation* apLocation) const
 
 // @f4 0x1405e2ba0
 namespace f4m_1405e2ba0 {
-// src: PC_PDB_2019 (BGSBaseAlias: its id at 0x18)
-class BGSBaseAlias
-{
-public:
-    char cData00[0x18];
-    unsigned int uiAliasID;   // 0x18
-};
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...BGSBaseAlias...>, 32 bytes: the quest's aliases by id; a slot per id
 // hash, each holding the alias's index in its high half and the next slot of the chain in its low half, 0xffff ending
@@ -219,19 +213,7 @@ protected:
 
 
 // src: PC_PDB_2019 0x1405e2c50
-class BGSBaseAlias {
-    virtual ~BGSBaseAlias();
 
-    BSFixedString AliasName;
-    TESQuest* pOwningQuest;
-
-public:
-    unsigned int uiAliasID;
-
-private:
-    unsigned int uiFlags;
-    unsigned short eFillType;
-};
 
 
 template <class First, class Second>

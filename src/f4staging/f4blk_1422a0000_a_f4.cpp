@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422aa310
 namespace f4m_1422aa310 {
@@ -727,7 +728,7 @@ namespace f4m_1422aada0 {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
-struct ArrayDefaultPolicy { UPInt Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 class MemoryHeap
 {

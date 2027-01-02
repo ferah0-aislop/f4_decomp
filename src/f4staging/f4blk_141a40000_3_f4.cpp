@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a43840
 namespace f4m_141a43840 {
@@ -17,12 +18,7 @@ union HksValue
     int boolean;
 };
 
-// src: PDB 1.10.155
-struct HksObject
-{
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -405,12 +401,7 @@ union HksValue
     int boolean;
 };
 
-// src: PC_PDB_2019 hkbInternal::HksObject
-struct HksObject
-{
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {

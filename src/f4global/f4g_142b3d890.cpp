@@ -3,6 +3,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MovementAgent.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 namespace BSCRC32 {
@@ -10,9 +11,6 @@ void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x618];

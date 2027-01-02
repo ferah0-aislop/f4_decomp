@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421f2440
 namespace f4m_1421f2440 {
@@ -498,7 +499,7 @@ struct AllocatorLH {
             p->~T();
     }
 };
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
     ~ArrayDataBase() {

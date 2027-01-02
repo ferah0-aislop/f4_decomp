@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESObjectCELL.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1404e7180
 #pragma push_macro("MemoryManager_1404e7180")
@@ -836,15 +837,6 @@ class BGSLocationRefType : public BGSKeyword
 {
 };
 
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-
-    BSFixedString aliasName;
-    TESQuest* owningQuest;
-    uint32_t aliasID;
-};
 
 struct Script
 {
@@ -1962,7 +1954,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const ScriptPa
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->output[line->outputLength]) =
-                    static_cast<unsigned short>(alias->aliasID);
+                    static_cast<unsigned short>(alias->uiAliasID);
                 line->outputLength += 2;
             }
             break;

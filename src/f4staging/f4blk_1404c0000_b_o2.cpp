@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "TESForm.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404cb040
 namespace f4m_1404cb040 {
@@ -455,11 +456,7 @@ public:
 };
 
 // src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
+
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -494,11 +491,7 @@ namespace f4m_1404cb3d0 {
 class TESObjectREFR;
 
 // src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
+
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)

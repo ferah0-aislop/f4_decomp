@@ -388,7 +388,6 @@ namespace Scaleform { namespace Render { class DrawableImage { public: void Scro
 
 namespace Scaleform
 {
-	struct ArrayDefaultPolicy {};
 	template <class T, int SID> struct AllocatorDH {};
 
 	template <class T, class Allocator, class SizePolicy>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142161030
 namespace f4m_142161030 {
@@ -154,9 +155,7 @@ namespace Scaleform {
 typedef size_t UPInt;
 typedef ptrdiff_t SPInt;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 class MemoryHeap;
 

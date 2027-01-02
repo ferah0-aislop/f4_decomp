@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142205070
 namespace f4m_142205070 {
@@ -978,10 +979,7 @@ public:
 
 extern MemoryHeap* DAT_146577eb0;
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorLH

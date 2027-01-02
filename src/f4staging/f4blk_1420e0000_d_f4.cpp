@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420ed190
 #pragma push_macro("SF_INLINE")
@@ -363,10 +364,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -961,12 +959,7 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (class template, Free: the dynamic-heap allocator frees in the global heap)
 template <int Tag>

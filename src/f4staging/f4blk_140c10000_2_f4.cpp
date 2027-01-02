@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BGSInventoryItem.h"
 #include "TBO_InstanceData.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140c120f0
 namespace f4m_140c120f0 {
@@ -214,7 +215,6 @@ struct Entry {
   PipboyObject *value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 extern bool FUN_140c177d0(Kernel *self, Entry *apTable, unsigned auiHashValue,
                           const BGSComponent *const &aKey,

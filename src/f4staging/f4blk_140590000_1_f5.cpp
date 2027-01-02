@@ -6,12 +6,12 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1405911d0
 namespace f4m_1405911d0 {
 class TESObjectREFR;
 class TESQuest;
-class BGSBaseAlias;
 class NiAVObject;
 
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
@@ -33,14 +33,6 @@ class TESQuest {
 public:
   ObjectHandle GetAliasedRef(unsigned) const throw();
   BGSBaseAlias *GetAlias(unsigned) const throw();
-};
-class BGSBaseAlias {
-public:
-  char aliasData[0x1c];
-  unsigned uiFlags;
-  bool hasFlag(unsigned bit) const {
-    return ((unsigned char)(uiFlags >> bit) & 1) != 0;
-  }
 };
 template <class T> class NiPointer {
 public:

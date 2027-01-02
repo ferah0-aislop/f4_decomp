@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420e90b0
 #pragma push_macro("SF_INLINE")
@@ -71,10 +72,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -816,10 +814,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -1995,11 +1990,7 @@ namespace Scaleform
         typedef SSE::InstructionSet IS;
     }
 
-    // src: PDB 1.10.155 (struct, member Capacity; the array of the slot records)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class Elem, int Tag, class PolicyType>
     class ArrayLH

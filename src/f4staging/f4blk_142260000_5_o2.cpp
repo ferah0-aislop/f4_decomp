@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142260000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142265020
 namespace f4m_142265020 {
@@ -978,11 +980,7 @@ void FUN_14210ec90(Scaleform::RefCountVImpl* p) throw();    // RefCountVImpl::Re
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int Stat>
 struct AllocatorLH

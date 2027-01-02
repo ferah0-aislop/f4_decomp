@@ -1,9 +1,11 @@
 // src: PC_PDB_2019 0x1422b1010
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
@@ -16,10 +18,6 @@ template <int SID>
 class NewOverrideBase {
 };
 
-struct ArrayDefaultPolicy {
-    ArrayDefaultPolicy() : Capacity(0) {}
-    unsigned __int64 Capacity;
-};
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {

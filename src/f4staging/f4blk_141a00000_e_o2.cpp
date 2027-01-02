@@ -6,6 +6,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a0e150
 namespace f4m_141a0e150 {
@@ -214,11 +216,7 @@ struct lua_State;
 using ::hkbInternal::HksObjectType;
 using ::hkbInternal::HKS_TYPE_STRUCT;
 
-struct HksObject
-{
-    unsigned int t;
-    union { void* p; unsigned char* b; } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -311,14 +309,9 @@ namespace f4m_141a0e420 {
 
 namespace hkbInternal {
 
-struct HksValue {
-    uint64_t u;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject {
-    uint32_t t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State;
 struct HksGlobal;
@@ -684,12 +677,7 @@ namespace hkbInternal
     struct lua_State;
     typedef int (*lua_CFunction)(lua_State* L);
 
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct luaL_Reg
     {
@@ -887,7 +875,7 @@ int FUN_141a0ecb0(void* apArg1)
 namespace f4m_141a0ece0 {
 // src: PC_PDB_2019 0x141a0ece0 hkbInternal::luaopen_package
 namespace hkbInternal {
-struct HksObject { unsigned int t; unsigned long long v; };
+using ::hkbInternal::HksObject;
 struct lua_State;
 typedef int (*lua_CFunction)(lua_State*);
 struct luaL_Reg { const char* name; lua_CFunction func; };

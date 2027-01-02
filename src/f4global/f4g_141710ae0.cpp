@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "IO_TASK_PRIORITY.h"
+#include "NoOpPreviousValueFunctor.h"
 
 template <class T> inline T PassValue(T value) { return value; }
 
@@ -143,9 +144,6 @@ struct SubgraphMapHashPolicy
 {
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct SubgraphMapKernel : public SubgraphMapTraits, public SubgraphMapHashPolicy
 {

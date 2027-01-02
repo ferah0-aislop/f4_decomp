@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "BGSKeyword.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140568140
 namespace f4m_140568140 {
@@ -895,9 +896,7 @@ struct AttractionRuleEntry
 };
 
 // src: PC_PDB_2019 (BSTScatterTableKernel<...>::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor
-{
-};
+
 
 // src: PC_PDB_2019 (BSTHashMap<const BGSKeyword*, BGSAttractionRule*>; layout from the code)
 struct AttractionRuleMap

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1422040a0
@@ -1651,9 +1652,7 @@ typedef __int64 SPInt;
 template <class T, int Stat>
 struct AllocatorLH {};
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayData {

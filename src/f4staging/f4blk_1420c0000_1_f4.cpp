@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420c1160
 namespace f4m_1420c1160 {
@@ -50,11 +51,7 @@ namespace Scaleform
         Pointee* pObject;
     };
 
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (members, GetSize, operator[])
     template <class Element, int Id, class Sizing>
@@ -282,7 +279,7 @@ struct FillStyleType {
 };
 }
 template<class T, int Stat> struct AllocatorLH {};
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, class Alloc, class Policy> struct ArrayDataBase {
     T* Data;
     size_t Size;

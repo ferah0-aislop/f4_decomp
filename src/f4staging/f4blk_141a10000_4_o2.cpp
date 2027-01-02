@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <stdio.h>
 #include <stdarg.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a14070
 namespace f4m_141a14070 {
@@ -951,16 +952,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-struct HksObject
-{
-    int m_type;
-    union
-    {
-        void* m_pointer;
-        double m_number;
-        __int64 m_integer;
-    } m_value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 

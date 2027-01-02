@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140620000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 // @f4 0x14062e020
@@ -570,9 +571,6 @@ struct ScatterTableBase
 	void* m_pTable; // +0x20
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern "C" void FUN_141b10830(unsigned int* aiCRC, unsigned __int64 value, int initial);
 extern "C" bool FUN_140626c40(ScatterTableBase* pTableBase, void* pTable, unsigned int aiCRC, const void** aKey, int* aValue, NoOpPreviousValueFunctor* pPreviousValue);

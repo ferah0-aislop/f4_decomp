@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "ActorValue.h"
 #include "TESFullName.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 class MagicItem {
@@ -138,7 +139,6 @@ struct Entry {
     PipboyObject *value;
     Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 // Each map passes its kernel as the receiver, followed by the entries and hash.
 struct Kernel;
 struct EffectKernel;

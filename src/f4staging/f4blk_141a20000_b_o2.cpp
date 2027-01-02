@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a2b190
 namespace f4m_141a2b190 {
@@ -372,17 +373,7 @@ unsigned int* CodeGenerator::getJumpControlInstruction(unsigned int index)
 namespace f4m_141a2b5f0 {
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 

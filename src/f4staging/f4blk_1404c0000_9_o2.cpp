@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "TESFaction.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404c9020
 namespace f4m_1404c9020 {
@@ -587,10 +588,6 @@ public:
     void* m_startingTask;               // 2d0 (set while the quest is still starting)
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -631,12 +628,6 @@ public:
     uint16_t flags;                      // src: F4SE GameForms.h
 };
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -700,12 +691,6 @@ namespace f4m_1404c9a60 {
 class TESObjectREFR;
 class TESQuest;
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -1060,10 +1045,6 @@ public:
     float m_weatherTransition;          // 360 (0: last weather, 1: current weather)
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420c2030
 namespace f4m_1420c2030 {
@@ -253,11 +254,7 @@ void FUN_1420c23f0(int64_t *argument1,uint64_t *argument2)
 namespace f4m_1420c2440 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    uint64_t Capacity;
-    uint64_t GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID> struct AllocatorLH_POD {};
 
@@ -427,12 +424,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -618,9 +610,7 @@ struct AllocatorLH
 {
 };
 
-struct ArrayDefaultPolicy
-{
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -669,12 +659,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-// src: PC_PDB_2019 (class names)
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH_POD {
@@ -778,13 +763,7 @@ namespace f4m_1420c2bf0 {
 // src: PDB 1.10.155 (member names, layouts, template arguments, base classes)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorDH_POD
@@ -938,12 +917,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-// src: PC_PDB_2019 (class names)
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH_POD {
@@ -1048,9 +1022,7 @@ namespace f4m_1420c2ec0 {
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, int SID>
 struct AllocatorLH_POD {
@@ -1133,9 +1105,7 @@ namespace f4m_1420c2f30 {
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, int SID>
 struct AllocatorLH_POD {
@@ -1223,13 +1193,7 @@ namespace f4m_1420c2fa0 {
 // src: PDB 1.10.155 (member, parameter and local names, layouts, template arguments, base classes)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class Item, int Id>
     struct AllocatorDH_POD

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a280e0
@@ -1384,10 +1385,7 @@ struct lua_State;
 struct hksInstruction {
   unsigned code;
 };
-struct HksObject {
-  unsigned t;
-  size_t v;
-};
+using ::hkbInternal::HksObject;
 namespace hks {
 class InternString;
 struct Method {

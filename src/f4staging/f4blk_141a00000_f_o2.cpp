@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a0f000
 namespace f4m_141a0f000 {
@@ -491,11 +492,7 @@ void* FUN_141a0f550(void* apArg1, Object* apArg2)
 namespace f4m_141a0f570 {
 namespace hkbInternal {
 
-struct HksObject {
-    uint32_t m_type;
-    uint32_t m_pad;
-    uint64_t m_value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -667,9 +664,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-struct HksObject {
-    char m_data[16];
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -741,12 +736,7 @@ namespace f4m_141a0f8d0 {
 // Havok Script (hks) auxiliary library: luaL_checkudata, as Lua 5.1's lauxlib.c, with the hks stack inlines.
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State
     {
@@ -872,11 +862,7 @@ namespace f4m_141a0fa40 {
 // src: PC_PDB_2019 0x141a0fa40
 namespace hkbInternal {
 
-struct HksObject {
-    uint32_t t;
-    uint32_t pad;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State {
     char unknown00[0x48];
@@ -919,12 +905,7 @@ int hksi_luaL_getmetafield(lua_State* s, int obj, const char* e)
 namespace f4m_141a0fb10 {
 namespace hkbInternal {
 
-struct HksObject
-{
-    uint32_t t;
-    uint32_t pad;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack
 {
@@ -983,10 +964,7 @@ void luaL_getmetatable(lua_State* s, const char* tname)
 namespace f4m_141a0fbb0 {
 namespace hkbInternal {
 
-struct HksObject {
-	uint32_t t;
-	uint64_t v;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack {
 	HksObject* top;
@@ -1201,16 +1179,7 @@ namespace hkbInternal
 struct lua_State;
 
 
-struct HksObject
-{
-    unsigned int typeTag;   
-    union
-    {
-        void* ptr;
-        float number;
-        bool boolean;
-    } v;              
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -1258,7 +1227,7 @@ int hkbInternal::luaL_newmetatable(lua_State* s, const char* tname)
     {
         hks::ApiStack& a = s->m_apistack;
         HksObject* slot = a.top;
-        slot->typeTag = 0;
+        slot->t = 0;
         a.top = slot + 1;
     }
     else
@@ -1272,7 +1241,7 @@ int hkbInternal::luaL_newmetatable(lua_State* s, const char* tname)
 
     
     HksObject* value = s->m_apistack.top - 1;
-    if (value < s->m_apistack.base || (value->typeTag & 0xf) != 0)
+    if (value < s->m_apistack.base || (value->t & 0xf) != 0)
         return 0;
     s->m_apistack.top = value;
 

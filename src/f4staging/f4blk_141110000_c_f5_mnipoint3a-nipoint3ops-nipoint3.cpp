@@ -3,6 +3,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define NOOPPREVIOUSVALUEFUNCTOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
@@ -15,6 +16,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14111cb60
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -264,7 +266,7 @@ struct NodeMapEntry {
 };
 
 // Q14: Pass a default callback with an empty constructor to Insert.
-struct NoOpPreviousValueFunctor { NoOpPreviousValueFunctor() {} };
+
 
 struct FlankingNodeMap {
     struct TableTraits {} traits;

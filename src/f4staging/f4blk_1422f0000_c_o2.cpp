@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1422f0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdarg.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422fc020
 namespace f4m_1422fc020 {
@@ -43,14 +45,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -296,14 +291,7 @@ namespace Scaleform
         }
     };
 
-    // src: Scaleform SDK (ArrayDefaultPolicy)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        UPInt GetCapacity() const { return Capacity; }
-
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: Scaleform SDK (ArrayDataBase, reduced)
     template <class T, class Allocator, class SizePolicy>
@@ -461,9 +449,7 @@ namespace Scaleform {
 typedef unsigned __int64 UPInt;
 typedef unsigned int UInt32;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorGH {};
@@ -706,12 +692,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -948,14 +929,7 @@ namespace Scaleform {
 
 	namespace Render { class ImageFileHandler; }
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {

@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a3c100
 namespace f4m_141a3c100 {
@@ -1042,12 +1043,7 @@ extern "C" __declspec(dllimport) void __cdecl free(void* block);
 
 namespace hkbInternal {
 
-struct HksObject
-{
-    uint32_t t;
-    uint32_t pad;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack
 {

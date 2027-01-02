@@ -9,6 +9,8 @@
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a530b0
 namespace f4m_141a530b0 {
@@ -484,16 +486,9 @@ namespace hkbInternal
 {
 struct hksInstruction;
 
-union HksValue
-{
-    void* ptr;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject
-{
-    unsigned t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -858,12 +853,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-struct HksObject
-{
-    unsigned int t;
-    unsigned int pad04;
-    void* v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct CallStack

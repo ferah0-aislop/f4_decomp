@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420a6000
 namespace f4m_1420a6000 {
@@ -1094,10 +1095,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -1795,11 +1793,7 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (struct template)
 template <class ElemT, int Tag>
@@ -2671,7 +2665,7 @@ namespace f4m_1420a6e40 {
 namespace Scaleform {
 namespace GFx { class DisplayObject; }
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T> class WeakPtr;
 template <class T, int N, class P> class ArrayLH;
 template <class T> class AutoPtr;

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include <intrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141dd2070
 namespace f4m_141dd2070 {
@@ -23,7 +24,6 @@ struct ControllerEntry {
   ControllerEntry(bhkCharProxyController *const &k, const unsigned &v, ControllerEntry *link)
       : key(k), value(v), next(link) {}
 };
-struct NoOpPreviousValueFunctor {};
 
 struct ControllerIndexTable {
   unsigned int hashPolicy;

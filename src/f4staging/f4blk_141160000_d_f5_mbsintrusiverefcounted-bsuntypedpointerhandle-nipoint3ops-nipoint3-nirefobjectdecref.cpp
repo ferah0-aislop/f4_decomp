@@ -18,6 +18,7 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPointer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14116da00
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -323,7 +324,6 @@ struct UnreachableTargetEntry {
   AITimeStamp Value;
   UnreachableTargetEntry *pNext;
 };
-struct NoOpPreviousValueFunctor {};
 // The map passes its kernel subobject, entry storage and callback by address.
 extern bool FUN_1411725c0(void *self, void *apTable, unsigned int auiHashValue, const void *aKey,
                           const AITimeStamp &aValue, void *arPreviousValueHandler);

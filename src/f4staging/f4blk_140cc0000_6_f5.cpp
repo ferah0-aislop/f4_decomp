@@ -9,6 +9,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cc60a0
 namespace f4m_140cc60a0 {
@@ -47,7 +48,6 @@ struct FloatIntEntry {
     FloatIntEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor {};
 struct AlwaysMatchFunctor {};
 
 struct FloatIntMap;

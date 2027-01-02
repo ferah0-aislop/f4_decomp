@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4-second-body 0x140003110
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
@@ -97,8 +98,6 @@ struct ScatterTableEntry {
     ScatterTableEntry* pNext;            // 0x10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 // src: PC_PDB_2019 0x141b10830 (GenerateCRC)
 namespace BSCRC32

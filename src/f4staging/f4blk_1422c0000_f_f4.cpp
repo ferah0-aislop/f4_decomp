@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422cf250
 namespace f4m_1422cf250 {
@@ -724,10 +725,8 @@ protected:
 class MemoryHeap;
 
 // src: PC_PDB_2019 0x1422ca7c0
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int Stat>
 struct AllocatorDH;

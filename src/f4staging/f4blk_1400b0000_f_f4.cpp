@@ -22,6 +22,7 @@
 #include "IKeywordFormBase.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -866,13 +867,6 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
 namespace f4m_1400bff60 {
 class TESForm;
 
-class BGSBaseAlias {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t uiAliasID;
-};
 
 struct BGSRefAliasInstanceData {
     TESForm* pQuest;

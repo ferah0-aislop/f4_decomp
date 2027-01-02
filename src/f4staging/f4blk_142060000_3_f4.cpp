@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420630e0
@@ -10,11 +11,7 @@ namespace f4m_1420630e0 {
 // src: PDB 1.10.155 (class, struct, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, the array policy)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, members Data, Size and Policy; the heap pointer after them, GetSize)
     template <class T, int Tag, class PolicyType>

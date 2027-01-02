@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "TESForm.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404da1a0
 namespace f4m_1404da1a0 {
@@ -79,10 +80,6 @@ class TESObjectREFR;
 
 bool FUN_140cc1b20(float radius);       // whether the player is listening within a radius
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404f9050
 namespace f4m_1404f9050 {
@@ -252,19 +253,6 @@ struct Script;
 struct ScriptLocals;
 struct TESClass;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const void* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const void* pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 char FUN_1404e37d0(
     const SCRIPT_PARAMETER* apParameters,

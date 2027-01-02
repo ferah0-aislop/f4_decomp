@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142090000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
@@ -7,6 +8,7 @@
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420933d0
 namespace f4m_1420933d0 {
@@ -1702,10 +1704,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -2444,13 +2443,7 @@ __forceinline Pickable<Pointee> MakePickable(Pointee* object)
     return Pickable<Pointee>(object);
 }
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (class template, the construction of an element by copy)
 template <class Item>

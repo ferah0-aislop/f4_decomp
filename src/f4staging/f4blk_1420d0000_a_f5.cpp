@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1420d0000_a_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
 #include <new.h>
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420da0c0
 #pragma push_macro("GFX_MAX_MICE_SUPPORTED")
@@ -272,17 +274,7 @@ public:
 template<class T, int SID = Stat_Default_Mem>
 struct AllocatorGH : AllocatorBaseGH<SID>, ConstructorMov<T> { };
 
-// src: Kernel/SF_Array.h:45 (ArrayDefaultPolicy)
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-    ArrayDefaultPolicy() : Capacity(0) { }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt c) { Capacity = c; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 1; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Kernel/SF_Array.h:78
 template<class T, class Allocator, class SizePolicy>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14217f340
 namespace f4m_14217f340 {
@@ -582,7 +583,7 @@ void NamespaceArray::Add(Instances::fl::Namespace& other, bool checkUnique)
 namespace f4m_14217f790 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int N> struct AllocatorLH {};
 
 class MemoryHeap
@@ -740,11 +741,7 @@ namespace f4m_14217fb20 {
 // src: PDB 1.10.155 (class, struct, enumeration, member and method names, layouts and template arguments of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, member Capacity; the array of the slot records)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct template, the local-heap array allocator; its members are not used here)
     template <class T, int Id>

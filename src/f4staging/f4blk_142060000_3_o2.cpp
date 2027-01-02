@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142060000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142063290
 namespace f4m_142063290 {
@@ -400,12 +402,7 @@ namespace Scaleform
         virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
     };
 
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <int SID>
     class FixedBitSetDH

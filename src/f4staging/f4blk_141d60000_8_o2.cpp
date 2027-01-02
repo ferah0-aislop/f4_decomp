@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141d68130
 namespace f4m_141d68130 {
@@ -615,10 +616,6 @@ namespace BSSkin
     };
 }
 
-// src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PDB 1.10.155
 struct BSTScatterTableEntry

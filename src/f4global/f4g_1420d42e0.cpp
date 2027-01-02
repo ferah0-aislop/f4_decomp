@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_DisplayTraitsType.h"
 #include "Scaleform_PickType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform
 {
 template <size_t Cap, size_t Align, class Policy>
@@ -130,12 +131,6 @@ public:
     Elem* operator->() const { return pObject; }
 private:
     Elem* pObject;
-};
-// src: PDB 1.10.155 (struct)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
 };
 // src: PDB 1.10.155 (class template)
 template <class T>

@@ -247,7 +247,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -521,7 +520,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -795,7 +793,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -1068,7 +1065,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -1476,7 +1472,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -1750,7 +1745,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {
@@ -2023,7 +2017,6 @@ class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
 class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
-class BGSBaseAlias { public: enum { kTypeID = 0xA0 }; };
 
 namespace BGSMod {
 namespace Attachment {

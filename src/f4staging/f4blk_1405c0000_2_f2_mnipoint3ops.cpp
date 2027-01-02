@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1405c2740
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -14,7 +15,6 @@ namespace f4m_1405c2740 {
 
 extern const char DAT_142cbb024[];
 struct VertexBlend;
-struct NoOpPreviousValueFunctor {};
 extern const NiPoint3 DAT_1438487d0;
 extern char DAT_1436e408c;
 extern const char* FUN_141b41fe0(const BSFixedString*);

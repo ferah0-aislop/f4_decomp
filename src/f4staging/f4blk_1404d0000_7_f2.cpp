@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d7140
 namespace f4m_1404d7140 {
@@ -73,10 +74,6 @@ public:
     virtual const char* vf1d0();        // 1d0 the full name
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -415,10 +412,6 @@ struct PlayerCharacter {
 
 extern PlayerCharacter* DAT_145aa4388;              // the player
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

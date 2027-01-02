@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Q14: forced inline: the members marked __forceinline stand for the library's own inline macro. The number on a marked line is
 // the size of VM::ExecuteCode when that one marker is taken off (13460 bytes with it; 8124 without all 86).
@@ -38,9 +39,6 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-};
 
 // src: PDB 1.10.155 (class templates of the arrays, members Data, Size, Policy, pHeap, Pages)
 template <class T, int StatId> struct AllocatorDH;

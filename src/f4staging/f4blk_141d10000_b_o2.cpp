@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "NiColorA.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141d1b0e0
 namespace f4m_141d1b0e0 {
@@ -489,7 +490,6 @@ struct ID3D11DeviceContext {
 };
 
 typedef unsigned long long VertexDescriptor;
-struct NoOpPreviousValueFunctor {};
 
 struct LayoutCache {
     struct Entry {

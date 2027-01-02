@@ -6,6 +6,7 @@
 #include "Scaleform_Render_FillMergeFlags.h"
 #include "Scaleform_Render_TessStyleFlags.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421dab10
 namespace f4m_1421dab10 {
@@ -112,20 +113,7 @@ namespace Scaleform
         T* pObject;
     };
 
-    // src: PDB 1.10.155 (struct ArrayDefaultPolicy: the capacity, the shrink rules the array code reads)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        size_t GetMinCapacity() const { return 0; }
-        size_t GetGranularity() const { return 4; }
-        bool NeverShrinking() const { return false; }
-        size_t GetCapacity() const { return Capacity; }
-        void SetCapacity(size_t capacity) { Capacity = capacity; }
-
-    private:
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template AllocatorBaseLH: local-heap allocation, the statistics tag names the allocation class)
     template <int StatTag>
@@ -762,11 +750,7 @@ namespace Scaleform
         T* pObject;
     };
 
-    // src: PDB 1.10.155 (struct ArrayDefaultPolicy: the capacity)
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct template AllocatorLH_POD)
     template <class T, int StatTag>

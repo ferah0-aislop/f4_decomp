@@ -38,6 +38,7 @@
 #include "BIPED_OBJECT.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -147,10 +148,6 @@ namespace Scaleform
 
     extern MemoryHeap* DAT_146577eb0;
 
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
 
     template <class T>
     class ConstructorCPP

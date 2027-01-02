@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14171a450
 namespace f4m_14171a450 {
@@ -54,7 +55,6 @@ struct GraphArray {
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_141718330(void *, void *, unsigned, hkbBehaviorGraph *const &,
                           hkbBehaviorGraph *const &,
                           NoOpPreviousValueFunctor &);

@@ -1,4 +1,6 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Scaleform::GFx::AS3::IMEManager::DispatchEvent
 // src: PC_PDB_2019 0x14241a940
@@ -53,13 +55,6 @@ protected:
     UPInt       Size;
 };
 
-// src: Scaleform GFx 4.3.28 Src\Kernel\SF_Array.h:33 (ArrayDefaultPolicy)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-
-    UPInt Capacity;
-};
 
 // src: Scaleform GFx 4.3.28 Src\Kernel\SF_MemoryHeap.h:301 (MemoryHeap virtual order up to Free)
 class MemoryHeap

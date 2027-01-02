@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "NiUpdateData.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141cc0060
 namespace f4m_141cc0060 {
@@ -1101,9 +1102,6 @@ namespace BSCRC32
 void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern unsigned char DAT_14384e390[];
 extern unsigned __int64 DAT_14384e3b0;

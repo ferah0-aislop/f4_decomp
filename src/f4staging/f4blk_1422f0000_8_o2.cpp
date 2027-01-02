@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1422f8e10
@@ -17,7 +18,7 @@ struct KeyMapEntry {
 }
 }
 template<class T, int N> struct AllocatorGH {};
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class A, class P>
 struct ArrayData {

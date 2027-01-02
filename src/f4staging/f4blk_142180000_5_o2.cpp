@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142185080
@@ -22,11 +23,7 @@ namespace f4m_1421850a0 {
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, virtual slots, enum values, template arguments)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorLH
@@ -730,11 +727,7 @@ int FUN_142185a70()
 namespace f4m_142185a90 {
 namespace Scaleform {
 
-// src: PC_PDB_2019 array type; capacity follows the size.
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PC_PDB_2019 type of the XML element arrays.
 template <class T, int Stat, class Policy>

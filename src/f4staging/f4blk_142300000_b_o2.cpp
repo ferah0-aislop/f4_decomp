@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14230b020
 namespace f4m_14230b020 {
@@ -1754,10 +1755,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     class RefCountImplCore
     {

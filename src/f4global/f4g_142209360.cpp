@@ -1,6 +1,8 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x142209360 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps and virtual slots are named by offset)
@@ -146,22 +148,6 @@ public:
     ObjT* pObject;
 };
 
-// src: PDB 1.10.155 (struct, the array policy: the capacity member)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-    size_t GetMinCapacity() const { return 0; }
-    size_t GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return 0; }
-
-    size_t GetCapacity() const { return Capacity; }
-    void SetCapacity(size_t capacity) { Capacity = capacity; }
-
-private:
-    size_t Capacity;
-};
 
 // src: PDB 1.10.155 (class template, the local-heap allocator base: Free goes to the global heap)
 template <int Tag>

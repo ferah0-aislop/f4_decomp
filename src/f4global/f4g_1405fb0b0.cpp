@@ -7,6 +7,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -199,10 +200,6 @@ class TESObjectREFR;
 class BGSKeyword;
 class TESQuestTarget;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;   // 0x00
-};
 
 
 class TeleportPath
@@ -324,9 +321,9 @@ struct lambda_RemoveTargets
             NiPointer<TESObjectREFR> spRef;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apData->hRef, spRef);
             if (apCheckParams) {
-                apCheckParams->pActionRef = spRef;
+                apCheckParams->m_actionRef = spRef;
                 abRemove = pThis->objConditions.pHead && !pThis->objConditions.IsTrue(*apCheckParams);
-                apCheckParams->pActionRef = 0;
+                apCheckParams->m_actionRef = 0;
             }
         }
         if (abRemove)

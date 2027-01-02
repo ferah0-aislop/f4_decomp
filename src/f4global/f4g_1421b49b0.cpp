@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
 template<class T, int N> struct AllocatorLH_POD {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
 
 template<class T, class A, class P>
 struct ArrayDataBase

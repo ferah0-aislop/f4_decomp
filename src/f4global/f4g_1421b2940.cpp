@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1421b2940
 
@@ -6,9 +7,6 @@ extern "C" void* FUN_1421a8a00(void*);
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-};
 
 template <class T, int SID>
 struct AllocatorLH_POD {

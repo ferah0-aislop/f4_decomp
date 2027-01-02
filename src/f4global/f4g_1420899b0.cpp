@@ -1,6 +1,8 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_GFx_FocusMovedType.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1420899b0 (function name, the locals ccinfo and pos)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -160,15 +162,6 @@ namespace Scaleform
     {
     };
 
-    // src: PDB 1.10.155 (struct, the array policy: the capacity member)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        size_t GetCapacity() const { return Capacity; }
-
-    private:
-        size_t Capacity;
-    };
 
     // src: PDB 1.10.155 (struct template, members Data, Size and Policy, ResizeNoConstruct)
     template <class Elem, class Alloc, class Pol>

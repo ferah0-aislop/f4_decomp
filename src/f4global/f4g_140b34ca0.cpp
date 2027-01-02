@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 extern SettingT<INISettingCollection> DAT_14377dcd0;   // iMaxExplosiveIndicators:Interface
 
@@ -104,7 +105,6 @@ struct ConstructorCPP
     }
 };
 
-struct ArrayDefaultPolicy { unsigned __int64 uiCapacity; };
 
 template<class T>
 class ArrayLH

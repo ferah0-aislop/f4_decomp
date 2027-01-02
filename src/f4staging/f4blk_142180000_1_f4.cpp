@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421811b0
 namespace f4m_1421811b0 {
@@ -13,9 +14,7 @@ typedef unsigned __int64 UPInt;
 template <class T, int Stat>
 struct AllocatorLH {};
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
@@ -251,7 +250,7 @@ void FunctionBase::Call(const Value& _this, Value& result, unsigned int argc, co
 namespace f4m_1421815c0 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
-struct ArrayDefaultPolicy { UPInt Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID> struct AllocatorLH {};
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {

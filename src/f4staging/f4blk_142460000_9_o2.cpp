@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142460000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <type_traits>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142469040
 namespace f4m_142469040 {
@@ -128,11 +130,7 @@ struct ListNode
     T* pNext;
 };
 
-struct ArrayDefaultPolicy
-{
-    uint64_t Capacity;
-    ArrayDefaultPolicy() : Capacity(0) {}
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class SizePolicy>
 struct ArrayDataBase
@@ -936,10 +934,7 @@ template <class T, int SID>
 struct AllocatorDH_POD {
     static void Construct(void* p, const T& source) { *static_cast<T*>(p) = source; }
 };
-struct ArrayDefaultPolicy {
-    size_t GetCapacity() const { return Capacity; }
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
     void Reserve(const void* pheapAddr, size_t newCapacity);

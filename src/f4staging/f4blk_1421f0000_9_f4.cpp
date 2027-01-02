@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "Scaleform_GFx_StatMovieData.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421f9400
 namespace f4m_1421f9400 {
@@ -1155,10 +1156,8 @@ namespace Scaleform
     };
 
     // src: PDB 1.10.155 (class template ArrayLH over the array base: data pointer, size and policy)
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class Elem, class Alloc, class Policy>
     struct ArrayDataBase

@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142090000_e_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
 #include <math.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14209ef90
 namespace f4m_14209ef90 {
@@ -140,13 +142,7 @@ Elem* pObject;
 bool Owner;
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-ArrayDefaultPolicy() : Capacity(0) {}
-
-size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (class template, the construction, the destruction and the moves of an element)
 template <class T>

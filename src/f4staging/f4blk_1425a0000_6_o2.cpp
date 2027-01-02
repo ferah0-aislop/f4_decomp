@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1425a6000
 namespace f4m_1425a6000 {
@@ -1584,7 +1585,6 @@ struct Table
     void* pTable;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 void FUN_141b107a0(void*, int, int);
 bool FUN_1425a56e0(void*, void*, int, void*, void*, void*);

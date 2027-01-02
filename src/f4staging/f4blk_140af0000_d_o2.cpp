@@ -6,6 +6,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSExtraData.h"
 #include "NiPointer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140afd0e0
 namespace f4m_140afd0e0 {
@@ -156,7 +157,6 @@ struct CountEntry {
   int value;
   CountEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct CountKernel;
 extern bool FUN_140b01be0(CountKernel *self, CountEntry *apTable,
                           unsigned auiHashValue, unsigned const &aKey,

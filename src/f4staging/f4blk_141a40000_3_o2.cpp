@@ -5,6 +5,7 @@
 #include <string.h>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a43180
 namespace f4m_141a43180 {
@@ -543,11 +544,7 @@ namespace hkbInternal
     using ::hkbInternal::HksObjectType;
     using ::hkbInternal::TNIL;
 
-    struct HksObject
-    {
-        unsigned int t;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     void hks_obj_rawget(lua_State* s, const HksObject* t, const HksObject* key, HksObject* result);
     void hksi_lua_pushlstring(lua_State* s, const char* str, size_t len);

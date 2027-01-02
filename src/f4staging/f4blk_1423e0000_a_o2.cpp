@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423ea7d0
 namespace f4m_1423ea7d0 {
@@ -12,11 +13,7 @@ namespace f4m_1423ea7d0 {
 // src: PDB 1.10.155 (member and parameter names, layouts, template arguments, helpers)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorLH
@@ -289,10 +286,7 @@ namespace Scaleform
     typedef ptrdiff_t SPInt;
     typedef size_t UPInt;
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID, class SizePolicy>
     class ArrayLH

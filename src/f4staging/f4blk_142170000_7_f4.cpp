@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142170000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142177380
 namespace f4m_142177380 {
@@ -200,25 +202,7 @@ namespace Scaleform
         Pointee* pV;
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity, both constructors, GetMinCapacity, GetGranularity, NeverShrinking,
-    // GetCapacity, SetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        // a copy starts without storage
-        ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-        unsigned __int64 GetMinCapacity() const { return 0; }
-        // the capacity grows in steps of four
-        unsigned __int64 GetGranularity() const { return 4; }
-        bool NeverShrinking() const { return false; }
-
-        unsigned __int64 GetCapacity() const { return Capacity; }
-        void SetCapacity(unsigned __int64 count) { Capacity = count; }
-
-    private:
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, Construct with a source, Destruct, DestructArray, IsMovable): copies an
     // element into raw storage; destroys one element, or a run of elements from the last; the elements may be moved

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x14230fc20
@@ -296,7 +297,7 @@ namespace f4m_14230fea0 {
 extern "C" const unsigned char DAT_142ee9bc0[16];
 
 namespace Scaleform {
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID, class SizePolicy>
 class ArrayDH {
 public:

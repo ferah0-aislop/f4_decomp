@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <atomic>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422cb030
 namespace f4m_1422cb030 {
@@ -660,9 +661,7 @@ typedef size_t UPInt;
 template <class T, int SID>
 struct AllocatorDH {};
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // The storage of an array allocated from a given heap.
 template <class T, class Allocator, class SizePolicy>
@@ -837,10 +836,7 @@ template <class T, int SID>
 struct AllocatorDH {
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
 };
-struct ArrayDefaultPolicy {
-    size_t GetCapacity() const { return Capacity; }
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
     void Reserve(const void* pheapAddr, size_t newCapacity);
@@ -900,12 +896,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -978,12 +969,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -1056,12 +1042,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -1113,11 +1094,7 @@ namespace Scaleform
 namespace f4m_1422cb950 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    uint64_t Capacity;
-    uint64_t GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID> struct AllocatorDH {};
 
@@ -1197,12 +1174,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase
@@ -1362,12 +1334,7 @@ struct AllocatorDH
     }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -1672,12 +1639,7 @@ struct AllocatorDH
     }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

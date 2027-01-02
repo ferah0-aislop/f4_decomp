@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421065e0
 namespace f4m_1421065e0 {
@@ -495,11 +496,7 @@ struct ConstructorMov {
 template <class T, int SID>
 struct AllocatorDH : ConstructorMov<T> {};
 
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {

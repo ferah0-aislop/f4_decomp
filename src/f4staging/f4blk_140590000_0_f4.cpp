@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x140590080
 namespace f4m_140590080 {
@@ -16,7 +17,6 @@ class Actor;
 class TESObjectREFR;
 class BGSScene;
 class TESQuest;
-class BGSBaseAlias;
 class PlayerCamera;
 class ExtraDataList;
 class AIProcess;
@@ -113,9 +113,6 @@ struct AliasReference : NiPointer<TESObjectREFR> {
     }
 };
 class TESQuest { public: RefHandle GetAliasedRef(unsigned) const; };
-class BGSBaseAlias { public: char aliasData[0x1c]; unsigned uiFlags;
-    bool hasFlag(unsigned bit) const { return ((unsigned char)(uiFlags >> bit) & 1) != 0; }
-};
 class PlayerCamera;
 struct DialogueCameraState { char state[0x4c]; bool active; };
 extern DialogueCameraState* DAT_1458ceb30;

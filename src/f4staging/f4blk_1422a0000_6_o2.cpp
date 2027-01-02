@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422a6050
 namespace f4m_1422a6050 {
@@ -623,11 +624,7 @@ public:
 
 extern MemoryHeap* DAT_146577eb0;
 
-// src: PC_PDB_2019 container type and inferred array layout
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int Stat, class Policy>
 struct ArrayLH_POD
@@ -908,11 +905,7 @@ namespace Scaleform
         }
     }
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct template)
     template <class T, int Tag>
@@ -1224,11 +1217,7 @@ namespace Scaleform
         }
     }
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct template)
     template <class T, int Tag>

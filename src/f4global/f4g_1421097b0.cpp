@@ -1,5 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp, MovieImpl::SetLevelMovie
 // src: PC_PDB_2019 0x1421097b0
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 typedef unsigned __int64 UPInt;
 typedef unsigned long UInt32;
@@ -32,10 +34,6 @@ public:
     operator C*() const { return pObject; }
 };
 
-struct ArrayDefaultPolicy {
-    ArrayDefaultPolicy() : Capacity(0) { }
-    UPInt Capacity;
-};
 
 template<class T, int SID>
 struct AllocatorLH {

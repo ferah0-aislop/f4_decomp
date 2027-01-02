@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142280000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142280020
@@ -253,12 +254,7 @@ public:
     inline C* GetPtr() const { return pObject; }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, int SID>
 struct AllocatorLH

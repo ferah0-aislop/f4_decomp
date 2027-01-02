@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142337c90
 namespace f4m_142337c90 {
@@ -38,7 +39,7 @@ class AllocAddr {
     struct AllocAddrNode* AddrTreeRoot;
 };
 template<class T, int Stat> struct AllocatorLH;
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, class Allocator, class Policy>
 class ArrayDataBase {
 public:
@@ -182,7 +183,7 @@ class AllocAddr {
     struct AllocAddrNode* AddrTreeRoot;
 };
 template<class T, int Stat> struct AllocatorLH;
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, class Allocator, class Policy>
 class ArrayDataBase {
 public:

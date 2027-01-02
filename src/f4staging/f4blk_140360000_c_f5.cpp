@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14036cc50
 namespace f4m_14036cc50 {
@@ -209,7 +210,6 @@ struct CloneTable {
     void *allocator;
     CloneEntry *entries;
 };
-struct NoOpPreviousValueFunctor {};
 // GetNewEntry takes the kernel and its current entry array.
 extern CloneEntry *FUN_14036ad30(CloneTable *, CloneEntry *);
 static inline unsigned Hash(BSGeometry *geom) {

@@ -13,6 +13,7 @@
 #include "NiTArray.h"
 #include "NiNode.h"
 #include "BSVisit_BSVisitControl.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140686020
 namespace f4m_140686020 {
@@ -71,8 +72,6 @@ struct ScatterEntry {
 	ScatterEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct ScatterKernel {
 	unsigned int unk00;

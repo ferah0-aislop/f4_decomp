@@ -2,10 +2,12 @@
 //      this one function needs)
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on ReadU32 (GFx/GFx_Stream.h:95).
 // src: PC_PDB_2019 0x14212edd0
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include <windows.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 }
@@ -207,17 +209,6 @@ public:
 template<class T, int SID = Stat_Default_Mem> struct AllocatorGH     : AllocatorBaseGH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-    UPInt GetCapacity()    const      { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;

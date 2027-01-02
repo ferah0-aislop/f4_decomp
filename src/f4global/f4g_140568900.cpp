@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESFile.h"
 #include "BGSMod_Template_Items.h"
+#include "NoOpPreviousValueFunctor.h"
 enum RecordChunk {
     kDATA = 0x41544144,
     kVMAD = 0x44414d56,
@@ -68,8 +69,6 @@ struct RuleMap {
 extern RuleMap DAT_143713b70;
 typedef BSTArray<BGSKeyword *, BSTArrayHeapAllocator> KeywordArray;
 extern KeywordArray DAT_1459da3c0[];
-// The last reference is passed to SetAt but never read on replacement.
-struct NoOpPreviousValueFunctor {};
 extern void FUN_141b10830(unsigned &, unsigned __int64, unsigned);
 extern void FUN_14056a270(RuleMap *);
 extern void FUN_140154520(TESForm *, TESFile *);

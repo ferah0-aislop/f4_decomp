@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NoOpPreviousValueFunctor.h"
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -105,7 +106,6 @@ public:
     StatsEventList* pPtr;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 struct StatsEventTable {
     unsigned tableFlags;

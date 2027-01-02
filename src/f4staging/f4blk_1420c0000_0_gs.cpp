@@ -2,12 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420c0270
 namespace f4m_1420c0270 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int N, class P>
 class ArrayPOD;

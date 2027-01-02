@@ -6,6 +6,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSInventoryItem.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140afd800
 namespace f4m_140afd800 {
@@ -170,7 +171,6 @@ struct StackEntry {
   unsigned value;
   StackEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_1400345a0(void *self, void *apTable, unsigned auiHashValue,
                           unsigned const &aKey, unsigned const &aValue,
                           NoOpPreviousValueFunctor &arPreviousValueHandler);

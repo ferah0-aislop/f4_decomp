@@ -8,15 +8,12 @@
 #include <stdlib.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d8040
 namespace f4m_1404d8040 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the player character (only the dialogue input is used here)
 struct PlayerCharacter {
@@ -480,10 +477,6 @@ bool Script::GetMovementIdleMatchesConditionFunction(ConditionCheckParams& arPar
 namespace f4m_1404d8500 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -511,10 +504,6 @@ bool Cmd_GetActionData_Eval(ConditionCheckParams& params, uint32_t index, void* 
 namespace f4m_1404d8540 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -542,10 +531,6 @@ bool Cmd_GetActionDataInt_Eval(ConditionCheckParams& params, uint32_t index, voi
 namespace f4m_1404d8580 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -574,10 +559,6 @@ bool Cmd_GetActionDataShort_Eval(ConditionCheckParams& params, uint32_t index, v
 namespace f4m_1404d85d0 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the action being evaluated (its 4-byte data word read as float, int, 2 shorts or 4 bytes)
 struct ActionInput {
@@ -1108,12 +1089,6 @@ inline Actor* AsActor(TESObjectREFR* apRef)
     return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
 }
 
-// Only the first member is used here.
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-};
 
 class ConsoleLog
 {
@@ -1133,7 +1108,7 @@ public:
 // src: PC_PDB_2019 0x1404d8db0
 bool Script::GetWeaponEquipIndexConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Actor* pActor = arData.pActionRef ? AsActor(arData.pActionRef) : 0;
+    Actor* pActor = arData.m_actionRef ? AsActor(arData.m_actionRef) : 0;
     afReturnValue = pActor ? static_cast<float>(pActor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)).uiIndex) : -1.0f;
     if (DAT_146a8c830)
         DAT_1458e0ae0->PrintLine("GetWeaponEquipIndex: %0.f", afReturnValue);

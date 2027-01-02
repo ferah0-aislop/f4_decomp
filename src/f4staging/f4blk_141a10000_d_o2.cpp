@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a1d050
 namespace f4m_141a1d050 {
@@ -161,16 +162,7 @@ namespace f4m_141a1d250 {
 // Real name: hkbInternal::hks::HashTable::searchTableForNext
 
 namespace hkbInternal {
-    struct HksObject {
-        union {
-            struct {
-                int m_type;
-                int m_subtype;
-                float m_number;
-            };
-            uint64_t m_raw[2];
-        };
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks {
         struct ChunkHeader { char pad0[16]; };
@@ -282,7 +274,7 @@ namespace f4m_141a1d3c0 {
 // src: PC_PDB_2019 0x141a1d3c0
 namespace hkbInternal {
 struct lua_State;
-struct HksObject { unsigned int t; unsigned long long v; };
+using ::hkbInternal::HksObject;
 namespace hks {
 class ChunkHeader { public: char pad[0x10]; };
 class GenericChunkHeader { public: char pad[0x10]; };

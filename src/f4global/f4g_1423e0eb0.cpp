@@ -1,7 +1,9 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_HTMLParser.cpp, StyledText::ParseHtmlImpl<wchar_t>
 // src: Scaleform GFx 4.3.28, Src/Render/Text/Text_SGMLParser.h, Text_Core.h, Text_StyledText.h, Kernel/SF_Array.h (inline helpers)
 // src: PC_PDB_2019 0x1423e0eb0
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 typedef unsigned __int64 UPInt;
 typedef __int64 SPInt;
@@ -273,17 +275,6 @@ UPInt LowerBoundSliced(const Array& arr, UPInt start, UPInt end, const Value& va
 }
 }
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    bool NeverShrinking() const { return 0; }
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 
 template <class T>
 class ConstructorMov

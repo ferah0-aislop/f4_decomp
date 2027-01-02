@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "MEM_CONTEXT.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -70,12 +71,6 @@ public:
     }
 };
 
-class BGSBaseAlias
-{
-public:
-    char pad00[0x1c];
-    unsigned int uiFlags;    // 0x1C
-};
 
 class TESGlobal;
 

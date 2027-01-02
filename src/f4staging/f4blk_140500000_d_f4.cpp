@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x14050d5d0
 namespace f4m_14050d5d0 {
@@ -321,7 +322,6 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
 namespace f4m_14050dfb0 {
 struct SCRIPT_PARAMETER;
 class ScriptLocals;
-struct ConditionCheckParams;
 
 class TESObjectREFR
 {
@@ -391,10 +391,6 @@ public:
     unsigned int formID;
 };
 
-struct ConditionCheckParams
-{
-    void* data[13];
-};
 
 
 class ConsoleLog

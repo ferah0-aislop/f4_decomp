@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14003e040
 namespace f4m_14003e040 {
@@ -216,7 +217,6 @@ public:
 class KeywordScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {};
 
 struct ScatterEntry;
-struct NoOpPreviousValueFunctor {};
 
 struct ScatterKernel {
     uint8_t pad[0x20];

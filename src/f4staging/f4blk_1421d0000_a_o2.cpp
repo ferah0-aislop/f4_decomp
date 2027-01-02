@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <atomic>
 #include <stddef.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421da280
 namespace f4m_1421da280 {
@@ -312,9 +313,7 @@ unsigned char ByteTable::FUN_1421da5b0(size_t index)
 namespace f4m_1421da5c0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 capacity;  // +0
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class P>
 struct ArrayDataBase {
@@ -350,10 +349,10 @@ void Scaleform::Render::PathDataEncoder<
     std::atomic_signal_fence(std::memory_order_seq_cst);
 
     if (newSize < data->Data.size) {
-        if (newSize < (data->Data.policy.capacity >> 1))
+        if (newSize < (data->Data.policy.Capacity >> 1))
             FUN_1421d9890(&data->Data, data, newSize);
     } else {
-        if (newSize > data->Data.policy.capacity)
+        if (newSize > data->Data.policy.Capacity)
             FUN_1421d9890(&data->Data, data, newSize + (newSize >> 2));
     }
 
@@ -369,13 +368,7 @@ namespace f4m_1421da630 {
 // src: PDB 1.10.155 (member and parameter names, layouts, base classes, template arguments, helpers)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member, GetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <int Id>
     class AllocatorBaseLH
@@ -490,9 +483,7 @@ namespace Scaleform
 // @f4 0x1421da790
 namespace f4m_1421da790 {
 namespace Scaleform {
-struct ArrayDefaultPolicy {
-  size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <int Stat> struct AllocatorBaseLH {};
 template <class T> struct ConstructorPOD {
   static void Construct(void *dst, const T &val) {

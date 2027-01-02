@@ -2,11 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420fbca0
 namespace f4m_1420fbca0 {
 namespace Scaleform {
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int Stat> struct AllocatorGH {};
 
 template<class T, class Allocator, class Policy>

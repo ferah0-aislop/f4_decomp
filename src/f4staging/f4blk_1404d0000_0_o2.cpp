@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <math.h>
 #include "Actor.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d0090
 namespace f4m_1404d0090 {
@@ -231,19 +232,7 @@ namespace BGSMod { namespace Template {
 }}
 
 // src: PC_PDB_2019 0x1404d0260
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const BGSStoryEvent* pScopeEvent;
-    Actor* pScopeActor;
-    const BGSPackageDataList* pRunningPackageData;
-    BGSMod::Template::Item* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
+
 
 extern const NiPoint3 DAT_145c08da0;
 
@@ -314,7 +303,7 @@ bool Script::GetIsMovingConditionFunction(ConditionCheckParams& arData, void*, v
     afReturnValue = 0.0f;
 
     // Q14: Keep the action reference load after initializing the condition result.
-    const uintptr_t actionRefAddress = reinterpret_cast<uintptr_t>(arData.pActionRef);
+    const uintptr_t actionRefAddress = reinterpret_cast<uintptr_t>(arData.m_actionRef);
     TESObjectREFR* actionRef = reinterpret_cast<TESObjectREFR*>(actionRefAddress);
     if (actionRef)
         actor = actionRef->cFormType == actorFormType ? static_cast<Actor*>(actionRef) : actor;
@@ -1055,10 +1044,6 @@ bool Cmd_GetPlayerTeammate_Eval(ConditionCheckParams& params, void* param1, void
 namespace f4m_1404d0890 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -1259,11 +1244,6 @@ bool Script::GetVATSRightAreaFreeConditionFunction(ConditionCheckParams& arData,
 
 // @f4 0x1404d0e30
 namespace f4m_1404d0e30 {
-// src: PDB 1.10.155
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-};
 
 extern "C" const char DAT_142c94fa8[];  // "VATSLeftAreaFree >> %.2f"
 extern "C" void* DAT_1458e0ae0;         // ConsoleLog instance  // src: PDB 1.10.155
@@ -1281,9 +1261,9 @@ char FUN_1404d0e30(ConditionCheckParams* arData, TESObjectREFR* apParam1, void* 
     Actor* v4 = nullptr;
     *afReturnValue = 0.0f;
 
-    if (arData->pActionRef != nullptr)
+    if (arData->m_actionRef != nullptr)
     {
-        Actor* pActionRef = reinterpret_cast<Actor*>(arData->pActionRef);
+        Actor* pActionRef = reinterpret_cast<Actor*>(arData->m_actionRef);
         v4 = (pActionRef->cFormType == 65) ? pActionRef : nullptr;
         if (v4 != nullptr)
             *afReturnValue = FUN_140da7720(pActionRef, apParam1, 4.712389f);

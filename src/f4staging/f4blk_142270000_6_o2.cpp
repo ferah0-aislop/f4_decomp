@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142270000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142276090
@@ -616,7 +617,7 @@ public:
 };
 }}
 template <class T> struct RangeData { intptr_t Index; size_t Length; T Data; };
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID>
 struct AllocatorLH {
     static void Free(void* p) { DAT_146577eb0->Free(p); }

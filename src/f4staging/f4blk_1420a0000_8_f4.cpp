@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420a8060
 namespace f4m_1420a8060 {
@@ -1379,11 +1380,7 @@ namespace Scaleform
         static void operator delete(void* ptr) { Memory::Free(ptr); }
     };
 
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorLH

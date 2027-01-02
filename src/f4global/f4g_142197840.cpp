@@ -1,5 +1,7 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Scaleform::GFx::AS3::Instances::fl::XMLList vftable (unnamed in the symbol map)
 extern const void* const DAT_142ec25a0[];
@@ -69,12 +71,6 @@ namespace Scaleform
     {
     };
 
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        UPInt Capacity;
-    };
 
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <windows.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14077b0e0
 namespace f4m_14077b0e0 {
@@ -155,10 +156,6 @@ namespace f4m_14077b310 {
 struct BSTScatterTableEntry;
 struct IBSTCreatorBase;
 
-// Tag type telling the insert step that the replaced value is discarded.
-struct NoOpPreviousValueFunctor
-{
-};
 
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingLockData> const*,
 //   BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>,

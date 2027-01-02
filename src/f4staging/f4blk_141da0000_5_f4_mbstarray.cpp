@@ -6,6 +6,7 @@
 #include "NiExtraData.h"
 #include "Setting.h"
 #include "BSTArray.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141da5d80
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -64,7 +65,6 @@ public:
     }
 };
 
-struct NoOpPreviousValueFunctor {};
 
 // BSTSet<hkRefPtr<hkaSkeleton>, BSTScatterTableDefaultHashPolicy>
 struct SkeletonSetType {

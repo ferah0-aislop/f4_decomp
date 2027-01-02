@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stdio.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a3b040
 namespace f4m_141a3b040 {
@@ -230,11 +232,7 @@ union HksValue
     float n;
 };
 
-struct HksObject
-{
-    unsigned t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -426,11 +424,7 @@ namespace hkbInternal {
 
 struct HksFile;
 
-struct HksObject {
-    uint32_t t;
-    uint32_t extra;
-    uint64_t v;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack {
     HksObject* top;
@@ -848,10 +842,7 @@ namespace hkbInternal
 struct lua_State;
 struct HksFile;
 
-union HksValue
-{
-    void* ptr;
-};
+using ::hkbInternal::HksValue;
 
 struct HksObject
 {

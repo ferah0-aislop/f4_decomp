@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbNodeType.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1417141d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -212,7 +213,6 @@ struct BindingEntry {
     BindingEntry *next;
 };
 struct BindingKernel;
-struct NoOpPreviousValueFunctor {};
 // The insert takes the kernel and table separately and reads a single binding pointer by reference.
 extern bool FUN_141712710(BindingKernel *self, BindingEntry *apTable, unsigned auiHashValue,
                           const BSFixedString& aKey, const BindingPtr& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);

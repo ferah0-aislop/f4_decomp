@@ -1,13 +1,14 @@
 // src/f4staging/f4blk_1422b0000_2_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1422b23a0
 namespace f4m_1422b23a0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class SizePolicy>
 struct ArrayDH {
@@ -150,7 +151,7 @@ bool QuickSortSlicedSafe_1422b23a0(
 namespace f4m_1422b2660 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class SizePolicy>
 struct ArrayDH {
@@ -293,7 +294,7 @@ bool QuickSortSlicedSafe_1422b2660(
 namespace f4m_1422b2920 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class SizePolicy>
 struct ArrayDH {
@@ -436,7 +437,7 @@ bool QuickSortSlicedSafe_1422b2920(
 namespace f4m_1422b2be0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx { struct ASStringNode; }
 template <class T> class Ptr { public: T* pObject; };
@@ -582,7 +583,7 @@ bool QuickSortSlicedSafe_1422b2be0(
 namespace f4m_1422b2ea0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class SizePolicy>
 struct ArrayDH {

@@ -2,6 +2,7 @@
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/AS3_Obj_Array.cpp (Array::AS3some, Impl::SparseArray::At)
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/AS3_Value.h, AS3_Object.h, AS3_Traits.h, AS3_VM.h, Kernel/SF_Hash.h, Kernel/SF_ArrayBase.h
 // src: PC_PDB_2019 0x14217aca0 (params result, callback, thisObject; locals _this, r, argv)
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 typedef unsigned __int64 size_t;
 typedef __int64 ptrdiff_t;
@@ -22,10 +23,7 @@ template<class T, int SID> struct AllocatorDH;
 template<class T> struct AllocatorGH;
 
 // src: Scaleform GFx 4.3.28 Src/Kernel/SF_ArrayBase.h, SF_Array.h
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
+
 
 template<class T> struct ArrayDataDH
 {

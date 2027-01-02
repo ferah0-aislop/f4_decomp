@@ -10,6 +10,8 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a1e050
 namespace f4m_141a1e050 {
@@ -178,11 +180,7 @@ union HksValue {
     void* ptr;
     float number;
 };
-struct HksObject
-{
-    unsigned t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 namespace hks
 {
 using ::hkbInternal::hks::AllocTypes;
@@ -367,10 +365,10 @@ namespace hkbInternal {
 	struct HksCompilerSettings;
 }
 namespace hkbInternal {
-	struct HksObject;
+	using ::hkbInternal::HksObject;
 }
 namespace hkbInternal {
-	union HksValue;
+	using ::hkbInternal::HksValue;
 }
 namespace hkbInternal { namespace LuaPlus {
 	class LuaObject;
@@ -478,30 +476,8 @@ namespace hkbInternal {
 	using ::hkbInternal::HksError;
 }
 namespace hkbInternal {
-	union HksValue
-	{
-		union
-		{
-			hkbInternal::hks::cclosure* cClosure;
-			hkbInternal::hks::HksClosure* closure;
-			hkbInternal::hks::UserData* userData;
-			hkbInternal::hks::HashTable* table;
-			hkbInternal::hks::StructInst* tstruct;
-			hkbInternal::hks::InternString* str;
-			hkbInternal::lua_State* thread;
-			void* ptr;
-			float number;
-			unsigned int native;
-			int boolean;
-		};
-	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
 }
 namespace hkbInternal { namespace hks {
 	struct ApiStack

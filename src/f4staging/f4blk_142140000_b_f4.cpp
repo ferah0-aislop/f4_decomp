@@ -5,6 +5,7 @@
 #include <d3d11.h>
 #include <string.h>
 #include "Scaleform_Render_EventType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14214b320
 namespace f4m_14214b320 {
@@ -146,10 +147,8 @@ namespace Scaleform
     };
 
     // src: PDB 1.10.155 (struct templates ArrayData, ArrayDataBase, ArrayDefaultPolicy and class template ArrayBase: only the element access the meshes need)
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
+
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int StatTag>
     struct AllocatorLH

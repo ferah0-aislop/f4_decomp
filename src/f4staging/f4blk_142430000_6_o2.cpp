@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142436670
@@ -30,10 +31,7 @@ namespace f4m_142436680 {
 
 namespace Scaleform
 {
-    // src: PC_PDB_2019 (Scaleform::ArrayDefaultPolicy)
-    struct ArrayDefaultPolicy
-    {
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PC_PDB_2019 (Scaleform::ArrayLH_POD)
     template <class T, int SID, class SizePolicy>
@@ -178,18 +176,7 @@ typedef unsigned char UByte;
 typedef unsigned char UInt8;
 typedef unsigned      UInt32;
 
-// Resize policy of the shape arrays. Only the capacity field is stored.
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return false; }
-    UPInt GetCapacity() const { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // Array of plain data with a heap-allocated buffer.
 template<class T, int SID = 0, class SizePolicy = ArrayDefaultPolicy>
@@ -352,7 +339,7 @@ namespace f4m_142436a90 {
 extern "C" const unsigned char DAT_142f1aeb8[16];
 
 namespace Scaleform {
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID, class SizePolicy>
 class ArrayLH_POD {
 public:
@@ -540,14 +527,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

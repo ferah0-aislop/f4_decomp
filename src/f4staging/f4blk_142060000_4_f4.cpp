@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142060000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define SCALEFORM_GFX_AS3_VALUESTACK_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142064870
 namespace f4m_142064870 {
@@ -25,10 +27,7 @@ template <class T> class Pickable {
     explicit Pickable(T *obj) : pObject(obj) {}
 };
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-    ArrayDefaultPolicy() : Capacity(0) {}
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int Stat> struct AllocatorLH {};
 template <class T, class Alloc, class Policy> class ArrayDataBase {
     T *Data;

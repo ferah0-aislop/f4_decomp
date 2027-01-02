@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstring>
 #include "BSTArray.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x142809130
 namespace f4m_142809130 {
@@ -210,7 +211,6 @@ struct CallbackEntry {
   VisibilityCallback value;
   CallbackEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern void FUN_141b107a0(unsigned &crc, unsigned key, unsigned initial);
 inline unsigned HashID(const unsigned &key) {
   unsigned crc;

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define NOOPPREVIOUSVALUEFUNCTOR_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
@@ -21,6 +22,7 @@
 #include <math.h>
 #include <new>
 #include "BSFastNavmeshTriHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // src: PC_PDB_2019 0x14111afa0 (function name, parameter and local names, the policy's layout)
 // Reduced type views use the fields through the last member read here.
@@ -389,11 +391,6 @@ struct GridHash
     explicit GridHash(unsigned key) { BSCRC32::GenerateCRC(result, key, 0); }
 };
 
-// Q14: Default construction of the empty callback writes no data.
-struct NoOpPreviousValueFunctor
-{
-    NoOpPreviousValueFunctor() {}
-};
 
 class NodeMapTable
 {

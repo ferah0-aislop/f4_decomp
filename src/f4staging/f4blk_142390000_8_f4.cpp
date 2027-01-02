@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142390000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1423982c0
@@ -98,12 +100,7 @@ class RefCountBaseNTS : public RefCountBaseStatImpl<RefCountNTSImpl, Stat>
 };
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;
@@ -327,12 +324,7 @@ namespace Scaleform
         C* pObject;
     };
 
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
     class ArrayLH

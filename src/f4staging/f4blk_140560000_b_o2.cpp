@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x14056b090
 namespace f4m_14056b090 {
@@ -606,12 +607,6 @@ extern "C" {
     void FUN_141b41e60(void*);
 }
 
-class BGSBaseAlias
-{
-public:
-    void* AliasName;                     // +0x08
-    char pad[0x18];                      // +0x10 .. +0x28
-};
 
 // src: PC_PDB_2019 0x14056ba90
 void* FUN_14056ba90(BGSBaseAlias* p, unsigned int flags)

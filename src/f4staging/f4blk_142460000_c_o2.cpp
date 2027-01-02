@@ -5,6 +5,7 @@
 #include <math.h>
 #include <string.h>
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14246c1c0
 namespace f4m_14246c1c0 {
@@ -822,11 +823,7 @@ struct ConstructorPOD {
 template <class T, int SID>
 struct AllocatorDH_POD : ConstructorPOD<T> {};
 
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
@@ -1047,14 +1044,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -1182,14 +1172,7 @@ namespace Scaleform {
 
 	namespace Render { struct TextMeshEntry { char data[40]; }; }
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {
@@ -1294,14 +1277,7 @@ namespace Scaleform {
 
 	namespace Render { struct TextMeshLayer { char data[64]; }; }
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {

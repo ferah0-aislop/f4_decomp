@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142256430
 namespace f4m_142256430 {
@@ -169,11 +170,7 @@ namespace Scaleform
         Sizing Policy;
     };
 
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     namespace GFx
     {
@@ -978,16 +975,7 @@ class StringManager
 
 namespace Scaleform
 {
-// src: PDB 1.10.155 (struct, member Capacity, GetCapacity, SetCapacity, GetGranularity)
-struct ArrayDefaultPolicy
-{
-    size_t GetCapacity() const { return Capacity; }
-    void SetCapacity(size_t capacity) { Capacity = capacity; }
-    size_t GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return false; }
-
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (struct, member StatId, the constructor from an id, a file name and a line)
 struct AllocInfo

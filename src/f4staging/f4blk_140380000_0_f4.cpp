@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "Setting.h"
 #include "BGSLocation.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1403800f0
 namespace f4m_1403800f0 {
@@ -539,7 +540,6 @@ struct SpecialRefMetaData
     unsigned int uiLastSeenTime;
 };
 
-struct NoOpPreviousValueFunctor {};
 struct SpecialRefMetaEntry;
 
 bool FUN_140386a20(void* pTable, SpecialRefMetaEntry* pEntries, unsigned int uiHash, const unsigned int& arKey, const SpecialRefMetaData& arValue, NoOpPreviousValueFunctor& arFunctor);

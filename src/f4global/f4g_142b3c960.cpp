@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 namespace BSCRC32 {
@@ -13,9 +14,6 @@ public:
     static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x318];

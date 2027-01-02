@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1420a03e0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -40,11 +41,6 @@ namespace Scaleform
         static void operator delete(void* ptr) { Memory::Free(ptr); }
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
 
     // src: PDB 1.10.155 (class template, members Data, Size and Policy)
     template <class T, int Tag, class PolicyType>

@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
 #include "MovementAgent.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1409c25f0
 namespace f4m_1409c25f0 {
@@ -274,7 +275,6 @@ struct MovementAgentFactory {
     MovementAgentFactoryTable creators;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 MovementAgentFactory& FUN_140282470();
 void FUN_140282630(MovementAgentFactoryTable& table);

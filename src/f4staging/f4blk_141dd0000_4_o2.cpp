@@ -5,6 +5,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141dd4190
 namespace f4m_141dd4190 {
@@ -128,7 +129,6 @@ struct ControllerEntry {
   ControllerEntry(bhkCharProxyController *const &k, const unsigned &v, ControllerEntry *link)
       : key(k), value(v), next(link) {}
 };
-struct NoOpPreviousValueFunctor {};
 
 struct ControllerIndexTable {
   unsigned int hashPolicy;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420aa6c0
 namespace f4m_1420aa6c0 {
@@ -45,11 +46,7 @@ namespace Scaleform
         static void operator delete(void* ptr) { Memory::Free(ptr); }
     };
 
-    // src: PDB 1.10.155 (members)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorLH

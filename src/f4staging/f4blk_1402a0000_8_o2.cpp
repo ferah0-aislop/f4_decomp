@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESCondition.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1402a8140
 namespace f4m_1402a8140 {
@@ -479,9 +480,6 @@ public:
 }
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct TintScatterEntry;
 

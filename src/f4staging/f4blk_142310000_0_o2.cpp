@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142310270
 namespace f4m_142310270 {
@@ -105,14 +106,7 @@ namespace Scaleform {
 		static bool IsMovable() { return true; }
 	};
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {
@@ -205,14 +199,7 @@ namespace Scaleform {
 		static bool IsMovable() { return true; }
 	};
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return false; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {
@@ -264,15 +251,7 @@ typedef unsigned __int64 UPInt;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt c) { Capacity = c; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 class Heap {
 public:
@@ -389,14 +368,7 @@ namespace Scaleform {
 		static bool IsMovable() { return true; }
 	};
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return false; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {

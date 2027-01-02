@@ -23,6 +23,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSEventNotifyControl.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140c24390
 namespace f4m_140c24390 {
@@ -1011,10 +1012,6 @@ inline unsigned int CalculateHash(unsigned int auiKey)
     return crc;
 }
 
-// The map from a marker to its pipboy object, and from a pipboy id to its marker.  // src: reasoned
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct MarkerObjectEntry;
 struct MarkerObjectTable;

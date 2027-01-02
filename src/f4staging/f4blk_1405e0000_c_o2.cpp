@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1405e0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <cstdint>
 #include <string.h>
 #include "TESForm.h"
 #include "BSTArray.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1405ec010
 namespace f4m_1405ec010 {
@@ -675,23 +677,6 @@ class TESObjectREFR;
 // Sets every field of a ConditionCheckParams to its default.  src: f4decomp_symbols.json
 uint8_t* FUN_14072a720(uint8_t* fields) throw();
 
-// What a condition is checked against.  src: PC_PDB_2019 ConditionCheckParams
-struct ConditionCheckParams {
-    ConditionCheckParams() { FUN_14072a720(reinterpret_cast<uint8_t*>(this)); }
-
-    void InitFromForm(const TESForm* form);
-
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // A BSTArray of the references a target points at.
 class Unknown1405ecd30RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -826,22 +811,6 @@ struct Unknown1405ecf10Functor {
 class TESQuest : public TESForm {
 };
 
-// The context a condition is evaluated in.  src: PC_PDB_2019 ConditionCheckParams
-struct ConditionCheckParams {
-    ConditionCheckParams();
-    void InitFromForm(const TESForm* form);
-
-    void* pActionRef;
-    void* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
 template <class T>

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TESDescription.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1404a70c0
 namespace f4m_1404a70c0 {
@@ -90,8 +91,6 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSe
 }
 
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct Unknown1404a70c0Entry;
 class Unknown1404a70c0Map;

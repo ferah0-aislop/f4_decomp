@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "TESCondition.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1407f5120
 namespace f4m_1407f5120 {
@@ -226,8 +227,6 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aData, unsigned int aui
 // LoadFormChunks: reads the chunks every chunked form has.  src: f4decomp_symbols.json 0x1407f1e10
 bool FUN_1407f1e10(TESForm* apForm, TESFile* apFile);
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct Unknown1407f5550FlagEntry;
 struct Unknown1407f5550HoursEntry;

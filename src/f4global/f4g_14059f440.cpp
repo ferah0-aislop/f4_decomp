@@ -1,3 +1,4 @@
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -6,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager)
 inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -43,20 +45,6 @@ public:
     BSTArray<unsigned int> ActorProgressionFlagsA;
     BSTArray<BGSSceneAction*> ActionsA;
     TESQuest* pParentQuest;
-};
-struct ConditionCheckParams
-{
-    ConditionCheckParams(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESForm* apForm);
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const BGSStoryEvent* pScopeEvent;
-    Actor* pScopeActor;
-    const BGSPackageDataList* pRunningPackageData;
-    BGSMod::Template::Item* pObjectTemplateItem;
-    const TESForm* pExtraForms[5]; // fixed array of extra forms, as in the pdb layout
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
 };
 extern TESObjectREFR* DAT_145aa4388; // the player
 class BGSScenePhase

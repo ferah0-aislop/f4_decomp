@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142168010
 namespace f4m_142168010 {
@@ -1303,11 +1304,7 @@ namespace Scaleform
         DAT_146577eb0->Free(p);
     }
 
-    // How an array grows: the block size it last reserved.
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;   // +0x00
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // The allocator an ActionScript array uses: the memory context the elements
     // of the container are handed out of.

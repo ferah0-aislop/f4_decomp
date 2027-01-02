@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a30000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a3a140
@@ -143,12 +144,7 @@ namespace f4m_141a3aa40 {
 // Havok Script (hks) gc library: setgcweights, reads a { name = weight } table into HksGcWeights.
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State
     {

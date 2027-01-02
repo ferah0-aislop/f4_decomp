@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a19300
 namespace f4m_141a19300 {
@@ -344,11 +345,7 @@ BytecodeReader::~BytecodeReader()
 namespace f4m_141a19990 {
 namespace hkbInternal
 {
-struct HksObject
-{
-    int t;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 struct lua_State
 {
     char stateHeader[0x48];

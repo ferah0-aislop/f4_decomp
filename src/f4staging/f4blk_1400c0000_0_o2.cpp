@@ -12,6 +12,7 @@
 #include "TESBoundObject.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
@@ -339,13 +340,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BGSBaseAlias {
-public:
-    void* vtable;
-    void* aliasName;
-    TESQuest* owningQuest;
-    uint32_t aliasID;
-};
 
 struct BGSRefAliasInstanceData {
     TESQuest* quest;
@@ -376,7 +370,7 @@ unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* apQuest) const {
     const BGSRefAliasInstanceData* end = pAliasArrayA.end();
     for (const BGSRefAliasInstanceData* iter = pAliasArrayA.begin(); iter != end && result == 0xFFFFFFFFu; ++iter) {
         if (iter->alias && iter->quest == apQuest) {
-            result = iter->alias->aliasID;
+            result = iter->alias->uiAliasID;
         }
     }
 

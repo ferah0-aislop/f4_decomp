@@ -22,6 +22,7 @@
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -264,20 +265,6 @@ class Actor;
 class BGSPackageDataList;
 namespace BGSMod { namespace Template { class Item; } }
 
-// src: PC_PDB_2019 (ConditionCheckParams, size 0x68)
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;                    // 0x0
-    TESObjectREFR* pTargetRef;                    // 0x8
-    const TESQuest* pScopeQuest;                  // 0x10
-    const BGSStoryEvent* pScopeEvent;             // 0x18
-    Actor* pScopeActor;                           // 0x20
-    const BGSPackageDataList* pRunningPackageData; // 0x28
-    BGSMod::Template::Item* pObjectTemplateItem;  // 0x30
-    const TESForm* pExtraForms[5];                // 0x38
-    unsigned int uiExtraFormCount;                // 0x60
-    bool bOutDispFailure;                         // 0x64
-};
 
 class TESConditionItem;
 
@@ -367,7 +354,7 @@ bool BGSEntryPointPerkEntry::CheckConditionFilters(unsigned int aiNumFilterForms
                     pReference = pForm->IsReference();
             }
             Script::ClearCachedValues();
-            arConditionParams.pActionRef = pReference;
+            arConditionParams.m_actionRef = pReference;
             bResult = pConditionsArray[i].IsTrue(arConditionParams);
             if (DAT_1459da658)
             {

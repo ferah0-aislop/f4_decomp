@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421c70a0
 namespace f4m_1421c70a0 {
@@ -586,13 +587,7 @@ namespace Scaleform
         };
     };
 
-    // src: PDB 1.10.155 (member, GetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (Construct)
     template <class Elem>

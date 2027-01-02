@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef ptrdiff_t           SPInt;
@@ -157,12 +158,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH     : AllocatorBaseDH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity()    const      { return Capacity; }
-private:
-    UPInt Capacity;
-};
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;

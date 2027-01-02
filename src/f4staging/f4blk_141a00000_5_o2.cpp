@@ -12,6 +12,7 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a05080
 namespace f4m_141a05080 {
@@ -724,12 +725,7 @@ void hksi_hks_setfname(lua_State* s, const char* name)
 namespace f4m_141a05410 {
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        int t;
-        int pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct ApiStack
     {

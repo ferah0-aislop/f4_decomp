@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1424770c0
 namespace f4m_1424770c0 {
@@ -1075,12 +1076,7 @@ namespace Scaleform
 {
 	typedef unsigned __int64 UPInt;
 
-	struct ArrayDefaultPolicy
-	{
-		UPInt GetCapacity() const { return Capacity; }
-
-		UPInt Capacity;
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, int SID>
 	struct AllocatorLH

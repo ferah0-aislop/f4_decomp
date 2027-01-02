@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <math.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a5d000
 namespace f4m_141a5d000 {
@@ -363,10 +364,7 @@ void hkbInternal::hks::Visitor::target(Method::LocalInfo& obj)
 namespace f4m_141a5d3b0 {
 namespace hkbInternal {
 
-// src: PC_PDB_2019 (hkbInternal::HksObject), 16 bytes
-struct HksObject {
-    uint8_t m_data[16];
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -961,10 +959,7 @@ union HksValue {
     double number;
     void* ptr;
 };
-struct HksObject {
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 namespace hks {
 // src: PC_PDB_2019 0x141a5d590
 int toboolean_reg(HksObject o) {

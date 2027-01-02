@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "NoOpPreviousValueFunctor.h"
 
 extern unsigned DAT_1458d4178;
 extern BSFixedString DAT_1458d4170;
@@ -238,9 +239,6 @@ extern bool FUN_1427993c0(LinkerProcessor*, const BSFixedString&, TypeInfo&);
 // The callback passes the lookup and intrusive function pointer by address.
 extern bool FUN_14279b4e0(LinkerProcessor*, const UnlinkedTypes::Object&, UnlinkedTypes::Function&,
                           const BSFixedString&, const BSFixedString&, const Lookup<unsigned>*, FunctionPtr&);
-struct NoOpPreviousValueFunctor
-{
-};
 // The table calls use the kernel subobject and the current entry buffer.
 extern bool FUN_1427a3880(OutputTable*, void*, unsigned, const BSFixedString&, const PropertyTypeInfo&,
                           NoOpPreviousValueFunctor&);

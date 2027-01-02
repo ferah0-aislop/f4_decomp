@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include <type_traits>
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140cae6b0
 namespace f4m_140cae6b0 {
@@ -443,7 +444,6 @@ void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 extern void FUN_140cba1d0(void *);
 inline unsigned __int64 KeyValue(const BGSCharacterMorph::Group *group) { return (unsigned __int64)group; }
 inline unsigned __int64 KeyValue(const BSFixedString &key) { return (unsigned __int64)key.pData; }
-struct NoOpPreviousValueFunctor {};
 template <class K, class V> struct ScatterKernel {
     struct Entry {
         K key;

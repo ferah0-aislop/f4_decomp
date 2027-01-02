@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14134b750
 namespace f4m_14134b750 {
@@ -365,9 +366,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 // The insert and the rehash of BSTScatterTable<unsigned int, bool>.
 bool FUN_1401227b0(void* apTable, void* apEntries, unsigned int auiHash, const unsigned int* apKey, const bool* apValue,

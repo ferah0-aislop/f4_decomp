@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1401b3520
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -51,7 +52,6 @@ public:
 };
 }
 
-struct NoOpPreviousValueFunctor {};
 
 struct StringFileEntry {
     BSFixedString kKey;

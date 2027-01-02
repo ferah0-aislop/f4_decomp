@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14011d410
 namespace f4m_14011d410 {
@@ -244,10 +245,6 @@ struct FixedString
     const char* text;
 };
 
-struct NoOpPreviousValueFunctor
-{
-    char unused;
-};
 
 struct Resource;
 struct ResourceEntry

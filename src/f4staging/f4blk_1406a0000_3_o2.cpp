@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1406a3000
 namespace f4m_1406a3000 {
@@ -829,8 +830,6 @@ public:
 };
 
 
-struct NoOpPreviousValueFunctor {
-};
 
 // src: PC_PDB_2019 (BSTHashMap<BSFixedString, NiPointer<BGSAttackData>, BSTDefaultScatterTable>)
 struct AttackDataTable {

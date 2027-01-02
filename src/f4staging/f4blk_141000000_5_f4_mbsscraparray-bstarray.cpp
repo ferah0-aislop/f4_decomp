@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141005690
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -49,7 +50,6 @@ static bool IsEmptySlot(const CoverMapEntry* entry, const CoverMapEntry* end)
     return entry < end && !entry->pNext;
 }
 
-struct NoOpPreviousValueFunctor {};
 struct CoverMapTable;
 
 // BSTScatterTableKernel<...CombatCoverReservation *...>::SetAt<NoOpPreviousValueFunctor>  src: PC_PDB_2019 0x1410063d0

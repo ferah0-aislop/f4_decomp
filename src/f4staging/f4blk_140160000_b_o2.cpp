@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14016b150
 namespace f4m_14016b150 {
@@ -39,9 +40,6 @@ struct ActionMapEntry
     ActionMapEntry* next;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct ActionMapKernel
 {

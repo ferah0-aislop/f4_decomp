@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x142299a50 (function name, parameter names, the locals translateInfo, txtFmt, paraFmt, imageInfoArray, ptextFmt and pparaFmt)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; the gaps and virtual slots are named by offset)
@@ -225,10 +226,6 @@ SPInt GetLength(const char* putf8str, SPInt size = -1);
 UPInt DecodeString(wchar_t* pbuff, const char* putf8str, SPInt bytesLen = -1);
 }
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
 
 template <class T>
 class ConstructorMov

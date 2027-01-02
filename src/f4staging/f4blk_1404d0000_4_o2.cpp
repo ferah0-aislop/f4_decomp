@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d4080
 namespace f4m_1404d4080 {
@@ -1183,10 +1184,6 @@ extern const BSFixedString DAT_145a02fb0;           // the type name of float pa
 extern const BSFixedString DAT_145a02fb8;           // the type name of bool package data
 extern __declspec(thread) TESPackage* DAT_146a8c870;    // the package whose conditions are being evaluated
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -1221,10 +1218,6 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& params, void* param1, 
 
 // @f4 0x1404d4d30
 namespace f4m_1404d4d30 {
-// src: PDB 1.10.155
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-};
 
 struct BGSPackageDataList;  // src: PDB 1.10.155
 struct TESQuest;            // src: PDB 1.10.155
@@ -1267,7 +1260,7 @@ char FUN_1404d4d30(ConditionCheckParams* arData, void* apParam1, void* apParam2,
     TESObjectREFR* actionRef = DAT_146a8c880;
 
     if (actionRef != nullptr ||
-        ((actionRef = arData->pActionRef) != nullptr && actionRef->cFormType == 0x41))
+        ((actionRef = arData->m_actionRef) != nullptr && actionRef->cFormType == 0x41))
     {
         BGSPackageDataList* packageList = DAT_146a8c870;
         if (packageList != nullptr)
@@ -1275,7 +1268,7 @@ char FUN_1404d4d30(ConditionCheckParams* arData, void* apParam1, void* apParam2,
             IPackageData* found = FUN_1406a7120(packageList, apParam1);
             if (found != nullptr)
             {
-                TESObjectREFR* pActionRef = arData->pActionRef;
+                TESObjectREFR* pActionRef = arData->m_actionRef;
                 IPackageData* package = found - 1;
                 AIWorldLocationContext context;
                 context.rPackageData = DAT_146a8c870;

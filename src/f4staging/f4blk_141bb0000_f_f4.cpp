@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "NiAVObject.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141bbf6d0
 namespace f4m_141bbf6d0 {
@@ -403,8 +404,6 @@ struct NameEntry {
     NameEntry* next;            // +0x10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 extern unsigned char DAT_143849660[];
 void FUN_141b41ca0(BSFixedString*);

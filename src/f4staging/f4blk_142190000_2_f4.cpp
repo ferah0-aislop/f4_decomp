@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142192110
 namespace f4m_142192110 {
@@ -17,11 +18,7 @@ namespace Scaleform
         static unsigned __int64 BernsteinHashFunction(const void* data, unsigned __int64 size, unsigned __int64 seed = 5381);
     };
 
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (Construct)
     template <class T>

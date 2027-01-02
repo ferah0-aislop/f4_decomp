@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1405db200
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -221,15 +222,6 @@ public:
     };
 };
 
-// src: PDB 1.10.155 (class BGSBaseAlias, the size 0x28, and UpdateLinkedAliases)
-class BGSBaseAlias {
-public:
-    virtual ~BGSBaseAlias();
-
-    void UpdateLinkedAliases() const;
-
-    uint8_t unknown008[0x20];
-};
 
 // src: PDB 1.10.155 (class BGSRefAlias over BGSBaseAlias, the size 0x48)
 class BGSRefAlias : public BGSBaseAlias {

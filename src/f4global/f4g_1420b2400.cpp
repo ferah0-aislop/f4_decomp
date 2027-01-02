@@ -1,9 +1,11 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <string.h>
 #include <stdarg.h>
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 // src: PC_PDB_2019 0x1420a4460 (function name, parameter names, the locals value and v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -118,18 +120,6 @@ public:
     Elem* operator->() const { return pObject; }
 private:
     Elem* pObject;
-};
-// src: PDB 1.10.155 (struct)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    size_t GetCapacity() const { return Capacity; }
-    size_t GetMinCapacity() const { return 0; }
-    bool NeverShrinking() const { return false; }
-    size_t GetGranularity() const { return 4; }
-    void SetCapacity(size_t capacity) { Capacity = capacity; }
-private:
-    size_t Capacity;
 };
 // src: PDB 1.10.155 (class template)
 template <int StatTag>

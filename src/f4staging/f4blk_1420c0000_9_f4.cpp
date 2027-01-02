@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420c93d0
 namespace f4m_1420c93d0 {
@@ -104,20 +105,7 @@ namespace Scaleform
         static bool IsMovable() { return false; }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        enum
-        {
-            Granularity = 4
-        };
-
-        bool NeverShrinking() const { return 0; }
-        UPInt GetGranularity() const { return Granularity; }
-        UPInt GetCapacity() const { return Capacity; }
-        void SetCapacity(UPInt capacity) { Capacity = capacity; }
-
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, class Allocator, class SizePolicy>
     struct ArrayDataBase

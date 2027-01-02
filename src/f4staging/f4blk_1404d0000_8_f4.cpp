@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d8890
 namespace f4m_1404d8890 {
@@ -82,10 +83,6 @@ public:
 
 extern PlayerCharacter* DAT_145aa4388;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pSubject;
-};
 
 namespace Script
 {

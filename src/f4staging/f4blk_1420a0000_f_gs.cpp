@@ -3,12 +3,13 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420af350
 namespace f4m_1420af350 {
 namespace Scaleform {
 class MemoryHeap;
-class ArrayDefaultPolicy { size_t capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int Stat, class Policy> class ArrayLH {
     T* data;
     size_t size;

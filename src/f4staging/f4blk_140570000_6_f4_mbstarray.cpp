@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x140576af0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,13 +36,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-// src: PC_PDB_2019 (BGSBaseAlias: its ID at 0x18)
-class BGSBaseAlias
-{
-public:
-    char cData00[0x18];
-    unsigned int uiAliasID;   // 0x18
-};
 
 // src: PC_PDB_2019 (TESQuest::GetAlias)
 class TESQuest

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include "ActorValueInfo.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404c8050
 namespace f4m_1404c8050 {
@@ -82,11 +83,7 @@ public:
 };
 
 // src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
+
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -461,9 +458,6 @@ bool Cmd_GetDisease_Eval(ConditionCheckParams& params, void* param1, void* param
 
 // @f4 0x1404c8520
 namespace f4m_1404c8520 {
-struct ConditionCheckParams {
-	TESObjectREFR* pActionRef;
-};
 
 template <unsigned Index>
 struct ActorVtableSlot {
@@ -503,7 +497,7 @@ public:
 bool Script::GetVampireFeedConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
 	afReturnValue = 0.0f;
-	if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(DAT_145aa4388.m_pObject))
+	if (arData.m_actionRef == reinterpret_cast<TESObjectREFR*>(DAT_145aa4388.m_pObject))
 		afReturnValue = static_cast<float>(DAT_145aa4388.m_pObject->GetVampireFeed());
 
 	if (DAT_146a8c830 != 0)

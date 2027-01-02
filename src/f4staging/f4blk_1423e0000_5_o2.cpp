@@ -8,6 +8,7 @@
 #include "Scaleform_Render_FilterType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423e5080
 namespace f4m_1423e5080 {
@@ -76,14 +77,7 @@ namespace Scaleform {
 
 	namespace Render { namespace Text { namespace StyledText { struct HTMLImageTagInfo { char data[64]; }; } } }
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return 0; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {

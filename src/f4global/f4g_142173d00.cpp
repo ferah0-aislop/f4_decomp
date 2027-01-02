@@ -2,6 +2,7 @@
 //      Kernel/SF_Array.h, Kernel/SF_ArrayBase.h, Kernel/SF_Hash.h, GFx/AS3/AS3_Value.h, AS3_RefCountCollector.h,
 //      AS3_Object.h, AS3_Traits.h, AS3_VM.h and Obj/AS3_Obj_Array.h
 // src: PC_PDB_2019 0x142173d00
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform {
 typedef size_t     UPInt;
 typedef __int64    SPInt;
@@ -24,11 +25,7 @@ class ConstructorMov
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH : AllocatorBaseDH<SID>, ConstructorMov<T> {};
 
 // src: Scaleform GFx 4.3.28 Kernel/SF_ArrayBase.h, Kernel/SF_Array.h (the members this function uses)
-struct ArrayDefaultPolicy
-{
-private:
-    UPInt Capacity;
-};
+
 
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

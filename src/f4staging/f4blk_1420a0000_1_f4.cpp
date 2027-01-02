@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420a18d0
 namespace f4m_1420a18d0 {
@@ -235,7 +236,7 @@ namespace f4m_1420a1bb0 {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
-struct ArrayDefaultPolicy { UPInt Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 class MemoryHeap;
 template<class T, int Stat> struct AllocatorGH;
 

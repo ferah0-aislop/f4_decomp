@@ -2,13 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14226a220
 namespace f4m_14226a220 {
 namespace Scaleform {
-    struct ArrayDefaultPolicy {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <typename T, int SID>
     struct AllocatorDH {};
@@ -172,9 +171,7 @@ unsigned int FUN_14226a5d0(PathDataEncoder* encoder, unsigned int v)
 // @f4 0x14226a720
 namespace f4m_14226a720 {
 namespace Scaleform {
-    struct ArrayDefaultPolicy {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <typename T, int SID>
     struct AllocatorDH {};
@@ -255,9 +252,7 @@ unsigned int Scaleform::Render::PathDataEncoder<Scaleform::ArrayDH<unsigned char
 // @f4 0x14226aac0
 namespace f4m_14226aac0 {
 namespace Scaleform {
-    struct ArrayDefaultPolicy {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <typename T, int SID>
     struct AllocatorDH {};

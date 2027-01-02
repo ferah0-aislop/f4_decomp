@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
 #include "BSResource_ErrorCode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -537,12 +538,8 @@ struct GrassTypeEntry
     GrassTypeEntry* pNext;     // 0x10
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct GrassTypeTable;
-struct NoOpPreviousValueFunctor;
 bool FUN_140194400(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor);
 void FUN_140197c90(GrassTypeTable* apTable);
 

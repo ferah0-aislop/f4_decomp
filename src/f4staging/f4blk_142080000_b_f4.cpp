@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14208b160
 namespace f4m_14208b160 {
@@ -3366,12 +3367,7 @@ protected:
     unsigned __int64 Size;
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-private:
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (struct template): the allocator of arrays in the heap of their owner; its bases and members are
 // left out

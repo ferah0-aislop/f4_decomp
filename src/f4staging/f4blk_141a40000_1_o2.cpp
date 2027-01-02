@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a41160
 namespace f4m_141a41160 {
@@ -253,11 +254,7 @@ extern const char DAT_142c4bb83[];   // ""
 
 namespace hkbInternal
 {
-struct HksObject
-{
-    unsigned int t;
-    void* v;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State
 {
@@ -894,10 +891,7 @@ int struct_create(lua_State* s)
 namespace f4m_141a41c40 {
 namespace hkbInternal {
 
-struct HksObject {
-    int type;
-    char pad[0xc];
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State {
     char pad[0x48];
@@ -961,16 +955,7 @@ namespace f4m_141a41d60 {
 // Havok Script (hks) table library: foreach, as Lua 5.1's ltablib.c, with the hks stack inlines.
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        union
-        {
-            void* v;
-            float n;
-        };
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State
     {
@@ -1153,7 +1138,7 @@ int table_foreachi(lua_State* L)
 namespace f4m_141a41fb0 {
 // src: PC_PDB_2019 0x141a41fb0 hkbInternal::hks::table_insert
 namespace hkbInternal {
-struct HksObject { unsigned int t; unsigned long long v; };
+using ::hkbInternal::HksObject;
 struct lua_State { char pad[0x48]; HksObject* m_top; HksObject* m_base; };
 void hksL_checktable(lua_State* s, int narg);
 unsigned long long hks_obj_objlen(lua_State* s, const HksObject* o);

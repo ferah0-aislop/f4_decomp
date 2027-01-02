@@ -1,7 +1,9 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TextPrimitiveBundle.cpp:518, TextPrimitiveBundle::addAndPinBatchLayers
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include <stddef.h>
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
@@ -231,18 +233,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorLH_POD : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH : AllocatorBaseDH<SID>, ConstructorMov<T> { };
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH_POD : AllocatorBaseDH<SID>, ConstructorPOD<T> { };
 
-// src: Kernel/SF_Array.h:33
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) { }
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return false; }
-    UPInt GetCapacity() const { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 
 // src: Kernel/SF_Array.h:78
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase

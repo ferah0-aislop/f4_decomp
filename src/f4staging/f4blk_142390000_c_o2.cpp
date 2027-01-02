@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14239c150
 namespace f4m_14239c150 {
@@ -528,14 +529,7 @@ struct AllocatorLH
     static void Free(void* p) { DAT_146577eb0->Free(p); }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

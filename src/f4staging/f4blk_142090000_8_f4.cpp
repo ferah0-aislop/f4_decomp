@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_PickType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142098020
 namespace f4m_142098020 {
@@ -99,12 +100,7 @@ namespace SIMD
     typedef SSE::InstructionSet ActiveSet;
 }
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (class template and members)
 template <int Tag>
@@ -2065,12 +2061,7 @@ namespace SIMD
     typedef SSE::InstructionSet IS;
 }
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (class template, Free: the dynamic-heap allocator frees in the global heap)
 template <int Tag>

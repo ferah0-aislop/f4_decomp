@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142330000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <d3d11_1.h>
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_Render_EventType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423361c0
 namespace f4m_1423361c0 {
@@ -359,12 +361,7 @@ class ConstructorMov
 template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {
     typedef T                                           ValueType;

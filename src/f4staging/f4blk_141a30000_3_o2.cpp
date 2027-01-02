@@ -6,6 +6,7 @@
 #include <string.h>
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a33220
 namespace f4m_141a33220 {
@@ -840,11 +841,7 @@ void FUN_141a33930(Outer_141a33930* outer)
 namespace f4m_141a33980 {
 namespace hkbInternal {
 
-struct HksObject {
-    uint32_t t;
-    uint32_t pad04;
-    void* value;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State {
     uint8_t pad00[0x48];

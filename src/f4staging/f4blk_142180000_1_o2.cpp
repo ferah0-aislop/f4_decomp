@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142181000
 namespace f4m_142181000 {
@@ -295,9 +296,7 @@ void Boolean::Call(const Value& thisVal, Value& result, unsigned int argc, const
 namespace f4m_1421812a0 {
 namespace Scaleform {
 template<class T, int Stat> struct AllocatorLH;
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class Allocator, class Policy> class ArrayDataBase {
 public:

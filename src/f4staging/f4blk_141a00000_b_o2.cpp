@@ -6,6 +6,7 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a0b300
 namespace f4m_141a0b300 {
@@ -386,11 +387,7 @@ union HksValue
     float number;
 };
 
-struct HksObject
-{
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 using ::hkbInternal::HksObjectType;
 using ::hkbInternal::TNIL;

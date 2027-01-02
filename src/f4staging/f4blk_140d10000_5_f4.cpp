@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140d15450
 namespace f4m_140d15450 {
@@ -93,7 +94,6 @@ struct CreatedMagicItemData {
     unsigned useCount;
 };
 struct MapEntry;
-struct NoOpPreviousValueFunctor {};
 struct MapKernel;
 extern bool FUN_140d16cc0(MapKernel*, MapEntry*, unsigned, unsigned const&, CreatedMagicItemData const&, NoOpPreviousValueFunctor&);
 extern void FUN_140d184d0(MapKernel*);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a3e020
 namespace f4m_141a3e020 {
@@ -137,11 +138,7 @@ int hkbInternal::hks::all_in_one_loader(hkbInternal::lua_State* s)
 namespace f4m_141a3e2d0 {
 namespace hkbInternal {
 
-struct HksObject {
-    unsigned int t;
-    unsigned int pad;
-    long long v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct ApiStack {
@@ -401,11 +398,7 @@ extern char DAT_142dfbbb8[];
 
 namespace hkbInternal
 {
-struct HksObject
-{
-    int type;
-    unsigned __int64 value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -481,7 +474,7 @@ static __forceinline void pushString(lua_State* state, const char* text)
     if (!text)
     {
         HksObject* top = state->m_apistack.top;
-        top->type = 0;
+        top->t = 0;
         state->m_apistack.top = top + 1;
     }
     else
@@ -507,7 +500,7 @@ int package_module(lua_State* state)
     pushString(state, name);
     getTable(state, loaded);
     HksObject* slot = state->m_apistack.top - 1;
-    if (slot < state->m_apistack.base || ((slot->type & 0xf) != 5 && (slot->type & 0xf) != 12))
+    if (slot < state->m_apistack.base || ((slot->t & 0xf) != 5 && (slot->t & 0xf) != 12))
     {
         state->m_apistack.top = slot;
         if (luaL_findtable(state, -10002, name, 3))
@@ -522,7 +515,7 @@ int package_module(lua_State* state)
     HksObject* nameSlot = state->m_apistack.top - 1;
     int isNil = 0;
     if (nameSlot >= state->m_apistack.base)
-        isNil = (nameSlot->type & 0xf) == 0;
+        isNil = (nameSlot->t & 0xf) == 0;
     state->m_apistack.top = nameSlot;
     if (isNil)
     {

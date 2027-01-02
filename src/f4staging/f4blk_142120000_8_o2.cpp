@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <windows.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142128010
 namespace f4m_142128010 {
@@ -1072,14 +1073,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

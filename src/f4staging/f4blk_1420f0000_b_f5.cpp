@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1420f0000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
 #include "Scaleform_GFx_PlayState.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420fbe60
 namespace f4m_1420fbe60 {
@@ -151,22 +153,7 @@ namespace Scaleform
         ObjT* pObject;
     };
 
-    // src: PDB 1.10.155 (struct, the array policy: the capacity member)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-        size_t GetMinCapacity() const { return 0; }
-        size_t GetGranularity() const { return 4; }
-        bool NeverShrinking() const { return 0; }
-
-        size_t GetCapacity() const { return Capacity; }
-        void SetCapacity(size_t capacity) { Capacity = capacity; }
-
-    private:
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, the dynamic-heap allocator base: Free goes to the global heap)
     template <int Tag>

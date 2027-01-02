@@ -10,6 +10,7 @@
 #include "NiRTTI.h"
 #include "NiObject.h"
 #include "BSResource_ErrorCode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141b94010
 namespace f4m_141b94010 {
@@ -1046,9 +1047,6 @@ void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int au
 
 class NiObject;
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct ProcessMapKernel_141b94ce0
 {

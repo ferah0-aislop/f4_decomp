@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <stdint.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141aca2e0
 namespace f4m_141aca2e0 {
@@ -198,7 +199,7 @@ class BSISoundOutputModel;     // src: PDB 1.10.155
 void FUN_141b10830(unsigned int* apCRC, NiAVObject const* apValue, unsigned int auiSeed);
 
 // Value functor that drops the value it replaced.  src: PC_PDB_2019
-struct NoOpPreviousValueFunctor {};
+
 
 // Stores aKey/aValue in the entry the hash selects.  src: PC_PDB_2019 0x141ada930
 char FUN_141ada930(void* apKernel, void* apEntries, unsigned int auiHash,

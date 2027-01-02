@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404da0f0
 namespace f4m_1404da0f0 {
@@ -245,10 +246,6 @@ public:
 
 extern __declspec(thread) bool DAT_146a8c8e0;     // set while an entry point computes base damage
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // src: string in the executable (console command table: EPIsCalculatingBaseDamage, condition function)
 bool Cmd_EPIsCalculatingBaseDamage_Eval(ConditionCheckParams& params, void* param1, void* param2, float& result)

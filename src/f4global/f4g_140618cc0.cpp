@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "TESFile.h"
+#include "NoOpPreviousValueFunctor.h"
 
 void *__cdecl operator new[](size_t);
 
@@ -147,7 +148,6 @@ static inline unsigned HashFormPointer(const void *p) {
   FUN_141b10830(value, reinterpret_cast<unsigned __int64>(p), 0);
   return value;
 }
-struct NoOpPreviousValueFunctor {};
 struct QuestTopicTable {
   char header[32];
   void *entries;

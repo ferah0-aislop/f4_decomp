@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a3d030
 namespace f4m_141a3d030 {
@@ -572,11 +573,7 @@ union HksValue
 	int boolean;
 };
 
-struct HksObject
-{
-	unsigned int t;
-	HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct ApiStack
@@ -688,14 +685,7 @@ int os_setlocale(lua_State* s)
 namespace f4m_141a3d970 {
 // Havok Script (hks) stack layouts as in the submitted siblings 0x141a3db00 / 0x141a3d580.
 namespace hkbInternal {
-struct HksObject {
-    int t;
-    union {
-        void* pointer;
-        double number;
-        unsigned __int64 bits;
-    } v;
-};
+using ::hkbInternal::HksObject;
 struct lua_State {
     char stateHeader[72];
     HksObject *top, *base;
@@ -770,14 +760,7 @@ int FUN_141a3dab0(void* context, void* owner)
 // @f4 0x141a3db00
 namespace f4m_141a3db00 {
 namespace hkbInternal {
-struct HksObject {
-  int t;
-  union {
-    void *pointer;
-    double number;
-    unsigned __int64 bits;
-  } v;
-};
+using ::hkbInternal::HksObject;
 struct lua_State {
   char stateHeader[72];
   HksObject *top, *base;
@@ -945,11 +928,7 @@ namespace f4m_141a3df20 {
 
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        unsigned int t;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     // src: PC_PDB_2019 (hks::ApiStack)
     struct ApiStack

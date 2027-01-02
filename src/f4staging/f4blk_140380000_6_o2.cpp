@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140386040
 namespace f4m_140386040 {
@@ -813,7 +814,6 @@ struct LocationScatterTable
     void* pTable; // src: PDB 1.10.155, +0x20
 };
 
-struct NoOpPreviousValueFunctor {};       // src: PDB 1.10.155
 
 unsigned int FUN_141b107a0(unsigned int* out, unsigned int value, unsigned int seed); // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 int FUN_140386d10(LocationScatterTable* self, void* table, unsigned int crc, unsigned int* key,

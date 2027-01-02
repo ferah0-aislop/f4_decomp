@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1405e3070
 namespace f4m_1405e3070 {
@@ -206,8 +207,6 @@ struct ReserveEntry {
     ReserveEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 class ReserveTable {
 public:

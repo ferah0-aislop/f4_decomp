@@ -7,6 +7,7 @@
 #include <atomic>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1405ee010
 namespace f4m_1405ee010 {
@@ -69,9 +70,6 @@ extern const unsigned char DAT_142cbba78[];
 
 extern "C" void FUN_14072a720(void* paramData);
 
-struct ConditionCheckParams {
-    unsigned char data[0x68];
-};
 
 struct CheckRefAgainstConditionsFunc {
     const void* vtable;                 // 0x00

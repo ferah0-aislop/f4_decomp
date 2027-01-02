@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1424a6420
 namespace f4m_1424a6420 {
@@ -394,7 +395,6 @@ struct TaskEntry {
   TaskEntry(BSPathingRequest *const &k, const TaskPtr &v, TaskEntry *n)
       : key(k), value(v), next(n) {}
 };
-struct NoOpPreviousValueFunctor {};
 // Both table operations receive the kernel as their first argument.
 extern TaskEntry *FUN_1424ab2e0(RequestTable *, TaskEntry *);
 extern void FUN_1424aba10(RequestTable *);

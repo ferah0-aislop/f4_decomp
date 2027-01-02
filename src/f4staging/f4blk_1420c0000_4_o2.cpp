@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420c4050
@@ -19,18 +20,7 @@ typedef unsigned char UByte;
 typedef unsigned char UInt8;
 typedef unsigned      UInt32;
 
-// Resize policy of the light-heap arrays. Only the capacity field is stored.
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return false; }
-    UPInt GetCapacity() const { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // General purpose array of plain data: pointer, size, capacity policy.
 template<class T, int SID = 0, class SizePolicy = ArrayDefaultPolicy>
@@ -678,7 +668,7 @@ namespace Scaleform {
 
 class MemoryHeap;
 template<class T, int SID> struct AllocatorDH_POD {};
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase {
     T* Data;

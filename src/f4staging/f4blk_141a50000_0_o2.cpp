@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a50020
 namespace f4m_141a50020 {
@@ -1823,12 +1824,7 @@ namespace f4m_141a50ff0 {
 
 namespace hkbInternal
 {
-    // A Lua value: the type tag and the payload.
-    struct HksObject
-    {
-        unsigned int t;
-        uint8_t m_value[12];
-    };
+    using ::hkbInternal::HksObject;
 
     // src: PC_PDB_2019 0x141a50ff0
     int hks_obj_isnil(HksObject const* x)

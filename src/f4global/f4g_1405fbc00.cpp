@@ -8,6 +8,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -23,6 +24,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager (declared only here).
 
@@ -33,7 +35,6 @@ class HandleManager;
 class TESConditionItem;
 class TESObjectREFR;
 class TESQuestTarget;
-struct ConditionCheckParams;
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 enum PATHING_MESSAGE_TYPE
@@ -274,24 +275,6 @@ namespace BGSMod { namespace Template
 class BGSPackageDataList;
 class BGSStoryEvent;
 
-// src: PDB 1.10.155 (members, the constructors and copy assignment, the size, 0x68)
-struct ConditionCheckParams
-{
-    ConditionCheckParams(TESObjectREFR* apActionRef);
-    ConditionCheckParams(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESForm* apScopeForm);
-    ConditionCheckParams();
-
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const BGSStoryEvent* pScopeEvent;
-    Actor* pScopeActor;
-    const BGSPackageDataList* pRunningPackageData;
-    BGSMod::Template::Item* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // The lambda of TESQuestTarget::UpdateTargetArray, written out as the closure the compiler generates (its captures and its
 // call operator), because the checker binds only placeholders. Its call operator is the target, defined outside below.
@@ -325,9 +308,9 @@ BSContainer::ForEachResult lambda_8420aa5de5113fd768680bc6d98bfd44::operator()(T
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apData->hReference, spref);
         if (apCheckParams)
         {
-            apCheckParams->pActionRef = spref;
+            apCheckParams->m_actionRef = spref;
             abShouldDelete = __this->objConditions.pHead != 0 && !__this->objConditions.IsTrue(*apCheckParams);
-            apCheckParams->pActionRef = 0;
+            apCheckParams->m_actionRef = 0;
         }
     }
 

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "ChunkID.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1402fc980
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -185,7 +186,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-struct NoOpPreviousValueFunctor {};
 
 extern const NiPoint3 DAT_145c08da0;    // NiPoint3::ZERO
 

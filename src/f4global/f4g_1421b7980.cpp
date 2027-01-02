@@ -1,7 +1,9 @@
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_MsgFormat.cpp:1707, MsgFormat::FormatF
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include <stdarg.h>
 #include <stddef.h>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
@@ -368,21 +370,6 @@ struct AllocatorGH_POD : AllocatorBaseGH<SID>, ConstructorPOD<T> { };
 
 template<class T, int SID = 2> struct AllocatorGH;
 
-// src: Kernel/SF_Array.h:32
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) { }
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) { }
-
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-
-    UPInt GetCapacity()    const      { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 
 // src: Kernel/SF_Array.h:84
 template<class T, class Allocator, class SizePolicy>

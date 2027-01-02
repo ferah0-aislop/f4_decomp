@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a291e0
@@ -738,11 +739,7 @@ namespace hkbInternal
     using ::hkbInternal::TSTRING;
     using ::hkbInternal::TSTRUCT;
 
-    struct HksObject
-    {
-        int m_type;
-        unsigned __int64 m_value;
-    };
+    using ::hkbInternal::HksObject;
 
     struct hksInstruction
     {

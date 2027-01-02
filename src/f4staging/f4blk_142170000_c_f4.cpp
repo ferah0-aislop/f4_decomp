@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14217c920
 namespace f4m_14217c920 {
@@ -157,11 +158,7 @@ namespace Scaleform
         Pointee* pV;
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, Construct with a source): copies an element into raw storage
     template <class Elem>

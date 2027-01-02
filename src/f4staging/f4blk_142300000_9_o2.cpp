@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142309050
 namespace f4m_142309050 {
@@ -643,11 +644,7 @@ void FUN_142309da0(Item_142309da0** items, size_t count)
 namespace f4m_142309ec0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    uint64_t Capacity;
-    uint64_t GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID> struct AllocatorLH_POD {};
 
@@ -792,11 +789,7 @@ void FUN_142309f80(void* shape)
 namespace f4m_142309fe0 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    uint64_t Capacity;
-    uint64_t GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID> struct AllocatorLH_POD {};
 

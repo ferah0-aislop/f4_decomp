@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a37040
 namespace f4m_141a37040 {
@@ -582,11 +583,7 @@ union HksValue
     int boolean;
 };
 
-struct HksObject
-{
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -685,7 +682,7 @@ int base_getmetatable(lua_State *s)
 namespace f4m_141a37820 {
 namespace hkbInternal {
 
-struct HksObject { uint32_t type; uint32_t pad; uint64_t value; };
+using ::hkbInternal::HksObject;
 
 struct lua_State
 {
@@ -709,17 +706,17 @@ namespace hks {
 static inline bool istable(lua_State* L, int idx)
 {
     HksObject* o = L->stack + (idx - 1);
-    return o < L->top && ((o->type & 0xf) == 5 || (o->type & 0xf) == 0xc);
+    return o < L->top && ((o->t & 0xf) == 5 || (o->t & 0xf) == 0xc);
 }
 static inline bool isstruct(lua_State* L, int idx)
 {
     HksObject* o = L->stack + (idx - 1);
-    return o < L->top && (o->type & 0xf) == 0xc;
+    return o < L->top && (o->t & 0xf) == 0xc;
 }
 static inline bool isnil(lua_State* L, int idx)
 {
     HksObject* o = L->stack + (idx - 1);
-    return o < L->top && (o->type & 0xf) == 0;
+    return o < L->top && (o->t & 0xf) == 0;
 }
 
 // src: PC_PDB_2019 0x141a37820
@@ -733,7 +730,7 @@ int base_setmetatable(lua_State* L)
     HksObject* t = L->top;
     while (t < newtop)
     {
-        t->type = 0;
+        t->t = 0;
         t++;
     }
     L->top = newtop;
@@ -1014,11 +1011,7 @@ int base_collectgarbage(hkbInternal::lua_State* s)
 namespace f4m_141a37a20 {
 namespace hkbInternal {
 
-struct HksObject {
-    unsigned int t;
-    unsigned int pad;
-    long long v;
-};
+using ::hkbInternal::HksObject;
 
 struct ApiStack {
     HksObject* m_top;

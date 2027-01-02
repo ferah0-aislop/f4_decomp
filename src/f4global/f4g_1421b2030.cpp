@@ -2,6 +2,7 @@
 //      with the declarations it needs from Kernel/SF_Memory.h, Kernel/SF_Allocator.h, Kernel/SF_Array.h,
 //      Kernel/SF_String.h, GFx/AS3/Abc/AS3_Abc_Type.h, GFx/AS3/Abc/AS3_Abc_ConstPool.h, GFx/AS3/Abc/AS3_Abc_Read.h
 // src: PC_PDB_2019 0x1421b2030
+#include "Scaleform_ArrayDefaultPolicy.h"
 extern "C" size_t strlen(const char* text);
 
 namespace Scaleform {
@@ -135,19 +136,7 @@ template<class T, int SID> struct AllocatorLH_POD : AllocatorBaseLH<SID>, Constr
 template<class T, int SID> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
 
 // src: Scaleform GFx 4.3.28 Kernel/SF_Array.h (ArrayDefaultPolicy, ArrayDataBase, ArrayData, ArrayBase, ArrayLH, ArrayLH_POD)
-struct ArrayDefaultPolicy
-{
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-    UPInt GetCapacity() const
-    {
-        return Capacity;
-    }
-private:
-    UPInt Capacity;
-};
+
 
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a2f280
 namespace f4m_141a2f280 {
@@ -1028,12 +1029,7 @@ namespace hkbInternal
 {
 	struct lua_State;
 
-	struct HksObject
-	{
-		uint32_t t;      // 00
-		uint32_t pad04;  // 04
-		uint64_t v;      // 08
-	};
+	using ::hkbInternal::HksObject;
 
 	inline int hks_obj_type(HksObject o) { return o.t & 0xF; }
 

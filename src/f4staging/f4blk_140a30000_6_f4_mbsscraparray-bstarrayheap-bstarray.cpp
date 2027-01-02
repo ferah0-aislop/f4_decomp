@@ -17,6 +17,7 @@
 #include <utility>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x140a36e10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -85,11 +86,7 @@ namespace Scaleform
         static void Free(void* p) { DAT_146577eb0->Free(p); }
     };
 
-    // src: PDB 1.10.155 (struct, its member)
-    struct ArrayDefaultPolicy
-    {
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, the global-heap array allocator's release)
     template <int StatTag>

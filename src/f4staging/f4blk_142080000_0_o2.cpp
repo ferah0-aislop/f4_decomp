@@ -7,6 +7,7 @@
 #include <string.h>
 #include "Scaleform_GFx_AS3_VRFBase.h"
 #include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142080150
 namespace f4m_142080150 {
@@ -261,12 +262,7 @@ namespace Scaleform
         }
     };
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-
-        UPInt GetCapacity() const { return Capacity; }
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template<class T, class Allocator, class SizePolicy>
     struct ArrayDataBase

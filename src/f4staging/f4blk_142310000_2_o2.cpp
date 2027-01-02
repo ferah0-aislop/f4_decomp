@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142310000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142312fb0
@@ -9,13 +10,7 @@ namespace f4m_142312fb0 {
 // src: PDB 1.10.155 (member, parameter and helper names, layouts, base classes, template arguments)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member, GetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <int Id>
     class AllocatorBaseLH

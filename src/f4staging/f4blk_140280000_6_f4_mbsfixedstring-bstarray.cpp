@@ -11,6 +11,7 @@
 #include "BSTSingletonImplicit.h"
 #include <new>
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140286a20
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -136,7 +137,6 @@ struct CoverEntry {
   CoverEntry(const BSFixedString &k, const CoverPtr &v, CoverEntry *n)
       : key(k), value(v), next(n) {}
 };
-struct NoOpPreviousValueFunctor {};
 struct CoverKernel {
   unsigned flags, capacity, freeCount, freeIndex;
   CoverEntry *sentinel;

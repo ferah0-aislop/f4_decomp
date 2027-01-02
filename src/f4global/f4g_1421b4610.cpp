@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
@@ -52,14 +53,6 @@ namespace Scaleform {
 		static bool IsMovable() { return true; }
 	};
 
-	struct ArrayDefaultPolicy {
-		UPInt Capacity;
-		UPInt GetMinCapacity() const { return 0; }
-		UPInt GetGranularity() const { return 4; }
-		bool NeverShrinking() const { return false; }
-		UPInt GetCapacity() const { return Capacity; }
-		void SetCapacity(UPInt capacity) { Capacity = capacity; }
-	};
 
 	template <class T, class Allocator, class SizePolicy>
 	struct ArrayDataBase {

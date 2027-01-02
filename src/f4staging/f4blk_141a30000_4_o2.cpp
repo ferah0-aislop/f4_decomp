@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a34220
 namespace f4m_141a34220 {
@@ -154,16 +156,9 @@ void FUN_141a343d0(Context_141a343d0* context)
 namespace f4m_141a34490 {
 namespace hkbInternal
 {
-    struct HksValue
-    {
-        void* p;
-    };
+    using ::hkbInternal::HksValue;
 
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct ApiStack
     {
@@ -245,11 +240,7 @@ union HksValue
 	int boolean;
 };
 
-struct HksObject
-{
-	unsigned int t;
-	HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -342,12 +333,7 @@ void hkbInternal::hks::Serializer::persist()
 namespace f4m_141a345b0 {
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {

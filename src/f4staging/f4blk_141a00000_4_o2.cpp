@@ -13,6 +13,7 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a040b0
 namespace f4m_141a040b0 {
@@ -1508,17 +1509,7 @@ int hksi_lua_getinfo(lua_State* s, const char* what, lua_Debug* ar)
 namespace f4m_141a04ce0 {
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 
@@ -1801,15 +1792,7 @@ const char* FUN_141a04e70(lua_State* L, int funcindex, int n) {
 namespace f4m_141a04fd0 {
 namespace hkbInternal {
 
-struct HksObject
-{
-    unsigned int t;         // 0x00
-    union
-    {
-        void* ptr;
-        double n;
-    } v;                    // 0x08
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State;
 struct lua_Debug

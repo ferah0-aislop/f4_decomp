@@ -4,6 +4,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -25,6 +26,7 @@
 #include <float.h>
 #include "BSAutoReadLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "ConditionCheckParams.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -698,16 +700,6 @@ struct SPECIAL_REF_DATA
     uint64_t Unk10;                     // 0x10
 };
 
-struct ConditionCheckParams
-{
-    ConditionCheckParams();
-    void InitFromForm(const TESForm* apForm);
-
-    TESObjectREFR* pActionRef;          // 0x0
-    uint64_t Unk08[11];                 // 0x8
-    unsigned int uiUnk60;               // 0x60
-    bool bUnk64;                        // 0x64
-};
 
 class TESCondition
 {
@@ -1315,7 +1307,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     ConditionCheckParams paramdata;
                     NiPointer<TESObjectREFR> spref;
                     ObjectRefHandleManager::GetSmartPointer(hresult, spref);
-                    paramdata.pActionRef = spref;
+                    paramdata.m_actionRef = spref;
                     paramdata.InitFromForm(this);
                     if (!apAlias->QConditions()->IsTrue(paramdata))
                         hresult = DAT_1438cce04;
@@ -1349,7 +1341,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     ConditionCheckParams paramdata;
                     NiPointer<TESObjectREFR> spref;
                     ObjectRefHandleManager::GetSmartPointer(hresult, spref);
-                    paramdata.pActionRef = spref;
+                    paramdata.m_actionRef = spref;
                     paramdata.InitFromForm(this);
                     if (!apAlias->QConditions()->IsTrue(paramdata))
                         hresult = DAT_1438cce04;
@@ -1363,7 +1355,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 if (apAlias->QHasConditions())
                 {
                     ConditionCheckParams paramdata;
-                    paramdata.pActionRef = pPlayer;
+                    paramdata.m_actionRef = pPlayer;
                     paramdata.InitFromForm(this);
                     if (!apAlias->QConditions()->IsTrue(paramdata))
                         break;
@@ -1462,7 +1454,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         ConditionCheckParams paramdata;
                         NiPointer<TESObjectREFR> spref;
                         ObjectRefHandleManager::GetSmartPointer(hresult, spref);
-                        paramdata.pActionRef = spref;
+                        paramdata.m_actionRef = spref;
                         paramdata.InitFromForm(this);
                         if (!apAlias->QConditions()->IsTrue(paramdata))
                             hresult = DAT_1438cce04;
@@ -1526,7 +1518,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 if (apAlias->QHasConditions())
                 {
                     ConditionCheckParams paramdata;
-                    paramdata.pActionRef = pPlayer;
+                    paramdata.m_actionRef = pPlayer;
                     paramdata.InitFromForm(this);
                     if (!apAlias->QConditions()->IsTrue(paramdata))
                         bcreate = false;
@@ -1584,7 +1576,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 if (apAlias->QHasConditions())
                 {
                     ConditionCheckParams paramdata;
-                    paramdata.pActionRef = pPlayer;
+                    paramdata.m_actionRef = pPlayer;
                     paramdata.InitFromForm(this);
                     if (!apAlias->QConditions()->IsTrue(paramdata))
                         break;

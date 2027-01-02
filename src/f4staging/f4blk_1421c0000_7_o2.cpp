@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421c7170
 namespace f4m_1421c7170 {
@@ -1448,9 +1449,7 @@ template <class T, int SID>
 struct AllocatorGH {
 };
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayData {

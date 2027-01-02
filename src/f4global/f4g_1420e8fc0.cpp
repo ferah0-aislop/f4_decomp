@@ -1,12 +1,10 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 template <class T, int Stat> struct AllocatorDH;
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
 
 template <class T, class Allocator, class Policy>
 class ArrayDataBase {

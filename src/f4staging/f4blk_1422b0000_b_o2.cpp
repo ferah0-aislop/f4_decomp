@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1422bb010
 namespace f4m_1422bb010 {
@@ -69,7 +70,7 @@ PtrArray_1422bb0b0* FUN_1422bb0b0(PtrArray_1422bb0b0* dest, PtrArray_1422bb0b0* 
 namespace f4m_1422bb100 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int N> struct AllocatorDH { void* pHeap; };
 
 namespace GFx {
@@ -932,11 +933,7 @@ struct Pair
     Pair(const C1& a, const C2& b) : First(a), Second(b) {}
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-    UPInt GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -1017,10 +1014,7 @@ struct ArrayConstPolicyUnused {
     size_t GetCapacity() const { return Capacity; }
     size_t Capacity;
 };
-struct ArrayDefaultPolicy {
-    size_t GetCapacity() const { return Capacity; }
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID>
 struct AllocatorDH {
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
@@ -1092,10 +1086,7 @@ struct ArrayConstPolicyUnused {
     size_t GetCapacity() const { return Capacity; }
     size_t Capacity;
 };
-struct ArrayDefaultPolicy {
-    size_t GetCapacity() const { return Capacity; }
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T, int SID>
 struct AllocatorDH {
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
@@ -1176,11 +1167,7 @@ struct Pair {
     C2 Second;
 };
 
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Scaleform SDK (AllocatorDH)
 template <class T, int SID>

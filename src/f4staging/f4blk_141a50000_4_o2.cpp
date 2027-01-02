@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a540c0
 namespace f4m_141a540c0 {
@@ -122,12 +123,7 @@ namespace hkbInternal
         int boolean;
     };
 
-    // src: PC_PDB_2019 (hkbInternal::HksObject, 16 bytes)
-    struct HksObject
-    {
-        unsigned int t;    // 00
-        HksValue v;        // 08
-    };
+    using ::hkbInternal::HksObject;
 
     void hkss_objectCopy(HksObject* __restrict destination, const HksObject* __restrict source, unsigned __int64 numObjects)
     {
@@ -479,7 +475,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    struct HksObject { uint64_t unk00; uint64_t unk08; };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {

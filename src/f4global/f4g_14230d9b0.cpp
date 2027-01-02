@@ -1,6 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp, FontDataCompactedSwf::Read (line 1078) and Normalizer (line 925)
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
 // Library templates and inline helpers copied (not #included) from:
@@ -107,21 +109,6 @@ public:
     static inline void  Free(void* p) { return DAT_146577eb0->Free(p); }
 };
 
-// Kernel/SF_Array.h
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-
-    UPInt GetCapacity()    const      { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 
 // Kernel/SF_Allocator.h
 template<int SID>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14025c0d0
 namespace f4m_14025c0d0 {
@@ -412,7 +413,6 @@ struct CollisionShapeScatterTable
     void* pTable;                            // +0x20
 };
 
-struct NoOpPreviousValueFunctor {};          // src: PDB 1.10.155
 
 unsigned int* FUN_141b10830(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 bool FUN_140258150(CollisionShapeScatterTable* self, void* table, unsigned int crc,

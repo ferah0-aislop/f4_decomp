@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420cc090
@@ -35,12 +36,7 @@ struct AllocatorLH : ConstructorMov<T>
 {
 };
 
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 GetCapacity() const { return Capacity; }
-
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -80,7 +76,7 @@ namespace f4m_1420cc130 {
 namespace Scaleform {
 
 template <class T, int N> struct AllocatorLH {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx { namespace AS3 {
 class Value { public: char data[0x20]; };
@@ -127,10 +123,7 @@ void ArrayDataBase<GFx::AS3::Value, AllocatorLH<GFx::AS3::Value, 331>, ArrayDefa
 namespace f4m_1420cc1d0 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
-struct ArrayDefaultPolicy {
-    UPInt GetCapacity() const { return Capacity; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 template <class T>
 class ConstructorCPP {
 public:

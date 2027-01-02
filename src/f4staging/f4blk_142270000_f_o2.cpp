@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14227f450
 namespace f4m_14227f450 {
@@ -193,17 +194,7 @@ struct AllocatorLH : ConstructorMov<T>
     static bool IsMovable() { return true; }
 };
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
 struct ArrayConstPolicy
@@ -523,7 +514,7 @@ namespace Scaleform
     typedef __int64 SPInt;
 
     template <class C> class Ptr { public: C* pObject; };
-    struct ArrayDefaultPolicy { UPInt Capacity; };
+    using ::Scaleform::ArrayDefaultPolicy;
     template <class T, int SID, class SizePolicy> class ArrayLH { public: T* Data; UPInt Size; SizePolicy Policy; };
     template <class T> class RangeData { public: SPInt Index; UPInt Length; T Data; };
 
@@ -640,14 +631,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -783,14 +767,7 @@ struct AllocatorLH
     static void Free(void* p) { DAT_146577eb0->Free(p); }
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return false; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase
@@ -1024,7 +1001,7 @@ namespace Scaleform
 		T Data;           // 10
 	};
 
-	struct ArrayDefaultPolicy { size_t Capacity; };
+	using ::Scaleform::ArrayDefaultPolicy;
 
 	template <class T, int SID> struct AllocatorLH
 	{
@@ -1207,12 +1184,7 @@ struct AllocatorLH : ConstructorMov<T>
 {
 };
 
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 GetCapacity() const { return Capacity; }
-
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase

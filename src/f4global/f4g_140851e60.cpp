@@ -19,6 +19,7 @@
 #include <math.h>
 #include <new>
 #include "BSFastNavmeshTriHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // src: PC_PDB_2019 0x140851e60 (function name, parameter and local names, the policy's layout)
 // Partial layouts use the PDB bases and fields needed here. Unused bases are folded into their derived types.
@@ -371,9 +372,6 @@ struct NodeMapEntry
     NodeMapEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 namespace BSCRC32
 {

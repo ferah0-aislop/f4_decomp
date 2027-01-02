@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "ConditionCheckParams.h"
 
 
 // @f4 0x1404d7030
@@ -970,10 +971,6 @@ public:
 
 extern PlayerCharacter* DAT_145aa4388;  // the player
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

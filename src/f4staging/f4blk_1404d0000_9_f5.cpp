@@ -8,16 +8,13 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d98f0
 namespace f4m_1404d98f0 {
 class BGSLocation;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESObjectREFRHandle;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-};
 
 // Walks a BSTArray's elements.
 template <class T>
@@ -116,9 +113,9 @@ public:
 bool Script::LocationHasPlayerOwnedWorkshopConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.pActionRef)
+    if (arData.m_actionRef)
     {
-        BGSLocation* pLocation = FUN_14040eff0(arData.pActionRef);
+        BGSLocation* pLocation = FUN_14040eff0(arData.m_actionRef);
         if (pLocation)
         {
             for (const TESObjectREFRHandle& hWorkshop : *FUN_1401f65e0())

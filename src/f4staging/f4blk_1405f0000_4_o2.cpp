@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1405f4000
 namespace f4m_1405f4000 {
@@ -243,15 +244,6 @@ public:
     struct AliasesAccess; // src: PC_PDB_2019 0x1405f42c0
 };
 
-// src: RTTI and reasoned field names
-class BGSBaseAlias {
-public:
-    virtual ~BGSBaseAlias();
-
-    const char* aliasName;
-    TESQuest* owningQuest;
-    uint32_t aliasID;
-};
 
 // src: PC_PDB_2019 0x1405f42c0
 struct BSTSmallIndexScatterTableUtil {
@@ -296,7 +288,7 @@ void BSTSmallIndexScatterTable<AliasTableTraits>::InitFrom(const AliasArray& arC
         for (uint32_t i = 0; i < ausContainerSize; ++i) {
             const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases = arContainer;
             const uint32_t bucketMask = mask;
-            uint32_t hash = aliases[i]->aliasID & bucketMask;
+            uint32_t hash = aliases[i]->uiAliasID & bucketMask;
             uint32_t* slot = &entries[hash];
             if (entries[hash] == 0xFFFFFFFF) {
                 *slot = (i << 16) | 0xFFFF;
@@ -307,7 +299,7 @@ void BSTSmallIndexScatterTable<AliasTableTraits>::InitFrom(const AliasArray& arC
                 } while (entries[freeIndex] != 0xFFFFFFFF);
                 uint32_t freeIdx = freeIndex;
                 uint32_t other = *slot;
-                uint32_t otherHash = aliases[other >> 16]->aliasID & bucketMask;
+                uint32_t otherHash = aliases[other >> 16]->uiAliasID & bucketMask;
                 if (otherHash == hash) {
                     entries[freeIdx] = (i << 16) | (other & 0xFFFF);
                     entries[hash] = (entries[hash] & 0xFFFF0000) | freeIdx;

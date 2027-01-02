@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404cd070
 namespace f4m_1404cd070 {
@@ -338,10 +339,6 @@ bool Cmd_GetDayOfWeek_Eval(ConditionCheckParams& params, void* param1, void* par
 namespace f4m_1404cd320 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the player character (only the sleep flag is used here)
 struct PlayerCharacter {
@@ -1228,10 +1225,6 @@ bool Cmd_GetSpellUsageNum_Eval(ConditionCheckParams& params, void* param1, void*
 namespace f4m_1404cdd00 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

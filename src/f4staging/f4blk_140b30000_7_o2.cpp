@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BGSBaseAlias.h"
 
 // @f4 0x140b37020
 namespace f4m_140b37020 {
@@ -763,18 +764,6 @@ int FUN_140b37eb0(void* self, Owner6* obj)
 
 // @f4 0x140b37ee0
 namespace f4m_140b37ee0 {
-// src: PDB 1.10.155  (BGSBaseAlias_vtbl)
-struct BGSBaseAlias
-{
-    virtual void Destroy() {}
-    virtual bool Load(void*) { return false; }
-    virtual void InitItem(void*) {}
-    virtual void* QType() { return nullptr; }
-    virtual void* QExternalQuest() { return nullptr; }
-    virtual void ClearExternalQuest() {}
-    virtual void UpdateFromExternalAlias() {}
-    virtual void* GetLinkedAlias() { return nullptr; }
-};
 
 // Callback that refreshes an alias from its external source; result is a ForEachRes.
 // src: PDB 1.10.155

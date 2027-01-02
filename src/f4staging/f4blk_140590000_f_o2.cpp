@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x14059f1d0
 namespace f4m_14059f1d0 {
@@ -243,14 +244,6 @@ namespace f4m_14059f600 {
 // Forward declarations
 
 
-// ConditionCheckParams — local at [rsp+20h]
-// Frame: 0x90 total, shadow 0x20, locals 0x70
-// pParentQuest (8 bytes) + ConditionCheckParams = 0x70
-// ConditionCheckParams = 0x68 bytes
-struct ConditionCheckParams
-{
-    char pad[0x68];
-};
 
 // BGSScenePhase layout from PDB 1.10.155
 struct BGSScenePhase

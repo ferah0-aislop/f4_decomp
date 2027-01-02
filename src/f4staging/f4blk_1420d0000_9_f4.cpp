@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420d9140
 namespace f4m_1420d9140 {
@@ -1760,12 +1761,7 @@ namespace Scaleform
     {
     };
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-    private:
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, the base of the allocators of the local heap)
     template <int Tag>

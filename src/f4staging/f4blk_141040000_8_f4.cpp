@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141048330
 namespace f4m_141048330 {
@@ -149,7 +150,6 @@ public:
 
 struct ScatterEntry;
 struct AlwaysMatchFunctor {};
-struct NoOpPreviousValueFunctor {};
 
 bool FUN_141047090(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);
@@ -376,7 +376,6 @@ public:
 
 struct ScatterEntry;
 struct AlwaysMatchFunctor {};
-struct NoOpPreviousValueFunctor {};
 
 bool FUN_141047090(void* apKernel, ScatterEntry* apEntries, unsigned int auiHash,
                    const BGSObjectInstance& arKey, AlwaysMatchFunctor& arFunctor);

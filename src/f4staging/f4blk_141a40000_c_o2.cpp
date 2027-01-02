@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a4c220
 namespace f4m_141a4c220 {
@@ -405,12 +406,7 @@ namespace hkbInternal
     struct lua_State;
     struct hksInstruction;
 
-    // src: PC_PDB_2019 (HksObject, 16 bytes): a type tag and a value
-    struct HksObject
-    {
-        unsigned int t;            // 0x00
-        unsigned __int64 v;        // 0x08 HksValue
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a51000
 namespace f4m_141a51000 {
@@ -157,16 +159,9 @@ void FUN_141a510c0(void* apArg1, Object* apArg2)
 namespace f4m_141a510d0 {
 namespace hkbInternal {
 
-// A script value: an 8-byte tagged slot in the object representation.
-struct HksValue {
-    void* m_data;
-};
+using ::hkbInternal::HksValue;
 
-// A script object value: a type tag followed by its value.
-struct HksObject {
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 void hks_obj_newnil(HksObject* ret);
 
@@ -222,18 +217,9 @@ namespace f4m_141a510f0 {
 
 namespace hkbInternal
 {
-union HksValue
-{
-    void* m_pointer;
-    double m_number;
-    unsigned long long m_raw;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject
-{
-    unsigned int t; // 0x00
-    HksValue v;     // 0x08
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -914,10 +900,10 @@ namespace hkbInternal {
 	struct HksCompilerSettings;
 }
 namespace hkbInternal {
-	struct HksObject;
+	using ::hkbInternal::HksObject;
 }
 namespace hkbInternal {
-	union HksValue;
+	using ::hkbInternal::HksValue;
 }
 namespace hkbInternal { namespace LuaPlus {
 	class LuaObject;
@@ -1023,30 +1009,8 @@ namespace hkbInternal {
 	using ::hkbInternal::HksError;
 }
 namespace hkbInternal {
-	union HksValue
-	{
-		union
-		{
-			hkbInternal::hks::cclosure* cClosure;
-			hkbInternal::hks::HksClosure* closure;
-			hkbInternal::hks::UserData* userData;
-			hkbInternal::hks::HashTable* table;
-			hkbInternal::hks::StructInst* tstruct;
-			hkbInternal::hks::InternString* str;
-			hkbInternal::lua_State* thread;
-			void* ptr;
-			float number;
-			unsigned int native;
-			int boolean;
-		};
-	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
 }
 namespace hkbInternal { namespace hks {
 	struct ApiStack
@@ -1321,17 +1285,7 @@ struct Closure {
 };
 }
 
-struct HksObject {
-    enum Type {
-        TTable = 5
-    };
-
-    Type t;
-    union {
-        hks::Closure* closure;
-        hks::Table* table;
-    } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct ApiStack {

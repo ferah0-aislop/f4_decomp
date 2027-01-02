@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420b9a40
 #pragma push_macro("SF_MAX_UPINT")
@@ -166,12 +167,8 @@ private:
 };
 
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Array.h:33-46,78-198,455,575-591
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-    UPInt Capacity;
-};
+
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T>
 class ArrayLH

@@ -1,4 +1,6 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform {
 
@@ -63,12 +65,6 @@ public:
     T* pObject;
 };
 
-// How an array grows.
-struct ArrayDefaultPolicy {
-    ArrayDefaultPolicy() : Capacity(0) {}
-
-    size_t Capacity;
-};
 
 // The storage of an array.
 template <class T, class SizePolicy>

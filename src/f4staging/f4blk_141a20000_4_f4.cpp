@@ -4,6 +4,7 @@
 #include <new>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a241a0
 namespace f4m_141a241a0 {
@@ -14,7 +15,7 @@ namespace f4m_141a241a0 {
 namespace hkbInternal
 {
     struct lua_State;
-    struct HksObject;
+    using ::hkbInternal::HksObject;
 
     using ::hkbInternal::HksObjectType;
     using ::hkbInternal::TNONE;
@@ -48,12 +49,6 @@ namespace hkbInternal
         int boolean;
     };
 
-    // src: PDB 1.10.155 (members, the size, 0x10)
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
-    };
 
     namespace hks
     {

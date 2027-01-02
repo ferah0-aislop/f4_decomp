@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x14212d770 (function name, parameter names pfilename, pinfo, getTagCount and loadConstants, local names fileName, loc, fileDataKey and pi)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -76,11 +77,6 @@ private:
     Elem* pObject;
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
 
 // src: PDB 1.10.155 (class template, the global-heap array allocator and its Free)
 template <int StatTag>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420da720
 namespace f4m_1420da720 {
@@ -681,11 +682,7 @@ namespace f4m_1420daba0 {
 // src: PDB 1.10.155 (class, struct, enumeration, member and method names, layouts and template arguments of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, member Capacity; the array of the slot records)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Tag, class PolicyType>
     class ArrayLH

@@ -3,12 +3,13 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423edb90
 namespace f4m_1423edb90 {
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {};
+using ::Scaleform::ArrayDefaultPolicy;
 
 
 class Range

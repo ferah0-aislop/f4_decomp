@@ -6,6 +6,7 @@
 #include "TESFullName.h"
 #include "MEM_CONTEXT.h"
 #include "TESCondition.h"
+#include "BGSBaseAlias.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -40,7 +41,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-class BGSBaseAlias;
 class BGSLocation;
 class BGSQuestObjective;
 class TESFile;
@@ -339,16 +339,6 @@ public:
     uint8_t unknown020[0x18];
 };
 
-// src: PDB 1.10.155 (the virtual functions and the member; the size, 0x28)
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-    virtual void unknown008(void);
-    virtual void InitItem(TESForm* apForm) = 0;
-
-    uint8_t unknown008data[0x20];
-};
 
 // src: PDB 1.10.155 (struct QUEST_STAGE_DATA: the members)
 struct QUEST_STAGE_DATA

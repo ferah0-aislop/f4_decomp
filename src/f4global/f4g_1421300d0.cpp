@@ -1,5 +1,7 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Scaleform::GFx::Resource vftable
 extern const void* const DAT_142eafc20[];
@@ -73,12 +75,6 @@ namespace Scaleform
         C* pObject;
     };
 
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        UPInt Capacity;
-    };
 
     template <class T>
     class ArrayLH

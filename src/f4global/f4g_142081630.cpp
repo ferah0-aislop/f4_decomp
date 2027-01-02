@@ -1,3 +1,4 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <string.h>
@@ -5,6 +6,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_DisplayTraitsType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform
 {
 template <size_t Cap, size_t Align, class Policy>
@@ -132,15 +134,6 @@ public:
   Elem& operator*() const { return *pObject; } Elem* operator->() const { return pObject; }
 private:
   Elem* pObject;
-};
-// src: PDB 1.10.155 (struct)
-struct ArrayDefaultPolicy
-{
-  ArrayDefaultPolicy() : Capacity(0) {} size_t GetCapacity() const { return Capacity; }
-  bool NeverShrinking() const { return false; } size_t GetGranularity() const { return 4; }
-  void SetCapacity(size_t capacity) { Capacity = capacity; }
-private:
-  size_t Capacity;
 };
 // src: PDB 1.10.155 (class template)
 template <class T>

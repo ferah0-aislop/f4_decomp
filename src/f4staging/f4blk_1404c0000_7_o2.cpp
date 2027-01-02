@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "ActorValueInfo.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404c7090
 namespace f4m_1404c7090 {
@@ -573,10 +574,6 @@ bool FUN_1404c7630(ConditionCheckParams& data, TESObjectREFR* other, void* other
 
 // @f4 0x1404c7810
 namespace f4m_1404c7810 {
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -613,10 +610,6 @@ bool Cmd_GetPos_Eval(ConditionCheckParams& params, int32_t axis, void* param2, f
 
 // @f4 0x1404c78b0
 namespace f4m_1404c78b0 {
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -869,11 +862,7 @@ public:
 };
 
 // src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
+
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)

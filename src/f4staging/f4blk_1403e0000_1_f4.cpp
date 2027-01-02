@@ -15,6 +15,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "NiColor.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1403e1000
 namespace f4m_1403e1000 {
@@ -783,7 +784,6 @@ public:
 };
 extern void FUN_1427d6160(NiNode* apObject, NiColor* apColor);
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned); }
-struct NoOpPreviousValueFunctor {};
 template<class V> struct RefMap {
     char tableState[0x20];
     void* table;

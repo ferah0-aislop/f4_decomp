@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSVisit_BSVisitControl.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1401b1000
 namespace f4m_1401b1000 {
@@ -558,9 +559,6 @@ namespace f4m_1401b17f0 {
 struct KeywordFunctionParameters;
 typedef void (*KeywordFunction)(const KeywordFunctionParameters* params);
 
-struct NoOpPreviousValueFunctor {
-    unsigned char unused;
-};
 
 extern "C" {
 extern unsigned char DAT_1458d4ab0;         // registration flag

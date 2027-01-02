@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <string.h>
 #include <intrin.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a420e0
 namespace f4m_141a420e0 {
@@ -26,7 +27,7 @@ namespace f4m_141a42130 {
 namespace hkbInternal {
 
 struct lua_State;
-struct HksObject;
+using ::hkbInternal::HksObject;
 
 struct StackValue
 {
@@ -43,10 +44,6 @@ struct lua_State
     StackValue* object;
 };
 
-struct HksObject
-{
-    uint8_t unknown000[1];
-};
 
 void hksL_checktable(lua_State* state, int index);
 
@@ -384,10 +381,7 @@ union HksValue {
   void *ptr;
   float number;
 };
-struct HksObject {
-  unsigned t;
-  HksValue v;
-};
+using ::hkbInternal::HksObject;
 struct lua_State;
 extern void hks_obj_rawgeti(lua_State *, const HksObject *, int, HksObject *);
 struct lua_State {
@@ -474,12 +468,7 @@ namespace f4m_141a42890 {
 // Havok Script (hks) table library: sort, as Lua 5.1's ltablib.c, with the hks stack inlines.
 namespace hkbInternal
 {
-    struct HksObject
-    {
-        uint32_t t;
-        uint32_t pad;
-        void* v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State
     {
@@ -810,7 +799,7 @@ int FUN_141a42cb0(int64_t *argument1)
 namespace f4m_141a42ce0 {
 namespace hkbInternal {
 union HksValue { void *pointer; float number; };
-struct HksObject { unsigned t; HksValue v; };
+using ::hkbInternal::HksObject;
 struct lua_State {
     char callState[72];
     struct ApiStack { HksObject *top, *base; } m_apistack;
@@ -911,11 +900,7 @@ namespace hkbInternal
 {
 struct lua_State;
 
-struct HksObject
-{
-    unsigned int t;
-    void* v;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_Debug
 {

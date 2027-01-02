@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142134070
 namespace f4m_142134070 {
@@ -254,9 +255,7 @@ extern SF_Allocator* DAT_146577eb0;
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    uint8_t reserved[8];
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int N>
 struct AllocatorLH {};

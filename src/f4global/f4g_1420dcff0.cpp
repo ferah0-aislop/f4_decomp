@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 namespace Scaleform
 {
@@ -47,10 +48,6 @@ namespace Scaleform
 
     class MemoryHeap;
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
 
     template <class T, int SID>
     struct AllocatorDH

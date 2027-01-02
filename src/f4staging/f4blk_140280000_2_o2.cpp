@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "MovementAgent.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140282020
 namespace f4m_140282020 {
@@ -570,10 +571,6 @@ namespace f4m_140282840 {
 struct MovementAgent;
 struct BSFixedString;
 struct IBSTCreator;
-struct NoOpPreviousValueFunctor
-{
-    uint8_t unused;
-};
 
 struct BSTScatterTableBase_282840
 {

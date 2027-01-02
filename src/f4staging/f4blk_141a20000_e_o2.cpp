@@ -12,6 +12,7 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a2e200
 namespace f4m_141a2e200 {
@@ -39,10 +40,7 @@ union HksValue {
     unsigned native;
     int boolean;
 };
-struct HksObject {
-    unsigned t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 namespace hks {
 struct CallStack {
     struct ActivationRecord {

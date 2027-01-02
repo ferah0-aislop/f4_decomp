@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1423f0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423fcd00
 namespace f4m_1423fcd00 {
@@ -407,19 +409,7 @@ namespace Scaleform
     // The library's global heap pointer has no name in the shared map.
     extern MemoryHeap* DAT_146577eb0;
 
-    // src: PDB 1.10.155 (struct, the array policy: the capacity member)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        size_t GetCapacity() const { return Capacity; }
-        size_t GetMinCapacity() const { return 0; }
-        bool NeverShrinking() const { return false; }
-        size_t GetGranularity() const { return 4; }
-        void SetCapacity(size_t c) { Capacity = c; }
-
-    private:
-        size_t Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (struct, the allocation info passed to the heap: the statistics id)
     struct AllocInfo

@@ -1,5 +1,6 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_Value.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 inline void* operator new(size_t, void* ptr) { return ptr; }
 inline void operator delete(void*, void*) {}
@@ -27,7 +28,6 @@ public:
 };
 
 template<class T, int Stat> struct AllocatorGH {};
-struct ArrayDefaultPolicy { size_t Capacity; };
 
 template<class T, class Alloc, class Policy>
 class ArrayData {

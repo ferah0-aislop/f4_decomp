@@ -7,6 +7,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // Scaleform::String::InitStruct vftable
 extern const void* const DAT_142eaf310[];
@@ -60,10 +61,6 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
 
     template <class T, int SID>
     struct AllocatorDH

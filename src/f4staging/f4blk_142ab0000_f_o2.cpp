@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x142abf000
 namespace f4m_142abf000 {
@@ -774,9 +775,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint32_t value, uint32_t seed);
 }
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct BSTScatterTable {
     uint8_t pad[0x618];

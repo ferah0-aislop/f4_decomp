@@ -4,6 +4,8 @@
 #include <string.h>
 #include <stddef.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a56000
 namespace f4m_141a56000 {
@@ -409,17 +411,7 @@ void FUN_141a563e0(hkbInternal::lua_State* state, float value)
 namespace f4m_141a56400 {
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
+    using ::hkbInternal::HksObject;
 
     namespace hks
     {
@@ -690,16 +682,9 @@ namespace hkbInternal
 {
 struct hksInstruction;
 
-union HksValue
-{
-    void* ptr;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject
-{
-    unsigned t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -1160,12 +1145,7 @@ namespace hkbInternal
         int boolean;
     };
 
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 

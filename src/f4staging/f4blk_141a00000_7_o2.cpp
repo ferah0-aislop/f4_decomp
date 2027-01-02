@@ -13,6 +13,8 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a07080
 namespace f4m_141a07080 {
@@ -173,12 +175,7 @@ namespace hkbInternal
         int boolean;
     };
 
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 
@@ -211,7 +208,7 @@ namespace hkbInternal
 namespace f4m_141a072a0 {
 // src: PC_PDB_2019 0x141a072a0
 namespace hkbInternal {
-struct HksObject { unsigned int t; unsigned long long v; };
+using ::hkbInternal::HksObject;
 namespace hks {
 struct HashTable { HksObject getByString(HksObject key) const; };
 struct HksGlobal { char pad[0x208]; HksObject m_metaNames[1]; };
@@ -483,10 +480,10 @@ namespace hkbInternal {
 	struct HksCompilerSettings;
 }
 namespace hkbInternal {
-	struct HksObject;
+	using ::hkbInternal::HksObject;
 }
 namespace hkbInternal {
-	union HksValue;
+	using ::hkbInternal::HksValue;
 }
 namespace hkbInternal { namespace LuaPlus {
 	class LuaObject;
@@ -621,30 +618,8 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal {
-	union HksValue
-	{
-		union
-		{
-			hkbInternal::hks::cclosure* cClosure;
-			hkbInternal::hks::HksClosure* closure;
-			hkbInternal::hks::UserData* userData;
-			hkbInternal::hks::HashTable* table;
-			hkbInternal::hks::StructInst* tstruct;
-			hkbInternal::hks::InternString* str;
-			hkbInternal::lua_State* thread;
-			void* ptr;
-			float number;
-			unsigned int native;
-			int boolean;
-		};
-	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
 }
 namespace hkbInternal { namespace hks {
 	struct ApiStack
@@ -1482,12 +1457,7 @@ namespace hkbInternal
         int boolean;
     };
 
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        HksValue v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 

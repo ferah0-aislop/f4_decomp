@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14206c170
 namespace f4m_14206c170 {
@@ -188,11 +189,7 @@ struct AllocatorLH : ConstructorMov<T>
     static void Free(void* p) { Memory::Free(p); }
 };
 
-// src: Scaleform SDK (ArrayDefaultPolicy)
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Scaleform SDK (ArrayDataBase)
 template <class T, class Allocator, class SizePolicy>

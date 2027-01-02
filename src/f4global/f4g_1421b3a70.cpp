@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x1421b3a70 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and local names, layouts, base classes, template arguments, virtual slots, helpers)
@@ -64,13 +65,6 @@ namespace Scaleform
         static void operator delete(void* p) { Memory::Free(p); }
     };
 
-    // src: PDB 1.10.155 (member, GetCapacity)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 GetCapacity() const { return Capacity; }
-
-        unsigned __int64 Capacity;
-    };
 
     // src: PDB 1.10.155 (Free)
     template <class T, int Id>

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421b0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1421b2000
@@ -151,7 +152,7 @@ template <int N>
 class NewOverrideBase {};
 
 template<class T, int N> struct AllocatorLH_POD {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class A, class P>
 struct ArrayDataBase
@@ -257,7 +258,7 @@ template <int N>
 class NewOverrideBase {};
 
 template<class T, int N> struct AllocatorLH_POD {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template<class T, class A, class P>
 struct ArrayDataBase

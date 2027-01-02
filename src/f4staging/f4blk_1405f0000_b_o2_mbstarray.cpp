@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1405fbd70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -60,7 +61,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef NiPointer<TESObjectREFR> RefPointer;
-struct ConditionCheckParams { TESObjectREFR* pActionRef; };
 class TESCondition {
 public:
     void* pHead;
@@ -112,10 +112,10 @@ extern "C" int FUN_1405fbd70(const lambda_closure* capture, RefHandle& ahRef)
             bool create = true;
             if (capture->apCheckParams)
             {
-                capture->apCheckParams->pActionRef = spref.m_pObject;
+                capture->apCheckParams->m_actionRef = spref.m_pObject;
                 create = !capture->target->objConditions.pHead ||
                     capture->target->objConditions.IsTrue(*capture->apCheckParams);
-                capture->apCheckParams->pActionRef = 0;
+                capture->apCheckParams->m_actionRef = 0;
             }
             if (create)
             {

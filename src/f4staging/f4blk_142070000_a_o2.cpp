@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14207a010
 namespace f4m_14207a010 {
@@ -763,10 +764,7 @@ struct StringDataPtr
     unsigned __int64 Size;
 };
 
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 GrowSize;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // Header of one resizable position table.
 template <class T, int SID, class Policy = ArrayDefaultPolicy>

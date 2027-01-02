@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // True when a form name has no characters.
 inline bool IsEmptyName(const char* apName) { return strlen(apName) == 0; }
@@ -30,9 +31,6 @@ struct IngredientCountEntry
     IngredientCountEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<TESBoundObject*>)
 inline uint32_t CalculateHash(TESBoundObject* const& arKey)

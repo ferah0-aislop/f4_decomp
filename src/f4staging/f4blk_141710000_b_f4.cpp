@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14171b7b0
 namespace f4m_14171b7b0 {
@@ -122,7 +123,6 @@ template <class V> struct BehaviorMap {
 };
 typedef BehaviorMap<BehaviorGraphCounts> GraphTable;
 typedef GraphTable::Slot GraphEntry;
-struct NoOpPreviousValueFunctor {};
 // Entry allocation receives the kernel and its slot array. Growth takes the kernel alone.
 extern GraphEntry *FUN_14171a3b0(GraphTable *, GraphEntry *);
 extern void FUN_14171b410(GraphTable *);

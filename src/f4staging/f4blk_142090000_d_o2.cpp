@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142090000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x14209d0a0
@@ -132,7 +133,7 @@ namespace f4m_14209d190 {
 // src: PC_PDB_2019 0x14209d190
 namespace Scaleform {
 
-struct ArrayDefaultPolicy { unsigned __int64 Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class P = ArrayDefaultPolicy> class ArrayDH
 {
@@ -216,7 +217,7 @@ namespace f4m_14209d240 {
 // src: PC_PDB_2019 0x14209d240
 namespace Scaleform {
 
-struct ArrayDefaultPolicy { unsigned __int64 Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class P = ArrayDefaultPolicy> class ArrayDH
 {
@@ -1057,11 +1058,7 @@ namespace f4m_14209d960 {
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, members Data, Size and Policy; the array of the slot records)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Tag, class PolicyType>
     class ArrayLH

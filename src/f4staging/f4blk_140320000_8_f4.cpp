@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 
 // @f4 0x140328160
@@ -109,7 +110,6 @@ public:
   unsigned uiChunkSize;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 inline unsigned HashKey(const unsigned &key) {
   unsigned hash;

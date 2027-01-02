@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <atomic>
 #include <stdint.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423ed030
 namespace f4m_1423ed030 {
@@ -438,7 +439,7 @@ public:
     T* pObject;
     bool Owner;
 };
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int Stat, class Policy> class ArrayLH {
 public:
     T* Data;

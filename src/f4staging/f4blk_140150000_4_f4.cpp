@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140154800
 namespace f4m_140154800 {
@@ -42,7 +43,6 @@ struct FormMapKernel;
 struct AlwaysMatchExtractValueFunctor {
   TESForm **value;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_140156210(FormMapKernel *self, FormMapEntry *apTable, unsigned int auiHashValue, unsigned int const &arKey,
                           AlwaysMatchExtractValueFunctor &arFunctor);
 extern bool FUN_1401569d0(FormMapKernel *self, FormMapEntry *apTable, unsigned int auiHashValue, unsigned int const &aKey,

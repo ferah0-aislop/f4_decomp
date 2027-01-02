@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x142160750 (function name, parameter names arr, start, end and less, local names stack and Threshold)
 // src: PDB 1.10.155 (class, struct, member, method names, layouts and template arguments of the stand-in types)
@@ -7,12 +8,6 @@ namespace Scaleform
 {
     class MemoryHeap;
 
-    // src: PDB 1.10.155 (struct, member Capacity)
-    struct ArrayDefaultPolicy
-    {
-    private:
-        unsigned __int64 Capacity;
-    };
 
     // src: PDB 1.10.155 (struct template, the allocator with the heap of the address)
     template <class Elem, int StatTag>

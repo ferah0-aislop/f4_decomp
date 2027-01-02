@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_1420f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <xmmintrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420fd480
 namespace f4m_1420fd480 {
@@ -183,21 +185,7 @@ namespace Scaleform
     {
     };
 
-    // src: PDB 1.10.155 (member, constructor, the capacity rules)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-
-        unsigned __int64 GetMinCapacity() const { return 0; }
-        unsigned __int64 GetGranularity() const { return 4; }
-        bool NeverShrinking() const { return 0; }
-
-        unsigned __int64 GetCapacity() const { return Capacity; }
-        void SetCapacity(unsigned __int64 capacity) { Capacity = capacity; }
-
-    private:
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (members, constructor, destructor, ResizeNoConstruct and its parameters)
     template <class Element, class Allocation, class Sizing>

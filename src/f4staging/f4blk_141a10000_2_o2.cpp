@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a10000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a120a0
@@ -954,11 +955,7 @@ struct hksInstruction {
 	unsigned int code;
 };
 
-struct HksObject {
-	unsigned int t;
-	unsigned int reserved;
-	unsigned __int64 value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct ActivationRecord {

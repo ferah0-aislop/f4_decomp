@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140d14a80
 namespace f4m_140d14a80 {
@@ -198,7 +199,6 @@ struct MapEntry {
   CreatedMagicItemData value;
   MapEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct MapKernel {
   unsigned int flags, capacity, freeCount, freeIndex;
   MapEntry *sentinel;

@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142160000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <cstring>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142166100
 namespace f4m_142166100 {
@@ -306,12 +308,8 @@ typedef unsigned int UInt32;
 typedef unsigned __int64 UPInt;
 
 // The growth policy of Scaleform's arrays: it holds the capacity.
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
 
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // An array allocated in the local heap of its owner.
 template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1417160e0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -131,9 +132,6 @@ public:
     T* pPtr;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 struct NameToIDEntry
 {

@@ -9,6 +9,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 }
@@ -334,10 +335,6 @@ namespace Scaleform {
 template<int MinCapacity=0, int Granularity=4, bool NeverShrink=false>
 struct ArrayConstPolicy
 {
-};
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
 };
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
 {

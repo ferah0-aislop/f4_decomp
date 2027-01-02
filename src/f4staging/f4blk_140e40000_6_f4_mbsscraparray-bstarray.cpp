@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140e465d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -192,7 +193,6 @@ struct ReferenceHandleVisitor {
 struct RemoveInvalidKnowledge {
   RemoveInvalidKnowledge() {}
 };
-struct NoOpPreviousValueFunctor {};
 class BGSStoryEventManager;
 struct AttractionDelayMap {
   char kernel[0x20];

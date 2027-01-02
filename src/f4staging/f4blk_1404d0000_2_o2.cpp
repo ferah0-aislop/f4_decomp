@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TESForm.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d20a0
 namespace f4m_1404d20a0 {
@@ -691,12 +692,6 @@ class TESObjectREFR;
 class BGSLocation;
 class BGSKeyword;
 
-// src: CommonLibF4 Script.h
-struct ConditionCheckParams
-{
-    TESObjectREFR* actionRef;
-    unsigned char unknown008[0x60];
-};
 
 class ConsoleLog;
 extern ConsoleLog* DAT_1458e0ae0;                      // ConsoleLog::singleton (src: CommonLibF4 Console.h, id 689441)
@@ -742,10 +737,6 @@ public:
 
 extern __declspec(thread) TESQuest* DAT_146a8c850;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -800,10 +791,6 @@ public:
 
 extern __declspec(thread) TESQuest* DAT_146a8c850;  // the quest the condition runs for
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

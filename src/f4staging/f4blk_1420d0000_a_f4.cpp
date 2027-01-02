@@ -3,15 +3,13 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420da8c0
 namespace f4m_1420da8c0 {
 namespace Scaleform
 {
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int Stat>
 struct AllocatorLH;

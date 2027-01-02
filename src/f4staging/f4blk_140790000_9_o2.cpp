@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140799080
 #pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
@@ -457,9 +458,6 @@ struct PathBuilderFactoryMap
     PathBuilderFactoryEntry* entries;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern "C" void* FUN_14028a4f0();
 extern "C" void FUN_141b107a0(unsigned int* aiCRC, unsigned int aData, unsigned int aiCRCStart);

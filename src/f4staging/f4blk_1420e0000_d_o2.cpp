@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420ed060
 namespace f4m_1420ed060 {
@@ -46,11 +47,7 @@ namespace f4m_1420ed090 {
 // src: PDB 1.10.155 (member names, layouts, template arguments, enumerators)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorDH

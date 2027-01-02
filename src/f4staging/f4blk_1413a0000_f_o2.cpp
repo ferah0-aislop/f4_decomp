@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BGSBaseAlias.h"
 
 // @f4 0x1413af020
 namespace f4m_1413af020 {
@@ -31,18 +32,6 @@ int FUN_1413af020(void* self, Closable21e* target)
 
 // @f4 0x1413af050
 namespace f4m_1413af050 {
-// BGSBaseAlias vtable; UpdateFromExternalAlias sits at slot 6 (offset 0x30). // src: PDB 1.10.155
-struct BGSBaseAlias
-{
-    virtual void dtor() = 0;
-    virtual bool Load(void* file) = 0;
-    virtual void InitItem(void* form) = 0;
-    virtual void* QType() = 0;
-    virtual void* QExternalQuest() = 0;
-    virtual void ClearExternalQuest() = 0;
-    virtual void UpdateFromExternalAlias() = 0; // src: PDB 1.10.155
-    virtual void* GetLinkedAlias() = 0;
-};
 
 // Lambda helper: refresh a message alias from its external source, then report success.
 int FUN_1413af050(BGSBaseAlias* apAlias) // src: PDB 1.10.155

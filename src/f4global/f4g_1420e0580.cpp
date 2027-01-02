@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: Reasoned layout from the virtual heap operations.
 namespace Scaleform {
@@ -24,9 +25,7 @@ public:
 };
 
 // src: Reasoned from the heap-backed arrays in the VM and argument reader.
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
+
 
 template<class T, unsigned Stat, class Policy>
 class ArrayDH {

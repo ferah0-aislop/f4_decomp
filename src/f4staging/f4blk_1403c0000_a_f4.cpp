@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSVisit_BSVisitControl.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1403ca2c0
 namespace f4m_1403ca2c0 {
@@ -516,7 +517,6 @@ class TESObjectLAND : public TESFormBase {
 public:
   LandData data;
 };
-struct NoOpPreviousValueFunctor {};
 struct ScatterTable {
   char pad[0x20];
   void *entries;

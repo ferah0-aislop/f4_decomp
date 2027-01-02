@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422c0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1422c9020
@@ -1013,18 +1015,7 @@ struct AllocatorDH
 {
 };
 
-struct ArrayDefaultPolicy
-{
-public:
-    ArrayDefaultPolicy() : Capacity(0)
-    {
-    }
-    unsigned __int64 GetCapacity() const
-    {
-        return Capacity;
-    }
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 class ArrayDataBase
@@ -1149,18 +1140,7 @@ struct AllocatorDH
 {
 };
 
-struct ArrayDefaultPolicy
-{
-public:
-    ArrayDefaultPolicy() : Capacity(0)
-    {
-    }
-    unsigned __int64 GetCapacity() const
-    {
-        return Capacity;
-    }
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 class ArrayDataBase
@@ -1285,18 +1265,7 @@ struct AllocatorDH
 {
 };
 
-struct ArrayDefaultPolicy
-{
-public:
-    ArrayDefaultPolicy() : Capacity(0)
-    {
-    }
-    unsigned __int64 GetCapacity() const
-    {
-        return Capacity;
-    }
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, class Allocator, class SizePolicy>
 class ArrayDataBase

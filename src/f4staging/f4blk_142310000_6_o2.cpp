@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1423163b0
 namespace f4m_1423163b0 {
@@ -40,9 +41,7 @@ namespace Alg {
     }
 }
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Scaleform SDK (class shape): a POD array on a dynamic heap.  Reasoned layout.
 template <class T, int SID, class SizePolicy>

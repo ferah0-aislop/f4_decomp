@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142060000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420655d0
 namespace f4m_1420655d0 {
@@ -326,15 +328,7 @@ namespace f4m_142065830 {
 // src: PDB 1.10.155 (class templates, structs, members and layout of the stand-in types)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (struct, the array policy: the capacity member, the copy constructor that starts empty)
-    struct ArrayDefaultPolicy
-    {
-        ArrayDefaultPolicy() : Capacity(0) {}
-        ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-
-    private:
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (class template, ConstructArray)
     template <class T>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421f4080
 namespace f4m_1421f4080 {
@@ -1040,9 +1041,7 @@ namespace Scaleform {
 typedef unsigned short UInt16;
 typedef unsigned int UInt32;
 
-struct ArrayDefaultPolicy {
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID, class SizePolicy>
 class Array {

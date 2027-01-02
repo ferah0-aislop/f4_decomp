@@ -10,6 +10,7 @@
 #include <ctype.h>
 #include <stdint.h>
 #include "ScrapHeap.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x140575170
 namespace f4m_140575170 {
@@ -79,17 +80,6 @@ bool FUN_1405752e0(Table* table, void* key)
 namespace f4m_140575330 {
 class TESQuest;
 
-// src: PDB 1.10.155 (class BGSBaseAlias: vtable, members at their offsets)
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-
-    BSFixedString AliasName;      // 0x08
-    TESQuest* pOwningQuest;       // 0x10
-    uint32_t uiAliasID;           // 0x18
-    uint32_t uiFlags;             // 0x1C
-};
 
 // src: PDB 1.10.155 (class BGSQuestInstanceText: nested StringData, iterator stand-in, members)
 class BGSQuestInstanceText

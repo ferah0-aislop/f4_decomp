@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "ChunkID.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1402d6030
 namespace f4m_1402d6030 {
@@ -361,9 +362,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 // src: RTTI (BGSMaterialSwap)
 class BGSMaterialSwap : public TESForm

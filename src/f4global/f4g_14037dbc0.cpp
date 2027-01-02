@@ -7,6 +7,7 @@
 #include "TESFullName.h"
 #include "TESFile.h"
 #include "BGSKeywordForm.h"
+#include "NoOpPreviousValueFunctor.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -96,8 +97,6 @@ extern unsigned int FUN_140389230(BSTArray<SpecialRefData, BSTArrayHeapAllocator
 extern unsigned int FUN_14018e690(BSTArray<UnloadedRefData, BSTArrayHeapAllocator>* self, const UnloadedRefData& aValue);  // BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Add
 extern void FUN_140383970(BSTArray<UnloadedRefData, BSTArrayHeapAllocator>& arArray, unsigned int auiNumToAdd);  // AllocateSufficient<UnloadedRefData> (kept copy)
 
-struct NoOpPreviousValueFunctor {
-};
 struct EnableParentEntry { unsigned refID, parentID; unsigned char flags; };
 struct EnableParentData {
     EnableParentData() {}

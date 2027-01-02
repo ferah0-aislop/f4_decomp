@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140596060
 namespace f4m_140596060 {
@@ -746,9 +747,7 @@ struct ScatterTableEntry
 };
 
 // BSTScatterTableKernel<...>::NoOpPreviousValueFunctor  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
+
 
 // BSTScatterTableBase<BSTScatterTableTraits<BGSScene const*, SCENE_QUESTSTAGEDATA, ...>>  // src: PDB 1.10.155
 struct BSTScatterTableBase

@@ -1,7 +1,9 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -57,20 +59,6 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity, the size policy functions)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) {}
-    size_t GetMinCapacity() const { return 0; }
-    size_t GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return 0; }
-    size_t GetCapacity() const { return Capacity; }
-    void SetCapacity(size_t capacity) { Capacity = capacity; }
-
-private:
-    size_t Capacity;
-};
 
 // src: PDB 1.10.155 (class template, the global-heap allocator base: Alloc gives the heap of the array's own address,
 // Free and Realloc go to the global heap)

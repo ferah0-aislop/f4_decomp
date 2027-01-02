@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "ConditionCheckParams.h"
 
 
 // @f4 0x1404d86c0
@@ -81,10 +82,6 @@ public:
 
 TESForm* FUN_140152c90(uint32_t formID);    // looks a form up by its ID
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

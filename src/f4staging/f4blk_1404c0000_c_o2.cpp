@@ -8,6 +8,7 @@
 #include "Actor.h"
 #include "TBO_InstanceData.h"
 #include "PackageNS_CRIME_TYPE.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404cc030
 namespace f4m_1404cc030 {
@@ -503,10 +504,6 @@ public:
 
 extern ConsoleLog* DAT_1458e0ae0;
 
-struct ConditionCheckParams
-{
-	TESForm* pActionRef;   // 00: the subject of the condition
-};
 
 class Script
 {
@@ -530,7 +527,7 @@ bool Script::GetCrimeConditionFunction(ConditionCheckParams& arData, void* apPar
 			criminal = static_cast<Actor*>(pParam1);
 			break;
 		}
-	TESForm* ref = arData.pActionRef;
+	TESForm* ref = arData.m_actionRef;
 	if (ref)
 	{
 		Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;

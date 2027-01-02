@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420e9ba0
 namespace f4m_1420e9ba0 {
@@ -10,11 +11,7 @@ namespace Scaleform {
 
 class MemoryHeap;
 
-// src: Scaleform SDK (ArrayDefaultPolicy: the capacity)
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH

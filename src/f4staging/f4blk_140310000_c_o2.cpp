@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14031c050
 namespace f4m_14031c050 {
@@ -803,7 +804,6 @@ static inline unsigned HashFormPointer(const void *p) {
   FUN_141b10830(value, reinterpret_cast<unsigned __int64>(p), 0);
   return value;
 }
-struct NoOpPreviousValueFunctor {};
 struct NameTable {
   char header[32];
   void *entries;

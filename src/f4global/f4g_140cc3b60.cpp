@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "NoOpPreviousValueFunctor.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -116,7 +117,6 @@ static inline unsigned RadioHash(unsigned key) {
   return hash;
 }
 typedef RadioMap<RangeInfo> RangeMap;
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_140cd1bc0(RangeMap::Storage *, const ObjectRefHandle &,
                           RangeInfo *&);
 extern RangeInfo *FUN_140cd01a0(void *);

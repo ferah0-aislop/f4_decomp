@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPoint3A.h"
 #include "COL_LAYER.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141d9bc60
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -81,7 +82,6 @@ template <class Entry> struct ScatterTable {
   Entry *entries;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &crc, unsigned int data, unsigned int initial);

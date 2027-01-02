@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "TESFile.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1401b3030
 namespace f4m_1401b3030 {
@@ -69,7 +70,6 @@ template <class T> struct Entry {
   T *value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_1401b4ef0(void *, void *, unsigned, const BSFixedString &,
                           PersistentStringInfo *const &,
                           NoOpPreviousValueFunctor &) throw();
@@ -421,7 +421,6 @@ template<class T> struct Entry {
     T* value;
     Entry* next;
 };
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_1401b4ef0(void*, void*, unsigned, const BSFixedString&, PersistentStringInfo* const&, NoOpPreviousValueFunctor&) throw();
 extern bool FUN_1401b5060(void*, void*, unsigned, const BSFixedString&, StringFileInfo* const&, NoOpPreviousValueFunctor&) throw();
 extern void FUN_1401b7650(void*) throw();

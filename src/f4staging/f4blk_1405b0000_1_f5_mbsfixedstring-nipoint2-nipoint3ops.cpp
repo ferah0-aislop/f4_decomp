@@ -12,6 +12,7 @@
 #include <math.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1405b1900
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -118,9 +119,6 @@ struct BoneScaleEntry
     BoneScaleEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 class BoneScaleTable;
 void FUN_1400b37d0(const BSFixedString& arKey, const NiPoint3& arValue); // the kernel's NoOpFunctor

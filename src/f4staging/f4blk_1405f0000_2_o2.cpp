@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BGSBaseAlias.h"
 
 // @f4 0x1405f2030
 namespace f4m_1405f2030 {
@@ -301,15 +302,6 @@ namespace f4m_1405f2320 {
 
 
 
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
-};
 
 class TESQuest
 {
@@ -317,7 +309,7 @@ public:
     struct AliasesAccess
     {
         // src: reasoned name
-        static uint32_t GetHash(const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases, unsigned int index) { return aliases[index]->unk18; }
+        static uint32_t GetHash(const BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>& aliases, unsigned int index) { return aliases[index]->uiAliasID; }
     };
 };
 

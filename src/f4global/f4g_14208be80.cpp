@@ -2,6 +2,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x14208be80 (function name, parameter names, local names, the traits, machine and element layouts)
 namespace Scaleform
@@ -103,10 +104,6 @@ private:
   char Buff[44];
 };
 
-struct ArrayDefaultPolicy
-{
-  UPInt Capacity;
-};
 
 template <class T, int Tag, class Policy>
 class ArrayLH

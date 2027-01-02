@@ -1614,11 +1614,6 @@ public:
     static void operator delete(void* ptr) { Memory::Free(ptr); }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-    size_t Capacity;
-};
 
 // src: PDB 1.10.155 (struct template)
 template <class ElemT, int Tag>

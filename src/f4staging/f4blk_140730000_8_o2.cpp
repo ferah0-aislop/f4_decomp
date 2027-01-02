@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140738100
 namespace f4m_140738100 {
@@ -768,7 +769,6 @@ struct SpgScatterTable
     void* pTable;                             // +0x20
 };
 
-struct NoOpPreviousValueFunctor {};           // src: PDB 1.10.155
 
 unsigned int* FUN_141b10830(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
 bool FUN_140737f90(SpgScatterTable* self, void* table, unsigned int crc,

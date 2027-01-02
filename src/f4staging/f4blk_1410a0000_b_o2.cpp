@@ -8,6 +8,7 @@
 #include <new>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1410ab000
 namespace f4m_1410ab000 {
@@ -866,10 +867,6 @@ struct FactoryManager
     FactoryScatterTable factories;
 };
 
-// Insert policy that keeps the value an overwritten bucket held.  src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
 
 bool FUN_14085b100(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,

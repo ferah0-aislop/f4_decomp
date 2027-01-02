@@ -9,6 +9,7 @@
 #include "BGSKeyword.h"
 #include "PACKAGE_OBJECT_TYPE.h"
 #include "PACK_TARG_TYPE.h"
+#include "BGSBaseAlias.h"
 
 // The shared empty string handed out instead of a null pointer.
 extern const char DAT_142c4bb83[];
@@ -220,18 +221,6 @@ public:
 
 class TESQuest;
 
-class BGSBaseAlias
-{
-public:
-	virtual ~BGSBaseAlias();
-
-	BSFixedString AliasName;
-	TESQuest* pOwningQuest;
-	unsigned int uiAliasID;
-	unsigned int uiFlags;
-	unsigned short eFillType;
-	uint8_t unknown022[0x6];
-};
 
 // src: PC_PDB_2019 0x1405d98e0; src: PDB 1.10.155 (TESQuest::GetAlias)
 class TESQuest : public TESForm

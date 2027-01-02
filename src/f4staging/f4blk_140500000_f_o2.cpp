@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140500000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ConditionCheckParams.h"
 
 
 // @f4 0x14050f000
@@ -51,20 +52,6 @@ struct Actor;
 struct BGSPackageDataList;
 struct TESForm;
 
-// src: PDB 1.10.155
-struct __declspec(align(4)) ConditionCheckParams
-{
-    TESObjectREFR *pActionRef;
-    TESObjectREFR *pTargetRef;
-    const TESQuest *pScopeQuest;
-    const BGSStoryEvent *pScopeEvent;
-    Actor *pScopeActor;
-    const BGSPackageDataList *pRunningPackageData;
-    void *pObjectTemplateItem;
-    const TESForm *pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // src: PDB 1.10.155
 struct CurrentState

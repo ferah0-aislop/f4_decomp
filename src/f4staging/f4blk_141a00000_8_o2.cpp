@@ -3,17 +3,14 @@
 #include "f4_common.h"
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a080b0
 namespace f4m_141a080b0 {
 namespace hkbInternal {
 
-struct HksObject
-{
-    unsigned int t;
-    union { void* ptr; double n; } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -786,17 +783,7 @@ namespace hkbInternal
 {
 struct lua_State;
 
-// src: PC_PDB_2019 (hkbInternal::HksObject, 16 bytes: the type tag and the value)
-struct HksObject
-{
-    unsigned int t;
-    union
-    {
-        void* ptr;
-        float number;
-        int boolean;
-    } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {
@@ -981,11 +968,7 @@ void GarbageCollector::markTable_extend(HashTable* t, VisitData_Header* prev, un
 namespace f4m_141a08ae0 {
 namespace hkbInternal {
 
-struct HksObject {
-    unsigned int m_type;
-    unsigned int m_pad;
-    unsigned __int64 m_value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -1028,7 +1011,7 @@ struct Node {
     HksObject m_key;
 };
 
-inline unsigned int objectType(HksObject obj) { return obj.m_type & 0xF; }
+inline unsigned int objectType(HksObject obj) { return obj.t & 0xF; }
 
 class GarbageCollector {
     void markTRegister(HksObject value, VisitData_Header* visitData, unsigned __int64 depthCount);
@@ -1071,17 +1054,7 @@ void GarbageCollector::markTable_common(HashTable* t, VisitData_Table* visitData
 namespace f4m_141a08bf0 {
 namespace hkbInternal
 {
-// src: PC_PDB_2019 (hkbInternal::HksObject, 16 bytes: the type tag and the value)
-struct HksObject
-{
-    unsigned int t;
-    union
-    {
-        void* ptr;
-        float number;
-        int boolean;
-    } v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {

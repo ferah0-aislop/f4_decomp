@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420c0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x1420cb0a0
@@ -11,10 +12,7 @@ extern void FUN_1421aca00(void* stringNode);                                    
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-    unsigned __int64 GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx {
 
@@ -112,10 +110,7 @@ extern void FUN_1421aca00(void* stringNode);
 
 namespace Scaleform {
 
-struct ArrayDefaultPolicy {
-    unsigned __int64 Capacity;
-    unsigned __int64 GetCapacity() const { return Capacity; }
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx {
 

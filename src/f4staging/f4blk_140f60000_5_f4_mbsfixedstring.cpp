@@ -9,6 +9,7 @@
 #include <new.h>
 #include <string.h>
 #include "BSResource_ErrorCode.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140f65360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -250,9 +251,6 @@ struct HandlerEntry
     HandlerEntry* pNext;
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern HandlerEntry DAT_14379b72c;   // DAT_14379b72c
 

@@ -10,6 +10,7 @@
 #include <new>
 #include <windows.h>
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141610030
 namespace f4m_141610030 {
@@ -758,7 +759,7 @@ void FUN_141610df0(unsigned int, BSResourceNiBinaryStream&, LoadedGraphData&);
 void FUN_141611330(unsigned int, BSResourceNiBinaryStream&, LoadedGraphData&);
 
 // src: PC_PDB_2019 0x141614740
-struct NoOpPreviousValueFunctor {};
+
 bool FUN_141614740(GraphTableKernel*, GraphEntry*, unsigned int, const BSFixedString&,
                    const LoadedGraphData* const&, NoOpPreviousValueFunctor&);
 void FUN_141619cb0(GraphTableKernel*);

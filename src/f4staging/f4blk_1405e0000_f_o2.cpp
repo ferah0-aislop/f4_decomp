@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESCondition.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1405ef100
 namespace f4m_1405ef100 {
@@ -598,20 +599,6 @@ struct BGSQuestObjective
 	unsigned int uiFlags;          // 20
 };
 
-// src: PDB 1.10.155
-struct ConditionCheckParams
-{
-	TESObjectREFR* pActionRef;                    // 00
-	TESObjectREFR* pTargetRef;                    // 08
-	const TESQuest* pScopeQuest;                  // 10
-	const BGSStoryEvent* pScopeEvent;             // 18
-	Actor* pScopeActor;                           // 20
-	const BGSPackageDataList* pRunningPackageData;  // 28
-	void* pObjectTemplateItem;                    // 30
-	const TESForm* pExtraForms[5];                // 38
-	unsigned int uiExtraFormCount;                // 60
-	bool bOutDispFailure;                         // 64
-};
 
 void FUN_14072a720(ConditionCheckParams* apParams);  // ConditionCheckParams::ConditionCheckParams  // src: PC_PDB_2019
 void FUN_14072a820(ConditionCheckParams* apParams, const TESForm* apForm);  // ConditionCheckParams::InitFromForm  // src: PC_PDB_2019

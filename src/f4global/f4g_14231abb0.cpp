@@ -1,8 +1,10 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ShapeSwf.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "Scaleform_GFx_StatMovieData.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x14231abb0
@@ -231,17 +233,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorGH     : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-    UPInt GetCapacity()    const      { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 template<int MinCapacity=0, int Granularity=4, bool NeverShrink=false>
 struct ArrayConstPolicy
 {

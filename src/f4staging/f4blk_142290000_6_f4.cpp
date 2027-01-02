@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_ImageUse.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142296640
@@ -253,10 +254,7 @@ public:
 
 void LogDebugMessage(LogMessageId id, const char* fmt, ...);
 
-struct ArrayDefaultPolicy
-{
-    unsigned __int64 Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class Elem>
 struct ArrayDataBase

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14116e350
 namespace f4m_14116e350 {
@@ -33,8 +34,6 @@ public:
     float fTimeStamp;
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 struct Unknown14116e350Entry;
 class Unknown14116e350Table;

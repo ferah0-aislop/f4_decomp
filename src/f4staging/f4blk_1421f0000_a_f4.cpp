@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <new>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1421fa410
 namespace f4m_1421fa410 {
@@ -110,11 +111,7 @@ namespace Scaleform
         CRITICAL_SECTION cs;
     };
 
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (Construct)
     template <class T>

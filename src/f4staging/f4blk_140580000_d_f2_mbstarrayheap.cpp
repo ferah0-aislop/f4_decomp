@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140580000_d_f2_mbstarrayheap.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -257,10 +259,6 @@ public:
   BGSScene *pAllowDialogueCameraScene;
 };
 extern PlayerCharacter *DAT_145aa4388;
-struct ConditionCheckParams {
-  void *conditions[0x68 / 8];
-  ConditionCheckParams(TESObjectREFR *, TESObjectREFR *, const TESForm *);
-};
 struct TESCondition {
   void *pHead;
   bool IsTrue(ConditionCheckParams &) const;

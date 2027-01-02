@@ -3,13 +3,14 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x142129020
 namespace f4m_142129020 {
 namespace Scaleform {
 
 template<class T, int N> struct AllocatorGH {};
-struct ArrayDefaultPolicy { uint64_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx { class Resource; }
 

@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "ConditionCheckParams.h"
 
 extern __declspec(thread) bool DAT_146a8c830;
 
@@ -81,9 +82,6 @@ public:
     bool FUN_1404dc670(unsigned char aucType, const TorchCollector& arFunctor) const;
 };
 
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-};
 
 class Script : public TESForm {
 public:
@@ -94,8 +92,8 @@ public:
 bool Script::IsTorchOutConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.pActionRef) {
-        TESObjectREFR* pRef = arData.pActionRef;
+    if (arData.m_actionRef) {
+        TESObjectREFR* pRef = arData.m_actionRef;
         Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
         if (pActor && pActor->pCurrentProcess) {
             BSScrapArray<EquippedTorchEntry> torchArray;

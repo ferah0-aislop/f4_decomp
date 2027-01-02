@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140ecf290
 namespace f4m_140ecf290 {
@@ -926,9 +927,6 @@ struct VatsTargetCopyFunctor {
 	VatsTargetScatterMap* pTarget;  // 00
 };
 
-// src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpPreviousValueFunctor)
-struct NoOpPreviousValueFunctor {
-};
 
 void FUN_141b107a0(unsigned int* pResult, unsigned int uiData, unsigned int uiSeed);  // BSCRC32::GenerateCRC
 bool FUN_140ed49a0(VatsTargetScatterTable* table, VatsTargetEntry* pEntries, unsigned int uiHash,

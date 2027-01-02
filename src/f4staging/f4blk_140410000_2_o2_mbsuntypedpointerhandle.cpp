@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include <stddef.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140412d00
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -75,9 +76,6 @@ struct RefrLoopingSoundTable
     RefrLoopingSoundTableEntry* pTable;         // 0x20
 };
 
-struct NoOpPreviousValueFunctor
-{
-};
 
 extern const float DAT_142c5a81c;                    // 1.1f
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DAT_1438cce04;  // the null reference handle

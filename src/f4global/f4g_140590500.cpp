@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
+#include "BGSBaseAlias.h"
 
 namespace BSContainer
 {
@@ -17,7 +18,6 @@ namespace BSContainer
 class BGSScene;
 class BGSSceneAction;
 class TESQuest;
-class BGSBaseAlias;
 class HandleManager;
 
 enum SCENE_ACTOR_FLAG
@@ -106,17 +106,6 @@ public:
     unsigned int iUniqueID : 30;
 };
 
-class BGSBaseAlias
-{
-public:
-    virtual ~BGSBaseAlias();
-
-    BSFixedString AliasName;    // 0x08
-    TESQuest* pOwningQuest;     // 0x10
-    unsigned int uiAliasID;     // 0x18
-    unsigned int uiFlags;       // 0x1c
-    unsigned short eFillType;   // 0x20
-};
 
 class TESQuest : public TESForm
 {

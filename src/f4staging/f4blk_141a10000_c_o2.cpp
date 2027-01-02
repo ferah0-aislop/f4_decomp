@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a1c000
@@ -350,17 +351,7 @@ int hkbInternal::hks::HashTable::prepareForReffing(lua_State* s)
 namespace f4m_141a1c3b0 {
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag (low 4 bits) + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
+    using ::hkbInternal::HksObject;
 
     struct lua_State;
 

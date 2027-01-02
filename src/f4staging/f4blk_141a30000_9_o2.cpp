@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <string.h>
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a390c0
 namespace f4m_141a390c0 {
@@ -42,7 +43,7 @@ int debug_c_breakpoint() { __debugbreak(); return 0; }
 namespace f4m_141a390f0 {
 namespace hkbInternal
 {
-	struct HksObject { uint64_t raw[2]; };
+	using ::hkbInternal::HksObject;
 
 	struct lua_State
 	{

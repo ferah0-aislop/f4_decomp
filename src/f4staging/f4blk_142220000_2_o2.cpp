@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142220000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x142222000
@@ -959,7 +960,7 @@ bool EventDispatcher::HasButtonHandlers() const
 namespace f4m_142222300 {
 namespace Scaleform {
 template<class T, int Stat> struct AllocatorLH;
-struct ArrayDefaultPolicy { size_t Capacity; };
+using ::Scaleform::ArrayDefaultPolicy;
 template<class T, int Stat, class Policy> class ArrayLH {
     T* Data;
     size_t Size;

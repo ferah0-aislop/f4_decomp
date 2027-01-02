@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 extern bool DAT_143866608;
 
@@ -47,9 +48,6 @@ public:
 template <class T, int SID>
 struct AllocatorLH {};
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {

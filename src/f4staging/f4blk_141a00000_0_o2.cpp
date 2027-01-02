@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a00150
 namespace f4m_141a00150 {
@@ -39,10 +41,10 @@ namespace hkbInternal {
 	struct HksCompilerSettings;
 }
 namespace hkbInternal {
-	struct HksObject;
+	using ::hkbInternal::HksObject;
 }
 namespace hkbInternal {
-	union HksValue;
+	using ::hkbInternal::HksValue;
 }
 namespace hkbInternal { namespace LuaPlus {
 	class LuaObject;
@@ -158,30 +160,8 @@ private:
 public:
 };
 namespace hkbInternal {
-	union HksValue
-	{
-		union
-		{
-			hkbInternal::hks::cclosure* cClosure;
-			hkbInternal::hks::HksClosure* closure;
-			hkbInternal::hks::UserData* userData;
-			hkbInternal::hks::HashTable* table;
-			hkbInternal::hks::StructInst* tstruct;
-			hkbInternal::hks::InternString* str;
-			hkbInternal::lua_State* thread;
-			void* ptr;
-			float number;
-			unsigned int native;
-			int boolean;
-		};
-	};
 }
 namespace hkbInternal {
-	struct HksObject
-	{
-		unsigned int t;
-		hkbInternal::HksValue v;
-	};
 }
 namespace hkbInternal { namespace hks {
 	struct ApiStack

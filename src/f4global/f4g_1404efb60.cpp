@@ -1,4 +1,5 @@
 // src: PC_PDB_2019 0x1404efb60
+#define CONDITIONCHECKPARAMS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
@@ -13,6 +14,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "ConditionCheckParams.h"
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -122,22 +124,6 @@ public:
     BSReadWriteLock rwLock;
 };
 
-struct ConditionCheckParams {
-    ConditionCheckParams(TESObjectREFR* apActionRef);
-    uint64_t m00;
-    uint64_t m08;
-    uint64_t m10;
-    uint64_t m18;
-    uint64_t m20;
-    uint64_t m28;
-    uint64_t m30;
-    uint64_t m38;
-    uint64_t m40;
-    uint64_t m48;
-    uint64_t m50;
-    uint64_t m58;
-    uint64_t m60;
-};
 
 class Actor;
 

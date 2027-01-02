@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "MagicItem.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404ce060
 namespace f4m_1404ce060 {
@@ -399,21 +400,6 @@ namespace BGSMod { namespace Template {
     class Item;
 }}
 
-// The parameters every condition function receives (Shared/TESForms/Gameplay/TESConditionFunctions.cpp); the layout is the
-// 2019 PDB's. Not in include/ yet.
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;   // 0x00
-    TESObjectREFR* pTargetRef;   // 0x08
-    const TESQuest* pScopeQuest;   // 0x10
-    const BGSStoryEvent* pScopeEvent;   // 0x18
-    Actor* pScopeActor;   // 0x20
-    const BGSPackageDataList* pRunningPackageData;   // 0x28
-    BGSMod::Template::Item* pObjectTemplateItem;   // 0x30
-    const TESForm* pExtraForms[5];   // 0x38
-    unsigned int uiExtraFormCount;   // 0x60
-    bool bOutDispFailure;   // 0x64
-};
 
 // The script form (Shared/TESForms/Gameplay/Script.h): TESForm at +0, size 0x80; the condition functions of
 // TESConditionFunctions.cpp are its static members. Not in include/ yet.
@@ -686,7 +672,7 @@ extern __declspec(thread) bool DAT_146a8c830;
 bool Script::GetCannibalConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(&*DAT_145aa4388))
+    if (arData.m_actionRef == reinterpret_cast<TESObjectREFR*>(&*DAT_145aa4388))
     {
         afReturnValue = static_cast<float>(DAT_145aa4388->IsInCannibalAction());
     }

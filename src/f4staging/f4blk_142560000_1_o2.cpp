@@ -8,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1425610b0
 namespace f4m_1425610b0 {
@@ -1004,9 +1005,7 @@ struct BSTScatterTableBase_142561f50 {
 };
 
 // BSTScatterTableKernel<...>::NoOpPreviousValueFunctor  // src: PDB 1.10.155
-struct NoOpPreviousValueFunctor
-{
-};
+
 
 // Callees // src: PDB 1.10.155
 extern "C" {

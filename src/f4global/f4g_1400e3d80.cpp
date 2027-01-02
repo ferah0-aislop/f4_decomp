@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSReadWriteLock.h"
+#include "NoOpPreviousValueFunctor.h"
 
 class TESBoundObject : public TESForm {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
@@ -115,7 +116,6 @@ extern void FUN_141b107a0(unsigned int &aiCRC, unsigned int auiData, unsigned in
 struct QueueTable;
 struct QueueEntry;
 typedef NiPointer<QueuedReference> QueuedPointer;
-struct NoOpPreviousValueFunctor {};
 extern bool FUN_1400e8d80(QueueTable *, QueueEntry *, unsigned, const Handle &, const QueuedPointer &,
                           NoOpPreviousValueFunctor &);
 extern void FUN_1400f1100(void *self);

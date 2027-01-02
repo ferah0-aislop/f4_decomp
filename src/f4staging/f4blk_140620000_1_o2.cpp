@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "BGSLocalizedString.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x140621210
 namespace f4m_140621210 {
@@ -1404,10 +1405,6 @@ void __fastcall FUN_141b427e0(const void* str);
 // BSCRC32::GenerateCRC writes the CRC of the key into the first argument.
 void __fastcall FUN_141b10830(unsigned int* crc, unsigned __int64 key, unsigned int seed);
 
-// Scatter-table operations on the all-prompts map.
-struct NoOpPreviousValueFunctor
-{
-};
 struct AlwaysMatchFunctor
 {
 };

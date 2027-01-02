@@ -8,6 +8,7 @@
 #include <string.h>
 #include <type_traits>
 #include "BGSSaveGameBuffer.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141001010
 namespace f4m_141001010 {
@@ -632,9 +633,6 @@ public:
     void AddFlag(const CombatBlackboardFlag* apFlag);
 };
 
-class NoOpPreviousValueFunctor
-{
-};
 
 void __cdecl FUN_141b107a0(int* crcOut, int key, int zero);
 bool __cdecl FUN_1410022e0(FlagScatterTable* table, void* buckets, unsigned int hash, unsigned int* key, const CombatBlackboardFlag** value, NoOpPreviousValueFunctor* previous);

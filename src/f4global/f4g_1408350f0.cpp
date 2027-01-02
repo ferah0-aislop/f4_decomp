@@ -10,6 +10,7 @@
 #include <float.h>
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "NoOpPreviousValueFunctor.h"
 
 extern void *AllocateDefaultAlignedBytes(unsigned __int64);
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -62,7 +63,6 @@ struct Entry {
   NiPointer<CacheEntry> value;
   Entry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct Kernel;
 // SetAt reads the retained pointer by address. The caller takes one reference on either
 // path and releases it directly after the queue check, so the local is a raw pointer.

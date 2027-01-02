@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a10000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 
 // @f4 0x141a132f0
@@ -14,11 +15,7 @@ struct hksInstruction
 
 struct lua_State;
 
-struct HksObject
-{
-    unsigned int t;
-    void* v;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_Debug
 {

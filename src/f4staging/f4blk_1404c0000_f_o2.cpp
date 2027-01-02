@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404cf2e0
 namespace f4m_1404cf2e0 {
@@ -778,10 +779,6 @@ bool FUN_1404cf9f0(ConditionSubject** a_subject, void* a_param1, void* a_param2,
 namespace f4m_1404cfa60 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -806,10 +803,6 @@ bool Cmd_IsXBox_Eval(ConditionCheckParams& params, void* param1, void* param2, f
 namespace f4m_1404cfac0 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -834,10 +827,6 @@ bool Cmd_IsPS3_Eval(ConditionCheckParams& params, void* param1, void* param2, fl
 namespace f4m_1404cfb20 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

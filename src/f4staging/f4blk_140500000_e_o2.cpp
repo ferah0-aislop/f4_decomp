@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESObjectCELL.h"
 #include "TBO_InstanceData.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x14050e120
 namespace f4m_14050e120 {
@@ -341,20 +342,6 @@ struct Actor;
 struct BGSPackageDataList;
 struct TESForm;
 
-// ConditionCheckParams from PDB 1.10.155 // src: PDB 1.10.155
-struct __declspec(align(4)) ConditionCheckParams
-{
-    TESObjectREFR *pActionRef;
-    TESObjectREFR *pTargetRef;
-    const TESQuest *pScopeQuest;
-    const BGSStoryEvent *pScopeEvent;
-    Actor *pScopeActor;
-    const BGSPackageDataList *pRunningPackageData;
-    void *pObjectTemplateItem; // BGSMod::Template::Item*
-    const TESForm *pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // Callee declarations
 extern "C" char __fastcall FUN_1404e37d0(

@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_SpriteDef.cpp, TimelineSnapshot::Add;
 //      Src/GFx/GFx_SpriteDef.h (TimelineSnapshot), Kernel/SF_ListAlloc.h, Kernel/SF_List.h, Kernel/SF_Array.h
 // src: PC_PDB_2019 0x142314a20
+#include "Scaleform_ArrayDefaultPolicy.h"
 typedef unsigned __int64 UPInt;
 typedef __int64 SPInt;
 typedef unsigned char UByte;
@@ -67,7 +68,6 @@ struct List
     }
 };
 
-struct ArrayDefaultPolicy { UPInt Capacity; };
 template<class T, int SID> struct AllocatorDH_POD { };
 template<class T, int SID> struct AllocatorDH
 {

@@ -10,6 +10,7 @@
 // src: PC_PDB_2019 0x1421fba80
 #include "f4_common.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -179,10 +180,6 @@ public:
     void LogError(const char* pfmt, ...);
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
 
 template<class T, int SID = 2>
 struct AllocatorLH

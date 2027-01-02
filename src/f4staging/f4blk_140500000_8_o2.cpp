@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x140508090
 namespace f4m_140508090 {
@@ -871,19 +872,6 @@ struct Script;
 struct ScriptLocals;
 struct ActorValueInfo;
 
-struct ConditionCheckParams
-{
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const void* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
-    void* pObjectTemplateItem;
-    const void* pExtraForms[5];
-    uint32_t uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 bool __fastcall FUN_1404e37d0(const void* apParameters, const char* apCompiledParams,
     uint32_t* auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,

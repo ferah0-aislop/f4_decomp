@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "TESForm.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1402df060
 namespace f4m_1402df060 {
@@ -425,9 +426,6 @@ struct BSFixedString {
     uint64_t data;
 };
 
-struct NoOpPreviousValueFunctor {
-    uint8_t dummy;
-};
 
 struct SoundTagTable {
     uint8_t pad00[0x20];

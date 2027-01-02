@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x14001a300
 namespace f4m_14001a300 {
@@ -224,8 +225,6 @@ struct BSTScatterTableEntry {
     BSTScatterTableEntry* pNext;    // 10
 };
 
-struct NoOpPreviousValueFunctor {
-};
 
 template <class Key, class Value>
 class BSTScatterTableKernel {

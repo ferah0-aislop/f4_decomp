@@ -5,6 +5,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a0a040
 namespace f4m_141a0a040 {
@@ -1033,16 +1035,9 @@ struct HksGlobal
 };
 }
 
-union HksValue
-{
-    void* ptr;  // other members not used here
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject
-{
-    unsigned int t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks
 {

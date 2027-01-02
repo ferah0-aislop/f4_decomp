@@ -1,4 +1,5 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_MorphCharacter.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "Scaleform_GFx_FillType.h"
 #include "Scaleform_GFx_StatMovieData.h"
 #include "Scaleform_LogConstants.h"
@@ -7,6 +8,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 //      this one function needs)
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -392,17 +394,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorLH_POD : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH     : AllocatorBaseDH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool  NeverShrinking() const { return 0; }
-    UPInt GetCapacity()    const      { return Capacity; }
-    void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
 template<int MinCapacity=0, int Granularity=4, bool NeverShrink=false>
 struct ArrayConstPolicy
 {

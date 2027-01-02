@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_142030000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <string.h>
 #include <stddef.h>
 #include <new>
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x14203c760
 namespace f4m_14203c760 {
@@ -905,18 +907,7 @@ public:
 // src: Kernel/SF_Allocator.h:462
 template<class T, int SID = Stat_Default_Mem> struct AllocatorGH : AllocatorBaseGH<SID>, ConstructorMov<T> {};
 
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) { }
-    ArrayDefaultPolicy(const ArrayDefaultPolicy&) : Capacity(0) { }
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    bool NeverShrinking() const { return 0; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: Kernel/SF_Array.h:54
 template<int MinCapacity = 0, int Granularity = 4, bool NeverShrink = false>

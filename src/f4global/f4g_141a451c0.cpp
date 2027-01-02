@@ -1,18 +1,8 @@
 #include "f4_common.h"
+#include "hkbInternal_HksObject.h"
 
 namespace hkbInternal
 {
-    // Value slot of the Havok Script VM: type tag + payload.
-    struct HksObject
-    {
-        unsigned int t;
-        union
-        {
-            void* ptr;
-            float number;
-            int boolean;
-        } v;
-    };
 
     struct lua_State;
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a44300
 namespace f4m_141a44300 {
@@ -1443,12 +1444,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    // src: Havok Script (tagged value: type tag, then the value)
-    struct HksObject
-    {
-        unsigned int t;     // 00
-        void* v;            // 08
-    };
+    using ::hkbInternal::HksObject;
 
     enum
     {
@@ -1579,11 +1575,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-struct HksObject {
-    int              m_type;
-    char             m_padding[4];
-    unsigned __int64 m_value;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 
@@ -1637,7 +1629,7 @@ void LuaObject::SetByType<char const*, hkbInternal::LuaPlus::LuaObject const&, 0
     stack.m_top = keyObject;
 
     if (!key) {
-        keyObject->m_type = 0;
+        keyObject->t = 0;
         stack.m_top = keyObject + 1;
     } else {
         hksi_lua_pushlstring(state, key, strlen(key));

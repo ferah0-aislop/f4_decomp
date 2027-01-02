@@ -7,7 +7,6 @@
 namespace f4m_14217e6e0 {
 namespace Scaleform
 {
-	struct ArrayDefaultPolicy {};
 	template <class T, int SID> struct AllocatorDH {};
 
 	template <class T, class Allocator, class SizePolicy>

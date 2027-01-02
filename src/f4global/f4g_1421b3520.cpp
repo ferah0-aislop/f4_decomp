@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Abc/AS3_Abc_Read.cpp:899 (Reader::Read(TraitTable&, MethodTable&, MethodBodyTable&)),
 //      with the declarations it needs from Kernel/SF_Memory.h, Kernel/SF_ArrayBase.h, Kernel/SF_Array.h, GFx/AS3/Abc/AS3_Abc.h
 // src: PC_PDB_2019 0x1421b3520
+#include "Scaleform_ArrayDefaultPolicy.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef unsigned char       UInt8;
@@ -66,15 +67,7 @@ public:
 };
 
 // src: Scaleform GFx 4.3.28 Kernel/SF_ArrayBase.h, Kernel/SF_Array.h (the members this function uses)
-struct ArrayDefaultPolicy
-{
-    UPInt GetCapacity() const
-    {
-        return Capacity;
-    }
-private:
-    UPInt Capacity;
-};
+
 
 template<class T, int SID>
 struct AllocatorLH_POD

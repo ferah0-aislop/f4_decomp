@@ -7,11 +7,13 @@
 //      VM omits TraitsByteArray/AliasClass/ClassAlias)
 // Note: 15 required same-TU .cpp sibling bodies tagged as second-body below (all 15 byte-exact at their own addresses).
 // Note: All 10 unions in this file (named and anonymous) are verbatim from Scaleform GFx 4.3.28.
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include <emmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 typedef __int64 ptrdiff_t;
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -138,16 +140,6 @@ template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : Allocator
 template<class T, int SID = Stat_Default_Mem> struct AllocatorDH     : AllocatorBaseDH<SID>, ConstructorMov<T> {};
 }
 namespace Scaleform {
-struct ArrayDefaultPolicy {
-  ArrayDefaultPolicy() : Capacity(0) {}
-  UPInt GetMinCapacity() const { return 0; }
-  UPInt GetGranularity() const { return 4; }
-  bool  NeverShrinking() const { return 0; }
-  UPInt GetCapacity()    const      { return Capacity; }
-  void  SetCapacity(UPInt capacity) { Capacity = capacity; }
-private:
-  UPInt Capacity;
-};
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase {
   typedef T                                           ValueType;
   ArrayDataBase() : Data(0), Size(0), Policy() {}

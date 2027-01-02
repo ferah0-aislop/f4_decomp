@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_PickType.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // @f4 0x1420e4020
 #pragma push_macro("SF_INLINE")
@@ -79,10 +80,7 @@ extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebe2d0;
 namespace Scaleform
 {
 
-    struct ArrayDefaultPolicy
-    {
-        UPInt Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int SID>
     struct AllocatorDH
@@ -1340,10 +1338,8 @@ namespace Scaleform
     };
 
     // src: PDB 1.10.155 (members, ResizeNoConstruct)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class T, int Id>
     struct AllocatorDH
@@ -2695,9 +2691,7 @@ namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
 
-struct ArrayDefaultPolicy {
-    UPInt Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 template <class T, int SID>
 struct AllocatorDH {
@@ -2904,11 +2898,7 @@ namespace Scaleform
         typedef SSE::InstructionSet IS;
     }
 
-    // src: PDB 1.10.155 (struct, member Capacity; the array of the slot records)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     template <class Elem, int Tag, class PolicyType>
     class ArrayLH

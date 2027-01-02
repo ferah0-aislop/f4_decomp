@@ -6,6 +6,7 @@
 // MsgFormat::Sink::SinkDataType and MsgFormat::fmt_value (SF_MsgFormat.h).
 // FormatRunIterator::operator* is defined out of class without 'inline', as in Text_StyledText.cpp.
 // src: PC_PDB_2019 0x14227aae0
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 typedef unsigned __int64 UPInt;
 typedef __int64 SPInt;
@@ -210,10 +211,6 @@ protected:
     UPInt       Size;
 };
 
-struct ArrayDefaultPolicy
-{
-    UPInt Capacity;
-};
 
 template<class T, int SID>
 struct AllocatorLH

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "TESFile.h"
 #include "TESCondition.h"
+#include "NoOpPreviousValueFunctor.h"
 
 static inline void *HeapAllocate(size_t size) {
   return MemoryManager::Instance().Allocate(size, 0, false);
@@ -99,7 +100,6 @@ struct KeywordEntry {
   BGSKeywordForm *value;
   KeywordEntry *next;
 };
-struct NoOpPreviousValueFunctor {};
 struct KeywordTable;
 // Rehash takes the same table object as the insertion it retries.
 extern void FUN_140596060(KeywordTable *self);

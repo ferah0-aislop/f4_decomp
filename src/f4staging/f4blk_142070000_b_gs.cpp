@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142070000_b_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x14207b1e0
@@ -58,12 +59,7 @@ class RefCountBaseWeakSupport : public RefCountBaseStatImpl<RefCountWeakSupportI
 {
 };
 
-// src: PDB 1.10.155 (struct, the array policy: the capacity member)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
-};
+using ::Scaleform::ArrayDefaultPolicy;
 
 // src: PDB 1.10.155 (struct template, the local-heap allocator of movable objects)
 template <class ElemT, int Tag>

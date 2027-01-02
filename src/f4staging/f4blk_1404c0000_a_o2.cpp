@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "TESObjectCELL.h"
 #include "TESFaction.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404ca010
 namespace f4m_1404ca010 {
@@ -34,10 +35,6 @@ struct Sky {
 
 Sky* FUN_140128cb0();                   // the sky singleton
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -508,10 +505,6 @@ bool Cmd_GetAttacked_Eval(ConditionCheckParams& params, void* param1, void* para
 namespace f4m_1404ca5a0 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -959,10 +952,6 @@ public:
     uint8_t m_formType;                 // 1a (0x40-0x49: references)
 };
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -1163,10 +1152,6 @@ bool FUN_1404cab00(const ObjectReference* const* subject, const Form* argument, 
 namespace f4m_1404caba0 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {

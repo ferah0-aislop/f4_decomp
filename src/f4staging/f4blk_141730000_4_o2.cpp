@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <new>
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x141734020
 namespace f4m_141734020 {
@@ -1459,9 +1460,6 @@ struct RagdollSkeletonRemapData  // src: PDB 1.10.155
     ScatterTable table;
 };
 
-struct NoOpPreviousValueFunctor  // src: PDB 1.10.155
-{
-};
 
 // <lambda_8ecb477d8725a578874f83be5429c01e>::operator()  // src: PC_PDB_2019 0x141734fd0
 int FUN_141734fd0(RagdollSkeletonRemapData** aOwner, unsigned short aNewBoneIdx, short a3)

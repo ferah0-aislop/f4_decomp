@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <new>
 #include "ScrapHeap.h"
+#include "NoOpPreviousValueFunctor.h"
 
 // @f4 0x1424df8c0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -132,7 +133,6 @@ public:
   T *pObject;
 };
 
-struct NoOpPreviousValueFunctor {};
 
 struct ScatterEntry {
   unsigned short key;

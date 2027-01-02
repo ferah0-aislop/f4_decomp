@@ -1,5 +1,7 @@
+#define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x142413e70 (function name, parameter names and the locals focusInfo, ke, focusGroup, bRect and mb)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -255,14 +257,6 @@ private:
     mutable Ptr<WeakPtrProxy> pProxy;
 };
 
-// src: PDB 1.10.155 (struct, member Capacity, the constructor)
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-
-private:
-    unsigned __int64 Capacity;
-};
 
 // src: PDB 1.10.155 (class template, Free)
 template <int StatTag>

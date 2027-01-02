@@ -2,6 +2,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_ErrorLogger.h"
 #include "ScrapHeap.h"
+#include "NoOpPreviousValueFunctor.h"
 
 extern const char DAT_14307d120[]; // State name read failed.
 extern const char DAT_14307d148[]; // Function count read failed.
@@ -29,7 +30,6 @@ class Function {
 };
 }
 }
-struct NoOpPreviousValueFunctor {};
 // Both calls take the scatter table subobject. SetAt receives the entry array and two references.
 extern bool FUN_1427279b0(void*, void*, unsigned, const BSFixedString&,
                           BSScript::UnlinkedTypes::Function* const&, NoOpPreviousValueFunctor&);

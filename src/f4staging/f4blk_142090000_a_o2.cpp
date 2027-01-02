@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 
 // @f4 0x14209a120
@@ -183,11 +184,7 @@ namespace f4m_14209a9f0 {
 // src: PDB 1.10.155 (class, struct, member, method and enumerator names, layouts, template arguments)
 namespace Scaleform
 {
-    // src: PDB 1.10.155 (member)
-    struct ArrayDefaultPolicy
-    {
-        unsigned __int64 Capacity;
-    };
+    using ::Scaleform::ArrayDefaultPolicy;
 
     // src: PDB 1.10.155 (members, operator[])
     template <class Element, int Id, class Sizing>

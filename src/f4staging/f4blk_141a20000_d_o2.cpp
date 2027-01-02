@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a2d210
 namespace f4m_141a2d210 {
@@ -1049,11 +1050,7 @@ namespace f4m_141a2dd10 {
 
 namespace hkbInternal {
 
-struct HksObject {
-    uint32_t t;
-    uint32_t pad;
-    uint64_t v;
-};
+using ::hkbInternal::HksObject;
 
 namespace hks {
 struct ApiStack {

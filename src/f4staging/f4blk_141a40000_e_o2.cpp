@@ -5,6 +5,8 @@
 #include <cstdint>
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_HksValue.h"
+#include "hkbInternal_HksObject.h"
 
 // @f4 0x141a4e0f0
 namespace f4m_141a4e0f0 {
@@ -1219,14 +1221,9 @@ namespace f4m_141a4ee90 {
 
 namespace hkbInternal {
 
-struct HksValue {
-    uint64_t u;
-};
+using ::hkbInternal::HksValue;
 
-struct HksObject {
-    uint32_t t;
-    HksValue v;
-};
+using ::hkbInternal::HksObject;
 
 struct lua_State;
 

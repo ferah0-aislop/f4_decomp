@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
 #include "BGSInventoryItem.h"
+#include "ConditionCheckParams.h"
 
 namespace BSContainer {
     enum ForEachResult {
@@ -29,19 +30,6 @@ struct BSAutoLockReadLockPolicy {
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-// Condition check parameters.  src: PC_PDB_2019
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-    const TESQuest* pScopeQuest;
-    const BGSStoryEvent* pScopeEvent;
-    Actor* pScopeActor;
-    const BGSPackageDataList* pRunningPackageData;
-    BGSMod::Template::Item* pObjectTemplateItem;
-    const TESForm* pExtraForms[5];
-    unsigned int uiExtraFormCount;
-    bool bOutDispFailure;
-};
 
 // Engine console log singleton.  src: PC_PDB_2019
 class ConsoleLog {
@@ -173,18 +161,18 @@ public:
 bool Script::GetItemCountConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (!FUN_1404011f0(arData.pActionRef)) {
+    if (!FUN_1404011f0(arData.m_actionRef)) {
         if (DAT_146a8c830 != 0)
             DAT_1458e0ae0->PrintLine("Calling Reference is not a Container Object");
         return true;
     }
 
     GetItemCountFunctor getItemCount(static_cast<TESForm*>(apParam1));
-    BGSInventoryList* pInventoryList = arData.pActionRef->pInventoryList;
+    BGSInventoryList* pInventoryList = arData.m_actionRef->pInventoryList;
     if (pInventoryList) {
         pInventoryList->ForEach(getItemCount);
     } else {
-        TESContainer* pContainer = FUN_1404011f0(arData.pActionRef);
+        TESContainer* pContainer = FUN_1404011f0(arData.m_actionRef);
         if (pContainer) {
             ContainerItemFunctor func;
             func.ritem = &BGSInventoryItem::GetScratchItem();

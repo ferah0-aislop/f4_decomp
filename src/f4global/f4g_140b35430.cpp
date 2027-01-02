@@ -11,6 +11,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiColorA.h"
+#include "Scaleform_ArrayDefaultPolicy.h"
 
 // src: PC_PDB_2019 0x140b35430 (function name, parameter names arFlashObject and apMemberName, the local SubObjectsInit)
 // src: PDB 1.10.155 (class, struct, union, enumeration, enumerator, member, method and template argument names and the layouts of
@@ -166,12 +167,6 @@ public:
     const char* ToCStr() const { return GetData()->Data; }
 };
 
-// src: PDB 1.10.155 (struct, member Capacity)
-struct ArrayDefaultPolicy
-{
-private:
-    size_t Capacity;
-};
 
 // src: PDB 1.10.155 (class template, the global-heap array allocator: Free, which skips a null block)
 template <int StatTag>

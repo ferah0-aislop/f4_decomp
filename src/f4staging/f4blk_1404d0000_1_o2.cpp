@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "TESFullName.h"
 #include "BGSLocation.h"
+#include "ConditionCheckParams.h"
 
 // @f4 0x1404d1050
 namespace f4m_1404d1050 {
@@ -501,10 +502,6 @@ bool Cmd_IsGoreDisabled_Eval(ConditionCheckParams& params, void* param1, void* p
 namespace f4m_1404d15e0 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -539,10 +536,6 @@ bool Cmd_GetActorsInHigh_Eval(ConditionCheckParams& params, void* param1, void* 
 namespace f4m_1404d1650 {
 class TESObjectREFR;
 
-// stand-in: what a condition function is evaluated on (the subject reference comes first)
-struct ConditionCheckParams {
-    TESObjectREFR* m_actionRef;         // 00
-};
 
 // stand-in: the console log
 class ConsoleLog {
@@ -1336,11 +1329,6 @@ public:
     Unknown1404d1fb0Array ArrayOfForms;
 };
 
-// src: PC_PDB_2019 ConditionCheckParams
-struct ConditionCheckParams {
-    TESObjectREFR* pActionRef;
-    TESObjectREFR* pTargetRef;
-};
 
 // The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
 class ConsoleLog {
@@ -1371,7 +1359,7 @@ bool Script::GetInCurrentLocFormListConditionFunction(ConditionCheckParams& arDa
     afReturnValue = 0.0f;
     BGSListForm* pList = static_cast<BGSListForm*>(apParam1);
     if (pList) {
-        TESObjectREFR* pRef = arData.pActionRef;
+        TESObjectREFR* pRef = arData.m_actionRef;
         if (pRef) {
             float fResult = 0.0f;
             for (auto& pForm : pList->ArrayOfForms) {
