@@ -4,6 +4,7 @@
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -320,11 +321,6 @@ struct NiTransform {
     float rotation[3][4];
     NiPoint3 translation;
     float scale;
-};
-
-struct NiBound {
-    NiPoint3 center;
-    float radius;
 };
 
 class NiAVObject {

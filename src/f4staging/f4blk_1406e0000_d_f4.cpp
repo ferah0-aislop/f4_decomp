@@ -3,6 +3,9 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -13,7 +16,6 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406ed110
@@ -78,13 +80,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents
@@ -813,13 +808,6 @@ public:
     char pad30[0xE0 - 0x30];
     TESBoundObject* pObjectReference;
     char pade8[0x110 - 0xE8];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x10];
 };
 
 class ActorState

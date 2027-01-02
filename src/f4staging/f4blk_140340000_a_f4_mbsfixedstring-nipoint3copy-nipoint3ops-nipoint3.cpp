@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <new>
 #include <stdlib.h>
 #include <xmmintrin.h>
@@ -12,7 +13,6 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "NiPoint3.h"
-#include "NiPoint4.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
@@ -66,31 +66,6 @@ public:
     }
 
     unsigned char pad_000c[0x4];
-};
-
-// src: PC_PDB_2019 class NiMatrix3 (size 0x30)
-class NiMatrix3
-{
-public:
-    NiPoint3 operator*(const NiPoint3& pt) const
-    {
-        NiPoint3 kResult;
-        kResult.x = m_pEntry[0].v.x * pt.x + m_pEntry[1].v.x * pt.y + m_pEntry[2].v.x * pt.z;
-        kResult.y = m_pEntry[0].v.y * pt.x + m_pEntry[1].v.y * pt.y + m_pEntry[2].v.y * pt.z;
-        kResult.z = m_pEntry[0].v.z * pt.x + m_pEntry[1].v.z * pt.y + m_pEntry[2].v.z * pt.z;
-        return kResult;
-    }
-
-    NiPoint4 m_pEntry[3];   // 0x00
-};
-
-// src: PC_PDB_2019 class NiTransform (size 0x40)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // 0x00
-    NiPoint3 m_Translate;   // 0x30
-    float m_fScale;         // 0x3c
 };
 
 // src: PC_PDB_2019 struct OBJ_REFR (size 0x30)

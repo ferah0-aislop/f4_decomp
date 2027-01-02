@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -11,7 +15,6 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1411d9a10
 namespace f4m_1411d9a10 {
@@ -127,13 +130,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -169,15 +165,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState
@@ -382,13 +369,6 @@ public:
 
 class CombatObject : public NiRefObject
 {
-};
-
-class AITimer
-{
-public:
-    float fStartTime;  // inferred
-    float fDuration;   // inferred
 };
 
 template <class T>

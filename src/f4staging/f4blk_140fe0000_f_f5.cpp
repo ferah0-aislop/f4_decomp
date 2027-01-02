@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -203,12 +204,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 
 enum COMBAT_STANCE : unsigned int;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140830000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -108,12 +109,6 @@ void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
 namespace f4m_140834350 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion
 {

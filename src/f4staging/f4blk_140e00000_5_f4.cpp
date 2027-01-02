@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e00000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -14,7 +15,6 @@ class CombatDialogueManager;
 class CombatGroup;
 class EffectItem;
 class ExtraDataList;
-class MagicTarget;
 class PlayerCharacter;
 class ProcessLists;
 class TESActorBase;
@@ -174,11 +174,6 @@ public:
   char refData[0x100 - 0x30];
   ExtraDataList *spExtraList;
   char refData108[8];
-};
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char targetData[0x10];
 };
 class ActorState {
 public:

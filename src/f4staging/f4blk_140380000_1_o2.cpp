@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -9,7 +10,6 @@
 #include "BGSKeyword.h"
 #include "BGSLocation.h"
 #include "BGSSaveGameBuffer.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140381030
 namespace f4m_140381030 {
@@ -532,7 +532,6 @@ void BGSLocation::GetLinkedLocations(const BGSKeyword& arKey, LinkedLocationArra
 
 // @f4 0x140381960
 namespace f4m_140381960 {
-class BSReadWriteLock;
 extern BSReadWriteLock DAT_1459d6538;
 extern void FUN_141b10930(BSReadWriteLock *);
 extern void FUN_141b10bf0(BSReadWriteLock *);
@@ -644,7 +643,6 @@ void FUN_140381ef0(void)
 
 // @f4 0x140381f00
 namespace f4m_140381f00 {
-
 
 class MemoryManager;
 extern MemoryManager DAT_1438cc980;

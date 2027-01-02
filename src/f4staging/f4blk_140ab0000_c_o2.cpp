@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <string.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -1331,13 +1332,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t unknown008[0x10];
 };
 
 class TESObjectREFR : public TESForm

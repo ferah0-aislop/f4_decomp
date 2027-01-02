@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -12,10 +13,6 @@
 
 // @f4 0x1412c9190
 namespace f4m_1412c9190 {
-struct BSIntrusiveRefCounted {
-    mutable long refCount;
-};
-
 
 namespace BSStorageDefs {
     using ::BSStorageDefs::ErrorCode;
@@ -475,11 +472,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink() {}
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
 };
 
 // Reference-counted object whose deleting destructor is the first virtual.

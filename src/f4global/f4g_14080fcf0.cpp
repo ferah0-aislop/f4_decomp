@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray.h"
@@ -16,12 +17,6 @@ class BGSAction;
 class TESIdleForm;
 class NiAVObject;
 class BSTransformDeltaEvent;
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
-};
 
 class ActionInput
 {

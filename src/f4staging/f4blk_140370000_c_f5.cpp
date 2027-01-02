@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -14,7 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x14037c5c0
@@ -232,13 +233,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

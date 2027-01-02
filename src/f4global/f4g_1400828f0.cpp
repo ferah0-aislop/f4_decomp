@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiColorA.h"
 #include "BSReadWriteLock.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class T, class H> class BSPointerHandle
 {
@@ -78,12 +79,6 @@ public:
 // Engine stand-in hierarchies: field offsets, member names and virtual
 // function order taken from the 2019-10-20 development build's type table.
 // src: PC_PDB_2019
-#include "f4_common.h"
-#include "BSSimpleList.h"
-#include "BSTArray.h"
-
-class BSIntrusiveRefCounted;
-
 
 
 class ExtraDataList;
@@ -345,16 +340,6 @@ enum PACK_EVENT_ACTION_TYPE : unsigned int;
 enum REGION_DATA_ID : unsigned int;
 
 enum COL_LAYER : unsigned int;
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
-
-
-
-
 
 
 

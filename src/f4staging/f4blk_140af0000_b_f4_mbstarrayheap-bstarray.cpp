@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -281,10 +283,8 @@ public:
     BSTSmallArray() {}
 };
 
-struct BSIntrusiveRefCounted { unsigned int uiRefCount; };
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer { public: T* pPtr; };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
     public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner

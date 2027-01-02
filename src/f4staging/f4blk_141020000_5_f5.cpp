@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -41,12 +42,6 @@ public:
         fStartTime = DAT_145ac7a08;
         fDuration = afDuration;
     }
-};
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;   // src: PC_PDB_2019 (AITimeStamp)
 };
 
 class CombatTarget;

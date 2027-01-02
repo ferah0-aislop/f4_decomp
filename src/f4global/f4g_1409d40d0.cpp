@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -210,12 +211,6 @@ public:
     unsigned char pad_0018[0x150];
 };
 
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {

@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -14,7 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
 #include "PTYPE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140f0b9b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -172,15 +173,6 @@ public:
     {
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahHandle, *this);
     }
-};
-
-// src: PDB 1.10.155 (struct, the member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (struct template, Acquire and Release with their parameter)

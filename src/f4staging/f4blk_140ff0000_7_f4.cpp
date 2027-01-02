@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -51,13 +52,6 @@ public:
     AITimeStamp() : fTime(-FLT_MAX) {}
 
     float fTime;
-};
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 class TESObjectREFR;

@@ -5,6 +5,10 @@
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "NiPoint3.h"
@@ -15,7 +19,6 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorStack.h"
 #include "CombatEventSource.h"
@@ -110,13 +113,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
@@ -149,15 +145,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pQueuedDispels;  // name inferred from DispelQueuedSpells
-    unsigned char uiUnknown10;  // meaning unknown
 };
 
 class ActorState
@@ -345,13 +332,6 @@ class CombatBehaviorTree;
 class CombatBehaviorThread;
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

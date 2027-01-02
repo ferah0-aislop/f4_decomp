@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <windows.h>
 #include "NiPoint3.h"
@@ -121,7 +122,6 @@ void FUN_141b10fc0(BSTArrayBase_141d21220*);
 bool FUN_141b10f40(BSTArrayBase_141d21220*,const BSTArrayBase_141d21220::IAllocatorFunctor&,unsigned int,unsigned int,unsigned int);
 class NiTexture;
 template<class T> class NiPointer { public: T* pObject; NiPointer():pObject(0) {} ~NiPointer(); };
-class NiPoint2 { public: float x,y; };
 class NiPoint4 { public: float x,y,z,w; };
 class NiColor { public: float r,g,b; NiColor():r(0),g(0),b(0) {} };
 template<class T> class NiRect { public: T left,right,top,bottom; NiRect() {} NiRect(T l,T r,T t,T b):left(l),right(r),top(t),bottom(b) {} };

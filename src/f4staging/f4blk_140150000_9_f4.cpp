@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x1401599b0
@@ -46,19 +47,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& result, unsigned __int64 data, unsigned int seed);
 }
-
-// src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-    virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
-};
 
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<const TESForm*, BGSLocalizedString>)

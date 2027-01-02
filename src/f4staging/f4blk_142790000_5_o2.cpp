@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142790000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
 #include "BSContainer_ForEachResult.h"
@@ -135,10 +136,6 @@ struct StreamBuffer {
   char *pCurrent;
 };
 } // namespace BSStorageDefs
-class BSIntrusiveRefCounted {
-public:
-  unsigned int uiRefCount;
-};
 class BSStorage {
 public:
   virtual ~BSStorage();

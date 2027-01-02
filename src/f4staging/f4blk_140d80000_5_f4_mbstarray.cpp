@@ -3,6 +3,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
@@ -15,8 +19,6 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140d85b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -70,11 +72,6 @@ public:
     T* operator->() const { return m_pObject; }
 private:
     T* m_pObject;
-};
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -135,7 +132,6 @@ public:
 
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -286,7 +282,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
 class ActorValueOwner
 {
 public:
@@ -329,15 +324,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -895,12 +896,6 @@ public:
 
 class BGSKeyword;
 struct AttachParentGroups;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class BGSAttachParentArray : public BaseFormComponent
 {

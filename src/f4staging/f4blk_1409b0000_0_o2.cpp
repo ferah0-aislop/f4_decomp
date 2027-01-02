@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409b0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 
 // @f4 0x1409b0020
@@ -679,11 +680,6 @@ extern "C" uint32_t DAT_145a5cfdc;
 extern "C" uint32_t DAT_145a5cfe0;
 extern "C" uint32_t DAT_145a5cff8;
 
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
-
 class NiPoint3 {
 public:
     float x;
@@ -1010,11 +1006,6 @@ extern "C" uint32_t DAT_145a5cfd8;
 extern "C" uint32_t DAT_145a5cfdc;
 extern "C" uint32_t DAT_145a5cfe0;
 extern "C" uint32_t DAT_145a5cff8;
-
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:
@@ -1846,11 +1837,6 @@ extern "C" uint32_t DAT_145a5cfd8;
 extern "C" uint32_t DAT_145a5cfdc;
 extern "C" uint32_t DAT_145a5cfe0;
 extern "C" uint32_t DAT_145a5cff8;
-
-class __declspec(align(16)) NiMatrix3 {
-public:
-    __m128 row[3];
-};
 
 class NiPoint3 {
 public:

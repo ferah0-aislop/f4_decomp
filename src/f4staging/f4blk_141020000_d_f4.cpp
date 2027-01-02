@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
@@ -28,19 +30,6 @@ template <class T, class RefCountPolicy> class BSTSmartPointer
 {
 public:
 	T* pObject;
-};
-
-class AITimer
-{
-public:
-	float fStartTime;
-	float fTargetTime;
-};
-
-class AITimeStamp
-{
-public:
-	float fTime;
 };
 
 template <class T> class BSPointerHandle

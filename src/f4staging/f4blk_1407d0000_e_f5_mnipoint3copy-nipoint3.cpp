@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -51,14 +52,6 @@ class NiTexture : public NiRefObject
 {
 };
 
-
-struct NiBound
-{
-    float fCenterX;
-    float fCenterY;
-    float fCenterZ;
-    float fRadius;
-};
 
 class NiAVObject : public NiRefObject
 {

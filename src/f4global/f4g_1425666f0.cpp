@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -14,11 +15,6 @@
 
 namespace BSContainer {
 }
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)

@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -92,11 +93,6 @@ public:
     unsigned char pad_0030[0x90];
     NiPoint3 Angle;   // 0xc0 (data.Angle)
     unsigned char pad_00cc[0x44];
-};
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    unsigned char pad_0008[0x10];
 };
 class IMovementState {
 public:

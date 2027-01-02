@@ -3,6 +3,7 @@
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F DAT_142d08c30
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -983,12 +984,6 @@ class CombatBehaviorContext
 template <class TSink, class TEvent>
 class CombatBehaviorEventSink
 {
-};
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
 };
 
 // A timer that is started once and finishes when its interval has run out; a timer that was never

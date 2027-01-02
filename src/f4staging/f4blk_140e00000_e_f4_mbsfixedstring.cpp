@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -25,7 +26,6 @@
 #include "EXTRA_DATA_TYPE.h"
 #include "DEFAULT_OBJECT.h"
 #include "SIT_SLEEP_STATE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -107,7 +107,6 @@ class BSFaceGenNiNode;
 struct BSMovementDataChangedEvent;
 struct BSSubGraphActivationUpdate;
 class BSTransformDeltaEvent;
-class BaseFormComponent;
 class BipedAnim;
 enum CHUNK_ID;
 class CombatGroup;
@@ -239,7 +238,6 @@ public:
 
     T* pPtr;  // 00
 };
-
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>
@@ -538,19 +536,6 @@ public:
     unsigned char unknown008[0x8];
 };
 
-
-// src: PDB 1.10.155 (the destructor, virtual slots 1 to 6 (overload groups in descending slot order), the size, 0x8)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 
 

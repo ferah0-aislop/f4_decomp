@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x141bee740 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
@@ -30,26 +31,6 @@ inline void* operator new(unsigned __int64 aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the default constructor)
 class NiPlane

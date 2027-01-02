@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
@@ -316,12 +317,6 @@ public:
   char referenceData[0x100 - 0x30];
   ExtraDataList *pExtraList;
   char tail[8];
-};
-
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
 };
 
 class ActorState {
@@ -918,12 +913,6 @@ public:
   char referenceData[0x100 - 0x30];
   ExtraDataList *pExtraList;
   char tail[8];
-};
-
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
 };
 
 class ActorState {

@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -228,16 +229,6 @@ public:
     NiPoint3 kLocation;         // d0
     float fUnknownDC;           // dc
     uint8_t padE0[0x110 - 0xe0];
-};
-
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; the fly state is bits 14 to 16 of the first flags)

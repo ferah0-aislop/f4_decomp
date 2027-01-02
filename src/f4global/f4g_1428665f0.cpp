@@ -1,5 +1,6 @@
 #define NDEBUG
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiTransform.h"
 #include "NiPointer_NiTexture.h"
 #include "Setting.h"
@@ -44,13 +45,6 @@ public:
     float g;
     float b;
     float a;
-};
-
-// src: PDB 1.10.155
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 

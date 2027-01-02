@@ -2,10 +2,11 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiRTTI.h"
 #include "BSVisit_BSVisitControl.h"
 
@@ -20,7 +21,6 @@ class TESObjectREFR;
 
 
 extern const NiRTTI DAT_145c09018;
-
 
 class NiLight;
 
@@ -93,11 +93,6 @@ struct NiTransform {
     float rotation[3][4];
     NiPoint3 translation;
     float scale;
-};
-
-struct NiBound {
-    NiPoint3 center;
-    float radius;
 };
 
 // src: RTTI and the scene graph culling and transform accessors.

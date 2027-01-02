@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -104,11 +105,6 @@ class BSAnimationGraphVariableCache {
 public:
     void SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>& aspGraphToCacheFor) throw();
     char pad[0x40];
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
 };
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {

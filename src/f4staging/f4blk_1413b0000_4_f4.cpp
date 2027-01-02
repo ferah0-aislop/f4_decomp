@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <utility>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -179,10 +180,6 @@ template bool NativeFunction1<BGSRefCollectionAlias, int, TESObjectREFR*>::StubH
 namespace f4m_1413b41e0 {
 // src: PC_PDB_2019 0x1413b41e0
 
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -34,10 +35,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {

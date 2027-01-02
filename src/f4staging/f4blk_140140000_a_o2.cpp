@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140140000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <cstdint>
@@ -240,10 +241,6 @@ struct ACTOR_BASE_DATA {
     uint16_t speedMult;
     uint16_t baseDisposition;
     uint16_t templateFlags;
-};
-
-struct BaseFormComponent {
-    void* vftable;
 };
 
 class TESLevItem;

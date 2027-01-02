@@ -3,6 +3,8 @@
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #define COMBATPATHMANAGER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include <type_traits>
 #include <stdint.h>
 #include <new>
@@ -339,8 +341,6 @@ struct LocalActorTargetingMap {
 };
 
 class CombatBlackboard;
-struct AITimeStamp { float fTime; };
-struct AITimer { float fStart, fEnd; };
 
 class CombatManager {
 public:

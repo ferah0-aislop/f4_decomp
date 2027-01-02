@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fd0000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
@@ -97,7 +98,6 @@ class EffectSetting;
 class Hazard;
 class NiAVObject;
 class NiCamera;
-class NiMatrix3;
 class TESObjectCELL;
 class TESObjectREFR;
 
@@ -205,10 +205,6 @@ public:
   NiPoint3A operator-() const {
     return NiPoint3A(_mm_sub_ps(_mm_setzero_ps(), _mm_load_ps(&x)));
   }
-};
-class NiMatrix3 {
-public:
-  __m128 entry[3];
 };
 
 struct TESModelMethods {

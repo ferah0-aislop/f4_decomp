@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -13,7 +17,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "CFilter.h"
 
 // @f4 0x140fb9e50
@@ -29,16 +32,6 @@ class ActorCause;
 
 
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
@@ -50,20 +43,6 @@ public:
     float y;
     float z;
     float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
 };
 
 class NiAVObject;
@@ -93,13 +72,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -26,12 +27,6 @@ namespace BSStorageDefs
 		char* pCurrent;
 	};
 }
-
-class BSIntrusiveRefCounted
-{
-public:
-	volatile long uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -211,11 +206,6 @@ namespace BSStorageDefs {
     using ::BSStorageDefs::kNone;
     struct StreamBuffer;
 }
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

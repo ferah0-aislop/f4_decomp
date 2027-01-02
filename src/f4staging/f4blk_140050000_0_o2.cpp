@@ -898,12 +898,6 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 namespace f4m_140050ef0 {
 class TESFile;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer
 {
 public:

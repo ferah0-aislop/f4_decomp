@@ -747,18 +747,6 @@ namespace f4m_1404e7e00 {
 class TESObjectREFR;
 class TESFile;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* copy);
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);
-};
-
 
 class TESObjectREFR : public TESForm
 {

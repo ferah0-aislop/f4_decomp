@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiRefObject.h"
@@ -10,7 +12,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 
 // @f4 0x14051d020
@@ -133,11 +134,6 @@ bool Script::GetSelectedRefFunction(const SCRIPT_PARAMETER* apParameters, const 
 
 // @f4 0x14051d0c0
 namespace f4m_14051d0c0 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;
@@ -478,7 +474,6 @@ public:
     const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data)); }
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
 };
-
 
 
 // src: PC_PDB_2019 (ActorKnowledge)

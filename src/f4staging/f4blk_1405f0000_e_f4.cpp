@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 
@@ -15,7 +16,6 @@ class TESDescription : public BaseFormComponent { public: char descriptionData[1
 class TESSpellList { public: virtual ~TESSpellList(); void* spellData; };
 class BGSSkinForm : public BaseFormComponent { public: void* pSkin; };
 class BGSBipedObjectForm { public: virtual ~BGSBipedObjectForm(); unsigned bipedObjectSlots; };
-class IKeywordFormBase { public: virtual ~IKeywordFormBase() {} };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
     virtual ~BGSKeywordForm();

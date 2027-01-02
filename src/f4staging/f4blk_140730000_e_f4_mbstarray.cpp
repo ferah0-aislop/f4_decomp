@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
@@ -24,22 +25,11 @@ public:
     T* pPtr;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESChildCell
 {
 public:
     virtual ~TESChildCell();
-};
-
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
 };
 
 struct BSNavmeshTriangleEdgePortal

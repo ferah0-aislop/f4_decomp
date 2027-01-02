@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -39,12 +40,6 @@ class NiObjectNET : public NiObject {
 struct NiBound {
     NiPoint3 center;
     float radius;
-};
-
-struct __declspec(align(16)) NiTransform {
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
 };
 
 class NiAVObject : public NiObjectNET {

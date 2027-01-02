@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -239,7 +240,6 @@ public:
     void ConstructDefaultItems(unsigned aiStartIndex, unsigned aiCount);
 };
 
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
 struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;

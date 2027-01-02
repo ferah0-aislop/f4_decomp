@@ -4,6 +4,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <new>
@@ -1027,15 +1028,6 @@ public:
     BSTArrayHeapAllocator animationGraphChannels;
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* postUpdateDispelList;
-    unsigned int flags;
-};
-
 class ActorState
 {
 public:
@@ -1077,13 +1069,6 @@ class CombatObject;
 class CombatBehaviorTree;
 
 
-
-class AITimer
-{
-public:
-    float startTime;
-    float targetTime;
-};
 
 
 template <class Key, class Value>

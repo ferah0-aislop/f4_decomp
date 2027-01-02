@@ -78,16 +78,6 @@ bool FUN_141b10f40(BSTArrayBase* base, Unknown14078b890Functor& functor, uint32_
 
 class BSNavmesh;
 
-// A point in space.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
 
 // A point on a navmesh triangle.  src: PC_PDB_2019 BSFastNavmeshTriLocation
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {

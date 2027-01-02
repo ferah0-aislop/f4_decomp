@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1410b0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -10,7 +12,6 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1410b72a0
 namespace f4m_1410b72a0 {
@@ -34,7 +35,6 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 class BGSLocation;
-class NiPoint3;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
@@ -65,14 +65,6 @@ namespace MagicSystem { enum CastingSource; }
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -105,13 +97,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -572,7 +557,6 @@ class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
 class BSFixedString;
 class BGSLocation;
-class NiPoint3;
 class NiPoint3A;
 class NiTransform;
 class NiNode;
@@ -603,14 +587,6 @@ namespace MagicSystem { enum CastingSource; }
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -643,13 +619,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

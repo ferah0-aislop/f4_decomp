@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140340000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -15,7 +17,6 @@
 #include "TESFullName.h"
 #include "TESFile.h"
 #include "TESBoundObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140344000
 namespace f4m_140344000 {
@@ -583,7 +584,6 @@ void TESKey::FUN_140344c00()
 
 // @f4 0x140344c60
 namespace f4m_140344c60 {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 class TESBoundObject : public TESObject {};
@@ -605,7 +605,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectCELL;
 struct NiPoint3A { __m128 value; };
 struct OBJ_REFR {

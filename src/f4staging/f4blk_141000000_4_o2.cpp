@@ -324,20 +324,6 @@ void CombatCoverReservation_141004840::FUN_141004840(float afOffset, CombatCover
 
 // @f4 0x141004900
 namespace f4m_141004900 {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-    float x;
-    float y;
-    float z;
-};
-
 class CombatCoverEdge {
 public:
     CombatCoverEdge& operator=(const CombatCoverEdge& rhs)

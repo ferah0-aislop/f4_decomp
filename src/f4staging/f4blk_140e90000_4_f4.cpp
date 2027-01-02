@@ -4,6 +4,10 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define CFILTER_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -16,7 +20,6 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "CFilter.h"
 #include "COL_LAYER.h"
@@ -33,14 +36,6 @@ class HandleManager;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];
-};
-
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t magicTargetData[0x10];
 };
 
 class ActorState {
@@ -356,13 +351,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -571,7 +559,6 @@ void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
 
 class NiAVObject;
-class NiTransform;
 class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;
@@ -936,13 +923,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -980,15 +960,6 @@ public:
     bool bPredestroyed;           // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
-
 class ActorState
 {
 public:
@@ -1006,20 +977,6 @@ public:
     bhkCharacterController* GetCharController() const;
     void SetMountDismount(bool abMountDismount);
     void ForceUpdateCachedMovementType();
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][4];   // three rows, each padded to 16 bytes
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // +00
-    NiPoint3 m_Translate;   // +30
-    float m_fScale;         // +3C
 };
 
 class NiNode;

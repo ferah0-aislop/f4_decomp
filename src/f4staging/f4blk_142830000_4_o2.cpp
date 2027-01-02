@@ -4,6 +4,7 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <math.h>
@@ -516,12 +517,6 @@ uint64_t * FUN_142834a70(uint64_t *argument1,uint64_t argument2,int64_t argument
 
 // @f4 0x142834b30
 namespace f4m_142834b30 {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
 
 
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
@@ -489,11 +490,6 @@ struct BShkbAnimationGraphSwapData {
 class BSIRagdollDriver {
 public:
     void* vftable;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint64_t m_refCount;
 };
 
 struct BSActiveGraphIfInactiveEvent;

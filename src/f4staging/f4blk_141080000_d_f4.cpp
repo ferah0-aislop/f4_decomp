@@ -478,12 +478,6 @@ extern const BSPointerHandle<Actor> DAT_1438cce04;
 
 
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 // Stand-in for a placed reference.  src: RTTI (TESObjectREFR)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140920000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <cstdint>
 #include <math.h>
 
@@ -340,11 +341,6 @@ _140927930_Vec3* GetNestedSupportDiff_140927930(_140927930_Vec3* out, _140927930
 
 // @f4 0x140927b20
 namespace f4m_140927b20 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
 class NiPoint3 {
 public:
     float x;

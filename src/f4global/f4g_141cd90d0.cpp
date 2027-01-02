@@ -1,5 +1,7 @@
 #define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "MEM_CONTEXT.h"
@@ -10,8 +12,6 @@
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
 // member names are gaps named by their offset)
 class BSTriShape;
-class NiBound;
-class NiPoint2;
 class NiPoint3;
 namespace BSProceduralGeometry
 {
@@ -44,41 +44,8 @@ class TPtrAllocation : public NiGeometryData::TConstPtrAllocation<T0>
     };
 }
 
-// src: PDB 1.10.155 (the constructor, the copy assignment, members at their offsets, static members, the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
-    const NiBound& operator=(const NiBound& aRhs);
-
-    static float ms_fFuzzFactor;
-    static float ms_fTolerance;
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
-
 // src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x10)
 class NiColor;
-
-// src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x8)
-class NiPoint2
-{
-public:
-    NiPoint2(float fX, float fY);
-    NiPoint2();
-
-    static const NiPoint2 ZERO;
-    static const NiPoint2 UNIT_X;
-    static const NiPoint2 UNIT_Y;
-
-    float x;
-    float y;
-};
 
 // src: PDB 1.10.155 (the destructor, the constructor, the members used, at their offsets, the size, 0x50, gaps named by their offset)
 namespace BSProceduralGeometry

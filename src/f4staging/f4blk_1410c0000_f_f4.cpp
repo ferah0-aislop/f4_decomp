@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -178,13 +179,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

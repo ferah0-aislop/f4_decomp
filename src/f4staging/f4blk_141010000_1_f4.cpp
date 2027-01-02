@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -201,14 +202,6 @@ public:
             return false;
         }
     }
-};
-
-class BSReadWriteLock
-{
-public:
-    uint64_t lockData;
-    void LockForRead();
-    void UnlockRead();
 };
 
 namespace BSCRC32

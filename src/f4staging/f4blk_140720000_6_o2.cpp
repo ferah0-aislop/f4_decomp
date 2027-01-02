@@ -1512,12 +1512,6 @@ public:
 };
 
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESObjectREFR : public TESForm
 {

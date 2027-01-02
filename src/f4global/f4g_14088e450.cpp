@@ -15,22 +15,24 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
-#include "BSIntrusiveRefCounted.h"
 #include "CombatRange.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
-
 
 
 
@@ -116,15 +118,6 @@ public:
 
 class BGSEquipSlot;
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    AITimeStamp() : fTimeStamp(-FLT_MAX) { }
-
-    float fTimeStamp;
-};
-
 // The time the combat AI is running on.
 extern float DAT_145ac7a08;
 
@@ -176,23 +169,6 @@ class ActorStance;
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;
 class CombatController;
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
-// src: PC_PDB_2019 NiPoint2  (gamebryo/corelibs/nimain/nipoint2.h)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PC_PDB_2019 BGSEquipIndex  (shared/tesforms/character/bgsequipindex.h)
 class BGSEquipIndex

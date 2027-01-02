@@ -3,6 +3,7 @@
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -133,9 +134,6 @@ struct ActorRef {
   }
 };
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 class CombatPath : public NiRefObject {
 public:
   virtual void Initialize();

@@ -3,6 +3,9 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -17,7 +20,6 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "ATTACK_STATE_ENUM.h"
@@ -399,14 +401,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {
@@ -1424,12 +1418,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -1493,15 +1481,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 // The attack state; the enumerator names are guesses.

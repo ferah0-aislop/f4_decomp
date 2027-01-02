@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -407,16 +408,6 @@ public:
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
-};
-
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)

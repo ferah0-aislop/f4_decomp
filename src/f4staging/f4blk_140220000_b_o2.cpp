@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
@@ -363,19 +365,6 @@ struct NiObject
 struct NiCollisionObject : NiObject
 {
     NiAVObject* sceneObject;
-};
-
-struct NiTransform
-{
-    float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-
-struct NiBound
-{
-    float center[3];
-    float radius;
 };
 
 struct NiAVObject : NiObject

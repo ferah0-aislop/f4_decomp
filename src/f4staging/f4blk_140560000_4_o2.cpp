@@ -78,10 +78,6 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
 
 // @f4 0x1405641b0
 namespace f4m_1405641b0 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 

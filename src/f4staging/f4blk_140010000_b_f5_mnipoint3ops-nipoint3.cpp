@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -55,13 +56,6 @@ public:
 class CombatUtilities {
 public:
     static bool CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation, const NiPoint3& arEndPosition);
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    char unk08[0x18 - 0x8];
 };
 
 class IMovementState {

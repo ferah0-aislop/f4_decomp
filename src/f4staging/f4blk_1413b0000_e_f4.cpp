@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "Setting.h"
@@ -897,10 +898,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {

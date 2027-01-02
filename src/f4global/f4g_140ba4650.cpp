@@ -2,6 +2,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -25,7 +27,6 @@
 #include "UI_MESSAGE_RESULTS.h"
 #include "BGSPickupPutdownSounds.h"
 #include "BSContainer_ForEachResult.h"
-#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -418,16 +419,6 @@ public:
     float fCachedWeight;  // 70
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;  // 74
     mutable BSReadWriteLock RWLock;  // 78
-};
-
-// src: PDB 1.10.155 (class, the virtual functions up to GetBaseActorValue in the PDB's order)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const ActorValueInfo&) const;
 };
 
 // src: PC_PDB_2019 0x1403fc730 (RemoveTemporaryInventoryItems); src: PDB 1.10.155 (class, the first eight bases, the destructor,

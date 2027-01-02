@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <float.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -81,12 +82,6 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
-};
-
-class MagicTarget
-{
-public:
-    unsigned char unknown000[0x18];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

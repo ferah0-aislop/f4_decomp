@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -12,7 +14,6 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BGSObjectInstance.h"
-#include "IKeywordFormBase.h"
 #include "CombatRange.h"
 #include "CombatEventSource.h"
 
@@ -380,13 +381,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

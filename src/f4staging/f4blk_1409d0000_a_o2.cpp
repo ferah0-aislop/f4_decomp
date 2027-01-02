@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
@@ -777,18 +778,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent, class TESForm* apForm);
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
 
 class IKeywordFormBase
 {

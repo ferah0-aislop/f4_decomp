@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -11,11 +12,6 @@
 
 // @f4 0x14020b6e0
 namespace f4m_14020b6e0 {
-class NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
 class NiTransform {
 public:
     NiTransform() : m_fScale(1.0f) {}

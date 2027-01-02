@@ -251,11 +251,6 @@ uint64_t FUN_140f10a20(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 
 // @f4 0x140f10a50
 namespace f4m_140f10a50 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 class NiPoint3;

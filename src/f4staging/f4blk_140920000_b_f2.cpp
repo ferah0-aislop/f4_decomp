@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140920000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <math.h>
 
 // @f4 0x14092b0b0
@@ -96,11 +97,6 @@ Point FUN_14092b0b0(const RoundedPatch &rounded, const SweptCone &swept,
 
 // @f4 0x14092b330
 namespace f4m_14092b330 {
-class __declspec(align(16)) NiMatrix3 {
-public:
-    float entry[3][4];
-};
-
 class NiPoint3 {
 public:
     float x;

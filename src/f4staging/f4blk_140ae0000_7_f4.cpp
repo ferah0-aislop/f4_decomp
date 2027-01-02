@@ -5,6 +5,8 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <new>
 #include <stdlib.h>
 #include <string.h>
@@ -52,19 +54,6 @@ public:
 };
 
 class NiNode;
-
-class NiTransform {
-public:
-    float m_Rotate[3][4];
-    float m_Translate[3];
-    float m_fScale;
-};
-
-class NiBound {
-public:
-    float m_kCenter[3];
-    float m_fRadius;
-};
 
 class NiAVObject : public NiObjectNET {
 public:

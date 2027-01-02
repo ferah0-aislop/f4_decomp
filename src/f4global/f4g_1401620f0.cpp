@@ -1,6 +1,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -13,7 +15,6 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "TESObject.h"
-#include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
 #include "BGSPickupPutdownSounds.h"
 
@@ -214,12 +215,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // Where a reference stands.  src: PC_PDB_2019 (layout), 0x30 bytes

@@ -3,7 +3,6 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <stddef.h>
@@ -267,14 +266,6 @@ namespace f4m_1406852d0 {
 
 
 
-
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 
 // NiTObjectArray<NiPointer<NiAVObject> >

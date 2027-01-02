@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -11,8 +14,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1401fb0f0
 namespace f4m_1401fb0f0 {
@@ -78,13 +79,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents
@@ -262,7 +256,6 @@ Actor* Workshop::GetAshpileActor(TESObjectREFR* apItem)
 
 // @f4 0x1401fb7d0
 namespace f4m_1401fb7d0 {
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 

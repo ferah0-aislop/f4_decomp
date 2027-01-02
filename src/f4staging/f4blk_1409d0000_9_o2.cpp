@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -561,11 +563,6 @@ public:
 };
 
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
 public:
     void* pFiles;  // meaning unknown
@@ -671,11 +668,6 @@ struct SetAddonTextureDegradeFunctor;
 BGSKeyword* FUN_1401e2a10();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::SetAddonTextureDegradeFunctor>
 void FUN_1409d7730(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const SetAddonTextureDegradeFunctor& arFunctor);
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -1182,11 +1174,6 @@ public:
 };
 
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer {
 public:
     void* pFiles;  // meaning unknown
@@ -1292,11 +1279,6 @@ struct QueueAddonsFunctor;
 BGSKeyword* FUN_1401e2a10();  // PowerArmor::GetFrameKeyword
 // BSTArray<TESObjectARMO::ArmorAddon,BSTArrayHeapAllocator>::ForEach<`anonymous namespace'::QueueAddonsFunctor>
 void FUN_1409d76c0(BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator>* apArray, const QueueAddonsFunctor& arFunctor);
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:
@@ -1452,8 +1434,6 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 namespace f4m_1409d9a50 {
 namespace BSContainer {using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;}
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* get()const{return pPtr;}T* operator->()const{return pPtr;}};
 class ExtraDataList;

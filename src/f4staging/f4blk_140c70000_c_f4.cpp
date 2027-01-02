@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -394,11 +395,6 @@ void ReferenceEffect::Detach()
 
 // @f4 0x140c7c130
 namespace f4m_140c7c130 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 class TESForm : public BaseFormComponent {
     const TESFileArray* sourceFiles;

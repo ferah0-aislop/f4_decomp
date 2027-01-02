@@ -7,16 +7,13 @@
 #include "BSScript_ErrorLogger_Severity.h"
 #include "GameScript_RefrOrInventoryObj.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSIntrusiveRefCounted.h"
 
 
 // @f4 0x1413ed240
 namespace f4m_1413ed240 {
 // src: PC_PDB_2019 0x1413ed240
 
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

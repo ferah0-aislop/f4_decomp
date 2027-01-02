@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424a0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -340,10 +341,6 @@ struct BSNavmeshTriangle {
     float height;
     uint32_t edgeFlags;
     uint8_t flags;
-};
-
-struct BSIntrusiveRefCounted {
-    long refCount;
 };
 
 class BSNavmesh {
@@ -725,10 +722,6 @@ struct BSNavmeshEdgeVertices {
     BSNavmeshVertex* Vertices[2];
 };
 
-class BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
-
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
@@ -767,11 +760,6 @@ struct BSNavmeshTriangle
     {
         return vertices[auiIndex];
     }
-};
-
-class BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
 };
 
 
@@ -861,12 +849,6 @@ extern "C" void FUN_1424aeef0(Cls_1424aeef0* self, uint16_t index, void** out0, 
 
 // @f4 0x1424aef50
 namespace f4m_1424aef50 {
-class BSIntrusiveRefCounted
-{
-public:
-	volatile long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 	template <class T>

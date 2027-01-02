@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -1035,8 +1036,6 @@ template void Shuffle_141156bc0<const TESIdleForm*, BSScrapArrayAllocator>(
 namespace f4m_141156c20 {
 namespace BSRandom { uint32_t UnsignedInt(uint32_t aMax); }
 namespace BSTArrayInternal { void SwapElements(void* a, void* b, void* temp, uint32_t size); }
-
-class NiPoint3 { public: float x, y, z; };
 
 template <class T, class A>
 class BSTArray : public A

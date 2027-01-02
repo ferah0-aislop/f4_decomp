@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -380,9 +381,6 @@ namespace f4m_140f50a70 {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
 class BGSSaveGameBuffer;
-class AITimeStamp {
-  float fTimeStamp;
-};
 extern void FUN_140d0a110(BGSSaveGameBuffer *self, unsigned auiMinSize);
 extern void FUN_140d09eb0(BGSSaveGameBuffer *self, const void *apData,
                           unsigned auiSize, unsigned auiElementSize,

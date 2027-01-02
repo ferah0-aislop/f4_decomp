@@ -2,11 +2,11 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include <new>
@@ -327,7 +327,6 @@ void Owner_140487350::FUN_140487350(void* handle, Named_140487350* named)
 // @f4 0x140487410
 namespace f4m_140487410 {
 class NiAVObject;
-class NiTransform;
 
 
 // Only Get3D is used; the earlier slots are placeholders that keep the vtable offsets.
@@ -692,12 +691,6 @@ public:
   float m_fStartTime, m_fLastTime, m_fWeightedLastTime, m_fScaledTime;
   NiObjectNET *m_pkTarget;
   NiTimeController *m_spNext;
-};
-class NiTransform {
-public:
-  float m_Rotate[3][4];
-  NiPoint3 m_Translate;
-  float m_fScale;
 };
 inline void *AllocateDefaultAlignedBytes(size_t size) throw() {
   return MemoryManager::Instance().Allocate(size, 0, false);

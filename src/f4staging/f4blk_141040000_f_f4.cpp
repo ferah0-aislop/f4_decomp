@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -11,7 +12,6 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 
 // @f4 0x14104f360
@@ -221,12 +221,6 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     NiPointer<Actor> spCachedAttacker;
-};
-
-// An intrusive reference count.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 
@@ -840,7 +834,6 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-
 
 class ActorValueInfo;
 

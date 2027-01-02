@@ -3,6 +3,10 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -12,7 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "CombatRange.h"
@@ -43,12 +46,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -72,14 +69,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -127,15 +116,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState

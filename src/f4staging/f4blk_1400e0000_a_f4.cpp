@@ -25,12 +25,6 @@ public:
     void Deallocate(void* apMemory) const;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer
 {
 public:
@@ -292,7 +286,6 @@ namespace f4m_1400eaa30 {
 class NiNode;
 class TESNPC;
 class TESObjectREFR;
-
 
 class BSFaceGenNiNode : public NiRefObject {
 public:

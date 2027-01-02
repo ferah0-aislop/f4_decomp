@@ -293,10 +293,6 @@ void TESDataHandler::FUN_140ce7300<RevertGlobalsFunctor>(ENUM_FORM_ID type, Reve
 // @f4 0x140ce7370
 namespace f4m_140ce7370 {
 class TESFile;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 struct TESFileContainer {
     TESFile** files;
 };

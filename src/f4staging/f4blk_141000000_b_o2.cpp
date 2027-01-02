@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -897,12 +898,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     uint8_t pad00[0x08];
-};
-
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x, y;
 };
 
 // src: PC_PDB_2019 (CombatCoverEdgeSegment)

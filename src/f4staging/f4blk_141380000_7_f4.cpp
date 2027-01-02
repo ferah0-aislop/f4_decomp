@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -123,12 +124,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 class BSStorage;
-
-// Reference counting for objects shared by pointer.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
 
 namespace GameScript {
 

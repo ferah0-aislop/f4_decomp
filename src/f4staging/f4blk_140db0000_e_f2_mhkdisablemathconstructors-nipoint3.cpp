@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -110,11 +111,6 @@ public:
     NiAVObject* (*Get3D)(TESObjectREFR*);
   };
   NiAVObject* Get3D() { return (*reinterpret_cast<Methods**>(this))->Get3D(this); }
-};
-class MagicTarget {
-  public:
-  virtual ~MagicTarget();
-  char magicData[0x18 - 8];
 };
 class ActorState {
   public:

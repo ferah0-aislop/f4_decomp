@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSimpleList.h"
@@ -32,7 +33,6 @@ public:
         return reinterpret_cast<Check>((*reinterpret_cast<void* const* const*>(this))[8])(this, spell, effect, source);
     }
 };
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 class ReferenceEffectController { public: virtual ~ReferenceEffectController(); };
 class TESObjectREFR; class NiNode;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController {

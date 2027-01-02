@@ -11,11 +11,6 @@
 namespace f4m_1410334c0 {
 class ScrapHeap;
 class TESForm;
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 
 template <class K, class V>

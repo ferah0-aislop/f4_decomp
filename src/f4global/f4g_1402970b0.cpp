@@ -1,11 +1,7 @@
 #include "BSSimpleList.h"
+#include "NiPoint2.h"
 class MemoryManager;
 void *operator new[](unsigned __int64 aSize);
-class NiPoint2 {
-public:
-  float x;
-  float y;
-};
 class TESRegionPoint {
 public:
   float x;

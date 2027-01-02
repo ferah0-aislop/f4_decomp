@@ -910,19 +910,6 @@ namespace BGSMod
     }
 }
 
-// src: CommonLibF4 FormComponents.h
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                                  // 00
-    virtual uint32_t GetFormComponentType() const;                                 // 01
-    virtual void InitializeDataComponent();                                        // 02
-    virtual void ClearDataComponent();                                             // 03
-    virtual void InitComponent();                                                  // 04
-    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
-    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
-};
-
 
 // src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase); the item form is named by its offset
 class CombatInventoryItem : public NiRefObject

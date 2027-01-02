@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141320000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -211,11 +212,6 @@ bool GameScript::Internal::InventoryFilter::PassesFilter(TESForm const* apBaseOb
 
 // @f4 0x1413292c0
 namespace f4m_1413292c0 {
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
-
 namespace BSStorageDefs
 {
     struct StreamBuffer

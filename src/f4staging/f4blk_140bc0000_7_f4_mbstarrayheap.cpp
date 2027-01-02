@@ -3,6 +3,8 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -19,7 +21,6 @@
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
 #include "BSContainer_ForEachResult.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -341,13 +342,6 @@ struct REFR_LOCK
     TESKey* pKey;
     char cFlags;
     unsigned int uiNumTries;
-};
-
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted: the member)
-struct BSIntrusiveRefCounted
-{
-private:
-    volatile unsigned int uiRefCount;
 };
 
 // src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members and QObject; Stack: base, members and the

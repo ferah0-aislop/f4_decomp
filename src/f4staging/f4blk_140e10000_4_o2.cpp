@@ -4,6 +4,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
@@ -1043,11 +1044,6 @@ namespace f4m_140e14eb0 {
 class ActiveEffect;
 class Actor;
 class TESPackage;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:

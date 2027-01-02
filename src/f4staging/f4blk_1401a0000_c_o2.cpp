@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
@@ -508,9 +509,6 @@ public:
     BGSSaveLoadFormHeader Header;
     TESForm* pForm;
 };
-
-// src: PC_PDB_2019 0x141b10930 and 0x141b10bf0. The field names describe the lock state.
-
 
 // src: reasoned name for the scoped lock's read operations.
 template <class T>

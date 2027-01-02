@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140890000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <new>
 #include <float.h>
@@ -1004,13 +1005,6 @@ extern "C" void FUN_140898c00(void* self, Buffer_140898970* buf, void* src)
 
 // @f4 0x140898c60
 namespace f4m_140898c60 {
-// src: PDB 1.10.155
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
-
 // src: PDB 1.10.155
 struct CombatBehaviorStack
 {

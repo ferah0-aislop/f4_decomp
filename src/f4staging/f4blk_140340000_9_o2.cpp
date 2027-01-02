@@ -395,10 +395,6 @@ void FUN_141b10d00(BSTArrayBase* arrayBase);                          // BSTArra
 
 
 // src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    volatile uint32_t refCount;
-};
-
 
 // src: PDB 1.10.155
 namespace TESObjectWEAP {

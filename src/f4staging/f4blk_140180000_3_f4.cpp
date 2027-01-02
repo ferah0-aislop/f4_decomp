@@ -2,9 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include "NiAVObject.h"
-#include "NiBound.h"
 #include "NiPoint3.h"
 #include "BSContainer_ForEachResult.h"
 
@@ -21,14 +22,6 @@ struct __declspec(align(16)) NiPoint3A
     float z;
     float pad;
 };
-
-struct __declspec(align(16)) NiMatrix3
-{
-    NiPoint3A row0;
-    NiPoint3A row1;
-    NiPoint3A row2;
-};
-
 
 class NiRefObject
 {

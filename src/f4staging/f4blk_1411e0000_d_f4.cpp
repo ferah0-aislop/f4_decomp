@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <float.h>
@@ -24,14 +25,6 @@ class HandleManager;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];
-};
-
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t magicTargetData[0x10];
 };
 
 template <class T>

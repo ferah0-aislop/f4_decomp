@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -206,7 +207,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-struct NiMatrix3 { float m_entry[3][4]; }; // Three rows of four floats.
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 

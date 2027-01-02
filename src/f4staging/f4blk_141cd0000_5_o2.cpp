@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -11,7 +12,6 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141cd5100
 namespace f4m_141cd5100 {
@@ -843,7 +843,6 @@ namespace f4m_141cd5c40 {
 class NiAVObject;
 class NiNode;
 class BSParticleSystemManager;
-class BSReadWriteLock;
 
 extern BSReadWriteLock DAT_14609a038;
 
@@ -954,7 +953,6 @@ struct NodeHolder {
             m_pObject->DecRefCount();
     }
 };
-
 
 extern BSReadWriteLock DAT_14609a038;     // ParticleSystemManagerLock
 

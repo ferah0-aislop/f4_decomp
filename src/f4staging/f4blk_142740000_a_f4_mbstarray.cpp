@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -27,11 +28,6 @@ using ::BSStorageDefs::ErrorCode;
 using ::BSStorageDefs::kNoError;
 class StreamBuffer;
 }
-
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage {
 public:

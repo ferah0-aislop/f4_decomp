@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -149,11 +150,6 @@ public:
 
 template <class T, unsigned int N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // 0x20 bytes; only the flags byte at +0x1C is read here.
 class BSPathingActorAttributes {

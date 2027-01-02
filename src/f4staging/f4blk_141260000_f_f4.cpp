@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BGSEquipIndex.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x14126fcb0
@@ -10,11 +11,6 @@ class BSFixedString;
 class ActorValueInfo;
 class BGSEquipSlot;
 class Actor;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 class TESForm : public BaseFormComponent {

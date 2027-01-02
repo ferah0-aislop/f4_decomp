@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140f30000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -10,12 +12,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MovementAgent.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
-
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -66,12 +65,6 @@ struct NiPoint3
 };
 
 extern const NiPoint3 DAT_145c08da0;   // a zero vector (name reasoned; unbound in the symbol map)
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];   // three rows of four floats
-};
 
 class NiTransform
 {
@@ -209,7 +202,6 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 
 // @f4 0x140f3f2f0
 namespace f4m_140f3f2f0 {
-
 void FUN_141b109b0(BSReadWriteLock* lock) throw();     // LockForWrite
 
 struct BSAutoWriteLock_140f3f2f0

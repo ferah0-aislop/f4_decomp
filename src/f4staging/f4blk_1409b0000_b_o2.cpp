@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_COUNTED_IN
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -11,7 +13,6 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1409bb070
 namespace f4m_1409bb070 {
@@ -195,7 +196,6 @@ public:
     }
 };
 
-
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
 {
@@ -226,14 +226,6 @@ public:
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase
 {
-};
-
-// src: PC_PDB_2019
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
 };
 
 typedef BSTScatterTableTraits<const CombatBlackboardMemberBase*, uint32_t, BSTScatterTableDefaultKVStorage,

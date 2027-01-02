@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d60000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -145,13 +146,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 center;      // name is a guess
-    float fRadius;        // name is a guess
 };
 
 class NiCamera;

@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define CFILTER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
@@ -76,13 +77,6 @@ class SceneGraph : public NiNode
 {
 public:
     NiCamera* pCamera;          // 0x140
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 bool NodeInFrustum(NiAVObject*, NiCamera*);

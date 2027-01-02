@@ -2,16 +2,15 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiObject.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140dc9040
 namespace f4m_140dc9040 {
@@ -407,32 +406,6 @@ public:
 };
 
 
-// src: modding community
-class NiMatrix3
-{
-public:
-    __declspec(align(16)) NiPoint3 m_kRow0;
-    __declspec(align(16)) NiPoint3 m_kRow1;
-    __declspec(align(16)) NiPoint3 m_kRow2;
-};
-
-// src: modding community
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-// src: modding community
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 // src: RTTI and modding community
 
 
@@ -471,7 +444,6 @@ public:
     uint32_t DirtyState;
     float fMeshLODFadeAmount;
 };
-
 
 // src: PC_PDB_2019 0x140dc95b0
 class bhkWorld : public NiObject

@@ -2,12 +2,13 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1414070f0
 namespace f4m_1414070f0 {
@@ -218,12 +219,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: modding community

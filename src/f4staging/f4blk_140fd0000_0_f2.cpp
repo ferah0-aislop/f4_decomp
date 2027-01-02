@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -48,20 +49,6 @@ extern const float DAT_145ad6f00;   // DEG_1 (degrees to radians, this unit's co
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint3A entry[3];   // three aligned matrix rows
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 

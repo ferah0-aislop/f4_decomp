@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSimpleList.h"
 #include <float.h>
 #include <new>
@@ -9,13 +10,6 @@
 
 // @f4 0x1402982e0
 namespace f4m_1402982e0 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class TESRegionPoint
 {
 public:
@@ -168,9 +162,6 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
 
 // @f4 0x1402984f0
 namespace f4m_1402984f0 {
-struct NiPoint2 {
-  float x, y;
-};
 class TESRegionPoint {
 public:
   NiPoint2 Point;

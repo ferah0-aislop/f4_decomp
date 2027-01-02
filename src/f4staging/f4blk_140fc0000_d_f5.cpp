@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,7 +20,6 @@
 #include "BGSObjectInstance.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140fcd350
 namespace f4m_140fcd350 {
@@ -73,20 +76,6 @@ public:
     float w;
 };
 
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // +00
-    NiPoint3 m_Translate;    // +30
-    float m_fScale;          // +3C
-};
-
 
 
 
@@ -112,13 +101,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -168,15 +150,6 @@ public:
                       BGSDialogueBranch* apBranch, bool abForce, bool abA, bool abB, bool abC);
     bool SetupSpecialIdle(Actor& arActor, DEFAULT_OBJECT aeIdle, TESIdleForm* apIdle, bool abTestConditions,
                           TESObjectREFR* apTarget);
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;         // meaning unknown
-    unsigned char ucUnknown10;    // meaning unknown
 };
 
 class ActorState

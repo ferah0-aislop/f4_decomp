@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -173,10 +174,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {

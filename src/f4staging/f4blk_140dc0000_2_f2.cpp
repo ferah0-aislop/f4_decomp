@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -13,10 +14,6 @@
 
 // @f4 0x140dc25b0
 namespace f4m_140dc25b0 {
-class BSIntrusiveRefCounted {
-public:
-  unsigned uiRefCount;
-};
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

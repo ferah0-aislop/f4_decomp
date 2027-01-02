@@ -139,9 +139,6 @@ struct ActorRef {
   }
 };
 
-struct AITimeStamp {
-  float fTime;
-};
 class CombatState {
 public:
   void FUN_14108cd30() throw();

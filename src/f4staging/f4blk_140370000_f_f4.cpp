@@ -42,12 +42,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESQuest : public TESForm
 {

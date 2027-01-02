@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 
@@ -17,11 +18,6 @@ public:
   NiQuaternion &operator*=(const NiQuaternion &);
   void ToRotation(class NiMatrix3 &) const;
   void FromEulerAnglesXYZ(float, float, float);
-};
-class NiMatrix3 {
-public:
-  float m_pEntry[3][3];
-  bool ToEulerAnglesZXY(float &, float &, float &) const;
 };
 template <class T> struct BSTInterpolatorData {
   uintptr_t taggedData;

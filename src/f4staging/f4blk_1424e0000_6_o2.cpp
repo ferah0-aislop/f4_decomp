@@ -4,6 +4,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -12,7 +14,6 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
-#include "NiRefObject.h"
 
 // @f4 0x1424e6020
 namespace f4m_1424e6020 {
@@ -112,12 +113,6 @@ public:
     }
     void FUN_1424e6250(unsigned, unsigned);
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
-};
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
-struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
 };
 namespace BSNavmeshMath {
 struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
@@ -482,7 +477,6 @@ namespace f4m_1424e66d0 {
 bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
 
 
 // src: PC_PDB_2019 (class name)

@@ -4,6 +4,8 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include <cmath>
@@ -26,11 +28,6 @@ class NiNode;
 class NiCollisionObject;
 class NiObjectNET;
 
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 struct NiQuaternion {
     float w;
     float x;
@@ -47,11 +44,6 @@ struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;
     float scale;
-};
-
-struct NiBound {
-    NiPoint3 center;
-    float radius;
 };
 
 

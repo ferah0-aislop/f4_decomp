@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -9,7 +11,6 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141026010
 namespace f4m_141026010 {
@@ -37,7 +38,6 @@ class DetectionLevels {
     int16_t levels[2];
 };
 
-class AITimeStamp { float time; };
 
 class CombatTarget : public CombatActor {
     DetectionLevels detectionLevels;
@@ -58,7 +58,6 @@ class CombatTarget : public CombatActor {
     ActorHandle detectingActor;
     uint16_t attackerCount;
 };
-
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -310,7 +309,6 @@ class CombatCluster;
 class CombatMember : public CombatActor {
     NiPointer<CombatCluster> cluster;
 };
-
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

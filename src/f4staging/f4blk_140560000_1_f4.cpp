@@ -167,11 +167,6 @@ public:
     uint8_t cFormType;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESBoundObject;
 
 namespace BGSMod {

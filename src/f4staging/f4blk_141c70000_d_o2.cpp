@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <string.h>
@@ -9,7 +11,6 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiColorA.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141c7d160
 namespace f4m_141c7d160 {
@@ -18,16 +19,8 @@ void* NiMalloc(size_t uiSize);
 class NiCloningProcess;
 
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 class NiAdditionalGeometryData;
 class NiPoint2;
-
 
 
 class NiGeometryData : public NiObject

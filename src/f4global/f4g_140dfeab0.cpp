@@ -1,6 +1,8 @@
 // src: PC_PDB_2019 0x140dfeab0
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -114,11 +116,6 @@ public:
 };
 
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 class MagicTarget {
 public:
     virtual ~MagicTarget();
@@ -163,10 +160,6 @@ public:
     static bool GetSmartPointer(
         BSPointerHandle<TObject, BSUntypedPointerHandle<21, 5> >& arHandle,
         NiPointer<TObject>& arOut);
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
 };
 
 template <class T>

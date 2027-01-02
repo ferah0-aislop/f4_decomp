@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ff0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <float.h>
 #include "CombatRange.h"
 
@@ -20,11 +21,6 @@ struct NiPoint3
         return dx * dx + dy * dy + dz * dz;
     }
     float x, y, z;
-};
-
-struct NiPoint2
-{
-    float x, y;
 };
 
 

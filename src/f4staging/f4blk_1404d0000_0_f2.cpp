@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404d0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <cmath>
 #include "TESForm.h"
 
@@ -52,11 +53,6 @@ private:
     uint64_t : 64;
     uint64_t : 64;
     uint64_t : 64;
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 class MagicTarget {

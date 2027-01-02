@@ -4,6 +4,8 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -650,10 +652,6 @@ void CombatBehaviorChangeCoverStance::Update()
 // @f4 0x1411c25b0
 namespace f4m_1411c25b0 {
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 class Actor : public TESObjectREFR {
 public:
   char refState[0x134 - sizeof(TESObjectREFR)];
@@ -729,10 +727,6 @@ struct ActorRef {
     }
   }
 };
-struct AITimeStamp {
-  float fTimeStamp;
-};
-class NiPoint3;
 struct CombatState;
 struct CombatState {
   bool GetTargetLastSuspectedLocation(NiPoint3 &) const;
@@ -954,14 +948,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {

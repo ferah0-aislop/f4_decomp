@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
@@ -376,8 +377,6 @@ public:
     __forceinline operator T*() const throw() { return m_pObject; }
 };
 
-struct NiPoint2 { float x, y; };
-
 struct CamSub { char pad[0x20]; unsigned int uiState; };
 
 class TESCamera {
@@ -664,13 +663,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 // src: PC_PDB_2019 (NiQuaternion)

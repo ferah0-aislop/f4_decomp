@@ -1,5 +1,6 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
@@ -94,10 +95,6 @@ public:
   }
 };
 
-class AITimer {
-public:
-  char pad[8];
-};
 struct AITimeStamp {
   float t;
   AITimeStamp() throw() : t(-FLT_MAX) {}

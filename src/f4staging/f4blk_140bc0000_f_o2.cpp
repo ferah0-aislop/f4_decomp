@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <cstdint>
@@ -918,7 +921,6 @@ public:
     };
 };
 
-
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 
 
@@ -1105,10 +1107,8 @@ using ::BSContainer::kContinue; }
 class TESObjectREFR;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESBoundObject:public TESForm {};
 class BGSNote:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -1180,10 +1180,8 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESBoundObject:public TESForm {};
 class BGSTerminal:public TESBoundObject {};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {

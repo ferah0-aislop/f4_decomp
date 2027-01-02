@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
+#include "ActorValueOwner.h"
 
 // Q14: the game moves these point locals with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -537,12 +538,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool NotifyAnimationGraphImpl(const BSFixedString& arEventName);
     bool HasAnimationGraphManager() const;
-};
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

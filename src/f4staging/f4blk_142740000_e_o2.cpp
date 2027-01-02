@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include <new>
 #include "BSTArray.h"
@@ -51,10 +52,6 @@ namespace BSContainer {
     using ::BSContainer::kStop;
     using ::BSContainer::kContinue;
 }
-
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     using ::BSStorageDefs::ErrorCode;
@@ -356,7 +353,6 @@ void FUN_14274e6a0(Array_14274e6a0* array, uint64_t* value)
 
 // @f4 0x14274e7d0
 namespace f4m_14274e7d0 {
-
 
 class Element_14274e7d0;
 

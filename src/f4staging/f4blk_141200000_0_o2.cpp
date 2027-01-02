@@ -189,7 +189,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 }
 
 
-class NiPoint3 { public: float x, y, z; };
 template<class A, class B, class C>
 struct BSTTuple3 { A First; B Second; C Third; };
 typedef BSTTuple3<unsigned, float, NiPoint3> SearchKey;
@@ -249,7 +248,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 }
 
 
-class NiPoint3 { public: float x, y, z; };
 template<class A, class B, class C>
 struct BSTTuple3 { A First; B Second; C Third; };
 typedef BSTTuple3<unsigned, float, NiPoint3> SearchKey;
@@ -309,7 +307,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 }
 
 
-class NiPoint3 { public: float x, y, z; };
 template<class A, class B, class C>
 struct BSTTuple3 { A First; B Second; C Third; };
 typedef BSTTuple3<unsigned, float, NiPoint3> SearchKey;
@@ -369,7 +366,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 }
 
 
-class NiPoint3 { public: float x, y, z; };
 template<class A, class B, class C>
 struct BSTTuple3 { A First; B Second; C Third; };
 typedef BSTTuple3<unsigned, float, NiPoint3> SearchKey;
@@ -429,7 +425,6 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 }
 
 
-class NiPoint3 { public: float x, y, z; };
 template<class A, class B, class C>
 struct BSTTuple3 { A First; B Second; C Third; };
 typedef BSTTuple3<unsigned, float, NiPoint3> SearchKey;
@@ -463,11 +458,6 @@ public:
     const T& operator[](unsigned int index) const {
         return static_cast<const T*>(this->pData)[index];
     }
-};
-
-class NiPoint3 {
-public:
-    float x, y, z;
 };
 
 template <class T, class U>

@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 
 // @f4 0x14027bba0
@@ -14,26 +15,6 @@ namespace f4m_14027bba0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (NiPoint4: four floats, one padded matrix row)
-class NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-// src: PC_PDB_2019 (NiMatrix3, 48 bytes: three padded rows)
-class NiMatrix3
-{
-public:
-    // Makes the rotation by the angle about the axis.
-    void MakeRotation(float afAngle, float afX, float afY, float afZ);
-
-    NiPoint4 m_pEntry[3];
-};
 
 namespace BSRandom
 {

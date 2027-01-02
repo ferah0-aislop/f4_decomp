@@ -20,15 +20,6 @@ class BGSProjectile;
 class HandleManager;
 class TESObjectCELL;
 
-// src: modding-community layout (NiTransform: a rotation of three 16-byte rows, the translation, the scale)
-class NiTransform
-{
-public:
-    float m_Rotate[12];         // 00
-    NiPoint3 m_Translate;       // 30
-    float m_fScale;             // 3c
-};
-
 
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)

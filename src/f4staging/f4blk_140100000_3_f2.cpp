@@ -39,12 +39,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 
@@ -266,12 +260,6 @@ public:
 
     NiPoint2(float fX, float fY) : x(fX), y(fY) {}
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 
@@ -497,12 +485,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 
@@ -726,12 +708,6 @@ public:
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 
@@ -953,12 +929,6 @@ public:
 
     NiPoint2(float fX, float fY) : x(fX), y(fY) {}
     NiPoint2 operator+(const NiPoint2& kPt) const { return NiPoint2(x + kPt.x, y + kPt.y); }
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d10000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <string.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -356,11 +357,6 @@ namespace f4m_141d1d6a0 {
 struct ID3D11ShaderResourceView;
 struct ID3D11UnorderedAccessView;
 struct ID3D11Buffer;
-
-struct NiPoint2 {
-    float x;   // +0x00
-    float y;   // +0x04
-};
 
 __declspec(align(16)) struct NiPoint3A {
     NiPoint3A(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}

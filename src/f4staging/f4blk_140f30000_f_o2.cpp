@@ -835,12 +835,6 @@ class MovementTweenerAgentNodeFollower;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
-
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

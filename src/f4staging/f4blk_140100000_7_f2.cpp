@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -47,7 +48,6 @@ class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHold
 class BGSKeyword;
 class TBO_InstanceData;
 class IKeywordFormBase { public: virtual ~IKeywordFormBase(); virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const; };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 // The engine array: the count lives in the base, the elements are read through the allocator buffer.
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -157,7 +157,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;
     BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;
@@ -285,8 +284,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
-
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 
 template<class Event> class BSTEventSource {
@@ -476,8 +473,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
 
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
-
 
 template<class Event> class BSTEventSource {
 
@@ -665,8 +660,6 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
 
-
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 
 template<class Event> class BSTEventSource {

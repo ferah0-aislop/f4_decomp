@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
@@ -140,12 +141,6 @@ public:
         T* pdata = (this->uiCapacity & 0x80000000) ? (T*)this->LocalBuffer : (T*)this->pHeap;
         return pdata[auiIndex];
     }
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
 };
 
 class BSPathingSolution : public BSIntrusiveRefCounted

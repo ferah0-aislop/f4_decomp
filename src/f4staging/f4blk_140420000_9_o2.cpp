@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_140420000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -13,9 +17,7 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "BaseExtraList.h"
-#include "IKeywordFormBase.h"
 #include "BGSMod_Template_Items.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -786,12 +788,6 @@ public:
 // src: modding community
 class TESObject : public TESForm {};
 
-// src: RTTI
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 namespace BGSMod {
 namespace Template {
 using ::BGSMod::Template::Items;
@@ -829,12 +825,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: modding community
@@ -962,7 +952,6 @@ protected:
 struct BSIntrusiveRefCounted {
     long refCount;
 };
-
 
 
 // src: PC_PDB_2019 0x140080750

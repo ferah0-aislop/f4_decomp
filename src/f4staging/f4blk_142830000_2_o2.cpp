@@ -134,11 +134,6 @@ struct NiTransform {
     NiPoint3 m_Translate;
     float m_fScale;
 };
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 struct TextureHeader {
     unsigned int uiBits0;
@@ -590,7 +585,6 @@ void* FUN_1428325d0(UnkObject* self) {
 // @f4 0x1428326d0
 namespace f4m_1428326d0 {
 class NiCloningProcess;
-
 
 class NiSourceTexture : public NiRefObject {
 };

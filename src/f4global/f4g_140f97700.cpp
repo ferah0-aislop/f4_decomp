@@ -11,6 +11,7 @@
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSIntrusiveRefCounted.h"
 
 namespace BSContainer
 {
@@ -201,11 +202,6 @@ public:
     hkbProjectAssetManager* m_assetManager;
     int m_capabilities;
     int m_effectiveCapabilities;
-};
-
-struct BSIntrusiveRefCounted
-{
-    volatile uint32_t uiRefCount;
 };
 
 class BSIRagdollDriver

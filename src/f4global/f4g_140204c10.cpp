@@ -232,12 +232,6 @@ public:
     unsigned char cNotifying;                                           // 0x50
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // 0x00
-};
-
 
 
 // src: PDB 1.10.155 (class, the bases up to 0xb8 in the PDB's order, the members; the size, 0x110)

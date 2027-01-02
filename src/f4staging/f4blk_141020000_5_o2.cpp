@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <stdint.h>
 #include <float.h>
 #include <intrin.h>
@@ -271,12 +272,6 @@ struct BSAutoWriteLock
         if (pLock)
             FUN_141b10c00(pLock);
     }
-};
-
-struct AITimer                                // src: PDB 1.10.155
-{
-    float fStartTime;
-    float fTargetTime;
 };
 
 struct CombatTarget                           // src: PDB 1.10.155

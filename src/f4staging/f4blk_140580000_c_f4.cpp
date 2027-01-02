@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140580000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -13,7 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "TESCondition.h"
 
 // @f4 0x14058ce60
@@ -65,7 +66,6 @@ template <class TStorage, class TParent>
 struct NiTFlags {
     TStorage Flags;
 };
-
 
 
 
@@ -157,11 +157,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

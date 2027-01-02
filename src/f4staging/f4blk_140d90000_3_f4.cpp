@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -279,15 +280,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x10];
 };
 
 

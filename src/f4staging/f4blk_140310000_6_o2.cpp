@@ -316,12 +316,6 @@ public:
     Entry* pTable;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESFurniture;
 

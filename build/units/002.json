@@ -34586,7 +34586,7 @@
 "?FUN_1424919c0@@YAXPEAVBSPathing@@AEAVBSPathingLocation@@MEAEAUEdgeVisitor@@@Z":"0x1424919c0",
 "?FUN_14254a830@@YAAEAVObstaclePolygon@VelocityObstacle@@PEAXI@Z":"0x14254a830",
 "?FUN_14254ac90@@YAXPEAXII@Z":"0x14254ac90",
-"?FUN_1425648e0@@YAXAEBV?$ScrapArray@UVertHandle@@@@MAEAV?$ScrapArray@UNiPoint3@@@@@Z":"0x1425648e0"
+"?FUN_1425648e0@@YAXAEBV?$ScrapArray@UVertHandle@@@@MAEAV?$ScrapArray@VNiPoint3@@@@@Z":"0x1425648e0"
 }
 },
 {

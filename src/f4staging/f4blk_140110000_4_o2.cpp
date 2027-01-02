@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
@@ -12,7 +14,6 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
-#include "IKeywordFormBase.h"
 #include "TESWorldSpace.h"
 
 // @f4 0x140114ad0
@@ -172,7 +173,6 @@ public:
     bool bNotifying;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 struct OBJ_REFR
 {

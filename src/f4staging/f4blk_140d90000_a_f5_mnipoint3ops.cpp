@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -547,12 +549,6 @@ public:
   bool HasLocationRefType(BGSLocationRefType *apType) const;
 };
 extern NiAVObject *FUN_140405e50(TESObjectREFR const *self);
-
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
-};
 
 class ActorState {
 public:

@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -18,7 +23,6 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "PLAYER_ACTION.h"
 #include "DEFAULT_OBJECT.h"
 
@@ -712,7 +716,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {};
 class TESBoundObject;
@@ -780,13 +783,6 @@ template<class T, class Owner> struct NiTFlags
     T flags; // name is a guess
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -807,7 +803,6 @@ class BGSLocation; class AIProcess; class ActorMover; class BGSKeyword; class TE
 class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
-struct AITimeStamp { float fTimeStamp; };
 
 
 class TESWorldSpace;
@@ -836,7 +831,6 @@ extern TESDataHandler* DAT_1458cf080;   // TESDataHandler::pinstanceS
 
 
 
-struct NiMatrix3 { NiPoint3A entry[3]; };
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 // Layout not modelled before +0x30.

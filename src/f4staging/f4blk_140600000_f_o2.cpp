@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -12,10 +13,6 @@
 
 // @f4 0x14060f080
 namespace f4m_14060f080 {
-class NiPoint3 {
-public:
-    float x, y, z;
-};
 template <class T> class AnimationStanceNodeLocationData {
 public:
     T nodeLocationArray[3];

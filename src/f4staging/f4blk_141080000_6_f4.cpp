@@ -1,6 +1,10 @@
 // src/f4staging/f4blk_141080000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -14,7 +18,6 @@
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x141086350
 namespace f4m_141086350 {
@@ -398,13 +401,6 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
 
 // @f4 0x141086e90
 namespace f4m_141086e90 {
-class BSReadWriteLock {
-public:
-    unsigned __int64 state;
-    void LockForRead();
-    void UnlockRead();
-};
-
 template<class T>
 struct BSAutoReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -476,7 +472,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class TESBoundObject;
 class ExtraDataList;
@@ -514,13 +509,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; // meaning unknown
-    unsigned char ucUnknown10; // meaning unknown
-};
 class ActorState
 {
 public:

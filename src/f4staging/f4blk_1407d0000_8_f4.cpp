@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -36,11 +37,6 @@ public:
     hknpBodyId FUN_141d7f7c0();
     bhkWorld* FUN_141d7f860();
     hknpWorld* FUN_141d7f880();
-};
-
-struct BSIntrusiveRefCounted
-{
-    uint32_t refCount;
 };
 
 class BGSWaterCollisionManager
@@ -261,7 +257,6 @@ struct hknpEvent;
 struct hknpEventSignal;
 extern hknpEventSignal& FUN_1414c1bb0(hknpBSWorld*, int, hknpBodyId);
 
-class BSIntrusiveRefCounted { protected: unsigned refCount; };
 namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }
 typedef void (BGSWaterCollisionManager::BGSWaterUpdateI::*WaterHandler)(const hknpEventHandlerInput&,const hknpEvent&);
 namespace BGSWaterCollisionManager {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -10,14 +11,6 @@
 // @f4 0x140d78200
 namespace f4m_140d78200 {
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-
-class __declspec(align(16)) NiMatrix3 {
-public:
-    void FromEulerAnglesZXY(float z, float x, float y);
-
-private:
-    float m_pEntry[3][4];
-};
 
 class NiQuaternion {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -14,20 +15,6 @@
 
 // @f4 0x140fa3310
 namespace f4m_140fa3310 {
-struct NiPoint4
-{
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
 struct NiTransform
 {
     NiMatrix3 m_Rotate;

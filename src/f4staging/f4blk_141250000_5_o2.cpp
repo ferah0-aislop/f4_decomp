@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <stddef.h>
 
@@ -237,11 +238,6 @@ uint32_t FUN_141255cc0(Functor_141255cc0* self, Form_141255cc0** form)
 
 // @f4 0x141255cf0
 namespace f4m_141255cf0 {
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 struct NiQuaternion {
     float w;
     float x;

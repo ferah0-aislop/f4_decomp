@@ -1,13 +1,8 @@
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <DirectXMath.h>
 #include "NiColorA.h"
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
 
 
 namespace DirectX {

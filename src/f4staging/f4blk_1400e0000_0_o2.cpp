@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -16,7 +18,6 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 #include "TESFile.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1400e00d0
 namespace f4m_1400e00d0 {
@@ -577,13 +578,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: RTTI and the base form type check

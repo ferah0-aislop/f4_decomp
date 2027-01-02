@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
@@ -18,7 +20,6 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ce0020
@@ -179,12 +180,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder() {}
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner() {}
 };
 
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
@@ -16,14 +17,6 @@ namespace f4m_141028eb0 {
 
 class Actor;
 class HandleManager;
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // The engine's array template, cut down to what this function uses.
 template <class T, class Allocator>

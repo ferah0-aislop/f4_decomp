@@ -1,12 +1,12 @@
 // src/f4staging/f4blk_140360000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <new>
 #include "BSNonReentrantSpinLock.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NoOpPreviousValueFunctor.h"
@@ -53,10 +53,6 @@ class BSShaderProperty {
   public:
     char propertyState[0x30];
     unsigned __int64 ulFlags;
-};
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 class NiObject : public NiRefObject {
   public:

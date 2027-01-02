@@ -4,6 +4,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
@@ -126,23 +128,6 @@ class CombatTargetPtr : public CombatHandlePtr<TESObjectREFR>
 public:
     CombatTargetPtr(const CombatTargetPtrProxy& arProxy);
     Actor* pActor;
-};
-
-// src: PDB 1.10.155 (class, members, IsSet from its PDB prototype, the size, 0x4)
-class AITimeStamp
-{
-public:
-    bool IsSet() const { return fTimeStamp > -FLT_MAX; }
-
-    float fTimeStamp;
-};
-
-// src: PDB 1.10.155 (class, members, the size, 0x8)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PDB 1.10.155 (class template, member, Set with its parameters, the size, 0x4)

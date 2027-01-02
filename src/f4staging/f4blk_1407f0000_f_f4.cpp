@@ -93,7 +93,6 @@ protected:
     virtual bool GetAnimationGraphManagerImpl(ManagerPtr& manager) const = 0;
 };
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { TESFileArray* array; };
 struct BSActiveGraphIfInactiveEvent;

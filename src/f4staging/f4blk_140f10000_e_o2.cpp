@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -575,15 +576,6 @@ class TESObjectREFR : public TESForm
 {
 public:
     unsigned char unknown020[0xF0];
-};
-
-// src: RTTI (MagicTarget; a base of Actor at +0x110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    unsigned char unknown008[0x10];
 };
 
 // src: RTTI (ActorState; a base of Actor at +0x128)

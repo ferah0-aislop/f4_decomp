@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x141c428b0
@@ -119,14 +120,6 @@ protected:
 
 private:
     unsigned char m_padding[24 - 16];
-};
-
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-
-    float x, y, z;
 };
 
 class NiPosData : public NiObject

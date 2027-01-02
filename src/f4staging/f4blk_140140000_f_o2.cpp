@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
 #include <stdlib.h>
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -233,7 +235,6 @@ bool FUN_14014f1f0(int32_t kind)
 
 // @f4 0x14014f2a0
 namespace f4m_14014f2a0 {
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* files; };
 enum ENUM_FORM_ID { kLIGH = 34, kPROJ = 51 };
@@ -322,7 +323,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class TESObjectCELL;
 struct NiPoint3A { __m128 value; };
 struct OBJ_REFR { NiPoint3A angle, location; TESBoundObject* objectReference; };
@@ -417,12 +417,6 @@ public:
     }
 };
 
-
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 TESContainer
 class TESContainer : public BaseFormComponent {

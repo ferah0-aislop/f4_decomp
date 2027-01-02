@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141340000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include <memory>
@@ -34,12 +35,6 @@ public:
     uint64_t GetUsed() const { return static_cast<uint64_t>(pCurrentPos - pBuffer); }
 };
 }
-
-// src: PC_PDB_2019 storage base.
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 // src: PC_PDB_2019 storage layout and buffer method names.
 class BSStorage : public BSIntrusiveRefCounted {

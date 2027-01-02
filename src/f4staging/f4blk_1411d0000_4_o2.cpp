@@ -3,6 +3,9 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -11,7 +14,6 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -1725,18 +1727,6 @@ public:
     T* get() const { return pObject; }
 
     T* pObject;
-};
-
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
 };
 
 class BSPathingLockData;

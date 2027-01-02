@@ -1,5 +1,6 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
@@ -104,11 +105,6 @@ public:
     T* operator->() const { return pPtr; }
 
     T* pPtr;
-};
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 class BSNavmeshInfo;

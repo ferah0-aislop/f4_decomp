@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -141,13 +142,6 @@ public:
     virtual unsigned int GetObjectType() const = 0;
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-};
-
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // A set of combat flags.  src: PC_PDB_2019 CombatFlagsT

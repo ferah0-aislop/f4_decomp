@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -404,12 +405,6 @@ public:
   char referenceData[0x100 - 0x30];
   ExtraDataList *pExtraList;
   char tail[8];
-};
-
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
 };
 
 class ActorState {

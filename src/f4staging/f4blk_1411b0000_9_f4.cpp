@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -551,12 +552,6 @@ extern float DAT_145ac7a08;
 extern float DAT_143721518;
 extern float DAT_143720ca8;
 extern ActorHandle DAT_1438cce04;
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class AITimer
 {

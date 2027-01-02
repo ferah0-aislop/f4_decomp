@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142830000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <math.h>
 
 // @f4 0x14283abc0
@@ -11,12 +12,6 @@ class NiPoint2
 public:
     float x;
     float y;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;
 };
 
 class BSShaderMaterial : public BSIntrusiveRefCounted

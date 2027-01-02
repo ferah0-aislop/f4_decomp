@@ -682,18 +682,6 @@ struct NiQuatTransform
     float m_fScale;
 };
 
-struct NiMatrix3
-{
-    float pad[12];
-};
-
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
 
 struct NiMultiTargetTransformController
 {

@@ -445,12 +445,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 template <unsigned int N>
 struct BGSTypedKeywordValueArray
@@ -620,12 +614,6 @@ class TESFile;
 struct TESFileContainer
 {
     TESFile** files;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 

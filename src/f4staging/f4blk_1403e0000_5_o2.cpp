@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -635,10 +636,6 @@ template <class T>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink();
-};
-
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
 };
 
 struct BSAnimationGraphVariableCache {

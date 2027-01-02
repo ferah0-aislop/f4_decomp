@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 extern char DAT_1438cc980[]; // cbuffer
 extern unsigned DAT_1438cce00; // uiinitFence
@@ -29,7 +30,6 @@ inline void operator delete[](void* ptr)
     MemoryManager::GetSingleton().Deallocate(ptr, false);
 }
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // name inferred
 class TESForm : public BaseFormComponent

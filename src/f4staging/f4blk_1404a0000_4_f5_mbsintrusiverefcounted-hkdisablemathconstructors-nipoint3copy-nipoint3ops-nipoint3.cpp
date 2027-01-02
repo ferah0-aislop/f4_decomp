@@ -7,6 +7,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -114,11 +115,6 @@ class NiNode;
 class NiCollisionObject;
 class NiTimeController;
 class NiExtraDataContainer;
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiCamera;
 class NiAVObject : public NiObjectNET
 {

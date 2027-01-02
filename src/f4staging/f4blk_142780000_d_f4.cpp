@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -59,12 +60,6 @@ namespace BSStorageDefs
         unsigned char* pHead;                                            // 10
     };
 }
-
-// src: PDB 1.10.155 (class BSIntrusiveRefCounted and its member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;                                             // 00
-};
 
 // src: PDB 1.10.155 (class BSStorage, its base, virtual slots 0 to 5, the member template Write and its members upStreamBuffer and UseStreamBuffer)
 class BSStorage : public BSIntrusiveRefCounted

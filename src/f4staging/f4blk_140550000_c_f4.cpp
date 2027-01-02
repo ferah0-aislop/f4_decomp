@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESFile.h"
@@ -17,15 +18,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSLocalizedString();
     void* pData;
-};
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name); virtual functions src: modding
-// community (CommonLibF4)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
 };
 // A model file name with its texture data.  src: PC_PDB_2019 (class name); layout src: reasoned
 class TESModel : public BaseFormComponent {

@@ -136,7 +136,6 @@ public:
     float fFadeAmount;
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 class TESFileContainer { public: const TESFileArray* pArray; };
 class TESBoundObject;

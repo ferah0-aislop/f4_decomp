@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1427d0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "NiPoint2.h"
 #include <atomic>
 #include "NiColorA.h"
 
@@ -109,15 +111,6 @@ void FUN_1427d5d40(){
 namespace f4m_1427d5ef0 {
 // Game types used by this constructor (src: PDB 1.10.155).
 
-
-struct NiPoint2 {
-    float x, y;
-};
-
-struct __declspec(align(16)) NiTransform {
-    unsigned char pad[0x3c];
-    float m_fScale;
-};
 
 // BSShaderManager::State (src: PDB 1.10.155)
 struct ShaderState {

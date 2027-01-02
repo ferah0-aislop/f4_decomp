@@ -682,11 +682,6 @@ class Actor;
 class ActorMover;
 class TESFileArray;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 

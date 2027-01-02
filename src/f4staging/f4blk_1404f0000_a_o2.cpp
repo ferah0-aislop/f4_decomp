@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404f0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -933,7 +934,6 @@ class BGSSoundCategory;
 class BGSSoundOutput;
 class BSSoundHandle;
 class DialogueItem;
-class NiPoint3;
 class PlayerCharacter;
 class Script;
 class ScriptLocals;
@@ -967,10 +967,6 @@ public:
 
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESBoundObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   virtual void RefSlot01();

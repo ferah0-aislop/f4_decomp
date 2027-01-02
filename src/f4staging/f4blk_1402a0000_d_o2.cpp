@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402a0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiObject.h"
@@ -299,11 +300,6 @@ void BSDismembermentExtraData_1402ad560::FUN_1402ad560(LIMB_ENUM_1402ad560 aeBod
 namespace f4m_1402ad630 {
 
 void FUN_1402f7bf0(BGSObjectInstance* a_this, const BGSObjectInstance* a_other);
-
-struct NiMatrix3
-{
-	__m128 m_pEntry[3];
-};
 
 struct NiTransform // src: PDB 1.10.155
 {

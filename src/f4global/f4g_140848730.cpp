@@ -13,6 +13,7 @@
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <type_traits>
 #include "BSUntypedPointerHandle_21_5.h"
@@ -127,33 +128,6 @@ public:
     }
 
     T* m_pObject;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-
-    __forceinline NiPoint3(const NiPoint3& arPoint)
-    {
-        z = arPoint.z;
-        x = arPoint.x;
-        y = arPoint.y;
-    }
-
-    __forceinline NiPoint3& operator-=(const NiPoint3& arPoint)
-    {
-        y -= arPoint.y;
-        z -= arPoint.z;
-        x -= arPoint.x;
-        return *this;
-    }
-
-    float SqrLength() const { return x * x + y * y + z * z; }
-
-    float x;
-    float y;
-    float z;
 };
 
 

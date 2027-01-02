@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -774,13 +775,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static BSPointerHandle<T> CreateHandle(T* apObject);
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x18 - 0x08];
 };
 
 enum WEAPON_STATE

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include <string.h>
 #include "NiPoint3.h"
@@ -1065,12 +1066,6 @@ extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 struct SavedContext {
     uint32_t value;
-};
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
 };
 
 

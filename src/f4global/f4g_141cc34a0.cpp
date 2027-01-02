@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "ScrapHeap.h"
+#include "NiBound.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -111,7 +112,6 @@ class BSTArrayHeapAllocator;
 class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -203,24 +203,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-// src: PDB 1.10.155 (the constructor, the copy assignment, members at their offsets, static members, the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
-    const NiBound& operator=(const NiBound& aRhs);
-
-    static float ms_fFuzzFactor;
-    static float ms_fTolerance;
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 

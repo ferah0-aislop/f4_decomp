@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <float.h>
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 
 // @f4 0x14118c6a0
 namespace f4m_14118c6a0 {
@@ -174,7 +174,6 @@ class CombatBehaviorContextAction : public CombatBehaviorContextChild<Context, C
 };
 
 class CombatPath;
-struct NiPoint3 { float fX; float fY; float fZ; };
 
 class CombatBehaviorMaintainOptimalRange : public CombatBehaviorContextAction<CombatBehaviorContextRangedMovement>
 {
@@ -233,7 +232,6 @@ uint64_t FUN_14118cc40(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14118cce0
 namespace f4m_14118cce0 {
-
 
 
 struct Member08

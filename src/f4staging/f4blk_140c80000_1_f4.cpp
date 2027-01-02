@@ -4,6 +4,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -181,10 +182,6 @@ private:
 };
 
 class TESFileArray;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent {
 public:

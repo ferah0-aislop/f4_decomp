@@ -2,18 +2,19 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "NiTArray.h"
 #include "ExtraDataList.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1403f5060
 namespace f4m_1403f5060 {
@@ -1146,37 +1147,6 @@ public:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
     NiTimeController* GetControllers() const { return m_spControllers; }   // src: reasoned (reads m_spControllers, disasm 0x1403f59c0)
-};
-
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 class NiAVObject : public NiObjectNET

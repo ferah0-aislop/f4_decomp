@@ -170,16 +170,6 @@ struct WeatherFog {
     float dayFarHeightMid, dayFarHeightRange, nightFarHeightMid, nightFarHeightRange;
 };
 
-struct BaseFormComponent {
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
-
 
 enum WeatherColor { waterMultiplier = 14, sunGlare, moonGlare };
 

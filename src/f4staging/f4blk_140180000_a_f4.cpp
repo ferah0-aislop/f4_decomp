@@ -2,10 +2,11 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiObject.h"
-#include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
@@ -139,9 +140,6 @@ class NiTimeController; class NiExtraDataContainer; class NiNode; class NiCollis
 class NiObjectNET : public NiObject {
 public: BSFixedString m_kName; NiPointer<NiTimeController> m_spControllers; NiExtraDataContainer* pExtra;
 };
-struct __declspec(align(16)) NiMatrix3 { float m[3][4]; };
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
-struct NiBound { NiPoint3 center; float radius; };
 template<class T,class Owner> class NiTFlags { public:T m_ulFlags; };
 class NiAVObject : public NiObjectNET {
 public:

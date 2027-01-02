@@ -7,12 +7,6 @@
 
 // @f4 0x1404cc190
 namespace f4m_1404cc190 {
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 class Actor;

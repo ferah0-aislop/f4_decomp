@@ -4,6 +4,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -159,7 +160,6 @@ class NiObjectNET : public NiObject {
 };
 
 struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

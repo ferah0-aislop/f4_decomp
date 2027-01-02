@@ -1,5 +1,6 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -8,7 +9,6 @@
 #include "NiExtraData.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include <string.h>
 #include "NiPointer.h"
 #include "BSAutoReadLock.h"
@@ -33,7 +33,6 @@ class BSTriShape;
 class NiAVObject;
 class NiAlphaProperty;
 class NiCollisionObject;
-class NiBound;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
@@ -300,24 +299,6 @@ public:
     uint64_t unk110;
 
     uint64_t unk118;
-};
-
-// src: PDB 1.10.155 (the constructor, the copy assignment, members at their offsets, static members, the size, 0x10)
-class NiBound
-{
-public:
-    NiBound();
-    const NiBound& operator=(const NiBound& aRhs);
-
-    static float ms_fFuzzFactor;
-    static float ms_fTolerance;
-
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, virtual slots 58 to 65 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x160)

@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -1100,12 +1101,6 @@ public:
     BSFixedString pTextureNames[10];  // 10
 };
 
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (base, the member at 0x1d0; the size, 0x1e0)
 class BSShaderData : public BSIntrusiveRefCounted

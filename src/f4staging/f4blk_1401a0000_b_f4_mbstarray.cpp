@@ -2,13 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1401abe70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,10 +26,6 @@ template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
     T* pPtr;
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned uiRefCount;
 };
 
 class BGSInventoryItem {

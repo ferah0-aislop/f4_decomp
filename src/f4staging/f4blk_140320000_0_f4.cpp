@@ -2,11 +2,12 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
-#include "NiRefObject.h"
 
 // @f4 0x140320580
 namespace f4m_140320580 {
@@ -34,17 +35,6 @@ public:
     }
 protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    float x;
-    float y;
-    float z;
 };
 
 

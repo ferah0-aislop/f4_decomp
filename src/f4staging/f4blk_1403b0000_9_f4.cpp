@@ -3,6 +3,9 @@
 #define BSTARRAY_ITERATORS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -19,12 +22,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -598,13 +599,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -776,7 +770,6 @@ public:
 };
 
 extern DynamicNavmesh* DAT_1458e0ae8;   // DynamicNavmesh::pinstanceS
-
 
 extern BSReadWriteLock DAT_145a05fd0;   // the lock taken around navmesh array walks
 

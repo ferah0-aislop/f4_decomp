@@ -203,12 +203,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 

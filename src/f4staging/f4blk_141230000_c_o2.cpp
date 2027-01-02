@@ -3,6 +3,10 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -15,7 +19,6 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 #include "CombatRange.h"
 #include "CombatEventSource.h"
 
@@ -94,13 +97,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -136,15 +132,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState
@@ -254,12 +241,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
-class AITimer
-{
-public:
-    float fStartTime;  // name inferred
-    float fDuration;   // name inferred
-};
 
 
 class CombatController : public CombatEventSource

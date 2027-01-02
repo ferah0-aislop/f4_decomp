@@ -3,12 +3,13 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include <float.h>
 #include <math.h>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "NiUpdateData.h"
@@ -101,11 +102,6 @@ float WorldReference::FUN_14040f620(const WorldReference* target, bool allowDisa
 #pragma push_macro("VPAD16")
 #pragma push_macro("VPAD4")
 namespace f4m_14040f9c0 {
-class NiPoint2 {
-public:
-    float x, y;
-};
-
 class NiPoint3 {
 public:
     float x, y, z;

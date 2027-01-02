@@ -92,12 +92,6 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
 
 // @f4 0x1416ef1c0
 namespace f4m_1416ef1c0 {
-class NiPoint3
-{
-public:
-    float x, y, z;
-    float GetZAngleFromVector() const;
-};
 namespace AnimationSpeedInformationTypes
 {
 struct RequestedSpeed

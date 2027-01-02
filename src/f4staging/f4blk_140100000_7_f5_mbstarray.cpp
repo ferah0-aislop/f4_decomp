@@ -3,6 +3,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -14,7 +16,6 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x140107b20
@@ -47,7 +48,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 template<class Event> class BSTEventSource {
     BSSpinLock mLock;
     BSTArray<BSTEventSink<Event>*, BSTArrayHeapAllocator> pSinksA, pPendingRegistersA, pPendingUnregistersA;

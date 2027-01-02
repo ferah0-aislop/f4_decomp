@@ -171,11 +171,6 @@ const IAIWorldLocation* ObjectListItem::AllocateLocation(AIWorldLocationContext&
 
 // @f4 0x1406aea40
 namespace f4m_1406aea40 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 

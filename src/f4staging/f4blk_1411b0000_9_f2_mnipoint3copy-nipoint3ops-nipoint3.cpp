@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include "Setting.h"
@@ -72,13 +73,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-// src: PC_PDB_2019 AITimeStamp
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 ActorStance  (shared/ai/actordefshared.h)

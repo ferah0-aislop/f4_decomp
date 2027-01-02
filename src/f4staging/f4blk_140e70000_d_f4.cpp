@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -696,14 +697,6 @@ public:
 
 private:
     uint8_t referenceData[0x110 - 0x30];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t targetData[0x10];
 };
 
 

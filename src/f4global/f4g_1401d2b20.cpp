@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include <string.h>
@@ -34,16 +35,6 @@ inline void operator delete[](void*, GameHeap)
 }
 
 struct GridCell;
-
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 template <class T>
 struct HeapArray

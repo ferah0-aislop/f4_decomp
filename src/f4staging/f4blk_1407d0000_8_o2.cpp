@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <type_traits>
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -48,12 +49,6 @@ public:
 
 hknpWorld* FUN_141d7f860(const bhkNPCollisionObject* collisionObject);
 hknpWorld* FUN_141d7f880(bhkNPCollisionObject* collisionObject);
-
-// src: reasoned intrusive reference count from the water update smart pointers
-struct BSIntrusiveRefCounted {
-protected:
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x1407d7800
 namespace BGSWaterCollisionManager {
@@ -225,12 +220,6 @@ public:
 
 hknpWorld* FUN_141d7f860(const bhkNPCollisionObject* collisionObject);
 hknpWorld* FUN_141d7f880(bhkNPCollisionObject* collisionObject);
-
-// src: reasoned intrusive reference count from the water update smart pointers
-struct BSIntrusiveRefCounted {
-protected:
-    unsigned int refCount;
-};
 
 // src: PC_PDB_2019 0x1407d7800
 namespace BGSWaterCollisionManager {

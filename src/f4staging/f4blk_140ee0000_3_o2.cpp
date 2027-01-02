@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ee0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -41,12 +42,6 @@ unsigned int FUN_140ee3010(UnkObject* self) {
 
 // @f4 0x140ee3020
 namespace f4m_140ee3020 {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
 struct EaseOutInterpolator
 {
     uint8_t pad0[1];
@@ -99,7 +94,6 @@ void BSTInterpolatorNiPoint2EaseOutInterpolatorGetCurrentPositionFunctor::GetCur
 namespace f4m_140ee3160 {
 extern uint64_t DAT_145b5b6d8;
 
-class NiPoint2 { public: float x, y; };
 class GetCurrentPositionFunctor {};
 class EaseOutInterpolator {
 public:

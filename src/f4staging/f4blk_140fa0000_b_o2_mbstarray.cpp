@@ -3,6 +3,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -131,14 +133,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

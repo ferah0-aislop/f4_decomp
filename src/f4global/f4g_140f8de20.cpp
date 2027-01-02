@@ -1,6 +1,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSSpinLock.h"
@@ -77,15 +78,6 @@ public:
     virtual int GetLineHeight() const = 0;
     virtual const char* GetText(DEBUGTEXT_LOCATION, DEBUGTEXT_JUSTIFY, int) = 0;
     virtual bool ClearText(int, int, DEBUGTEXT_JUSTIFY) = 0;
-};
-
-// src: PDB 1.10.155 (member, IncRef and DecRef)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (Acquire and Release with their parameters)

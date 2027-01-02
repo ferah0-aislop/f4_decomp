@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "Actor.h"
 #include "TESForm.h"
@@ -674,12 +675,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-
-class AITimer
-{
-public:
-    float fStartTime, fDuration;  // names inferred
-};
 
 
 enum COMBAT_STANCE : unsigned int;

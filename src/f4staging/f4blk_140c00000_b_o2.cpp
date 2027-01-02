@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 
@@ -15,11 +16,6 @@ enum ENUM_FORM_ID : uint8_t {
     kAmmoForm = 0x2c,
     kAlchemyForm = 0x30,
     kNoteForm = 0x32,
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileArray;

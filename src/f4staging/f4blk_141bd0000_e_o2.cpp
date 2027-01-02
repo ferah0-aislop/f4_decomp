@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -1110,14 +1111,6 @@ public:
     float x;
     float y;
     float z;
-};
-
-// src: PDB 1.10.155 (members)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 // src: PDB 1.10.155 (members, the constructor over four components)

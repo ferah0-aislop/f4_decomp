@@ -1052,10 +1052,6 @@ class TESObjectREFR;
 class Actor;
 class TESFaction;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFile;
 struct TESFileContainer {
     TESFile** files;

@@ -3,9 +3,9 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "NiPointer.h"
 
 // @f4 0x14285b6b0
@@ -110,14 +110,6 @@ class FadeNodeListT : public NiTListBase<NiTPointerAllocator<unsigned __int64>, 
 {
 };
 
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x0
-    float m_fRadius;   // 0xc
-};
-
 class BSLight;
 
 // src: PC_PDB_2019 (BSShaderPropertyLightData::AttachLight, 0x1428b9960)
@@ -184,7 +176,6 @@ void BSLight::AddFadeNode(BSFadeNode* apFadeNode)
 
 // @f4 0x14285b9c0
 namespace f4m_14285b9c0 {
-
 
 class BSLight;
 

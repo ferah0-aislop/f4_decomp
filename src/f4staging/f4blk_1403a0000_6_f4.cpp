@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "TESForm.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -74,14 +75,6 @@ struct CHAR_NORM
     char cZ;
 };
 
-
-// src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // src: PDB 1.10.155 (the destructor, virtual slot 1, the size, 0x8)
 class TESChildCell

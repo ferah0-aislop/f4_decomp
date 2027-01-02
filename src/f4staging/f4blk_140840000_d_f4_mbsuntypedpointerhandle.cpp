@@ -178,12 +178,6 @@ public:
 };
 
 // src: PDB 1.10.155 (members)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
-
-// src: PDB 1.10.155 (members)
 template <class TFirst, class TSecond>
 struct BSTTuple
 {

@@ -133,7 +133,6 @@ public:
 };
 
 
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -222,7 +221,6 @@ using ::BSContainer::ForEachResult;
 using ::BSContainer::kStop;
 using ::BSContainer::kContinue;
 }
-
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -420,11 +418,6 @@ BGSObjectInstance* Actor::FUN_140e0c7a0(BGSObjectInstance* apResult, int aEquipI
 // @f4 0x140e0c880
 namespace f4m_140e0c880 {
 enum ENUM_FORM_ID { kWeapon = 0x2b };
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 

@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
@@ -10,7 +12,6 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "BSAutoWriteLock.h"
 #include "BSStorageDefs_ErrorCode.h"
@@ -18,7 +19,6 @@
 
 // @f4 0x141326740
 namespace f4m_141326740 {
-
 
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
@@ -204,10 +204,6 @@ struct StreamBuffer {
   char *pCurrent;
 };
 } // namespace BSStorageDefs
-class BSIntrusiveRefCounted {
-public:
-  volatile unsigned int uiRefCount;
-};
 class BSStorage {
 public:
   virtual ~BSStorage();

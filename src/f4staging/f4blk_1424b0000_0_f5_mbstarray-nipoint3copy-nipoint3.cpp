@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <float.h>
@@ -92,11 +93,6 @@ struct MemoryContextScope {
     unsigned uiPrevious;
     MemoryContextScope(unsigned auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
     ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
-};
-
-class BSIntrusiveRefCounted {
-public:
-    long iRefCount;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted {

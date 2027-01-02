@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140660000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -204,11 +205,6 @@ public:
     virtual TESActorBase* GetActorBase() throw();
 };
 
-class ActorValueOwner {
-public:
-    virtual void vfunc00();
-};
-
 class BGSEntryPoint {
 public:
     enum ENTRY_POINT {
@@ -262,7 +258,6 @@ extern float DAT_143729ca8;
 extern float DAT_143729cc0;
 
 class Actor;
-class ActorValueOwner;
 class BGSEquipSlot;
 class BGSKeyword;
 class SpellItem;

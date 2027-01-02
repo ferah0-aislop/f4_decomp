@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -24,12 +25,6 @@ class TESLandTexture;
 class QueuedFile;
 class hknpShape;
 
-
-struct NiPoint2
-{
-    float x;
-    float y;
-};
 
 struct tagPOINT
 {

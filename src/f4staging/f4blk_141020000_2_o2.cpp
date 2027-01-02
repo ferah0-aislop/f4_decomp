@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -955,10 +956,6 @@ class BSFixedString;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer {
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x141022d00
 class CombatController : public CombatEventSource {

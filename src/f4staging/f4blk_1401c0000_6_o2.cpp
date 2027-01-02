@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiExtraData.h"
@@ -287,12 +288,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
-
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
@@ -436,13 +431,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET

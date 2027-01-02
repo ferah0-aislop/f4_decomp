@@ -273,13 +273,6 @@ public:
 };
 
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 class NiFrustum
 {

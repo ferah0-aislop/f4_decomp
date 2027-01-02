@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -426,13 +427,6 @@ class BSSimpleList {
 public:
     T item;
     BSSimpleList* pNext;
-};
-
-// A timer.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // The process data of an actor.  src: PC_PDB_2019 AIProcess

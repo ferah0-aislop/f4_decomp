@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140e20000_4_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -10,7 +12,6 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
 #include "ATTACK_STATE_ENUM.h"
 #include "DEFAULT_OBJECT.h"
@@ -258,7 +259,6 @@ namespace BGSInventoryListEvent
     struct Event;
 }
 
-
 // src: PDB 1.10.155 (the virtual destructor in slot 0, SetGraphVariable with its parameters; the size,
 // 0x8)
 class IAnimationGraphManagerHolder
@@ -308,16 +308,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject,
 private:
     TESObjectCELL* pParentCell;     // 0xb8
     uint8_t unknown0c0[0x110 - 0xc0];
-};
-
-// src: PDB 1.10.155 (class, the virtual destructor in slot 0; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (class, the virtual destructor in slot 0, the state bitfields, SetWantBlocking with

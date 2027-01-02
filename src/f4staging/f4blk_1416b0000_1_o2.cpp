@@ -673,10 +673,6 @@ public:
     }
 };
 
-struct NiPoint3 {
-    float x, y, z;
-};
-
 template <class T> class AnimationStanceNodeLocationData {
 public:
     AnimationStanceNodeLocationData() {}

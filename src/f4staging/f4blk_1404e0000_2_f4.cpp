@@ -45,11 +45,6 @@ bool Script::CompileAndRun(ScriptCompiler* apCompiler, COMPILER_NAME aeCompilerI
 
 // @f4 0x1404e2a60
 namespace f4m_1404e2a60 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 struct SCRIPT_HEADER {

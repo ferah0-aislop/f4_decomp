@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
@@ -499,11 +500,6 @@ void FUN_141268830(Owner* owner, Source* source)
 namespace f4m_1412688a0 {
 struct BGSKeyword; // src: PDB 1.10.155
 struct TBO_InstanceData; // src: PDB 1.10.155
-
-struct BaseFormComponent // src: PDB 1.10.155
-{
-  virtual ~BaseFormComponent();
-};
 
 struct IKeywordFormBase // src: PDB 1.10.155
 {

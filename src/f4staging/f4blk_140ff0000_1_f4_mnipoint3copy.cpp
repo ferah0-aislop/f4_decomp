@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "Setting.h"
 #include "Actor.h"
 #include <stdlib.h>
@@ -47,13 +48,6 @@ public:
 
 class NiAVObject : public NiObjectNET
 {
-};
-
-class NiPoint2
-{
-public:
-    float x;   // 0x00
-    float y;   // 0x04
 };
 
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO

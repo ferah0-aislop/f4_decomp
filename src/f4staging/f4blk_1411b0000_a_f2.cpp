@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
+#include "NiPoint3.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -25,32 +28,6 @@ namespace f4m_1411badf0 {
 // location (or an attack from cover that has already failed) moves the chance towards certainty.
 
 
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-
-    float x;
-    float y;
-    float z;
-};
-
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
-
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -652,7 +653,6 @@ struct NiTransform
     NiPoint3 m_Translate;
     float m_fScale;
 };
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET
 {

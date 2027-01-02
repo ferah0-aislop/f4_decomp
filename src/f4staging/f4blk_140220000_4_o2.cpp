@@ -789,11 +789,6 @@ struct TESFileContainer {
     TESFile** files;
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class BGSConstructibleObject : public TESForm {};
 

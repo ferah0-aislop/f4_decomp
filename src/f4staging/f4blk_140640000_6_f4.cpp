@@ -2,10 +2,11 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
 #include <new>
-#include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -129,21 +130,6 @@ public:
 };
 
 
-
-struct NiMatrix3 {
-    float m_pEntry[3][4];
-};
-
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject {};
 

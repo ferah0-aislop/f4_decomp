@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -138,8 +139,6 @@ public:
     }
 };
 
-struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
-struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
 namespace BSNavmeshMath {
 struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
 struct AxisAlignedBoundingBox { NiPoint3 min, max; };

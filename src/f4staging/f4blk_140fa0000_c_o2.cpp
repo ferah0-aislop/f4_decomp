@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -871,14 +872,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-struct NiPoint3 {
-  float x, y, z;
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   void operator=(const NiPoint3 &p) {
     x = p.x;

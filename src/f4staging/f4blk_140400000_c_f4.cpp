@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -166,11 +167,6 @@ class TESBoundObject;
 class TESObjectREFR;
 class TBO_InstanceData;
 struct REF_ACTIVATE_DATA;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class IKeywordFormBase {
 public:

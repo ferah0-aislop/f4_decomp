@@ -4,14 +4,15 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <DirectXMath.h>
 #include "NiPoint3.h"
 #include "TESForm.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x14040c5f0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -54,18 +55,10 @@ public:
 };
 
 
-
 class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

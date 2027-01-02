@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -262,14 +263,6 @@ public:
     unsigned char ucMaxDistCoeff;        // bf
     unsigned char ucReverbIndex;         // c0
     unsigned char unknown0c1[0x7];
-};
-
-// src: PDB 1.10.155 (struct NiTransform: the members at their offsets and the size, 0x40)
-struct NiTransform
-{
-    unsigned char unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3c
 };
 
 // src: PDB 1.10.155 (class NiAVObject: the base, the world transform member at its offset, GetWorldTranslate and the size, 0x120;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e30000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -1590,15 +1591,6 @@ protected:
 class TESObjectREFR : public TESForm
 {
     uint64_t pad020[(0x110 - 0x20) / sizeof(uint64_t)];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint64_t pad008[2];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

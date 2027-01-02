@@ -3,6 +3,8 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
@@ -12,7 +14,6 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140481850
 namespace f4m_140481850 {
@@ -168,10 +169,6 @@ struct ActorValueChangedEvent;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct BSTSinkArray {

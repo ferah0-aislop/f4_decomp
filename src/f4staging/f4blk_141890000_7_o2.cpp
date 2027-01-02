@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141890000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <windows.h>
 #include <intrin.h>
 #include <cstddef>
@@ -2294,12 +2295,6 @@ bool BSTArray_DirectionSampleData::FUN_141897df0(uint32_t aiNewSize)
 
 // @f4 0x141897ef0
 namespace f4m_141897ef0 {
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
 extern "C" bool FUN_141b10ff0(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 extern "C" bool FUN_141b11070(BSTArrayHeapAllocator* allocator, uint32_t minCount,
                                uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);

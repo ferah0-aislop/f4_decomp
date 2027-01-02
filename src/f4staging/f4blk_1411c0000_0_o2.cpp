@@ -3,15 +3,15 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
-#include "NiRefObject.h"
 
 // @f4 0x1411c08d0
 namespace f4m_1411c08d0 {
-
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -113,12 +113,6 @@ class CombatSuppressiveFireBehavior;
 
 // The AI clock the timers measure against (bss, runtime-updated).
 extern float DAT_145ac7a08;
-
-class AITimer {
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp {
 public:

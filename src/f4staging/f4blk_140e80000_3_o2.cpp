@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -84,7 +85,6 @@ public:
 };
 
 struct ActorPackage { unsigned char unused000[0x30]; };
-struct AITimer { unsigned char unused000[8]; };
 
 class AIProcess
 {

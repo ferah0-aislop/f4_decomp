@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
@@ -269,12 +270,6 @@ public:
     }
 
     BSResource::Stream* pPtr;       // 0x00
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;        // 0x08
 };
 
 // What BSScript stores read from and write to.

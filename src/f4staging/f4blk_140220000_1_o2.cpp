@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -750,11 +751,6 @@ namespace f4m_140221c10 {
 namespace BSStringPool {
 struct Entry;
 }
-
-// BSIntrusiveRefCounted  src: PDB 1.10.155
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 namespace BSConnectPoint {
 // BSConnectPoint::Parent: one connect-point parent definition; only the name

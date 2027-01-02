@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
@@ -71,13 +72,6 @@ private:
         for (uint32_t i = 0; i < auiCount; ++i)
             pItems[i].~T();
     }
-};
-
-// src: PC_PDB_2019 (NiPoint2)
-struct NiPoint2
-{
-    float x;
-    float y;
 };
 
 class TESObjectLAND

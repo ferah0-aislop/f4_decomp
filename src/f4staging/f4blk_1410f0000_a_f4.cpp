@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1410f0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,11 +13,6 @@
 
 // @f4 0x1410fa340
 namespace f4m_1410fa340 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class Actor;
 
 class BSHandleRefObject {
@@ -191,9 +188,6 @@ public:
   BSPathingLocation() throw();
   ~BSPathingLocation() throw();
   bool ResolveNavMeshInfo();
-};
-struct AITimer {
-  float fStartTime, fTargetTime;
 };
 class CombatPath : public CombatObject {
 public:
@@ -378,10 +372,6 @@ protected:
     bool CheckTargetChanged();
 };
 class CombatBehaviorAction : public CombatBehavior {};
-class AITimer {
-public:
-    float fStartTime, fTargetTime;
-};
 class CombatBehaviorBackoff : public CombatBehaviorAction {
 public:
     NiPointer<CombatPath> spPath;

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "OBJ_REFR.h"
 #include <xmmintrin.h>
 #include "Setting.h"
@@ -30,18 +31,6 @@ class BGSKeyword : public TESForm
 class TBO_InstanceData;
 class BGSExplosion;
 class BSTArrayHeapAllocator;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-    virtual unsigned int GetFormComponentType() const { return 0; }
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent(TESForm*) {}
-    virtual void CopyComponent(BaseFormComponent*) {}
-    virtual void CopyComponent(BaseFormComponent*, TESForm*) {}
-};
 
 class IKeywordFormBase
 {

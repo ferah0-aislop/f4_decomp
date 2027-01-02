@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
@@ -371,12 +372,6 @@ public:
 };
 
 extern GameVM* DAT_1458d3308;
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile uint32_t uiRefCount;
-};
 
 namespace GameScript
 {

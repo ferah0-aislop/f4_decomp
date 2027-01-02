@@ -8,19 +8,6 @@
 namespace f4m_1401bfe50 {
 class BSFadeNode;
 
-struct NiTransform
-{
-    float m_kRotate[3][4];
-    float m_kTranslate[3];
-    float m_fScale;
-};
-
-struct NiBound
-{
-    float m_kCenter[3];
-    float m_fRadius;
-};
-
 
 
 class BipedAnim

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -482,7 +483,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
 };
 
 
-
 class IPathBuilder
 {
 public:
@@ -535,7 +535,6 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 
 // @f4 0x1424a8170
 namespace f4m_1424a8170 {
-
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -712,11 +711,6 @@ public:
     ~BSTSmartPointer() { if (pPtr) RefCountPolicy<T>::Release(pPtr); }
 
     T* pPtr;
-};
-
-// The reference count every intrusively counted object starts with.  src: reasoned
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;   // 0x00
 };
 
 // One background pathing job.  src: reasoned

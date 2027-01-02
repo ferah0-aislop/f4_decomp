@@ -2,14 +2,14 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x14080d000
 namespace f4m_14080d000 {
@@ -75,7 +75,6 @@ public:
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown14080d000Handle;
-
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>
@@ -204,11 +203,6 @@ namespace f4m_14080d150 {
 class __declspec(align(16)) NiPoint4 {
 public:
   float x, y, z, w;
-};
-struct NiTransform {
-  NiPoint4 rotation[3];
-  NiPoint3 translate;
-  float scale;
 };
 class IDebugText {
 public:

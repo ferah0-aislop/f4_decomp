@@ -5,12 +5,13 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "BGSKeyword.h"
-#include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
 
 // @f4 0x1400c5560
@@ -117,12 +118,6 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Compare& aComp
         }
     }
 }
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

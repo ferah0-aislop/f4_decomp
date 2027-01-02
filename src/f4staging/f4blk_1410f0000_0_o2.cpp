@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410f0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <cstdint>
 #include <stdint.h>
@@ -934,22 +935,6 @@ void FUN_1410f09e0(Owner* owner, Stream* stream)
 namespace f4m_1410f0aa0 {
 extern uint8_t DAT_145a5cfb4;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
-
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;
     uint16_t usTriangle;
@@ -1238,22 +1223,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
 // @f4 0x1410f0c10
 namespace f4m_1410f0c10 {
 extern uint8_t DAT_145a5cfb4;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -416,10 +417,6 @@ uint64_t FUN_141cdad00(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141cdae80
 namespace f4m_141cdae80 {
-class NiPoint2 {
-public:
-  float x, y;
-};
 template <class T> class TPtrAllocation {
 public:
   T *data;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -399,12 +400,6 @@ void FUN_140159770()
 
 // @f4 0x140159780
 namespace f4m_140159780 {
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 struct FixedString
 {
     const char* text;

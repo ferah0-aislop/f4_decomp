@@ -5,6 +5,7 @@
 #define NICOLOR_CONSTRUCTOR_MEMBERS
 #define NICOLORA_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <math.h>
 #include <intrin.h>
 
@@ -139,12 +140,6 @@ extern "C" const NiMatrix3 DAT_143848810;
 int BSsprintf(char* apDest, size_t aSize, const char* apFmt, ...);
 
 
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 
 class NiObjectNET : public NiObject

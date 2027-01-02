@@ -3,7 +3,10 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -12,7 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1404f6410
 namespace f4m_1404f6410 {
@@ -43,21 +45,6 @@ public:
 
 
 
-
-struct NiMatrix3 {
-    float entry[3][4];              // 0x00
-};
-
-struct NiTransform {
-    NiMatrix3 rotate;               // 0x00
-    NiPoint3 translate;             // 0x30
-    float scale;                    // 0x3C
-};
-
-struct NiBound {
-    NiPoint3 center;                // 0x00
-    float radius;                   // 0x0C
-};
 
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
@@ -144,10 +131,6 @@ struct ActorValueChangedEvent;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct BSTSinkArray {

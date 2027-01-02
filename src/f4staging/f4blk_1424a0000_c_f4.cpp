@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -197,12 +198,6 @@ struct BSNonReentrantSpinLock {
     }
 
     long uiLock;   // 0x00
-};
-
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-class BSIntrusiveRefCounted {
-public:
-    long uiRefCount;   // 0x00
 };
 
 // src: PC_PDB_2019 (BSTSmartPointer over an intrusive count)

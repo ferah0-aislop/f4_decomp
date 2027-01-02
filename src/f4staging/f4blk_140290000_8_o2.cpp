@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -8,11 +9,6 @@
 
 // @f4 0x140298090
 namespace f4m_140298090 {
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 class TESRegionPoint {
 public:
     static bool LineSegmentsIntersect(const TESRegionPoint* apP1, const TESRegionPoint* apP2,
@@ -81,13 +77,6 @@ fail:
 
 // @f4 0x140298160
 namespace f4m_140298160 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class TESRegionPoint
 {
 public:
@@ -214,11 +203,6 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
 
 // @f4 0x140298800
 namespace f4m_140298800 {
-class NiPoint2 {
-public:
-    float x, y;
-};
-
 class TESRegionPoint {
 public:
     NiPoint2 position;

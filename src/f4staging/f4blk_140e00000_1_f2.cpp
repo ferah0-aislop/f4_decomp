@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e00000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <math.h>
 #include <xmmintrin.h>
@@ -10,13 +11,6 @@ namespace f4m_140e011c0 {
 // src: PC_PDB_2019 0x140e011c0
 extern const float DAT_145ac7024; // DEG_360
 extern const float DAT_143794570; // TWOPI
-
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A
 {

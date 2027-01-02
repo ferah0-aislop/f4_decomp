@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -73,13 +74,6 @@ public:
         }
         return aspObject != 0;
     }
-};
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 extern const NiPoint2 DAT_145c08fd8;   // a zero 2D point

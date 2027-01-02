@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -56,13 +57,6 @@ class NiTexture;
 class __declspec(align(16)) NiPoint4
 {
     uint8_t unknown000[0x10];
-};
-
-// src: PDB 1.10.155 (member: three rows)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 // src: PDB 1.10.155 (the light shapes)

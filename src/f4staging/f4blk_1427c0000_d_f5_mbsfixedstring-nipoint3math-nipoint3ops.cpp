@@ -4,8 +4,8 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <stdlib.h>
@@ -64,11 +64,6 @@ class BSMergeInstancedTriShape;
 class NiObjectNET : public NiRefObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET {

@@ -256,12 +256,6 @@ class BSGeometry : public NiAVObject {};
 
 extern const NiRTTI DAT_145a01260;  // src: RTTI for BSFaceGenNiNode
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 

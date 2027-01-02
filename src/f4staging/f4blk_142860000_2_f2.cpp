@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSGraphics_TextureAddressMode.h"
@@ -106,13 +107,6 @@ struct ID3D11DeviceContext
     virtual void unknown200();
     virtual void unknown208();
     virtual void DSSetConstantBuffers(unsigned int startSlot, unsigned int bufferCount, ID3D11Buffer* const* buffers);
-};
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
 };
 
 

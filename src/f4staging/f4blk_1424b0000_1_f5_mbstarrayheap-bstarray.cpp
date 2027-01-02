@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -108,17 +109,6 @@ public:
             size = 0;
         }
     }
-};
-
-// src: PDB 1.10.155 (member, the constructor, the copy assignment, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
 };
 
 struct BSNavmeshClosedDoorInfo;

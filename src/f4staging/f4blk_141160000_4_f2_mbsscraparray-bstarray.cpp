@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
@@ -134,11 +135,6 @@ public:
   AttackTimer Timer;
 };
 
-class AITimeStamp {
-public:
-  AITimeStamp() throw();
-  float fTimeStamp;
-};
 template <class T> class CombatBlackboardKey;
 class CombatBlackboard {
 public:

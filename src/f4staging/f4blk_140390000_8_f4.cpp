@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define TESMODEL_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
@@ -33,11 +34,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {
@@ -143,17 +139,6 @@ static inline MemoryManager &GetMemoryManager() {
 }
 
 
-class TESForm;
-class BaseFormComponent {
-  public:
-    virtual ~BaseFormComponent();
-    virtual unsigned GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent *);
-    virtual void CopyComponent(BaseFormComponent *, TESForm *);
-};
 class TESForm : public BaseFormComponent {
   public:
     virtual ~TESForm();

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -11,7 +12,6 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiBound.h"
-#include "NiTransform.h"
 #include "BSGeometry.h"
 
 // @f4 0x141cc3050
@@ -96,11 +96,6 @@ public:
     uint32_t refCount;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
 struct NiBound { float center[3], radius; };
 class NiObjectNET : public NiObject {
 public:

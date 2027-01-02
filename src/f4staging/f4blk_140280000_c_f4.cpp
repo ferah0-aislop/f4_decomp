@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x14028cd30
@@ -91,11 +92,6 @@ public:
 
 // A string kept once in the global string table.  src: PC_PDB_2019 (class name)
 
-// The base of the parts a form is built from.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 // A texture file name.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class TESTexture : public BaseFormComponent {
 public:

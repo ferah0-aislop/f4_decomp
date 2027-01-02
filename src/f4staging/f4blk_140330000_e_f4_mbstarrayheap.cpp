@@ -4,6 +4,9 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -16,7 +19,6 @@
 #include "BSHandleRefObject.h"
 #include "TESFullName.h"
 #include "NiUpdateData.h"
-#include "IKeywordFormBase.h"
 #include "BSVisit_BSVisitControl.h"
 #include "BSContainer_ForEachResult.h"
 
@@ -202,13 +204,6 @@ public:
 
     NiObject* Clone();
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
-};
-
-// A bounding sphere.  src: Gamebryo (NiBound)
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiObjectNET : public NiObject {
@@ -459,12 +454,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct OBJ_REFR {

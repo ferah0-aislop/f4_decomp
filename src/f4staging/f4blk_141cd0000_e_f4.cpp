@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
@@ -67,13 +68,6 @@ public:
     NiMatrix3 m_Rotate;      // 0x00
     NiPoint3 m_Translate;    // 0x30
     float m_fScale;          // 0x3C
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;   // 0x00
-    float m_fRadius;      // 0x0C
 };
 
 template <class T>

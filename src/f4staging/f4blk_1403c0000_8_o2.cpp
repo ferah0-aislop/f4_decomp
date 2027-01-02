@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -283,12 +284,6 @@ void Holder::FUN_1403c8650(Ref* ref, Arg* arg, void* other)
 
 // @f4 0x1403c86f0
 namespace f4m_1403c86f0 {
-class NiBound {
-public:
-  NiPoint3 m_kCenter;
-  float m_fRadius;
-};
-
 class NiPlane {
 public:
   NiPoint3 m_kNormal;
@@ -497,13 +492,6 @@ class BSPortalGraph;
 class BSMultiBoundRoom;
 struct LOADED_CELL_DATA;
 class NiCollisionObject;
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiAVObject : public NiRefObject
 {

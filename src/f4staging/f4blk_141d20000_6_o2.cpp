@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiColorA.h"
@@ -8,7 +9,6 @@
 
 // @f4 0x141d26960
 namespace f4m_141d26960 {
-class NiPoint2 { public: float x, y; };
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {
@@ -99,7 +99,6 @@ BSTriShape* CreateTriShape(unsigned int auiNumTriangles, unsigned short* apIndic
 
 // @f4 0x141d26d40
 namespace f4m_141d26d40 {
-class NiPoint2 { public: float x, y; };
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {

@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "BSTEventSink.h"
@@ -71,14 +72,6 @@ namespace ActorValueEvents
 // src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the conversion,
 
 
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
-
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (struct template, Acquire and Release with their parameter)
 template <class T>

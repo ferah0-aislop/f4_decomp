@@ -5,6 +5,7 @@
 #define BGSOBJECTINSTANCE_COPY_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -188,10 +189,6 @@ struct DamageImpactData {
 };
 
 class Actor;
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectREFRBases {
 public:
@@ -716,10 +713,6 @@ void TargetState::FUN_140fbee30(void* first, void* second, SourceObject* source,
 // @f4 0x140fbef10
 namespace f4m_140fbef10 {
 enum STAGGER_MAGNITUDE { kNone };
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
 class ActorBase {
 public:
   virtual ~ActorBase();

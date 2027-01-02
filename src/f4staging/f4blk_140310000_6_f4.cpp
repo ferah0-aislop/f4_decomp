@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -145,12 +146,6 @@ public:
     {
         return UnknownVirtual20(arspGraphManager);
     }
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFile;
@@ -341,7 +336,6 @@ class TESMagicTargetForm
 class BGSOpenCloseForm : public BaseFormComponent
 {
 };
-
 
 
 class BGSPropertySheet : public BaseFormComponent

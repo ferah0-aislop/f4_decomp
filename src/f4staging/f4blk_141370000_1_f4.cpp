@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -9,11 +10,6 @@
 
 // @f4 0x141371e70
 namespace f4m_141371e70 {
-
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
 
 namespace BSStorageDefs
 {

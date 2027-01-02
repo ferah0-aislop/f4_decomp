@@ -5,6 +5,7 @@
 #include "LOADED_REF_DATA.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x140402270
@@ -108,15 +109,6 @@ bool FUN_140402350(const TESObjectREFR*)
 
 // @f4 0x140402360
 namespace f4m_140402360 {
-// A point in space.  src: Gamebryo naming
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& other) throw() : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
-
 class TESObjectCELL;
 bool FUN_1403b4b60(TESObjectCELL* cell, const NiPoint3* position, float* height) throw();
 

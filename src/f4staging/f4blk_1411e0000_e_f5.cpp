@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
@@ -58,15 +60,6 @@ public:
 
 template <class T, unsigned int UI_LOCAL_COUNT>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * UI_LOCAL_COUNT> > {};
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
-
-struct NiPoint2 {
-    float x;
-    float y;
-};
 
 template <class T>
 struct CombatFlagsT {

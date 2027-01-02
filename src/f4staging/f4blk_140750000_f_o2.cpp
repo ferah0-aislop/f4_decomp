@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
@@ -11,7 +13,6 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
-#include "NiRefObject.h"
 #include "NiTObjectArray.h"
 #include "BSContainer_ForEachResult.h"
 
@@ -362,12 +363,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
-
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
 
@@ -476,12 +471,6 @@ struct ArrayElementDeleter {
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
 
-
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -768,9 +757,6 @@ struct ArrayElementDeleter {
 
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
-
-
-
 
 // The obstacles of the references on one navmesh.  src: RTTI
 class BSNavmeshReferenceObstacleArray : public NiRefObject {

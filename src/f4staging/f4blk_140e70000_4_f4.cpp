@@ -3,6 +3,8 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -305,13 +307,6 @@ public:
     uint8_t pad0f8[0x100 - 0xf8];
     ExtraDataList* pExtraList;           // 100
     uint8_t pad108[0x110 - 0x108];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t pad08[0x18 - 0x8];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -710,11 +705,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
@@ -748,14 +738,6 @@ private:
     ExtraDataList* spExtraList;
     uint16_t refScale;
     char remainingReferenceData[6];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char targetData[0x10];
 };
 
 class ActorState {

@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -231,13 +232,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The combat state of one actor.  src: PC_PDB_2019 CombatController (layout)
 class CombatController : public CombatEventSource {
@@ -546,13 +540,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-
-// A timer of AI time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // The combat state of one actor.  src: PC_PDB_2019 CombatController (layout)
 class CombatController : public CombatEventSource {

@@ -3,6 +3,10 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimeStamp.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -14,7 +18,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSLoadGameBuffer.h"
 #include "PLAYER_ACTION.h"
@@ -255,7 +258,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -432,13 +434,6 @@ public:
 };
 extern MenuTopicManager* DAT_1458ceb30; // MenuTopicManager::pinstanceS
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -459,7 +454,6 @@ struct ActorCPMEvent;
   class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
-struct AITimeStamp { float fTimeStamp; };
 
 // Bases and members from the 2019 symbols; members of types this file does not model are unknowns.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,

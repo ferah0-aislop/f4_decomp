@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
@@ -66,15 +67,6 @@ public:
     void SetAngleOnReferenceZ(float afAngle);
 
     char m_kReference[0x108];       // 0x08
-};
-
-// The target of the magic effects of a reference.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    char m_kMagicTarget[0x10];      // 0x08
 };
 
 // A set of flags held in one word, read one bit at a time.

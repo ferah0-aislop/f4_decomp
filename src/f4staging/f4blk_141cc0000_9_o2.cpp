@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -29,13 +30,6 @@ bool FUN_141cc9870(const BSOcclusionBox*)
 namespace f4m_141cc9880 {
 extern "C" const unsigned char DAT_142e2f2c8[];
 extern "C" void FUN_141b94ee0(void* object);
-
-struct __declspec(align(4)) NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(8)) NiPoint3A : NiPoint3
 {

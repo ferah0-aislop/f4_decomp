@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -176,13 +177,6 @@ protected:
     long m_uiRefCount;                          // 08
     CombatInventoryItemMagic* pMagicItem;       // 10
     void* pMagic;                               // 18
-};
-
-// src: PC_PDB_2019 (AITimeStamp)
-class AITimeStamp
-{
-public:
-    float fTime;                // 00
 };
 
 // src: PC_PDB_2019 (CombatMagicCasterRestore; 0x30 bytes)

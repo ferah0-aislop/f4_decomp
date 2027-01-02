@@ -18123,7 +18123,7 @@
 },
 {
 "address":"0x141897ef0",
-"symbol":"?SetSize@?$BSTArray@UNiPoint2@f4m_141897ef0@@VBSTArrayHeapAllocator@@@f4m_141897ef0@@QEAA_NI@Z",
+"symbol":"?SetSize@?$BSTArray@VNiPoint2@@VBSTArrayHeapAllocator@@@f4m_141897ef0@@QEAA_NI@Z",
 "size":138
 },
 {

@@ -569,13 +569,6 @@ struct NiBound
     float radius;
 };
 
-struct NiTransform
-{
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
-
 
 
 class BSGeometry : public NiAVObject

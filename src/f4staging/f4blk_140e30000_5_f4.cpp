@@ -3,6 +3,9 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -15,7 +18,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e352d0
@@ -568,13 +570,6 @@ public:
     void* unk28;
 };
 
-class AITimer
-{
-public:
-    float fStart;
-    float fTarget;
-};
-
 class AIProcess
 {
 public:
@@ -762,13 +757,6 @@ class ExtraDataList;
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents

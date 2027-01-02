@@ -2,6 +2,11 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -17,9 +22,7 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "ACTOR_LIFE_STATE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -175,7 +178,6 @@ public:
     bool bUnknown155;                                         // meaning unknown (the destructor tests it)
     bool bUnknown156;                                         // set once the preload has finished; meaning guessed
 };
-
 
 
 
@@ -358,19 +360,6 @@ public:
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class TESObjectCELL;
 class BSActiveGraphIfInactiveEvent;
@@ -408,14 +397,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState
@@ -951,16 +932,6 @@ namespace f4m_140dc4f30 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
 
-
-class NiPoint3 {
-public:
-  float x, y, z;
-};
-
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
 
 class NiQuaternion {
 public:

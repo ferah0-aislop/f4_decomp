@@ -3,11 +3,12 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "BSPointerHandle.h"
 
 // @f4 0x14084e230
@@ -32,7 +33,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
 class BGSSaveGameBuffer;
-
 
 
 // src: PC_PDB_2019 (CombatObject)
@@ -65,13 +65,6 @@ public:
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
     float fTimeStamp;
-};
-
-// A countdown in game time.  src: PC_PDB_2019 AITimer
-class AITimer {
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // A 16-byte aligned point.  src: PC_PDB_2019 NiPoint3A

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include <new>
 
@@ -172,11 +173,6 @@ struct AITimeStamp {
         lowWord = 0xffffu;
         highWord = 0xff7fu;
     }
-};
-
-struct AITimer {
-    float fStartTime;
-    float fTimer;
 };
 
 struct CombatBehaviorContextCover {

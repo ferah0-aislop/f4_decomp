@@ -4,6 +4,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -11,13 +14,11 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESFaction.h"
 #include "EXTRA_DATA_TYPE.h"
 #include "PTYPE.h"
 #include "PackageNS_CRIME_TYPE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -966,7 +967,6 @@ public:
     NonActorMagicCaster() throw();
     unsigned char unknown060[0x10];
 };
-class MagicTarget { public: virtual ~MagicTarget(); unsigned char unknown008[0x10]; };
 class ActiveEffectList { public: void Load(BGSLoadFormBuffer* apLoadGameBuffer); unsigned char unknown000[0x20]; };
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {

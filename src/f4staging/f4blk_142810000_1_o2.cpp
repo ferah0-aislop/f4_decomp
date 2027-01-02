@@ -33,11 +33,6 @@ class BSDFDecal;
 // src: modding community (scene object layouts)
 
 
-class NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 template <class T>
 class NiTObjectArray {

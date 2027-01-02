@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -25,12 +27,6 @@ namespace BSContainer
     using ::BSContainer::kStop;
     using ::BSContainer::kContinue;
 }
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESObject;
 
@@ -578,7 +574,6 @@ namespace BSContainer
     using ::BSContainer::kStop;
     using ::BSContainer::kContinue;
 }
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy

@@ -5,6 +5,7 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define NICOLORA_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -1308,13 +1309,6 @@ public:
 	NiColorKey*              m_pkKeys;     // 18
 	NiAnimationKey::KeyType  m_eType;      // 20
 	unsigned char            m_ucKeySize;  // 24
-};
-
-class NiBound
-{
-public:
-	NiPoint3 m_kCenter;  // 00
-	float    m_fRadius;  // 0C
 };
 
 class NiParticlesData : public NiObject

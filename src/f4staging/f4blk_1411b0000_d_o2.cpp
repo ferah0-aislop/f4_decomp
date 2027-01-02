@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -33,13 +34,6 @@ class CombatSuppressiveFireBehavior : public NiRefObject {};
 
 extern const float DAT_142c4b1f4;
 extern float DAT_145ac7a08;
-
-class AITimer
-{
-public:
-    float fStartTime;
-    float fDuration;
-};
 
 class AITimeStamp
 {

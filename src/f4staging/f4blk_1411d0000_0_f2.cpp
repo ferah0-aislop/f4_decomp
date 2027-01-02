@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411d0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <float.h>
 
 // @f4 0x1411d02f0
@@ -216,7 +217,6 @@ class CombatBehaviorContextCover;
 class CombatBehaviorAttackFromCover;
 extern void FUN_1411bbe90(CombatBehaviorContextCover*, bool);
 extern void FUN_1411cbab0(CombatBehaviorAttackFromCover*);
-struct AITimer { float fStartTime, fTargetTime; };
 class CombatBehaviorAttackFromCover {
 public:
     unsigned eventSinks;

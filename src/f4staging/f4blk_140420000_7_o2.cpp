@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -580,11 +581,6 @@ public:
 class TESWeightForm {
 public:
     static float GetFormWeight(const TESForm* apForm, const TBO_InstanceData* apInstanceData);
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
 };
 
 class BGSInventoryItem {

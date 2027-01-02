@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "NiUpdateData.h"
 #include "RESET_3D_FLAGS.h"
@@ -28,19 +29,6 @@ class TESWorldSpace;
 class TBO_InstanceData;
 class TESContainer;
 class HandleManager;
-
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class __declspec(align(16)) NiMatrix3 {
     struct Row {
@@ -721,14 +709,6 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& data)
 
 // @f4 0x140114e60
 namespace f4m_140114e60 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& p) {
-        x = p.x; y = p.y; z = p.z;
-        return *this;
-    }
-};
 class TESBoundObject {
 public:
     char formData[0x1a];

@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSFaceGenAnimationData.h"
 #include "NiExtraData.h"
 #include "NiRefObject.h"
@@ -28,7 +29,6 @@ class BSFaceGenMorphDataHead;
 class BSGeometry;
 class BSTriShape;
 class NiAlphaProperty;
-class NiBound;
 class NiCamera;
 class NiCloningProcess;
 class NiControllerManager;
@@ -112,18 +112,6 @@ public:
     BSFixedString m_kName;
     NiPointer<class NiTimeController> m_spControllers;
     class NiExtraDataContainer* pExtra;
-};
-
-// src: PDB 1.10.155 (members, the size, 0x10)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 
 // src: PDB 1.10.155 (members, the size, 0x120, the flag masks and their values, GetAppCulled and GetSelectiveUpdate)

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
@@ -121,16 +122,6 @@ class ExtraDataList
 public:
     // src: PC_PDB_2019 0x14008db30
     BSPointerHandle<TESObjectREFR> GetAshPileRef();
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)

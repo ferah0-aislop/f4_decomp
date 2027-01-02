@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140490000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <string.h>
 #include <intrin.h>
@@ -799,9 +800,6 @@ static int cellCoordinate(float world) {
     whole -= 1.0f;
   return int(whole) >> 12;
 }
-struct NiPoint2 {
-  float x, y;
-};
 struct TESWorldSpace {
   char worldData[0x1d8];
   NiPoint2 minimumCoords, maximumCoords;

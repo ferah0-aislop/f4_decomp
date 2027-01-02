@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiColor.h"
+#include "NiPoint2.h"
 
 
 // @f4 0x142871280
@@ -52,9 +53,6 @@ struct CameraState {
 struct Target {
     unsigned width, height;
     char properties[24];
-};
-struct NiPoint2 {
-    float x, y;
 };
 
 extern CameraState* DAT_146721ae0;

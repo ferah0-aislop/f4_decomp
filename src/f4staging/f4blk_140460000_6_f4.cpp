@@ -1,16 +1,12 @@
 // src/f4staging/f4blk_140460000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1404666e0
 namespace f4m_1404666e0 {
-struct BSIntrusiveRefCounted
-{
-    mutable unsigned int refCount;
-};
-
 class MemoryManager
 {
 public:

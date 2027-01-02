@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142520000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -84,16 +85,6 @@ bool PathSmoothingJob::FUN_142527580(const TrianglePath* path, const PathEndpoin
 // @f4 0x142527660
 #pragma push_macro("NIPOINT3_ZERO")
 namespace f4m_142527660 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 #define NIPOINT3_ZERO (*reinterpret_cast<const NiPoint3 *>(&DAT_145c08da0))
 extern const float DAT_145c08da0[3];
 

@@ -1,14 +1,15 @@
 // src/f4staging/f4blk_140800000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiTransform.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x14080f830
 namespace f4m_14080f830 {
@@ -51,10 +52,7 @@ public:
 class BSTransformDeltaEvent;
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
-class NiTransform { public: NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR> RefrHandle;

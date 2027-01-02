@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -30,10 +31,6 @@ static inline void SetRow(NiPoint4 &row, const NiPoint3 &point) {
     row.v.z = point.z;
     row.v.w = 0.f;
 }
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiAVObject : public NiRefObject {
 public:
     char objectState[0x28 - 0x10];

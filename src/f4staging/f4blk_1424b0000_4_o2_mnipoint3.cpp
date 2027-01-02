@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
@@ -81,10 +82,6 @@ struct BSNavmeshTriangle {
     uint16_t usCoverFlags;
     uint16_t usGridCell;
     uint32_t uiExtraInfo;
-};
-
-struct BSIntrusiveRefCounted {
-    int32_t iRefCount;
 };
 
 class BSNavmesh : public BSIntrusiveRefCounted {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -29,11 +30,6 @@ struct StreamBuffer {
     }
 };
 }
-
-class BSIntrusiveRefCounted {
-public:
-    long m_refCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -260,11 +256,6 @@ using ::BSStorageDefs::ErrorCode;
 using ::BSStorageDefs::kNoError;
 class StreamBuffer;
 }
-
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
-};
 
 class BSStorage {
 public:

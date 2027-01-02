@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141240000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BGSLoadGameBuffer.h"
@@ -271,12 +272,6 @@ void FUN_141245370()
 
 // @f4 0x141245560
 namespace f4m_141245560 {
-// src: modding community (NiMatrix3)
-struct NiMatrix3
-{
-    float entry[3][3];
-};
-
 void FUN_141b92840(NiMatrix3* matrix, float x, float y, float z); // FromEulerAnglesXYZ
 void FUN_141ba94c0(void* rotation, const NiMatrix3* matrix);      // NiQuaternion::FromRotation
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
@@ -1025,14 +1026,6 @@ namespace BSContainer
     using ::BSContainer::ForEachResult;
     using ::BSContainer::kContinue;
 }
-
-// src: PC_PDB_2019 (NiBound)
-class NiBound
-{
-public:
-    float fCenter[3];
-    float fRadius;
-};
 
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject

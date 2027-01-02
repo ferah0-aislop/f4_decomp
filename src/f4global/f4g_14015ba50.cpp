@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "Setting.h"
 
 // src: PC_PDB_2019 0x14015ba50
@@ -39,15 +40,6 @@ inline LEVELED_OBJECT::~LEVELED_OBJECT()
         ::operator delete(pItemExtra);
     }
 }
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* apCopy);
-};
 
 class TESLeveledList : public BaseFormComponent
 {

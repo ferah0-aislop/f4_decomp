@@ -1,5 +1,6 @@
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "TESForm.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -16,11 +17,6 @@ template<class Interface> class BSPointerHandleSmartPointer;
 class ActorValueInfo;
 class Projectile;
 class BGSKeyword;
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo&) const;
-};
 struct TESObjectREFRMethods {
     void* formAndReferenceMethods[181];
     const Projectile* (*IsProjectile)(const TESObjectREFR*);

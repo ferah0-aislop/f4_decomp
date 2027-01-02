@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140e00000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -9,9 +12,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
@@ -367,7 +368,6 @@ public:
     void* spStackData;
 };
 
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& arLock) { arLock.LockForRead(); }
@@ -440,12 +440,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder() {}
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner() {}
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

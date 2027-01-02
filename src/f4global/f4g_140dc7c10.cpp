@@ -1,13 +1,9 @@
 #include "Actor.h"
+#include "NiMatrix3.h"
 #include "BSPointerHandle.h"
 #include "BGSEquipIndex.h"
 
 class NiAVObject : public NiRefObject {};
-class NiMatrix3 {
-public:
-    float entry[3][4];
-    bool ToEulerAnglesXYZ(float&, float&, float&) const throw();
-};
 template<class T> class NiPointer {
 public:
     T* pObject;

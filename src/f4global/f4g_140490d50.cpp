@@ -1,4 +1,5 @@
 #include "MemoryManager.h"
+#include "NiPoint2.h"
 #include "TESForm.h"
 #include <new>
 #include <string.h>
@@ -37,11 +38,6 @@ class Items;
 class BGSLargeRefData {
 public:
     char largeRefData[0x60];
-};
-
-struct NiPoint2 {
-    float x;
-    float y;
 };
 
 extern int FUN_1401312a0(TESFile *self);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141300000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdlib.h>
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -223,12 +224,6 @@ public:
     bool operator==(const BSFixedString& aRhs) const { return pEntry == aRhs.pEntry; }
 
     const void* pEntry;
-};
-
-// The reference counted base of script objects (count after the vtable pointer).
-class BSIntrusiveRefCounted {
-public:
-    volatile long uiRefCount;
 };
 
 template <class T>

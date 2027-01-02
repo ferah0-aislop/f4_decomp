@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141160000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <new>
 #include "BSTArray.h"
 #include <stdint.h>
@@ -663,12 +664,6 @@ struct BGSAttackData {
     void* __vftable;
     uint32_t m_uiRefCount;
     BSFixedString Event;
-};
-
-// src: PDB 1.10.155
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PDB 1.10.155

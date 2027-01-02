@@ -3,6 +3,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include <math.h>
 #include <new>
@@ -14,7 +16,6 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "NiAVObject.h"
 
 // @f4 0x140c75f20
@@ -72,13 +73,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class TESObjectCELL;

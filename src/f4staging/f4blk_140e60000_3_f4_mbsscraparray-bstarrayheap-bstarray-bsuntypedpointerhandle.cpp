@@ -5,6 +5,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSTEventSink.h"
@@ -140,13 +141,6 @@ public:
     unsigned char eModelState;    // 0x10a
     bool bPredestroyed;           // 0x10b
     unsigned char unknown10c[0x4];
-};
-
-// src: PDB 1.10.155 (the size, 0x18)
-class MagicTarget
-{
-public:
-    unsigned char unknown000[0x18];
 };
 
 // src: PDB 1.10.155 (members; the size, 0x10)

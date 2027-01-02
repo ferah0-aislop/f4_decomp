@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404e0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include <string.h>
@@ -104,7 +105,6 @@ char FUN_1404ed390(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunction  // src: 
 
 // @f4 0x1404ed510
 namespace f4m_1404ed510 {
-class TESForm;
 class TESFile;
 class TBO_InstanceData;
 class BGSSaveFormBuffer;
@@ -116,16 +116,6 @@ enum ENUM_FORM_ID : unsigned char;
 enum CHUNK_ID : unsigned;
 template<class K, class V> class BSTHashMap;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* a_copy);
-    virtual void CopyComponent(BaseFormComponent* a_copy, TESForm* a_owner);
-};
 class TESForm : public BaseFormComponent {
 public:
     virtual void InitializeData();

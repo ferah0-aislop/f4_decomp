@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -63,17 +65,6 @@ public:
     uint64_t unk108;                    // 108
 };
 
-// src: RTTI (MagicTarget)
-// src: modding-community layout (the members)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;        // 08
-    uint8_t ucFlags;                    // 10
-};
-
 // src: RTTI (ActorState)
 // src: modding-community layout (the state flags at 08)
 class ActorState
@@ -91,7 +82,6 @@ public:
     // src: reasoned name (the flight state kept in bits 14 to 16 of the state flags)
     uint32_t GetFlyState() const { return (uiFlags01 >> 14) & 7; }
 };
-
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by BSScopedHandleRef below.

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -594,8 +596,6 @@ LoadedInventoryModel::LoadedInventoryModel(TESForm* apItemBase, TESBoundObject* 
 
 // @f4 0x141289e70
 namespace f4m_141289e70 {
-struct NiPoint3 { float x, y, z; NiPoint3& operator=(const NiPoint3& r) { x = r.x; y = r.y; z = r.z; return *this; } };
-class NiMatrix3 { public: float m[12]; };
 struct NiQuaternion
 {
     float w, x, y, z;

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -26,11 +27,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class BGSInventoryItem {
 public:

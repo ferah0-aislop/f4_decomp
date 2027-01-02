@@ -9,11 +9,6 @@
 
 // @f4 0x140c10240
 namespace f4m_140c10240 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 

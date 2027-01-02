@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BaseFormComponent.h"
@@ -55,10 +56,6 @@ private:
 }
 }
 
-class NiPoint2 {
-public:
-    float x, y;
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
     float w;
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
@@ -11,7 +12,6 @@
 #include "TESFile.h"
 #include "TESWorldSpace.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BS_TASK_STATE.h"
 
@@ -126,7 +126,6 @@ namespace f4m_140391c10 {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, unsigned int auiData, unsigned int auiSeed);
 }  // namespace BSCRC32
-
 
 // Holds a read lock on a BSReadWriteLock for the lifetime of the scope.
 
@@ -490,8 +489,6 @@ enum MEM_CONTEXT : int {};
 
 // src: PC_PDB_2019 TESFileContainer
 class TESFileContainer { public: const TESFileArray *pArray; };
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 
 class TES
 {

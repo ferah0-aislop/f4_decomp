@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140660000_0_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "ActorValue.h"
@@ -63,14 +64,6 @@ inline float Length3(const NiPoint3A& arV)
     __m128 vLen = _mm_sqrt_ps(_mm_shuffle_ps(V1, V1, _MM_SHUFFLE(0, 0, 0, 0)));
     return _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(vLen, DAT_142c4a520), vLen));
 }
-
-// src: PC_PDB_2019 (ActorValueOwner, slot 1 GetActorValue)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arActorValue) const;
-};
 
 // src: PC_PDB_2019 class TESObjectREFR (0x110): only the members used here; ActorValueOwner base at 0x58, OBJ_REFR data at 0xc0.
 class TESObjectREFR

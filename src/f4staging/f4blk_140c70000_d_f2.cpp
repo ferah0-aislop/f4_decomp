@@ -43,21 +43,6 @@ public:
 };
 
 
-class NiTransform
-{
-public:
-    float m_Rotate[12];
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 class ActorMagicCaster
 {

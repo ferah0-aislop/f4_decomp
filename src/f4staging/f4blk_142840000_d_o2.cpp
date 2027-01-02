@@ -1,10 +1,10 @@
 // src/f4staging/f4blk_142840000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPoint3.h"
-#include "NiRefObject.h"
 
 // @f4 0x14284d120
 namespace f4m_14284d120 {
@@ -79,8 +79,6 @@ void FUN_14284d790(void* target)
 
 // @f4 0x14284d7d0
 namespace f4m_14284d7d0 {
-
-// src: PC_PDB_2019 (class name)
 template <class T>
 class NiPointer
 {

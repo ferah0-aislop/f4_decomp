@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
@@ -155,12 +156,6 @@ struct ArrayElementDeleter {
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
 
-
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;

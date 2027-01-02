@@ -7,6 +7,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -212,13 +213,6 @@ public:
 class NiCamera;
 // Q14: Both camera update records start on 16-byte boundaries in the original frame.
 
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class BSDynamicTriShape;
 class BSFadeNode;

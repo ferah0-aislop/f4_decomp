@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <float.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -48,7 +49,6 @@ class CombatBehaviorTree;
 class CombatDelegateBase;
 class BGSProjectile;
 class NiAVObject;
-class NiPoint2 { public: float x; float y; };   // src: PC_PDB_2019 NiPoint2 (x, y)
 template<class T0, int V1> class BSTSmallArray;
 
 // src: PC_PDB_2019 NiPointer<Actor>

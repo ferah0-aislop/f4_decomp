@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e20000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
@@ -340,13 +341,6 @@ public:
     int iCurrentProcedureIndex;
     void* unk20;
     void* unk28;
-};
-
-class AITimer
-{
-public:
-    float fStart;
-    float fTarget;
 };
 
 enum LOW_PROCESS_FLAGS

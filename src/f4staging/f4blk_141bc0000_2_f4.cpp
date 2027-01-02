@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bc0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include "NiRefObject.h"
 
@@ -73,15 +74,6 @@ public:
     {
         MemoryManager::GetSingleton().Deallocate(memory, true);
     }
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x, y, z;
 };
 
 class NiColor

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -9,7 +10,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "MovementAgent.h"
-#include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
 
 // @f4 0x140f3c0e0
@@ -770,12 +770,6 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 class MovementPlannerAgentDirectControl;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object

@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "NiTransform.h"
+#include "NiBound.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -122,11 +123,6 @@ public:
     BSEffectShaderProperty();
 };
 class NiNode;
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData& arData);

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1401f0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,7 +14,6 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1401fb040
 namespace f4m_1401fb040 {
@@ -80,10 +81,6 @@ bool FUN_1401fb0a0()
 
 // @f4 0x1401fb180
 namespace f4m_1401fb180 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiObject.h"
@@ -12,7 +13,6 @@
 
 // @f4 0x141cc2a50
 namespace f4m_141cc2a50 {
-
 
 // A counted reference to a NiRefObject.  src: PC_PDB_2019 (class name)
 
@@ -116,12 +116,6 @@ public:
     BSTArrayBase count;
 };
 
-struct NiTransform {
-    __declspec(align(16)) float rotation[3][4];
-    float translation[3];
-    float scale;
-};
-struct NiBound { float center[3], radius; };
 
 
 class BSTriShape : public BSGeometry {

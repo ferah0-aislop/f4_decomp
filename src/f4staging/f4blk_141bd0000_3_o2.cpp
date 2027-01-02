@@ -200,14 +200,6 @@ namespace f4m_141bd3270 {
 // than one vertex, and sorting zero or one vertex would be wasted work.
 
 
-class NiPoint3 {
-public:
-    // Dot product: the projection of this point onto another.
-    float operator*(const NiPoint3& point) const {
-        return x*point.x+y*point.y+z*point.z;
-    }
-    float x, y, z;
-};
 class UshortArrayScrap : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     bool SetSize(unsigned int count);

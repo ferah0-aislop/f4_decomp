@@ -774,11 +774,6 @@ public:
     }
 };
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESContainer : public BaseFormComponent {
 public:

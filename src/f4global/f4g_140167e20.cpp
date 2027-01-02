@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "SpellAllocation.h"
+#include "BaseFormComponent.h"
 
 class TESForm {
 public:
@@ -49,10 +50,6 @@ inline void *operator new[](size_t bytes, SpellAllocation) {
 inline void FreeSpellArray(void *block) {
   FUN_141b0f2e0(SpellMemory(), block, false);
 }
-class BaseFormComponent {
-public:
-  virtual ~BaseFormComponent();
-};
 class TESSpellList : public BaseFormComponent {
 public:
   struct SpellData {

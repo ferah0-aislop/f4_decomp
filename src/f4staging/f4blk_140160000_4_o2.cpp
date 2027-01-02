@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140160000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -703,7 +704,7 @@ void FUN_140164d10()
 // @f4 0x140164d20
 namespace f4m_140164d20 {
 // src: FO4 RTTI identifies BaseFormComponent and TESRaceForm.
-class BaseFormComponent{public:virtual ~BaseFormComponent();};class TESRaceForm:public BaseFormComponent{public:void* race;void FUN_140164d20(BaseFormComponent*);};void TESRaceForm::FUN_140164d20(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
+class TESRaceForm:public BaseFormComponent{public:void* race;void FUN_140164d20(BaseFormComponent*);};void TESRaceForm::FUN_140164d20(BaseFormComponent* value){TESRaceForm* other=dynamic_cast<TESRaceForm*>(value);if(other)race=other->race;}
 }   // namespace f4m_140164d20
 
 // @f4 0x140164d70

@@ -1,10 +1,11 @@
 // src/f4staging/f4blk_140350000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
-#include "IKeywordFormBase.h"
 #include "DEFAULT_OBJECT.h"
 
 // @f4 0x140352780
@@ -79,13 +80,6 @@ struct EVENT_COLLECT_FILTER
 
     uint8_t pad00[0x8];
 };
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {

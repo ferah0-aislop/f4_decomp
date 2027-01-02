@@ -2,11 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiColorA.h"
 
 // @f4 0x1428c0130
@@ -65,9 +66,6 @@ struct BSDFLightShader {
   } header;
   GeometryPtr quad, sphere, cone, lightVolume;
 };
-struct NiPoint2 {
-  float u, v;
-};
 extern const unsigned char DAT_14309c8a8[], DAT_14309c918[];
 extern BSDFLightShader *DAT_1467331f8;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
@@ -124,7 +122,6 @@ BSDFLightShader *FUN_1428c0130(BSDFLightShader *shader) {
 
 // @f4 0x1428c0430
 namespace f4m_1428c0430 {
-
 
 // src: RTTI (??_7BSDFLightShader@@6B@ at DAT_14309c8a8 and ??_7BSDFLightShader@@6BBSReloadShaderI@@@ at DAT_14309c918,
 // the two vtables this teardown installs).

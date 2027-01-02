@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <new>
 #include <intrin.h>
@@ -183,13 +184,6 @@ public:
 
 protected:
 	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
-
-class NiMatrix3
-{
-public:
-	void FromEulerAnglesXYZ(float x, float y, float z) throw();
-	float entry[3][3];
 };
 
 extern const NiPoint3 DAT_145c08da0;  // NiPoint3::ZERO

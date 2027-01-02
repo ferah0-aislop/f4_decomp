@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "MovementAgent.h"
@@ -115,12 +116,6 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 class MovementHandlerAgentStairsHelper;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
@@ -897,12 +892,6 @@ extern int DAT_1438cce00;            // its construction state, 2 once construct
 class MovementMessageActorCollision;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
-
-// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
-struct BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;  // 00
-};
 
 // src: RTTI (.?AVMovementMessage@@)
 class MovementMessage : public BSIntrusiveRefCounted {

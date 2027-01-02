@@ -4,6 +4,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -237,7 +238,6 @@ public:
     T* m_pObject;
 };
 
-struct AITimer { uint8_t data[8]; };
 struct AITimeStamp { float fTime; };
 
 class CombatBehaviorContextCover {
@@ -426,7 +426,6 @@ public:
 private:
     float time;
 };
-
 
 template <class T> class NiPointer {
 public:

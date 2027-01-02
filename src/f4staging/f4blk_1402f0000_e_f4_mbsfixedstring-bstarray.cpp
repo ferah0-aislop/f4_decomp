@@ -6,6 +6,7 @@
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -16,7 +17,6 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
-#include "NiPoint3.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
@@ -127,12 +127,6 @@ public:
     BSFixedString m_kName;   // 0x10
     NiObject* m_spControllers;   // 0x18
     NiExtraDataContainer* pExtra;   // 0x20
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET

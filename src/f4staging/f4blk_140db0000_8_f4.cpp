@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "TESObjectREFR.h"
@@ -26,14 +27,6 @@ public:
 
 private:
     char referenceData[0x108];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char magicTargetData[0x10];
 };
 
 class ActorState {

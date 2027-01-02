@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <emmintrin.h>
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -162,7 +163,6 @@ public:
     NiAVObject** m_ppkData;
     unsigned short m_usMaxSize, m_usSize;
 };
-struct NiPoint2 { float x, y; };
 struct hknpBSMaterialProperties;
 class CellHfCollision {
 public:
@@ -343,12 +343,6 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
 
 // @f4 0x1403a6f20
 namespace f4m_1403a6f20 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    void Unitize();
-};
-
 struct NormalTriplet {
     int8_t x, y, z;
 };

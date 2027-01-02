@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "PROCESS_TYPE.h"
@@ -302,13 +303,6 @@ namespace TESHavokUtilities
 {
     bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D);
 }
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char cPad08[0x18 - 0x08];
-};
 
 enum WEAPON_STATE
 {

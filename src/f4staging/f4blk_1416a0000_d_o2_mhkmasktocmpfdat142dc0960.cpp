@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F DAT_142dc0960
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
@@ -17,12 +18,6 @@ namespace f4m_1416adec0 {
 #define g_vectorfConstants DAT_143828450
 #undef g_vectorfConstants
 
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct NiQuaternion {
     float w;

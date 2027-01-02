@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define GAMESCRIPT_REFRORINVENTORYOBJ_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "GameScript_RefrOrInventoryObj.h"
 
@@ -10,10 +11,6 @@
 namespace f4m_1413cb100 {
 // src: PC_PDB_2019 0x1413cb100
 
-
-struct BSIntrusiveRefCounted {
-    volatile long uiRefCount;
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

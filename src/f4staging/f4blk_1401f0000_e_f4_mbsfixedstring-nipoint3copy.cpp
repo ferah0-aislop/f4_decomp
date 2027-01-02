@@ -86,13 +86,6 @@ public:
     float m_fScale;
 };
 
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 
 

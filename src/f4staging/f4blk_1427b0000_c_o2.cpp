@@ -2,10 +2,11 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSResource_ErrorCode.h"
@@ -562,11 +563,6 @@ class NiObjectNET : public NiObject {
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pExtraData;
 };
-
-struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 rows[3]; };
-struct NiTransform { NiMatrix3 rotation; NiPoint3 translation; float scale; };
-struct NiBound { NiPoint3 center; float radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

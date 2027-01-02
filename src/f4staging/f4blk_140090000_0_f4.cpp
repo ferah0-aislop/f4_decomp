@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -13,7 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "EXTRA_DATA_TYPE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1400900d0
 namespace f4m_1400900d0 {
@@ -85,12 +86,6 @@ public:
     BSPointerHandle<TESObjectREFR> hParentSpace;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    uint32_t refCount;
-};
-
-
 
 // src: PC_PDB_2019 (40 bytes)
 class ExtraDataList : public BSIntrusiveRefCounted {
@@ -155,7 +150,6 @@ public:
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
-
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -569,8 +563,6 @@ private:
     uint32_t uiPrevious;
 };
 
-
-
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)
 
 
@@ -830,7 +822,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-
 
 
 // Intrusive reference-counted pointer.  src: PC_PDB_2019 (class name)

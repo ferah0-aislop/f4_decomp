@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <cstdint>
 #include "BSSpinLock.h"
 #include <new>
@@ -269,11 +270,6 @@ protected:
 namespace InterfaceStrings {
 const BSFixedString& QPromptMenu();
 }
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 class IPromptMenuRequest {
 public:

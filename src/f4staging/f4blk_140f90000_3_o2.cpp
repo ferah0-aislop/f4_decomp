@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f90000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -21,12 +22,6 @@ namespace f4m_140f93170 {
 #define hkSse_floatHalf DAT_142db9eb0
 
 extern "C" const __m128 DAT_142c49380;  // Mask for the three translation components.
-
-class NiMatrix3
-{
-public:
-    float entry[3][4];
-};
 
 class NiTransform
 {

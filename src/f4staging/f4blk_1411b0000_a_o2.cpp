@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -326,14 +327,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 // src: reasoned name (the zero point)
 extern const NiPoint3 DAT_145c08da0;
 
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
-
 // src: PC_PDB_2019 (AITimeStamp; 4 bytes)
 class AITimeStamp
 {
@@ -449,12 +442,6 @@ namespace f4m_1411bab60 {
 struct CombatCoverLocation;            // src: PDB 1.10.155
 struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
 
-
-struct AITimer  // src: PDB 1.10.155
-{
-  float fStartTime;
-  float fTargetTime;
-};
 
 struct AITimeStamp  // src: PDB 1.10.155
 {

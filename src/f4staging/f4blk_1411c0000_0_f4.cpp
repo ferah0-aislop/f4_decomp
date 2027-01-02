@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411c0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -258,15 +259,6 @@ inline MemoryManager& GetMemoryManager()
 }
 
 extern float DAT_145ac7a08;
-
-class AITimer
-{
-public:
-	bool IsExpired() const { return DAT_145ac7a08 - fStart >= fEnd; }
-
-	float fStart;
-	float fEnd;
-};
 
 class CombatObject : public RefCounted
 {

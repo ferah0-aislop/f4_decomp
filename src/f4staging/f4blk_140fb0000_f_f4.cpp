@@ -4,6 +4,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -485,7 +486,6 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
 // @f4 0x140fbf8f0
 namespace f4m_140fbf8f0 {
 enum STAGGER_MAGNITUDE { kNone, kSmall };
-class ActorValueOwner;
 class TESForm {
 public:
   char formData[0x2a0];
@@ -516,10 +516,6 @@ public:
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 public:
   BGSObjectInstanceT() : BGSObjectInstance(0, 0) {}
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class ActorBase {
 public:

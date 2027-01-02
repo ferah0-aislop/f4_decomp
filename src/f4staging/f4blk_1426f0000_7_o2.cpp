@@ -1,13 +1,13 @@
 // src/f4staging/f4blk_1426f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 
 // @f4 0x1426f78d0
 namespace f4m_1426f78d0 {
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 template<class T> class BSTSmartPointer {public:T* pObject;T* get()const{return pObject;}};
 template<class T> class BSTArray:public BSTArrayHeapAllocator,public BSTArrayBase {};
 namespace BSScript {

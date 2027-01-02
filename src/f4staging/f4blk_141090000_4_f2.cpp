@@ -145,11 +145,6 @@ public:
   bool operator==(const BSPointerHandle &rhs) const { return value == rhs.value; }
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const float DAT_145ad85c4, DAT_1437c99c8, DAT_142c49dd8;
 class CombatTargetLocationAngle {
 public:

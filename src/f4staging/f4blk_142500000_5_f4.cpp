@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -9,7 +10,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "MovementAgent.h"
 #include "BSContainer_ForEachResult.h"
 #include "BSAutoWriteLock.h"
@@ -286,9 +286,6 @@ struct BSTSmartPointerIntrusiveRefCount
 {
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-
-
 // src: PDB 1.10.155 (the read-lock policy, its two static members)
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -531,7 +528,6 @@ bool MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(NiPoint3& arRetG
 
 // @f4 0x142505e40
 namespace f4m_142505e40 {
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -712,7 +708,6 @@ void FUN_141b10bf0(void*);
 void FUN_14249e9d0(const void*, float, float, float&, void*);
 bool FUN_14249e0b0(const void*, float, void*);
 }
-
 
 
 struct SpeedProvider {

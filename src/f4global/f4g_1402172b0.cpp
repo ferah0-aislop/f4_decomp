@@ -182,12 +182,6 @@ public:
     unsigned char cNotifying;                                           // 0x50
 };
 
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount; // 0x00
-};
-
 
 class Actor;
 

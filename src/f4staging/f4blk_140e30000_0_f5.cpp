@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -137,15 +138,6 @@ public:
     float fLastUpdate3DTime;        // 24
     float fLastUpdateTime;          // 28
     uint32_t uiFlags;               // 2c
-};
-
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-// src: reasoned name (the members: the time the timer was started and the time it runs out)
-class AITimer
-{
-public:
-    float fStartTime;               // 00
-    float fTargetTime;              // 04
 };
 
 class AIProcess;

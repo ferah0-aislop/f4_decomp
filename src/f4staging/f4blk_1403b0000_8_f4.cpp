@@ -3,6 +3,8 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -14,7 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1403b8330
 namespace f4m_1403b8330 {
@@ -339,7 +340,6 @@ public:
 };
 
 
-
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -431,11 +431,6 @@ void TESObjectCELL::UnregisterAllWaterRefs()
 
 // @f4 0x1403b8680
 namespace f4m_1403b8680 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESForm : public BaseFormComponent {
 public:
     virtual ~TESForm();

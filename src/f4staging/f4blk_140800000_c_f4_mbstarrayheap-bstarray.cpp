@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -30,11 +31,6 @@ class BSTEventSink
 {
 public:
     virtual ~BSTEventSink() {}
-};
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 class BSTAlignedHeapArrayAllocatorBase

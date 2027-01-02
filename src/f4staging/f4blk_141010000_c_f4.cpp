@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141010000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
@@ -203,10 +204,6 @@ class __declspec(novtable) CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
     unsigned refCount;
-};
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;

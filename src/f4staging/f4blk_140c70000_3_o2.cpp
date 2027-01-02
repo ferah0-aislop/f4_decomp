@@ -1166,7 +1166,6 @@ extern "C" void* FUN_140c73c50(void* self)
 
 // @f4 0x140c73c90
 namespace f4m_140c73c90 {
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class EffectItem;
 extern "C" void FUN_141b10fd0(BSTArrayHeapAllocator*);
 extern "C" void FUN_141b10d00(BSTArrayBase*);

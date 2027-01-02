@@ -23,10 +23,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorStack.h"
+#include "AITimer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
-
 
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
@@ -767,14 +767,6 @@ template <class TAction>
 class CombatBehaviorTrackedFlightAction
     : public CombatBehaviorContextAction<CombatBehaviorContextFlight>
 {
-};
-
-// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: PC_PDB_2019 CombatBehaviorGroundAttack  (game/ai/combat/combatbehaviorflight.h)

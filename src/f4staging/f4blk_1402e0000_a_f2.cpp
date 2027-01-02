@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402e0000_a_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSSimpleList.h"
 #include <xmmintrin.h>
 #include <math.h>
@@ -27,10 +28,6 @@ public:
             x = 0; y = 0; z = 0;
         }
     }
-};
-class NiMatrix3 {
-public:
-    __m128 rows[3];
 };
 struct BGSDebrisData {
     char modelData[72];

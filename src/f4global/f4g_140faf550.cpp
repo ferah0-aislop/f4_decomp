@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -20,7 +21,6 @@ struct hknpRayCastQueryResult;
 // The world bound of a 3D object: its centre and radius.
 class NiNode;
 
-struct NiMatrix3 { float m_entry[3][4]; };   // three rows of four floats
 struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 struct NiBound { NiPoint3 m_kCenter; int m_iRadiusAsInt; };
 

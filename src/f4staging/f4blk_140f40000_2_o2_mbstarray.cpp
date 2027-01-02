@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -45,9 +46,6 @@ extern PlayerControls *DAT_1459da218;
 template <class T> struct BSTSingletonSDM {
   char cPadding;
   BSTSingletonSDM() { DAT_1459da218 = static_cast<T *>(this); }
-};
-struct NiPoint2 {
-  float x, y;
 };
 namespace BSSpring {
 template <class T> struct SpringState {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <new>
 #include "BSFixedString.h"
 #include "NiObject.h"
@@ -122,23 +123,6 @@ class NiNode;
 class NiCloningProcess;
 
 
-
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
-
-struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 entry[3]; };
-struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
-struct NiBound { NiPoint3 center; float radius; };
 
 
 class __declspec(align(16)) NiPoint3A { float x, y, z; };

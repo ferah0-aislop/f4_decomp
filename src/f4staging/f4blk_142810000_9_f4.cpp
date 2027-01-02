@@ -3,22 +3,16 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiColorA.h"
 
 // @f4 0x1428192e0
 namespace f4m_1428192e0 {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
-
-
 
 // src: RTTI (BSTriShape)
 class BSTriShape : public NiRefObject {

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
 
 
 // @f4 0x140bf78f0
@@ -122,12 +123,6 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint64_t uiRefCount;
 };
 
 class WorkshopMenuGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted

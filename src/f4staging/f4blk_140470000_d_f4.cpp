@@ -4,6 +4,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -22,9 +27,6 @@
 #include "BGSKeywordForm.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
-#include "BSReadWriteLock.h"
-#include "ActorValueOwner.h"
-#include "BSIntrusiveRefCounted.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -34,7 +36,6 @@
 
 // @f4 0x14047d030
 namespace f4m_14047d030 {
-
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
@@ -70,11 +71,6 @@ private:
 };
 
 extern "C" BSExtraData* FUN_1400436a0(ExtraDataList* list, unsigned char type);
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESFileArray;
 
@@ -202,9 +198,6 @@ public:
 
 
 
-
-
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -324,7 +317,6 @@ public:
 };
 
 
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -332,7 +324,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> ReadGuard;
-
 
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -385,7 +376,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
-
 
 template <class Policy>
 class BSAutoReadWriteLock

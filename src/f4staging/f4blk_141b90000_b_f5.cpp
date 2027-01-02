@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -101,12 +102,6 @@ inline void NiStreamSaveBinary(NiStream& kStream, T& value)
 
 const char* BSstristr(const char* pString, const char* pSubString);
 int BSsprintf(char* pBuffer, unsigned __int64 uiBufferSize, const char* pFormat, ...);
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
-};
 
 class BSGeometrySegmentFlagData
 {

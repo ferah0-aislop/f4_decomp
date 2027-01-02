@@ -4,6 +4,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -15,7 +17,6 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db1a00
@@ -43,12 +44,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long uiRefCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -687,12 +682,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
@@ -705,7 +694,6 @@ public:
     // SetGraphVariable, int value form (not bound in the symbol map)
     bool FUN_14081d3f0(const BSFixedString& arName, int aiValue);
 };
-
 
 class ActorValueOwner
 {
@@ -741,15 +729,6 @@ public:
     uint64_t uiUnknownF8;    // meaning unknown
     uint64_t uiUnknown100;   // meaning unknown
     uint64_t uiUnknown108;   // meaning unknown
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
 };
 
 class ActorState

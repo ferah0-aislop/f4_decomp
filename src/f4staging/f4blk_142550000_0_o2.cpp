@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142550000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "MovementAgent.h"
@@ -1001,12 +1002,6 @@ struct IMovementState
     virtual void DoGetPathingLocation(BSPathingLocation&) const = 0;
     virtual void DoGetLocation(NiPoint3&) const = 0;
     virtual void DoGetEulerAngles(NiPoint3&) const = 0;
-};
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (base, member, destructor)

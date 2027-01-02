@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1401a0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -84,7 +86,6 @@ bool FUN_1401a5410()
 
 // @f4 0x1401a5420
 namespace f4m_1401a5420 {
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -719,10 +720,6 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 class BGSInventoryItem {

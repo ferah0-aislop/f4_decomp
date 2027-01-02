@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
@@ -35,7 +36,6 @@ struct BSAnimationGraphEvent
 };
 
 
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; }; // member name inferred
 
@@ -110,7 +110,6 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T&, BSTEventSource<T>*) = 0;
 };
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSAnimationGraphManager;
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>

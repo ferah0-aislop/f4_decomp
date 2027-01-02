@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "NiPointer.h"
@@ -549,12 +550,6 @@ class IKeywordFormBase {
 public:
     virtual void Unk00();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData);
-};
-
-// The base form component.  src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 // The keywords of a form.  src: PC_PDB_2019 (BGSKeywordForm)

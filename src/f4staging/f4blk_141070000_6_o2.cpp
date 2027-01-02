@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -436,12 +437,6 @@ struct CombatController // src: PDB 1.10.155
 {
     unsigned char pad00[0x58];
     CombatBlackboard* pCombatBlackboard; // src: PDB 1.10.155
-};
-
-struct AITimer // src: PDB 1.10.155
-{
-    float fStartTime;  // src: PDB 1.10.155
-    float fTargetTime; // src: PDB 1.10.155
 };
 
 extern unsigned char DAT_145ad7b10[]; // MagicStaggerRestrictionTimerKey  // src: PDB 1.10.155

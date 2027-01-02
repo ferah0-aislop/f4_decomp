@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -296,13 +297,6 @@ public:
         const unsigned stateOffset = GetGunState() - GUN_STATE_SIGHTED;
         return (stateOffset & ~firingOffset) == 0;
     }
-};
-
-struct MagicTarget
-{
-    virtual ~MagicTarget();
-    void* postUpdateDispelList;
-    unsigned char ucFlags;
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState

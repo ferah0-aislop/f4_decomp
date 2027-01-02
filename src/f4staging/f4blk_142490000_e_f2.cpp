@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142490000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -42,11 +43,6 @@ template <class T, uint32_t N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase {
 };
 
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
 
 extern const float DAT_142c48d60;   // 1.0f
 

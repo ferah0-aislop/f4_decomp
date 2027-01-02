@@ -3,6 +3,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -138,19 +140,6 @@ public:
     NiPointer<EquippedItemData> spData;
 };
 
-// Placeholder slots 0x00-0x28 only put the named virtuals at their real offsets.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void CopyComponent(BaseFormComponent* apComponent);
-};
-
 class BGSEquipType : public BaseFormComponent
 {
 public:
@@ -168,12 +157,6 @@ class AIProcess
 {
 public:
     void ClearEquippedItem(Actor* apActor, TESForm* apItem, const BGSEquipSlot* apSlot);
-};
-
-class NiPoint3
-{
-public:
-    float x, y, z;
 };
 
 class TESObjectREFR : public TESForm

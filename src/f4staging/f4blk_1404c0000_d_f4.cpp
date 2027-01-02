@@ -38,14 +38,6 @@ public:
     uint8_t formType;           // 1a
 };
 
-// src: PC_PDB_2019 (NiBound: a centre and a radius)
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;         // 00
-    float m_fRadius;            // 0c
-};
-
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (slots 01 to 112 of the primary virtual table other than Get3D are not used here;

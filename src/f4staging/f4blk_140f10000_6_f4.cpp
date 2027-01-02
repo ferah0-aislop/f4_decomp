@@ -26,12 +26,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class HandleManager;

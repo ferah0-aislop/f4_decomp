@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -80,12 +81,6 @@ class __declspec(novtable) TESFullName : public BaseFormComponent
 public:
     virtual ~TESFullName() {}
     BSFixedStringCS sFullName;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase() {}
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

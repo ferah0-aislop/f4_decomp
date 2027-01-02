@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -9,7 +11,6 @@
 #include "NiPointer.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1411d87b0
 namespace f4m_1411d87b0 {
@@ -318,7 +319,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 }
 
-
 template <class T>
 struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -335,11 +335,6 @@ class CombatObject : public CombatObjectBase {
 };
 
 class CombatPathController : public CombatObject {
-};
-
-struct AITimer {
-    float fStartTime;
-    float fTargetTime;
 };
 
 class CombatPath;

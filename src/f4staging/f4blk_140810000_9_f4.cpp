@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "NiTransform.h"
 
 
 // @f4 0x140819430
@@ -25,11 +26,6 @@ template <class T1, class T2>
 struct BSTTuple {
     T1 first;
     T2 second;
-};
-
-// A transform: rotation, translation and scale (64 bytes, 16-byte aligned).  src: reasoned
-struct __declspec(align(16)) NiTransform {
-    float data[16];
 };
 
 namespace BGSSynchronizedAnimationManager {

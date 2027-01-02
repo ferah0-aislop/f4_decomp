@@ -3,6 +3,9 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -16,7 +19,6 @@
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
 #include "BSUntypedPointerHandle_21_5.h"
-#include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
 #include "BSContainer_ForEachResult.h"
@@ -48,11 +50,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-struct NiMatrix3
-{
-    NiPoint3A entry[3];  // Three rows of the rotation matrix.
-};
-
 struct NiTransform
 {
     NiMatrix3 rotate;     // +00
@@ -81,12 +78,6 @@ template <class Interface> class BSPointerHandleSmartPointer;
 class TESFile;
 struct TESFileContainer { TESFile** files; };  // field name is a guess
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 template <class Event>
 class BSTEventSink
@@ -111,13 +102,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -506,14 +490,6 @@ class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
 };
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-};
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -649,14 +625,6 @@ struct Event;
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
-};
-class IKeywordFormBase {
-public:
-  virtual ~IKeywordFormBase();
-};
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
 };
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,

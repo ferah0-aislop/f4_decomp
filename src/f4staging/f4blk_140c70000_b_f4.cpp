@@ -3,6 +3,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,9 +21,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "MagicSystem_CastingSource.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140c7b5e0
 namespace f4m_140c7b5e0 {
@@ -171,13 +174,6 @@ public:
     char cNotifying;                                       // +50
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
@@ -239,15 +235,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
-
 class ActorState
 {
 public:
@@ -293,16 +280,10 @@ public:
     uint64_t uiUnknown30;   // meaning unknown
 };
 
-struct AITimeStamp
-{
-    float fTime;   // name is a guess
-};
-
 struct BSNonReentrantSpinLock
 {
     uint32_t uiLock;   // name is a guess
 };
-
 
 enum ACTOR_CRITICAL_STAGE
 {
@@ -710,13 +691,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
@@ -736,17 +710,6 @@ public:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
-};
-
-// src: PC_PDB_2019 MagicTarget
-class MagicTarget {
-public:
-    struct SpellDispelData;
-
-    virtual ~MagicTarget();
-
-    MagicTarget::SpellDispelData* pPostUpdateDispelList;
-    unsigned char ucFlags;
 };
 
 // src: PC_PDB_2019 IMovementState

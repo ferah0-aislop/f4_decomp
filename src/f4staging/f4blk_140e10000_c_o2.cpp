@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e10000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TBO_InstanceData.h"
@@ -601,17 +602,6 @@ public:
     virtual MagicSystem::SpellType GetSpellType() const throw();
 };
 class SpellItem : public MagicItem {};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() throw();
-    virtual void Unk01() throw();
-    virtual void Unk02() throw();
-    virtual void Unk03() throw();
-    virtual void Unk04() throw();
-    virtual void Unk05() throw();
-    virtual void Unk06() throw();
-};
 
 class BGSEquipSlot : public TESForm {
 public:

@@ -5,6 +5,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -113,15 +114,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-// src: PDB 1.10.155 (class, the second base; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (class, the first base; the size, 0x110)

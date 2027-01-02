@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "TESObjectREFR.h"
@@ -673,13 +674,6 @@ namespace f4m_140e62960 {
 class Actor;
 class BSFixedString;
 class NiNode;
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 
 

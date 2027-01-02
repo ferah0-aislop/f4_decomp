@@ -1,14 +1,9 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BGSAnimationSubGraphDataSingleton.h"
 
 enum ENUM_FORM_ID : int;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {

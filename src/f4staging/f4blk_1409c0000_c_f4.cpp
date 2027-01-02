@@ -5,6 +5,10 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -17,7 +21,6 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "BGSBipedObjectForm.h"
@@ -631,7 +634,6 @@ public:
 };
 
 
-
 // Extra data type ids, passed as a byte.
 const unsigned char EXTRA_DATA_CD = 0xCD;
 const unsigned char EXTRA_DATA_CE = 0xCE;
@@ -1145,14 +1147,6 @@ class BSPointerHandle : public Handle {};
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
@@ -1182,12 +1176,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
@@ -1257,15 +1245,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
     return spref;
 }
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {

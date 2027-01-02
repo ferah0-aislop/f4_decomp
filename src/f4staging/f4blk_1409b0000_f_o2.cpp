@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "Setting.h"
 #include <string.h>
@@ -71,12 +72,6 @@ class NiAVObject : public NiRefObject {};
 class NiNode : public NiAVObject {};
 class BSGeometry : public NiAVObject {};
 class BSFaceGenAnimationData : public NiRefObject {};
-
-class NiPoint2
-{
-public:
-    float x, y;
-};
 
 class NiPoint3
 {

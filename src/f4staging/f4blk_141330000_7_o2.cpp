@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -455,10 +456,6 @@ class IVirtualMachine;
 class Object;
 }
 
-class BSIntrusiveRefCounted {
-    uint32_t refCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 struct BSTScatterTableDefaultHashPolicy;
 
@@ -733,11 +730,6 @@ class BSTSmartPointer
 {
 public:
     T* pObject;
-};
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 

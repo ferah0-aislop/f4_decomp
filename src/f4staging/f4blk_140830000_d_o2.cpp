@@ -3,12 +3,12 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiNode.h"
 
 // @f4 0x14083d060
@@ -475,7 +475,6 @@ void* FUN_14083d780()
 
 // @f4 0x14083dc80
 namespace f4m_14083dc80 {
-
 template <class T>
 class NiPointer
 {
@@ -530,14 +529,6 @@ class NiMatrix3
 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 

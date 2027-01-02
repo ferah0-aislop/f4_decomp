@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bd0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
@@ -49,8 +50,6 @@ struct TexCoordSet
     float u, v, w;
     static void* operator new[](size_t size) { return HeapAlloc(size); }
 };
-
-struct NiBound { float x, y, z, radius; };
 
 struct NiGeometryData
 {

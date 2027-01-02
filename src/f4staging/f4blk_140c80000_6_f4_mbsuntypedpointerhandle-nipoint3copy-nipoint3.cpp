@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiObject.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -218,12 +219,6 @@ public:
 
     BGSSaveLoadFormHeader Header;
     TESForm* pForm;
-};
-
-// src: PDB 1.10.155 (member at its offset, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 class MagicTarget;

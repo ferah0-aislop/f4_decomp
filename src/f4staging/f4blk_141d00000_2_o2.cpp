@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -64,9 +65,6 @@ public:
 };
 extern const NiPoint3 DAT_145c08da0;
 
-struct __declspec(align(16)) NiMatrix3 {
-    float rows[3][4];
-};
 struct NiTransform {
     NiMatrix3 rotate;
     NiPoint3 translate;

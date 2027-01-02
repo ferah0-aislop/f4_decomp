@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
@@ -71,15 +72,6 @@ inline RefPointer LookupRef(const ObjectRefHandle& h)
     FUN_14000ab60(handle, ref.m_pointer);
     return ref;
 }
-
-// src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
@@ -305,22 +297,6 @@ void CombatSharedPathT<CombatPath>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
 // @f4 0x14087c9b0
 namespace f4m_14087c9b0 {
 extern uint8_t DAT_145a5cfb4;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;
@@ -604,22 +580,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
 // @f4 0x14087cb20
 namespace f4m_14087cb20 {
 extern uint8_t DAT_145a5cfb4;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;

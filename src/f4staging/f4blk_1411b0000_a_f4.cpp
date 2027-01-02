@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -858,11 +859,6 @@ class AITimer {
 public:
     float fStartTime;
     float fDuration;
-};
-
-class AITimeStamp {
-public:
-    float fTime;
 };
 
 class CombatAIFormulas {

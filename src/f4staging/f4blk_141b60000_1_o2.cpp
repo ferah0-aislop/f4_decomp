@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
@@ -574,10 +575,6 @@ namespace BSStorageDefs {
         unsigned char* pHead;
     };
 }
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:

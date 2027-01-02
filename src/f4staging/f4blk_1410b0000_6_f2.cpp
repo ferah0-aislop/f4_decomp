@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1410b0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <math.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -10,7 +12,6 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1410b67d0
 namespace f4m_1410b67d0 {
@@ -32,12 +33,6 @@ namespace f4m_1410b67f0 {
 
 class TESFileArray;
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 
 enum
@@ -72,13 +67,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

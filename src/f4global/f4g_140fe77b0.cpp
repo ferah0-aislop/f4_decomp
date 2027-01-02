@@ -1,9 +1,10 @@
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
-#include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 
 
@@ -45,13 +46,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

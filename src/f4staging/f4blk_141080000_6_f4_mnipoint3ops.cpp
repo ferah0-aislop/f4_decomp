@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -12,8 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141086030
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -43,7 +45,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class TESBoundObject;
 class ExtraDataList;
@@ -81,13 +82,6 @@ public:
     bool bPredestroyed;
 };
 class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    void* pUnknown08; 
-    unsigned char ucUnknown10; 
-};
 class ActorState
 {
 public:
@@ -416,7 +410,6 @@ public:
     uint64_t uiAllocator;      
     Entry* pTable;
 };
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

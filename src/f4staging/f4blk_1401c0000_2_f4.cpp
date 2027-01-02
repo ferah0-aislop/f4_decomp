@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401c0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiExtraData.h"
@@ -31,12 +32,6 @@ inline void operator delete(void* apPtr)
 
 class TESObjectREFR;
 class HandleManager;
-
-// src: PDB 1.10.155 (member)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (struct template, the reference-count policy)
 template <class T>

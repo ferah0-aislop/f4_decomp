@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140740000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BGSLocalizedString.h"
@@ -91,11 +92,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// The base of the forms' parts.  src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {

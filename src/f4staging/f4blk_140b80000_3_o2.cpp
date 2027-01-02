@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
@@ -705,11 +707,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetOriginalReference() const;
 };
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
@@ -821,11 +818,6 @@ public:
 };
 static_assert(offsetof(PlayerCharacter, pCurrentHolotape) == 0xA40, "current holotape offset");
 extern PlayerCharacter* DAT_145aa4388;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 class ContainerObject {
 public:

@@ -4,6 +4,8 @@
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "AITimeStamp.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
@@ -512,13 +514,6 @@ public:
     float fTargetTime;
 };
 
-// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
-
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -551,15 +546,6 @@ public:
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
 };
 
 class IMovementState

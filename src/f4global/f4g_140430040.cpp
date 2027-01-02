@@ -1,15 +1,16 @@
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <string.h>
 #include <float.h>
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
-#include "BSReadWriteLock.h"
 #include "ExtraDataList.h"
 #include "NiUpdateData.h"
 #include "BSAutoReadLock.h"
-#include "IKeywordFormBase.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "BGSLoadGameBuffer.h"
@@ -372,12 +373,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 
     bool LoadAnimationGraphManager(IAnimationStreamRead& arStream);
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct ActorValueEventSource {

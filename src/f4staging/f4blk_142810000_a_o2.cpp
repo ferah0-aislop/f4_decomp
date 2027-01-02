@@ -3,6 +3,9 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -808,30 +811,10 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-class NiPoint2
-{
-public:
-    float x, y;
-};
-
 class __declspec(align(16)) NiPoint4
 {
 public:
     float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 class NiPlane
@@ -852,14 +835,6 @@ public:
     unsigned int uiUnknown6C; // meaning unknown
 };
 
-
-
-class NiBound
-{
-public:
-    NiPoint3 kCenter;
-    float fRadius;
-};
 
 
 

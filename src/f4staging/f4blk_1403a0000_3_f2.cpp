@@ -2,18 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESWorldSpace.h"
+#include "NiPoint2.h"
 
 
 // @f4 0x1403a3ab0
 namespace f4m_1403a3ab0 {
-class NiPoint2
-{
-public:
-    NiPoint2() throw() {}
-    float x;
-    float y;
-};
-
 
 class TESObjectCELL
 {

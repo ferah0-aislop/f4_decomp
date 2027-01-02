@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -19,10 +20,6 @@ namespace f4m_1407d1710 {
 #define NIPOINT3_SPECIAL_MEMBERS
 extern const float DAT_142c4b1f4;
 
-class NiPoint2 {
-public:
-    float x, y;
-};
 class TESObjectCELL;
 class TESObjectLAND : public TESForm {
 public:

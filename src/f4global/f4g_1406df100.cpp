@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -376,16 +377,6 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
-};
-
-// src: PDB 1.10.155 (the virtual destructor, the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x30)

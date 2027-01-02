@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -13,7 +16,6 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "CombatEventSource.h"
 
 // @f4 0x1408a0170
@@ -185,13 +187,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 // src: RTTI (base types) and reasoned name (target position)
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -312,12 +307,6 @@ class BSTSmallArray;
 
 
 enum COMBAT_STANCE : int;
-
-class AITimer
-{
-    float startTime;
-    float duration;
-};
 
 // src: PC_PDB_2019 0x1408a04e0
 class CombatController : public CombatEventSource

@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -441,16 +442,6 @@ public:
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
     void* spExtraList;                      // 100
     uint64_t unk108;                        // 108
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 // src: RTTI (ActorState: Actor base sub-object at 128, 0x10 bytes)

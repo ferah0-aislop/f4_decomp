@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140df0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
@@ -113,14 +114,6 @@ public:
     void* pWorldSpace;
     void* nodeName_a;
     void* nodeName_b;
-};
-
-// MagicTarget: the caster-facing half of an actor's magic.
-class MagicTarget {
-public:
-    void* vtbl;
-    void* unk08;
-    void* unk10;
 };
 
 // ActorState: the shared state an actor and its reference share.

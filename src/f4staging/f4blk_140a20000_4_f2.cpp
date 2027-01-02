@@ -126,13 +126,6 @@ void HUDCrosshair::UpdateSpreadReticleRadius()
 
 // @f4 0x140a24200
 namespace f4m_140a24200 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class HUDCrosshair
 {
 public:

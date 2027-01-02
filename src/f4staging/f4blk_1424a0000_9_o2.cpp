@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
@@ -9,7 +11,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 
 // @f4 0x1424a90a0
 namespace f4m_1424a90a0 {
@@ -684,12 +685,6 @@ extern "C" void FUN_1424a9e40(PathManagerServer_1424a9e40* self)
 
 // @f4 0x1424a9e80
 namespace f4m_1424a9e80 {
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
-
 // src: PDB 1.10.155
 struct PathingTaskData : BSIntrusiveRefCounted
 {

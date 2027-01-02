@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <float.h>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -137,11 +138,6 @@ class TESObjectREFR {
 public:
   virtual ~TESObjectREFR();
   char refData[0x110 - 8];
-};
-class MagicTarget {
-public:
-  virtual ~MagicTarget();
-  char data[0x10];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {

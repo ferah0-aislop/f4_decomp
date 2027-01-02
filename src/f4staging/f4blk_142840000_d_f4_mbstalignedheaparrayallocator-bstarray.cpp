@@ -3,10 +3,10 @@
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
@@ -36,12 +36,6 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : previous(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
     unsigned previous;
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 // Overloaded virtuals appear in reverse order here. The non-const IsNode is slot 4 (+0x20).

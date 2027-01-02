@@ -27,28 +27,12 @@ template <class T, class H> class BSPointerHandle : public H {
     BSPointerHandle() {}
     BSPointerHandle(const H &other) : H(other) {}
 };
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3 &operator=(const NiPoint3 &other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3A Angle;
     NiPoint3A Location;
     TESBoundObject *pObjectReference;
-};
-class BaseFormComponent {
-  public:
-    virtual ~BaseFormComponent();
 };
 class TESObjectCELL;
 class AIProcess;

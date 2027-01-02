@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include <atomic>
 #include <type_traits>
@@ -96,13 +97,6 @@ public:
 };
 
 
-
-// src: PC_PDB_2019 (BaseFormComponent)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (IKeywordFormBase)
 class IKeywordFormBase

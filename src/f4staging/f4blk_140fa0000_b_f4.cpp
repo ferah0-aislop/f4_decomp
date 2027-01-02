@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140fa0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <new>
 #include "Actor.h"
 #include "BSPointerHandle.h"
@@ -25,10 +26,6 @@ class TESObjectCELL;
 class TESObjectWEAP;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-struct NiMatrix3 {
-    __declspec(align(16)) float entry[3][4];
-};
 
 class BGSExplosion : public TESForm {
 public:

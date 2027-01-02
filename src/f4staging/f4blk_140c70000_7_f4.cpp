@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define TESFORM_HELPERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -15,10 +19,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BaseExtraList.h"
-#include "BSIntrusiveRefCounted.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
@@ -392,13 +393,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 // src: PC_PDB_2019 ActorValueEvents
 namespace ActorValueEvents {
 struct ActorValueChangedEvent;
@@ -533,7 +527,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -600,11 +593,6 @@ void FUN_140c77b50(void* apData)
 namespace f4m_140c77c70 {
 class HandleManager;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};

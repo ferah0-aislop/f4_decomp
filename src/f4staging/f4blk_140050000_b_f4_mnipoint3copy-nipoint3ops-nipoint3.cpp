@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTArray.h"
@@ -377,10 +378,6 @@ struct __declspec(align(16)) PhysicsPoint {
         return result;
     }
     float x, y, z;
-};
-
-struct NiPoint2 {
-    float x, y;
 };
 
 

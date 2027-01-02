@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -48,11 +49,6 @@ namespace BSStorageDefs
 
     class StreamBuffer;
 }
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 class BSStorage : public BSIntrusiveRefCounted
 {

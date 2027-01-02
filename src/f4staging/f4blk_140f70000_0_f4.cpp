@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -182,12 +184,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
 };
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -226,15 +222,6 @@ public:
     unsigned short usRefScale;                                                     // +108
     unsigned char eModelState;                                                     // +10A
     bool bPredestroyed;                                                            // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;          // +08 meaning unknown
-    unsigned char ucUnknown10;  // +10 meaning unknown
 };
 
 class ActorState
@@ -779,16 +766,6 @@ public:
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
     ExtraDataList* spExtraList;             // 100
     uint64_t unk108;                        // 108
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)

@@ -12,15 +12,16 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
-#include "BSIntrusiveRefCounted.h"
 #include "CombatRange.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
@@ -319,15 +320,6 @@ public:
     T iFlags;
 };
 
-
-// src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 
 class NiAVObject;

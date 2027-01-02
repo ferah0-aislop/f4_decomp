@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409b0000_e_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
@@ -193,17 +194,6 @@ public:
 
     float x;
     float y;
-};
-
-// src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
-    BSIntrusiveRefCounted();
-    ~BSIntrusiveRefCounted();
-    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
-
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 1 to 8 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x38)

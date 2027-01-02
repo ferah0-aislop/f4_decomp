@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f60000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -122,13 +123,6 @@ class AIProcess
 {
 public:
     void SetSitSleepState(Actor* apActor, SIT_SLEEP_STATE aeState);
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x18 - 0x08];
 };
 
 class ActorState

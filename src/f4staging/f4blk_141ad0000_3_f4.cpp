@@ -2,16 +2,14 @@
 // into their original files: standards Q8).
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141ad31a0
 namespace f4m_141ad31a0 {
-
-// src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }

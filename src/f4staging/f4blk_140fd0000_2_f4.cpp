@@ -744,16 +744,6 @@ void Projectile::Move(const NiPoint3& arFrom, const NiPoint3& arTo)
 
 // @f4 0x140fd2b20
 namespace f4m_140fd2b20 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &v) {
-    x = v.x;
-    y = v.y;
-    z = v.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
   void Set(float a, float b, float c, float d) {

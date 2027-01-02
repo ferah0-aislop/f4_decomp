@@ -176,12 +176,6 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
 class ActiveEffect;
 
 // src: PC_PDB_2019 ReferenceEffectController

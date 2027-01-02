@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
@@ -20,14 +21,6 @@ namespace f4m_1407c8090 {
 // BGSTerrainNode::GetRangeSq: squared 2D distance from the view position to the node's square footprint.
 
 class BGSTerrainManager;
-
-// src: PC_PDB_2019 (NiPoint2, 8 bytes)
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 // The world size of one cell (a runtime-initialised float in .data).
 extern float DAT_145a54574;

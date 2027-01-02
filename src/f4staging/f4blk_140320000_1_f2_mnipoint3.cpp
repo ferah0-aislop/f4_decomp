@@ -4,6 +4,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
 #include <stdint.h>
@@ -36,17 +37,6 @@ namespace BSRandom
     float Float(float aMin, float aMax);
 }
 
-
-class NiBound
-{
-public:
-    NiPoint3 m_kCenter;
-    union
-    {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 template <class T> class NiTFlags;
 

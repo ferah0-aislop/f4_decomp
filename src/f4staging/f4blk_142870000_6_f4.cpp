@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -9,13 +10,6 @@
 
 // @f4 0x1428761e0
 namespace f4m_1428761e0 {
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 
 class BSTriShape : public NiRefObject

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -92,12 +93,6 @@ struct NiTransform
     NiMatrix3 rotate;
     NiPoint3 translate;
     float scale;
-};
-
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
 };
 
 // src: reasoned from the scene update calls and their initialization

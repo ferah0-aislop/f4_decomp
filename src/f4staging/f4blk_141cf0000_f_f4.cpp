@@ -1,9 +1,10 @@
 // src/f4staging/f4blk_141cf0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -81,24 +82,6 @@ struct __declspec(align(16)) NiPoint4 {
     float y;
     float z;
     float w;
-};
-
-// src: PC_PDB_2019 NiMatrix3
-struct NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-};
-
-// src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-// src: PC_PDB_2019 NiBound
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 namespace DirectX {

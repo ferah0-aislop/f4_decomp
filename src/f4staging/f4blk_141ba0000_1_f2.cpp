@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <math.h>
@@ -10,15 +12,6 @@
 
 // @f4 0x141ba1910
 namespace f4m_141ba1910 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
-  }
-};
 struct __declspec(align(16)) NiRow {
   float x, y, z, w;
   void Set(float newX, float newY, float newZ, float newW) {
@@ -39,10 +32,6 @@ struct NiTransform {
   NiMatrix3 rotate;
   NiPoint3 translate;
   float scale;
-};
-struct NiBound {
-  NiPoint3 center;
-  float radius;
 };
 class NiNode;
 struct NiRefObject;

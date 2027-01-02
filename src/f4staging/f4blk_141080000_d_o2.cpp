@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -452,11 +453,6 @@ public:
 
 private:
     float time;
-};
-
-class AITimer {
-    AITimeStamp startTime;
-    float duration;
 };
 
 // src: PC_PDB_2019 0x14108d250

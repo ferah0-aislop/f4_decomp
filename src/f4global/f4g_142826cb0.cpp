@@ -1,12 +1,12 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "MemoryManager.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiColor.h"
 #include "NiColorA.h"
 #include "ScrapHeap.h"
 extern MemoryManager &FUN_1400048a0();
-struct NiPoint2 { float x, y; };
 class NiTexture;
 class BSTextureSet;
 

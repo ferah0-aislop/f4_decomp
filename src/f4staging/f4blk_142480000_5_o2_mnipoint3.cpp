@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 
 // @f4 0x142485850
@@ -11,13 +12,6 @@ namespace f4m_142485850 {
 
 class BSTriShape;
 class NiColorA;
-
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
 
 namespace BSGraphics
 {

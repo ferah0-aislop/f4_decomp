@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -60,11 +61,6 @@ public:
         int32_t iSubmitOrdinal;     // name guessed: the sort key
 
     };
-};
-
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
 };
 
 class BSXAudio2StreamEvent;

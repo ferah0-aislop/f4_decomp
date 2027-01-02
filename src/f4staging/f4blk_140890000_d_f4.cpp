@@ -35,12 +35,6 @@ class CombatTargetSelector;
 
 
 
-// src: RTTI (BaseFormComponent)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
 
 

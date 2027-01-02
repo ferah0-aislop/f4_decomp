@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141190000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -295,28 +297,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 extern float DAT_145ac7a08;
 extern float DAT_143723b58;
 extern float DAT_143723b40;
-
-// src: PC_PDB_2019 (AITimer)
-class AITimer
-{
-public:
-    // src: reasoned name (starts the timer now for the given time)
-    void Start(float afTime)
-    {
-        fStartTime = DAT_145ac7a08;
-        fTargetTime = afTime;
-    }
-
-    float fStartTime;                   // 00
-    float fTargetTime;                  // 04
-};
-
-// src: PC_PDB_2019 (AITimeStamp)
-class AITimeStamp
-{
-public:
-    float fTimeStamp;                   // 00
-};
 
 // src: PC_PDB_2019 (CombatBehaviorContextSearch; 0x30 bytes)
 class CombatBehaviorContextSearch

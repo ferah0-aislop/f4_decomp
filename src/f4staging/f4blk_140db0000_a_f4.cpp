@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
@@ -307,16 +308,6 @@ public:
     char cRefLocation[0x100 - 0xe8];
     BSTSmartPointer<ExtraDataList> spExtraList;
     char cRefTail[0x110 - 0x108];
-};
-
-// src: PC_PDB_2019 (MagicTarget, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    unsigned char ucFlags;
 };
 
 // src: PC_PDB_2019 (AIProcess: its process level at 0xdf)

@@ -1,12 +1,13 @@
 // src/f4staging/f4blk_140660000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSObjectInstance.h"
-#include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 
 // @f4 0x140661300
@@ -185,7 +186,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
@@ -223,14 +223,6 @@ public:
     void* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
 };
 
 class IMovementState {

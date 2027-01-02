@@ -3,6 +3,9 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -634,7 +637,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
 // src: PC_PDB_2019 ActorValueOwner
 class ActorValueOwner {
 public:
@@ -790,7 +792,6 @@ namespace BuildABot {
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QBuildRobot();
 }
 
-
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -800,12 +801,6 @@ struct BSAutoLockReadLockPolicy {
 
 // src: PC_PDB_2019 BGSObjectInstanceExtra
 class BGSObjectInstanceExtra : public BSExtraData {
-};
-
-// src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 // A list of extra data.  src: PC_PDB_2019 BaseExtraList

@@ -3,8 +3,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
-#include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -34,17 +34,6 @@ public:
 
 // src: PDB 1.10.155 (member, the constructor, the destructor)
 
-
-
-
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    uint8_t unknown000[0x30];
-    NiPoint3 m_Translate;  // 30
-    float m_fScale;        // 3C
-};
 
 class NiCamera;
 

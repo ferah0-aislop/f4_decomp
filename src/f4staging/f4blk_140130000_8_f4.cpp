@@ -3,6 +3,7 @@
 #define TESFORM_HELPERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -160,12 +161,6 @@ public:
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
-};
-
-class ActorValueOwner
-{
-public:
-    virtual void UnknownVirtual0();   // slots are not used here
 };
 
 

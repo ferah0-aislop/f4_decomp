@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "BSTArray.h"
@@ -156,12 +157,6 @@ extern TESWaterSystem* DAT_1458d0ab0;
 extern ImageSpaceManager* DAT_1467220e8;
 // The player.
 extern TESObjectREFR* DAT_145aa4388;
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 0x0
-};
 
 // Index of the first item the predicate accepts, from auiStart, or -1.
 template <class T, class F, class A, class K>

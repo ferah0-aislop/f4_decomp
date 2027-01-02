@@ -4,6 +4,9 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "BaseFormComponent.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -296,7 +299,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
 class ActorValueOwner
 {
 public:
@@ -339,15 +341,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 class ActorState
@@ -602,12 +595,6 @@ public:
     ActorValueInfo* pENDURANCE_CONDITION;       // +C8
     ActorValueInfo* pEXPERIENCE;                // +D0
     ActorValueInfo* pHEALTH;                    // +D8
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 

@@ -4,12 +4,14 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include <new>
 #include "NiExtraData.h"
 #include "Setting.h"
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiUpdateData.h"
@@ -645,24 +647,6 @@ private:
     int m_iValue;
 };
 
-class NiMatrix3
-{
-    __m128 m_pEntry[3];
-};
-
-class NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-class NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -720,12 +704,6 @@ public:
 
 private:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileArray;

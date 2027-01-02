@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -15,22 +16,6 @@
 namespace f4m_140fa5c00 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 (NiMatrix3; operator*(const NiPoint3&) has the kept copy 0x14000a490)
-class NiMatrix3
-{
-public:
-    NiPoint3 operator*(const NiPoint3& kPt) const
-    {
-        NiPoint3 kResult;
-        kResult.x = kPt.x * m_pEntry[0][0] + kPt.y * m_pEntry[1][0] + kPt.z * m_pEntry[2][0];
-        kResult.y = kPt.x * m_pEntry[0][1] + kPt.y * m_pEntry[1][1] + kPt.z * m_pEntry[2][1];
-        kResult.z = kPt.x * m_pEntry[0][2] + kPt.y * m_pEntry[1][2] + kPt.z * m_pEntry[2][2];
-        return kResult;
-    }
-
-    float m_pEntry[3][4];
-};
 
 // src: PC_PDB_2019 (NiTransform, 0x40 bytes)
 class NiTransform

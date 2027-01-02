@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -164,9 +165,6 @@ unsigned int FUN_1400b9160(const Record_1400b9160* record)
 namespace f4m_1400b9170 {
 // src: PC_PDB_2019 0x1400b9170
 class Actor;
-class AITimeStamp {
-    float fTimeStamp;
-};
 struct MarkerUsedData {
     BSPointerHandle<Actor> hActorinMarker;
     unsigned uiMarkerId;

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -13,7 +15,6 @@
 #include "TESFullName.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "PROCESS_TYPE.h"
 
 // @f4 0x140d8c020
@@ -261,7 +262,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 struct OBJ_REFR {
     NiPoint3A Angle, Location;

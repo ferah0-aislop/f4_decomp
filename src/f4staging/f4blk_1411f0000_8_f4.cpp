@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "OBJ_REFR.h"
@@ -354,13 +355,6 @@ namespace f4m_1411f8e20 {
 extern const char DAT_142d09110[]; // "CombatCoveredPath"
 extern unsigned int DAT_145a59524; // CombatCoveredPath::GetClassType class type
 extern unsigned int DAT_145a59528; // CombatCoveredPath::GetClassType static guard
-
-// src: PDB 1.10.155
-struct AITimer
-{
-    int iTimer;
-    float fTimer;
-};
 
 // src: PDB 1.10.155
 struct BSUntypedPointerHandle

@@ -1,13 +1,15 @@
 // src/f4staging/f4blk_140d70000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140d77690
 namespace f4m_140d77690 {
@@ -411,26 +413,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x10];
-};
-
-
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const class ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const class ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
 };
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)

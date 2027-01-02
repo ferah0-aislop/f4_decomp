@@ -3,11 +3,12 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
-#include "NiRefObject.h"
 
 // @f4 0x140ae6290
 namespace f4m_140ae6290 {
@@ -601,7 +602,6 @@ bool FUN_140ae6b50()
 
 // @f4 0x140ae6b70
 namespace f4m_140ae6b70 {
-
 class BSTriShape : public NiRefObject
 {
 };
@@ -777,13 +777,6 @@ void FUN_140ae6c80(RenderTarget* target, RenderContext* context, const ViewRect*
 
 // @f4 0x140ae6e60
 namespace f4m_140ae6e60 {
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class NiPoint3
 {
 public:

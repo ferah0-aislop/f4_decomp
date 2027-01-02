@@ -3,13 +3,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESFullName.h"
-#include "IKeywordFormBase.h"
 #include "TESCondition.h"
 
 // @f4 0x1405de630
@@ -324,13 +324,6 @@ public:
     uint8_t unknown024[0x4];
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10); a private stand-in until include/ has it
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 // src: PDB 1.10.155 (the member)
 
@@ -343,7 +336,6 @@ struct QUEST_DATA
     unsigned char ucPriority;
     unsigned char ucQuestType;
 };
-
 
 
 // src: PDB 1.10.155 (base)

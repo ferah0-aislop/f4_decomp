@@ -1,11 +1,6 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-};
 extern const float DAT_145ad87fc;
 
 class CombatUtilities {

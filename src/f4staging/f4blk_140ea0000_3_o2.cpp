@@ -66,11 +66,6 @@ void PlayerControls::FUN_140ea38b0(bool enable, bool silent) {
 
 // @f4 0x140ea3990
 namespace f4m_140ea3990 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 

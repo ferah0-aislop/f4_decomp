@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140100000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
@@ -31,17 +33,6 @@ namespace BSContainer
 using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 }
-
-// A 3D point, 12 bytes.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 // A 16-byte aligned point for SSE work.
 struct __declspec(align(16)) NiPoint3A
@@ -219,7 +210,6 @@ struct FullNameMethods {
 };
 class TESForm { public: FormMethods* methods; char formState[0x18]; };
 struct TESFullName { FullNameMethods* names; void* strFullName; };
-struct NiPoint2 { float x, y; };
 struct TESWorldSpace : TESForm, TESFullName {
     char worldData[0x1a8];
     NiPoint2 MinimumCoords, MaximumCoords;

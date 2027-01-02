@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -14,9 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "TESCondition.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x14059a060
 namespace f4m_14059a060 {
@@ -53,12 +55,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 template <class Event>
 class BSTEventSource
@@ -116,15 +112,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* uiUnknown08; // meaning unknown
-    unsigned char uiUnknown10; // meaning unknown
 };
 
 class ActorState
@@ -540,7 +527,6 @@ struct Unknown1402c3700Array : public BSTArrayHeapAllocator, public BSTArrayBase
 };
 
 
-
 // A scene of a quest.  src: PC_PDB_2019 BGSScene (layout)
 class BGSScene : public TESForm, public IKeywordFormBase {
 public:
@@ -635,12 +621,6 @@ public:
 };
 
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 template <class Event>
 class BSTEventSource
 {
@@ -698,15 +678,6 @@ public:
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
 };
 
 class ActorState

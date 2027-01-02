@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -121,12 +122,6 @@ public:
 class TESFullName : public BaseFormComponent {
 public:
     BSFixedStringCS sFullName;  // src: reasoned name
-};
-
-// src: PC_PDB_2019 (class name)
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase() {}
 };
 
 // src: PC_PDB_2019 (class name)

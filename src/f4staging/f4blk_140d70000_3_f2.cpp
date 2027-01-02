@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_3_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -49,22 +50,6 @@ public:
     operator __m128() const { return _mm_load_ps(&x); }
 
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
-};
-
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-// src: PDB 1.10.155 (member, ToEulerAnglesZXY and its parameters)
-class NiMatrix3
-{
-public:
-    bool ToEulerAnglesZXY(float& rfZAngle, float& rfXAngle, float& rfYAngle) const;
-
-    NiPoint4 m_pEntry[3];
 };
 
 // src: PDB 1.10.155 (members)

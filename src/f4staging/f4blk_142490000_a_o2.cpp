@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142490000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <new>
@@ -527,13 +528,6 @@ struct BSNavmeshEdgeHandle
     char pad0a[6];
     uint32_t third;             // 0x10
     char pad14[4];
-};
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x, y, z;
 };
 
 struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle

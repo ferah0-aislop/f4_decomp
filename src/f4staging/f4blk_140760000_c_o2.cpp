@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -16,7 +18,6 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x14076c070
 namespace f4m_14076c070 {
@@ -478,11 +479,6 @@ Form* FUN_14076c940(void* owner, uint32_t formID)
 
 // @f4 0x14076c950
 namespace f4m_14076c950 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileArray;
 
 
@@ -506,7 +502,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class NiPoint3A {
     __m128 value;

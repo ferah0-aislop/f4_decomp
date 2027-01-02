@@ -2,11 +2,12 @@
 // into their original files: standards Q8).
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
 #include "EXTRA_DATA_TYPE.h"
 
@@ -48,7 +49,6 @@ public:
 private:
     MEM_CONTEXT iOldMemContext;
 };
-
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock and write-lock policies of the shared header's
 // BSAutoLock
@@ -116,8 +116,6 @@ struct MemoryContextScope
 
     uint32_t uiSaved;
 };
-
-
 
 
 // src: PC_PDB_2019 (BSExtraData, reduced)
@@ -244,7 +242,6 @@ enum EXTRA_FLAGS_ENUM
     EXTRA_FLAGS_SHOULD_CLEAR_MASK = 13,
     EXTRA_FLAGS_DO_NOT_CLEAR_MASK = 0x20
 };
-
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -375,12 +372,6 @@ public:
 	uint16_t usFlags;		// +0x10
 	uint8_t type;			// +0x12
 	uint8_t ucPad;			// +0x13
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-	volatile uint32_t RefCount;	// +0x00
 };
 
 

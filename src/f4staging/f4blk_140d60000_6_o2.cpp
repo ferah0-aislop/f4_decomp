@@ -270,12 +270,6 @@ struct TESFileContainer
     TESFile** files;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 class BGSDefaultObjectManager : public TESForm
 {

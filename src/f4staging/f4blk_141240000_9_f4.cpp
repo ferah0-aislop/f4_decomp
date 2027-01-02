@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141240000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiMatrix3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -61,20 +63,6 @@ public:
     operator __m128() const { return _mm_load_ps(&x); }
 
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(*this, pt)); }
-};
-
-// src: PDB 1.10.155 (member)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-// src: PDB 1.10.155 (member)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 // src: PDB 1.10.155 (members)
@@ -249,16 +237,6 @@ public:
 
 // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155), a static member the shared map does not name
 extern TESObjectREFR* DAT_1459d6fd0;
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetSitSleepState in slot 36, GetSitSleepState); the other slots by
 // their offset

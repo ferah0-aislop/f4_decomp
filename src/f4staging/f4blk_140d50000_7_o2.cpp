@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BaseFormComponent.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -783,12 +787,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -818,11 +816,6 @@ public:
     virtual ~MagicTarget();
     virtual bool AddTarget(AddTargetData& arData);
     virtual TESObjectREFR* GetTargetStatsObject();
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 
@@ -913,11 +906,6 @@ public:
     uint64_t uiUnknown00;
     uint64_t uiUnknown08;
     EffectSetting* pEffectSetting;
-};
-
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
 };
 
 class ActiveEffectReferenceEffectController {

@@ -3,10 +3,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
@@ -26,7 +27,6 @@ namespace f4m_141151370 {
 // out of the way by adding an avoid node around each of them, and start the path; with no path the
 // behaviour thread fails and ascends.
 #define BSTARRAY_SPECIAL_MEMBERS
-
 
 
 // src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
@@ -130,15 +130,6 @@ public:
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
 };
 
 class IMovementState

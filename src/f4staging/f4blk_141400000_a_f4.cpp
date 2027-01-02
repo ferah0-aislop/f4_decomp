@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141400000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdlib.h>
 #include <new>
 #include "MemoryManager.h"
@@ -12,12 +13,6 @@ namespace f4m_14140a4f0 {
 // latentMem_ObjectReference_OpenWorkshopSettlementMenuEx: the latentMem recipe (0x14138a4e0, 0x141389f30) with the
 // hand-written noneVar static (DAT_145a69250 / guard DAT_145a69260 / atexit stub DAT_142bd23c0).
 
-
-struct BSIntrusiveRefCounted
-{
-    BSIntrusiveRefCounted() : uiRefCount(0) {}
-    long uiRefCount;
-};
 
 class DynamicMemoryManagementPol
 {

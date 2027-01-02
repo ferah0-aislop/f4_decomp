@@ -81,18 +81,6 @@ void** AssignStringHandle(void** handle, const char* string);
 
 
 // src: PC_PDB_2019 (class key)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(class TESForm* form);
-    virtual void CopyComponent(BaseFormComponent* copy, class TESForm* form);
-    virtual void CopyComponent(BaseFormComponent* copy);
-};
-
 
 
 // src: PC_PDB_2019 (class key)

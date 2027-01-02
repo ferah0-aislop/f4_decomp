@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <xmmintrin.h>
@@ -293,16 +294,6 @@ public:
     uint8_t unknown020[0xA0];
     OBJ_REFR data;  // C0
     uint8_t unknown0F0[0x20];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetLookingHeight in slot 16, GetLookingHeight); the other slots by

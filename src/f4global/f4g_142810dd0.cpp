@@ -1,19 +1,13 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "BSTArray_inst.h"
+#include "NiBound.h"
 #include "MemoryManager.h"
-#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "ScrapHeap.h"
 
 class NiRTTI;
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 class NiLight;
 class BSCompoundFrustum;
 class BSPortalGraphEntry;

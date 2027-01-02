@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -118,7 +119,6 @@ public:
     char idleData[0x30];
     BSFixedString AnimEventName;
 };
-class MagicTarget { public: virtual ~MagicTarget(); void* pPostUpdateDispelList; unsigned char ucFlags; };
 class MovementCorrection {
 public:
     int eCorrectionType;

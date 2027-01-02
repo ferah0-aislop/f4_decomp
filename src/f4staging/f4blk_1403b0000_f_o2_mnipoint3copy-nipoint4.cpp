@@ -4,6 +4,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -22,12 +23,6 @@ namespace f4m_1403bf170 {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 class NiUpdateContext;
-
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
-};
 
 class NiNode;
 class NiExtraDataContainer;

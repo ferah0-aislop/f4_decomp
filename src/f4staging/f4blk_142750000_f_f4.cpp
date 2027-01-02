@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "Setting.h"
 #include <memory>
 #include "BSFixedString.h"
@@ -19,10 +20,6 @@ namespace BSContainer {
     using ::BSContainer::kStop;
     using ::BSContainer::kContinue;
 }
-
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     using ::BSStorageDefs::ErrorCode;
@@ -198,10 +195,6 @@ namespace BSContainer {
     using ::BSContainer::kStop;
     using ::BSContainer::kContinue;
 }
-
-class BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 namespace BSStorageDefs {
     using ::BSStorageDefs::ErrorCode;

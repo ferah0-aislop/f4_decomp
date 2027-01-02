@@ -1015,12 +1015,6 @@ public:
     virtual Unknown140282ed0Interface* QueryInterface(const Unknown140282ed0InterfaceID& arID);
 };
 
-// A reference count kept in the object.  src: PC_PDB_2019 BSIntrusiveRefCounted
-class BSIntrusiveRefCounted {
-public:
-    uint32_t uiRefCount;
-};
-
 class IMovementState;
 class TESObjectREFR;
 

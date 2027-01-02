@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -74,14 +75,6 @@ class NiObjectNET : public NiObject
 {
 public:
 	char m_kPad10[0x18];    // 10
-};
-
-// src: reasoned (rotation matrix, translation, scale)
-struct NiTransform
-{
-	char m_Rotate[0x30];    // 00
-	NiPoint3 m_Translate;   // 30
-	float m_fScale;         // 3C
 };
 
 

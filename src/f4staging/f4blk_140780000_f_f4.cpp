@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140780000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -55,12 +56,6 @@ public:
 class BSIntrusiveRefCounted {
 public:
     uint32_t uiRefCount;
-};
-
-// A 2D point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
 };
 
 class BSNavmeshInfo;

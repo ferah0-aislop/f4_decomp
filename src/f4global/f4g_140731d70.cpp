@@ -5,11 +5,10 @@
 #define NDEBUG
 #endif
 #include <DirectXMath.h>
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x140731d70
 using namespace DirectX;
-
-struct NiPoint3 { float x; float y; float z; };
 
 struct SkinnedDecalCSData {
     unsigned int IndexCount;

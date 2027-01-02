@@ -7,6 +7,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -171,16 +172,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
     void* pInventoryList;
     void* spExtraList;
     uint64_t unk108;
-};
-
-// src: PC_PDB_2019 MagicTarget
-class MagicTarget
-{
-  public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;
-    uint64_t unk10;
 };
 
 // src: PC_PDB_2019 ActorState

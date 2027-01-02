@@ -1,17 +1,16 @@
 // src/f4staging/f4blk_1401c0000_9_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include <float.h>
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
-#include "NiMatrix3.h"
 #include "NiTransform.h"
 
 // @f4 0x1401c9860
 namespace f4m_1401c9860 {
-
 class NiQuaternion
 {
 public:
@@ -156,14 +155,10 @@ struct NiPoint3 {
     z = p.z;
   }
 };
-struct NiMatrix3;
 struct NiQuaternion {
   void FUN_1401a27b0(NiMatrix3 &result) const;
   float w, x, y, z;
   NiQuaternion(const NiQuaternion &q) : w(q.w), x(q.x), y(q.y), z(q.z) {}
-};
-struct NiMatrix3 {
-  __declspec(align(16)) float rows[3][4];
 };
 extern const NiPoint3 DAT_14384a538;
 extern const NiQuaternion DAT_145c0a848;

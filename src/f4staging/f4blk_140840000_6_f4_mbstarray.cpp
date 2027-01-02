@@ -3,6 +3,11 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
 #include <intrin.h>
@@ -12,7 +17,6 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "CombatBehaviorStack.h"
 
 // @f4 0x140846430
@@ -278,13 +282,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 
@@ -294,13 +291,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -332,15 +322,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pQueuedDispels;  // name inferred from DispelQueuedSpells
-    unsigned char uiUnknown10;  // meaning unknown
 };
 
 class ActorState
@@ -636,13 +617,6 @@ private:
 };
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {

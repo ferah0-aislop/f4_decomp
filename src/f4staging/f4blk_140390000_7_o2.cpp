@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140390000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -420,10 +421,6 @@ static inline void* Allocate(size_t size) throw() {
         FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
     return FUN_141b0efd0(reinterpret_cast<MemoryManager*>(DAT_1438cc980), size, 0, false);
 }
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 template<class T> class NiPointer {
 public:
@@ -552,10 +549,6 @@ static inline void* Allocate(size_t size) throw() {
         FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
     return FUN_141b0efd0(reinterpret_cast<MemoryManager*>(DAT_1438cc980), size, 0, false);
 }
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiObject {
 protected:

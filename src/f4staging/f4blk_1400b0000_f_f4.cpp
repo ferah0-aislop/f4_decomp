@@ -3,6 +3,9 @@
 #define BSTARRAY_ITERATORS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
@@ -19,7 +22,6 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSBaseAlias.h"
@@ -621,11 +623,6 @@ public:
 };
 
 
-class BSIntrusiveRefCounted {
-public:
-    volatile uint32_t uiRefCount;
-};
-
 // src: PC_PDB_2019 (class ExtraDataList, 40 bytes)
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
@@ -696,13 +693,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;

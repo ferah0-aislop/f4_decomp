@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -200,10 +201,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {

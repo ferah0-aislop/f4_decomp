@@ -128,15 +128,6 @@ public:
 
 
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
 
 
 

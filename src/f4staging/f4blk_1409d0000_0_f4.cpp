@@ -2,6 +2,12 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -16,8 +22,6 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
-#include "IKeywordFormBase.h"
 #include "IO_TASK_PRIORITY.h"
 #include "PROCESS_TYPE.h"
 
@@ -100,14 +104,6 @@ public:
 };
 
 
-
-
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +00
-};
 
 class ExtraDataList : public BSIntrusiveRefCounted
 {
@@ -240,13 +236,6 @@ public:
     unsigned char ucPreferredSpeed;                 // +2B
 };
 
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
-
 class Actor;
 class MiddleLowProcessData;
 class MiddleHighProcessData;
@@ -309,13 +298,6 @@ public:
     BSTArray<BSTEventSink<Event>*> pPendingRegistersA;
     BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;
     unsigned char cNotifying;
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -481,15 +463,6 @@ public:
     unsigned short usRefScale;                   // +108
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 class ActorState

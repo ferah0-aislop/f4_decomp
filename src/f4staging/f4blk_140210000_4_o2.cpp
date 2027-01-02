@@ -7,10 +7,6 @@
 
 // @f4 0x140214030
 namespace f4m_140214030 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 class TESFileArray;
 
 enum FormType { kFormList = 0x5e, kMaterialType = 0x66 };

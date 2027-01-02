@@ -5,6 +5,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -187,7 +188,6 @@ struct CharacterData {
 };
 
 class BSTransformDeltaEvent;
-class BSIntrusiveRefCounted { public: unsigned int uiRefCount; };
 
 class BGSSynchronizedAnimationInstance : public BSTEventSink<BSTransformDeltaEvent>, public BSIntrusiveRefCounted {
 public:

@@ -1,5 +1,6 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "BSFixedString.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "ActorValueInfo.h"
@@ -8,11 +9,6 @@
 bool operator==(const BSFixedStringCS &, const char *);
 bool operator!=(const BSFixedStringCS &, const char *);
 
-class ActorValueOwner {
-public:
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
-};
 class TESObjectREFR : public TESForm {
 public:
   char referenceState[0x38];

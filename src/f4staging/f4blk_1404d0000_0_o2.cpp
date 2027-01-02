@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -263,17 +264,6 @@ struct IMovementState
 // src: RTTI. The movement interface is the primary base of ActorState.
 class ActorState : public IMovementState
 {
-};
-
-// src: RTTI. Partial layout through the next Actor base.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-private:
-
-    uintptr_t unresolvedDispelState;
-    uintptr_t unresolvedEffectState;
 };
 
 // src: RTTI. Partial declaration through the movement interface.

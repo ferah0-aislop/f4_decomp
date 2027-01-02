@@ -5,6 +5,8 @@
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -17,7 +19,6 @@
 #include <intrin.h>
 #include "NiUpdateData.h"
 #include "BSResource_ErrorCode.h"
-#include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
 
 // @f4 0x14067f110
@@ -63,12 +64,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pkExtra;
-};
-
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 struct NiTFlags
@@ -547,7 +542,6 @@ namespace f4m_14067ff10 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
-
 
 
 // src: PC_PDB_2019

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSContainer_ForEachResult.h"
+#include "NiPoint3.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -31,14 +32,6 @@ inline void __cdecl operator delete(void* apMemory)
 
 // The engine's array template, cut down to what this function uses.
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 // Layout not used here; the pdb gives only its size (24 bytes).
 class BSNavmeshEdgeHandle

@@ -3,6 +3,8 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -13,7 +15,6 @@
 #include <new>
 #include <type_traits>
 #include "BSHandleRefObject.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140e7ca70
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -51,12 +52,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 struct BSActiveGraphIfInactiveEvent;

@@ -3,6 +3,8 @@
 #define BASEEXTRALIST_GETBYTYPE
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
+#include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
@@ -12,7 +14,6 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -308,21 +309,6 @@ public:
     NiPoint4 entry[3];
 };
 
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 
 class NiTransform {
 public:
@@ -572,7 +558,6 @@ class ExtraDroppedItemList : public BSExtraData {
 public:
     BSSimpleList<DroppedItemHandle> DroppedItemList;
 };
-
 
 
 template <class T>

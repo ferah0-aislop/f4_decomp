@@ -5,12 +5,12 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 
 // @f4 0x1410b0570
@@ -288,8 +288,6 @@ public:
                            float& pitch, NiPoint3* aimPoint, float headingLimit, float pitchLimit);
 };
 
-
-// src: modding community
 struct AttackData
 {
     enum AttackFlag

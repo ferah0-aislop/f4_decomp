@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
+#include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
@@ -13,23 +15,6 @@
 
 // @f4 0x141ba4850
 namespace f4m_141ba4850 {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
-
 class NiTransform
 {
 public:

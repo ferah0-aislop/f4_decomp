@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BSPathingLocation.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -148,7 +150,6 @@ public:
     NiPoint3() {}
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
 };
-struct NiPoint2 { float x,y; };
 template<class T> struct RequestPointer { T* pObject; };
 void FUN_141b10fd0(BSTArrayHeapAllocator*);
 void FUN_141b10d00(BSTArrayBase*);
@@ -179,7 +180,6 @@ struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase ba
 struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
 struct MeanderSettingsData { enum MeanderType { NONE=0 } eType; NiPoint2 AmplitudeRange, WavelengthRange; };
 class IMovementParameters;
-struct BSIntrusiveRefCounted { unsigned int m_refCount; };
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
     virtual ~BSPathingRequest();

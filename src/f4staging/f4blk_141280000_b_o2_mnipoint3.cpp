@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "NiUpdateData.h"
@@ -12,17 +13,6 @@
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
 namespace f4m_14128b2a0 {
 #define NIPOINT3_SPECIAL_MEMBERS
-
-// A point or a direction on a plane.
-class NiPoint2
-{
-public:
-    NiPoint2() {}
-    NiPoint2(float a_x, float a_y) { x = a_x; y = a_y; }
-
-    float x;   // 0x00
-    float y;   // 0x04
-};
 
 // A sphere around a node.
 class NiBound

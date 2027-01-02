@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -9,7 +11,6 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "BSGeometry.h"
 
 // @f4 0x1427d3090
@@ -135,12 +136,6 @@ namespace f4m_1427d31f0 {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-
-class NiBound {
-public:
-    NiPoint3 center;
-    float fRadius;
-};
 
 class BSFadeNode {
 public:

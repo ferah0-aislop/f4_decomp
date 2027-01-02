@@ -4,6 +4,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,7 +18,6 @@
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "ScrapHeap.h"
 #include "BSScript_IObjectHandlePolicy.h"
 
@@ -566,12 +567,6 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder() {}
-};
-
-
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner() {}
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

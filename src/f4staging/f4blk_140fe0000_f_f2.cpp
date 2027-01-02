@@ -362,7 +362,6 @@ public:
   char formData[0x20];
   HandleBase handle;
 };
-class NiPoint3;
 class DetectionState;
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_LOW = 0, DETECTION_PRIORITY_HIGH = 3 };
 class Actor : public TESObjectREFR {
@@ -399,16 +398,6 @@ struct ActorRef {
   }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) {
-    this->x = x;
-    this->z = z;
-    this->y = y;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class CombatTargetPtrProxy {
 public:
   ActorSource attacker;

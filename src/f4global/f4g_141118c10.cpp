@@ -1,11 +1,12 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -13,7 +14,6 @@
 #include "CombatEventSource.h"
 
 class HandleManager;
-
 
 
 // Only the members this function needs. No virtual function of TESForm is called here.
@@ -343,14 +343,6 @@ class CombatAimControllerBase : public NiRefObject
 {
 };
 
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectREFR;
 

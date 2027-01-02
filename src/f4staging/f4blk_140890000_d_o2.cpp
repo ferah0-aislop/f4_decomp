@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "Actor.h"
 #include "BSTArray_inst.h"
@@ -141,12 +142,6 @@ public:
     char referenceState[0xf0 - 0x30];
     LOADED_REF_DATA *pLoadedData;
     char referenceTail[0x110 - 0xf8];
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-    char magicTargetData[0x10];
 };
 
 class ActorState {

@@ -3,13 +3,14 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
-#include "IKeywordFormBase.h"
 #include "NiObjectNET.h"
 
 // @f4 0x1401430f0
@@ -457,11 +458,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
     // src: PC_PDB_2019 0x14081cdb0
     bool HasAnimationGraphManager() const;
-};
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 // src: PC_PDB_2019 BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
 class BSTEventSourceActorValue {

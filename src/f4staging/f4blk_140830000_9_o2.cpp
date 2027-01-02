@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiRefObject.h"
@@ -153,10 +154,6 @@ void FUN_140839130(DialogueCameraState* self)
 
 // @f4 0x1408392e0
 namespace f4m_1408392e0 {
-struct NiPoint2 {
-    float x, y;
-};
-
 class Actor : public TESObjectREFR {
 public:
     const NiPoint3& GetLocationOnActor() const;

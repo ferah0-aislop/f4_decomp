@@ -4,6 +4,8 @@
 #define TESFORM_HELPERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <stddef.h>
@@ -21,7 +23,6 @@
 #include "NiUpdateData.h"
 #include "IKeywordFormBase.h"
 #include "NiAVObject.h"
-#include "NiMatrix3.h"
 #include "PROCESS_TYPE.h"
 #include "BSContainer_ForEachResult.h"
 
@@ -252,12 +253,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

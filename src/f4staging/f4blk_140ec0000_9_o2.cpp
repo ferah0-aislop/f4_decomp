@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ec0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSScrapArray.h"
@@ -860,11 +861,6 @@ public:
     virtual ~BSIRagdollDriver();
 };
 
-class BSIntrusiveRefCounted
-{
-public:
-    volatile unsigned int uiRefCount;   // 00
-};
 class BSAnimationGraphEvent;
 
 // src: PC_PDB_2019 (BShkbAnimationGraph), its bases up to the movement-data event source at +0xc0

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -9,7 +11,6 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141151750
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -34,14 +35,6 @@ public:
 
 private:
     NiPointer(NiPointer&);
-};
-
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
 };
 
 // src: RTTI TESObjectREFR
@@ -398,7 +391,6 @@ public:
         pThread->Ascend();
     }
 };
-
 
 struct FindPerchFunctor;
 

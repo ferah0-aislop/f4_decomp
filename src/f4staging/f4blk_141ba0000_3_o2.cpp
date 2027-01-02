@@ -3,6 +3,8 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -17,7 +19,6 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiNode.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141ba3040
 namespace f4m_141ba3040 {
@@ -241,7 +242,6 @@ class NiTimeController;
 
 
 
-
 // src: PC_PDB_2019, read-lock policy for BSAutoLock.
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -287,12 +287,6 @@ public:
     NiMatrix3 rotation;
     NiPoint3 translation;
     float scale;
-};
-
-class NiBound {
-public:
-    NiPoint3 center;
-    float radius;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -1547,12 +1541,6 @@ struct NiTransform
     float rotation[3][4];
     float translation[3];
     float scale;
-};
-
-struct NiBound
-{
-    float center[3];
-    float radius;
 };
 
 struct NiAVObject

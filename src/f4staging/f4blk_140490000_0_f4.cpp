@@ -4,6 +4,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "BSSimpleList.h"
@@ -244,11 +245,6 @@ public:
 // A counted reference to a NetImmerse object.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4)
 
-// A point on the floor.  src: reasoned (one 2-D point; NiPoint2's layout)
-struct NiPoint2 {
-    float x;
-    float y;
-};
 // The heap policy of a string.  src: PC_PDB_2019 (class name)
 class DynamicMemoryManagementPol {
 };

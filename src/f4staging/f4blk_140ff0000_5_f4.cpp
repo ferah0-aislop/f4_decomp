@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -38,10 +39,6 @@ public:
   }
 };
 
-class NiPoint2 {
-public:
-  float x, y;
-};
 class NiPoint3 {
 public:
   float x, y, z;

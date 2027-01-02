@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -128,9 +129,6 @@ struct ActorRef {
 
 template <class T> inline T Min(T a, T b) { return (a < b) ? a : b; }
 
-struct AITimer {
-  float fStartTime, fTargetTime;
-};
 extern float DAT_145ac7a08;
 class CombatController;
 class CombatAimController : public NiRefObject {

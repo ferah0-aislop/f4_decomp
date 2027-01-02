@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include <utility>
@@ -205,7 +206,6 @@ public:BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalR
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;}T* get()const{return pPtr;}};
-class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class TESBoundObject;
 class BGSInventoryItem {
 public:

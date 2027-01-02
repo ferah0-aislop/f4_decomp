@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -12,7 +14,6 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BaseExtraList.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1401f3b70
 namespace f4m_1401f3b70 {
@@ -133,12 +134,6 @@ class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-// src: PC_PDB_2019 ActorValueOwner
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
 };
 
 // src: PC_PDB_2019 ActorValueEvents
@@ -296,7 +291,6 @@ bool Workshop::FreeBuild()
 namespace f4m_1401f3ca0 {
 class BGSKeyword;
 class TESObjectREFR;
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

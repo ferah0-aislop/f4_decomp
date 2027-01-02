@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -22,13 +23,6 @@ using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 using ::BSContainer::kStop;
 }
-
-class NiBound
-{
-public:
-    float Center[3];
-    float fRadius;
-};
 
 class NiAVObject
 {
@@ -149,12 +143,6 @@ struct ArrayElementDeleter {
 // The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
 // layout src: shared header
 
-
-// A bounding sphere.  src: RTTI (NiBound); layout src: reasoned
-struct NiBound {
-    float center[3];
-    float radius;
-};
 
 // The collision object of a scene-graph object.  src: RTTI
 class NiCollisionObject;
@@ -733,7 +721,6 @@ namespace f4m_142858870 {
 
 class NiVisibleArray;
 class NiAVObject;
-class NiBound;
 
 void FUN_141b10fd0(BSTArrayHeapAllocator* apAllocator) throw();   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 void FUN_141b10d00(BSTArrayBase* apBase) throw();                 // BSTArrayBase::BSTArrayBase
@@ -857,7 +844,6 @@ void AllocatorArray::FUN_142858bf0()
 
 // @f4 0x142858c20
 namespace f4m_142858c20 {
-struct NiBound;  // NiBound
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10fc0(BSTArrayBase* array);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

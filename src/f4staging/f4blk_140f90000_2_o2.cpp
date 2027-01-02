@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f90000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -368,11 +369,6 @@ struct __declspec(align(16)) XMVECTORI32 {
 extern const XMVECTORI32 g_XMMask3;
 } // namespace DirectX
 
-class NiMatrix3 {
-public:
-  __m128 entry[3];
-};
-
 class NiQuaternion {
 public:
   float w, x, y, z;
@@ -513,12 +509,6 @@ namespace f4m_140f92d10 {
 #undef g_vectorfConstants
 
 extern const hkQuadFloat32 DAT_142c49380; // XYZ lane mask
-
-class __declspec(align(16)) NiMatrix3
-{
-public:
-    float rows[3][4];
-};
 
 class NiTransform
 {

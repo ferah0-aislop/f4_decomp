@@ -10,6 +10,7 @@
 #include "NiNode.h"
 #include "BSScript_ErrorLogger_Severity.h"
 #include "BSResource_ErrorCode.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x14138c440
@@ -306,12 +307,6 @@ public:
 
 class TESForm;
 class TESObjectREFR;
-
-// src: PC_PDB_2019 (class name)
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 
 // src: PC_PDB_2019 (class and member name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {

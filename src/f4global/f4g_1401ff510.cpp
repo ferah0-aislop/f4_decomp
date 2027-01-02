@@ -1,6 +1,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "NiMatrix3.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -14,7 +16,6 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectCELL.h"
-#include "IKeywordFormBase.h"
 
 namespace BSStringPool
 {
@@ -196,15 +197,6 @@ public:
     bool bPredestroyed;                           // 0x10b
 };
 
-
-// src: PC_PDB_2019 (NiMatrix3: three rows of four floats)
-class NiMatrix3
-{
-public:
-    void FromEulerAnglesZXY(float afZ, float afX, float afY);
-
-    float m_pEntry[3][4];
-};
 
 class NiExtraData;
 

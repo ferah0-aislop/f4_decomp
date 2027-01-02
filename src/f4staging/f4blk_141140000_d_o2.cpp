@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141140000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include <intrin.h>
@@ -1172,22 +1173,6 @@ int32_t FUN_14114dbe0(void* self, void* array, BlackboardTuple* value)
 namespace f4m_14114dc20 {
 extern uint8_t DAT_145a5cfb4;
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
-
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;
     uint16_t usTriangle;
@@ -1470,22 +1455,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyTunne
 // @f4 0x14114dd90
 namespace f4m_14114dd90 {
 extern uint8_t DAT_145a5cfb4;
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& r)
-    {
-        x = r.x;
-        y = r.y;
-        z = r.z;
-        return *this;
-    }
-};
 
 struct BSFastNavmeshTriHandle {
     void* pNavmesh;

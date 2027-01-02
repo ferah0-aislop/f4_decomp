@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_ITERATORS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -124,12 +125,6 @@ class TESFile;
 struct TESFileContainer
 {
     BSTArray<TESFile*>* array; // src: reasoned name for the source file array
-};
-
-class BaseFormComponent // src: RTTI
-{
-public:
-    virtual ~BaseFormComponent();
 };
 
 // src: modding community (record type IDs)

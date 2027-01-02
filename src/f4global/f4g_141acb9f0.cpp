@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned); }
@@ -58,7 +59,6 @@ public:
 // `anonymous namespace'::CategoryChangeCrossfade::GetCurrentAttenuation (no bindable symbol)
 unsigned short FUN_141ae4270(CategoryChangeCrossfade* pCrossfade);
 
-struct NiPoint3 { float fX, fY, fZ; };
 struct BSISoundCategory;
 struct BSISoundOutputModel;
 struct BSIAudioEffectChain;

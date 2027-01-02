@@ -3,6 +3,10 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -19,7 +23,6 @@
 #include "PACK_TARG_TYPE.h"
 #include "PTYPE.h"
 #include "SIT_SLEEP_STATE.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140db50f0
 namespace f4m_140db50f0 {
@@ -46,12 +49,6 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
 };
 
 class RefrInteraction : public BSIntrusiveRefCounted
@@ -113,12 +110,6 @@ public:
 };
 
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -156,15 +147,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {
@@ -1310,7 +1292,6 @@ void Unknown140db5cc0::FUN_140db5cc0()
 
 // @f4 0x140db5fd0
 namespace f4m_140db5fd0 {
-
 void FUN_141b109b0(BSReadWriteLock* lock); // LockForWrite
 void FUN_1400804c0(void* list, uint8_t flags);
 

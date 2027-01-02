@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -225,11 +226,6 @@ struct TreeTable {
   }
 };
 
-
-class AITimer {
-public:
-  char pad[8];
-};
 
 class CombatController : public CombatEventSource {
 public:

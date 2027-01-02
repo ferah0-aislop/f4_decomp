@@ -4,6 +4,7 @@
 #include "PACK_LOC_TYPE.h"
 #include "PACK_TARG_TYPE.h"
 #include "PTYPE.h"
+#include "MagicTarget.h"
 
 
 // @f4 0x140d87060
@@ -349,13 +350,6 @@ class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder
 {
 public:
     char cPad50[0x110 - 0x50];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char cPad08[0x18 - 0x08];
 };
 
 class IMovementState

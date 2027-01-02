@@ -81,12 +81,6 @@ public:
     virtual void SetupGeometry(BSTriShape* apGeometry);
 };
 
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
 
 class BSTriShape : public NiAVObject {
 public:

@@ -2,12 +2,13 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSAutoReadLock.h"
-#include "BSReadWriteLock.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413b9130
@@ -17,11 +18,6 @@ namespace BSStringPool
 class Entry;
 }
 
-
-struct BSIntrusiveRefCounted
-{
-    volatile unsigned int uiRefCount;
-};
 
 class TESObjectCELL;
 

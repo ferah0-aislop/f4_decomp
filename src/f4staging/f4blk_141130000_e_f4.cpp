@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -26,10 +27,6 @@ extern float DAT_145ad9500;
 extern float DAT_143722e20;
 
 class ActorState {
-public:
-    virtual void Unk00();
-};
-class ActorValueOwner {
 public:
     virtual void Unk00();
 };

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141050000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -356,14 +357,6 @@ class AIProcess;
 
 // AIProcess::ForEachEquippedItem for EquippedItemVisitor.
 BSContainer::ForEachResult FUN_14105cc10(AIProcess* apProcess, unsigned char aucUnknown, const EquippedItemVisitor& arVisitor);
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class ActorState {
 public:

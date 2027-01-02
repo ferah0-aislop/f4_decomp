@@ -279,8 +279,6 @@ void FUN_141b11250(BSTArrayHeapAllocator* allocator);
 // src: RTTI
 class NiRTTI;
 
-
-// src: RTTI
 // src: RTTI
 class NiAVObject : public NiObject
 {

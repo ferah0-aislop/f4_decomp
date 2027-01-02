@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 
@@ -16,16 +17,6 @@ namespace f4m_142977950 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
-
-// A sphere: its centre and its radius (the radius also readable as an int).
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
-};
 
 // A plane: its normal and the distance of the origin along that normal.
 class NiPlane {

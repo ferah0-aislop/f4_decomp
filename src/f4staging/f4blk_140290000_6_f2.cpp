@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140290000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include <math.h>
 
 // @f4 0x140296b30
@@ -54,11 +55,6 @@ bool Point2::FUN_140296bb0(const Point2* other, uint32_t radius) const
 
 // @f4 0x140296c50
 namespace f4m_140296c50 {
-struct NiPoint2 {
-    float x;
-    float y;
-};
-
 // Returns whether segment p1-p2 intersects segment p3-p4 (collinear segments count as intersecting).
 bool FUN_140296c50(const NiPoint2* p1, const NiPoint2* p2, const NiPoint2* p3, const NiPoint2* p4)
 {
@@ -136,13 +132,6 @@ bool FUN_140296c50(const NiPoint2* p1, const NiPoint2* p2, const NiPoint2* p3, c
 
 // @f4 0x140296e20
 namespace f4m_140296e20 {
-// src: PC_PDB_2019 (class NiPoint2, 8 bytes)
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
 // src: PC_PDB_2019 (class TESRegionPoint, 8 bytes)
 class TESRegionPoint
 {

@@ -1,9 +1,6 @@
 #include "BSTArray.h"
+#include "NiPoint3.h"
 #include <new>
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-};
 class BSPathingLocation {
 public:
   NiPoint3 Location;

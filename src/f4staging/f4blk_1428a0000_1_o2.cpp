@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428a0000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include <string.h>
 #include "NiTransform.h"
@@ -169,9 +170,6 @@ static inline ShaderMatrix matrix(const NiTransform &transform) {
     result.row[2] = _mm_mul_ps(_mm_load_ps(transform.m_Rotate.m_pEntry[2].m_pt), s);
     return result;
 }
-struct NiBound {
-    float x, y, z, radius;
-};
 struct BSGeometry {
     char sceneData[0x70];
     NiTransform m_kWorld;

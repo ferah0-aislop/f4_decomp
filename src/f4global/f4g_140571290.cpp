@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "MemoryManager.h"
 #include "ActorValueInfo.h"
 struct FixedString {
@@ -19,12 +20,6 @@ struct BSString {
 extern void FUN_1400431d0(char *, unsigned, const char *, ...);
 extern const char *DAT_143731330;
 extern const char *DAT_1437312d0;
-struct ActorValueOwner {
-  virtual ~ActorValueOwner();
-  virtual float GetActorValue(const ActorValueInfo &) const;
-  virtual float GetPermanentActorValue(const ActorValueInfo &) const;
-  virtual float GetBaseActorValue(const ActorValueInfo &) const;
-};
 struct Player {
   unsigned char reference[0x58];
   ActorValueOwner values;

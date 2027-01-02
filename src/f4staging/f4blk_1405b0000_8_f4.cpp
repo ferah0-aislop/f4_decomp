@@ -2,9 +2,10 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x1405b81b0
 namespace f4m_1405b81b0 {
@@ -169,7 +170,6 @@ public:
     virtual void CopyComponent(BaseFormComponent* source);
     BSFixedStringCS fullName;
 };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     virtual void CopyComponent(BaseFormComponent* source);

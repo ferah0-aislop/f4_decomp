@@ -4,6 +4,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -73,11 +74,6 @@ void FUN_1401a27b0(const NiQuaternion* apQuat, NiMatrix3& arMatrix)
     arMatrix.entry[2].y = fYZ + fWX;
     arMatrix.entry[2].z = 1.0f - (fXX + fYY);
 }
-
-class NiPoint2 {
-public:
-    float x, y;
-};
 
 class NiTimeController;
 class NiExtraData;

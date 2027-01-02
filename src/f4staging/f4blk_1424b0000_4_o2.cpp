@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424b0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
@@ -57,11 +58,6 @@ struct BSNavmeshTriangle {
 };
 
 struct BSNavmeshVertex;
-
-// src: PC_PDB_2019 (BSIntrusiveRefCounted)
-struct BSIntrusiveRefCounted {
-    uint32_t uiRefCount;
-};
 
 // A navmesh.  src: PC_PDB_2019 (layout, up to the triangles)
 class BSNavmesh {

@@ -1,21 +1,12 @@
 // src/f4staging/f4blk_140ad0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 
 // @f4 0x140adb820
 namespace f4m_140adb820 {
-// The game's point type: the HUD keeps the three components in a four-wide
-// aligned vector so the difference of two positions is one vector subtract.
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    float GetUnclampedZAngleFromVector() const;   // 0x141b8f7d0
-};
-
 struct __declspec(align(16)) NiPoint3A {
     float x;
     float y;

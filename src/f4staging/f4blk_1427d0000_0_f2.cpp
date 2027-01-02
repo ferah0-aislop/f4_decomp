@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1427d0000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include "NiRTTI.h"
 
@@ -78,9 +79,6 @@ class NiAVObject;
 struct SceneMethods {
   void *objectMethods[57];
   void (*OnVisible)(NiAVObject *, NiCullingProcess &);
-};
-struct __declspec(align(16)) NiMatrix3 {
-  float rows[3][4];
 };
 struct NiTransform {
   NiMatrix3 m_Rotate;

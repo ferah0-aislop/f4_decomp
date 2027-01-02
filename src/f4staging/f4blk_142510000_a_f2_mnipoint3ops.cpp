@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <math.h>
 
@@ -27,12 +28,6 @@ struct NavmeshSearchTraversalData {
     uint64_t unk30;
     uint64_t unk38;
     const uint16_t* pTriangle;
-};
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
 };
 
 class NavmeshSearchEdgeLengthFilter {

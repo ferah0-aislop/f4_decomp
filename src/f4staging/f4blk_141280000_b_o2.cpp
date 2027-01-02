@@ -823,13 +823,6 @@ public:
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
-class NiPoint2
-{
-public:
-    float x;
-    float y;
-};
-
 class NiMatrix3
 {
 public:

@@ -3,12 +3,13 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint2.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "BSTArray.h"
 #include <float.h>
-#include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "ExtraDataList.h"
 #include "NiUpdateData.h"
@@ -319,8 +320,6 @@ public:
 };
 
 
-
-
 template <class T>
 class NiPointer
 {
@@ -404,7 +403,6 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel
     void* pRenderCamera;
 };
 
-struct NiPoint2 { float x, y; };
 struct NiMatrix3 { float entry[3][4]; };
 struct NiQuaternion { float w, x, y, z; };
 

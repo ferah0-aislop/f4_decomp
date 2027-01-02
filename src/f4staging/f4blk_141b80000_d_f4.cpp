@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x141b8d1c0
 namespace f4m_141b8d1c0 {
@@ -15,7 +15,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& aruiCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }
-
 
 template <class T>
 struct BSAutoWriteLockPolicy
@@ -165,14 +164,6 @@ inline MemoryManager& GetMemoryManager()
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint64_t uiLockData;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

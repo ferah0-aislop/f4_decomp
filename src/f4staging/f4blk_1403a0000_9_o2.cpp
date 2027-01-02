@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -20,12 +21,6 @@ struct CHAR_NORM
 	int8_t x;
 	int8_t y;
 	int8_t z;
-};
-
-struct NiPoint2
-{
-	float x;
-	float y;
 };
 
 struct LandShapeArray

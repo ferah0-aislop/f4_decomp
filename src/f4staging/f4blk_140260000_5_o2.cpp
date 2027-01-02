@@ -3,13 +3,14 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
-#include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "NiColorA.h"
@@ -1117,15 +1118,6 @@ public:
     NiPointer<class NiTimeController> m_spControllers;
     class NiExtraDataContainer* pExtra;
 };
-
-struct NiPoint4 { float x, y, z, w; };
-struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 class NiAVObject : public NiObjectNET {
 public:

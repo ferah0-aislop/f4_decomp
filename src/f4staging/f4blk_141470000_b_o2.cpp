@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141470000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
 
@@ -64,12 +65,6 @@ namespace BSStorageDefs
 		unsigned char* pHead;
 	};
 }
-
-// The engine's intrusively refcounted base.  src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-	unsigned int uiRefCount;
-};
 
 class BSStorage;
 

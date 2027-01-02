@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142800000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -944,9 +945,6 @@ void FUN_142809eb0(uint8_t enable, uint8_t forceUpdate)
 
 // @f4 0x142809ee0
 namespace f4m_142809ee0 {
-struct NiBound {
-  float x, y, z, radius;
-};
 struct NiAVObject {
   char sceneState[0xb0];
   NiBound worldBound;

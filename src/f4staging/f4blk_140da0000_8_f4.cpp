@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include <float.h>
 #include "hkPlanarPrelude.h"
@@ -413,11 +414,6 @@ class AIProcess;
 class hknpBSWorld;
 class bhkNPCollisionObject {};
 class bhkCharacterController : public bhkNPCollisionObject {};
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class TESRace {
 public:
   char raceData[0x1a0];

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Json_ValueType.h"
+#include "BSIntrusiveRefCounted.h"
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
@@ -182,11 +183,6 @@ class BSGeometrySegmentFlagData
 {
 public:
     void ReadFromJson(const Json::Value&);
-};
-
-class BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
 };
 
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted

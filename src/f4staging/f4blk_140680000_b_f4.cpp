@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "ActorValueOwner.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NiPoint2.h"
 #include "BaseFormComponent.h"
 #include "BSFaceGenAnimationData.h"
 #include "TESForm.h"
@@ -704,10 +708,6 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-struct NiPoint2 {
-    float x, y;
-};
-
 struct NiPoint4 {
     float x, y, z, w;
 };
@@ -723,12 +723,6 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-
-class NiBound {
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -839,11 +833,6 @@ class NiTexture;
 class BSTextureSet;
 class BSShaderProperty;
 
-class BSIntrusiveRefCounted {
-public:
-    unsigned int uiRefCount;
-};
-
 class BSShaderMaterial : public BSIntrusiveRefCounted {
 public:
     virtual ~BSShaderMaterial();
@@ -950,17 +939,6 @@ class BGSListForm;
 namespace BSResource {
 struct ID;
 }
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-};
 
 
 
@@ -1100,17 +1078,11 @@ public:
     BSSimpleList<TESPackage*> AIPackList;
 };
 
-class ActorValueOwner {
-public:
-    virtual ~ActorValueOwner();
-};
-
 
 class BGSSkinForm : public BaseFormComponent {
 public:
     TESObjectARMO* pFormSkin;
 };
-
 
 
 class BGSAttackDataForm : public BaseFormComponent {

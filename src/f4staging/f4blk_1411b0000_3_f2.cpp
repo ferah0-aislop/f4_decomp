@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <float.h>
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
@@ -277,16 +278,6 @@ public:
     T* p;
 };
 
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {

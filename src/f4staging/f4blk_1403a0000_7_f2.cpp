@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403a0000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x1403a7190
@@ -58,11 +59,6 @@ struct NiPoint2 {
   float x, y;
   NiPoint2() {}
   NiPoint2(float a, float b) : x(a), y(b) {}
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 struct NiColorA {
   float r, g, b, a;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -137,11 +138,6 @@ void FUN_14285b4c0(BSLight* self, NiAVObject* obj, BSCullingProcess* cull, bool 
 namespace f4m_14285b560 {
 class NiNode;
 class BSFadeNode;
-
-class NiBound {
-public:
-    float fData[4];
-};
 
 class NiAVObject {
 public:

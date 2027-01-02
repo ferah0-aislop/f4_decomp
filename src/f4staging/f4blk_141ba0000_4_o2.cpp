@@ -63,19 +63,6 @@ public:
     uint32_t flags;
 };
 
-class NiBound
-{
-public:
-    void SetCenterAndRadius(const NiPoint3& newCenter, float newRadius)
-    {
-        center = newCenter;
-        radius = newRadius;
-    }
-
-    NiPoint3 center;
-    float radius;
-};
-
 class NiAlphaProperty;
 class PerformOpFunc;
 class BSFixedString;

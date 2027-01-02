@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -168,11 +169,6 @@ protected:
   template <class T> bool NotifyInternal(T &) throw();
 };
 class CombatController : public CombatEventSource {};
-class MagicTarget {
-  public:
-  virtual ~MagicTarget();
-  char magicData[0x18 - 8];
-};
 class ActorState {
   public:
   virtual ~ActorState();

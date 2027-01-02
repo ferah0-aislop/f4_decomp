@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -9,7 +12,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dcce40
@@ -151,26 +153,6 @@ public:
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
     unsigned int : 10;
-};
-
-// src: PDB 1.10.155 (class MagicTarget; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint8_t unknown008[0x10];
-};
-
-
-// src: PDB 1.10.155 (class ActorValueOwner: the virtual destructor)
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const class ActorValueInfo&) const;
-    virtual float GetPermanentActorValue(const class ActorValueInfo&) const;
-    virtual float GetBaseActorValue(const class ActorValueInfo&) const;
 };
 
 // src: PDB 1.10.155 (class IPostAnimationChannelUpdateFunctor: the virtual destructor)

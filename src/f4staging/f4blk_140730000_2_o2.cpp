@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -146,11 +147,6 @@ void BSTempEffectGeometryDecal_140732200::FUN_140732200()
 
 // @f4 0x140732900
 namespace f4m_140732900 {
-class NiMatrix3 {
-public:
-  __m128 m_pEntry[3];
-};
-
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
@@ -314,10 +310,6 @@ public:
   NiNode *m_pkParent;
 };
 class BSTriShape : public NiAVObject {};
-class NiMatrix3 {
-public:
-  float rows[3][4];
-};
 class BGSLoadGameBuffer {
 public:
   virtual ~BGSLoadGameBuffer();

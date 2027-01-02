@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -875,7 +876,6 @@ public:
  void Deallocate(void*,bool);
 protected:static void UpdateInitState(char*,unsigned*);
 };
-class BSIntrusiveRefCounted {public:unsigned uiRefCount;};
 namespace BSScript {
 // src: PC_PDB_2019 bsscript/bsscriptboundscript.h:31
 class BoundScript : public BSIntrusiveRefCounted {

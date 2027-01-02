@@ -6,6 +6,7 @@
 #include "BSTEventSource.h"
 #include "MemoryManager.h"
 #include "hkbContext.h"
+#include "BSIntrusiveRefCounted.h"
 
 class BShkNonTransformController;
 class BSBoneLODSetting;
@@ -66,13 +67,6 @@ class BSIRagdollDriver
 {
 public:
     virtual ~BSIRagdollDriver();
-};
-
-// src: PC_PDB_2019 (animation graph base layout)
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;
 };
 
 // src: PDB 1.10.155

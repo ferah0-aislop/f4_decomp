@@ -3,6 +3,7 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -214,14 +215,6 @@ class CombatBehaviorTree;
 enum COMBAT_STANCE : int;
 // The AI clock the timers are stamped from (a static member of AITimer; not in the shared symbol map).
 extern float DAT_145ac7a08;
-
-// src: PC_PDB_2019 AITimer
-class AITimer
-{
-public:
-    float fStartTime;
-    float fTargetTime;
-};
 
 // src: PC_PDB_2019 AITimeStamp
 class AITimeStamp

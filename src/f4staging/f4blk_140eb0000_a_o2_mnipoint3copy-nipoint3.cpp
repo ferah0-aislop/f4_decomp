@@ -35,29 +35,6 @@ public:
     NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(pt, *this)); }
 };
 
-// src: PDB 1.10.155 (members)
-class NiPoint4
-{
-public:
-    float m_pt[4];
-};
-
-// src: PDB 1.10.155 (member)
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
-// src: PDB 1.10.155 (members)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;      // 00
-    NiPoint3 m_Translate;    // 30
-    float m_fScale;          // 3C
-};
-
 
 // src: PDB 1.10.155 (members)
 struct OBJ_REFR

@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F DAT_142c87890
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "BSTObjectArenaScrapAllocBase.h"
@@ -25,11 +26,6 @@ public:
     z = rhs.z;
     return *this;
   }
-};
-
-class NiMatrix3 {
-public:
-  float entry[3][4];
 };
 
 class NiTransform {

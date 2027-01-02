@@ -3,6 +3,8 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
@@ -181,10 +183,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -309,12 +307,6 @@ public:
     BSPathingLocation Location;
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
 };
 
 // Only the members up to the goal are declared; nothing after it is used here.
@@ -560,10 +552,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -688,12 +676,6 @@ public:
     BSPathingLocation Location;
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t uiRefCount;
 };
 
 // Only the members up to the goal are declared; nothing after it is used here.

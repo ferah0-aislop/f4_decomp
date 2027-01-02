@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -185,12 +186,6 @@ class __declspec(align(16)) NiPoint4
 {
 public:
     float x, y, z, w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
 };
 
 class NiPlane

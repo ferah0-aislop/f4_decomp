@@ -58,14 +58,6 @@ bool FUN_1407d6090(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t
 
 // @f4 0x1407d60b0
 namespace f4m_1407d60b0 {
-// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
-class NiPoint3
-{
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
 // The block of a BSTArray that keeps up to N bytes of elements inside the object.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -120,11 +112,6 @@ template BSTArrayIterator<NiPoint3> BSTArray<NiPoint3, BSTSmallArrayHeapAllocato
 
 // @f4 0x1407d6150
 namespace f4m_1407d6150 {
-class NiPoint3 {
-public:
-    float x, y, z;
-};
-
 template<unsigned Bytes> class BSTSmallArrayHeapAllocator {
 protected:
     unsigned capacity : 31;
@@ -214,8 +201,6 @@ bool FUN_1407d6290(HashMap_1407d6290* a_map, void** a_key)
 
 // @f4 0x1407d62e0
 namespace f4m_1407d62e0 {
-struct NiPoint3;  // NiPoint3
-
 // A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
 template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {

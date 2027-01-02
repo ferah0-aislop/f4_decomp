@@ -928,12 +928,6 @@ public:
 
 
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 
 

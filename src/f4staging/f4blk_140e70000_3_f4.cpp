@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -196,11 +197,6 @@ public:
 };
 
 
-
-struct AITimeStamp
-{
-    float fTime;
-};
 
 class MiddleHighProcessData
 {

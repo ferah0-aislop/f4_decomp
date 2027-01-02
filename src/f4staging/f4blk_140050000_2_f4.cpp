@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140050000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 
 // @f4 0x140052af0
@@ -61,19 +62,6 @@ struct AutoMemContext
 
 // src: RTTI
 class BGSMaterialSwap;
-
-// src: PC_PDB_2019 BaseFormComponent
-class BaseFormComponent
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void CopyComponent(BaseFormComponent* apCopyFC);
-};
 
 // src: PC_PDB_2019 TESModel
 class TESModel : public BaseFormComponent

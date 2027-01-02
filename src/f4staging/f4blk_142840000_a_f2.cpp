@@ -9,14 +9,6 @@
 
 // @f4 0x14284a3f0
 namespace f4m_14284a3f0 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x, y, z;
-};
-
 namespace BSRandom {
     float Float(float fMin, float fMax);
     int Int(int iMin, int iMax);

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_7_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <float.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
@@ -19,7 +20,6 @@ class ExtraDataList;
 class ExtraSayToTopicInfo;
 class MenuTopicManager;
 class NiAVObject;
-class NiPoint3;
 class PlayerCamera;
 class PlayerCharacter;
 class TESObjectREFR;
@@ -69,10 +69,6 @@ extern void FUN_140ca3f50(MenuTopicManager *self, class TESObjectREFR *apRef,
                           class BGSScene *apCurrentScene,
                           bool abShutMenu) throw();
 
-class NiPoint3 {
-public:
-  float x, y, z;
-};
 struct __declspec(align(16)) AlignedPoint : NiPoint3 {
   float w;
 };

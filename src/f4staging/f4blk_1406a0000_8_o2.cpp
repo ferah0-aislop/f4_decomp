@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -28,12 +29,6 @@ public:
         }
         return result;
     }
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    uint32_t refCount;
 };
 
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted

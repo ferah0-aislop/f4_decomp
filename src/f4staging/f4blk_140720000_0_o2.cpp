@@ -85,12 +85,6 @@ class TESFile;
 class TESCustomPackageData;
 class IProcedureTreeVisitor;
 
-// src: PC_PDB_2019 (layout); virtual functions: modding community
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
 
 // src: PC_PDB_2019
 struct PACKAGE_DATA {

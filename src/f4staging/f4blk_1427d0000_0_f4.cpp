@@ -2,13 +2,14 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiTArray.h"
 #include "NiRTTI.h"
 
@@ -76,8 +77,6 @@ public:
 // The shared symbol map binds the settings reset called at the end of this constructor under this name.
 struct Settings;
 void ResetSettingsDefaults(Settings* settings);
-
-struct NiBound;
 
 class BSFadeNode : public NiNode
 {
@@ -148,7 +147,6 @@ class NiAlphaProperty;
 class NiCullingProcess;
 class NiExtraDataContainer;
 class BSLight;
-
 
 
 // src: PC_PDB_2019 NiPointer<NiNode>
@@ -251,16 +249,6 @@ class NiTransform
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-};
-// src: PC_PDB_2019 NiBound
-class NiBound
-{
-  public:
-    NiPoint3 m_kCenter;
-    union {
-        float m_fRadius;
-        int m_iRadiusAsInt;
-    };
 };
 // src: PC_PDB_2019 NiTFlags<unsigned __int64,NiAVObject>
 template <class T, class Owner> class NiTFlags

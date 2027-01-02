@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428b0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiBound.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -618,7 +619,6 @@ extern "C" void FUN_1428be820(Cls_1428be820* self, Cls_1428be820_arg* arg)
 
 // @f4 0x1428beb80
 namespace f4m_1428beb80 {
-class NiBound { public: float x, y, z, r; };
 class NiCullingProcess;
 class NiAVObject
 {

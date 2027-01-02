@@ -4,6 +4,8 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -11,7 +13,6 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "NoOpPreviousValueFunctor.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x140e465d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -109,10 +110,6 @@ public:
     unsigned flags;
     float minDelay, maxDelay;
   } Data;
-};
-class AITimeStamp {
-public:
-  float fTimeStamp;
 };
 class BGSAttractionObject {
 public:

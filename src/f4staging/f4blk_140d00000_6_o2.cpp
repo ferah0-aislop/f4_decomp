@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
@@ -977,16 +978,6 @@ void BGSLoadGameBuffer::LoadDataHalf(float* apData, unsigned int auiSize)
 
 // @f4 0x140d06f80
 namespace f4m_140d06f80 {
-class NiPoint4 {
-public:
-    float x, y, z, w;
-};
-
-class NiMatrix3 {
-public:
-    NiPoint4 m_pEntry[3];
-};
-
 class NiQuaternion {
 public:
     float x;

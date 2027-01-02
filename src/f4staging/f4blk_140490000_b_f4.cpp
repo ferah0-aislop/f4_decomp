@@ -3,6 +3,9 @@
 #define TESFORM_HELPERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiMatrix3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -13,7 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
 
 // @f4 0x14049b6c0
@@ -170,21 +172,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-class NiMatrix3
-{
-public:
-    NiPoint4 m_pEntry[3];
-};
-
 class NiTransform
 {
 public:
@@ -247,7 +234,6 @@ public:
 };
 
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;

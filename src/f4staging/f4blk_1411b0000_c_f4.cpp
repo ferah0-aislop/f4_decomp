@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BSTArray.h"
@@ -233,10 +235,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-struct AITimer
-{
-    float fStartTime, fDuration; // names inferred
-};
 
 class CombatController : public CombatEventSource
 {
@@ -720,21 +718,6 @@ public:
     NiPointer<CombatSuppressiveFireBehavior> spBehavior;                // 40
     uint32_t eType;                                                     // 48
     uint32_t Flags;                                                     // 4c
-};
-
-// src: PC_PDB_2019 (AITimer; 8 bytes)
-class AITimer
-{
-public:
-    float fStartTime;           // 00
-    float fTargetTime;          // 04
-};
-
-// src: PC_PDB_2019 (AITimeStamp; 4 bytes)
-class AITimeStamp
-{
-public:
-    float fTime;                // 00
 };
 
 class CombatCoverLocation;

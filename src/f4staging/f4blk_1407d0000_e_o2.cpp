@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1407d0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSGraphics_SetRenderTargetMode.h"
@@ -166,12 +167,6 @@ public:
 
 // A BSTArray of references.  src: PC_PDB_2019 (BSTArray layout)
 class Unknown1407de210RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// A 2-float point.  src: PC_PDB_2019 NiPoint2
-struct NiPoint2 {
-    float x;
-    float y;
 };
 
 // The singleton base.  src: PC_PDB_2019 BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>

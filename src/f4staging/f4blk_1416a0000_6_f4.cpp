@@ -1,11 +1,11 @@
 // src/f4staging/f4blk_1416a0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "VisitAction.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1416a6b70
 namespace f4m_1416a6b70 {
@@ -165,7 +165,6 @@ template <class T> struct IdleArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
   }
 };
-class BSReadWriteLock;
 extern void FUN_141b109b0(BSReadWriteLock *);
 extern void FUN_141b10c00(BSReadWriteLock *);
 extern void FUN_1416aa7c0(void *, void *);

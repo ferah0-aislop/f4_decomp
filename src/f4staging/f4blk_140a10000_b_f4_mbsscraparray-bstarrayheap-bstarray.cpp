@@ -6,6 +6,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -170,10 +171,6 @@ public:
   T *pCurrAddPos;
   T *pCurrHeadPos;
   unsigned int Size;
-};
-
-struct NiPoint2 {
-  float x, y;
 };
 
 class HUDMarkerData {

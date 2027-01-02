@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -21,9 +23,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
 
-
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
-struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {
     NiNode* m_pkParent;

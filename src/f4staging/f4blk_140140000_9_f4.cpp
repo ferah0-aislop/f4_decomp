@@ -123,16 +123,6 @@ struct MemoryContextScope {
 
 class TESFile;
 template<class K, class V> class BSTHashMap;
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual uint32_t GetFormComponentType() const;
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void CopyComponent(BaseFormComponent* a_copy);
-    virtual void CopyComponent(BaseFormComponent* a_copy, TESForm* a_owner);
-};
 class TESBoundAnimObject : public TESForm {
 public:
     char boundState[0x48];

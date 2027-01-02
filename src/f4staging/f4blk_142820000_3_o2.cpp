@@ -2,9 +2,10 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiBound.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiRefObject.h"
-#include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -671,17 +672,6 @@ class NiAlphaProperty;
 class NiSkinInstance;
 class BSGraphicsGeometryData;
 
-struct NiTransform { // src: modding community
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
-};
-
-struct NiBound { // src: modding community
-    NiPoint3 center;
-    float radius;
-};
-
 class NiObject : public NiRefObject { // src: RTTI
 public:
     virtual const NiRTTI* GetRTTI() const;
@@ -937,21 +927,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
 
-
-struct NiMatrix3 {
-    float m_pEntry[3][4];
-};
-
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 class NiObject : public NiRefObject {
 public:

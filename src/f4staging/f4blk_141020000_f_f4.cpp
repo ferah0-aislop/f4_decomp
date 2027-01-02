@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -12,7 +15,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x14102fc80
 namespace f4m_14102fc80 {
@@ -20,7 +22,6 @@ class HandleManager;
 class AIProcess;
 class TESPackage;
 class TESObjectCELL;
-class ActorValueInfo;
 class CombatController;
 class DetectionListener;
 class CombatController;
@@ -67,14 +68,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
-};
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -103,15 +96,6 @@ public:
     uint64_t uiUnknownF8;   // meaning unknown
     uint64_t uiUnknown100;  // meaning unknown
     uint64_t uiUnknown108;  // meaning unknown
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
 };
 
 class ActorState

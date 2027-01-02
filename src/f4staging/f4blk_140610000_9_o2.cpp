@@ -959,17 +959,6 @@ namespace f4m_140619db0 {
 struct TESFile;  struct BGSSaveFormBuffer; struct BGSLoadFormBuffer; struct TBO_InstanceData;
 struct TESObjectREFR; struct BSFixedString; struct FORM; struct FORM_GROUP; struct CHUNK_ID;
 
-struct BaseFormComponent
-{
-    virtual ~BaseFormComponent() {}
-    virtual unsigned int GetFormComponentType() { return 0; }
-    virtual void InitializeDataComponent() {}
-    virtual void ClearDataComponent() {}
-    virtual void InitComponent(TESForm*) {}
-    virtual void CopyComponent(BaseFormComponent*) {}
-    virtual void CopyComponent(BaseFormComponent*, TESForm*) {}
-};
-
 
 
 struct DIALOGUE_DATA

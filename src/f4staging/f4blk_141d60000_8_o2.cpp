@@ -387,7 +387,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 
 
 
-
 class BSFlattenedBoneTree;
 
 // src: modding community, a bone index and its owning tree
@@ -527,13 +526,6 @@ class NiCollisionObject : public NiObject
 {
 };
 
-
-// src: PDB 1.10.155
-struct NiBound
-{
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
 
 // src: PDB 1.10.155
 template <class T, class Owner>

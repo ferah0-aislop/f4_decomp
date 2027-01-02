@@ -3,6 +3,8 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIUPDATEDATA_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -17,10 +19,8 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "NiUpdateData.h"
-#include "IKeywordFormBase.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
-#include "ActorValueOwner.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "OBJ_REFR.h"
 
@@ -424,14 +424,6 @@ public:
         return *this;
     }
 };
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x; y = rhs.y; z = rhs.z;
-        return *this;
-    }
-};
 class __declspec(align(16)) NiTransform {
 public:
     NiPoint4 m_Rotate[3];
@@ -793,8 +785,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
     struct Event;
 }
-
-
 
 
 

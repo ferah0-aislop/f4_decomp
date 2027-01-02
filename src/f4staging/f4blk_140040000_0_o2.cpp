@@ -1489,12 +1489,6 @@ public:
     unsigned short usItemIndex;
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFileContainer
 {
 public:

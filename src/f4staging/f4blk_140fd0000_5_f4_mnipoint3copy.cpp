@@ -3,6 +3,11 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "ActorValueOwner.h"
+#include "NiRefObject.h"
+#include "NiBound.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -16,7 +21,6 @@
 #include "NiObjectNET.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
 
@@ -91,9 +95,6 @@ struct NiTransform
     float m_fScale;
 };
 
-struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
-
-
 class NiTimeController;
 
 
@@ -121,12 +122,6 @@ public:
     static void StartAnimations(NiObjectNET* apObj);
 };
 
-
-class BSIntrusiveRefCounted
-{
-public:
-    unsigned int uiRefCount;  // +08 in a class with a vtable
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -343,13 +338,6 @@ public:
     virtual void EventSuccessfullyProcessed();
     virtual void SetNotifyOnLoad(bool abValue);
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arspGraphManager) const;
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 

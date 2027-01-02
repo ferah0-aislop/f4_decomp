@@ -3,6 +3,10 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
@@ -18,7 +22,6 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 
 // @f4 0x140f10200
 namespace f4m_140f10200 {
@@ -354,13 +357,6 @@ public:
     unsigned char ucPreferredSpeed;             // +0x2B
 };
 
-class AITimer
-{
-public:
-    float fUnknown00;   // meaning unknown
-    float fUnknown04;   // meaning unknown
-};
-
 class AIProcess
 {
 public:
@@ -461,12 +457,6 @@ public:
     signed char cNotifying;                                 // +0x50
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
 class TESFile;
 class TESFileContainer
 {
@@ -479,13 +469,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-};
-
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class BSActiveGraphIfInactiveEvent;
@@ -523,15 +506,6 @@ public:
     unsigned short usRefScale;                   // +0x108
     unsigned char eModelState;                   // +0x10A
     bool bPredestroyed;                          // +0x10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;              // +0x08 meaning unknown
-    unsigned char ucUnknown10;     // +0x10 meaning unknown
 };
 
 class ActorState

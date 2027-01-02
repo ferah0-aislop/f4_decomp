@@ -5,6 +5,7 @@
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
 #include "BSFastNavmeshEdgeHandle.h"
+#include "NiPoint3.h"
 
 
 // @f4 0x14101fbb0
@@ -19,16 +20,6 @@ public:
     T* p;
 };
 
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {
@@ -371,16 +362,6 @@ public:
     T* p;
 };
 
-
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arRhs) : x(arRhs.x), y(arRhs.y), z(arRhs.z) {}
-};
 
 template <class T>
 class CombatFlagsT {

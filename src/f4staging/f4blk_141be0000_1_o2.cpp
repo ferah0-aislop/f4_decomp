@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -457,20 +458,6 @@ bool FUN_141be1360(float maxTime, NiAVObject* first, NiAVObject* second,
 // @f4 0x141be1580
 namespace f4m_141be1580 {
 class NiAVObject;
-
-class NiMatrix3
-{
-public:
-    float m_pEntry[3][4];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;    // +0x00
-    NiPoint3 m_Translate;  // +0x30
-    float m_fScale;        // +0x3c
-};
 
 class NiBound
 {

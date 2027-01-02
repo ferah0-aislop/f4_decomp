@@ -2,12 +2,13 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BaseFormComponent.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
-#include "BSReadWriteLock.h"
 
 // @f4 0x1403baab0
 namespace f4m_1403baab0 {
@@ -25,11 +26,6 @@ public:
 
 private:
     uint32_t previous;
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
 };
 
 class TESFileArray;
@@ -74,7 +70,6 @@ public:
 private:
     T* ptr;
 };
-
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

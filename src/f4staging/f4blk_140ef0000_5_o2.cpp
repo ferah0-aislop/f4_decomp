@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ef0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiPoint2.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -932,12 +933,6 @@ namespace f4m_140ef5c90 {
 // Current time in milliseconds.
 extern uint64_t DAT_145b5b6d8;
 
-struct NiPoint2
-{
-    float x;
-    float y;
-};
-
 struct EaseOutInterpolator
 {
 };
@@ -972,12 +967,6 @@ void PointInterpolator::FUN_140ef5c90(EaseOutInterpolator&, GetCurrentPositionFu
 
 // @f4 0x140ef5ce0
 namespace f4m_140ef5ce0 {
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
-
 class EaseOutInterpolator;
 class GetCurrentPositionFunctor;
 extern uint64_t DAT_145b5b6d8;

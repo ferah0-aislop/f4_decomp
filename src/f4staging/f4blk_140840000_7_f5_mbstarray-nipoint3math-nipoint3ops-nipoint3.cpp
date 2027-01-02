@@ -7,6 +7,8 @@
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimer.h"
+#include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -263,13 +265,6 @@ class CombatBehaviorTree;
 class CombatBehaviorThread;
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -418,11 +413,6 @@ extern float DAT_14371fdd8;
 
 class BSNavmeshInfo;
 class BSPathingCell;
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -800,13 +790,6 @@ class CombatBehaviorTree;
 class CombatBehaviorThread;
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -955,11 +938,6 @@ extern float DAT_14371fdd8;
 
 class BSNavmeshInfo;
 class BSPathingCell;
-
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 

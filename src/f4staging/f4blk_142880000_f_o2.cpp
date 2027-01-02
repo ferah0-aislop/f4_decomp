@@ -5,12 +5,6 @@
 
 // @f4 0x14288ff60
 namespace f4m_14288ff60 {
-// A 2D point of the image-space effect.  src: PDB 1.10.155
-struct NiPoint2 {
-    float x;  // 0x00
-    float y;  // 0x04
-};
-
 // The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
 // the allocator whose heap block gets reserved.  src: PDB 1.10.155
 struct AllocatorFunctor {

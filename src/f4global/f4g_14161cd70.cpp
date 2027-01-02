@@ -1,15 +1,10 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "NiMatrix3.h"
 #include "hkPlanarPrelude.h"
 #include <DirectXMath.h>
 #include <math.h>
 #include "hkbGeneratorOutput.h"
-
-class NiMatrix3
-{
-public:
-    float entry[3][4];
-};
 
 class NiPoint3_14161cd70
 {

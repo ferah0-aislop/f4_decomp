@@ -3,6 +3,7 @@
 #define BGSOBJECTINSTANCE_CONSTRUCTOR
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -231,11 +232,6 @@ struct BIPOBJECT
     uint64_t uiUnknown40; // meaning unknown
     uint64_t uiUnknown48; // meaning unknown
     unsigned char uiUnknown50; // meaning unknown
-};
-
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
 };
 
 class BipedAnim : public BSIntrusiveRefCounted

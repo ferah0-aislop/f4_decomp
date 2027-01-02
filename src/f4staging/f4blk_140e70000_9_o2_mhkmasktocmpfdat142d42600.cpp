@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_MASKTOCMP_F DAT_142d42600
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 extern "C" __declspec(align(16)) const int DAT_142d42600[64];
 
@@ -14,14 +15,6 @@ namespace f4m_140e79f30 {
 class Actor;
 class TESForm;
 class BGSSaveLoadFile;
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class BGSSaveGameBuffer
 {

@@ -5,6 +5,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_DESTRUCTOR_ITERATORS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
@@ -36,14 +37,6 @@ struct Entry;
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the destructor and Clear with its parameter);
 // both with their bodies as the template defines them
 
-
-// src: PDB 1.10.155 (member, the destructor)
-struct BSIntrusiveRefCounted
-{
-    ~BSIntrusiveRefCounted() {}
-
-    unsigned int uiRefCount;
-};
 
 namespace BSScript
 {

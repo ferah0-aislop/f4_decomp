@@ -1,15 +1,10 @@
 #include "f4_common.h"
+#include "BaseFormComponent.h"
 
 // src: PC_PDB_2019 0x140319620
 // Shared/TESForms/Objects/TESFurniture.cpp
 
 class ContainerObject;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESContainer : public BaseFormComponent
 {

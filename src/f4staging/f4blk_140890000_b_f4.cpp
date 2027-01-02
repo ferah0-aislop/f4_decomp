@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BGSEquipIndex.h"
@@ -77,11 +78,6 @@ public:
     TBO_InstanceData* instanceData;
 };
 
-
-struct AITimeStamp
-{
-    float fTime;
-};
 
 template <class T>
 class CombatBehaviorContext

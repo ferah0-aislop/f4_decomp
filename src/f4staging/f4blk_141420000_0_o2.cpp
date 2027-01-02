@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141420000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
 
@@ -146,12 +147,6 @@ struct StreamBuffer
 };
 
 }
-
-// src: PDB 1.10.155
-struct BSIntrusiveRefCounted
-{
-    uint32_t uiRefCount;
-};
 
 // src: RTTI; slots and members from PDB 1.10.155
 class BSStorage : public BSIntrusiveRefCounted

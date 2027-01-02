@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -235,11 +236,6 @@ public:
     NiAVObject* GetAt(unsigned int index) const { return m_kChildren.GetAt(index); }
 
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
-};
-
-// src: RTTI (BSIntrusiveRefCounted)
-struct BSIntrusiveRefCounted {
-    uint32_t refCount;  // 08
 };
 
 // src: RTTI (BSShaderMaterial)

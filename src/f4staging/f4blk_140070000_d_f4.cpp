@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140070000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
 
 
 // @f4 0x14007d340
@@ -48,12 +49,6 @@ class TESFullName : public BaseFormComponent
 {
 public:
     void* fullName;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "TESForm.h"
@@ -101,7 +102,6 @@ class Actor;
 class BGSDefaultObjectManager;
 class BGSKeyword;
 class ExtraDataList;
-class NiPoint3;
 class TES;
 class TESFurniture;
 class TESIdleForm;
@@ -114,7 +114,6 @@ struct SubgraphIdentifier;
 
 
 
-class NiPoint3 { public: float x, y, z; };
 class KeywordBase {
 public:
     virtual ~KeywordBase();

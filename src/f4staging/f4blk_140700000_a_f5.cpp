@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <float.h>
@@ -242,10 +243,6 @@ public:
   void SetNodeFailed() throw();
 };
 
-class AITimeStamp {
-public:
-  float fTime;
-};
 class TESIdleForm;
 
 class BGSProcedureUseIdleMarkerExecState {

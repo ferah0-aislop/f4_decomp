@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -216,21 +217,6 @@ protected:
 // The memory manager's storage and its initialisation fence.
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
-
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& pt)
-    {
-        x = pt.x;
-        y = pt.y;
-        z = pt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 class TESForm;

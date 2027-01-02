@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSExtraData.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -456,12 +457,6 @@ namespace BSStringPool
     class Entry;
 }
 
-
-// src: PDB 1.10.155 (member, the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int uiRefCount;
-};
 
 // src: PDB 1.10.155 (the intrusive reference-count policy: Acquire and Release with their parameters)
 template <class T>

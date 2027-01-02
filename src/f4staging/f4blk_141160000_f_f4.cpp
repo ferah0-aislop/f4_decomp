@@ -4,6 +4,12 @@
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "IKeywordFormBase.h"
+#include "MagicTarget.h"
+#include "ActorValueOwner.h"
+#include "AITimer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -16,7 +22,6 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
-#include "IKeywordFormBase.h"
 #include "CombatPathingGoalPolicy.h"
 #include "CombatBehaviorStack.h"
 #include "CombatEventSource.h"
@@ -309,7 +314,6 @@ struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class IAnimationGraphManagerHolder { public: virtual ~IAnimationGraphManagerHolder(); };
-class ActorValueOwner { public: virtual ~ActorValueOwner(); };
 
 // Layout not modelled (48 bytes).
 struct OBJ_REFR
@@ -337,13 +341,6 @@ public:
     uint32_t uiUnknown10C;              // meaning unknown
 };
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 class ActorState
 {
 public:
@@ -367,7 +364,6 @@ template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
 };
-struct AITimeStamp { float fTimeStamp; };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState,
     public BSTEventSink<BSMovementDataChangedEvent>, public BSTEventSink<BSTransformDeltaEvent>,
@@ -525,13 +521,6 @@ class CombatDelegateBase;
 class CombatBehaviorTree;
 
 enum COMBAT_STANCE : int;
-// A countdown measured on the AI clock (member names are guesses).
-class AITimer
-{
-public:
-    float fStartTime;  // +00
-    float fDuration;   // +04
-};
 
 class CombatController : public CombatEventSource
 {
@@ -630,10 +619,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;  // the thread's 
 class CombatObject : public NiRefObject {};
 
 class BSPathingCell;
-struct BSIntrusiveRefCounted
-{
-    long uiRefCount;
-};
 
 // BSPathingRequest members from the 2019 symbols; the member types are cut down to their sizes.
 class BSPathingLocation

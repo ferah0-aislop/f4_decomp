@@ -1,9 +1,10 @@
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiRefObject.h"
+#include "NiPoint3.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "NiRefObject.h"
 #include "NiObject.h"
 #include "BSContainer_ForEachResult.h"
 
@@ -35,7 +36,6 @@ inline void operator delete(void* p)
     MemoryManager::GetSingleton().Deallocate(p, false);
 }
 
-
 class NiAVObject;
 class NiNode;
 class TESObjectCELL;
@@ -43,7 +43,6 @@ class BGSImpactData;
 class BGSDecalEmitter;
 
 
-class NiPoint3 { public: float x, y, z; };
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiMatrix3
 {

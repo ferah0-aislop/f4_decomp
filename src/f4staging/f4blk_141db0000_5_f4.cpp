@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGN_COPY
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -18,11 +19,6 @@ namespace f4m_141db5430 {
 // Minimal stand-ins for the Havok/BS types this object is built from.
 struct hkaNpRagdollRaycastInterface {
     virtual ~hkaNpRagdollRaycastInterface() {}
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned int uiRefCount;
-    unsigned int uiPadding;
 };
 
 struct ConstrainedSystem;

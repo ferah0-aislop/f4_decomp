@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
+#include "AITimeStamp.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -214,11 +215,6 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
 
 // @f4 0x141030c90
 namespace f4m_141030c90 {
-
-// src: PDB 1.10.155
-struct AITimeStamp {
-    float fTimeStamp;
-};
 
 // src: PDB 1.10.155
 struct BSPointerHandle {

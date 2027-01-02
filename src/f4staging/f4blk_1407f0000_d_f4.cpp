@@ -16,10 +16,6 @@
 
 // @f4 0x1407fd040
 namespace f4m_1407fd040 {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
 struct TESFileContainer {
     const class TESFileArray* pSourceFiles;
 };

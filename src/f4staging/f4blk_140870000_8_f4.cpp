@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
 #include "f4_common.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -66,11 +67,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;
@@ -204,11 +200,6 @@ public:
   BGSLoadGameBuffer *pBuffer;
 };
 
-class AITimer {
-public:
-  float fStart;
-  float fEnd;
-};
 template <class T> class CombatFlagsT {
 public:
   T iFlags;

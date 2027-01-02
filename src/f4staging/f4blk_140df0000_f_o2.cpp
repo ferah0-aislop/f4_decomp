@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140df0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ActorValueOwner.h"
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -154,11 +155,6 @@ void FUN_140dff8d0(Owner* self)
 // @f4 0x140dff900
 namespace f4m_140dff900 {
 class ActorValueInfo;
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 class ActorBaseParts
 {
 public:
@@ -225,12 +221,6 @@ extern "C" unsigned char DAT_145c08da0[];
 
 
 struct NiNode;
-
-struct NiTransform {
-    unsigned char pad_0000[0x30];
-    NiPoint3 m_Translate;
-    float m_fScale;
-}; // src: PDB 1.10.155
 
 
 struct BoneBasePointer {
