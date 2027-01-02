@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 class ActorValueInfo;
 class BGSProjectile;
@@ -17,7 +18,6 @@ class MagicItem;
 class Projectile;
 
 namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 namespace MagicSystem {
@@ -68,7 +68,7 @@ template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BST
     iterator end() { return iterator(size ? static_cast<T *>(data) + size : 0); }
     template <class Functor> void ForEach(Functor &arFunctor) {
         for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter) {
-            if (arFunctor(*kIter) != BSContainer::Continue)
+            if (arFunctor(*kIter) != BSContainer::kContinue)
                 break;
         }
     }
@@ -463,7 +463,7 @@ BSContainer::ForEachResult FUN_140c68790(MagicCaster::FindTargetsInAreaFunctor &
             actor)
             visitor.rCaster.ExplodeActor(actor, actor->data.Location, visitor.pEffectItem);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 inline BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TESObjectREFR *apObject) {

@@ -22,6 +22,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bd4740
 namespace f4m_140bd4740 {
@@ -385,11 +386,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Manager>

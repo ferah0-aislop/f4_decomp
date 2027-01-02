@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140cc81e0
@@ -34,7 +35,8 @@ public:
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32 {

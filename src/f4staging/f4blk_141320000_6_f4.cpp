@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "BSAutoWriteLock.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141326740
 namespace f4m_141326740 {
@@ -255,7 +256,8 @@ public:
 } // namespace BSScript
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 template <class Key, class Value> struct BSTScatterTableEntry {
   Key kKey;

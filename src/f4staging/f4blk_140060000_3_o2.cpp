@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140063010
 namespace f4m_140063010 {
@@ -212,7 +213,8 @@ namespace
 namespace f4m_1400630a0 {
 struct TESObjectCELL;
 struct TESObjectLAND;
-namespace BSContainer { enum ForEachResult { kContinue = 1, kStop = 0 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 extern "C" {
 extern unsigned char DAT_1436ceb40[];

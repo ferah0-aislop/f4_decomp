@@ -18,6 +18,7 @@
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140be10d0
 namespace f4m_140be10d0 {
@@ -292,10 +293,9 @@ int FUN_140be1500(const PartArray140be1500& arArray, const BGSLocalizedString& a
 namespace f4m_140be1590 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct Actor;
@@ -374,7 +374,9 @@ namespace f4m_140be1660 {
 // src: PC_PDB_2019 0x140be1660
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTSmallArray<VATSMenuPrivate::ActionInfo,3> (0xb8 bytes); only visited here.
@@ -491,11 +493,9 @@ namespace f4m_140be1840 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
@@ -657,11 +657,9 @@ ForEachResult PotentialVATSTargetArray::FUN_140be18e0(const FindValidTargetFunct
 namespace f4m_140be1980 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The heap or local block of a BSTSmallArray: the top bit of the first word says the local buffer is in use.
@@ -728,7 +726,7 @@ public:
     BSContainer::ForEachResult operator()(const VATSMenuPrivate::ActionInfo& arInfo)
     {
         rspTarget = arInfo.spTarget;
-        return rspTarget ? BSContainer::Stop : BSContainer::Continue;
+        return rspTarget ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     NiPointer<NiRefObject>& rspTarget;
@@ -740,11 +738,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -796,11 +794,9 @@ uint32_t ElementArray::FUN_140be1a50(ElementVisitor* visitor) const
 namespace f4m_140be1ac0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class HandleManager;
@@ -1082,7 +1078,7 @@ struct ValidTargetProjectileLambda
     {
         if (arspProjectile.get() && arspProjectile->unresolved_vfunc_199())
             rbFound = VATSMenuPrivate::IsValidVATSTarget(arspProjectile->GetHandle(), true);
-        return rbFound ? BSContainer::Stop : BSContainer::Continue;
+        return rbFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& rbFound;
@@ -1094,7 +1090,7 @@ class lambda_95bba1a93511a131db6e19e31bfe92c0
 public:
     BSContainer::ForEachResult operator()(ProjectilePointer& arspProjectile)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (FUN_140fc91c0(arspProjectile))
             eResult = rFunctor(arspProjectile);
         return eResult;
@@ -1109,11 +1105,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

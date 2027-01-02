@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's members,
 // layouts)
@@ -25,12 +26,6 @@ inline void* BSTArrayHeapAllocator::QBuffer()
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
 }
 
 namespace BSStringPool
@@ -206,7 +201,7 @@ struct PropertyGroupPrinter
                 bprintedProperties = FUN_140544590(spobj, ptype, apGroup, svarNamesA, apVM, asVarMatchPattern, printLocalHeader) ||
                                      bprintedProperties;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTSmartPointer<BSScript::PropertyGroupInfo>& pungroupedGroup;
@@ -226,11 +221,11 @@ template <>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo>, BSTArrayHeapAllocator>::ForEach<PropertyGroupPrinter>(
     const PropertyGroupPrinter& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayIterator<BSTSmartPointer<BSScript::PropertyGroupInfo> > it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

@@ -4,6 +4,7 @@
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x142216770
@@ -441,10 +442,7 @@ namespace Scaleform
                 Value Invoker;
             };
 
-            enum BuiltinType
-            {
-                NumBuiltins = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             template <class T, int Count>
             class ASStringBuiltinManagerT

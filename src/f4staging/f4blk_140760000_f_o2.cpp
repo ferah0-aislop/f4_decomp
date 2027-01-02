@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14076fd10
 namespace f4m_14076fd10 {
@@ -87,11 +88,8 @@ namespace f4m_14076fe60 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 return type, with the continue value inferred from the traversal
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

@@ -4,6 +4,7 @@
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1421740e0 (function name, parameter names result and s, local names outputVector, match, nameTable, nameEntrySize, nameCount, name and value)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -713,12 +714,6 @@ namespace Scaleform
                 unsigned long Flags;
                 Extra Bonus;
                 VU value;
-            };
-
-            // src: PDB 1.10.155 (enumeration, enumerator AS3Builtin_empty_; 65 entries in all)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
             };
 
             // src: PDB 1.10.155 (class, base)

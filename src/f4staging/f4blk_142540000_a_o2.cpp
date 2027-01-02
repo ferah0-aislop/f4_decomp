@@ -8,6 +8,7 @@
 #include "NiPoint3A.h"
 #include <new>
 #include "MovementAgent.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14254a1e0
 namespace f4m_14254a1e0 {
@@ -509,11 +510,9 @@ Entry168** FUN_14254a8a0(Entry168** iterator)
 namespace f4m_14254a8b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (NiPoint2, 8 bytes)
@@ -552,16 +551,16 @@ struct CheckPathAgainstPolygonFunctor
 // src: PC_PDB_2019 0x14254a8b0
 BSContainer::ForEachResult CheckPathAgainstPolygonFunctor::operator()(const NiPoint3A& arEdgeVert0, const NiPoint3A& arEdgeVert1)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (uint32_t i = 0; i < kPoints.size - 1; ++i)
     {
-        if (eResult != BSContainer::FER_CONTINUE)
+        if (eResult != BSContainer::kContinue)
             break;
         const NiPoint3A& pNext = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i + 1];
         const NiPoint3A& pCur = static_cast<const NiPoint3A*>(kPoints.QBuffer())[i];
         bIntersects = BSNavmeshMath::Find2DIntersection(NiPoint2(pCur), NiPoint2(pNext), NiPoint2(arEdgeVert0), NiPoint2(arEdgeVert1));
         if (bIntersects)
-            eResult = BSContainer::FER_STOP;
+            eResult = BSContainer::kStop;
     }
     return eResult;
 }

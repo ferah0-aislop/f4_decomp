@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a96590
 namespace f4m_140a96590 {
@@ -256,7 +257,8 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArrayIterator

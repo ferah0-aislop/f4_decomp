@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400cc220
 namespace f4m_1400cc220 {
@@ -243,11 +244,9 @@ namespace f4m_1400cc730 {
 // ForEachResult, iterator and the Remove helpers below are reasoned names (only ConditionalRemove and Remove are from the symbols).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The engine's pooled string: equal strings share one data pointer, so == compares pointers.
@@ -330,7 +329,7 @@ struct RemovePairsWithValue
     BSContainer::ForEachResult operator()(BSTTuple<BSFixedString, BSFixedString>& arPair, bool& abRemove) const
     {
         abRemove = arPair.second == rValue;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -340,8 +339,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator iter = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (iter != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove;
         eResult = aFunctor(*iter, bRemove);
@@ -370,11 +369,9 @@ class TESQuest;
 // ForEachResult, the iterator and the Remove helpers below are reasoned names (only ConditionalRemove is from the symbols).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Only pAlias (+0x08) is read here; the other two names are reasoned, the size (0x18) is from the code.
@@ -457,10 +454,10 @@ struct RemoveAliasFunctor
     BSContainer::ForEachResult operator()(BGSRefAliasInstanceData& arData, bool& abRemove) const
     {
         abRemove = false;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arData.pAlias == pAlias)
         {
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
             abRemove = true;
         }
         return eResult;
@@ -473,8 +470,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator iter = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (iter != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove;
         eResult = aFunctor(*iter, bRemove);

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404974f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -25,7 +26,8 @@ class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

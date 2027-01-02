@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141376930
 namespace f4m_141376930 {
@@ -53,7 +54,7 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
 }
 
 namespace BSScript {

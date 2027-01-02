@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d6a120
 namespace f4m_140d6a120 {
@@ -71,15 +72,16 @@ public:
 
 
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class NiNode : public NiAVObject
 {
 public:
     template<class F> BSContainer::ForEachResult ForEachChild(const F& visit) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (unsigned int i = 0; result == BSContainer::kContinue && i < m_kChildren.m_usSize; ++i)
         {
             NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
             if (child)
@@ -108,13 +110,13 @@ BSContainer::ForEachResult ResetToggle(NiAVObject* apObject)
         NiNode* node = apObject->IsNode();
         if (node && (node->m_kWorldBound.m_fRadius != 0.0f || node->GetRTTI() == &DAT_146098dd0 || node->GetRTTI() == &DAT_145fff0b8)) {
             struct Visitor {
-                BSContainer::ForEachResult operator()(NiAVObject* c) const { ResetToggle(c); return BSContainer::Continue; }
+                BSContainer::ForEachResult operator()(NiAVObject* c) const { ResetToggle(c); return BSContainer::kContinue; }
             };
             node->ForEachChild(Visitor());
         }
         apObject->m_uFlags.flags &= ~(1ULL << 43);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 }

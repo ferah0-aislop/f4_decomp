@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BaseExtraList.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 class Actor;
 class ActorEquipManager;
@@ -30,7 +31,6 @@ struct LOADED_REF_DATA;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
 }
 
 extern void FUN_141b109b0(BSReadWriteLock* self);   // BSReadWriteLock::LockForWrite
@@ -232,8 +232,8 @@ public:
         unsigned short usFlags;             // 0x24
     };
     template <class Functor> BSContainer::ForEachResult ForEachStack(Functor& arFunctor) {
-        BSContainer::ForEachResult eresult = BSContainer::Continue;
-        for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack)
+        BSContainer::ForEachResult eresult = BSContainer::kContinue;
+        for (Stack* pstack = spStackData; eresult == BSContainer::kContinue && pstack; pstack = pstack->spNextStack)
             eresult = arFunctor(*pstack);
         return eresult;
     }
@@ -494,7 +494,7 @@ struct IsOnlyEquippedStack {
             if (FUN_1401a5940(pStack, &arStack))
                 bResult = false;
         }
-        return bResult ? BSContainer::Continue : BSContainer::Stop;
+        return bResult ? BSContainer::kContinue : BSContainer::kStop;
     }
     const BGSInventoryItem::Stack*& pStack;
     bool& bResult;
@@ -504,9 +504,9 @@ struct FindCompatibleStackID {
     FindCompatibleStackID(const BGSInventoryItem::Stack*& arStack, unsigned int& aruiStackID) : pStack(arStack), uiStackID(aruiStackID) {}
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack& arStack) {
         if (FUN_1401a5900(&arStack, pStack))
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         ++uiStackID;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
     const BGSInventoryItem::Stack*& pStack;
     unsigned int& uiStackID;

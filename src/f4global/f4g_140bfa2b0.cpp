@@ -2,15 +2,10 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class BGSKeyword;
@@ -123,7 +118,7 @@ struct lambda_d1ab9ddcb7088005ab87464afe58528c
 // src: PC_PDB_2019 0x140bfa2b0
 BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(TESForm* apForm) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (apForm && !IsFormDeleted(apForm))
     {
         BGSConstructibleObject* pobj = static_cast<BGSConstructibleObject*>(apForm);
@@ -164,7 +159,7 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                 }
 
                 bfound = true;
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
             }
         }
     }

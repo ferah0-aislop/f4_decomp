@@ -4,6 +4,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402130f0
 namespace f4m_1402130f0 {
@@ -296,11 +297,8 @@ namespace f4m_140213ee0 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

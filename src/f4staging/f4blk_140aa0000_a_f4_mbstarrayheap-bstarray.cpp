@@ -13,6 +13,7 @@
 #include <new>
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140aaa6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -459,12 +460,8 @@ inline void operator delete(void* apPtr)
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSIntrusiveRefCounted
@@ -599,11 +596,11 @@ public:
     template <class TCallback>
     BSContainer::ForEachResult ForEach(TCallback& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = functor(*iter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -910,7 +907,7 @@ void HUDRadiationModel::AcquireActiveRadiationEffects()
             {
                 AddActiveEffect(damageData);
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         };
         DAT_145aa4388->ForEachActiveEffect(addRadsEffect);
     }

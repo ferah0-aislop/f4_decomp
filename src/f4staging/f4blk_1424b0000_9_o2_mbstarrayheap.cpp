@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424b92b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,12 +17,8 @@ namespace f4m_1424b92b0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: QSize, operator[], AddUninitialized and Add
@@ -83,7 +80,7 @@ BSContainer::ForEachResult lambda_a8f557d92100d7ad574153da7e7675f9::operator()(c
     if (uiIndex != 0xffffffff)
         arOUTPrecutIDsA.Add(aPrecutID);
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1424b92b0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

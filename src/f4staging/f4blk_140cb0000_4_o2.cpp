@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cb4020
 namespace f4m_140cb4020 {
@@ -31,18 +32,16 @@ protected:
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 
 	template <class T> struct ArrayElementDeleter
 	{
 		__forceinline ForEachResult operator()(T*& arpElement)
 		{
 			delete arpElement;
-			return Continue;
+			return kContinue;
 		}
 	};
 }
@@ -83,10 +82,10 @@ public:
 	{
 		for (auto& element : *this)
 		{
-			if (functor(element) == BSContainer::Stop)
-				return BSContainer::Stop;
+			if (functor(element) == BSContainer::kStop)
+				return BSContainer::kStop;
 		}
-		return BSContainer::Continue;
+		return BSContainer::kContinue;
 	}
 };
 
@@ -324,10 +323,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -411,11 +408,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

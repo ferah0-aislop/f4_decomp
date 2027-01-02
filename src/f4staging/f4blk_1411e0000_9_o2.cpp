@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1411e90f0
 namespace f4m_1411e90f0 {
@@ -551,10 +552,9 @@ template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSScra
 namespace f4m_1411e9a70 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -650,10 +650,9 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace f4m_1411e9b40 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

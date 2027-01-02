@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408b12a0
 namespace f4m_1408b12a0 {
@@ -133,10 +134,8 @@ public:
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // A BSScrapArray<BSPathingLocation>.

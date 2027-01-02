@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14270e450
 namespace f4m_14270e450 {
@@ -116,11 +117,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

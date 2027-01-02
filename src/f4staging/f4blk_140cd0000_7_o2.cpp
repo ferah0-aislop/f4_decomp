@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cd76a0
 namespace f4m_140cd76a0 {
@@ -365,7 +366,8 @@ class BGSReconstructFormsInAllFilesMap;
 class BGSSaveLoadGame { friend class BGSReconstructFormsInAllFilesMap; protected: void QueueInitPackageLocations(Actor*); };
 extern BGSSaveLoadGame* DAT_145a73360;
 struct ConstructFormData { TESForm* pForm; unsigned lowFlags : 16; unsigned initializeWorn : 1; unsigned highFlags : 15; };
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class BGSReconstructFormsInAllFilesMap { public: static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData&); };
 // src: PC_PDB_2019 0x140cd7c10
 BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedForm(const ConstructFormData& data) {
@@ -378,7 +380,7 @@ BSContainer::ForEachResult BGSReconstructFormsInAllFilesMap::InitReconstructedFo
                 actor->InitDefaultWorn(true, true);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140cd7c10
 

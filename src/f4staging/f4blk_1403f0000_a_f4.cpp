@@ -12,6 +12,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -571,11 +572,9 @@ ObjectRefHandle TESObjectREFR::DropItemIntoWorld(TESBoundObject* apObject, int a
 namespace f4m_1403fa8d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -642,9 +641,9 @@ struct GoldAmountFunctor
         if (TESContainer::IsGold(reinterpret_cast<const TESObject*>(arItem.pObject)))
         {
             ruiAmount = arItem.SumStackCounts();
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     unsigned int& ruiAmount;
@@ -683,7 +682,7 @@ unsigned int TESObjectREFR::GetGoldAmount() const
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if (func(*it) != BSContainer::Continue)
+            if (func(*it) != BSContainer::kContinue)
                 break;
         }
     }
@@ -965,7 +964,9 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1085,7 +1086,9 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESContainer;

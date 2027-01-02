@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b01010
 namespace f4m_140b01010 {
@@ -197,7 +198,8 @@ public:
     }
 };
 
-namespace BSContainer {enum ForEachResult{kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class ExtraDataList {
 public:BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
 };

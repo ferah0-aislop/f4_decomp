@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140229980
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,7 +30,8 @@ public:
 }
 
 namespace BSContainer {
-enum ForEachResult : int { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct GridLambda {
@@ -38,7 +40,7 @@ struct GridLambda {
     __forceinline BSContainer::ForEachResult operator()(TESObjectREFR* key) const
     {
         if (!key || !grid->ContainsNode(key))
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
 
         uint32_t id = key->iFormID;
         PowerUtils::NodeIDArray& ids = grid->nodeIDs;
@@ -56,7 +58,7 @@ struct GridLambda {
             if (slot != 0xFFFFFFFF)
                 new (&ids.Begin()[slot]) uint32_t(id);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -80,7 +82,7 @@ struct ScrapNode {
 template<class Visitor>
 BSContainer::ForEachResult IterateNode(const ScrapNode* apNode, const Visitor& arFunctor)
 {
-    BSContainer::ForEachResult state = BSContainer::Continue;
+    BSContainer::ForEachResult state = BSContainer::kContinue;
     uint32_t remaining = apNode->count;
     switch (remaining) {
     case 0:
@@ -91,11 +93,11 @@ BSContainer::ForEachResult IterateNode(const ScrapNode* apNode, const Visitor& a
         do {
             if (*child) {
                 state = IterateNode(*child, arFunctor);
-                if (state != BSContainer::Continue)
+                if (state != BSContainer::kContinue)
                     return state;
             }
             state = arFunctor(*keyCursor);
-            if (state != BSContainer::Continue)
+            if (state != BSContainer::kContinue)
                 return state;
             ++child;
             ++keyCursor;

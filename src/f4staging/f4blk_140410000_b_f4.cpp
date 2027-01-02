@@ -6,6 +6,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041b680
 namespace f4m_14041b680 {
@@ -127,10 +128,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Collects the object of every item that carries extra data 0x8e.
@@ -163,6 +162,6 @@ BSContainer::ForEachResult Unknown14041b710ItemArray::FUN_14041b710(const Unknow
     for (BGSInventoryItem* item = first; item != last; ++item) {
         functor(*item);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14041b710

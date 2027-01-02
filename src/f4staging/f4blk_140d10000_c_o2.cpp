@@ -11,6 +11,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d1c040
 namespace f4m_140d1c040 {
@@ -343,11 +344,9 @@ void BipedAnim::FUN_140d1c3d0(const Unknown140d1c3d0Lambda& visitor) const
 namespace f4m_140d1c4c0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // BSFixedString::QString (the shared header does not declare it)
@@ -596,11 +595,9 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* _Str1, const c
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace

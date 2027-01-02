@@ -21,6 +21,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14011a350
 namespace f4m_14011a350 {
@@ -88,10 +89,7 @@ extern TESObjectREFR* DAT_1458d31b8;   // the reference whose container the bart
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult {
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
 }
 
 // src: reasoned names (form types)

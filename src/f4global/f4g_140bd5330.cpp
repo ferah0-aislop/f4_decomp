@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
 #include "BSPointerHandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names, the
 // layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -16,12 +17,6 @@
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
- enum ForEachResult
- {
- Stop = 0,
- Continue = 1,
- SkipChildren = 2
- };
 }
 
 class HandleManager;
@@ -405,5 +400,5 @@ BSContainer::ForEachResult lambda_cd0547c1bc9745af8465ac55c6ce5a3b::operator()(V
  }
  }
 
- return BSContainer::Continue;
+ return BSContainer::kContinue;
 }

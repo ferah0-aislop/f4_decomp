@@ -2,6 +2,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 class Actor;
 class ActorValueInfo;
@@ -25,7 +26,7 @@ struct EquippedItem {
     void* stack;
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer {  }
 
 struct UnequipFunctor {
     const ActorValueInfo* conditionValue;

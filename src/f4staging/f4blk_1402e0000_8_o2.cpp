@@ -10,6 +10,7 @@
 #include "TESDescription.h"
 #include "TESCondition.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402e8020
 namespace f4m_1402e8020 {
@@ -356,10 +357,9 @@ class BGSPerk;
 class BGSSoundDescriptorForm;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -524,12 +524,8 @@ class ValueArray;
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ScrapArrayStorage
@@ -672,7 +668,7 @@ BSContainer::ForEachResult Lambda::FUN_1402e8640(TESForm* apForm, unsigned int a
         FUN_140155000(*pArray, apForm, (FUN_140154f60(*pArray, apForm)) + auiValue);
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1402e8640
 

@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x142078190
 namespace f4m_142078190 {
@@ -792,10 +793,7 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration and its first enumerator)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class and base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
@@ -2111,11 +2109,9 @@ namespace Scaleform
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")
-            enum BuiltinType
-            {
-                AS3Builtin_toString = 24,
-                AS3Builtin_valueOf = 25
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_toString;
+            using ::Scaleform::GFx::AS3::AS3Builtin_valueOf;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

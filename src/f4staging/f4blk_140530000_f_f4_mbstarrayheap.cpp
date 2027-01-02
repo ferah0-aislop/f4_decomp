@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14053f1f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,8 @@ namespace f4m_14053f1f0 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0);
@@ -79,11 +76,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -151,7 +148,7 @@ struct ClearDetectionStateFunctor
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge>& arspKnowledge)
     {
         arspKnowledge->ClearDetectionState();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

@@ -6,14 +6,13 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ce530
 namespace f4m_1403ce530 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -109,10 +108,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto&& current = begin();
     auto&& last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

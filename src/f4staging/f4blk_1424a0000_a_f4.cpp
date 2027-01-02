@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424aa0b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -146,7 +147,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace

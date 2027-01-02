@@ -11,6 +11,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140359040
 namespace f4m_140359040 {
@@ -1464,7 +1465,9 @@ const char* WeaponPropertyBridge::FUN_140359d90() const
 // @f4 0x140359dc0
 namespace f4m_140359dc0 {
 // src: PC_PDB_2019 0x140359dc0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 
 struct LEVELED_OBJECT

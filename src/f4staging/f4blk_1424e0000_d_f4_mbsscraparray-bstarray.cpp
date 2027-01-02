@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424ed550
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,11 +38,8 @@ inline void operator delete(void* apPtr)
 
 
 namespace BSContainer {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class TFirstElement, class TSecondElement>
@@ -388,9 +386,9 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
     if (result)
     {
         {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < arbitersActiveNotInDescription.QSize() && r == BSContainer::Continue)
+            while (i < arbitersActiveNotInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = KillArbiter(spArbitersA[FUN_1424f2190(arbitersActiveNotInDescription[i])]);
                 ++i;
@@ -399,9 +397,9 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
 
         KillAgentFunctor killAgents(*this, arbitersActiveInDescription);
  {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < agentsActiveNotInDescription.QSize() && r == BSContainer::Continue)
+            while (i < agentsActiveNotInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = killAgents(spAgentsA[FUN_1424f2190(agentsActiveNotInDescription[i])]);
                 ++i;
@@ -456,18 +454,18 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         }
 
  {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < arbitersNotActiveInDescription.QSize() && r == BSContainer::Continue)
+            while (i < arbitersNotActiveInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = FUN_1424ef2b0(spArbitersA[FUN_1424f3200(arbitersNotActiveInDescription[i])]);
                 ++i;
             }
         }  
  {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < agentsNotActiveInDescription.QSize() && r == BSContainer::Continue)
+            while (i < agentsNotActiveInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = FUN_1424ef290(spAgentsA[FUN_1424f3200(agentsNotActiveInDescription[i])]);
                 ++i;
@@ -504,18 +502,18 @@ bool MovementControllerAI::ActivateSet(const MovementControllerActiveSetDescript
         }
 
  {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < arbitersNotActiveInDescription.QSize() && r == BSContainer::Continue)
+            while (i < arbitersNotActiveInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = FUN_1424f02a0(spArbitersA[FUN_1424f3200(arbitersNotActiveInDescription[i])]);
                 ++i;
             }
         }  
  {
-            BSContainer::ForEachResult r = BSContainer::Continue;
+            BSContainer::ForEachResult r = BSContainer::kContinue;
             i = 0;
-            while (i < agentsNotActiveInDescription.QSize() && r == BSContainer::Continue)
+            while (i < agentsNotActiveInDescription.QSize() && r == BSContainer::kContinue)
             {
                 r = FUN_1424f0290(spAgentsA[FUN_1424f3200(agentsNotActiveInDescription[i])]);
                 ++i;

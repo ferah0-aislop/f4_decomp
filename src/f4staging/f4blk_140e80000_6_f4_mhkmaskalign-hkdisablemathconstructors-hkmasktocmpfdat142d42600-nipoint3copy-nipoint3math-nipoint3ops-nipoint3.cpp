@@ -28,6 +28,7 @@
 #include "COL_LAYER.h"
 #include "DEFAULT_OBJECT.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -117,12 +118,7 @@ public:
 // src: PDB 1.10.155 (enumerators Stop, Continue and SkipChildren)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: PDB 1.10.155 (the game's global fMagicExplosionPowerMax setting, read at its float value)

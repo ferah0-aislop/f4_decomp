@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c73730
 namespace f4m_140c73730 {
@@ -562,7 +563,8 @@ const ACTOR_VALUE_MODIFIER kTemporaryModifier = static_cast<ACTOR_VALUE_MODIFIER
 // src: PC_PDB_2019 traversal result type. This visitor continues the traversal.
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: Actor's reference and magic target base order.

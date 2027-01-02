@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412f7020
 namespace f4m_1412f7020 {
@@ -110,11 +111,9 @@ namespace f4m_1412f71e0 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>, the parts used here)
@@ -175,7 +174,9 @@ template void BGSListForm::ForEachIDAndItemInList<FormPassesFilterLambda>(const 
 // @f4 0x1412f7290
 namespace f4m_1412f7290 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 namespace BSScript { class Object; }
 typedef struct {} BSTSmartPointerIntrusiveRefCount;
@@ -988,11 +989,9 @@ void FUN_1412f78c0(Table* table, void* context)
 namespace f4m_1412f7960 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript
@@ -1320,7 +1319,9 @@ void FUN_1412f7ad0(Table* table, void* context)
 // @f4 0x1412f7b70
 namespace f4m_1412f7b70 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSScript {
@@ -1685,7 +1686,9 @@ void FUN_1412f7db0(Table* table, void* context)
 // @f4 0x1412f7e50
 namespace f4m_1412f7e50 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 namespace BSScript { class Object; }
 typedef struct {} BSTSmartPointerIntrusiveRefCount;

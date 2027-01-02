@@ -13,6 +13,7 @@
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b110b0
 namespace f4m_140b110b0 {
@@ -332,10 +333,9 @@ void FUN_141b10fc0(BSTArrayBase* array);
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class ScrapHeap;
@@ -899,10 +899,9 @@ struct BSTTuple {
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // A menu.  src: PC_PDB_2019 (class name)
@@ -1224,10 +1223,9 @@ static_assert(offsetof(WorkbenchMenuBase, ModChoiceArray) == 720, "ModChoiceArra
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The cooking menu's lambda: adds a mod choice for the object when the keyword is the one it looks for.

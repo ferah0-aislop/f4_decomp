@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14278dd80
 namespace f4m_14278dd80 {
@@ -28,12 +29,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 // src: PDB 1.10.155 (namespace BSContainer, enumeration ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: PDB 1.10.155 (namespace BSStorageDefs, enumerations ErrorCode and SeekMode, class StreamBuffer and its members)

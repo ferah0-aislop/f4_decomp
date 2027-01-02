@@ -11,6 +11,7 @@
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c8f5b0
 namespace f4m_140c8f5b0 {
@@ -50,12 +51,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (enumeration BSEventNotifyControl)

@@ -5,16 +5,15 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14279c460
 namespace f4m_14279c460 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -43,11 +42,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -96,9 +95,9 @@ namespace BSScript
                 if (apInfo->sObjectName.pData == rsObjectName.pData && apInfo->sStructName.pData == rsStructName.pData)
                 {
                     rpFound = apInfo;
-                    return BSContainer::Stop;
+                    return BSContainer::kStop;
                 }
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             const BSFixedString& rsObjectName;

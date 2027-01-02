@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14163ab20
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -11,7 +12,8 @@ namespace f4m_14163ab20 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 namespace BSContainer {
-enum ForEachResult : int { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct hkbRoleAttribute {

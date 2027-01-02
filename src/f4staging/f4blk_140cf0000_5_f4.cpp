@@ -10,6 +10,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cf5880
 namespace f4m_140cf5880 {
@@ -263,7 +264,8 @@ class BGSPrimitive;
 
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct lambda_50a8b7ee28d5089266454c6919cbed2f

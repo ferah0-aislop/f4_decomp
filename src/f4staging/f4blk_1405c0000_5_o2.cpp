@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405c5110
 namespace f4m_1405c5110 {
@@ -696,10 +697,8 @@ int32_t FUN_1405c59f0(BSTPointerArray* array, void* const* key, uint32_t startIn
 // @f4 0x1405c5b40
 namespace f4m_1405c5b40 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -757,7 +756,7 @@ struct FindMinMaxRelationships {
                 pWorst = apRelationship;
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const BGSRelationship* pBest;
@@ -773,10 +772,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -790,7 +789,9 @@ template BSContainer::ForEachResult BSTArray<BGSRelationship*, BSTArrayHeapAlloc
 namespace f4m_1405c5bd0 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESNPC;

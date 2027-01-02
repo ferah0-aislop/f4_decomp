@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041b010
 namespace f4m_14041b010 {
@@ -760,7 +761,9 @@ class TESObject;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BGSInventoryItem
@@ -883,7 +886,9 @@ void Collection14041bd40::FUN_14041bd40(void* argument)
 // @f4 0x14041bd90
 namespace f4m_14041bd90 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TBO_InstanceData;

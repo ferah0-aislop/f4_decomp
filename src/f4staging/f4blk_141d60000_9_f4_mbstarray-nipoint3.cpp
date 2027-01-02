@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d69ba0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,10 +23,8 @@ namespace f4m_141d69ba0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiObject : public NiRefObject {

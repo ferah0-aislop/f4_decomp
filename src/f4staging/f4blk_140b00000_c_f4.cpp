@@ -8,16 +8,15 @@
 #include "BSAutoReadLock.h"
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b0c110
 namespace f4m_140b0c110 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -114,8 +113,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -226,7 +225,7 @@ public:
             if (pMisc && pMisc->pComponents && pMisc->pComponents->uiSize != 0)
                 rbHasJunk = true;
         }
-        return rbHasJunk ? BSContainer::Stop : BSContainer::Continue;
+        return rbHasJunk ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const BGSInventoryItem& rItem;
@@ -241,7 +240,7 @@ public:
     {
         const StackHasJunkFunctor kStackFunctor = { arItem, rbHasJunk };
         arItem.ForEachStack(kStackFunctor);
-        return rbHasJunk ? BSContainer::Stop : BSContainer::Continue;
+        return rbHasJunk ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& rbHasJunk;
@@ -269,7 +268,7 @@ void ContainerMenuBase::UpdatePlayerHasJunk()
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if (func(*it) != BSContainer::Continue)
+            if (func(*it) != BSContainer::kContinue)
                 break;
         }
     }

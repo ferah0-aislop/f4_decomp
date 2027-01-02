@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140773350
 namespace f4m_140773350 {
@@ -51,7 +52,9 @@ public:
  unsigned short usPreferredStartIndex;unsigned char uiFlags;
  bool GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>&)const;
 };
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 namespace {
  template<class Array>struct FetchConnectedNavmeshPtrFunctor {Array& rArray;BSContainer::ForEachResult operator()(const BSNavmeshInfo& arInfo);};
  typedef BSScrapArray<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> > NavmeshArray;
@@ -108,7 +111,9 @@ public:
  unsigned short usPreferredStartIndex;unsigned char uiFlags;
  bool GetNavMesh(BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>&)const;
 };
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 namespace {
  template<class Array>struct FetchConnectedNavmeshPtrFunctor {Array& rArray;BSContainer::ForEachResult operator()(const BSNavmeshInfo& arInfo);};
  typedef BSTArray<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator> NavmeshArray;
@@ -128,10 +133,9 @@ namespace {
 // @f4 0x140773540
 namespace f4m_140773540 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -538,10 +542,9 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T0, class T1, template <class, class> class T2>

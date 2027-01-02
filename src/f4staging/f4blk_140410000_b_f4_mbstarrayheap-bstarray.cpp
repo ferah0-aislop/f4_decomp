@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041bc10
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -37,12 +38,8 @@ struct BSTSmartPointerIntrusiveRefCount;
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (enumerators)
@@ -364,7 +361,7 @@ public:
         TESObjectMISC* pMisc = (form && form->cFormType == TESObjectMISC::kFormType) ? form->As<TESObjectMISC>() : 0;
         if (pMisc && BGSTypedFormValuePair::GetFormValue(pMisc->pComponentDataA, apComponent))
             AddUnique(arOutObjects, static_cast<TESForm*>(arItem.pObject));
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSComponent*& apComponent;
@@ -375,11 +372,11 @@ public:
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::FUN_14041bc10(
     const lambda_8c8cb38120e409319a3032432d0ada3f& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayConstIterator<BGSInventoryItem> pItem = begin(), pItemEnd = end(); pItem != pItemEnd; ++pItem)
     {
         result = functor(*pItem);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410135e0
 namespace f4m_1410135e0 {
@@ -598,10 +599,9 @@ private:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

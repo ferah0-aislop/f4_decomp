@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSGeometry.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401eb3c0
 namespace f4m_1401eb3c0 {
@@ -101,11 +102,8 @@ namespace f4m_1401eb4b0 {
 // src: PC_PDB_2019
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (0x141d11c50, 0x141d11cd0)

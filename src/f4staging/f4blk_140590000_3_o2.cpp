@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140593040
 namespace f4m_140593040 {
@@ -39,10 +40,8 @@ uint32_t FUN_140593040(ItemArray* items, Context* context)
 // @f4 0x1405930b0
 namespace f4m_1405930b0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -133,7 +132,7 @@ public:
                     apAction->StartAction(pParentScene);
                 }
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -147,10 +146,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

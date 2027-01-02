@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
 #include "MagicItem.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSExplosion;
 class EffectItem;
@@ -87,12 +88,6 @@ public:
 
 namespace BSContainer
 {
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 // src: PC_PDB_2019 (MagicItemTraversalFunctor; vftable 0x142c4fc10)

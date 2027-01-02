@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142751900
 namespace f4m_142751900 {
@@ -61,11 +62,8 @@ namespace BSScript
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSTScatterTableDefaultKVStorage

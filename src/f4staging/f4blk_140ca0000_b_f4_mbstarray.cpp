@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cab620
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -57,7 +58,9 @@ public:
     bool operator!=(const ConstIterator& aOther) const { return pItem != aOther.pItem; }
     const T* pItem;
 };
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
 {
 public:

@@ -5,6 +5,7 @@
 #include "Scaleform_PickType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1420e95a0
 namespace f4m_1420e95a0 {
@@ -389,16 +390,7 @@ namespace Classes
 
 namespace Abc
 {
-    enum NamespaceKind
-    {
-        NS_Undefined = -1,
-        NS_Public,
-        NS_Protected,
-        NS_StaticProtected,
-        NS_Private,
-        NS_Explicit,
-        NS_PackageInternal
-    };
+    using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 }
 
 struct TypeInfo

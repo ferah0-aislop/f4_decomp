@@ -3,12 +3,14 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14279b610
 namespace f4m_14279b610 {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer;
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace BSScript {
 class ObjectTypeInfo;
@@ -58,8 +60,8 @@ struct Iterator {
     __forceinline void ForEach(const Visitor& visitor) const {
         Iterator it(capacity, entries, Iterator::First);
         Iterator end(capacity, entries, Iterator::Last);
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        while (it != end && result == BSContainer::Continue) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (it != end && result == BSContainer::kContinue) {
             result = visitor(it.current->key, it.current->value);
             ++it;
         }
@@ -166,11 +168,8 @@ namespace f4m_14279bbd0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript

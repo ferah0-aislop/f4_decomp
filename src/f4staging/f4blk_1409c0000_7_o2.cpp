@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409c7020
 namespace f4m_1409c7020 {
@@ -51,10 +52,9 @@ class BGSKeyword;
 
 // src: PC_PDB_2019
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: RTTI. The method distinguishes passenger interactions.
@@ -237,11 +237,9 @@ void FUN_1409c7150(LockedPartOwner* owner, void* argument)
 namespace f4m_1409c71c0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -321,7 +319,7 @@ class lambda_6e953b5790a9acb8a8e0d6d11270f64e
 public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSConnectPoint::Parent>& aspParent) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         TESForm* pForm = TESForm::GetFormByEditorID(aspParent->strParentName);
         if (pForm && pForm->cFormType == FORM_TYPE_KEYWORD)
         {
@@ -329,7 +327,7 @@ public:
             if (pObject->kKeywords.HasKeyword(pKeyword))
             {
                 rpKeyword = pKeyword;
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
             }
         }
         return eResult;
@@ -345,11 +343,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -475,11 +473,9 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
@@ -652,11 +648,9 @@ class TESObjectREFR;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (RefrInteraction, reduced: intrusive count at +0x08, target at +0x20)

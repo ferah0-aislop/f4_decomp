@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ea1400
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -125,7 +126,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
 }
 
 class PlayerCharacter;

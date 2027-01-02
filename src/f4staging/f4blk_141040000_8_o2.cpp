@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141048080
 namespace f4m_141048080 {
@@ -116,10 +117,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -473,10 +472,8 @@ int FUN_1410484e0(Unknown1410484e0Node* node, void* context, Unknown1410484e0Vis
 // @f4 0x141048580
 namespace f4m_141048580 {
 namespace BSContainer {
-enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

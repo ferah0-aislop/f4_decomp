@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a0a740
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -30,12 +31,8 @@ inline void operator delete(void* apPtr)
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -298,11 +295,11 @@ template <>
 inline BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<AddActiveRadiationEffectsVisit>(
     AddActiveRadiationEffectsVisit& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArrayIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
     {
         eResult = functor.FUN_140a0ac00(*iter);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

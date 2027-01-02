@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141342e30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,10 +16,9 @@ class BSLog;
 class BSTDefaultScatterTable;
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class TFirst, class TSecond>
@@ -135,11 +135,11 @@ void GameScript::Profiler::UnregisterStackRootForProfile(const BSFixedString& aS
     // Q14: inlined BSTArray::ConditionalRemove loop with its lambda predicate
     auto pred = [&](const BSTTuple<BSFixedString, unsigned __int64>& item, bool& bRemove) -> BSContainer::ForEachResult {
         bRemove = (item.First.pData == aScriptName.pData && item.Second == aObject);
-        return bRemove ? BSContainer::Stop : BSContainer::Continue;
+        return bRemove ? BSContainer::kStop : BSContainer::kContinue;
     };
     BSTArrayIterator<BSTTuple<BSFixedString, unsigned __int64> > iter = WatchedStackRoots.begin();
-    BSContainer::ForEachResult eContinue = BSContainer::Continue;
-    while (iter != WatchedStackRoots.end() && eContinue == BSContainer::Continue) {
+    BSContainer::ForEachResult eContinue = BSContainer::kContinue;
+    while (iter != WatchedStackRoots.end() && eContinue == BSContainer::kContinue) {
         bool bRemove = false;
         eContinue = pred(*iter, bRemove);
         if (bRemove) {

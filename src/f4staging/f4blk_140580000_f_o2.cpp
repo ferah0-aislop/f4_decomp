@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14058f050
 namespace f4m_14058f050 {
@@ -1084,7 +1085,8 @@ class BGSSceneAction;
 class TESQuest;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {

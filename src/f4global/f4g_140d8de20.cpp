@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct HandleEntry {
@@ -78,7 +79,6 @@ public:
 };
 class TESContainer;
 namespace BSContainer {
-enum ForEachResult : int { Continue = 1 };
 }
 struct GetObjectbyPackObjTypeFunctor {
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
@@ -167,7 +167,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
             for (auto it = inventory->DataA.begin(),
                       last = inventory->DataA.end();
                  it != last; ++it)
-              if (func(*it) != BSContainer::Continue)
+              if (func(*it) != BSContainer::kContinue)
                 break;
 
           } else if (TESContainer *container = FUN_1404011f0(actor)) {

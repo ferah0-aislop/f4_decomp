@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14204d000
 namespace f4m_14204d000 {
@@ -52,11 +53,9 @@ namespace f4m_14204d0d0 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kForEachResultStop = 0,
-    kForEachResultContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -130,7 +129,7 @@ extern "C" int FUN_14204d0d0(ArrayLayout const* self, MatchMessage const& functo
 {
     BSFixedString const* it = self->begin();
     BSFixedString const* stop = self->end();
-    BSContainer::ForEachResult result = BSContainer::kForEachResultContinue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; it != stop; ++it)
     {
         unsigned int type = *functor.pType;
@@ -155,8 +154,8 @@ extern "C" int FUN_14204d0d0(ArrayLayout const* self, MatchMessage const& functo
 
         *functor.pResult = found;
         result = *functor.pResult
-            ? BSContainer::kForEachResultStop : BSContainer::kForEachResultContinue;
-        if (result != BSContainer::kForEachResultContinue)
+            ? BSContainer::kStop : BSContainer::kContinue;
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;
@@ -166,10 +165,9 @@ extern "C" int FUN_14204d0d0(ArrayLayout const* self, MatchMessage const& functo
 // @f4 0x14204d1f0
 namespace f4m_14204d1f0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSFixedString {

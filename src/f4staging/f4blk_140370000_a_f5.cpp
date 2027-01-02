@@ -11,6 +11,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14037abb0
 namespace f4m_14037abb0 {
@@ -294,7 +295,8 @@ bool FUN_14037ab10(TESObjectREFR* apRef, TESObjectREFR* apActivator);
 extern "C" float DAT_142c4b1f4;
 
 namespace BSContainer {
-enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct SearchList {
@@ -359,6 +361,6 @@ BSContainer::ForEachResult FUN_14037abb0(FindRefVisitor& arSelf, void* apUnused,
             }
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14037abb0

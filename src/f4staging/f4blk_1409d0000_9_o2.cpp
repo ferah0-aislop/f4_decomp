@@ -21,6 +21,7 @@
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -320,11 +321,8 @@ class NiExtraData;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Vtable of NiObject/NiAVObject up to the slots this function calls; the other slots are not named here.
@@ -430,8 +428,8 @@ public:
 template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = m_kChildren.GetAt(i);
         if (pChild)
@@ -440,7 +438,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
         }
     }
     return eResult;
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 
 // The lambda: culls every geometry child whose extra data names the captured form.
@@ -458,7 +456,7 @@ struct CullFormGeometryFunctor
                 pChild->SetAppCulled(true);
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -547,7 +545,8 @@ uint32_t FUN_1409d9360(InventoryItemList* list, InventoryState* state)
 // @f4 0x1409d9400
 namespace f4m_1409d9400 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TBO_InstanceData;
@@ -1167,7 +1166,8 @@ uint32_t FUN_1409d9800(RecordList* list, Holder* holder)
 // @f4 0x1409d9890
 namespace f4m_1409d9890 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TBO_InstanceData;
@@ -1450,7 +1450,8 @@ uint32_t FUN_1409d99c0(RecordList* list, Holder* holder)
 
 // @f4 0x1409d9a50
 namespace f4m_1409d9a50 {
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 struct BSTSmartPointerIntrusiveRefCount;

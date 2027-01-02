@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14141f000
 namespace f4m_14141f000 {
@@ -443,11 +444,9 @@ template void ReadExtraData<HasQuestObjectAliasFunctor>(const RefrOrInventoryObj
 namespace f4m_14141f5a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -524,8 +523,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -581,10 +580,10 @@ namespace GameScript
             unsigned short usStackID = 0;
             unsigned int uiOwnerFormID = 0;
             arStack.spExtra->GetUniqueID(usStackID, uiOwnerFormID);
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             if (usStackID == usUniqueID)
             {
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
                 rFunctor(rItem, arStack);
             }
             return eResult;
@@ -632,7 +631,7 @@ namespace GameScript
                 BSAutoReadLock kLock(pList->rwLock);
                 for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
                 {
-                    if (kVisitor(*it) != BSContainer::Continue)
+                    if (kVisitor(*it) != BSContainer::kContinue)
                         break;
                 }
             }
@@ -657,11 +656,9 @@ namespace GameScript
 namespace f4m_14141f7b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -731,8 +728,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -787,10 +784,10 @@ namespace GameScript
             unsigned short usStackID = 0;
             unsigned int uiOwnerFormID = 0;
             arStack.spExtra->GetUniqueID(usStackID, uiOwnerFormID);
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             if (usStackID == usUniqueID)
             {
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
                 rFunctor(rItem, arStack);
             }
             return eResult;
@@ -838,7 +835,7 @@ namespace GameScript
                 BSAutoReadLock kLock(pList->rwLock);
                 for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
                 {
-                    if (kVisitor(*it) != BSContainer::Continue)
+                    if (kVisitor(*it) != BSContainer::kContinue)
                         break;
                 }
             }
@@ -863,11 +860,9 @@ namespace GameScript
 namespace f4m_14141fa50 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -944,8 +939,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -1001,10 +996,10 @@ namespace GameScript
             unsigned short usStackID = 0;
             unsigned int uiOwnerFormID = 0;
             arStack.spExtra->GetUniqueID(usStackID, uiOwnerFormID);
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             if (usStackID == usUniqueID)
             {
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
                 rFunctor(rItem, arStack);
             }
             return eResult;
@@ -1052,7 +1047,7 @@ namespace GameScript
                 BSAutoReadLock kLock(pList->rwLock);
                 for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
                 {
-                    if (kVisitor(*it) != BSContainer::Continue)
+                    if (kVisitor(*it) != BSContainer::kContinue)
                         break;
                 }
             }

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141b22690
 namespace f4m_141b22690 {
@@ -57,7 +58,9 @@ bool FUN_141b22690::operator()(unsigned int auiFlag, BSFixedString& arName) cons
 namespace f4m_141b22df0 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; 1 keeps going)
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; 1 keeps going)
 }
 
 class BSInputEnableLayer;

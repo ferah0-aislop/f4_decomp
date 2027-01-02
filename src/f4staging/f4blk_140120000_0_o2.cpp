@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140120010
 namespace f4m_140120010 {
@@ -319,7 +320,8 @@ bool FUN_14012e470(TESFile* file, FileOpenMode mode, bool temporary);
 extern uint32_t DAT_1458d3058;
 
 namespace BSContainer {
-enum ForEachResult { kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct PluginFileArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -497,10 +499,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // Looks for the inventory item that came from a given reference.

@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c620b0
 namespace f4m_140c620b0 {
@@ -329,7 +330,9 @@ namespace f4m_140c625b0 {
 // src: PC_PDB_2019 0x140c625b0
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 

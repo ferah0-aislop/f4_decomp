@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f153f0
 namespace f4m_140f153f0 {
@@ -22,10 +23,8 @@ struct PackageLocationsAwaitingPaths
 // src: PC_PDB_2019
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019, with the iterator operations inferred from the array traversal.
@@ -73,9 +72,9 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 {
     typedef PackageLocationsAwaitingPaths Item;
     BSTArrayIterator<Item> item(size == 0 ? 0 : GetBuffer());
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     while (item != BSTArrayIterator<Item>(this->data, size)
-        && result == BSContainer::Continue)
+        && result == BSContainer::kContinue)
     {
         bool bshouldDelete = false;
         result = FUN_140f135f0(aFunctor, *item, bshouldDelete);

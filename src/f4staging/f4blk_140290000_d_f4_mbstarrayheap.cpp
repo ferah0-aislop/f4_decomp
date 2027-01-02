@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14029ddd0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -198,12 +199,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
@@ -244,11 +241,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;

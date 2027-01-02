@@ -14,6 +14,7 @@
 #include "HandleManager.h"
 #include "BGSLocation.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e3650
 namespace f4m_1405e3650 {
@@ -122,10 +123,9 @@ class BGSKeyword;
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The captures of the lambda: the found flag by reference and the form ID to look for.
@@ -145,7 +145,7 @@ BSContainer::ForEachResult Unknown1405e3650Lambda::FUN_1405e3650(uint32_t, BSPoi
     if (spref && spref->iFormID == uiFormID) {
         rbFound = true;
     }
-    return rbFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+    return rbFound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1405e3650
 
@@ -511,11 +511,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (<lambda_aef0cb9124e0518d5e0daec59236e7f7>, a TESQuest.cpp lambda)

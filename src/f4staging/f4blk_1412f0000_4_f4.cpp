@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412f4020
 namespace f4m_1412f4020 {
@@ -496,11 +497,9 @@ class TESForm;
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 
@@ -567,11 +566,9 @@ void FUN_1412f44a0(BSTArray<GameScript::HitFilter>& arArray, const Lambda_1412f4
 namespace f4m_1412f46a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -680,7 +677,7 @@ public:
     {
         const bool bEqual = arFilter == rFilter;
         rbRemove = bEqual;
-        return bEqual ? BSContainer::Stop : BSContainer::Continue;
+        return bEqual ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const HitFilter& rFilter;
@@ -697,8 +694,8 @@ struct HitFilterArray : public BSTArray<HitFilter>
 void HitFilterArray::FUN_1412f46a0(const EqualHitFilterFinder& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<HitFilter> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -719,11 +716,9 @@ void HitFilterArray::FUN_1412f46a0(const EqualHitFilterFinder& aFunctor, bool ab
 namespace f4m_1412f48a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -818,7 +813,7 @@ public:
     BSContainer::ForEachResult operator()(const HitFilter& arFilter, bool& rbRemove) const
     {
         rbRemove = arFilter.uiObject == uiObject;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     unsigned __int64 uiObject;
@@ -835,8 +830,8 @@ struct HitFilterArray : public BSTArray<HitFilter>
 void HitFilterArray::FUN_1412f48a0(const ObjectHitFilterMatcher& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<HitFilter> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -857,11 +852,9 @@ void HitFilterArray::FUN_1412f48a0(const ObjectHitFilterMatcher& aFunctor, bool 
 namespace f4m_1412f4a60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -968,7 +961,7 @@ public:
         const bool bPassed = arFilter.PassesFilter(rTarget, rpEffect, rPolicy);
         rbPassed = bPassed;
         rbRemove = bPassed;
-        return bPassed ? BSContainer::Stop : BSContainer::Continue;
+        return bPassed ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& rbPassed;
@@ -988,8 +981,8 @@ struct MagicEffectApplyFilterArray : public BSTArray<MagicEffectApplyFilter>
 void MagicEffectApplyFilterArray::FUN_1412f4a60(const FirstPassingFilterFinder& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<MagicEffectApplyFilter> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

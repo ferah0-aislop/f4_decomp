@@ -8,6 +8,7 @@
 #include "MagicItem.h"
 #include "ExtraDataList.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e17040
 namespace f4m_140e17040 {
@@ -993,7 +994,9 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct CastWornFunctor
@@ -1041,11 +1044,9 @@ BSContainer::ForEachResult EnchantmentArray::FUN_140e17640(const CastWornFunctor
 namespace f4m_140e176d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class EnchantmentItem
@@ -1535,11 +1536,9 @@ void Collection140e17a90::FUN_140e17a90(void* argument)
 namespace f4m_140e17ae0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -1608,11 +1607,9 @@ BSContainer::ForEachResult BSTArray<MagicItem*, BSTArrayHeapAllocator>::ForEach<
 namespace f4m_140e17b60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class EnchantmentItem
@@ -1695,7 +1692,9 @@ BSContainer::ForEachResult BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>::Fo
 namespace f4m_140e17bf0 {
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<<lambda_a16fca6a6410193e689a996a95c7f097> >
 // src: PC_PDB_2019 0x140e17bf0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 
 
@@ -1813,10 +1812,9 @@ void Collection140e17ca0::FUN_140e17ca0(void* argument)
 // @f4 0x140e17cf0
 namespace f4m_140e17cf0 {
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // EnchantmentItem's vtable is large; only these two slots are read here.  // src: PDB 1.10.155
@@ -1894,15 +1892,15 @@ BSContainer::ForEachResult FUN_140e17cf0(const EnchantmentArray* array, const Ca
             if (item && item->GetCastingType() == 0 && item->GetDelivery() == 0)
                 *functor->retval = FUN_140e12560(functor->actor, item);
 
-            result = *functor->retval ? BSContainer::Continue : BSContainer::Stop;
-            if (result != BSContainer::Continue)
+            result = *functor->retval ? BSContainer::kContinue : BSContainer::kStop;
+            if (result != BSContainer::kContinue)
                 break;
             ++begin;
         } while (begin != end);
         return result;
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e17cf0
 
@@ -2084,10 +2082,9 @@ int __fastcall FUN_140e17f10(SpellItemArray* pArray,
 // @f4 0x140e17f80
 namespace f4m_140e17f80 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -2161,23 +2158,23 @@ public:
         if (arStack.pExtra->GetInstanceData() == pWanted && arStack.IsEquippedInSlot(SlotIndex.uiIndex)) {
             pExtra = arStack.pExtra;
         }
-        return pExtra ? BSContainer::Stop : BSContainer::Continue;
+        return pExtra ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         if (arItem.pObject == reinterpret_cast<TESBoundObject*>(Object.pObject)) {
-            BSContainer::ForEachResult eStackResult = BSContainer::Continue;
+            BSContainer::ForEachResult eStackResult = BSContainer::kContinue;
             BGSInventoryItem::Stack* pStack = arItem.pStackData;
-            while (eStackResult == BSContainer::Continue) {
+            while (eStackResult == BSContainer::kContinue) {
                 if (!pStack) {
                     break;
                 }
                 eStackResult = VisitStack(*pStack);
                 pStack = pStack->pNextStack;
             }
-            result = BSContainer::Stop;
+            result = BSContainer::kStop;
         }
         return result;
     }
@@ -2192,12 +2189,12 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     auto current = begin();
     const auto last = end();
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
         ++current;

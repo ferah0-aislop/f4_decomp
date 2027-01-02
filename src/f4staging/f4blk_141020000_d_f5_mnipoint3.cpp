@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include <float.h>
 #include "BGSWorldLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14102d5a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -35,11 +36,9 @@ extern SettingT<GameSettingCollection> fCombatSearchLocationInvestigateDistance;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

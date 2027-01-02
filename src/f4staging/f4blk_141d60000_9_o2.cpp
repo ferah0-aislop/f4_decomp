@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d69050
 namespace f4m_141d69050 {
@@ -851,10 +852,8 @@ int FUN_141d69930(ElementList* list, void* context)
 // @f4 0x141d699b0
 namespace f4m_141d699b0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct CallbackResult;
@@ -1006,10 +1005,8 @@ namespace f4m_141d69de0 {
 // src: PC_PDB_2019 0x141d69de0
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSFixedString;
@@ -1059,8 +1056,8 @@ public:
 
 BSContainer::ForEachResult NiNode::FUN_141d69de0(void const*) const
 {
-    BSContainer::ForEachResult res = BSContainer::CONTINUE;
-    for (unsigned int i = 0; res == BSContainer::CONTINUE && i < m_kChildren.m_usESize; ++i) {
+    BSContainer::ForEachResult res = BSContainer::kContinue;
+    for (unsigned int i = 0; res == BSContainer::kContinue && i < m_kChildren.m_usESize; ++i) {
         NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
         if (child) {
             if (child->GetAsNiNode()) {
@@ -1132,11 +1129,8 @@ uint32_t Node141d69e50::FUN_141d69e50(Search141d69e50* search)
 namespace f4m_141d69ee0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (NiMatrix3: rows padded to 16 bytes)
@@ -1213,8 +1207,8 @@ public:
 template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = m_kChildren.GetAt(i);
         if (pChild)
@@ -1231,7 +1225,7 @@ struct SetChildLocalTransformFunctor
     BSContainer::ForEachResult operator()(NiAVObject* pChild) const
     {
         pChild->m_kLocal = kTransform;
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

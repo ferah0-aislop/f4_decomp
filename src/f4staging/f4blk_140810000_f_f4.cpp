@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14081f9e0
 namespace f4m_14081f9e0 {
@@ -137,7 +138,7 @@ bool IAnimationGraphManagerHolder::SetGraphVariableHelper<NiPoint3>(const BSFixe
 // @f4 0x14081fb30
 namespace f4m_14081fb30 {
 // src: PC_PDB_2019 0x14081fb30
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult; }
 
 
 class NiQuaternion

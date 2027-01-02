@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140572040
 namespace f4m_140572040 {
@@ -157,11 +158,8 @@ int PerkEntryArray_140572180::FUN_140572180(void* arFunctor)
 namespace f4m_1405721e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class Actor;

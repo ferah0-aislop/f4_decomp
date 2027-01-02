@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d3100
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -17,11 +18,9 @@ namespace f4m_1409d3100 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
@@ -70,10 +69,10 @@ public:
     {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (aFunctor(*it) != BSContainer::CONTINUE)
-                return BSContainer::STOP;
+            if (aFunctor(*it) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::CONTINUE;
+        return BSContainer::kContinue;
     }
 
     iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
@@ -190,7 +189,7 @@ struct DetachCollectedNode
         NiPointer<NiAVObject> spChild(apChild);
         BGSMod::DetachParentsAddedByNode(spChild, *pNode);
         DAT_145ac64f0->QueueNodeDetach(apChild);
-        return BSContainer::CONTINUE;
+        return BSContainer::kContinue;
     }
 
     NiNode*& pNode;
@@ -213,7 +212,7 @@ BSContainer::ForEachResult RemoveModGeometryFunctor::operator()(const BGSMod::At
     NiNode& rNode = *pNode;
     rNode.FUN_1409d91f0(CollectNodesAddedByMod(pmod, nodesToRemove));
     nodesToRemove.ForEach(DetachCollectedNode(pNode));
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1409d3100
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

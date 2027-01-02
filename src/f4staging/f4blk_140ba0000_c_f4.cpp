@@ -17,6 +17,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bac040
 namespace f4m_140bac040 {
@@ -420,10 +421,8 @@ protected:
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 class TESBoundObject;
@@ -1233,10 +1232,8 @@ public:
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 class BGSKeyword;

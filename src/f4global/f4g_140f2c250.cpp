@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // src: PC_PDB_2019 (BSCRC32 is a namespace)
@@ -13,11 +14,6 @@ namespace BSCRC32
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 // src: PC_PDB_2019 (BSPathingStreamRead: a virtual reader; slot 4 reads a 32-bit value, slot 8 a byte)

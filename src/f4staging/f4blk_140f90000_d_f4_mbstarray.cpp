@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f9d3a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -11,11 +12,9 @@ namespace f4m_140f9d3a0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -156,7 +155,7 @@ public:
             else
                 FUN_140f9c940(arEntry, GetTarget(*pContext));
         }
-        return rbRemove ? BSContainer::Stop : BSContainer::Continue;
+        return rbRemove ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     void* pOwner;
@@ -170,8 +169,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

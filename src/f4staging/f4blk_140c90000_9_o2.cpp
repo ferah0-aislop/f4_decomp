@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c99010
 namespace f4m_140c99010 {
@@ -178,11 +179,8 @@ void FUN_140c995c0(char* arg0, char* arg1, char* arg2)
 namespace f4m_140c99620 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSSoundHandle

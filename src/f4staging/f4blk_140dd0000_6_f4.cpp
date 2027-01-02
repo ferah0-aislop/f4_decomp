@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd6240
 namespace f4m_140dd6240 {
@@ -103,11 +104,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda of Actor::KillImpl run on each combat group: every other living member with a process learns of the
@@ -150,7 +148,7 @@ BSContainer::ForEachResult CombatManager::ForEachCombatant<DeadBodyNotifier>(con
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dd6240
 
@@ -158,10 +156,8 @@ BSContainer::ForEachResult CombatManager::ForEachCombatant<DeadBodyNotifier>(con
 namespace f4m_140dd6d70 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

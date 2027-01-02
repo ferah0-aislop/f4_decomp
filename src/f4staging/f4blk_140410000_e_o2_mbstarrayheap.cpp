@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041ee60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,12 +17,8 @@ namespace f4m_14041ee60 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (base; the size, 0x68)
@@ -152,7 +149,7 @@ struct ComponentCountVisit
             unsigned int uiClamped = abCountComponents ? uiValue : (uiValue < 1 ? uiValue : 1);
             uicount += arItem.SumStackCounts() * uiClamped;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -181,7 +178,7 @@ struct ContainerItemVisit
             ritem.SetBaseObject(apContObj->pObj, apContObj->i_count);
             arFunctor(ritem);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -203,11 +200,11 @@ public:
 // src: PDB 1.10.155 0x14041ee60
 BSContainer::ForEachResult TESContainer::FUN_14041ee60(const ContainerItemVisit& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int uiIndex = 0; uiIndex < uiNumContainerObjects; ++uiIndex)
     {
         eResult = arFunc(pContainerObjectsA[uiIndex]);
-        if (eResult != BSContainer::Continue) break;
+        if (eResult != BSContainer::kContinue) break;
     }
     return eResult;
 }

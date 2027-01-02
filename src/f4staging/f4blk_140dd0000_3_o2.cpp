@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd3030
 namespace f4m_140dd3030 {
@@ -270,7 +271,8 @@ namespace f4m_140dd3100 {
 // src: PC_PDB_2019 0x140dd3100
 
 namespace BSContainer {
-    enum ForEachResult { STOP = 0, CONTINUE = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectWEAP {
@@ -339,7 +341,7 @@ BSContainer::ForEachResult FUN_140dd3100(BSTArrayT<EquippedItem, BSTArrayHeapAll
             FUN_140e6f680(it->weaponData, false);
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dd3100
 
@@ -1061,10 +1063,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1219,7 +1219,8 @@ struct EquippedItem {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct ActorOwner {
@@ -1275,12 +1276,13 @@ BSContainer::ForEachResult EquippedItemArray::FUN_140dd3be0(const ReparentWeapon
 
 // @f4 0x140dd3c80
 namespace f4m_140dd3c80 {
-namespace BSContainer{enum ForEachResult{Stop,Continue};}
+namespace BSContainer{using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class TBO_InstanceData;class EquippedItemData;class ActorValueInfo;class Actor;class BGSSoundDescriptorForm;
 class TESBoundObject:public TESForm{};
 class BGSEquipSlot;
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
-template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
+template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::kContinue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}return result;}};
 class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 class TESObjectWEAP:public TESBoundObject{public:class InstanceData{public:unsigned char precedingInstanceData[48];BGSSoundDescriptorForm* pIdleSound;};BGSSoundDescriptorForm* GetIdleSound()const{return *reinterpret_cast<BGSSoundDescriptorForm*const*>(reinterpret_cast<const char*>(this)+456);}};
 template<class T>class BGSObjectInstanceT:public BGSObjectInstance{};
@@ -1296,12 +1298,12 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  }
 };
 struct WeaponSetupVisitor{const unsigned char& formType;WeaponSetupAction*const& setup;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{if(item.Item.pObject->cFormType==formType)(*setup)(item,item.EquipIndex);return BSContainer::Continue;}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{if(item.Item.pObject->cFormType==formType)(*setup)(item,item.EquipIndex);return BSContainer::kContinue;}
 };
 // src: PC_PDB_2019 0x140dd3c80
 // src: reasoned names for weapon preload and idle-sound captures
 template<>template<>BSContainer::ForEachResult BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<WeaponSetupVisitor>(const WeaponSetupVisitor& functor)const{
- BSTArrayConstIterator<EquippedItem> current=begin();const EquippedItem* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;
+ BSTArrayConstIterator<EquippedItem> current=begin();const EquippedItem* finish=end();BSContainer::ForEachResult result=BSContainer::kContinue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}return result;
 }
 }   // namespace f4m_140dd3c80
 

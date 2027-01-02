@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 
 // @f4 0x1421b0470
@@ -63,11 +64,9 @@ namespace Scaleform
                     const unsigned char* pBytes;   // guessed name
                 };
 
-                enum NamespaceKind
-                {
-                    kNamespacePublic = 0,   // guessed name
-                    kNamespaceBit4   = 4,   // guessed name: the bit IsPublic ignores
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::kNamespacePublic;
+                using ::Scaleform::GFx::AS3::Abc::kNamespaceBit4;
 
                 class NamespaceInfo
                 {

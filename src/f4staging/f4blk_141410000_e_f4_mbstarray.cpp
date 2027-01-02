@@ -15,6 +15,7 @@
 #include "BSPointerHandleManager.h"
 #include "BaseExtraList.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14141e210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,12 +32,8 @@ namespace f4m_14141e210 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BGSKeyword;
@@ -366,7 +363,7 @@ struct LinkedRefChildCollector
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahLinkedRef);
         if (spref && apKeyword == arg1)
             AddUnique(childrenA, spref.getPtr());
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSKeyword*& arg1;
@@ -383,7 +380,7 @@ void ExtraDataList::ForEachLinkedRefChildPair<LinkedRefChildCollector>(const Lin
     {
         for (ExtraLinkedRefChildren::LinkedRefChild& child : pextra->LinkedChildrenA)
         {
-            if (arFunc(child.pKeyword, child.hREFR) != BSContainer::Continue)
+            if (arFunc(child.pKeyword, child.hREFR) != BSContainer::kContinue)
                 break;
         }
     }

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140223000
 namespace f4m_140223000 {
@@ -513,10 +514,8 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda of the workshop: clears the damage of each actor value.

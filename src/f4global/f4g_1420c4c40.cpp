@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1420c4c40 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -402,17 +404,6 @@ class GASRefCountBase : public RefCountBaseGC<328>
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
             }
 
             namespace Instances
@@ -840,12 +831,6 @@ public:
     MultinameHash<ClassTraits::Traits*, 329> ClassTraitsSet;
     unsigned char unknown040[0x18];
 };
-
-            // src: PDB 1.10.155 (enumeration of the built-in strings, class, base)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
-            };
 
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
             {

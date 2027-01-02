@@ -16,6 +16,7 @@
 #include "PROCESS_TYPE.h"
 #include "RESET_3D_FLAGS.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESObjectREFR;
 
@@ -172,11 +173,6 @@ class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public 
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_RESULT_STOP = 0,
-        FOR_EACH_RESULT_CONTINUE = 1
-    };
 }
 
 // src: PDB 1.10.155 (the members at their offsets, Revert)

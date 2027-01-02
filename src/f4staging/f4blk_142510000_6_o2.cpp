@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142516340
 namespace f4m_142516340 {
@@ -161,18 +162,16 @@ protected:
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 
 	template <class T> struct ArrayElementDeleter
 	{
 		__forceinline ForEachResult operator()(T*& arpElement)
 		{
 			delete arpElement;
-			return Continue;
+			return kContinue;
 		}
 	};
 }
@@ -213,10 +212,10 @@ public:
 	{
 		for (auto& element : *this)
 		{
-			if (functor(element) == BSContainer::Stop)
-				return BSContainer::Stop;
+			if (functor(element) == BSContainer::kStop)
+				return BSContainer::kStop;
 		}
-		return BSContainer::Continue;
+		return BSContainer::kContinue;
 	}
 };
 

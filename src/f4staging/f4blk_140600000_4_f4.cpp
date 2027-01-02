@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "Json_ValueType.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140604040
 namespace f4m_140604040 {
@@ -329,11 +330,9 @@ BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX sex, const char* na
 namespace f4m_140604b60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -396,9 +395,9 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BSTArrayIterator<T> it = begin();
-        while (it != end() && eResult == BSContainer::Continue)
+        while (it != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*it, bRemove);
@@ -452,11 +451,11 @@ bool TESRace::RemoveFacialBoneRegion(unsigned int auiID)
         {
             BSTArray<BGSFacialBoneRegion*>& rRegions = *pData->pFacialBoneRegions;
             BSTArrayIterator<BGSFacialBoneRegion*> it = rRegions.begin();
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
-            while (it != rRegions.end() && eResult == BSContainer::Continue)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            while (it != rRegions.end() && eResult == BSContainer::kContinue)
             {
                 bRemoved = (*it)->uiID == auiID;
-                eResult = bRemoved ? BSContainer::Stop : BSContainer::Continue;
+                eResult = bRemoved ? BSContainer::kStop : BSContainer::kContinue;
                 if (bRemoved)
                     it = rRegions.RemoveAt(it);
                 else

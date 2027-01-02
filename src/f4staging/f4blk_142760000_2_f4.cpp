@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142762ab0
 namespace f4m_142762ab0 {
@@ -129,11 +130,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class Key_142762ab0;

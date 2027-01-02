@@ -2,17 +2,16 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e89d40
 namespace f4m_140e89d40 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The commanded actor's AI state; only the priority the search compares is named.

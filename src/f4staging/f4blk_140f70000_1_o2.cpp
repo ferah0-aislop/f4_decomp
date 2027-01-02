@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f710c0
 namespace f4m_140f710c0 {
@@ -403,7 +404,8 @@ int FUN_140f71870(PointerList* list, MatchContext* context) {
 namespace f4m_140f718f0 {
 // BSTArray<EquippedItem,BSTArrayHeapAllocator>::ForEach<<lambda_fd55d80e656b8db94faebb6d2f1042ea> >
 // src: PC_PDB_2019 0x140f718f0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class BGSSoundDescriptorForm;
 class NiPoint3;

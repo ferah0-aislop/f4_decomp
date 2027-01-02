@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include <new>
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // Q4: the cell load state byte; its field is not in the shared headers yet.
@@ -186,7 +187,6 @@ inline float Health(const ActorValueOwner& owner)
 inline AIProcess* QProcess(Actor* actor) { return actor->pCurrentProcess; }
 namespace BSContainer
 {
-    enum ForEachResult : int { Stop, Continue }; // src: reasoned name
 }
 
 void FUN_140d88a40(Actor* actor, bool forceInit) throw(); // Q14: Package initialization runs without unwinding.
@@ -294,5 +294,5 @@ BSContainer::ForEachResult InitializeActorPackageLocation(
             process->InitializingPosition = false;
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

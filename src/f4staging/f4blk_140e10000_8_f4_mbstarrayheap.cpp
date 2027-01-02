@@ -8,6 +8,7 @@
 #include "BSReadWriteLock.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e18950
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,8 @@ namespace f4m_140e18950 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The heap allocator's const buffer accessor, which BSTArray.h declares, with the body of the game's own copy
@@ -77,11 +74,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -197,7 +194,7 @@ public:
         // the item's instance data first: the game's code reads the stack's extra data again after this call
         const TBO_InstanceData* pdata = arItem.spStackData->spExtra->GetInstanceData();
         FUN_140e18390(arItem.pObject, arItem.spStackData->spExtra.GetPtr(), pdata, EnchantmentPreloader());
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 }
@@ -212,7 +209,7 @@ void TESObjectREFR::ForEachEquippedItem<PreloadWornItemEnchantsVisitor>(PreloadW
         pInventoryList->ForEach([&arFunctor](const BGSInventoryItem& arItem) -> BSContainer::ForEachResult {
             if (arItem.IsEquipped(0))
                 arFunctor(arItem);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         });
     }
 }

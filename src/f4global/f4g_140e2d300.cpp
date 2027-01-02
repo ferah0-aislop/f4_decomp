@@ -18,15 +18,11 @@
 #include "BGSInventoryList.h"
 #include "TESObjectCELL.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140e33a70
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 class TESContainer;

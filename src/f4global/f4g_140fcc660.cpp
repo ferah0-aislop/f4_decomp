@@ -38,6 +38,7 @@
 #include "PLAYER_ACTION.h"
 #include "TESEnchantableForm.h"
 #include "BSISoundDescriptor.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -551,7 +552,7 @@ class EnchantmentItem : public MagicItem
 // MagicItemTraversalFunctor initializes an 8-byte result at +8 (0x140079f20).
 // Its visitors use this as a float (0x140fd7af0) or an integer (0x14007a710).
 class EffectItem;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer {  }
 
 class MagicItemTraversalFunctor
 {

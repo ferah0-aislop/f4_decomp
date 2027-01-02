@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b230d0
 namespace f4m_140b230d0 {
@@ -30,10 +31,9 @@ namespace f4m_140b23510 {
 int BSsprintf(char* aBuffer, size_t aSize, const char* aFmt, ...) throw(); // Q14:
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSKeyword;
@@ -509,7 +509,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 extern TESForm *DAT_145adc630;

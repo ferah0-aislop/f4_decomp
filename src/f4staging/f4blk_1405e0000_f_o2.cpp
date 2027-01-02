@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESCondition.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ef100
 namespace f4m_1405ef100 {
@@ -541,11 +542,9 @@ struct BGSPackageDataList;
 // src: reasoned
 namespace BSContainer
 {
-enum ForEachResult
-{
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155

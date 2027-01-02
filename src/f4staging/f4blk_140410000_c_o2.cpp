@@ -9,11 +9,14 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041c010
 namespace f4m_14041c010 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSKeyword;
@@ -141,7 +144,9 @@ void Collection14041c0d0::FUN_14041c0d0(void* argument)
 // @f4 0x14041c120
 namespace f4m_14041c120 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -217,11 +222,9 @@ BSContainer::ForEachResult ScrapIndexArray::FUN_14041c120(const FindDifferentSta
 namespace f4m_14041c1e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -261,7 +264,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         riValue += arItem.GetInventoryValue(true);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     int& riValue;
@@ -273,11 +276,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -870,11 +873,9 @@ void Collection14041c930::FUN_14041c930(void* argument)
 namespace f4m_14041c980 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -933,8 +934,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -953,7 +954,7 @@ public:
     {
         if ((!bOnlyCountPlayable || IsPlayable(pObject, arStack.spExtra->GetInstanceData())) && (!bOnlyCountEquipped || (arStack.usFlags & 7)))
             uiCount += arStack.iCount < 1 ? 1 : arStack.iCount;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
@@ -964,7 +965,7 @@ public:
             arItem.ForEachStack(*this);
             pObject = 0;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESBoundObject* pObject;
@@ -979,11 +980,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -1052,10 +1053,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1164,10 +1164,9 @@ void Collection14041cb40::FUN_14041cb40(void* argument)
 // @f4 0x14041cb90
 namespace f4m_14041cb90 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1236,28 +1235,28 @@ public:
             if (arStack.pExtra->GetExtraLevelItemFormID() == iLevItemFormID) {
                 pFoundObj = pCurrentItem->pObject;
                 uiCount = arStack.uiCount;
-                return BSContainer::Stop;
+                return BSContainer::kStop;
             }
             ++uiStackID;
             pFoundObj = nullptr;
             uiCount = 0;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
         {
             pCurrentItem = &arItem;
             uiStackID = 0;
-            BSContainer::ForEachResult eStackResult = BSContainer::Continue;
+            BSContainer::ForEachResult eStackResult = BSContainer::kContinue;
             BGSInventoryItem::Stack* pStack = arItem.pStackData;
-            while (eStackResult == BSContainer::Continue) {
+            while (eStackResult == BSContainer::kContinue) {
                 if (!pStack) {
                     break;
                 }
                 eStackResult = VisitStack(*pStack);
                 pStack = pStack->pNextStack;
             }
-            return pFoundObj ? BSContainer::Stop : BSContainer::Continue;
+            return pFoundObj ? BSContainer::kStop : BSContainer::kContinue;
         }
 
         unsigned int iLevItemFormID;
@@ -1273,12 +1272,12 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     auto current = begin();
     const auto last = end();
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
         ++current;
@@ -1361,10 +1360,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1496,10 +1494,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1637,10 +1634,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e8080
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,12 +21,8 @@ namespace f4m_1405e8080 {
 // (0x1400248f0); the game's code inlines it.// src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the comparison, dereference and increment with their
@@ -88,8 +85,8 @@ public:
     template <class InfoFunctor>
     BSContainer::ForEachResult VisitTopicInfos(const InfoFunctor& arFunc) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; eResult == BSContainer::Continue && i < uiNumTopicInfos; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; eResult == BSContainer::kContinue && i < uiNumTopicInfos; ++i)
             eResult = arFunc(pTopicInfosA[i]);
         return eResult;
     }
@@ -119,7 +116,7 @@ struct TopicInfoUnloader
     BSContainer::ForEachResult operator()(TESTopicInfo* apInfo) const
     {
         DAT_145a73360->UnloadForm(apInfo, false);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -150,11 +147,11 @@ template <>
 BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::ForEach<TopicInfoVisitor>(
     const TopicInfoVisitor& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayConstIterator<TESTopic*> it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

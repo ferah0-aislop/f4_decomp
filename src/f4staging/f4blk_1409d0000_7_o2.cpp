@@ -24,6 +24,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d7010
 namespace f4m_1409d7010 {
@@ -683,11 +684,9 @@ ForEachResult_1409d7730 Array_1409d7730::FUN_1409d7730(SetAddonTextureDegradeFun
 namespace f4m_1409d7800 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -896,11 +895,9 @@ void FUN_1409d79b0(LockedContainerOwner* owner, LockedVisitor& visitor)
 namespace f4m_1409d7a00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSKeyword;
@@ -1042,7 +1039,7 @@ public:
     {
         for (uint32_t i = 0; i < uiNumKeywords; ++i)
         {
-            if (aFunctor(pKeywordsA[i]) == BSContainer::Stop)
+            if (aFunctor(pKeywordsA[i]) == BSContainer::kStop)
                 i = uiNumKeywords;
         }
     }
@@ -1107,7 +1104,7 @@ struct KeywordMatchFunctor
             *ppOut = pArmor;
             *pbFound = true;
         }
-        return *pbFound ? BSContainer::Stop : BSContainer::Continue;
+        return *pbFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -1116,7 +1113,7 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::ForEach<ArmorFindFunctor>(const ArmorFindFunctor& aFunctor) const
 {
-    BSContainer::ForEachResult eRes = BSContainer::Continue;
+    BSContainer::ForEachResult eRes = BSContainer::kContinue;
     iterator it = { begin() };
     TESObjectARMO** pEnd = end();
     for (; it.pCur != pEnd; ++it.pCur)
@@ -1134,8 +1131,8 @@ BSContainer::ForEachResult BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::ForE
             *kMatch.ppOut = pArmor;
             *kMatch.pbFound = true;
         }
-        eRes = *aFunctor.pbFound ? BSContainer::Stop : BSContainer::Continue;
-        if (eRes != BSContainer::Continue)
+        eRes = *aFunctor.pbFound ? BSContainer::kStop : BSContainer::kContinue;
+        if (eRes != BSContainer::kContinue)
             break;
     }
     return eRes;
@@ -1225,11 +1222,9 @@ uint32_t ElementArray::FUN_1409d7bc0(Visitor* visitor)
 namespace f4m_1409d7c30 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct QueueAddonsFunctor;

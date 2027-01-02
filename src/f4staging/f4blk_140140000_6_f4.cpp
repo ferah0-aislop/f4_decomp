@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140146630
 namespace f4m_140146630 {
@@ -31,10 +32,8 @@ protected:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // One perk of a form and its rank.
@@ -142,8 +141,8 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
         InitItemPerkRankDataVisitor visitor;
         visitor.pVtable = DAT_142c58778;
         visitor.pOwner = apOwner;
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
-        for (uint32_t i = 0; i < uiPerkCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (uint32_t i = 0; i < uiPerkCount && eResult == BSContainer::kContinue; ++i) {
             eResult = visitor.pVtable[0](&visitor, &pPerksA[i]);
         }
 

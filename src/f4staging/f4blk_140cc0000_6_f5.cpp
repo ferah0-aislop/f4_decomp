@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc60a0
 namespace f4m_140cc60a0 {
@@ -285,11 +286,8 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: reasoned name (the range answer of the receiver; only the in-range flag at 3c is used here)

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "ForEachResult_140b01300.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b010a0
 namespace f4m_140b010a0 {
@@ -205,11 +206,9 @@ public:
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -432,7 +431,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {

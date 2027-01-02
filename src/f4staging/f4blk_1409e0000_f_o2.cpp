@@ -20,6 +20,7 @@
 #include "BSGeometry.h"
 #include "NiAVObject.h"
 #include "TESModel.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409ef090
 namespace f4m_1409ef090 {
@@ -702,11 +703,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -1134,11 +1132,8 @@ namespace f4m_1409efae0 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // A position in an array.
@@ -1517,7 +1512,9 @@ public:
 }
 }
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 namespace BuildABot {
 using BGSMod::Attachment::Mod;
 bool CanModBePlacedAtIdx(const Mod& mod, unsigned char index);
@@ -1541,7 +1538,7 @@ struct AvailableModFilter {
                 mod->pAttachPoint.KeywordIndex) == &arKeyword &&
             BGSConstructibleObject::FindRecipe(mod) && CanModBePlacedAtIdx(*mod, aIdx))
             node->AvailableModA.Add(mod);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 }
@@ -1576,7 +1573,7 @@ template<class F> void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, co
     static_assert(offsetof(BGSMod::Attachment::Mod, cTargetFormType) == 0xc2, "mod target");
     static_assert(offsetof(BuildABot::ModTreeNode, AvailableModA) == 0x20, "available mods");
     for (TESForm* form : pFormArrayA[aeType])
-        if (arFunc(form) == BSContainer::Stop)
+        if (arFunc(form) == BSContainer::kStop)
             break;
 }
 

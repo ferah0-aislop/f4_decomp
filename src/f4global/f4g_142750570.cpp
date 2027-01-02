@@ -1,11 +1,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer {
-enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
-};
 }
 
 struct DumpVarsFunctor;
@@ -118,8 +115,8 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPo
     const DumpVarsFunctor& functor) const
 {
     for (const auto& item : *this) {
-        if (functor(item) == BSContainer::kAbort)
-            return BSContainer::kAbort;
+        if (functor(item) == BSContainer::kStop)
+            return BSContainer::kStop;
     }
     return BSContainer::kContinue;
 }

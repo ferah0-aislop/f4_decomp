@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e93480
 namespace f4m_140e93480 {
@@ -21,11 +22,8 @@ class HandleManager;
 // src: reasoned name (the enumerators: 1 lets the walk go on)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -108,7 +106,7 @@ BSContainer::ForEachResult HighActorCullerEditorDeadLambda::operator()(const uin
         if (pActor->GetEditorDead())
             rpCullerLocal->Operate(pActor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e93480
 
@@ -120,11 +118,8 @@ class HandleManager;
 // src: reasoned name (the enumerators: 1 lets the walk go on)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -202,7 +197,7 @@ struct lambda_264b37429086d0a338e9691c1c4c186c
             if (pActor->GetEditorDead())
                 rpCullerLocal->Operate(pActor);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

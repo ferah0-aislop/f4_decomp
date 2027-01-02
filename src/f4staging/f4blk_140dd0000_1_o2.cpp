@@ -9,6 +9,7 @@
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd1010
 namespace f4m_140dd1010 {
@@ -1007,10 +1008,8 @@ namespace f4m_140dd1fc0 {
 // src: PC_PDB_2019 0x140dd1fc0
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BipedAnim {};
@@ -1244,6 +1243,6 @@ BSContainer::ForEachResult FUN_140dd1fc0(BSTArrayT<EquippedItem, BSTArrayHeapAll
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dd1fc0

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad11a0
 namespace f4m_141ad11a0 {
@@ -266,11 +267,8 @@ class BSSoundInfo;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class K, class V>

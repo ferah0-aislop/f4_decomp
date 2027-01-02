@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14005d030
 namespace f4m_14005d030 {
@@ -277,11 +278,8 @@ uint32_t FUN_14005d240(ObjectArray* object)
 namespace f4m_14005d2a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiAVObject;

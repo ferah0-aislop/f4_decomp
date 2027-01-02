@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140889010
 namespace f4m_140889010 {
@@ -1316,7 +1317,8 @@ extern "C" void FUN_140889ef0(Cls_140889ef0* self)
 
 // @f4 0x140889f60
 namespace f4m_140889f60 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 struct SimpleValue_140889f60 { uint64_t a; uint64_t b; uint64_t c; };
 

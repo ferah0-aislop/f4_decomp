@@ -5,17 +5,16 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x14141a060
 namespace f4m_14141a060 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 
@@ -42,7 +41,7 @@ struct FindStackFactionOwnerFunctor
 // src: PC_PDB_2019 0x14141a060
 BSContainer::ForEachResult FindStackFactionOwnerFunctor::FUN_14141a060(const InventoryStack& arStack) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     unsigned short usitemID = 0;
     unsigned int uicontainerID = 0;
     arStack.pExtra->GetUniqueID(usitemID, uicontainerID);
@@ -52,7 +51,7 @@ BSContainer::ForEachResult FindStackFactionOwnerFunctor::FUN_14141a060(const Inv
         TESForm* pOwner = arStack.pExtra->GetOwner();
         if (pOwner && pOwner->cFormType == 0xe)
             **pppOwner = pOwner;
-        eResult = BSContainer::Stop;
+        eResult = BSContainer::kStop;
     }
     return eResult;
 }

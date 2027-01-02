@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e885b0
 namespace f4m_140e885b0 {
@@ -101,11 +102,8 @@ uint32_t BSTArray<BSFixedString, BSScrapArrayAllocator>::Add<const BSFixedString
 namespace f4m_140e88790 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -188,7 +186,7 @@ public:
     {
         if (arData.ucReferenceCount > 0 && !arData.ucLoading)
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -199,8 +197,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14209c8d0
 namespace f4m_14209c8d0 {
@@ -879,16 +880,14 @@ enum MultinameKind
 }
 
 // src: PDB 1.10.155 (enumeration and the enumerators of the event names this text uses)
-enum BuiltinType
-{
-    AS3Builtin_added = 29,
-    AS3Builtin_addedToStage = 30,
-    AS3Builtin_removed = 31,
-    AS3Builtin_removedFromStage = 32,
-    AS3Builtin_enterFrame = 34,
-    AS3Builtin_frameConstructed = 35,
-    AS3Builtin_exitFrame = 36
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3Builtin_added;
+using ::Scaleform::GFx::AS3::AS3Builtin_addedToStage;
+using ::Scaleform::GFx::AS3::AS3Builtin_removed;
+using ::Scaleform::GFx::AS3::AS3Builtin_removedFromStage;
+using ::Scaleform::GFx::AS3::AS3Builtin_enterFrame;
+using ::Scaleform::GFx::AS3::AS3Builtin_frameConstructed;
+using ::Scaleform::GFx::AS3::AS3Builtin_exitFrame;
 
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

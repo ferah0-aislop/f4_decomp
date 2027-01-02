@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141e1c190
 namespace f4m_141e1c190 {
@@ -172,10 +173,9 @@ BSContainer::ForEachResult BSTArray::FUN_141e1c290(bhkCharacterPointCollector::C
 namespace f4m_141e1c300 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

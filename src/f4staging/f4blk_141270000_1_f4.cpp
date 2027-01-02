@@ -15,16 +15,14 @@
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412710d0
 namespace f4m_1412710d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -125,7 +123,7 @@ void FavoritesManager::FinishLoadGame(BGSLoadGameBuffer*)
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if (func(*it) != BSContainer::Continue)
+            if (func(*it) != BSContainer::kContinue)
                 break;
         }
     }

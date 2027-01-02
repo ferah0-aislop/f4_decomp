@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1417043f0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -26,7 +27,8 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult : int { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template<class K, class V> struct BSTDefaultScatterTable;

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142750030
 namespace f4m_142750030 {
@@ -794,7 +795,8 @@ void BSTCommonStaticMessageQueue::ForEach(DumpEmptyWaitingCallsFunctor& akFuncto
 namespace f4m_142750b60 {
 namespace BSContainer
 {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSScript {

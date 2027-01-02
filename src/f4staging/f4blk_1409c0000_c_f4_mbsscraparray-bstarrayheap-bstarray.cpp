@@ -22,6 +22,7 @@
 #include "IO_TASK_PRIORITY.h"
 #include "BSAutoWriteLock.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -81,10 +82,8 @@ namespace BGSBodyPartDefs {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

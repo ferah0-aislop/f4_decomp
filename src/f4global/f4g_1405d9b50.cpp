@@ -16,6 +16,7 @@
 #include "BSHandleRefObject.h"
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x1405d9b50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -52,13 +53,6 @@ namespace BSStringPool
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory

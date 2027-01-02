@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bc41e0
 namespace f4m_140bc41e0 {
@@ -258,7 +259,9 @@ namespace nsStatsMenuUtils {
 namespace f4m_140bc4f60 {
 // <lambda_c70783ff1bf9097540d4719b1f9a7c76>::operator()
 // src: PC_PDB_2019 0x140bc4f60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class EffectSetting
 {

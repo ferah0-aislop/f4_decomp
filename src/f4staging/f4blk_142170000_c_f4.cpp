@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14217c920
 namespace f4m_14217c920 {
@@ -775,10 +776,7 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration, enumerator AS3Builtin_empty_; 65 entries in all)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

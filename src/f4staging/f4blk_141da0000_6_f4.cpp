@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "havok_base.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141da6060
 namespace f4m_141da6060 {
@@ -31,7 +32,9 @@ unsigned int SaveBinary(NiStream &arStream, const hkRootLevelContainer &arRootCo
 class hclClothData;
 class hkaSkeleton;
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct ClothDataFunctor;

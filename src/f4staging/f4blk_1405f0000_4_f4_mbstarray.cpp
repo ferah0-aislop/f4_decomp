@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405f49d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -20,11 +21,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413a66d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,11 +19,8 @@ class BGSEncounterZone;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -133,14 +131,14 @@ struct HandleArray
 
     BSContainer::ForEachResult ForEach(CollectActorsFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         BSTArrayIterator<unsigned int> current = begin();
         const BSTArrayIterator<unsigned int> last = end();
         for (; current != last; ++current)
         {
             unsigned int uiHandle = *current;
             result = FUN_1413a6e70(&arFunctor, &uiHandle);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
             {
                 break;
             }
@@ -161,8 +159,8 @@ struct ProcessLists
 
     void ForEachActor(CollectActorsFunctor& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; i < 4 && eResult == BSContainer::Continue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; i < 4 && eResult == BSContainer::kContinue; ++i)
         {
             eResult = pActorLists[i]->ForEach(arFunctor);
         }

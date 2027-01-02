@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BGSInventoryList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b195d0
 namespace f4m_140b195d0 {
@@ -200,7 +201,8 @@ union SharedVal;
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
 }
 
 template <class First, class Second>

@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fe85b0
 namespace f4m_140fe85b0 {
@@ -504,11 +505,9 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/AI/Combat/VATS.cpp; it captures the VATS object)
@@ -816,11 +815,9 @@ inline bool IsAboveHealthThreshold(const TESObjectREFR* apTarget)
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (VATS command, reduced)

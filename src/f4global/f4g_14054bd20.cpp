@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -88,13 +89,6 @@ public:
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumerators and values)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace BSScript
@@ -458,7 +452,7 @@ namespace
     // src: PC_PDB_2019 0x14054bd20
     BSContainer::ForEachResult SetPapyrusVarFunctor::operator()(BSScript::Object* apObj) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pCurrentObj(apObj);
         BSScript::ObjectTypeInfo* pRawType = apObj->pType.GetPtr();
         if (pRawType)
@@ -468,7 +462,7 @@ namespace
             if (pTypeInfo->HasProperty(rVar, true))
             {
                 BSScript::PropertyTypeInfo proptypeinfo = pTypeInfo->GetProperty(rVar, true);
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
                 switch (proptypeinfo.kType.GetRawTypeInline())
                 {
                 case BSScript::TypeInfo::STRING:

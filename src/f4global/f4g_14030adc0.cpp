@@ -5,6 +5,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // The game's heap.  src: PC_PDB_2019 (class name)
 class MemoryManager {
@@ -37,11 +38,6 @@ inline void* operator new[](size_t size)
 
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
-    // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
 }
 
 class ScrapHeap;

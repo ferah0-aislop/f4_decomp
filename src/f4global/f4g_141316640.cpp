@@ -1,15 +1,10 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 namespace BSStringPool

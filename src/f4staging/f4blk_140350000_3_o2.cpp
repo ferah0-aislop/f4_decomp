@@ -15,6 +15,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140353060
 namespace f4m_140353060 {
@@ -339,11 +340,9 @@ namespace f4m_1403538e0 {
 namespace BSContainer
 {
 // src: PDB 1.10.155
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSVisit

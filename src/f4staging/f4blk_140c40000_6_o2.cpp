@@ -6,6 +6,7 @@
 #include "BSTEventSource.h"
 #include <type_traits>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c46060
 namespace f4m_140c46060 {
@@ -517,11 +518,9 @@ void Collection140c46780::FUN_140c46780(void* argument)
 namespace f4m_140c467d0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The part of a holotape/terminal-like object that says whether it is available at a given rank.

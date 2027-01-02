@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_DisplayTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1420bd320
 namespace f4m_1420bd320 {
@@ -938,11 +939,7 @@ enum MultinameKind
 };
 }
 // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")
-enum BuiltinType
-{
-    AS3Builtin_toString = 24,
-    AS3Builtin_valueOf = 25
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
 {

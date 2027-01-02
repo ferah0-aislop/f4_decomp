@@ -1,5 +1,6 @@
 #include "BSTArray.h"
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+#include "BSContainer_ForEachResult.h"
+namespace BSContainer {}
 class MagicItem;
 class ActiveEffect {public:unsigned char omittedMembers[72];MagicItem* pSpell;};struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {T* pPtr;public:T* get()const{return pPtr;}};
@@ -14,8 +15,8 @@ public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIter
  const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}
   template<class F>BSContainer::ForEachResult ForEach(const F& functor) {
   BSTArrayConstIterator<T> current=begin();const T* finish=end();
-  BSContainer::ForEachResult result=BSContainer::Continue;
-  for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+  BSContainer::ForEachResult result=BSContainer::kContinue;
+  for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
   return result;
  }
 };
@@ -24,7 +25,7 @@ struct StopAtMatchingSpell {
  MagicItem* const& spell;BSContainer::ForEachResult& result;
  BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& entry)const {
   ActiveEffect* effect=entry.get();
-  if(effect&&effect->pSpell==spell)result=BSContainer::Stop;
+  if(effect&&effect->pSpell==spell)result=BSContainer::kStop;
   return result;
  }
 };

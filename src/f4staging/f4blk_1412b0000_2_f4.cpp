@@ -15,6 +15,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412b2340
 namespace f4m_1412b2340 {
@@ -154,10 +155,8 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template<class T> class BSTArrayIterator {
@@ -211,8 +210,8 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        while (it != end() && result == BSContainer::Continue) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (it != end() && result == BSContainer::kContinue) {
             bool bshouldDelete = false;
             result = aFunctor(*it.pEntry, bshouldDelete);
             if (bshouldDelete) {
@@ -275,7 +274,7 @@ public:
 inline BSContainer::ForEachResult RemoveLowPriority::operator()(SubtitleInfo& arInfo, bool& abShouldDelete) const
 {
     abShouldDelete = arInfo.priority <= 0;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 class SceneSpeakerTest {

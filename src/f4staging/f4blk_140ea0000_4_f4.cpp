@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ea4040
 namespace f4m_140ea4040 {
@@ -287,12 +288,9 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -636,7 +634,7 @@ namespace
 // @f4-second-body 0x140ed8660
 CheckForQuestTargetsUpdateFunctor::CheckForQuestTargetsUpdateFunctor(TESObjectREFR* apCheckRef) : pMovingRef(apCheckRef), ParamData()
 {
-    eResult = pMovingRef ? BSContainer::Continue : BSContainer::Stop;
+    eResult = pMovingRef ? BSContainer::kContinue : BSContainer::kStop;
 }
 
 // src: PC_PDB_2019 0x140ea4b10

@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db1a00
 namespace f4m_140db1a00 {
@@ -348,11 +349,8 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class ActorVirtuals
@@ -660,7 +658,8 @@ int FUN_140db1db0(Self_140db1db0* self, Arg_140db1db0* arg)
 namespace f4m_140db1f70 {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };   // value names are guesses
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;   // value names are guesses
 }
 
 class BSStringPool { public: struct Entry; };

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ab030
 namespace f4m_1401ab030 {
@@ -309,7 +310,8 @@ class TESBoundObject;
 class ExtraDataList;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount;

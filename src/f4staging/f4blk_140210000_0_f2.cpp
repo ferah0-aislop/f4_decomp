@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402103f0
 namespace f4m_1402103f0 {
@@ -101,10 +102,8 @@ int ResetDamageVisitor::FUN_140210680(const ActorValueInfo& arInfo) const
 // @f4 0x140210840
 namespace f4m_140210840 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class ActorValueInfo;

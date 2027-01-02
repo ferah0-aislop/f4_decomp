@@ -3,6 +3,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 extern const unsigned DAT_1458e2998;
 class BGSEquipIndex {
@@ -176,7 +177,6 @@ struct InitWornWeaponSlot {
   }
 };
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 class BGSInventoryEquipSlots {
 public:

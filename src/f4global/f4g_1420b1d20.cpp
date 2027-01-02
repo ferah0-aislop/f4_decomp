@@ -14,6 +14,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 typedef __int64 ptrdiff_t;
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -33,11 +35,6 @@ namespace Scaleform { typedef double  Double; }
 namespace Scaleform {
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView {
- StatMV_ActionScript_Mem = 323, StatMV_ASString_Mem = 324, StatMV_Other_Mem = 327, StatMV_VM = 328,
- StatMV_VM_VM_Mem = 329, StatMV_VM_CallFrame_Mem = 330, StatMV_VM_SlotInfo_Mem = 332,
- StatMV_VM_SlotInfoHash_Mem = 333, StatMV_VM_Instance_Mem = 337, StatMV_VM_AbcFile_Mem = 338
-};
 }}
 namespace Scaleform {
 template<class T> struct ListNode { };
@@ -495,7 +492,6 @@ namespace GFx {
 class MovieImpl : public Movie { };
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinType { AS3BuiltinConst_Count_ = 65 };
 class StringManager
   : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { };
 }}}

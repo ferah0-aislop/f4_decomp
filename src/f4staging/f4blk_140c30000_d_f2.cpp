@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer_NiTexture.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c3d520
 namespace f4m_140c3d520 {
@@ -221,9 +222,8 @@ unsigned int GetDamageTypePosition(const ActorValueInfo& arInfo);  // src: PC_PD
 
 namespace BSContainer {
 // src: reasoned names for the traversal result.
-enum ForEachResult : int {
-    Continue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140bb1d40
@@ -297,6 +297,6 @@ BSContainer::ForEachResult lambda_bb1b755a867d9392595fdaf7942e5cdd::operator()(c
         }
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c3d700

@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ed0e0
 namespace f4m_1405ed0e0 {
@@ -159,10 +160,9 @@ public:
 extern BGSSaveLoadGame* DAT_145a73360;
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TESTopic {

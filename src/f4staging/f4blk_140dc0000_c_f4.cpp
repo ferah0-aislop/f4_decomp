@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dcce40
 namespace f4m_140dcce40 {
@@ -448,12 +449,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class SyncQueueObj: the intrusive-counted base; the size, 0x10)
@@ -538,6 +535,6 @@ BSContainer::ForEachResult lambda_21e7ff9429fc3ac37ba801338dcf7df0::operator()(B
         if (aspInteraction->GetActor(sprider))
             sprider->WarpTo(dest.GetLocation(), arWarpToLocation.QEulerAngles().z, arWarpToLocation.QEulerAngles().x, ppathingCell->GetCell(), ppathingCell->GetWorldSpace(), false, true, false);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dcce40

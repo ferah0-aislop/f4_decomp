@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSStorageDefs {
 struct StreamBuffer {
@@ -49,7 +50,6 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 namespace BSScript {

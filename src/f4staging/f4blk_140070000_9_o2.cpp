@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140079000
 namespace f4m_140079000 {
@@ -45,11 +46,8 @@ class EffectItem;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
@@ -476,7 +474,8 @@ bool FUN_140079800(ManagedObject* const& object)
 
 // @f4 0x1400798e0
 namespace f4m_1400798e0 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class EffectItem;
 

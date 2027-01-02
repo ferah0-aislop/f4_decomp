@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1426f8090
 namespace f4m_1426f8090 {
@@ -417,10 +418,9 @@ namespace f4m_1426f87b0 {
 const char* FUN_141b41fe0(const BSFixedString* apString);
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -579,11 +579,9 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo>
 namespace f4m_1426f88e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted
@@ -744,7 +742,9 @@ int FUN_1426f89e0(ElementList* list, void* context)
 
 // @f4 0x1426f8a50
 namespace f4m_1426f8a50 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 namespace BSScript
 {
@@ -819,10 +819,8 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachProperty<lambda_97fa
 // @f4 0x1426f8b60
 namespace f4m_1426f8b60 {
 namespace BSContainer {
-    enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Stand-in for the lambda type the original instantiates this template with.
@@ -870,13 +868,13 @@ namespace BSScript {
 // src: PC_PDB_2019 0x1426f8b60 (ObjectTypeInfo::ForEachPropertyGroup<lambda>)
 BSContainer::ForEachResult BSScript::ObjectTypeInfo::FUN_1426f8b60(PropertyGroupFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (eLinkedValid == LVS_LINKED_VALID) {
         if (aeTraverseParents == PTO_PARENTS_FIRST && pParentTypeInfo)
             eResult = pParentTypeInfo->FUN_1426f8b60(arFunctor, aeTraverseParents);
-        if (eResult == BSContainer::FER_CONTINUE) {
+        if (eResult == BSContainer::kContinue) {
             eResult = FUN_1426f87b0(&kPropertyGroups, arFunctor);
-            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::FER_CONTINUE)
+            if (aeTraverseParents == PTO_PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::kContinue)
                 eResult = pParentTypeInfo->FUN_1426f8b60(arFunctor, aeTraverseParents);
         }
     }
@@ -1022,7 +1020,9 @@ int32_t ObjectTypeInfo::FUN_1426f8d20(MemberArrayBuilderFunctor* apFunctor, Pare
 // @f4 0x1426f8e30
 namespace f4m_1426f8e30 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStringPool { class Entry; }

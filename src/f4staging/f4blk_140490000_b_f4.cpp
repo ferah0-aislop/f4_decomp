@@ -14,17 +14,16 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14049b6c0
 namespace f4m_14049b6c0 {
 namespace BSContainer
 {
     // Tells a for-each walk whether to go on.  src: PC_PDB_2019 (enum name); values: reasoned name
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -120,7 +119,9 @@ template class CallFunctorForEachDragonMarkerInRefPtrArray<FindClosestLandingZon
 // @f4 0x14049bc10
 namespace f4m_14049bc10 {
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

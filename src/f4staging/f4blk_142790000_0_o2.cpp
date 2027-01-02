@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142790020
 namespace f4m_142790020 {
@@ -128,10 +129,8 @@ void FUN_142790130(ObjectList_142790130* list, bool release)
 // @f4 0x142790380
 namespace f4m_142790380 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -201,7 +200,7 @@ namespace BSContainer {
         ForEachResult operator()(T*& arpElement)
         {
             delete arpElement;
-            return Continue;
+            return kContinue;
         }
     };
 }
@@ -224,10 +223,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -262,10 +261,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

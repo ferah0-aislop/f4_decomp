@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140df9000
 namespace f4m_140df9000 {
@@ -1301,11 +1302,8 @@ namespace f4m_140df9fe0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class ActorValueInfo
@@ -1358,6 +1356,6 @@ BSContainer::ForEachResult RestoreActorValuesFunctor::FUN_140df9fe0(const ActorV
         if (fRate > 0.0f)
             pOwner->kActorValueOwner.RestoreActorValue(arInfo, fRate * fTimeDelta);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140df9fe0

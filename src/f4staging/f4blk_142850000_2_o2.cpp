@@ -8,6 +8,7 @@
 #include "NiMatrix3.h"
 #include "NiPoint3A.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142852520
 namespace f4m_142852520 {
@@ -52,11 +53,8 @@ class NiCamera;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSMultiBoundShape : public NiRefObject
@@ -228,6 +226,6 @@ BSContainer::ForEachResult FUN_1428527c0(DecalVisibilityClosure* apClosure, BSDe
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1428527c0

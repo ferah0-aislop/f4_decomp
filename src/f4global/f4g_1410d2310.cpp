@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "CombatRange.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 0x1410d2310 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -43,12 +44,6 @@ namespace ActorValueEvents
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -262,15 +257,15 @@ static BGSObjectInstanceT<TESObjectWEAP> GetTurretWeapon(const TESObjectREFR* ap
 BSContainer::ForEachResult lambda_0a74d5cb126e21c10c0e452131c2dd8d::operator()(TESObjectREFR& arRef) const
 {
     if (((unsigned char)(arRef.iFormFlags >> 11) & 1) != 0)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     if (((unsigned char)(arRef.iFormFlags >> 5) & 1) != 0)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     if (((unsigned char)(arRef.iFormFlags >> 23) & 1) != 0)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(arSearchData.pAttacker, &arRef); // the squared distance to the attacker, used by the range test and by both evaluations (the PDB lists no such local)
     if (fDistanceSquared > arSearchData.AcquireRange.fMaxRange * arSearchData.AcquireRange.fMaxRange)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     if (bfindPowerArmor)
     {
@@ -278,12 +273,12 @@ BSContainer::ForEachResult lambda_0a74d5cb126e21c10c0e452131c2dd8d::operator()(T
         if (arRef.HasKeyword(pKeyword, 0))
         {
             __this->EvaluateArmor(&arRef, fDistanceSquared, arSearchData);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     }
 
     if (btargetSeenRecently && GetTurretWeapon(&arRef).pObject && TESFurniture::CanUseForCombat(arRef))
         __this->EvaluateTurret(&arRef, fDistanceSquared, arSearchData);
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

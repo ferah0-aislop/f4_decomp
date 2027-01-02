@@ -10,6 +10,7 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140590080
 namespace f4m_140590080 {
@@ -23,7 +24,8 @@ class AIProcess;
 class TESIdleForm;
 class BGSSoundOutput;
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class TESForm {
 public:
     struct Methods {
@@ -203,17 +205,15 @@ BSContainer::ForEachResult BGSScene::AddorRemoveSceneOnActorsFunctor::operator()
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140590080
 
 // @f4 0x140590810
 namespace f4m_140590810 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class HandleManager;
@@ -823,10 +823,9 @@ public:
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // A quest.  src: PC_PDB_2019 TESQuest
@@ -895,6 +894,6 @@ BSContainer::ForEachResult BGSScene::IsDialogueWaitFunctor::operator()(unsigned 
             }
         }
     }
-    return bResult ? BSContainer::FOR_EACH_CONTINUE : BSContainer::FOR_EACH_STOP;
+    return bResult ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_140590f40

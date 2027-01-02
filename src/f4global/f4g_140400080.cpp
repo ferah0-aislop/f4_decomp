@@ -23,6 +23,7 @@
 #include "ExtraDataList.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -73,10 +74,6 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
 }
 
 
@@ -181,7 +178,7 @@ struct lambda_12f4dc6f0acd1375e8369e306765b120
         if (pThis->pInventoryList || arItem.pObject->cFormType != FORM_TYPE_LEVELED_ITEM) {
             ruiCount += arItem.SumStackCounts();
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     TESObjectREFR* pThis;   // 0x0
@@ -228,7 +225,7 @@ bool TESObjectREFR::GetItemCount(unsigned int& arRetVal, TESForm* apItem, bool a
         if (pList) {
             BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryList::const_iterator it = pList->begin(), itEnd = pList->end(); it != itEnd; ++it) {
-                if (kFunctor(*it) != BSContainer::FOR_EACH_CONTINUE) {
+                if (kFunctor(*it) != BSContainer::kContinue) {
                     break;
                 }
             }

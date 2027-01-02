@@ -15,16 +15,14 @@
 #include "BSIntrusiveRefCounted.h"
 #include <stddef.h>
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1416a9030
 namespace f4m_1416a9030 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -117,8 +115,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -142,11 +140,8 @@ template void BSTArray<LoadingIdleAnimData>::ConditionalRemove<lambda_1cc7119b1d
 namespace f4m_1416a91f0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -230,7 +225,7 @@ public:
     {
         if (arData.pAnimKey == rpAnimKey && arData.uiRequestID == 0xffffffff)
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const void* const& rpAnimKey;
@@ -243,8 +238,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -528,10 +523,8 @@ struct BSAutoLockWriteLockPolicy<BSReadWriteLock> {
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace Private
@@ -587,8 +580,8 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it(this, 0);
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        while (it != iterator(this, size) && result == BSContainer::Continue) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (it != iterator(this, size) && result == BSContainer::kContinue) {
             bool bShouldDelete = false;
             result = aFunctor(*it.ptr, bShouldDelete);
             if (bShouldDelete) {
@@ -655,7 +648,7 @@ struct LoadedIdleGraphMatch {
     {
         abDelete = arData.uiAnimationGraph == reinterpret_cast<uint64_t>(rGraph.pPtr);
         rbFound = rbFound || abDelete;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -665,7 +658,7 @@ __forceinline BSContainer::ForEachResult lambda_1638893e1e4f2f9c8b80aa8bb41e5b6b
     bool& rbFound = rbRemoved;
     LoadedIdleGraphMatch kMatch = { rbFound, arGraph };
     DAT_145b02f38.ConditionalRemove(kMatch, true);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 typedef BSTSmartPointer<BShkbAnimationGraph> GraphPointer;
@@ -733,9 +726,9 @@ template<> void BSAnimationGraphManager::ForEachAnimationGraph<lambda_1638893e1e
 {
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x73), false, 0, 0);
     BSAutoLock<BSSpinLock> kLock(slUpdateLock);
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     uint32_t i = 0;
-    while (i < spGraphA.size && result == BSContainer::Continue)
+    while (i < spGraphA.size && result == BSContainer::kContinue)
     {
         const GraphPointer& graph = GraphData(spGraphA)[i];
         result = arFunctorC(graph);

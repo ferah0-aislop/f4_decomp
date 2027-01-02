@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140de1030
 namespace f4m_140de1030 {
@@ -979,7 +980,7 @@ DISMEMBERMENT_CREATION_DATA_140de1eb0::DISMEMBERMENT_CREATION_DATA_140de1eb0()
 
 // @f4 0x140de1f80
 namespace f4m_140de1f80 {
-namespace BSContainer { enum ForEachResult { Continue,Stop }; }
+namespace BSContainer { using ::BSContainer::ForEachResult; }
 class MovementMessageWarpToLocation;
 class MovementMessageActivateDoor;
 class MovementMessageBlocked;

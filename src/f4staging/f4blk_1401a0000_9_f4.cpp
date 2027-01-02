@@ -5,14 +5,14 @@
 #include "TESBoundObject.h"
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401a96e0
 namespace f4m_1401a96e0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -76,7 +76,7 @@ public:
             } else {
                 ++usFoundStackID;
             }
-            return pFoundStack ? BSContainer::kAbort : BSContainer::kContinue;
+            return pFoundStack ? BSContainer::kStop : BSContainer::kContinue;
         }
     };
 

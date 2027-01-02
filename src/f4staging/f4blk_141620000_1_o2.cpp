@@ -16,6 +16,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141621380
 namespace f4m_141621380 {
@@ -388,11 +389,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

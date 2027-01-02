@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405df6f0
 namespace f4m_1405df6f0 {
@@ -21,11 +22,9 @@ class HandleManager;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <int V0, int V1>
@@ -73,13 +72,13 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEach(Func& arFunc) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         const_iterator it = cbegin();
         const T* endIt = end();
         for (; it != endIt; ++it)
         {
             eResult = arFunc.Check(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -214,7 +213,7 @@ namespace
                 DialogueItem* pGreeting = pProcess ? pProcess->GetGreetingInfo() : nullptr;
                 bSafe = !pGreeting || !pGreeting->pInfo || pGreeting->pQuest != pQuest;
             }
-            return bSafe ? BSContainer::Continue : BSContainer::Stop;
+            return bSafe ? BSContainer::kContinue : BSContainer::kStop;
         }
     };
 }

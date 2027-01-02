@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406d7ae0
 namespace f4m_1406d7ae0 {
@@ -14,11 +15,8 @@ namespace f4m_1406d7ae0 {
 // RemoveAt, RemoveFast, begin, end and the class names are from the symbols).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -221,7 +219,7 @@ struct RemoveInvalidRefs
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spRef);
         TESObjectREFR* pRef = spRef;
         abRemove = !pRef || pRef->IsDisabled() || (rData.bRemoveDead && pRef->IsDead(false)) || pRef->IsDeleted();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -231,8 +229,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (curr != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove;
         eResult = aFunctor(*curr, bRemove);

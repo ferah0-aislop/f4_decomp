@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b15730
 namespace f4m_140b15730 {
@@ -336,11 +337,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult   // src: reasoned
-    {
-        FER_Stop = 0,
-        FER_Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct lambda_fb438109b76026087756d29d044119a2   // src: PC_PDB_2019 0x140b15a70
@@ -366,6 +364,6 @@ BSContainer::ForEachResult lambda_fb438109b76026087756d29d044119a2::operator()(c
         args[4] = uiCount;
         pMenu->ComponentList.Invoke("AddComponentSource", 0, args, 5);
     }
-    return BSContainer::FER_Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b15a70

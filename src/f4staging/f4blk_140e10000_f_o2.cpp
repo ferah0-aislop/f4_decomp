@@ -7,6 +7,7 @@
 #include "BaseFormComponent.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e1f180
 namespace f4m_140e1f180 {
@@ -1000,11 +1001,9 @@ struct BA_cee7 { struct E { char b[8]; }; E* data; __int64 pad; unsigned int siz
 namespace f4m_140e1fbb0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1169,11 +1168,11 @@ struct LockEquipStateFunctor
 {
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arItem.pObject == rpObject && arItem.FUN_1401a6c20(0))
         {
             rpActor->SetEquipStateLocked(rpObject, rbLocked);
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -1189,7 +1188,7 @@ class lambda_49ed00ed86db59c26d0ea940226bf5e2
 public:
     BSContainer::ForEachResult operator()(const ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
@@ -1211,11 +1210,11 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
         eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
     return eResult;

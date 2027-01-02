@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140019f20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,10 +16,8 @@ namespace f4m_140019f20 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

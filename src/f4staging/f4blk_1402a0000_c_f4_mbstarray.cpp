@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402ac170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,12 +34,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: operator[], AddUninitialized, Add,
@@ -129,7 +126,7 @@ BSContainer::ForEachResult lambda_1a7bc838b5939b7a77752ed2eebda932::operator()(
         removerefA.Add(ahRef);
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1402ac170
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

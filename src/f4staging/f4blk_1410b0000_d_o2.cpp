@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include "BGSObjectInstance.h"
 #include "CombatRange.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410bd040
 namespace f4m_1410bd040 {
@@ -148,10 +149,9 @@ extern const float DAT_142c48d68;
 
 namespace BSContainer {
     // src: reasoned name (completion result of a full traversal)
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: reasoned name (captured actor, target and accumulated range)
@@ -187,7 +187,7 @@ struct AccurateAttackRangeVisitor {
                 itemRange = accurateRange;
             maxRange = maxRange > itemRange ? maxRange : itemRange;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -212,10 +212,10 @@ BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const AccurateAttackRange
     if (size != 0)
         last = static_cast<const EquippedItem*>(data) + size;
     for (; first != last; ++first) {
-        if (functor(*first) == BSContainer::Stop)
-            return BSContainer::Stop;
+        if (functor(*first) == BSContainer::kStop)
+            return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1410bd150
 
@@ -369,7 +369,9 @@ struct ActorHolder {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 extern bool FUN_1410ba610(void* ctx, const EquippedItem& item);
@@ -538,11 +540,9 @@ ForEachResult FUN_1410bd4a0(const BSTArray<EquippedItem, BSTArrayHeapAllocator>*
 namespace f4m_1410bd540 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -829,11 +829,9 @@ int FUN_1410bde80(void* process, const void* callback)
 namespace f4m_1410bdea0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct StaticAvoidNode
@@ -876,11 +874,11 @@ struct StaticAvoidNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase
     template <class Fn>
     BSContainer::ForEachResult ForEach(const Fn& a_fn) const
     {
-        BSContainer::ForEachResult res = BSContainer::Continue;
+        BSContainer::ForEachResult res = BSContainer::kContinue;
         for (const_iterator node = begin(), nodeEnd = end(); node != nodeEnd; ++node)
         {
             res = a_fn(*node);
-            if (res != BSContainer::Continue)
+            if (res != BSContainer::kContinue)
             {
                 break;
             }
@@ -993,8 +991,8 @@ void AvoidTable::ForEachImpl<AvoidForEachFunctor>(const AvoidForEachFunctor& a_f
 {
     ConstIterator it = begin();
     ConstIterator endIt = end();
-    BSContainer::ForEachResult res = BSContainer::Continue;
-    while (it != endIt && res == BSContainer::Continue)
+    BSContainer::ForEachResult res = BSContainer::kContinue;
+    while (it != endIt && res == BSContainer::kContinue)
     {
         res = a_functor(*it);
         ++it;

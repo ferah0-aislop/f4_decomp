@@ -3,16 +3,14 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14021f760
 namespace f4m_14021f760 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -112,7 +110,7 @@ public:
         rbRemove = arpGrid->IsEmpty();
         if (rbRemove)
             delete arpGrid;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -123,8 +121,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

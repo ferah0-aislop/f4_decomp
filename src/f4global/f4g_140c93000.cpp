@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -20,12 +21,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (class template BSTArrayIterator: member, constructors, destructor, operator!=, operator* and operator++)
@@ -233,8 +228,8 @@ void FUN_140c93000(BSTArray<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechE
                    const lambda_26f296d4447897fe0edbd042418c4ea5& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<BSTSmartPointer<TESAudio::VoiceCategoryMgmt::SpeechEntry, BSTSmartPointerIntrusiveRefCount> > curr = apArray->begin();
-    int eResult = BSContainer::Continue;  // the functor's result, carried across calls to the loop head
-    while (curr != apArray->end() && eResult == BSContainer::Continue)
+    int eResult = BSContainer::kContinue;  // the functor's result, carried across calls to the loop head
+    while (curr != apArray->end() && eResult == BSContainer::kContinue)
     {
         bool bshouldDelete = false;
         eResult = aFunctor(static_cast<SpeechPtr&>(*curr), &bshouldDelete);

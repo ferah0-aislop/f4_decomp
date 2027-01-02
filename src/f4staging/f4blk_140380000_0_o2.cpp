@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403800d0
 namespace f4m_1403800d0 {
@@ -254,11 +255,9 @@ void BGSLocation::AddNewSpecialRef(TESObjectREFR* apRef, BGSLocationRefType* apL
 namespace f4m_140380570 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -289,11 +288,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -342,7 +341,7 @@ public:
         const BSTArray<TESForm*>& kForms = pFormArrayA[aeType];
         for (BSTArray<TESForm*>::const_iterator it = kForms.begin(), itEnd = kForms.end(); it != itEnd; ++it)
         {
-            if (*it && arFunc(*it) == BSContainer::Stop)
+            if (*it && arFunc(*it) == BSContainer::kStop)
                 break;
         }
     }

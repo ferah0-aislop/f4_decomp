@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (class, member, method and enumerator names, layouts; the closure's member)
 
@@ -10,13 +11,6 @@
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumerators)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace BGSMod
@@ -104,5 +98,5 @@ BSContainer::ForEachResult ExamineMenuModPriorityCollector::operator()(const BGS
     }
     if (uiIndex != ALREADY_HELD)
         priorityA.Insert(uiIndex, cPriority);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

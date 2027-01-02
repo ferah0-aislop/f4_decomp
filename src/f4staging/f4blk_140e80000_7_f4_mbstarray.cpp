@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e87780
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -75,12 +76,7 @@ public:
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
 }
 
 // src: PDB 1.10.155 (the enumerator used here)

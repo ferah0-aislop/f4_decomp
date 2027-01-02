@@ -10,6 +10,7 @@
 #include <string.h>
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b27840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,10 +20,9 @@ namespace f4m_140b27840 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -66,7 +66,7 @@ public:
     BSContainer::ForEachResult ForEach(F& arFunc) {
         for (T& rItem : *this) {
             if (arFunc(rItem) != BSContainer::kContinue)
-                return BSContainer::kAbort;
+                return BSContainer::kStop;
         }
         return BSContainer::kContinue;
     }

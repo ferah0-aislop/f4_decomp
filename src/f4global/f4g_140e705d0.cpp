@@ -18,6 +18,7 @@
 #include "BGSInventoryList.h"
 #include "TESBoundObject.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140e705d0
 
@@ -27,7 +28,7 @@ class QueuedFile;
 class QueuedChildren;
 class PlayerCharacter;
 class NiAVObject;
-namespace BSContainer { enum ForEachResult : int; }
+namespace BSContainer {  }
 
 // src: PDB 1.10.155
 enum IO_TASK_PRIORITY
@@ -304,11 +305,6 @@ template <class T> struct BSAutoLockReadLockPolicy
 namespace BSContainer
 {
     // src: reasoned from the traversal result
-    enum ForEachResult : int
-    {
-        kStop,
-        kContinue
-    };
 }
 
 

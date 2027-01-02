@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Scaleform_Render_ImageFormat.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_SampleMode.h"
 
 // @f4 0x14246c1c0
 namespace f4m_14246c1c0 {
@@ -48,7 +49,9 @@ enum PrimitiveFillType
 };
 
 enum WrapMode { Wrap_Repeat = 0, Wrap_Clamp = 1, Wrap_Mask = 1 };
-enum SampleMode { Sample_Point = 0, Sample_Linear = 2, Sample_Mask = 2 };
+using ::Scaleform::Render::SampleMode;
+using ::Scaleform::Render::Sample_Point;
+using ::Scaleform::Render::Sample_Linear;
 
 using ::Scaleform::Render::ImageFormat;
 using ::Scaleform::Render::Image_A8;

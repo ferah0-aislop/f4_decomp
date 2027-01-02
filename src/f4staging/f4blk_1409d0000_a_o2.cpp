@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409da020
 namespace f4m_1409da020 {
@@ -355,11 +356,9 @@ void FUN_1409da300(Owner* owner, int index, Query* query) {
 namespace f4m_1409da390 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -390,11 +389,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -468,7 +467,7 @@ public:
                 }
             }
         }
-        return rpMod ? BSContainer::Stop : BSContainer::Continue;
+        return rpMod ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     TESForm* const& rpItem;
@@ -483,7 +482,7 @@ struct NonNullFormVisitor
     {
         if (apForm)
             return rFunctor(apForm);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -498,7 +497,7 @@ void TESDataHandler::ForEachFormOfType(ENUM_FORM_ID aeType, const F& arFunc)
     const BSTArray<TESForm*>& kForms = pFormArrayA[aeType];
     for (BSTArray<TESForm*>::const_iterator it = kForms.begin(), itEnd = kForms.end(); it != itEnd; ++it)
     {
-        if (kVisitor(*it) == BSContainer::Stop)
+        if (kVisitor(*it) == BSContainer::kStop)
             break;
     }
 }
@@ -510,7 +509,9 @@ template void TESDataHandler::ForEachFormOfType<lambda_9b9aee67d2484279ab02a0f5c
 // @f4 0x1409da460
 namespace f4m_1409da460 {
 enum ENUM_FORM_ID {};
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class TESForm {public:
  unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}
  unsigned FormID()const{return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this)+20);}
@@ -532,7 +533,7 @@ class TESDataHandler {public:
 // lambda_af355c13c65c76f03114d427f24dce2f capture equivalent RequiredItemFinder.
 template<>void TESDataHandler::ForEachFormOfType<RequiredItemFinder>(ENUM_FORM_ID type,const RequiredItemFinder&functor){
  auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
-  BSContainer::ForEachResult result=BSContainer::Continue;
+  BSContainer::ForEachResult result=BSContainer::kContinue;
   if(form){
    if(form->FormType()==0x8f&&!form->TestFlag(5)){
     BGSConstructibleObject*recipe=static_cast<BGSConstructibleObject*>(form);
@@ -546,7 +547,7 @@ template<>void TESDataHandler::ForEachFormOfType<RequiredItemFinder>(ENUM_FORM_I
   return result;
  };
  const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
- for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
+ for(;current!=finish;++current){if(callback(*current)==BSContainer::kStop)break;}
 }
 }   // namespace f4m_1409da460
 
@@ -771,11 +772,9 @@ class TBO_InstanceData;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

@@ -6,6 +6,7 @@
 #include "NiAVObject.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140183be0
 namespace f4m_140183be0 {
@@ -124,11 +125,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct DecalRemoveFunctor

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141350010
 namespace f4m_141350010 {
@@ -507,11 +508,9 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 namespace GameScript

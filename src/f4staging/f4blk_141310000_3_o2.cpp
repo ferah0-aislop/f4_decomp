@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141313320
 namespace f4m_141313320 {
@@ -557,11 +558,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 void FUN_14270a120(void* apMessage) throw();   // BSScript::ICachedErrorMessage::ICachedErrorMessage

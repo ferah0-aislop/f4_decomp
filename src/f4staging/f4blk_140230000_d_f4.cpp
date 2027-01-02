@@ -17,6 +17,7 @@
 #include "IKeywordFormBase.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14023d2f0
 namespace f4m_14023d2f0 {
@@ -183,11 +184,9 @@ extern BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> DAT_1458df740;
 namespace BSContainer
 {
     // src: PC_PDB_2019 (callback return type)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace Workshop

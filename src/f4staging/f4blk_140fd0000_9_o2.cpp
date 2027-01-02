@@ -8,6 +8,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fd98f0
 namespace f4m_140fd98f0 {
@@ -601,10 +602,8 @@ uint32_t FUN_140fd9e50(NegatedResultSource* source, bool* result)
 // @f4 0x140fd9f60
 namespace f4m_140fd9f60 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct Block64 {

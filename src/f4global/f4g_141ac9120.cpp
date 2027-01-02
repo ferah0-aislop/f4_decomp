@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -20,12 +21,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class BSISoundCategory;
@@ -658,9 +653,9 @@ inline BSContainer::ForEachResult lambda_5c0da07845efcd8ae3b243489e475e74::opera
     if (FindSoundIndex(*apFamily, auiSoundID) != -1)
     {
         pfamily = apFamily;
-        return BSContainer::Stop;
+        return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x141ad7260
@@ -671,9 +666,9 @@ BSContainer::ForEachResult BSTArray<T, TAllocator>::ForEach(const TFunctor& arFu
 {
     for (BSTArrayConstIterator<T> it = begin(), e = end(); it != e; ++it)
     {
-        if (arFunctor(*it) != BSContainer::Continue) return BSContainer::Stop;
+        if (arFunctor(*it) != BSContainer::kContinue) return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x141ac8b60

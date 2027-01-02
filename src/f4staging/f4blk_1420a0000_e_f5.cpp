@@ -110,12 +110,6 @@ namespace Scaleform
                 ASStringNode* Builtins[65];
             };
 
-            enum BuiltinType
-            {
-                // index of the "*" type name in the builtin string table
-                AS3Builtin_any = 3
-            };
-
             class Class;
 
             namespace ClassTraits

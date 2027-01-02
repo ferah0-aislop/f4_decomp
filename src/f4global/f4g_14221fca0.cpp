@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x14221fca0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset)
@@ -81,12 +82,6 @@ namespace Scaleform
 
             template <int Id>
             class RefCountCollector;
-
-            // src: PDB 1.10.155 (enumeration, the first and the last built-in string: the count only)
-            enum BuiltinType
-            {
-                AS3Builtin_Count = 65
-            };
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

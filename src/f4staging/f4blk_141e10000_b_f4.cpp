@@ -6,16 +6,16 @@
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "CFilter.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141e1b920
 namespace f4m_141e1b920 {
 extern __declspec(thread) int DAT_146a8c9c0;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class AutoMemContext {
@@ -77,8 +77,8 @@ public:
         iterator it = begin();
         iterator itEnd = end();
         for (; it != itEnd; ++it) {
-            if (func(*it) == BSContainer::kAbort) {
-                return BSContainer::kAbort;
+            if (func(*it) == BSContainer::kStop) {
+                return BSContainer::kStop;
             }
         }
         return BSContainer::kContinue;

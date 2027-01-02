@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409ee070
 namespace f4m_1409ee070 {
@@ -1086,11 +1087,8 @@ void FUN_1409f00d0(const KeywordSet* set, const KeywordSetVisitor& visitor);
 // src: PC_PDB_2019 (ForEachResult).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x1409eefb0

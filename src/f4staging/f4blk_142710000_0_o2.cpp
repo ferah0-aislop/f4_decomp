@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142710070
 namespace f4m_142710070 {
@@ -13,11 +14,8 @@ class BSStorage;
 // src: PDB 1.10.155
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kContinue = 1,
-		kBreak = 0
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 namespace BSScript
@@ -172,11 +170,8 @@ class BSStorage;
 // src: PDB 1.10.155
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kContinue = 1,
-		kBreak = 0
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 namespace BSScript

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x142796430
 
@@ -218,10 +219,6 @@ struct BuildArgsCallable : BuildArgsCallableHeader {
 
 namespace BSContainer {
     // What a for-each callback tells the container loop.  src: reasoned (returns 1 to go on)
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 // Stands in for a check the release build compiles out: the game still zeroes the flag word of a conditional
@@ -269,5 +266,5 @@ BSContainer::ForEachResult lambda_abf463d387a6ff67dfaaf71451f5c192::operator()(c
                 callback);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

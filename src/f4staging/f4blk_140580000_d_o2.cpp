@@ -5,11 +5,13 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14058d540
 namespace f4m_14058d540 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -70,7 +72,7 @@ bool BGSScene::CanActorsRunScene() {
     const auto last = actors.end();
     // Q14: Take the result separately on early termination and on exhaustion.
     while (actor != last) {
-        if (func(*actor) != BSContainer::Continue) {
+        if (func(*actor) != BSContainer::kContinue) {
             canRun = func.bCanRun;
             break;
         }

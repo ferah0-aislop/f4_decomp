@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401eb110
 namespace f4m_1401eb110 {
@@ -23,11 +24,8 @@ extern void FUN_1401ed660(void* apArray, uint32_t auiIndex, uint32_t auiCount);
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount

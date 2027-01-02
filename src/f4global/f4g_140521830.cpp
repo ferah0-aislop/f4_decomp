@@ -7,6 +7,7 @@
 #include "ScriptLocals.h"
 #include <functional>
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // Only the reference is walked here.  // src: reasoned
 struct BGSRefAlias;
@@ -14,9 +15,6 @@ struct BGSRefAlias;
 // What a functor returns to say whether the walk goes on.  // src: reasoned
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-    };
 }
 
 // The intrusive reference count of the script engine's objects.  // src: reasoned

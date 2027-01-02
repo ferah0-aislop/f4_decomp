@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401de6c0
 namespace f4m_1401de6c0 {
@@ -475,10 +476,8 @@ class TESObjectCELL;
 
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

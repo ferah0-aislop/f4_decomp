@@ -5,6 +5,7 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d80e0
 namespace f4m_1409d80e0 {
@@ -157,11 +158,9 @@ void FUN_1409d8330(LockedContainerOwner* owner, LockedVisitor& visitor)
 namespace f4m_1409d8380 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -227,8 +226,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -247,7 +246,7 @@ struct FlaggedStackMatcher
             rpItem = pCurrentItem;
             rpStack = &arStack;
         }
-        return rpItem ? BSContainer::Stop : BSContainer::Continue;
+        return rpItem ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const BGSInventoryItem*& rpItem;
@@ -267,7 +266,7 @@ public:
             const FlaggedStackMatcher kMatcher = { rpItem, rpStack, &arItem };
             arItem.ForEachStack(kMatcher);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const BGSInventoryItem*& rpItem;
@@ -280,11 +279,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -496,11 +495,9 @@ void FUN_1409d85b0(LockedContainerOwner* owner, LockedVisitor& visitor)
 namespace f4m_1409d8600 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct SetAddonTextureDegradeFunctor;

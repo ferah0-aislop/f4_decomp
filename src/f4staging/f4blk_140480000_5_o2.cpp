@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140485000
 namespace f4m_140485000 {
@@ -16,11 +17,9 @@ namespace f4m_140485000 {
 
 namespace BSContainer {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

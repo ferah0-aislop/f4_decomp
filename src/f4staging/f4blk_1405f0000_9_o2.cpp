@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405f9010
 namespace f4m_1405f9010 {
@@ -975,7 +976,9 @@ public:
 
 // src: reasoned from the traversal result
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x1405f92c0
@@ -1013,7 +1016,7 @@ struct StageItemInitializer {
     BSContainer::ForEachResult operator()(TESQuestStageItem* item) const
     {
         item->InitItem(owner, stage);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -1059,10 +1062,10 @@ BSContainer::ForEachResult BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::
     const StageItemInitializer& functor) const
 {
     for (auto item : *this) {
-        if (functor(item) == BSContainer::Stop) {
-            return BSContainer::Stop;
+        if (functor(item) == BSContainer::kStop) {
+            return BSContainer::kStop;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1405f9f10

@@ -8,16 +8,12 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 class BGSKeyword;

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b0c100
 namespace f4m_140b0c100 {
@@ -398,10 +399,9 @@ void FUN_140b0cd20(void* p0, uint32_t p1, void* p2, uint32_t p3)
 // @f4 0x140b0cdb0
 namespace f4m_140b0cdb0 {
 namespace BSContainer {
-	enum ForEachResult {
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 bool FUN_1400989a0(const ExtraDataList* a_list);

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "Scaleform_PickType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1423b8060
 namespace f4m_1423b8060 {
@@ -441,10 +442,7 @@ namespace Scaleform
             template <int Id>
             class RefCountCollector;
 
-            enum BuiltinType
-            {
-                AS3Builtin_Count = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14075e0a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -728,10 +729,8 @@ inline bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRe
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct ClosedDoorFunctor {

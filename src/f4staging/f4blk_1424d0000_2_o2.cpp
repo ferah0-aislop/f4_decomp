@@ -10,6 +10,7 @@
 #include <atomic>
 #include "BSTArray_inst.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424d21e0
 namespace f4m_1424d21e0 {
@@ -187,10 +188,8 @@ int RecordArray::FUN_1424d2470(const SearchKey* key) const
 // @f4 0x1424d24d0
 namespace f4m_1424d24d0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -260,7 +259,7 @@ namespace BSContainer {
         ForEachResult operator()(T*& arpElement)
         {
             delete arpElement;
-            return Continue;
+            return kContinue;
         }
     };
 }
@@ -277,10 +276,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

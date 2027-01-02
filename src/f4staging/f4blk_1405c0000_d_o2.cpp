@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405cd0d0
 namespace f4m_1405cd0d0 {
@@ -262,11 +263,9 @@ class BGSHeadPart;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -306,14 +305,14 @@ namespace
     // src: PC_PDB_2019 0x1405cd510
     BSContainer::ForEachResult RemovePartsFromList::operator()(BGSHeadPart* apPart)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apPart)
         {
             uint32_t uiIndex = pList->Find(apPart);
             if (uiIndex == 0xFFFFFFFF)
             {
                 bFailed = true;
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
             }
             else
                 pList->Remove(uiIndex);

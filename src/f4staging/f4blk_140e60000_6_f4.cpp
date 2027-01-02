@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e66180
 namespace f4m_140e66180 {
@@ -10,11 +11,8 @@ namespace f4m_140e66180 {
 // RemoveFast, DestructItems, begin, end and ClearDetectionState are from the symbols).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Reference count at +0x08; slot 1 of the vtable frees the object when the count reaches zero.
@@ -203,7 +201,7 @@ struct RemoveInvalidKnowledge
         if (!IsHandleValid(pKnowledge->hTarget))
         {
             abRemove = true;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
         NiPointer<DetectionState> spState(pKnowledge->spDetectionState);
         if (spState)
@@ -213,7 +211,7 @@ struct RemoveInvalidKnowledge
                 pKnowledge->ClearDetectionState();
         }
         abRemove = false;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -223,8 +221,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (curr != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         bool bshouldDelete = false;
         eResult = aFunctor(*curr, bshouldDelete);

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f9c370
 namespace f4m_140f9c370 {
@@ -98,12 +99,7 @@ struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDisc
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enumeration, the enumerators)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
 }
 
 

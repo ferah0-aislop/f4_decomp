@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14058f2f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -14,11 +15,8 @@ namespace f4m_14058f2f0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -41,7 +39,7 @@ public:
     void ForEach(F& func) const
     {
         for (const T* entry = begin(), *last = end(); entry != last; ++entry)
-            if (func(*entry) != BSContainer::FER_CONTINUE)
+            if (func(*entry) != BSContainer::kContinue)
                 break;
     }
 };

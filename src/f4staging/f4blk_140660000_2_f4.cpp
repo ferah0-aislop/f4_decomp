@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140662120
 namespace f4m_140662120 {
@@ -53,10 +54,8 @@ Handle_140662120 FUN_140662120(Source_140662120* source)
 namespace f4m_140662eb0 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

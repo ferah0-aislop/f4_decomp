@@ -10,6 +10,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BIPED_OBJECT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403fe2f0
 namespace f4m_1403fe2f0 {
@@ -64,11 +65,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm;
@@ -166,7 +164,7 @@ BGSObjectInstance TESObjectREFR::GetEquippedObject(BIPED_OBJECT aeBodyPart, ENUM
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if ((*it).IsEquipped(0) && findIt(*it) != BSContainer::Continue)
+            if ((*it).IsEquipped(0) && findIt(*it) != BSContainer::kContinue)
                 break;
         }
     }
@@ -227,11 +225,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm;
@@ -329,7 +324,7 @@ BGSObjectInstance TESObjectREFR::GetEquippedObject(TESBoundObject* apObject) con
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if ((*it).IsEquipped(0) && findIt(*it) != BSContainer::Continue)
+            if ((*it).IsEquipped(0) && findIt(*it) != BSContainer::kContinue)
                 break;
         }
     }

@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14053f000
 namespace f4m_14053f000 {
@@ -971,11 +972,9 @@ namespace f4m_14053fa00 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -1176,10 +1175,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1543,7 +1541,9 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class lambda_0b13e2fc870e20977d913b718b1b5503;
 typedef lambda_0b13e2fc870e20977d913b718b1b5503 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -1624,7 +1624,9 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class lambda_573b147980e6b4fe02499c59704fb00a;
 typedef lambda_573b147980e6b4fe02499c59704fb00a LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;

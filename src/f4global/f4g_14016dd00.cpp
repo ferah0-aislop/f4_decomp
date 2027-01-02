@@ -4,17 +4,12 @@
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 class lambda_0d39bfce63e7ffad3cb80d3f85470f55;
 
 namespace BSContainer
 {
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 namespace BSCRC32

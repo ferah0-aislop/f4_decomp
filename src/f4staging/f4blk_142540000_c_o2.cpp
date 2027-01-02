@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14254c400
 namespace f4m_14254c400 {
@@ -499,10 +500,9 @@ public:
 
 namespace BSContainer {
 // src: PC_PDB_2019 0x14254cc90
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace {

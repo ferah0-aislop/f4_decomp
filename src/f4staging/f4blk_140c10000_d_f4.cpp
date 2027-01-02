@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c1d900
 namespace f4m_140c1d900 {
@@ -171,11 +172,8 @@ struct StatObjectMap
 };
 
 namespace BSContainer {
-enum ForEachResult
-{
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace MiscStatManager {

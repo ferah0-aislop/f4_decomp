@@ -19,6 +19,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140316230
 namespace f4m_140316230 {
@@ -872,11 +873,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

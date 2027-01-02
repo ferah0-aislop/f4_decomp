@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424be0d0
 namespace f4m_1424be0d0 {
@@ -581,7 +582,8 @@ int32_t FUN_1424bebd0(Forwarder* self, uint32_t* value)
 
 // @f4 0x1424bec50
 namespace f4m_1424bec50 {
-namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class BSScrapArrayAllocator {
 public:
     void* unk00;

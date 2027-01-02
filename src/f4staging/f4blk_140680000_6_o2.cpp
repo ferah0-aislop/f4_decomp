@@ -14,6 +14,7 @@
 #include "NiNode.h"
 #include "BSVisit_BSVisitControl.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140686020
 namespace f4m_140686020 {
@@ -147,10 +148,8 @@ struct BoneOutput {
 };
 
 namespace BSContainer {
-enum ForEachResult {
-	FER_STOP = 0,
-	FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct BoneLambda {
@@ -183,7 +182,7 @@ BSContainer::ForEachResult BoneLambda::FUN_140686270(NiAVObject*& arBone) const
 		pOut->ppTransforms[uiBone] = (char*)pObject + 0x70;
 	}
 	++uiIndex;
-	return BSContainer::FER_CONTINUE;
+	return BSContainer::kContinue;
 }
 }   // namespace f4m_140686270
 

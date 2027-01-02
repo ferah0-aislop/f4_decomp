@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141266820
 namespace f4m_141266820 {
@@ -205,11 +206,8 @@ unsigned int FUN_141266e20(Object* apThis, Arg1* apArg1)
 namespace f4m_141266ec0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSScrapArrayAllocator

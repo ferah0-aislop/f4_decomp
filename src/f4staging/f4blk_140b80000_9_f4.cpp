@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b89530
 namespace f4m_140b89530 {
@@ -436,7 +437,9 @@ struct MarkerIndices {
 
 namespace BSContainer {
     // src: Pip-Boy array visitor symbols and the continuation convention
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct lambda_f1f1bb7acb73fefcb8df7877b23d295a {

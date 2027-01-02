@@ -10,6 +10,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "MovementAgent.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142505860
 namespace f4m_142505860 {
@@ -288,12 +289,7 @@ struct PathFollowerStateUpdateData;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: PDB 1.10.155 (the class template, from its instance, the getPtr accessor and the smart pointer member)

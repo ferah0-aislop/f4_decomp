@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14053e060
 namespace f4m_14053e060 {
@@ -240,10 +241,9 @@ BSContainer::ForEachResult_14053e230 NodeArray_14053e230::FUN_14053e230(const Fi
 namespace f4m_14053e2e0 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 enum QUEST_OBJECTIVE_STATE {

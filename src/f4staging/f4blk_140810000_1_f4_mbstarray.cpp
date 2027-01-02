@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140811bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,11 +27,8 @@ class Actor;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSReadWriteLock

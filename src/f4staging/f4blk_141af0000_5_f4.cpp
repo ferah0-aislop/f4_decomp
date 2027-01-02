@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSResource_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141af5810
 namespace f4m_141af5810 {
@@ -659,10 +660,7 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        Continue = 0,
-        Stop = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace BSResource {

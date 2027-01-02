@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405b9e50
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -14,7 +15,8 @@ namespace f4m_1405b9e50 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

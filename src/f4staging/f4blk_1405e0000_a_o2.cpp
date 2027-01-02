@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ea0e0
 namespace f4m_1405ea0e0 {
@@ -384,7 +385,9 @@ void _1405ea260_TraverseEntries(_1405ea260_Table* table, void* visitor) {
 namespace f4m_1405ea310 {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
@@ -527,7 +530,9 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class CheckRefAgainstConditionsFunc;
 typedef CheckRefAgainstConditionsFunc LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -811,11 +816,9 @@ void FUN_1405ea8d0(ObjectList* object)
 namespace f4m_1405ea9a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSLocationRefType;
@@ -855,12 +858,12 @@ class FindUnloadedDataForSpecialRefVisitor
 public:
     BSContainer::ForEachResult operator()(const UnloadedRefData& arData)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         // Q14: the element ID is the left operand (the game loads it and compares it with the search ID in memory)
         if (arData.uiRefID == uiSearchID)
         {
             *pFoundData = arData;
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -886,16 +889,16 @@ public:
 template <>
 BSContainer::ForEachResult BGSLocation::ForEachSpecialRef<FindUnloadedDataForSpecialRefVisitor>(FindUnloadedDataForSpecialRefVisitor& aVisitor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     const unsigned int uiCount = SpecialRefsA.size;
-    for (unsigned int i = 0; i < uiCount && eResult == BSContainer::Continue; ++i)
+    for (unsigned int i = 0; i < uiCount && eResult == BSContainer::kContinue; ++i)
         eResult = aVisitor(SpecialRefsA[i].Data);
-    if (eResult == BSContainer::Continue)
+    if (eResult == BSContainer::kContinue)
     {
         for (BSTArray<BSTTuple<BGSLocationRefType*, unsigned int> >::const_iterator it = NewSpecialRefsA.begin(), itEnd = NewSpecialRefsA.end(); it != itEnd; ++it)
         {
             eResult = aVisitor(UnloadedRefData((*it).second));
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
     }
@@ -1059,11 +1062,9 @@ struct TESConditionItem;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -1388,7 +1389,9 @@ namespace f4m_1405eae60 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESTopic
@@ -1522,7 +1525,9 @@ namespace f4m_1405eaf20 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESTopic

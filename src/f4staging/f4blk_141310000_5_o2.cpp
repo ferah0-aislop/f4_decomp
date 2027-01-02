@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413150e0
 namespace f4m_1413150e0 {
@@ -111,11 +112,9 @@ class BSFixedString;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kForEachStop = 0,
-    kForEachContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs
@@ -325,11 +324,11 @@ BSContainer::ForEachResult SaveEventFunctor_141315260::operator()(const BSFixedS
         saveTargetFunctor.pStorage = pStorage;
         saveTargetFunctor.pSaveLoadInterface = pSaveLoadInterface;
 
-        BSContainer::ForEachResult eResult = BSContainer::kForEachContinue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (TargetIterator_141315260 it = apTargetList.pPtr->begin(), itEnd = apTargetList.pPtr->end();
             it != itEnd; ++it)
         {
-            if (eResult != BSContainer::kForEachContinue)
+            if (eResult != BSContainer::kContinue)
                 break;
             eResult = saveTargetFunctor(*it);
         }
@@ -339,7 +338,7 @@ BSContainer::ForEachResult SaveEventFunctor_141315260::operator()(const BSFixedS
         *pbResult = *pbResult && (pStorage->Write(0) == BSStorageDefs::kSuccess);
     }
 
-    return *pbResult ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+    return *pbResult ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_141315260
 
@@ -843,11 +842,9 @@ namespace BSStorageDefs
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSStorage, reduced to the stream buffer used by the inline writers)

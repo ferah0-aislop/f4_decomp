@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 class HandleManager;
 
@@ -29,7 +30,6 @@ class TESBoundObject;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
 }
 
 

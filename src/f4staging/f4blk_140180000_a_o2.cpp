@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "NiRTTI.h"
 #include "NiObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14018a040
 namespace f4m_14018a040 {
@@ -1114,7 +1115,9 @@ inline bool IsExactGeometryDecal(const BSTempEffect* apObject)
 
 namespace BSContainer
 {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace
@@ -1123,10 +1126,10 @@ namespace
     {
         BSContainer::ForEachResult operator()(const NiPointer<BSTempEffect>& arEffect, bool& abRemove) const
         {
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             if (arEffect == pDecal)
             {
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
                 abRemove = true;
             }
             else
@@ -1144,8 +1147,8 @@ void RemoveFromDecalsListsWithFunctor(BSTArray<NiPointer<BSTempEffect>, BSTArray
                                       BSTArray<uint32_t, BSTArrayHeapAllocator>& arDecalCreationFrameList,
                                       Functor& arFunctor, bool bSkinnedNode)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (int i = static_cast<int>(arDecalList.size) - 1; i >= 0 && eResult == BSContainer::Continue; --i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (int i = static_cast<int>(arDecalList.size) - 1; i >= 0 && eResult == BSContainer::kContinue; --i)
     {
         bool bRemove = false;
         eResult = arFunctor(arDecalList[i], bRemove);

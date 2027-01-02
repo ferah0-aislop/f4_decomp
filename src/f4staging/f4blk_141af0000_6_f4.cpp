@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141af63c0
 namespace f4m_141af63c0 {
@@ -24,11 +25,7 @@ struct MemoryContextScope
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSContainer::ForEachResult;
 }
 
 // src: PC_PDB_2019 (template class BSTSmartPointer; the intrusive policy keeps the count in the object)

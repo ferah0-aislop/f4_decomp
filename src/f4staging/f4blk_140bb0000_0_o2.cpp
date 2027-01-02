@@ -7,6 +7,7 @@
 #include "BGSKeyword.h"
 #include "BGSObjectInstance.h"
 #include "ActorValue.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bb0180
 namespace f4m_140bb0180 {
@@ -606,10 +607,8 @@ namespace f4m_140bb0e50 {
 class TESForm;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 typedef struct {

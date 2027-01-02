@@ -12,13 +12,16 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c7f760
 namespace f4m_140c7f760 {
 // src: PC_PDB_2019 0x140c7f760
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -226,7 +229,9 @@ public:
   ActorHandle GetActorHandle() throw();
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 class FindExplosionFunctor {
 public:
@@ -284,7 +289,7 @@ public:
     __forceinline void ForEachExplosion(FindExplosionFunctor &visitor) {
       BSAutoLock<BSSpinLock> guard(ExplosionLock);
       for (auto &explosion : Explosions)
-        if (visitor(explosion) != BSContainer::Continue)
+        if (visitor(explosion) != BSContainer::kContinue)
           break;
     }
   };
@@ -292,7 +297,7 @@ public:
 // @f4-second-body 0x140c7f760
 BSContainer::ForEachResult
 FindExplosionFunctor::operator()(ExplosionHandle ahExplosion) throw() {
-  BSContainer::ForEachResult result = BSContainer::Continue;
+  BSContainer::ForEachResult result = BSContainer::kContinue;
   NiPointer<Explosion> spexplosion;
   BSPointerHandleManagerInterface<Explosion, HandleManager>::GetSmartPointer(
       ahExplosion, spexplosion);
@@ -300,7 +305,7 @@ FindExplosionFunctor::operator()(ExplosionHandle ahExplosion) throw() {
       spexplosion.m_pObject->GetExplosionBase() == pExplosionBase &&
       spexplosion.m_pObject->GetOwner().m_pObject == spOwner.m_pObject) {
     spFoundExplosion = spexplosion.m_pObject;
-    result = BSContainer::Stop;
+    result = BSContainer::kStop;
   }
   return result;
 }

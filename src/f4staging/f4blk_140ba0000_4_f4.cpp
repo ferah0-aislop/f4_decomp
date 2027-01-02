@@ -5,16 +5,14 @@
 #include <intrin.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ba4040
 namespace f4m_140ba4040 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -108,7 +106,7 @@ struct AddTemporaryArmorFunctor
             BGSInventoryItem kItem(arItem);
             DAT_145aa4388->AddTemporaryInventoryItem(kItem);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -147,7 +145,7 @@ void PowerArmorModMenu::AddTemporaryItemsToPlayer()
             BSAutoReadLock kLock(pList->rwLock);
             for (BSTArray<BGSInventoryItem>::iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
             {
-                if (kAddArmor(*it) != BSContainer::Continue)
+                if (kAddArmor(*it) != BSContainer::kContinue)
                     break;
             }
         }

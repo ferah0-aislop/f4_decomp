@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140229040
 namespace f4m_140229040 {
@@ -229,11 +230,8 @@ bool FUN_140229340(BSTEventSinkWorkshop_WorkshopModeEventPtrArray& array, BSTEve
 namespace f4m_1402293a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -297,11 +295,8 @@ BSContainer::ForEachResult FUN_1402293a0(const ScrapSetNode_1402293a0* apNode, c
 namespace f4m_140229450 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TargetRef_140229450;
@@ -607,11 +602,8 @@ uint32_t FUN_140229510(BTreeNode_140229510* apNode, const Functor_140229510& arF
 namespace f4m_140229630 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;

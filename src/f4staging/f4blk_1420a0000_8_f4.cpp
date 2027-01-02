@@ -6,6 +6,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1420a8060
 namespace f4m_1420a8060 {
@@ -776,10 +777,7 @@ namespace Scaleform
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerator of the built-in string "valueOf")
-            enum BuiltinType
-            {
-                AS3Builtin_valueOf = 25
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

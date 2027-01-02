@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a1be10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -28,7 +29,9 @@ namespace f4m_140a1be10 {
 class TESObjectREFR;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

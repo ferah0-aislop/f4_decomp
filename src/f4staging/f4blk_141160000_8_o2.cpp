@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1411680f0
 namespace f4m_1411680f0 {
@@ -630,7 +631,9 @@ struct BigObject {
 
 extern __declspec(thread) BigObject* DAT_146a8c8f0;
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 struct Lambda_6c9e92a3ac8059111caa1eac5ddce15f {
     BSContainer::ForEachResult operator()(Actor* apTarget) const;

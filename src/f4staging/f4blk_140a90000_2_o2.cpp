@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "REMOVE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a92050
 namespace f4m_140a92050 {
@@ -435,7 +436,9 @@ public:
   VTable* methods;
 };
 class TESBoundObject : public TESObject {};
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class BGSInventoryItem {
 public:
   struct Stack {
@@ -445,8 +448,8 @@ public:
   };
   static BGSInventoryItem& GetScratchItem();
   template<class Visitor> BSContainer::ForEachResult ForEachStack(Visitor& visit) const {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (Stack* stack = spStackData; result == BSContainer::Continue && stack; stack = stack->spNextStack)
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (Stack* stack = spStackData; result == BSContainer::kContinue && stack; stack = stack->spNextStack)
       result = visit(*stack);
     return result;
   }
@@ -539,8 +542,8 @@ struct HealthiestBatteryCollector {
     current = &item;
     stackIndex = 0;
     item.ForEachStack(*this);
-    if (health >= DAT_14372a848) return BSContainer::Stop;
-    return BSContainer::Continue;
+    if (health >= DAT_14372a848) return BSContainer::kStop;
+    return BSContainer::kContinue;
   }
   BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& stack) {
     TESBoundObject* object = current->pObject;
@@ -555,14 +558,14 @@ struct HealthiestBatteryCollector {
       }
     }
     ++stackIndex;
-    if (DAT_14372a848 > health) return BSContainer::Continue;
-    return BSContainer::Stop;
+    if (DAT_14372a848 > health) return BSContainer::kContinue;
+    return BSContainer::kStop;
   }
 };
 template<class Visitor> __forceinline void VisitInventory(BGSInventoryList& inventory, Visitor& collectBatteries) {
     ReadLock guard(inventory.RWLock);
     for (auto first = inventory.DataA.begin(), end = inventory.DataA.end(); first != end; ++first) {
-      if (collectBatteries(*first) != BSContainer::Continue) break;
+      if (collectBatteries(*first) != BSContainer::kContinue) break;
     }
 }
 struct ContainerBatteryVisitor {

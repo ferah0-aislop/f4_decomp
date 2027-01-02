@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14207a290
 namespace f4m_14207a290 {
@@ -442,9 +443,7 @@ namespace Scaleform
                 VU value;
             };
             // src: PDB 1.10.155 (enumeration)
-            enum BuiltinType
-            {
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

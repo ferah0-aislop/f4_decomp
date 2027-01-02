@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -19,12 +20,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (the CRC generation function and its parameters)
@@ -308,5 +303,5 @@ BSContainer::ForEachResult lambda_59bfd90966fc8829193a9dc59d492910::operator()(c
     bdifferent = !(pcomp->SoundsMap.GetAt(aKey, spOtherData) && aspMyData->NodeName.pData == spOtherData->NodeName.pData &&
                    aspMyData->DescriptorID == spOtherData->DescriptorID);
 
-    return bdifferent ? BSContainer::Stop : BSContainer::Continue;
+    return bdifferent ? BSContainer::kStop : BSContainer::kContinue;
 }

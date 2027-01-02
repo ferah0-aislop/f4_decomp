@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "NiNode.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ca090
 namespace f4m_1403ca090 {
@@ -450,11 +451,8 @@ int lambda_e34f493e14e947691d8305b3f5562f5b::operator()(TESObjectREFR* apRef) co
 namespace f4m_1403cad10 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 extern const float DAT_142c48d60;   // 1.0f

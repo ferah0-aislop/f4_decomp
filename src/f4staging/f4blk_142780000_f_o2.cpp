@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14278f290
 namespace f4m_14278f290 {
@@ -165,11 +166,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript
@@ -207,7 +206,7 @@ namespace BSScript
                 uiArgIndex = 0;
                 uiArgCount = auiNumArguments;
                 bSuccess = bSuccess && pStorage->Write(static_cast<unsigned char>(aeOpcode));
-                return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+                return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
             }
         }
     }
@@ -217,10 +216,9 @@ namespace BSScript
 // @f4 0x14278f470
 namespace f4m_14278f470 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }  // namespace BSContainer
 
 namespace BSScript {
@@ -432,7 +430,8 @@ extern "C" void FUN_14278f5f0(Self* self)
 namespace f4m_14278f680 {
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 }; // src: reasoned from the iteration callback
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue; // src: reasoned from the iteration callback
 }
 
 

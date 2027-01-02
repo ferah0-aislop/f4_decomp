@@ -13,6 +13,7 @@
 #include "BGSSaveGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140535cb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -22,10 +23,8 @@ namespace f4m_140535cb0 {
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The game's BSTArray over the scrap heap: the allocator, then the count.

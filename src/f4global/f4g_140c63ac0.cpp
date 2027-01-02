@@ -29,6 +29,7 @@
 #include <DirectXMath.h>
 #include "TBO_InstanceData.h"
 #include "COL_LAYER.h"
+#include "BSContainer_ForEachResult.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
@@ -39,11 +40,6 @@ class Projectile;
 class EffectItem;
 namespace BSContainer
 {
-  enum ForEachResult
-  {
-    STOP = 0,
-    CONTINUE = 1
-  };
 }
 class MagicItem;
 class BGSProjectile;
@@ -874,13 +870,13 @@ public:
   template <class TFunctor>
   BSContainer::ForEachResult ForEach(TFunctor& arFunctor)
   {
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
     BSTArrayIterator<T> itEnd = end();
     for (; it != itEnd; ++it)
     {
       result = arFunctor(*it);
-      if (result != BSContainer::CONTINUE)
+      if (result != BSContainer::kContinue)
         break;
     }
     return result;
@@ -1584,7 +1580,7 @@ BSContainer::ForEachResult MagicCaster::FindTargetsInAreaFunctor::operator()(TES
         pCaster->ExplodeActor(spactor, spactor->kLocation, pEffect);
     }
   }
-  return BSContainer::CONTINUE;
+  return BSContainer::kContinue;
 }
 
 // Q14: a matrix entry read and written as one SIMD value

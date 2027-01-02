@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405fad80
 namespace f4m_1405fad80 {
@@ -17,7 +18,7 @@ public:
 
 namespace BSContainer {
 
-enum ForEachResult { ForEachResult_Continue, ForEachResult_Stop };
+using ::BSContainer::ForEachResult;
 
 template <class T>
 struct ArrayElementDeleter {};

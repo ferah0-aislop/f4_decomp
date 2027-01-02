@@ -12,6 +12,7 @@
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140484af0
 namespace f4m_140484af0 {
@@ -76,11 +77,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
@@ -239,11 +238,9 @@ extern TaskQueueInterface* DAT_145ac64f0;
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Shared/TESForms/World/TESObjectREFR_ExtraData.cpp that makes the
@@ -429,11 +426,9 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (TESObjectACTI, the base of TESFurniture: a form; its own members are not used here)
@@ -715,11 +710,9 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace

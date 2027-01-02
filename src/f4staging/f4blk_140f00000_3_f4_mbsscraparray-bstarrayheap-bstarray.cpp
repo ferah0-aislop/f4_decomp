@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -88,12 +89,8 @@ class TESObjectCELL;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -186,8 +183,8 @@ public:
     BSContainer::ForEachResult ForEachReference(TFunctor& aFunctor)
     {
         AcquireSpinLock(kSpinLock);
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (int i = static_cast<int>(ReferencesA.size) - 1; i >= 0 && eResult == BSContainer::Continue; --i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (int i = static_cast<int>(ReferencesA.size) - 1; i >= 0 && eResult == BSContainer::kContinue; --i)
         {
             NiPointer<TESObjectREFR>& rRef = static_cast<NiPointer<TESObjectREFR>*>(ReferencesA.QBuffer())[static_cast<unsigned int>(i)];
             eResult = aFunctor(rRef);

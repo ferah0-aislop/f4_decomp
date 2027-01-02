@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142748070
 namespace f4m_142748070 {
@@ -810,11 +811,8 @@ namespace f4m_142748d00 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSStorage;

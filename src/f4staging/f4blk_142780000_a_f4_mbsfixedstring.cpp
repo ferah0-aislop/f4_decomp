@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14278a270
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -13,12 +14,8 @@ namespace f4m_14278a270 {
 // src: PDB 1.10.155 (namespace BSContainer, enumeration ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class BSBitReader and its members, the constructor and Read)
@@ -254,7 +251,7 @@ void BSScript::ByteCode::PackedInstructionStream::ForEachInstruction(Instruction
 
         if (bOK)
         {
-            bContinue = (apFunctor(eOpcode, uiBitOffset, uiNumArgs) == BSContainer::Continue);
+            bContinue = (apFunctor(eOpcode, uiBitOffset, uiNumArgs) == BSContainer::kContinue);
             if (bContinue)
             {
                 __declspec(align(4)) Argument karg; // Q14: preserves 4-byte stack packing with stream
@@ -266,7 +263,7 @@ void BSScript::ByteCode::PackedInstructionStream::ForEachInstruction(Instruction
                     else
                         bOK = Argument::ReadBitStream(karg, stream, ubLocalVariableBitCount, ubMemberVariableBitCount);
                     if (bOK)
-                        bArgContinue = bArgContinue && apFunctor(karg) == BSContainer::Continue;
+                        bArgContinue = bArgContinue && apFunctor(karg) == BSContainer::kContinue;
                 }
             }
         }

@@ -3,11 +3,14 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0ab30
 namespace f4m_140e0ab30 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TESForm;

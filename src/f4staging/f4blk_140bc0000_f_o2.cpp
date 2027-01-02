@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSAutoReadLock.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bcf0a0
 namespace f4m_140bcf0a0 {
@@ -657,7 +658,9 @@ int FUN_140bcfa60(PointerArray* array, void** value) {
 namespace f4m_140bcfad0 {
 // src: PC_PDB_2019 0x140bcfad0
 // BSTArray<ExtraLinkedRef::LinkedRef,BSTSmallArrayHeapAllocator<16> >::ForEach<lambda>
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class BGSKeyword;
 class TESObjectREFR;
@@ -826,10 +829,9 @@ namespace f4m_140bcfc90 {
 class TESObjectREFR;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace detail {
@@ -998,11 +1000,9 @@ namespace f4m_140bcfe60 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1099,7 +1099,9 @@ template BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEach
 
 // @f4 0x140bcfef0
 namespace f4m_140bcfef0 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class TESObjectREFR;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
@@ -1167,7 +1169,9 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerQuestHo
 
 // @f4 0x140bcffb0
 namespace f4m_140bcffb0 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class TESObjectREFR;
 class ExtraDataList {
 public:

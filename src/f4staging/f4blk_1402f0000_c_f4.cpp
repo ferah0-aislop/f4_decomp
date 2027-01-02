@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESFile.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x1402fce40
@@ -40,7 +41,7 @@ int FUN_1400431d0(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
 }
 
 template <class Key, class Value>

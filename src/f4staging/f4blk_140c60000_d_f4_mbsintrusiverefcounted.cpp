@@ -10,6 +10,7 @@
 #include "HandleManager.h"
 #include "BGSKeyword.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c6d4f0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -39,7 +40,9 @@ namespace EffectArchetypes {
 }
 
 namespace BSContainer {
-    enum ForEachResult { FOREACH_STOP = 0, FOREACH_CONTINUE = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSEntryPoint {
@@ -504,10 +507,10 @@ public:
     {
         for (iterator it = begin(), last = end(); it != last; ++it) {
             BSContainer::ForEachResult eResult = functor(*it);
-            if (eResult != BSContainer::FOREACH_CONTINUE)
+            if (eResult != BSContainer::kContinue)
                 return eResult;
         }
-        return BSContainer::FOREACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -546,7 +549,7 @@ public:
     {
         if (arEffect.pPtr != spEffect.pPtr && arEffect->HasKeyword(pKeyword))
             arEffect->Dispel(true);
-        return BSContainer::FOREACH_CONTINUE;
+        return BSContainer::kContinue;
     }
     ActiveEffectPtr spEffect;
     BGSKeyword* pKeyword;
@@ -573,9 +576,9 @@ namespace {
         {
             if (arEffect && arEffect->pEffect == entry) {
                 found = arEffect;
-                return BSContainer::FOREACH_STOP;
+                return BSContainer::kStop;
             }
-            return BSContainer::FOREACH_CONTINUE;
+            return BSContainer::kContinue;
         }
         EffectItem* entry;
         ActiveEffectPtr found;
@@ -602,7 +605,7 @@ namespace {
                 }
             }
         }
-        return BSContainer::FOREACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     float CalcEffectiveMagnitude(EffectItem* effectItem);

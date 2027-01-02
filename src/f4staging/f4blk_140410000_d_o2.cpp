@@ -13,6 +13,7 @@
 #include "NiObjectNET.h"
 #include "BGSInventoryItem.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041d010
 namespace f4m_14041d010 {
@@ -122,10 +123,8 @@ void FUN_14041d080(DispatchTable* table, DispatchVisitor* visitor)
 namespace f4m_14041d0d0 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }  // namespace BSContainer
 
 // BSTArray<T, Allocator>: the allocator's block members come first, the
@@ -566,7 +565,9 @@ void Collection14041d500::FUN_14041d500(void* argument)
 // @f4 0x14041d550
 namespace f4m_14041d550 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -590,17 +591,17 @@ public:
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& item)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         const BGSInventoryItem::Stack* stack = item.stackData;
-        while (result == BSContainer::Continue && stack) {
-            result = BSContainer::Continue;
+        while (result == BSContainer::kContinue && stack) {
+            result = BSContainer::kContinue;
             if (stack->extra->HasQuestObjectAlias()) {
                 bFound = true;
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
             }
             stack = stack->nextStack;
         }
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -628,10 +629,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;
@@ -700,10 +701,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

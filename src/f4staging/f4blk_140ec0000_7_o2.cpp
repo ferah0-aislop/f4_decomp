@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ec7090
 namespace f4m_140ec7090 {
@@ -591,11 +592,8 @@ extern VatsTargetMap DAT_143796270;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // a lambda of PlayerCharacter.cpp (<helper_func_cdecl>), written as a free function
@@ -603,7 +601,7 @@ BSContainer::ForEachResult FUN_140ec7b50(const ObjectRefHandle& ahRef, const BST
 {
     DAT_143796270.erase(ahRef);
     VatsEffectControl::RemoveTarget(aspTarget);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140ec7b50
 

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b2f010
 namespace f4m_140b2f010 {
@@ -239,7 +240,8 @@ struct FindFormFunc : ArrayVisitor {
   }
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 namespace {
 class MiscItemFinder {
@@ -255,7 +257,7 @@ public:
 // src: PC_PDB_2019 0x140b2f8f0
 BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &arItem) {
   if (!arItem.object || FUN_1400989a0(FUN_1401a7c70(&arItem, 0)->extra.pPtr))
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   unsigned count = 0;
   TESObjectMISC *misc = arItem.object && arItem.object->cFormType == 35
                             ? static_cast<TESObjectMISC *>(arItem.object)
@@ -312,6 +314,6 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
         FUN_1420c2970(outArray->pObjectInterface, outArray->mValue.pData, obj);
     }
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 }   // namespace f4m_140b2f8f0

@@ -24,6 +24,7 @@
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412652a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -105,12 +106,7 @@ enum AQUIRE_TYPE
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: PDB 1.10.155 (class, base, the constants, the destructor, IncRefCount, DecRefCount and QHandleEntryIndex)

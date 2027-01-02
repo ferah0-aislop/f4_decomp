@@ -22,6 +22,7 @@
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_RESULTS.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -208,12 +209,6 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, operator!=)
@@ -442,7 +437,7 @@ public:
         for (BSTArrayIterator<InventoryUserUIInterfaceEntry> iter = StackedEntriesA.begin(), iterEnd = StackedEntriesA.end();
              iter != iterEnd && !bEntriesInvalid; ++iter)
         {
-            if (arForEachFunc(*iter) == BSContainer::Stop)
+            if (arForEachFunc(*iter) == BSContainer::kStop)
                 break;
         }
     }
@@ -695,7 +690,7 @@ void ExamineMenu::RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::
             if (arEntry.GetFilterFlag() == iFilterFlag)
                 iSelectedIndex = iEntryIndex;
             ++iEntryIndex;
-            return iSelectedIndex == -1 ? BSContainer::Continue : BSContainer::Stop;
+            return iSelectedIndex == -1 ? BSContainer::kContinue : BSContainer::kStop;
         });
     }
 

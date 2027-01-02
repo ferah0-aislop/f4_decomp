@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1426f74e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -18,7 +19,8 @@ namespace f4m_1426f74e0 {
 
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

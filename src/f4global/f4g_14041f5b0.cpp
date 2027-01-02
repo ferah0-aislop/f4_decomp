@@ -9,11 +9,11 @@
 #include "Actor.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 extern const unsigned DAT_1458e2998;   // BGSEquipIndex::DEFAULT.uiIndex
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 class BGSEquipIndex {

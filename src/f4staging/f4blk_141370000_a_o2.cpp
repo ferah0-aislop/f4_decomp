@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14137a010
 namespace f4m_14137a010 {
@@ -205,7 +206,8 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class lambda_d9281a0a2b23aa21a9e0a0f8519828da;
 typedef lambda_d9281a0a2b23aa21a9e0a0f8519828da LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;

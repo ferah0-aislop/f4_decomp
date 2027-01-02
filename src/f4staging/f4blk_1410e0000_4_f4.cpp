@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "AITimeStamp.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410e4c40
 namespace f4m_1410e4c40 {
@@ -11,11 +12,9 @@ extern unsigned int DAT_145ad87a4;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class CombatObjectBase : public NiRefObject
@@ -139,6 +138,6 @@ BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(c
                  !(ToFloat(arspThreat->GetStartTime()) > rkTimeStamp.fTimeStamp))
                     ? NiPointer<CombatThreat>()
                     : arspThreat;
-    return rspTarget ? BSContainer::kAbort : BSContainer::kContinue;
+    return rspTarget ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1410e4c40

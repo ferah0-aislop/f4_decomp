@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407a1c40
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -39,12 +40,8 @@ template <class T, template <class> class RefCountPolicy> class BSTSmartPointer;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -254,15 +251,15 @@ BSContainer::ForEachResult lambda_1db7676fbd2852e8a0e9941fb0a58241::operator()(B
 {
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(*aActor);
     if (!spactor)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     if (spactor.getPtr() == arspRef.getPtr())
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spcurRequest;
     spactor->FUN_140dae8e0(spcurRequest);
     if (!spcurRequest)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     if (spcurRequest->GetType() == PathingRequestFlyLand::FUN_140795140())
     {
@@ -273,7 +270,7 @@ BSContainer::ForEachResult lambda_1db7676fbd2852e8a0e9941fb0a58241::operator()(B
         }
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1407a1c40
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

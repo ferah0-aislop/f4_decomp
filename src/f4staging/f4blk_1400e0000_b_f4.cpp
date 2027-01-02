@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400ebb00
 namespace f4m_1400ebb00 {
@@ -121,10 +122,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Continue = 1                // src: reasoned name (go on with the next element)
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace
@@ -164,6 +163,6 @@ BSContainer::ForEachResult PriorityUpdater::operator()(const BSPointerHandle<TES
         if (eOldPriority != ePriority)
             aspQueuedRef->SetPriority(ePriority);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1400ebb00

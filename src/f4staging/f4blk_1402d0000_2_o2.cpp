@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BGSKeywordForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d2020
 namespace f4m_1402d2020 {
@@ -506,11 +507,8 @@ void FUN_1402d26c0(__int64 a0)
 namespace f4m_1402d26d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -540,11 +538,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -585,8 +583,8 @@ public:
 template <class F>
 void BGSInstanceNamingRules::ForEachRuleSet(const F& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (unsigned int i = 0; eResult == BSContainer::Continue && i < RULE_SET_COUNT; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < RULE_SET_COUNT; ++i)
         eResult = pRuleSetA[i].ForEach(arFunctor);
 }
 
@@ -603,7 +601,7 @@ public:
     BSContainer::ForEachResult operator()(BGSInstanceNamingRules::Rule& arRule) const
     {
         arRule.kKeywords.InitComponent(pThis);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSInstanceNamingRules* pThis;

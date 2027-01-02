@@ -10,6 +10,7 @@
 #include "IKeywordFormBase.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f97cc0
 namespace f4m_140f97cc0 {
@@ -21,11 +22,8 @@ namespace BSStringPool {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue,
-        SkipChildren
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 enum SEX {
@@ -256,6 +254,6 @@ BSContainer::ForEachResult SubBehaviorLoadingFunctor::operator()(BShkbAnimationG
     }
 
     bThird = false;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140f97cc0

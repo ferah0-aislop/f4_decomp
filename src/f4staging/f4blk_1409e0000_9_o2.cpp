@@ -17,6 +17,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409e9110
 namespace f4m_1409e9110 {
@@ -1040,7 +1041,9 @@ extern unsigned int FUN_1409eec70(const BSTArray<const BGSMod::Attachment::Mod *
                                   const BGSMod::Attachment::Mod *const &arValue);
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // the lambda's captures, by reference, in capture order

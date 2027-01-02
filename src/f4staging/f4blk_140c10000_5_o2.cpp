@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c150a0
 namespace f4m_140c150a0 {
@@ -878,7 +879,8 @@ namespace f4m_140c15cd0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem
@@ -1064,11 +1066,8 @@ void FUN_140c15dd0(EntryTable* self, DispatchArg* arg)
 namespace f4m_140c15f60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -1131,7 +1130,7 @@ public:
             const lambda_2be16369557feea04d819a563e5dfc49 kEffectFunctor = { rData, this };
             apEnchantment->listOfEffects.ForEach(kEffectFunctor);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     void* const& rOwner;
@@ -1144,11 +1143,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

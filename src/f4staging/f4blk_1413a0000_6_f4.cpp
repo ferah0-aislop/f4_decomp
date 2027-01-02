@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413a60b0
 namespace f4m_1413a60b0 {
@@ -536,11 +537,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 // Calls the script functor for each live actor of an encounter zone, optionally filtered by linked-ref keywords.
@@ -560,7 +558,7 @@ BSContainer::ForEachResult FUN_1413a6880(const void* apFunctor, Actor* apActor);
 // src: PC_PDB_2019 0x1413a6e70
 BSContainer::ForEachResult ZoneActorVisitor::FUN_1413a6e70(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& aHandle) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aHandle, spref);
     if (spref)
@@ -940,11 +938,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 // Counts the live actors of an encounter zone, optionally filtered by linked-ref keywords.
@@ -977,6 +972,6 @@ BSContainer::ForEachResult CountZoneActorsFunctor::FUN_1413a6f90(BSPointerHandle
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1413a6f90

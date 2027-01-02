@@ -7,13 +7,16 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041e7e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14041e7e0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class BGSComponent : public TESForm {};
 

@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408a4c60
 namespace f4m_1408a4c60 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1408a4c60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 struct Lambda_1408a4c60 { void* pCapture; };
 

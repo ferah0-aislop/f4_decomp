@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141048330
 namespace f4m_141048330 {
@@ -120,11 +121,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -274,7 +272,7 @@ struct AddStacksFunctor
             (*pAddItem)(objInstance, *pItem);
         }
         *pbFound = *pbFound || !pInstanceData;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     bool* pbFound;
@@ -285,8 +283,8 @@ struct AddStacksFunctor
 // src: PC_PDB_2019 0x141048620
 BSContainer::ForEachResult FUN_141048620(const BGSInventoryItem* apItem, const AddStacksFunctor& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->spNextStack)
         eResult = arFunctor(*pStack);
     return eResult;
 }
@@ -346,11 +344,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -522,7 +517,7 @@ struct UpdateStacksFunctor
                 pAddItem->CountItem(objInstance, *pItem);
         }
         *pbFound = *pbFound || !pInstanceData;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     bool* pbFound;
@@ -534,8 +529,8 @@ struct UpdateStacksFunctor
 // src: PC_PDB_2019 0x1410488a0
 BSContainer::ForEachResult FUN_1410488a0(const BGSInventoryItem* apItem, const UpdateStacksFunctor& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->spNextStack)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (BGSInventoryItem::Stack* pStack = apItem->spStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->spNextStack)
         eResult = arFunctor(*pStack);
     return eResult;
 }

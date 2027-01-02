@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c74070
 namespace f4m_140c74070 {
@@ -188,7 +189,9 @@ bool FUN_140c742f0(ManagedObject* const& object)
 
 // @f4 0x140c743b0
 namespace f4m_140c743b0 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class ActorValueInfo;
 

@@ -8,15 +8,14 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141241030
 namespace f4m_141241030 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

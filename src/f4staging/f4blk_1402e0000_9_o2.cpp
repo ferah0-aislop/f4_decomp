@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402e9160
 namespace f4m_1402e9160 {
@@ -96,7 +97,9 @@ void Collection1402e91d0::FUN_1402e91d0(void* argument)
 // @f4 0x1402e9220
 namespace f4m_1402e9220 {
 enum ENUM_FORM_ID {};
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class TESForm {public:unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}};
 class BGSListForm:public TESForm {public:int GetItemIndex(const TESForm*)const;};
 class BGSConstructibleObject:public TESForm {public:TESForm* CreatedItem()const{return *reinterpret_cast<TESForm*const*>(reinterpret_cast<const char*>(this)+96);}};
@@ -109,7 +112,7 @@ class TESDataHandler {public:
 // src: PC_PDB_2019 0x1402e9220
 template<>void TESDataHandler::ForEachFormOfType<RecipeFinder>(ENUM_FORM_ID type,RecipeFinder&functor){
  auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
-  BSContainer::ForEachResult result=BSContainer::Continue;
+  BSContainer::ForEachResult result=BSContainer::kContinue;
   if(form){
    if(form->FormType()==0x8f){
     BGSConstructibleObject*recipe=static_cast<BGSConstructibleObject*>(form);
@@ -121,7 +124,7 @@ template<>void TESDataHandler::ForEachFormOfType<RecipeFinder>(ENUM_FORM_ID type
   return result;
  };
  const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
- for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
+ for(;current!=finish;++current){if(callback(*current)==BSContainer::kStop)break;}
 }
 }   // namespace f4m_1402e9220
 
@@ -704,7 +707,7 @@ struct OwnedItemArray : BSScrapArrayAllocator, BSTArrayBase {
   }
 };
 
-namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult; }
 
 class ComponentFinder {
   BGSComponent *pComponent;

@@ -3,6 +3,7 @@
 #include "ActorValue.h"
 #include "PowerUtils_GridConnection.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSKeyword;
 
@@ -32,12 +33,6 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 template <class TLookup>

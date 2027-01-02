@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d2c70
 namespace f4m_1409d2c70 {
@@ -132,11 +133,9 @@ extern const float DAT_1436e49f8;
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/AI/PowerArmor.cpp: the point searched around and the found flag,

@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405dc1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -41,12 +42,8 @@ class BSFixedString;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 enum MEM_CONTEXT
@@ -624,7 +621,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
             FormIterator* pit = &it;
             for (FormIterator end(FormEnd(rArray)); *pit != end; ++*pit)
             {
-                if (**pit && FUN_1405f08a0(&func, **pit) == BSContainer::Stop)
+                if (**pit && FUN_1405f08a0(&func, **pit) == BSContainer::kStop)
                     break;
             }
 

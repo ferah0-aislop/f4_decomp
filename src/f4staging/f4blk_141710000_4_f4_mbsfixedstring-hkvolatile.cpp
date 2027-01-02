@@ -10,6 +10,7 @@
 #include "havok_base.h"
 #include "hkbNodeType.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1417141d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -18,7 +19,8 @@ namespace f4m_1417141d0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define HKVOLATILE_SPECIAL_MEMBERS
 
-namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class hkRootLevelContainer;
 class hkLoader : public hkReferencedObject {
     hkArray<class hkResource*> m_loadedData;

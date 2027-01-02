@@ -3,6 +3,7 @@
 #include "ActorValue.h"
 #include "BSSpinLock.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // BSReadWriteLock.h declares the layout without its out-of-line lock methods.
 void FUN_141b10930(BSReadWriteLock* apLock); // BSReadWriteLock::LockForRead
@@ -11,12 +12,6 @@ void FUN_141b10bf0(BSReadWriteLock* apLock); // BSReadWriteLock::UnlockRead
 // src: PC_PDB_2019
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PC_PDB_2019 (class ActorValueInfo, size 0x190; eAVType at 0x170)
@@ -74,10 +69,10 @@ inline BSContainer::ForEachResult ArrayForEach(const BSTArray<T, BSTArrayHeapAll
 {
     for (BSTArrayConstIterator<T> iter = ArrayBegin(arArray), iterEnd = ArrayEnd(arArray); iter != iterEnd; ++iter)
     {
-        if (arFunctor(*iter) != BSContainer::Continue)
-            return BSContainer::Stop;
+        if (arFunctor(*iter) != BSContainer::kContinue)
+            return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (TESBoundObject base of TESObjectARMO)
@@ -158,7 +153,7 @@ namespace
             {
                 if (arItem.IsEquipped(0))
                     return arFunctor(arItem);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             };
             arRef.pInventoryList->ForEach(filter);
         }
@@ -204,7 +199,7 @@ namespace
                 }
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 }
 

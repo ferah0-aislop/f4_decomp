@@ -8,6 +8,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "TESFile.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140146090
 namespace f4m_140146090 {
@@ -191,7 +192,9 @@ void Object_1401f8300::FUN_140146270()
 
 // @f4 0x1401462d0
 namespace f4m_1401462d0 {
-namespace BSContainer { enum ForEachResult { FOR_EACH_STOP = 0, FOR_EACH_CONTINUE = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class TESFile { public: char unk00[0x14]; unsigned int uiparentQuestID; };
 class TESForm
 {
@@ -240,7 +243,7 @@ BSContainer::ForEachResult PackListFilterFunc::operator()(TESForm* apForm)
     }
     else
         bResult = false;
-    return bResult ? BSContainer::FOR_EACH_CONTINUE : BSContainer::FOR_EACH_STOP;
+    return bResult ? BSContainer::kContinue : BSContainer::kStop;
 }
 }
 }   // namespace f4m_1401462d0

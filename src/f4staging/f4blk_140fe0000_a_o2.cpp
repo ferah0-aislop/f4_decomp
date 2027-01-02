@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fea130
 namespace f4m_140fea130 {
@@ -276,11 +277,9 @@ namespace f4m_140fea490 {
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (VATSCommand, reduced to the fields the lambda reads)

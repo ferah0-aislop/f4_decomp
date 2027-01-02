@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "BSContainer_ForEachResult_140d23300.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f47020
 namespace f4m_140f47020 {
@@ -51,10 +51,9 @@ int32_t FUN_140f47070(PointerArray* array, void* const& item)
 // @f4 0x140f470c0
 namespace f4m_140f470c0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 struct Actor;
@@ -198,8 +197,8 @@ namespace f4m_140f47210 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-using ::BSContainer::ForEachResult_140d23300;
-using ::BSContainer::Continue;
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct AIProcess_140d23300;
@@ -237,11 +236,11 @@ struct Lambda_46c95da931c95f837b881d834a372dc9_140d23300 {
 BSSpinLock* __fastcall FUN_140e7ace0(AIProcess_140d23300* thisPtr);
 EquippedItemArray_140d23300* __fastcall FUN_140e7ad00(AIProcess_140d23300* thisPtr);
 
-BSContainer::ForEachResult_140d23300 __fastcall FUN_140f46390(
+BSContainer::ForEachResult __fastcall FUN_140f46390(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925_140d23300* arFunctor,
 	EquippedItem_140d23300* arItem);
 
-BSContainer::ForEachResult_140d23300 __fastcall FUN_140f47210(
+BSContainer::ForEachResult __fastcall FUN_140f47210(
 	AIProcess_140d23300* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9_140d23300& arFunctor)
@@ -251,11 +250,11 @@ BSContainer::ForEachResult_140d23300 __fastcall FUN_140f47210(
 		pLock->Lock();
 	}
 	EquippedItemArray_140d23300* pItems = FUN_140e7ad00(thisPtr);
-	BSContainer::ForEachResult_140d23300 result;
+	BSContainer::ForEachResult result;
 	if (!pItems) {
-		result = BSContainer::Continue;
+		result = BSContainer::kContinue;
 	} else {
-		result = BSContainer::Continue;
+		result = BSContainer::kContinue;
 		EquippedItem_140d23300* pIter = nullptr;
 		if (pItems->uiSize) {
 			pIter = pItems->pData;
@@ -265,9 +264,9 @@ BSContainer::ForEachResult_140d23300 __fastcall FUN_140f47210(
 			if (pIter->pObject->ucFormType == aeFormType) {
 				result = FUN_140f46390(arFunctor.arFunctor, pIter);
 			} else {
-				result = BSContainer::Continue;
+				result = BSContainer::kContinue;
 			}
-			if (result != BSContainer::Continue) {
+			if (result != BSContainer::kContinue) {
 				break;
 			}
 		}

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1424070d0
 namespace f4m_1424070d0 {
@@ -337,10 +338,8 @@ namespace Scaleform
                 } value;
             };
 
-            enum BuiltinType
-            {
-                AS3BuiltinTypeCount = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3BuiltinTypeCount;
 
             // the AS3 builtin strings, then the string manager they came from
             class StringManager

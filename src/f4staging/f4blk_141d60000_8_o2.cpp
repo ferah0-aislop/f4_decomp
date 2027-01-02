@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d68130
 namespace f4m_141d68130 {
@@ -454,7 +455,8 @@ public:
 
 // src: modding community, visitor control result
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: reasoned name, captures used when moving children to the replacement node
@@ -597,12 +599,8 @@ public:
 // src: PDB 1.10.155
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSSkin
@@ -756,7 +754,7 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
     if (pFoundBone)
         pFoundBone->DecRefCount();
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141d68690
 

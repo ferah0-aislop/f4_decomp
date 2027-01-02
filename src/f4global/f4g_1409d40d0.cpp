@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -39,11 +40,6 @@ enum ENUM_LOD_MULT
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
 }
 
 namespace BGSBodyPartDefs
@@ -114,7 +110,7 @@ template <class T, class Allocator, class F>
 void ForEachElement(const BSTArray<T, Allocator>& array, F& functor)   // src: reasoned
 {
     for (const T& element : array) {
-        if (functor(element) != BSContainer::FER_CONTINUE)
+        if (functor(element) != BSContainer::kContinue)
             break;
     }
 }

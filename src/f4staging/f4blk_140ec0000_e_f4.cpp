@@ -11,14 +11,13 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ece840
 namespace f4m_140ece840 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -115,7 +114,7 @@ public:
                 spActor->HandleUpdatePlayerLevel();
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -126,10 +125,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor)
 {
     auto&& current = begin();
     auto&& last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -153,10 +152,9 @@ struct MemoryContextScope {
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BShkbAnimationGraph;
@@ -330,7 +328,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The heap block of a BSTArray that keeps up to N bytes of elements inside the array object.

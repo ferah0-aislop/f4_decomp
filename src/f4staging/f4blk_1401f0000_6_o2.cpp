@@ -11,6 +11,7 @@
 #include "BSReadWriteLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401f6170
 namespace f4m_1401f6170 {
@@ -237,11 +238,9 @@ void* FUN_1401f65e0()
 namespace f4m_1401f65f0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
@@ -352,10 +351,10 @@ public:
         const_iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
         for (const_iterator itEnd = end(); rit != itEnd; ++rit)
         {
-            if (arFunctor(*rit) == BSContainer::Stop)
-                return BSContainer::Stop;
+            if (arFunctor(*rit) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     T* data;                  // 0x00
@@ -411,9 +410,9 @@ unsigned int Workshop::GetStoredItemCount(const TESForm& arForm)
                     {
                         uiCount = arpItem->uiCount;
                         if (uiCount != 0)
-                            return BSContainer::Stop;
+                            return BSContainer::kStop;
                     }
-                    return BSContainer::Continue;
+                    return BSContainer::kContinue;
                 });
             }
         }

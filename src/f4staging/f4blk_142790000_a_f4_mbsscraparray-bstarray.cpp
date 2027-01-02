@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14279a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,10 +25,8 @@ namespace BSCRC32 {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -173,8 +172,8 @@ public:
     void ForEach(const Functor& arFunctor) const {
         const_iterator it = begin();
         const_iterator endIt = end();
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        while (it != endIt && result == BSContainer::Continue) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (it != endIt && result == BSContainer::kContinue) {
             result = arFunctor(it.cur->key, it.cur->value);
             ++it;
         }

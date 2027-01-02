@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420b0000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x1420b9cf0
@@ -544,11 +545,9 @@ public:
 };
 
 // src: PDB 1.10.155 (enumeration and the enumerators of the event names this text uses)
-enum BuiltinType
-{
-    AS3Builtin_added = 29,
-    AS3Builtin_addedToStage = 30
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3Builtin_added;
+using ::Scaleform::GFx::AS3::AS3Builtin_addedToStage;
 
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

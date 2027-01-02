@@ -3,17 +3,16 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407d4690
 namespace f4m_1407d4690 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

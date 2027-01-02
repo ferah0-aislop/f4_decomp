@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140de65a0
 namespace f4m_140de65a0 {
@@ -230,11 +231,8 @@ bool IsPlayerGrabThrownObject(bhkNPCollisionObject* apColObj);
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 extern PlayerCharacter* DAT_145aa4388;

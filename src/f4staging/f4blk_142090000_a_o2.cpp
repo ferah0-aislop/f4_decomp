@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 
 // @f4 0x14209a120
@@ -226,11 +227,9 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumerators)
-                enum NamespaceKind
-                {
-                    NS_Protected = 1,
-                    NS_Private = 3
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             namespace Instances

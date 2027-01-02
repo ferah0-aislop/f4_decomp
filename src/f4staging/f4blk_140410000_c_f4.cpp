@@ -9,16 +9,14 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041c2b0
 namespace f4m_14041c2b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -118,7 +116,8 @@ template BSContainer::ForEachResult BSTArray<TBO_InstanceData*, BSTSmallArrayHea
 namespace f4m_14041c830 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

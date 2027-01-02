@@ -8,12 +8,9 @@
 #include "BSPointerHandle.h"
 #include "TESCondition.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 
@@ -134,8 +131,8 @@ public:
     __forceinline void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         iterator it(this, 0);
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (it != iterator(this, size) && eResult == BSContainer::Continue) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != iterator(this, size) && eResult == BSContainer::kContinue) {
             bool bshouldDelete = false;
             eResult = aFunctor(*it.pCur, bshouldDelete);
             if (bshouldDelete) {
@@ -266,7 +263,7 @@ public:
         if (uiIndex != 0xFFFFFFFF) {
             BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>& rHandles = static_cast<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>*>(hAliasedHandlesA.data)[uiIndex];
             for (BSPointerHandle<TESObjectREFR>* pIter = rHandles.begin(), *pEnd = rHandles.end(); pIter != pEnd; ++pIter) {
-                if (FUN_1405fbd70(aFunctor, *pIter) != BSContainer::Continue)
+                if (FUN_1405fbd70(aFunctor, *pIter) != BSContainer::kContinue)
                     break;
             }
         }
@@ -314,7 +311,7 @@ struct lambda_RemoveTargets
     __forceinline BSContainer::ForEachResult operator()(TESQuestTarget::REF_DATA* apData, bool& abRemove) const
     {
         if (apData && apData->spPath.pPtr)
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         if (!apData || !arQuest.IsAliasedRef(pThis->uiTargetAlias, apData->hRef)) {
             abRemove = true;
         } else {
@@ -328,7 +325,7 @@ struct lambda_RemoveTargets
         }
         if (abRemove)
             delete apData;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESQuestTarget* pThis;

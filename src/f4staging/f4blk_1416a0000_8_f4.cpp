@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1416a80e0
 namespace f4m_1416a80e0 {
@@ -78,11 +79,9 @@ const BSResource::RHandleTypeDummy& FUN_1416a80e0(unsigned int auiIndex, BSFixed
 namespace f4m_1416a8670 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -135,8 +134,8 @@ public:
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
         BSTArrayIterator<T> it = begin();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (it != end() && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*it, bRemove);
@@ -220,7 +219,7 @@ void lambda_577a9ac94a1d5a35b485a81cc94a044f::operator()(const BSTSmartPointer<B
     DAT_145b02f38.ConditionalRemove([&](LoadedIdleAnimData& arData, bool& rbRemove) -> BSContainer::ForEachResult
     {
         rbRemove = arData.pOwner == aspAnimationGraphC.pPtr && arData.uiRequestID == 0xffffffff;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }, true);
 }
 }   // namespace f4m_1416a8670
@@ -309,11 +308,9 @@ template uint32_t Unknown1416a8a60Array<LoadedIdleAnimData>::FUN_1416a8a60<const
 namespace f4m_1416a8b20 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -397,7 +394,7 @@ public:
         const bool bMatch = arData.pAnimKey == rpAnimKey;
         rbFound = rbFound || bMatch;
         rbRemove = bMatch;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const void* const& rpAnimKey;
@@ -411,8 +408,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -436,11 +433,9 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_2e4fee3c7a8
 namespace f4m_1416a8cc0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -537,7 +532,7 @@ public:
     {
         const bool bMatch = IsMatch(arData);
         rbRemove = bMatch;
-        return bMatch ? BSContainer::Stop : BSContainer::Continue;
+        return bMatch ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const IdleAnimRequest& rRequest;
@@ -550,8 +545,8 @@ template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<T> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

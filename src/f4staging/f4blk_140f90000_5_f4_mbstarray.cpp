@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f95530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -118,7 +119,9 @@ struct BGSBehaviorRootData {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct SaveRootDataFunctor {
@@ -290,7 +293,9 @@ struct BGSBehaviorRootData {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct SaveRootDataFunctor {

@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403fbb00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -166,7 +167,8 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const ObjectRefHandle& aHandle)
 }
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -209,7 +211,7 @@ public:
         kIter.pItem = begin();
         T* pEnd = end();
         for (; kIter.pItem != pEnd; ++kIter.pItem) {
-            if (arFunctor(*kIter.pItem) != BSContainer::Continue)
+            if (arFunctor(*kIter.pItem) != BSContainer::kContinue)
                 break;
         }
     }

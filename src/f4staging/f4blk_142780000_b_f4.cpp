@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14278b4e0
 namespace f4m_14278b4e0 {
@@ -58,12 +59,7 @@ namespace BSStringPool
 // src: PDB 1.10.155 (namespace BSContainer, enumeration ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 

@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141357090
 namespace f4m_141357090 {
@@ -88,11 +89,9 @@ namespace BSStorageDefs
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSStorage, reduced to the stream buffer used by the inline writers)

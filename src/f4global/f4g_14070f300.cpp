@@ -43,6 +43,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESRace;
 
@@ -436,7 +437,6 @@ static_assert(offsetof(BGSAttackDataMap, AttackDataMap.pTable) == 0x38, "attack 
 // bstarray.h: iterators and the array walk, as in the matched 0x14011b8c0 and the game's kept copy
 // BSTArray<BGSInventoryItem>::ForEach 0x1401afab0.
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 template <class T> class BSTArrayConstIterator {
 public:

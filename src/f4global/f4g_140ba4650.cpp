@@ -24,6 +24,7 @@
 #include "RESET_3D_FLAGS.h"
 #include "UI_MESSAGE_RESULTS.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -157,12 +158,6 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 
@@ -257,11 +252,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }
@@ -812,7 +807,7 @@ struct UnequipSelectedItemVisit
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         if (arItem.pObject == pitem->pObject) pequippedItem = &arItem;
-        return pequippedItem ? BSContainer::Stop : BSContainer::Continue;
+        return pequippedItem ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 

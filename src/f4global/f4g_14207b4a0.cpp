@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_Render_BlendMode.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 // src: PC_PDB_2019 0x14207b4a0 (function name, parameter names, the locals markedForRemove, ccinfo, resBindData and newPos)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -794,12 +795,6 @@ enum MultinameKind
     MN_QName = 0
 };
 }
-// src: PDB 1.10.155 (enumeration and the enumerators of the names this text uses)
-enum BuiltinType
-{
-    AS3Builtin_empty_ = 0,
-    AS3Builtin_hitArea = 13
-};
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
 {

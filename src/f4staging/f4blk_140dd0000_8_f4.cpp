@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd8200
 namespace f4m_140dd8200 {
@@ -105,10 +106,8 @@ uint32_t AIProcess::FUN_140dd8200(const HasFlag2_140dd8200& a_functor)
 namespace f4m_140dd82f0 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

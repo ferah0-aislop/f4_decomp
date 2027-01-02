@@ -19,6 +19,7 @@
 #include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fc91f0
 namespace f4m_140fc91f0 {
@@ -294,11 +295,8 @@ namespace f4m_140fc9740 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

@@ -10,6 +10,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14275dfa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -22,7 +23,8 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static __forceinline void Acquire(T *p) { _InterlockedIncrement(reinterpret_cast<long *>(&p->uiRefCount)); }
@@ -256,7 +258,7 @@ BuildChildReferenceFunctor::operator()(const BSFixedString &asScriptName,
     nodes.table.set(asScriptName, pnode);
     FUN_14274b7a0(this, pnode, apObjType);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 }
 }

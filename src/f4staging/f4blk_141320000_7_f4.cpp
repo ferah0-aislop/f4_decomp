@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141327160
 namespace f4m_141327160 {
@@ -389,11 +390,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -888,11 +886,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

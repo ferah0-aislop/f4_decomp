@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141260080
 namespace f4m_141260080 {
@@ -459,11 +460,9 @@ int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat,
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -641,7 +640,9 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class lambda_059ee31355b11eccdb860613ab8860e8;
 typedef lambda_059ee31355b11eccdb860613ab8860e8 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;

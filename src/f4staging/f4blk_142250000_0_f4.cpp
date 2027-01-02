@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x142250100
 namespace f4m_142250100 {
@@ -790,10 +791,8 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration, enumerator AS3Builtin_init; 65 entries in all)
-            enum BuiltinType
-            {
-                AS3Builtin_init = 0x2b
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_init;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

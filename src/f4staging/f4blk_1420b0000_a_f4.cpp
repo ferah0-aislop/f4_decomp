@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x1420ba0e0
@@ -690,10 +691,8 @@ namespace Scaleform
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerator the lookup uses)
-            enum BuiltinType
-            {
-                AS3Builtin_textInput = 62
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_textInput;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ece740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,11 +22,9 @@ namespace f4m_140ece740 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kAbort = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -143,7 +142,7 @@ BSContainer::ForEachResult EquippedArrayView::FUN_140ece740(const EquippedItemSh
     for (const EquippedItem& rItem : *this)
     {
         eResult = functor(rItem);
-        if (eResult == BSContainer::kAbort)
+        if (eResult == BSContainer::kStop)
             break;
     }
     return eResult;

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSPointerHandle.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f16450
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,12 +23,8 @@ class TESObjectREFR;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template, the handle comparison with its parameter, the member)
@@ -204,7 +201,7 @@ public:
     {
         const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor = aspPassenger->QActorHandle();
         if (hActor != DAT_145aa4390) dependentA.Add(hActor);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTObjectArenaScrapAlloc, 32>& dependentA;
@@ -230,11 +227,11 @@ BSContainer::ForEachResult
     BSTArray<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::FUN_140f16450(
         const lambda_4ce17ca0045126f182223c5ee4a39615& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (auto& aspInteraction : *this)
     {
         eResult = functor(aspInteraction);
-        if (eResult != BSContainer::Continue) break;
+        if (eResult != BSContainer::kContinue) break;
     }
     return eResult;
 }

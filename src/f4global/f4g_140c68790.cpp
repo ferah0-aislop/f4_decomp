@@ -6,13 +6,14 @@
 #include "Actor.h"
 #include "MagicTarget.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 class EffectItem;
 class MagicItem;
 class TESBoundObject;
 class Projectile;
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer {  }
 
 float FUN_14006d1d0(const EffectItem* apEffect);                       // EffectItem::GetMagnitude
 int FUN_14006d230(const EffectItem* apEffect);                         // EffectItem::GetArea

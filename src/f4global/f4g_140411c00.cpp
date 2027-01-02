@@ -17,6 +17,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -225,11 +226,6 @@ public:
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
 }
 
 bool HasIndexedStackActivity(const void* apItem, unsigned int auiStackID);
@@ -592,10 +588,10 @@ BGSObjectInstanceT<TESObjectWEAP> TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYP
             InstanceDataGatherer kGatherer = { &kDataList };
             rItem.ForEachStack(kGatherer);
 
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::FER_CONTINUE; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            for (unsigned int i = 0; i < kDataList.uiCount && eResult == BSContainer::kContinue; ++i)
                 eResult = kFunctor(rItem, BGSObjectInstance(rItem.pObject, kDataList.pData[i]));
-            if (eResult != BSContainer::FER_CONTINUE)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
     }

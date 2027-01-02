@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14286e0f0
 namespace f4m_14286e0f0 {
@@ -516,12 +517,8 @@ namespace f4m_14286eb00 {
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enumerators)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class NiAVObject;
@@ -594,7 +591,7 @@ struct QueueQueriesLambda
 BSContainer::ForEachResult QueueQueriesLambda::operator()(NiAVObject* const ap3d) const
 {
     DAT_146732710.Add(BSDynamicObjectQueryManager::QueryData(ap3d));
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14286eb00
 

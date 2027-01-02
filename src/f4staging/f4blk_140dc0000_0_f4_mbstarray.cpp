@@ -8,6 +8,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dc0310
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,11 +17,8 @@ namespace f4m_140dc0310 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -62,11 +60,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;

@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "NiColorA.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405b3270
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -68,11 +69,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -337,7 +335,7 @@ bool TESNPC::SwitchRace(TESRace* apRace)
                 ArrayIterator<BGSHeadPart*> pEnd(!uiCount ? nullptr : static_cast<BGSHeadPart**>(pRaceParts->QBuffer()) + uiCount);
                 for (ArrayIterator<BGSHeadPart*> pIter = pBegin; pIter != pEnd; ++pIter)
                 {
-                    if (functor(*pIter) != BSContainer::FER_CONTINUE)
+                    if (functor(*pIter) != BSContainer::kContinue)
                         break;
                 }
             }

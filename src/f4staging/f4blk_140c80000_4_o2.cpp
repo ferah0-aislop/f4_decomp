@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c84010
 namespace f4m_140c84010 {
@@ -586,7 +587,9 @@ void FUN_140c84a70(GroupUpdate* update, int32_t type) {
 namespace f4m_140c84b70 {
 // TESDataHandler::ForEachFormOfType<<lambda_f958ac1b9a50e8ca60b992ac0668e1d6> >
 // src: PC_PDB_2019 0x140c84b70
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 enum ENUM_FORM_ID { kNONE = 0 };
 
 class Actor;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140536500
 namespace f4m_140536500 {
@@ -127,10 +128,8 @@ public:
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda's captures, all by reference.

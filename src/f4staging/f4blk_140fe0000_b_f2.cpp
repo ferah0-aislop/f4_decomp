@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140feb2a0
 namespace f4m_140feb2a0 {
@@ -102,11 +103,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: reasoned name (the player character)
@@ -175,6 +173,6 @@ BSContainer::ForEachResult IdentifyNearestCombatantFunctor::operator()(CombatGro
             }
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140feb2a0

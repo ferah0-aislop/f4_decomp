@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_PickType.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142197fd0
 namespace f4m_142197fd0 {
@@ -313,16 +314,7 @@ namespace Scaleform
             // src: PDB 1.10.155 (enumeration, the kinds of namespace)
             namespace Abc
             {
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0,
-                    NS_Protected = 1,
-                    NS_StaticProtected = 2,
-                    NS_Private = 3,
-                    NS_Explicit = 4,
-                    NS_PackageInternal = 5
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
             }
 
             // src: PDB 1.10.155 (class template, base, member RefCount, the first three virtual slots, Increment,

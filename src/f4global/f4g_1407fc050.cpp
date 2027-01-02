@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -149,7 +145,7 @@ public:
             else
                 pStoryTeller->QuestsToFree.Add(arpQuest);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSStoryTeller* pStoryTeller;   // the captured this
@@ -161,9 +157,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

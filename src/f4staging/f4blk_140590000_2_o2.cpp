@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140592010
 namespace f4m_140592010 {
@@ -584,11 +585,9 @@ uint32_t FUN_1405927c0(ItemArray* items, Context* context)
 namespace f4m_140592830 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESFile;
@@ -780,10 +779,9 @@ uint32_t ValueArray::FUN_140592980(Visitor* visitor)
 // @f4 0x1405929f0
 namespace f4m_1405929f0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -853,7 +851,7 @@ public:
                 }
                 apAction->cStatus &= ~BGSSceneAction::kStatus_Running;
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -868,10 +866,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -982,10 +980,9 @@ uint32_t ValueArray::FUN_140592b50(Visitor* visitor)
 // @f4 0x140592bc0
 namespace f4m_140592bc0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1056,7 +1053,7 @@ public:
                 !(apAction->cStatus & BGSSceneAction::kStatus_Incomplete) && pAction->usEndPhase == apAction->usEndPhase) {
                 bOnlyAction = false;
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -1072,10 +1069,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -1122,10 +1119,9 @@ uint32_t ValueArray::FUN_140592c50(Visitor* visitor)
 // @f4 0x140592cc0
 namespace f4m_140592cc0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1212,7 +1208,7 @@ public:
             if (apAction && (apAction->cStatus & BGSSceneAction::kStatus_Running)) {
                 bActive = apAction->IsPackageActive(pParentScene, pPackage, pActor);
             }
-            return bActive ? BSContainer::Stop : BSContainer::Continue;
+            return bActive ? BSContainer::kStop : BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -1229,10 +1225,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -1347,10 +1343,9 @@ int FUN_140592db0(BGSScene* object, BGSScene* functor)
 // @f4 0x140592e20
 namespace f4m_140592e20 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1439,7 +1434,7 @@ public:
                 apAction->StartAction(pParentScene);
                 apAction->cStatus &= ~BGSSceneAction::kStatus_Incomplete;
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -1455,10 +1450,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -1471,10 +1466,9 @@ template BSContainer::ForEachResult BSTArray<BGSSceneAction*, BSTArrayHeapAlloca
 // @f4 0x140592eb0
 namespace f4m_140592eb0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1565,7 +1559,7 @@ public:
                     apAction->StartAction(pParentScene);
                 }
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSScene* pParentScene;
@@ -1579,10 +1573,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

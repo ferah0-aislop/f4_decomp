@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142514040
 namespace f4m_142514040 {
@@ -541,10 +542,9 @@ int FUN_142514f80()
 // @f4 0x142514f90
 namespace f4m_142514f90 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSNavmeshInfo {

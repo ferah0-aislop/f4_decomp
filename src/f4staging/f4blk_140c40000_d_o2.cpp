@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c4d020
 namespace f4m_140c4d020 {
@@ -719,11 +720,9 @@ namespace f4m_140c4dc60 {
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class ActorValueInfo;
@@ -864,7 +863,9 @@ void TESObjectREFR::FUN_140c4dd00()
 
 // @f4 0x140c4dd20
 namespace f4m_140c4dd20 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 namespace EffectArchetypes {enum ArchetypeID {};}
 class EffectSetting {public:EffectArchetypes::ArchetypeID Archetype()const{return *reinterpret_cast<const EffectArchetypes::ArchetypeID*>(reinterpret_cast<const char*>(this)+208);}};
 class ActiveEffect {public:EffectSetting* QEffectSetting()const;};
@@ -888,13 +889,13 @@ class FinishActiveEffectVisitor {
 public:
  BSTSmartPointer<ActiveEffect> spEndingEffect;bool bFound;
  BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& entry) {
-  BSContainer::ForEachResult result=BSContainer::Continue;
+  BSContainer::ForEachResult result=BSContainer::kContinue;
   if(entry.get()&&spEndingEffect.get()&&entry.get()!=spEndingEffect.get()){
    EffectArchetypes::ArchetypeID currentArchetype=entry.get()->QEffectSetting()->Archetype();
    EffectArchetypes::ArchetypeID endingArchetype=spEndingEffect.get()->QEffectSetting()->Archetype();
    if(currentArchetype==endingArchetype){
     bFound=static_cast<ValueModifierEffect*>(spEndingEffect.get())->WhichActorValue()==static_cast<ValueModifierEffect*>(entry.get())->WhichActorValue();
-    if(bFound)result=BSContainer::Stop;
+    if(bFound)result=BSContainer::kStop;
    }
   }
   return result;
@@ -905,8 +906,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<FinishActiveEffectVisitor>(FinishActiveEffectVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 

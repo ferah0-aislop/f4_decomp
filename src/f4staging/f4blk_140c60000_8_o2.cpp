@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c60000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140c686b0
@@ -174,7 +175,8 @@ MagicCaster::PostCreationCallback::PostCreationCallback(MagicCaster& arCaster, b
 // @f4 0x140c68c20
 namespace f4m_140c68c20 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue, SkipChildren };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class MagicItem;
@@ -259,7 +261,7 @@ BSContainer::ForEachResult CastPermanentMagicFunctor::operator()(MagicItem* apIt
         }
         bPerformed = true;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c68c20
 

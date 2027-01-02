@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413bc0c0
 namespace f4m_1413bc0c0 {
@@ -1792,11 +1793,8 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
@@ -1849,7 +1847,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         }
         pLog->WriteEntry(saliasBuffer, false);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 } // namespace GameScript
 }   // namespace f4m_1413bce00

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140121000
 namespace f4m_140121000 {
@@ -153,10 +154,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -339,12 +339,8 @@ namespace f4m_140121280 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the virtual destructor)
@@ -391,7 +387,7 @@ struct ObstacleAdder
     BSContainer::ForEachResult operator()(TESObjectCELL& arCell) const
     {
         arCell.AddObstaclesAndDoors();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 }
@@ -462,7 +458,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleAdder>(const ObstacleA
     else
     {
         result = pGridCellA->FUN_1401207a0(arFunc, apStartCell);
-        if (result == BSContainer::Continue)
+        if (result == BSContainer::kContinue)
         {
             TESObjectCELL* psky = GetSkyCell();
             if (psky && psky->GetAttached())
@@ -480,12 +476,8 @@ namespace f4m_140121300 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the virtual destructor)
@@ -532,7 +524,7 @@ struct ObstacleRemover
     BSContainer::ForEachResult operator()(TESObjectCELL& arCell) const
     {
         arCell.RemoveObstaclesAndDoors();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 }
@@ -603,7 +595,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell<ObstacleRemover>(const Obstacl
     else
     {
         result = pGridCellA->FUN_140120830(arFunc, apStartCell);
-        if (result == BSContainer::Continue)
+        if (result == BSContainer::kContinue)
         {
             TESObjectCELL* psky = GetSkyCell();
             if (psky && psky->GetAttached())
@@ -619,7 +611,9 @@ namespace f4m_140121380 {
 struct GridDistantArray;
 struct NiDirectionalLight;
 struct NiFogProperty;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class Lambda48af346b { public: BSContainer::ForEachResult FUN_14011ec40(TESObjectCELL* apCell) const; };
 typedef Lambda48af346b LoadedRefFunc;
 using BSContainer::ForEachResult;

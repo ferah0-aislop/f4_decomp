@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -447,7 +448,8 @@ protected:
 void FUN_140c05110(PipboyDataGroup*); // Locks the data group.
 void FUN_140c05130(PipboyDataGroup*); // Unlocks the data group.
 namespace BSContainer {
-    enum ForEachResult { kStopIteration, kContinueIteration };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 struct UpdateClearedMarker {
     PipboyMapData* map;
@@ -464,8 +466,8 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const TESLocationClearedEvent& 
         UpdateClearedMarker visit = { this, arEvt };
         TravelMarkerTable::Iterator iter(TravelLocationsMarkers, false);
         TravelMarkerTable::Iterator end(TravelLocationsMarkers, true);
-        BSContainer::ForEachResult result = BSContainer::kContinueIteration;
-        while (iter.current != end.current && result == BSContainer::kContinueIteration) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (iter.current != end.current && result == BSContainer::kContinue) {
             result = visit.FUN_140c28430(iter.current->marker, iter.current->object);
             ++iter;
         }

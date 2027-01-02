@@ -7,16 +7,13 @@
 #include "BSTArray.h"
 #include "TESFullName.h"
 #include "BGSKeywordForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c7a120
 namespace f4m_140c7a120 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 class ActiveEffect;
@@ -324,10 +321,8 @@ bool FUN_140c7a680(ManagedObject* const& object)
 namespace f4m_140c7a6f0 {
 namespace BSContainer {
 // src: PC_PDB_2019 for the type, reasoned names for the results.
-enum ForEachResult {
-    Stop,
-    Continue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -532,10 +527,10 @@ BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArr
 {
     const BSTArrayConstIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> > first = begin();
     const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>* const finish = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (auto current = first; current != finish; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "CombatBehaviorStack.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410153f0
 namespace f4m_1410153f0 {
@@ -365,10 +366,9 @@ void FUN_1410159c0(CoverSearchData_1410159c0* search, CoverList_1410159c0* list,
 namespace f4m_141015b60 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -494,10 +494,9 @@ int FUN_141015c80(ItemList* list, void* visitor)
 namespace f4m_141015cf0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -593,10 +592,9 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace f4m_141015dc0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

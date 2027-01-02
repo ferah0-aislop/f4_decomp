@@ -15,6 +15,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c3ca20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -34,11 +35,9 @@ inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -575,11 +574,9 @@ inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

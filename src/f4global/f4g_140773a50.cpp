@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -71,7 +72,6 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
 }
 
 namespace {

@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad4950
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -21,12 +22,8 @@ namespace f4m_141ad4950 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSISoundCategory;
@@ -345,7 +342,7 @@ BSContainer::ForEachResult lambda_037b8cc2a7e1f195f0308f289d35efbc::operator()(u
     if (arbRemove && arspMapObj.getPtr())
         NiObjectGarbage::Add(arspMapObj.getPtr());
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141ad4950
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

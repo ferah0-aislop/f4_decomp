@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1422cf250
 namespace f4m_1422cf250 {
@@ -80,9 +81,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            enum BuiltinType
-            {
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
         }
 
         // src: PDB 1.10.155 (the builtin string holders as a gap, pStringManager, pStaticStrings, CreateString)

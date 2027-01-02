@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include <stdint.h>
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ab170
 namespace f4m_1405ab170 {
@@ -188,9 +189,8 @@ class TESIdleForm;
 class BGSAction;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

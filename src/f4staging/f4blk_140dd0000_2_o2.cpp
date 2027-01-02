@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd2080
 namespace f4m_140dd2080 {
@@ -123,11 +124,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArray<BSTSmartPointer<ActiveEffect>>: 24 bytes, the items at 0x0 and the count at 0x10),
@@ -177,7 +175,7 @@ BSContainer::ForEachResult FUN_140dd2100(EffectArray<BSTSmartPointer<ActiveEffec
         const float fMagnitude = pActiveEffect->pSpell->GetMagnitude(pActiveEffect->pCaster, pActiveEffect->pEffect, pActiveEffect->pSource);
         pActiveEffect->ResetMagnitude<MagicTarget::IPostCreationModification>(fMagnitude, 0, 0);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dd2100
 

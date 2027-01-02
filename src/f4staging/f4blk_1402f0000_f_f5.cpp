@@ -13,6 +13,7 @@
 #include "CFilter.h"
 #include "BSVisit_BSVisitControl.h"
 #include "COL_LAYER.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402ff8e0
 namespace f4m_1402ff8e0 {
@@ -20,11 +21,9 @@ extern bool DAT_1436e25b8;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP,
-        FOR_EACH_CONTINUE
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSVisit
@@ -299,20 +298,20 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
             BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page* pPage = LayerA.pHead;
             COL_LAYER* pPos = LayerA.pBegin;
             COL_LAYER* pPageEnd = pPage->Items + 32;
-            BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             for (unsigned int uiCount = LayerA.uiSize; uiCount; )
             {
                 --uiCount;
-                if (eResult != BSContainer::FOR_EACH_CONTINUE)
+                if (eResult != BSContainer::kContinue)
                     break;
                 if (*pPos == static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F))
                 {
                     bFound = true;
-                    eResult = BSContainer::FOR_EACH_STOP;
+                    eResult = BSContainer::kStop;
                 }
                 else
                 {
-                    eResult = BSContainer::FOR_EACH_CONTINUE;
+                    eResult = BSContainer::kContinue;
                 }
                 if (++pPos >= pPageEnd)
                 {

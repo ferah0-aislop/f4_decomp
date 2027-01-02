@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141045770
 namespace f4m_141045770 {
@@ -59,11 +60,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -222,7 +220,7 @@ BSContainer::ForEachResult AddStacksFunctor::FUN_141045770(BGSInventoryItem::Sta
         (*pAddItem)(objInstance, *pItem);
     }
     *pbFound = *pbFound || !pInstanceData;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141045770
 
@@ -341,11 +339,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -514,6 +509,6 @@ BSContainer::ForEachResult lambda_be1f6e86120b40297901aae7a89ec023::operator()(B
         }
     }
     *pbFound = *pbFound || !pInstanceData;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141045e10

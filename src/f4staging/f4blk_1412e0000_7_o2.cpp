@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e7050
 namespace f4m_1412e7050 {
@@ -346,11 +347,8 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace GameScript

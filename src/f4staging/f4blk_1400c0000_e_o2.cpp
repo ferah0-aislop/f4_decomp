@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "ENUM_FORM_ID.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400ce070
 namespace f4m_1400ce070 {
@@ -235,11 +236,9 @@ typedef BSTArray<InteractionPtr, BSTArrayHeapAllocator> InteractionArray;
 // src: PC_PDB_2019 enum name, with values inferred from traversal.
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 iterator type name.
@@ -298,7 +297,7 @@ struct lambda_4842ca247b187856c2181cd44d8d30bd
         RefrHandle handle;
         if (!interaction || interaction->GetTarget() != *FUN_140411410(target, &handle))
             allTargetsMatch = false;
-        return allTargetsMatch ? BSContainer::Continue : BSContainer::Stop;
+        return allTargetsMatch ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 
@@ -340,13 +339,13 @@ BSContainer::ForEachResult FUN_1400ce230(
                 RetainedInteraction retained(interaction, *current);
                 result = functor(interaction);
             }
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
             ++current;
         } while (current != finish);
         return result;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1400ce230
 
@@ -527,10 +526,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

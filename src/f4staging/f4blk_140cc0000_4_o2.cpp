@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc4400
 namespace f4m_140cc4400 {
@@ -341,11 +342,8 @@ bool FUN_140cc4af0(uint64_t *argument1,uint64_t argument2,uint64_t argument3)
 namespace f4m_140cc4b40 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSSoundHandle
@@ -435,8 +433,8 @@ void StopHandlesForReceiver(ReceiverData& arRcvrData, bool abStaticToo)
     if (pEntries)
         pEnd = pEntries + uiCapacity;
 
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    while (pIter != pEnd && eResult == BSContainer::FER_CONTINUE)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (pIter != pEnd && eResult == BSContainer::kContinue)
     {
         RadioKey kKey;
         eResult = kFunctor.FUN_140cc4c30(kKey, pIter->pValue);

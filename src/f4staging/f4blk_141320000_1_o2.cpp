@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141321100
 namespace f4m_141321100 {
@@ -414,7 +415,8 @@ int32_t FUN_1413216c0(PointerArray* array, void* const& item)
 
 // @f4 0x141321710
 namespace f4m_141321710 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 struct SimpleValue_141321710 { uint64_t a; uint64_t b; uint64_t c; };
 
@@ -709,10 +711,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -905,10 +905,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1000,7 +998,8 @@ void PropertyTable::FUN_141321be0<GameScript::ConvertPropertyFunctor>(GameScript
 // @f4 0x141321c80
 namespace f4m_141321c80 {
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T> class BSTSmallSharedArray { public: unsigned char _pad[0x20]; };

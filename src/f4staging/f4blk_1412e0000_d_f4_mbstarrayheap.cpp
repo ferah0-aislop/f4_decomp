@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412edc80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,9 @@ namespace BSScript
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: member)
@@ -147,8 +145,8 @@ public:
     void ConditionalRemove(const TFunctor& aFunctor, bool abRemoveFast)
     {
         BSTArrayIterator<T> iter = begin();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (iter != end() && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (iter != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*iter, bRemove);
@@ -211,7 +209,7 @@ namespace GameScript
                     const bool bFound = aFilter.PassesFilter(aCaster, apEffect, aHandlePolicy);
                     bretVal = bFound;
                     arbRemove = bFound;
-                    return bFound ? BSContainer::Stop : BSContainer::Continue;
+                    return bFound ? BSContainer::kStop : BSContainer::kContinue;
                 },
                 true);
             return bretVal;

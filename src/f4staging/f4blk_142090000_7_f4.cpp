@@ -11,6 +11,8 @@
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 
 // @f4 0x142097590
 namespace f4m_142097590 {
@@ -163,11 +165,16 @@ typedef Matrix2x4<float> Matrix2F;
 namespace Scaleform{namespace GFx{
 using ::Scaleform::GFx::StatMovieData;
 using ::Scaleform::GFx::StatMD_Tags_Mem;
-enum StatMovieView{
- StatMV_MovieClip_Mem=322,StatMV_ActionScript_Mem=323,StatMV_ASString_Mem=324,
- StatMV_Other_Mem=327,StatMV_VM=328,StatMV_VM_VM_Mem=329,StatMV_VM_CallFrame_Mem=330,
- StatMV_VM_Instance_Mem=337,StatMV_VM_AbcFile_Mem=338
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
+using ::Scaleform::GFx::StatMV_ActionScript_Mem;
+using ::Scaleform::GFx::StatMV_ASString_Mem;
+using ::Scaleform::GFx::StatMV_Other_Mem;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_VM_Mem;
+using ::Scaleform::GFx::StatMV_VM_CallFrame_Mem;
+using ::Scaleform::GFx::StatMV_VM_Instance_Mem;
+using ::Scaleform::GFx::StatMV_VM_AbcFile_Mem;
 }template<int SID=Stat_Default_Mem> class AllocatorBaseLH{};
 template<int SID=Stat_Default_Mem> class AllocatorBaseDH{};
 template<int SID=Stat_Default_Mem> class AllocatorBaseGH{};
@@ -912,7 +919,8 @@ public:
 };
 }}
 namespace Scaleform{namespace GFx{namespace AS3{
-enum BuiltinType{AS3BuiltinConst_Count_=65};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3BuiltinConst_Count_;
 class StringManager
  : public ASStringBuiltinManagerT<BuiltinType,AS3BuiltinConst_Count_>{};
 }}}

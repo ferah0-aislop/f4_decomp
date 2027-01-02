@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GStatRenderer.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef ptrdiff_t           SPInt;
@@ -587,21 +588,6 @@ class Matrix2x4 : public Matrix2x4Data<T>
 typedef Matrix2x4<float> Matrix2F;
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
 }
 namespace Scaleform { namespace Render {
     template <typename T>

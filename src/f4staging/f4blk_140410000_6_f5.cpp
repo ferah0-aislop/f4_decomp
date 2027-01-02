@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140416dc0
 namespace f4m_140416dc0 {
@@ -105,11 +106,8 @@ extern const uint16_t DAT_1436ea1a0;
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace RefrAudioUtils

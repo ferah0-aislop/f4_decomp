@@ -13,6 +13,7 @@ enum StatMovieData : int
     StatMD_CharDefs_Mem = 258,     // 58 copies
     StatMD_ShapeData_Mem = 259,    // 58 copies
     StatMD_Tags_Mem = 260,         // 59 copies
+    StatMD_Fonts_Mem = 261,        // 58 copies
     StatMD_Images_Mem = 262,       // 58 copies
     StatMD_ASBinaryData_Mem = 263, // 58 copies
     StatMD_Other_Mem = 264,        // 58 copies
@@ -20,6 +21,5 @@ enum StatMovieData : int
     StatMD_Load_Tks = 266,         // 58 copies
     StatMD_Bind_Tks = 267          // 58 copies
 };
-// left out: StatMD_Fonts_Mem: 261 in 58, 257 in 1
 }
 }

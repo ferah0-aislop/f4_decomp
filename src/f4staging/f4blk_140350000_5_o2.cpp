@@ -9,6 +9,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140355040
 namespace f4m_140355040 {
@@ -123,10 +124,9 @@ int FUN_140355150(SmallArray* arr, bool** out)
 namespace f4m_140355210 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }  // namespace BSContainer
 
 struct BGSModTemplateItem;  // src: PDB 1.10.155
@@ -507,7 +507,9 @@ int ConditionNode::FUN_140355540( void* arg2, void*** arg3 )
 // @f4 0x140355610
 namespace f4m_140355610 {
 namespace BSContainer {
-enum ForEachResult : int { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class NiNode;
@@ -556,20 +558,20 @@ static __forceinline int FindDescendant(const BSFlattenedBoneTree* tree, int chi
 
 __forceinline BSContainer::ForEachResult FindNamedBone::operator()(int child) const {
     result = FindDescendant(tree, child, name);
-    return result < 0 ? BSContainer::Continue : BSContainer::Stop;
+    return result < 0 ? BSContainer::kContinue : BSContainer::kStop;
 }
 
 // src: PC_PDB_2019 0x140355610
 template<> BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, const FindNamedBone& arFunctor) const {
     const FlattenedBone& parent = pBoneA[aBoneIndex];
     int count = parent.uiChildCount;
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (count) {
         short child = parent.iFirstChild;
         for (int i = 0; i < count; ++i) {
             const FlattenedBone& bone = pBoneA[child];
             result = arFunctor(child);
-            if (result == BSContainer::Stop)
+            if (result == BSContainer::kStop)
                 break;
             child = bone.iNextSibling;
         }
@@ -682,10 +684,9 @@ VisitResult FUN_140355730(ComponentCollection* collection, const ValueSearch* se
 // @f4 0x1403557a0
 namespace f4m_1403557a0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TESLeveledList {
@@ -779,7 +780,9 @@ void FUN_140355830(ListOwner* owner, int index, void* context)
 // @f4 0x1403558a0
 namespace f4m_1403558a0 {
 enum ENUM_FORM_ID {};
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class TESForm {public:unsigned FormID()const{return *reinterpret_cast<const unsigned*>(reinterpret_cast<const char*>(this)+20);}};
 class TESNPC:public TESForm {};class TESObjectWEAP:public TESForm {};
 namespace WeaponUtils {bool HasObject(TESNPC&,unsigned);}
@@ -794,7 +797,7 @@ class TESDataHandler {public:
 template<>void TESDataHandler::ForEachFormOfType<WeaponOwnerMatch>(ENUM_FORM_ID type,const WeaponOwnerMatch&functor){
  auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
   TESNPC*npc=static_cast<TESNPC*>(form);
-  BSContainer::ForEachResult result=BSContainer::Continue;
+  BSContainer::ForEachResult result=BSContainer::kContinue;
   if(npc){
    functor.found=WeaponUtils::HasObject(*npc,functor.weapon->FormID())?npc:0;
    result=static_cast<BSContainer::ForEachResult>(functor.found==0);
@@ -802,7 +805,7 @@ template<>void TESDataHandler::ForEachFormOfType<WeaponOwnerMatch>(ENUM_FORM_ID 
   return result;
  };
  const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
- for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
+ for(;current!=finish;++current){if(callback(*current)==BSContainer::kStop)break;}
 }
 }   // namespace f4m_1403558a0
 
@@ -835,7 +838,9 @@ void FUN_140355940(ListOwner* owner, int index, void* context)
 namespace f4m_140355a60 {
 // TESDataHandler::ForEachFormOfType<<lambda_f4cfbecd6b50c89926aaa3e725d0cecb> >
 // src: PC_PDB_2019 0x140355a60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 enum ENUM_FORM_ID { kNONE = 0 };
 
 class TESForm

@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401aa030
 namespace f4m_1401aa030 {
@@ -65,11 +66,9 @@ class ExtraDataList;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted

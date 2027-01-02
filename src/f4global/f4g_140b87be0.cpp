@@ -4,6 +4,7 @@
 #include "BSScaleformExternalTexture.h"
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 PipboyMapMenu::GetCenterMarker 0x140b87be0 (PipboyMapMenu.obj)
 
@@ -39,12 +40,6 @@ namespace UIUtils
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace MapMarker
@@ -136,8 +131,8 @@ public:
     {
         ConstIterator it = begin();
         ConstIterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
         {
             eResult = arFunc(it.pCur->key, it.pCur->value);
         }
@@ -340,7 +335,7 @@ void PipboyMapMenu::GetCenterMarker(bool abWorldMap)
                         uiresult = apMarker->GetId();
                     }
                 }
-                return (uiresult == static_cast<unsigned int>(-1)) ? BSContainer::Continue : BSContainer::Stop;
+                return (uiresult == static_cast<unsigned int>(-1)) ? BSContainer::kContinue : BSContainer::kStop;
             }
         };
 
@@ -357,13 +352,13 @@ void PipboyMapMenu::GetCenterMarker(bool abWorldMap)
         rmapData.ForEachTravelLocation(
             [&](const MapMarkerData*, PipboyObject* apMarker) -> BSContainer::ForEachResult
             {
-                BSContainer::ForEachResult eResult = BSContainer::Continue;
+                BSContainer::ForEachResult eResult = BSContainer::kContinue;
                 const PipboyPrimitiveValue<unsigned int>* pMarkerId =
                     apMarker->FindMember<PipboyPrimitiveValue<unsigned int> >(DAT_145a69708);
                 if (pMarkerId->Value == CenteredMapMarkerID)
                 {
                     uiresult = apMarker->GetId();
-                    eResult = BSContainer::Stop;
+                    eResult = BSContainer::kStop;
                 }
                 return eResult;
             });

@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include <windows.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ce21d0
 namespace f4m_140ce21d0 {
@@ -512,11 +513,8 @@ namespace f4m_140ce28b0 {
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSUnloadedFormBuffer_140ce28b0

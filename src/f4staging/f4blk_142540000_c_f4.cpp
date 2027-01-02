@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14254c130
 #pragma push_macro("CurrentlyMoving")
@@ -154,7 +155,9 @@ bool MovementPathManagerAgentAvoidBox::DoMinimalDoorUpdate()
 // @f4 0x14254cce0
 namespace f4m_14254cce0 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSPathingLocation {

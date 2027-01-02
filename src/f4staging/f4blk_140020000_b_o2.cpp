@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14002b010
 namespace f4m_14002b010 {
@@ -364,7 +365,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 0, kStop = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 struct ImportantEventData;

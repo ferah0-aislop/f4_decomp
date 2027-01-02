@@ -23,6 +23,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400bf040
 namespace f4m_1400bf040 {
@@ -211,9 +212,8 @@ namespace f4m_1400bf330 {
 
 
 namespace BSContainer {
-enum ForEachResult {
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BGSRefAlias;
@@ -268,7 +268,7 @@ void ExtraAliasInstanceArray::ForEachAlias(TESObjectREFRDef::IAliasFunctor& arkF
     BGSRefAliasInstanceData* it = pAliasArrayA.begin();
     BGSRefAliasInstanceData* end = pAliasArrayA.end();
     for (; it != end; ++it) {
-        if (it->pAlias && arkFunctor(it->pAlias) != BSContainer::Continue)
+        if (it->pAlias && arkFunctor(it->pAlias) != BSContainer::kContinue)
             break;
     }
 }

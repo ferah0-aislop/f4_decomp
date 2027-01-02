@@ -9,16 +9,15 @@
 #include "BGSInventoryItem.h"
 #include "TBO_InstanceData.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c120f0
 namespace f4m_140c120f0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class EffectItem;
@@ -85,7 +84,7 @@ public:
         for (const auto& rItem : *this)
         {
             if (arFunctor(rItem) != BSContainer::kContinue)
-                return BSContainer::kAbort;
+                return BSContainer::kStop;
         }
         return BSContainer::kContinue;
     }

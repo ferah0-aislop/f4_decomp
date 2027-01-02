@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141300020
 namespace f4m_141300020 {
@@ -214,7 +215,8 @@ namespace f4m_141300780 {
 extern "C" const char* DAT_1458e29a8;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSFixedString {
@@ -281,7 +283,8 @@ namespace f4m_141300800 {
 extern "C" const char* DAT_1458e29a8;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSFixedString {
@@ -348,7 +351,8 @@ namespace f4m_141300880 {
 extern "C" const char* DAT_1458e29a8;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSFixedString {

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "FIGHT_REACTION.h"
 #include "DETECTION_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f5dbc0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -88,12 +89,8 @@ protected:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: begin, end, GetIndex with its
@@ -130,8 +127,8 @@ public:
     void ConditionalRemove(const TFunctor& aFunctor, bool abRemoveFast)
     {
         BSTArrayIterator<T> curr = begin();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (curr != end() && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (curr != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*curr, bRemove);
@@ -190,7 +187,7 @@ public:
         {
             ehighestPriority = ePriority;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

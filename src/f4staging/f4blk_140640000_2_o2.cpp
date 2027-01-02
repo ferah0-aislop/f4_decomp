@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140642200
 namespace f4m_140642200 {
@@ -770,11 +771,8 @@ void FUN_140642c70(void* param_rcx, void* param_rdx)
 namespace f4m_140642cc0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class hknpBody;

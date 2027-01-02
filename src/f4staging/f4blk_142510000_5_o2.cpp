@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142515090
 namespace f4m_142515090 {
@@ -84,11 +85,7 @@ void Manager::FUN_1425150e0()
 namespace f4m_142515570 {
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
 
 // src: PC_PDB_2019 (BSContainer::ArrayElementDeleter<T>)
 template <class T>

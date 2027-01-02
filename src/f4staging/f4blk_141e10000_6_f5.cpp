@@ -6,10 +6,12 @@
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include <float.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141e165c0
 namespace f4m_141e165c0 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace bhkQuadOrientationControllerUnit {
 

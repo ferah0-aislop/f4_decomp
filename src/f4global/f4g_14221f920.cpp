@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x14221f920 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, enum values)
@@ -63,12 +64,6 @@ namespace Scaleform
             class VM;
             class VMAppDomain;
             class WeakProxy;
-
-            // src: PDB 1.10.155 (enum value)
-            enum BuiltinType
-            {
-                AS3Builtin_mouseCursorChange = 0x2e
-            };
 
             // src: PDB 1.10.155 (base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

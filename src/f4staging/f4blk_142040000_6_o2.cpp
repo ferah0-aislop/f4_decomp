@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142046050
 namespace f4m_142046050 {
@@ -461,11 +462,9 @@ unsigned int FindFirstGreaterThanSorted<Scaleform::Ptr<IMenu>, IMenuCompare, BST
 namespace f4m_1420464d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -547,7 +546,7 @@ public:
         const BSFixedString& rName = arspMenu->strMenuName;
         const BSTArray<BSFixedString>& rNames = rMenuNames;
         rbOpen = rNames.GetItemIndex(rName) != (unsigned int)-1;
-        return rbOpen ? BSContainer::Stop : BSContainer::Continue;
+        return rbOpen ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& rbOpen;
@@ -560,11 +559,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -728,10 +727,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

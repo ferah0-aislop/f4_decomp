@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140576af0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -61,11 +62,9 @@ extern Actor* DAT_145aa4388;          // the player
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over an allocator and the shared base)
@@ -90,7 +89,7 @@ public:
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             const BSContainer::ForEachResult eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
     }
@@ -120,9 +119,9 @@ struct FindAliasFormVisitor
         if (arEntry.uiAliasID == uiAliasID)
         {
             pForm = TESForm::GetFormByNumericID(arEntry.uiFormID);
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     unsigned int uiAliasID;

@@ -4,6 +4,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 class HandleManager;
@@ -41,7 +42,6 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
 }
 
 namespace BSCRC32 {

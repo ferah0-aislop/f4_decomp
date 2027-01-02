@@ -5,6 +5,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc79a0
 namespace f4m_140cc79a0 {
@@ -194,11 +195,9 @@ extern ReceiverData* DAT_145a6be30;   // pPipboyReceiver
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda's captures (both by reference).
@@ -231,12 +230,8 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSSoundHandle
@@ -495,7 +490,7 @@ namespace
     template <class TFunctor>
     BSContainer::ForEachResult ForEachTransmitterOnFreq(float afFreq, const TFunctor& arFunctor)
     {
-        BSContainer::ForEachResult eres = BSContainer::Continue;
+        BSContainer::ForEachResult eres = BSContainer::kContinue;
         FUN_140ccab50(&DAT_1437895d8, lambda_b575ef25277f41d5d3191f2b66e7ca30(afFreq, eres, arFunctor));
         return eres;
     }
@@ -526,7 +521,7 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
 {
     apRcvrData->RangeMap.ForEach(CountdownFunctor(fdelta));
     if (!apRcvrData->bEnabled)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     // Q14: the tuning test reads a named zero. Written as a literal, the compiler folds it together with the static
     // level's zero below and carries one register across the transmitter search instead of clearing it after the call.
     static const float kUntuned = 0.0f;
@@ -545,6 +540,6 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
             fLevel = fSum;
     }
     apRcvrData->UpdateStaticHandle(fLevel * apRcvrData->fVolume);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140cc7f30

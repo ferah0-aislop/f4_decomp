@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422d0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageUse.h"
 
 
 // @f4 0x1422dc0f0
@@ -84,11 +85,9 @@ namespace Render {
 
 typedef int ImageFormat;
 
-enum ImageUse
-{
-    ImageUse_RenderTarget    = 0x0080,
-    ImageUse_MapRenderThread = 0x0400
-};
+using ::Scaleform::Render::ImageUse;
+using ::Scaleform::Render::ImageUse_MapRenderThread;
+using ::Scaleform::Render::ImageUse_RenderTarget;
 
 template<class T> struct Size
 {
@@ -156,7 +155,7 @@ bool DrawableImage::createTextureFromManager(HAL* phal, TextureManager* tmanager
 {
     ImageSize texSize = ImageSize(Alg::Max<unsigned>(ISize.Width, 1u), Alg::Max<unsigned>(ISize.Height, 1u));
 
-    bool forcePOT = !tmanager->IsNonPow2Supported(tmanager->GetDrawableImageFormat(), ImageUse_RenderTarget|ImageUse_MapRenderThread);
+    bool forcePOT = !tmanager->IsNonPow2Supported(tmanager->GetDrawableImageFormat(), ImageUse_MapRenderThread|ImageUse_RenderTarget);
 
     if (forcePOT)
     {
@@ -166,7 +165,7 @@ bool DrawableImage::createTextureFromManager(HAL* phal, TextureManager* tmanager
 
     Texture* texture =
         tmanager->CreateTexture(Format, 1, texSize,
-                                ImageUse_RenderTarget|ImageUse_MapRenderThread,
+                                ImageUse_MapRenderThread|ImageUse_RenderTarget,
                                 pDelegateImage ? pDelegateImage.GetPtr() : this);
     if (!texture)
         return false;

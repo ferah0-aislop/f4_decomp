@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BGSKeyword.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140d66070
@@ -295,7 +296,8 @@ namespace MiscStatManager
 }
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace ActorKill { struct Event; }

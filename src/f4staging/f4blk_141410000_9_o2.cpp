@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141419010
 namespace f4m_141419010 {
@@ -590,11 +591,9 @@ void __fastcall _1414194f0_Self::ApplyValue(void* key, _1414194f0_Ctx* ctx, _141
 namespace f4m_1414195e0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 class TESActorBase;
@@ -624,7 +623,7 @@ struct FindStackLevBaseFunctor
 // src: PC_PDB_2019 0x1414195e0
 BSContainer::ForEachResult FindStackLevBaseFunctor::FUN_1414195e0(const InventoryStack& arStack) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     unsigned short usitemID = 0;
     unsigned int uicontainerID = 0;
     arStack.pExtra->GetUniqueID(usitemID, uicontainerID);
@@ -635,7 +634,7 @@ BSContainer::ForEachResult FindStackLevBaseFunctor::FUN_1414195e0(const Inventor
         **ppBase = reinterpret_cast<TESForm*>(arStack.pExtra->GetLevCreaOriginalBase());
         if (!**ppBase)
             **ppBase = *ppItem;
-        eResult = BSContainer::Stop;
+        eResult = BSContainer::kStop;
     }
     return eResult;
 }

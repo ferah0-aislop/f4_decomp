@@ -14,6 +14,7 @@
 #include "MEM_CONTEXT.h"
 #include "PLAYER_ACTION.h"
 #include "PTYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -41,11 +42,8 @@ public:
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (enumerators)
@@ -551,6 +549,6 @@ BSContainer::ForEachResult Actor::OnActorCollision(const MovementMessageActorCol
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140db1730

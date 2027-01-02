@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408a4de0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,8 @@ namespace f4m_1408a4de0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSNavmeshInfo;
@@ -98,7 +95,7 @@ public:
                                          BSPathingAvoidNode::AVOID_NODE_SPHERE_OBSTACLE);
             apRequest->AddAvoidNode(avoidNode);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     CombatPathingRequest*& apRequest;
@@ -140,11 +137,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(const TFunctor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = functor(*iter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -315,10 +312,10 @@ void BSTScatterTableBase<TTraits>::FUN_1408a4de0(const lambda_882714d8ed59076d6e
 {
     ConstIterator iter(pTable, this->uiSize);
     ConstIterator iterEnd(pTable ? pTable + this->uiSize : 0, pTable ? pTable + this->uiSize : 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     while (iter != iterEnd)
     {
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
         ++iter;

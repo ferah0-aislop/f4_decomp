@@ -12,9 +12,9 @@
 #include <new>
 #include <memory>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
 }
 namespace BSCRC32 {
     void GenerateCRC(unsigned& hash, unsigned value, unsigned seed);
@@ -664,8 +664,8 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                             ScatterStorage<ConnectionEntry>& links = connections->table;
                             auto entry = links.begin();
                             auto end = links.end();
-                            int result = BSContainer::Continue;
-                            while (entry != end && result == BSContainer::Continue) {
+                            int result = BSContainer::kContinue;
+                            while (entry != end && result == BSContainer::kContinue) {
                                 result = static_cast<int>(visit(&entry->connection));
                                 ++entry;
                             }
@@ -703,8 +703,8 @@ bool PowerUtils::PowerGrid::GatherPowered(RefSet& arPoweredItemSet,
                 else
                     pEndLast = 0;
                 ScatterStorage<GateEntry>::Iterator end(pEndLast);
-                BSContainer::ForEachResult result = BSContainer::Continue;
-                while (entry != end && result == BSContainer::Continue) {
+                BSContainer::ForEachResult result = BSContainer::kContinue;
+                while (entry != end && result == BSContainer::kContinue) {
                     // The visitor names the tuple array element GateInputEntry.
                     typedef BSTArray<GateInputEntry, BSTArrayHeapAllocator> VisitorInputs;
                     result = visit(entry->key, reinterpret_cast<VisitorInputs*>(entry->value));

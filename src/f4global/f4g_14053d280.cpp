@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 
 namespace BSScript
@@ -15,9 +16,6 @@ namespace BSScript
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-    };
 }
 
 namespace BSStringPool

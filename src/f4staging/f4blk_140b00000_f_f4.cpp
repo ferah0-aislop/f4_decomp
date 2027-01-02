@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b0f180
 namespace f4m_140b0f180 {
@@ -190,11 +191,8 @@ void FUN_140b0f2a0(Holder* holder, void* value, bool skip) {
 namespace f4m_140b0f870 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -308,8 +306,8 @@ void InventoryUserUIInterface::RemoveEntries(const F& arRemovalFunc)
 {
     unsigned int uiIndex = 0;
     BSTArrayIterator<InventoryUserUIInterfaceEntry> it = StackedEntriesA.begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != StackedEntriesA.end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != StackedEntriesA.end() && eResult == BSContainer::kContinue)
     {
         if (arRemovalFunc(*it))
         {

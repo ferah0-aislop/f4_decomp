@@ -7,16 +7,15 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e87120
 namespace f4m_140e87120 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -49,11 +48,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -181,7 +180,7 @@ BSContainer::ForEachResult UnequipEquippedItemFunctor::FUN_140e87120(const Equip
     }
     if (checkCanUnequip.bCanUnequip)
         DAT_1459d75c8->UnequipObject(rpActor, arEquippedItem, 1, 0, 0xffffffff, false, false, true, false, 0);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e87120
 
@@ -189,11 +188,9 @@ BSContainer::ForEachResult UnequipEquippedItemFunctor::FUN_140e87120(const Equip
 namespace f4m_140e872e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -324,7 +321,7 @@ BSContainer::ForEachResult lambda_e232aac21399607187c788e62a77e6da::operator()(c
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if (checkCanUnequip(*it) != BSContainer::Continue)
+            if (checkCanUnequip(*it) != BSContainer::kContinue)
                 break;
         }
     }
@@ -337,7 +334,7 @@ BSContainer::ForEachResult lambda_e232aac21399607187c788e62a77e6da::operator()(c
             FUN_140e8a260(pContainer, kVisitor);
         }
     }
-    return checkCanUnequip.bCanUnequip ? BSContainer::Continue : BSContainer::Stop;
+    return checkCanUnequip.bCanUnequip ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_140e872e0
 

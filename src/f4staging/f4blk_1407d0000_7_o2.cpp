@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407d77f0
 namespace f4m_1407d77f0 {
@@ -697,7 +698,8 @@ namespace BSCurrent {
 }
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted {

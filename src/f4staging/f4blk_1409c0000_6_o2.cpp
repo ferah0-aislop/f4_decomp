@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409c6010
 namespace f4m_1409c6010 {
@@ -371,11 +372,8 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)

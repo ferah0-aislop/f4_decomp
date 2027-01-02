@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140642710
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -43,11 +44,8 @@ public:
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e40d0
 namespace f4m_1405e40d0 {
@@ -52,11 +53,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The captures of the quest's lambda that saves each id and location pair: the save buffer.
@@ -71,7 +69,7 @@ BSContainer::ForEachResult FUN_1405e40d0(const SaveIDLocationClosure* apClosure,
 {
     apClosure->pSaveGameBuffer->SaveData(auiID);
     apClosure->pSaveGameBuffer->SaveFormID(reinterpret_cast<const TESForm*>(apLoc), 0);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1405e40d0
 

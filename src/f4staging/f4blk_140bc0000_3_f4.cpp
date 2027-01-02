@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140bc3700
@@ -148,10 +149,8 @@ class TESForm;
 
 // What a visitor returns.  src: PC_PDB_2019 (enum name BSContainer::ForEachResult); values src: reasoned
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 // A form type.  src: PC_PDB_2019 (enum name)

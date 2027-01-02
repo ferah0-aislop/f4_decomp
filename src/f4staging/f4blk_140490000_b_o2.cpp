@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14049b0d0
 namespace f4m_14049b0d0 {
@@ -376,7 +377,9 @@ public:
 
 
 namespace BSContainer {
-    enum ForEachResult { kForEachResult_Stop = 0, kForEachResult_Continue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -389,7 +392,7 @@ public:
 template <class T>
 BSContainer::ForEachResult CallFunctorForEachPerchInRefPtrArray<T>::operator()(unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> const* array) throw()
 {
-    BSContainer::ForEachResult result = BSContainer::kForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (array) {
         unsigned int n = array->size;
         for (unsigned int i = 0; i < n; ++i) {
@@ -400,7 +403,7 @@ BSContainer::ForEachResult CallFunctorForEachPerchInRefPtrArray<T>::operator()(u
                 unsigned char a = (unsigned char)(f >> 11);
                 unsigned char b = (unsigned char)(f >> 5);
                 if ((a & 1) == 0 && (b & 1) == 0 && p->IsPerch()) {
-                    if (!Functor(p)) { result = BSContainer::kForEachResult_Stop; break; }
+                    if (!Functor(p)) { result = BSContainer::kStop; break; }
                 }
             }
         }
@@ -639,10 +642,8 @@ uint32_t LinkedRefVisitor::FUN_14049b9d0(LinkedRef* a_ref)
 // @f4 0x14049ba20
 namespace f4m_14049ba20 {
 namespace BSContainer {
-    enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm {
@@ -711,7 +712,7 @@ BSContainer::ForEachResult AddSkyCellDataToArrayFunctor::operator()(TESForm* apF
         data.uiSkyCellID = pSkyCell->iFormID;
         rArray.Add(data);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14049ba20
 

@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ccf240
 namespace f4m_140ccf240 {
@@ -326,11 +327,7 @@ extern "C" int FUN_140ccfa10(Cls_140ccfa10* self, uint32_t* key)
 namespace f4m_140ccfa80 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 struct BSPointerHandle

@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f970b0
 namespace f4m_140f970b0 {
@@ -284,7 +285,8 @@ bool ConvertFromSubGraphHandleToID(const SubgraphHandle &,
 extern bool FUN_140f953e0(const SubGraphArray<BSFixedString> *,
                           FilenameArena &) throw();
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 namespace {
 template <class Arena> struct SubgraphDataLoadingFunctor {
@@ -323,7 +325,7 @@ BSContainer::ForEachResult SubgraphDataLoadingFunctor<Arena>::operator()(
     }
   }
   first = true;
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 template BSContainer::ForEachResult SubgraphDataLoadingFunctor<
     BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc,
@@ -588,7 +590,8 @@ int FUN_140f97c60(UnkOwner_140f97c60* owner, void** object)
 // @f4 0x140f97fb0
 namespace f4m_140f97fb0 {
 // `anonymous namespace'::SubBehaviorReleaseFunctor::operator() (src: PC_PDB_2019 0x140f97fb0), bound by address
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 struct SubgraphIdentifier
 {

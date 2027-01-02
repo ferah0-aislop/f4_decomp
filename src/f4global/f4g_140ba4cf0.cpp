@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include <string.h>
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // True when a form name has no characters.
 inline bool IsEmptyName(const char* apName) { return strlen(apName) == 0; }
@@ -13,11 +14,6 @@ class TESContainer;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
 }
 
 void FUN_141b10830(uint32_t& arHash, uint64_t auiKey, uint32_t auiSeed);
@@ -232,11 +228,11 @@ struct RecordIngredientFunctor_140ba4cf0
 BSContainer::ForEachResult RecordIngredientFunctor_140ba4cf0::operator()(TESForm* apForm, void*) const
 {
     if (!apForm->IsBoundObject() || IsEmptyName(FUN_1401599b0(apForm)))
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
 
     TESBoundObject* pingredient = reinterpret_cast<TESBoundObject*>(apForm);
     if (rpOwner->kCounts.Contains(pingredient))
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
 
     uint32_t totalAvailable = 0;
     CountIngredientFunctor kCount = { pingredient, totalAvailable };
@@ -276,5 +272,5 @@ BSContainer::ForEachResult RecordIngredientFunctor_140ba4cf0::operator()(TESForm
     }
 
     rpOwner->kCounts.Insert(pingredient, totalAvailable);
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }

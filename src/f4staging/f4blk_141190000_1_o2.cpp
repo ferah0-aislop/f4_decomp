@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "VisitAction.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141191160
 namespace f4m_141191160 {
@@ -1198,10 +1199,9 @@ int FUN_141191f60(LookupEntryArray* array, const uint16_t* value, uint32_t start
 namespace f4m_141191fb0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

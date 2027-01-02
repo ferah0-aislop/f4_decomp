@@ -19,6 +19,7 @@
 #include "NiRefObject.h"
 #include "BSGraphics_Format.h"
 #include "NiColorA.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d23130
 namespace f4m_141d23130 {
@@ -298,7 +299,9 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -327,9 +330,9 @@ struct FindCameraState {
     {
         if (data.pReferenceCamera == camera && data.UseJitter == addJitter) {
             found = &data;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -342,10 +345,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor)
     const auto first = range.begin();
     const auto last = range.end();
     for (auto item = first; item != last; ++item) {
-        if (functor(*item) == BSContainer::Stop)
-            return BSContainer::Stop;
+        if (functor(*item) == BSContainer::kStop)
+            return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 
@@ -360,7 +363,8 @@ namespace f4m_141d23530 {
 class NiCamera;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSGraphics {

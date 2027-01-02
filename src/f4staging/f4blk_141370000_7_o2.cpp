@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413773f0
 namespace f4m_1413773f0 {
@@ -243,11 +244,9 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -307,7 +306,7 @@ public:
         }
         for (const BSTFreeListElem<T>* pElem = pHead; pElem; pElem = pElem->pNext)
         {
-            if (arFunctor(pElem->RawElem) == BSContainer::kAbort)
+            if (arFunctor(pElem->RawElem) == BSContainer::kStop)
                 break;
         }
         this->UnlockQueue();
@@ -332,7 +331,7 @@ namespace
         BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::DelayFunctor>& arFunctor)
         {
             bSuccess = bSuccess && arFunctor->Save(rkStorage);
-            return bSuccess ? BSContainer::kContinue : BSContainer::kAbort;
+            return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
         }
 
         bool bSuccess;

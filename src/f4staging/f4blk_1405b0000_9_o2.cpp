@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405b9050
 namespace f4m_1405b9050 {
@@ -13,10 +14,8 @@ class BSScrapArray;
 
 // src: PC_PDB_2019 0x1405cd410
 namespace BSContainer {
-enum ForEachResult {
-    Stop,
-    Continue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x1405cd410
@@ -87,8 +86,8 @@ void TESNPC::GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& arScrapH
         numHeadParts = GetAlternateHeadPartListSize(this);
     }
 
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (unsigned int index = 0; index < numHeadParts && result == BSContainer::Continue; ++index) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (unsigned int index = 0; index < numHeadParts && result == BSContainer::kContinue; ++index) {
         result = doMergeHeadParts(*headParts);
         ++headParts;
     }
@@ -106,7 +105,7 @@ void TESNPC::GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& arScrapH
             if (count)
                 end = static_cast<BGSHeadPart**>(defaultHeadParts.allocator.data) + count;
             for (; part != end; ++part) {
-                if (doMergeHeadParts(*part) != BSContainer::Continue)
+                if (doMergeHeadParts(*part) != BSContainer::kContinue)
                     break;
             }
         }

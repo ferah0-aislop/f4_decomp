@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c915e0
 namespace f4m_140c915e0 {
@@ -16,11 +17,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 class BGSSoundCategory : public TESForm

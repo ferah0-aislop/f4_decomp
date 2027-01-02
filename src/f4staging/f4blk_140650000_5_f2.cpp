@@ -15,6 +15,7 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140655280
 namespace f4m_140655280 {
@@ -170,10 +171,9 @@ class TESObjectSTAT;
 class HandleManager;
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -392,11 +392,11 @@ public:
     BSContainer::ForEachResult ForEach(F& functor)
     {
         for (T& item : *this) {
-            if (functor(item) != BSContainer::FER_CONTINUE) {
-                return BSContainer::FER_STOP;
+            if (functor(item) != BSContainer::kContinue) {
+                return BSContainer::kStop;
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

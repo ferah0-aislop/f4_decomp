@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14131f2f0
 namespace f4m_14131f2f0 {
@@ -13,7 +14,8 @@ extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32

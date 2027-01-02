@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413b9130
 namespace f4m_1413b9130 {
@@ -198,11 +199,8 @@ int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript

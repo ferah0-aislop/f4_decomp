@@ -4,6 +4,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 extern bool DAT_143866608;
 
@@ -112,9 +113,6 @@ public:
 namespace AS3 {
 
 namespace Abc {
-enum NamespaceKind {
-    NS_Public = 0
-};
 enum MultinameKind {
     MN_QName = 0,
     MN_Attr = 8

@@ -9,6 +9,7 @@
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b13630
 namespace f4m_140b13630 {
@@ -254,10 +255,9 @@ static_assert(offsetof(WorkbenchMenuBase, ModChoiceArray) == 720, "ModChoiceArra
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The cooking menu's lambda: adds a mod choice for the recipe when the keyword is the one it looks for.

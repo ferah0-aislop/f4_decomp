@@ -4,6 +4,7 @@
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_Render_StateType.h"
+#include "Scaleform_GStatRenderer.h"
 
 extern unsigned int DAT_146591b80; // src: Render/Render_TreeCacheNode.cpp:29 (BuildPatternCount)
 
@@ -14,22 +15,6 @@ typedef unsigned char       UByte;
 typedef unsigned short      UInt16;
 typedef unsigned int        UInt32;
 typedef unsigned __int64    UPInt;
-
-enum GStatRenderer
-{
-    StatRender_Default = 1 << 6,
-    StatRender_Mem,
-    StatRender_MeshStaging_Mem,
-    StatRender_RenderPipeline_Mem,
-    StatRender_MeshCacheMgmt_Mem,
-    StatRender_Context_Mem,
-    StatRender_NodeData_Mem,
-    StatRender_TreeCache_Mem,
-    StatRender_TextureManager_Mem,
-    StatRender_MatrixPool_Mem,
-    StatRender_Text_Mem,
-    StatRender_Font_Mem
-};
 
 // src: Kernel/SF_List.h:35
 template<class T>

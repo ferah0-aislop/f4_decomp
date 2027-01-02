@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "BaseExtraList.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESObjectCELL;
 class HandleManager;
@@ -206,12 +207,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace SplineUtils
@@ -234,7 +229,7 @@ namespace SplineUtils
                 hOtherEnd = ahRefr;
                 uiLinkType = auiLinkType;
             }
-            return hOtherEnd.iBits == DAT_1438cce04.iBits ? BSContainer::Continue : BSContainer::Stop;
+            return hOtherEnd.iBits == DAT_1438cce04.iBits ? BSContainer::kContinue : BSContainer::kStop;
         }
 
         RefrHandle hConnector;
@@ -295,7 +290,7 @@ inline void ExtraDataList::ForEachPowerLink(SplineUtils::FindOtherEndpointFunc& 
             handle = ref->GetHandle();
         else
             handle.iBits = DAT_1438cce04.iBits;
-        if (arFunc(handle, it->linkType) == BSContainer::Stop)
+        if (arFunc(handle, it->linkType) == BSContainer::kStop)
             break;
     }
 }

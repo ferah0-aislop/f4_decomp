@@ -12,6 +12,7 @@
 #include "TBO_InstanceData.h"
 #include "BGSObjectInstance.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d1200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -106,10 +107,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct ArmorStackPair {
@@ -164,7 +163,7 @@ BSContainer::ForEachResult PowerArmorUnequipLambda::FUN_1409d1200(const ArmorSta
     data.pOtherContainer = *ppFurniture;
     pActor->RemoveItem(data);
 
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1409d1200
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

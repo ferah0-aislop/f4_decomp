@@ -214,12 +214,6 @@ struct PathFollowerStateUpdateData;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (the class template, from its instance, the getPtr accessor and the smart pointer member)

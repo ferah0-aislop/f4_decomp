@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405bda10
 namespace f4m_1405bda10 {
@@ -64,11 +65,9 @@ uint64_t FUN_1405bda90(uint64_t arg1)
 namespace f4m_1405bdac0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -96,11 +95,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -142,9 +141,9 @@ struct FindCurrentPackageFunctor
         if (pCurrent && pCurrent->QualifyAsCurrentPackage(pActor))
         {
             pPackage = pCurrent;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

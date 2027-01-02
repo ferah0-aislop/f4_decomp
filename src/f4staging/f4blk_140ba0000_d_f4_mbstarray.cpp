@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140badc10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -807,10 +808,8 @@ BSPointerHandle<TESObjectREFR> QBuildRobot();
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    ForEachResult_Stop = 0,
-    ForEachResult_Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
 }
 
 // Adds the robot's value of one resistance to the cached list.
@@ -838,7 +837,7 @@ void RobotModMenu::CacheResistInfo()
         for (; cur != end; ++cur) {
             ActorValueInfo* info = *cur;
             if (info && info->type == 4 && !info->unk16cBit1()) {
-                if (FUN_140bb0f40(&functor, info) == BSContainer::ForEachResult_Stop)
+                if (FUN_140bb0f40(&functor, info) == BSContainer::kStop)
                     break;
             }
         }

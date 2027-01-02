@@ -21,6 +21,7 @@
 #include "NiPointer.h"
 #include "TESBoundObject.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -91,7 +92,9 @@ namespace Scaleform
     }
 }
 
-namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1, SkipChildren = 2 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 namespace BSCRC32 { void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiInit); }
 
 // src: PDB 1.10.155 (struct template BSIntToType)
@@ -383,7 +386,7 @@ public:
              iter != iterEnd; ++iter)
         {
             if (bEntriesInvalid) break;
-            if (arForEachFunc(*iter) == BSContainer::Stop) break;
+            if (arForEachFunc(*iter) == BSContainer::kStop) break;
         }
     }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
@@ -731,7 +734,7 @@ struct TentativeCheckVisit
     BSContainer::ForEachResult operator()(const InventoryUserUIInterfaceEntry& arEntry) const
     {
         isTentative = (&arEntry == psourceEntry);
-        return isTentative ? BSContainer::Stop : BSContainer::Continue;
+        return isTentative ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -750,7 +753,7 @@ struct RealStackEntryVisit
         {
             arEntry.ForEachEntryStack(RealStackMatchVisit(psourceEntry, foundRealStack, arEntry));
         }
-        return foundRealStack ? BSContainer::Stop : BSContainer::Continue;
+        return foundRealStack ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 

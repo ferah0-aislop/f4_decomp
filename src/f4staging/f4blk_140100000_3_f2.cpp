@@ -10,11 +10,13 @@
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140103170
 namespace f4m_140103170 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;
@@ -242,7 +244,8 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103360
 namespace f4m_140103360 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;
@@ -470,7 +473,8 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103550
 namespace f4m_140103550 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;
@@ -698,7 +702,8 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103740
 namespace f4m_140103740 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;
@@ -926,7 +931,8 @@ template BSContainer::ForEachResult TES::ForEachLoadedCellOverlappingAABB(const 
 // @f4 0x140103930
 namespace f4m_140103930 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;

@@ -9,14 +9,14 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e6140
 namespace f4m_1412e6140 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class HandleManager;
@@ -277,11 +277,9 @@ void FUN_1412e6290(Holder* holder, void* value, bool skip) {
 namespace f4m_1412e6fb0 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 class NiRefObject

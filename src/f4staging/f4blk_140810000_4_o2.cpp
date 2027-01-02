@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408140c0
 namespace f4m_1408140c0 {
@@ -545,7 +546,8 @@ private:
 
 namespace BSContainer {
 // src: PC_PDB_2019 and the predicate's continuation test.
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140814750

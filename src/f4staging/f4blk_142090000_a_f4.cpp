@@ -4,6 +4,8 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x14209a550
@@ -395,16 +397,9 @@ namespace Scaleform
                 struct TraitInfo;
 
                 // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
 
                 // src: PDB 1.10.155 (enumeration, enumerators: the namespace bits of a multiname kind)
                 using ::Scaleform::GFx::AS3::Abc::MultinameKindBits;
@@ -630,10 +625,8 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration, enumerator AS3Builtin_empty_: the first built-in string)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_empty_;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

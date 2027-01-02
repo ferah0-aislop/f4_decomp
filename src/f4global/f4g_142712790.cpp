@@ -2,14 +2,10 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScript_TypeInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        BS_STOP = 0,
-        BS_CONTINUE = 1
-    };
 }
 
 namespace BSScript
@@ -87,7 +83,7 @@ struct lambda_7c11f344ebd99a45ac3aa48b25bd7c6b
         BSFixedString sType;
         BSScript::TypeAsString(arType, sType);
         pTable->AddToStringTable(sType);
-        return BSContainer::BS_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -97,7 +93,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
     lambda_7c11f344ebd99a45ac3aa48b25bd7c6b& arFunctor,
     ParentTraversalOrder aeTraverseParents) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::BS_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (eLinkedValid == 3)
     {
         if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
@@ -111,7 +107,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
         size_t uiFlagBitOffset = 0;
         const uint64_t* pFlagBits = reinterpret_cast<const uint64_t*>(pEnd);
 
-        for (const VariableInfo* pCur = pStart; pCur != pEnd && eResult == BSContainer::BS_CONTINUE; ++pCur)
+        for (const VariableInfo* pCur = pStart; pCur != pEnd && eResult == BSContainer::kContinue; ++pCur)
         {
             uint64_t uUserFlags = 0;
             if (uiVariableUserFlagCount > 0)
@@ -135,7 +131,7 @@ BSContainer::ForEachResult BSScript::ObjectTypeInfo::ForEachVariable<lambda_7c11
             eResult = arFunctor(pCur->sName, pCur->kType, uUserFlags);
         }
 
-        if (aeTraverseParents == kParentsLast && pParentTypeInfo && eResult == BSContainer::BS_CONTINUE)
+        if (aeTraverseParents == kParentsLast && pParentTypeInfo && eResult == BSContainer::kContinue)
         {
             eResult = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         }

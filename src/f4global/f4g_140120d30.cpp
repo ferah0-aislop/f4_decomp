@@ -3,12 +3,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 

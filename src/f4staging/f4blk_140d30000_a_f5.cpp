@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d3a9c0
 namespace f4m_140d3a9c0 {
@@ -211,10 +212,8 @@ struct FirstObjectSortingFunctor {};
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
@@ -301,7 +300,7 @@ public:
         ActorHandle* pEnd = GetEndA();
         for (; it != pEnd; ++it) {
             ActorHandle hActor = *it;
-            if (aFunctor(hActor) != BSContainer::Continue)
+            if (aFunctor(hActor) != BSContainer::kContinue)
                 break;
         }
     }
@@ -360,7 +359,7 @@ BSContainer::ForEachResult FUN_140d41ab0(const HighActorSortLambda* self, ActorH
         if (fClamped < *self->pfSqMaxDist)
             FUN_140d42f40(&self->pThis->sortedVisibleHighActorsA, fClamped, ahActor);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140d3a9c0

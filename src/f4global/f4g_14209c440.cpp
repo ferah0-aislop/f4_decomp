@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 namespace Scaleform
 {
@@ -42,10 +43,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                enum NamespaceKind
-                {
-                    NS_Public = 0
-                };
 
                 class NamespaceInfo
                 {

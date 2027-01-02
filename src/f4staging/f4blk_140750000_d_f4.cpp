@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14075de00
 namespace f4m_14075de00 {
@@ -160,10 +161,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <atomic>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad40f0
 namespace f4m_141ad40f0 {
@@ -562,12 +563,9 @@ namespace f4m_141ad4ec0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSGameSound;
@@ -822,9 +820,9 @@ BSContainer::ForEachResult lambda_f892e5bfafb70d9bfaa1786740dfff0c::operator()(u
     if (__this->SoundMap.GetAt(auiGSID, pSound) && pSound->QPositionSet())
     {
         fdist = pSound->GetLastDistanceToListener();
-        return BSContainer::Stop;
+        return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141ad4ec0
 

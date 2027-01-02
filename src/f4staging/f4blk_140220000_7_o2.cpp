@@ -273,11 +273,6 @@ void ArrayOwner_140227240::FUN_140227240(Visitor_140227240* a_visitor)
 namespace f4m_140227300 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 // src: modding community (BSTArray over the shared allocator and base)

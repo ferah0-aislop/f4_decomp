@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bf9460
 namespace f4m_140bf9460 {
@@ -11,11 +12,8 @@ class TESForm;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace nsInventory3DManager

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e9750
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,8 @@ namespace f4m_1405e9750 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
@@ -78,11 +75,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -106,8 +103,8 @@ public:
     template <class InfoFunctor>
     BSContainer::ForEachResult VisitTopicInfos(const InfoFunctor& arFunc) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; eResult == BSContainer::Continue && i < uiNumTopicInfos; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; eResult == BSContainer::kContinue && i < uiNumTopicInfos; ++i)
             eResult = arFunc(pTopicInfosA[i]);
         return eResult;
     }
@@ -139,7 +136,7 @@ public:
     {
         DAT_145a73360->LoadForm(apInfo);
         apInfo->iFormFlags &= ~0x200000u;  // a form flag the PDB does not name
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -298,10 +295,10 @@ void BSTScatterTableBase<TTraits>::FUN_1405e9750(const lambda_2506c8c69bbaf7a628
 {
     ConstIterator iter(pTable, this->uiSize);
     ConstIterator iterEnd(pTable ? pTable + this->uiSize : 0, pTable ? pTable + this->uiSize : 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     while (iter != iterEnd)
     {
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
         ++iter;
@@ -326,12 +323,8 @@ namespace f4m_1405e9ad0 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
@@ -385,11 +378,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -413,8 +406,8 @@ public:
     template <class InfoFunctor>
     BSContainer::ForEachResult VisitTopicInfos(const InfoFunctor& arFunc) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; eResult == BSContainer::Continue && i < uiNumTopicInfos; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; eResult == BSContainer::kContinue && i < uiNumTopicInfos; ++i)
             eResult = arFunc(pTopicInfosA[i]);
         return eResult;
     }
@@ -446,7 +439,7 @@ public:
     {
         DAT_145a73360->LoadForm(apInfo);
         apInfo->iFormFlags &= ~0x200000u;  // a form flag the PDB does not name
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -605,10 +598,10 @@ void BSTScatterTableBase<TTraits>::FUN_1405e9ad0(const lambda_bc51f26d83b2a5ee53
 {
     ConstIterator iter(pTable, this->uiSize);
     ConstIterator iterEnd(pTable ? pTable + this->uiSize : 0, pTable ? pTable + this->uiSize : 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     while (iter != iterEnd)
     {
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
         ++iter;

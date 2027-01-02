@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <utility>
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c99490
 namespace f4m_140c99490 {
@@ -119,10 +120,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: f4decomp_symbols.json (RefrAudioUtils::ControlParentedMarkers)
@@ -141,7 +140,7 @@ struct Unknown140c99490Lambda {
         if (spref.m_pObject) {
             RefrAudioUtils::ControlParentedMarkers(*spref.m_pObject, false, true);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

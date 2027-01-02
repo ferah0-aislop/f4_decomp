@@ -4,6 +4,8 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1421a08f0
 namespace f4m_1421a08f0 {
@@ -340,7 +342,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            enum BuiltinType {};
+            using ::Scaleform::GFx::AS3::BuiltinType;
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65> {};
 
             class VM;
@@ -352,11 +354,8 @@ namespace Scaleform
 
             namespace Abc
             {
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Public;
             }
 
             enum PickType { PickValue };

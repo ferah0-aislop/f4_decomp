@@ -10,6 +10,9 @@
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 
 // @f4 0x1422a2130
 namespace f4m_1422a2130 {
@@ -1000,51 +1003,14 @@ class Ptr
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_VM_Mem;
+using ::Scaleform::GFx::StatMV_VM_CallFrame_Mem;
+using ::Scaleform::GFx::StatMV_VM_VTable_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfo_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfoHash_Mem;
+using ::Scaleform::GFx::StatMV_VM_Instance_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
@@ -1085,75 +1051,8 @@ class ASStringBuiltinManagerT
 };
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinType
-{
-    AS3Builtin_empty_,
-    AS3Builtin_undefined,
-    AS3Builtin_null,
-    AS3Builtin_void,
-    AS3Builtin_true,
-    AS3Builtin_false,
-    AS3Builtin_boolean,
-    AS3Builtin_number,
-    AS3Builtin_string,
-    AS3Builtin_function,
-    AS3Builtin_object,
-    AS3Builtin_xml,
-    AS3Builtin_unknown,
-    AS3Builtin_hitArea,
-    AS3Builtin_comma,
-    AS3Builtin_zero,
-    AS3Builtin_NaN,
-    AS3Builtin_Infinity,
-    AS3Builtin_minusInfinity_,
-    AS3Builtin_objPrefix,
-    AS3Builtin_squareBracketClose,
-    AS3Builtin_namespace,
-    AS3Builtin_global,
-    AS3Builtin_length,
-    AS3Builtin_toString,
-    AS3Builtin_valueOf,
-    AS3Builtin_Class,
-    AS3Builtin_Date,
-    AS3Builtin_activate,
-    AS3Builtin_added,
-    AS3Builtin_addedToStage,
-    AS3Builtin_removed,
-    AS3Builtin_removedFromStage,
-    AS3Builtin_deactivate,
-    AS3Builtin_enterFrame,
-    AS3Builtin_frameConstructed,
-    AS3Builtin_exitFrame,
-    AS3Builtin_timer,
-    AS3Builtin_timerComplete,
-    AS3Builtin_complete,
-    AS3Builtin_progress,
-    AS3Builtin_socketData,
-    AS3Builtin_open,
-    AS3Builtin_init,
-    AS3Builtin_render,
-	AS3Builtin_resize,
-    AS3Builtin_mouseCursorChange,
-    AS3Builtin_click,
-    AS3Builtin_doubleClick,
-    AS3Builtin_mouseDown,
-    AS3Builtin_mouseMove,
-    AS3Builtin_mouseOut,
-    AS3Builtin_mouseOver,
-    AS3Builtin_mouseUp,
-    AS3Builtin_mouseWheel,
-    AS3Builtin_rollOut,
-    AS3Builtin_rollOver,
-    AS3Builtin_keyDown,
-    AS3Builtin_keyUp,
-    AS3Builtin_gamePadAnalogChange,
-    AS3Builtin_update,
-	AS3Builtin_status,
-    AS3Builtin_textInput,
-    AS3Builtin_change,
-    AS3Builtin_scroll,
-    AS3BuiltinConst_Count_
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3BuiltinConst_Count_;
 class StringManager
     : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
 {
@@ -2054,10 +1953,7 @@ namespace Scaleform
             class VMAbcFile;
 
             // src: PDB 1.10.155 (enumeration)
-            enum BuiltinType
-            {
-                BuiltinType_Unused
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
@@ -2077,16 +1973,9 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             // src: PDB 1.10.155 (class, base, member RefCount; the gap holds the state word)
@@ -2585,51 +2474,14 @@ class Ptr
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView
-{
-    StatMV_Default = StatGroup_GFxMovieView,
-    StatMV_Mem,
-      StatMV_MovieClip_Mem,
-      StatMV_ActionScript_Mem,
-          StatMV_ASString_Mem,
-      StatMV_Text_Mem,
-      StatMV_XML_Mem,
-      StatMV_Other_Mem,
-      StatMV_VM,
-        StatMV_VM_VM_Mem,
-        StatMV_VM_CallFrame_Mem,
-        StatMV_VM_VTable_Mem,
-        StatMV_VM_SlotInfo_Mem,
-            StatMV_VM_SlotInfoHash_Mem,
-        StatMV_VM_CTraits_Mem,
-        StatMV_VM_Class_Mem,
-        StatMV_VM_ITraits_Mem,
-        StatMV_VM_Instance_Mem,
-        StatMV_VM_AbcFile_Mem,
-        StatMV_VM_AbcConstPool_Mem,
-        StatMV_VM_VMAbcFile_Mem,
-        StatMV_VM_Tracer_Mem,
-    StatMV_Tks,
-      StatMV_Advance_Tks,
-        StatMV_Action_Tks,
-          StatMV_Seek_Tks,
-        StatMV_Timeline_Tks,
-        StatMV_Input_Tks,
-            StatMV_Mouse_Tks,
-      StatMV_ScriptCommunication_Tks,
-        StatMV_GetVariable_Tks,
-        StatMV_SetVariable_Tks,
-        StatMV_Invoke_Tks,
-          StatMV_InvokeAction_Tks,
-      StatMV_Display_Tks,
-        StatMV_FontThrash_Tks,
-        StatMV_GradientGen_Tks,
-        StatMV_FontMiss_Tks,
-    StatMV_Counters,
-      StatMV_Invoke_Cnt,
-      StatMV_MCAdvance_Cnt,
-      StatMV_Tessellate_Cnt
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_VM_Mem;
+using ::Scaleform::GFx::StatMV_VM_CallFrame_Mem;
+using ::Scaleform::GFx::StatMV_VM_VTable_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfo_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfoHash_Mem;
+using ::Scaleform::GFx::StatMV_VM_Instance_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class ASStringManager;
@@ -2714,75 +2566,8 @@ public:
 };
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinType
-{
-    AS3Builtin_empty_,
-    AS3Builtin_undefined,
-    AS3Builtin_null,
-    AS3Builtin_void,
-    AS3Builtin_true,
-    AS3Builtin_false,
-    AS3Builtin_boolean,
-    AS3Builtin_number,
-    AS3Builtin_string,
-    AS3Builtin_function,
-    AS3Builtin_object,
-    AS3Builtin_xml,
-    AS3Builtin_unknown,
-    AS3Builtin_hitArea,
-    AS3Builtin_comma,
-    AS3Builtin_zero,
-    AS3Builtin_NaN,
-    AS3Builtin_Infinity,
-    AS3Builtin_minusInfinity_,
-    AS3Builtin_objPrefix,
-    AS3Builtin_squareBracketClose,
-    AS3Builtin_namespace,
-    AS3Builtin_global,
-    AS3Builtin_length,
-    AS3Builtin_toString,
-    AS3Builtin_valueOf,
-    AS3Builtin_Class,
-    AS3Builtin_Date,
-    AS3Builtin_activate,
-    AS3Builtin_added,
-    AS3Builtin_addedToStage,
-    AS3Builtin_removed,
-    AS3Builtin_removedFromStage,
-    AS3Builtin_deactivate,
-    AS3Builtin_enterFrame,
-    AS3Builtin_frameConstructed,
-    AS3Builtin_exitFrame,
-    AS3Builtin_timer,
-    AS3Builtin_timerComplete,
-    AS3Builtin_complete,
-    AS3Builtin_progress,
-    AS3Builtin_socketData,
-    AS3Builtin_open,
-    AS3Builtin_init,
-    AS3Builtin_render,
-	AS3Builtin_resize,
-    AS3Builtin_mouseCursorChange,
-    AS3Builtin_click,
-    AS3Builtin_doubleClick,
-    AS3Builtin_mouseDown,
-    AS3Builtin_mouseMove,
-    AS3Builtin_mouseOut,
-    AS3Builtin_mouseOver,
-    AS3Builtin_mouseUp,
-    AS3Builtin_mouseWheel,
-    AS3Builtin_rollOut,
-    AS3Builtin_rollOver,
-    AS3Builtin_keyDown,
-    AS3Builtin_keyUp,
-    AS3Builtin_gamePadAnalogChange,
-    AS3Builtin_update,
-	AS3Builtin_status,
-    AS3Builtin_textInput,
-    AS3Builtin_change,
-    AS3Builtin_scroll,
-    AS3BuiltinConst_Count_
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3BuiltinConst_Count_;
 
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
 {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409db4a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,9 @@ namespace f4m_1409db4a0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class EnchantmentItem;
@@ -150,7 +148,7 @@ namespace
                 ftotalDamageResistance += static_cast<float>(auiArmorResistValue);
                 bfoundMatchingResistance = true;
             }
-            return bfoundMatchingResistance ? BSContainer::Stop : BSContainer::Continue;
+            return bfoundMatchingResistance ? BSContainer::kStop : BSContainer::kContinue;
         }
 
         TESForm*& apwResistedTypeForm;
@@ -188,7 +186,7 @@ inline void BGSTypedFormValuePair::ForEachPair<lambda_f1e13723063e08eff8ec9aa463
     {
         for (const BSTTuple<TESForm*, SharedVal>& pair : *apPairs)
         {
-            if (arFunc(pair.First, pair.Second.i) == BSContainer::Stop)
+            if (arFunc(pair.First, pair.Second.i) == BSContainer::kStop)
                 break;
         }
     }
@@ -210,7 +208,7 @@ inline BSContainer::ForEachResult lambda_df568f18541b45a21491b5a12813e931::opera
     bool bfoundMatchingResistance = false;
     arArmorInstance.ForEachDamageType(
         lambda_f1e13723063e08eff8ec9aa4633260da(apwResistedTypeForm, ftotalDamageResistance, bfoundMatchingResistance));
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // The instance of the namespace's free function template for GetArmorDamageResistance's lambda, written as its explicit
@@ -225,7 +223,7 @@ void BGSTypedFormValuePair::ForEachPairFloat<lambda_df568f18541b45a21491b5a12813
     {
         for (BSTTuple<TESForm*, SharedVal>& pair : *apPairs)
         {
-            if (arFunc(pair.First, pair.Second.f) == BSContainer::Stop)
+            if (arFunc(pair.First, pair.Second.f) == BSContainer::kStop)
                 break;
         }
     }

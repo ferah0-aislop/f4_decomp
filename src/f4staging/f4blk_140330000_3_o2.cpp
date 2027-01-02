@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140333020
 namespace f4m_140333020 {
@@ -1145,7 +1146,8 @@ uint32_t FUN_140333910(ConditionVisitor* visitor, ConditionEntry* entry) {
 
 // @f4 0x1403339e0
 namespace f4m_1403339e0 {
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace BGSMod { namespace Attachment {
     class Mod {
     public:
@@ -1186,7 +1188,7 @@ BSContainer::ForEachResult ArmorModPriorityCollector::operator()(const BGSMod::A
     }
     if (i != UINT32_MAX)
         priorities.Insert(i, priority);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1403339e0
 

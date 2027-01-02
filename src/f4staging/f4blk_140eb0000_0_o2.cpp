@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "NiAVObject.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140eb02c0
 namespace f4m_140eb02c0 {
@@ -234,11 +235,8 @@ extern TESDataHandler* DAT_1458cf080;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 BSContainer::ForEachResult FUN_140ec57e0(TESForm* apForm);
@@ -280,7 +278,7 @@ void PlayerCharacter::SetPlayerStartSpells()
 
         for (TESForm* pForm : DAT_1458cf080->spellArray)
         {
-            if (pForm && FUN_140ec57e0(pForm) == BSContainer::FER_STOP)
+            if (pForm && FUN_140ec57e0(pForm) == BSContainer::kStop)
                 break;
         }
     }

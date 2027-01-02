@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14004d020
 namespace f4m_14004d020 {
@@ -215,7 +216,8 @@ void FUN_14004d200(HandleList_14004d200* list, HandleHolder_14004d200* holder)
 namespace f4m_14004d310 {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSDataBufferHeapAllocator;
@@ -627,10 +629,8 @@ namespace f4m_14004d610 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSDataBufferHeapAllocator

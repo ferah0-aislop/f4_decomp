@@ -16,6 +16,7 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
@@ -42,12 +43,6 @@ struct TESObjectCELL;
 template <class TPairFirst, class TPairSecond> struct BSTTuple;
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 enum ENUM_FORM_ID
 {
@@ -182,11 +177,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = functor(*iter);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }
@@ -391,7 +386,7 @@ public:
         bool bCont = true;
         for (Stack* pStack = spStackData; bCont && pStack; pStack = pStack->spNextStack)
         {
-            bCont = (arFunctor(*pStack->spExtra) == BSContainer::Continue);
+            bCont = (arFunctor(*pStack->spExtra) == BSContainer::kContinue);
         }
     }
     TESBoundObject* pObject;
@@ -404,7 +399,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         if (!pTargetObj || pTargetObj == arItem.pObject) arItem.ForEachExtraList(*this);
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
     BSContainer::ForEachResult operator()(const ExtraDataList& arList)
     {
@@ -414,7 +409,7 @@ public:
             bHasOutfitItem = arList.ExtraData.HasExtra(EXTRA_OUTFIT_ITEM);
         }
         bFound = bHasOutfitItem && arList.IsOutfitItem(rOutfit.iFormID);
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
     bool QFound() const { return bFound; }
     const BGSOutfit& rOutfit;
@@ -526,5 +521,5 @@ BSContainer::ForEachResult TESObjectREFR::AddOutfitFunctor::operator()(TESForm* 
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c89010
 namespace f4m_140c89010 {
@@ -324,7 +325,8 @@ namespace f4m_140c897b0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class bhkWorld;

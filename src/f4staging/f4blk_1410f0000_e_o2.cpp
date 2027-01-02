@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410fe000
 namespace f4m_1410fe000 {
@@ -147,10 +148,9 @@ uint32_t FindWordKeyAt8Stride18FromIndex_1410fe120(const BSTArrayHeapAllocator* 
 namespace f4m_1410fe170 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -246,10 +246,9 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace f4m_1410fe240 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

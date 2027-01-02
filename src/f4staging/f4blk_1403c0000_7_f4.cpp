@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403c7be0
 namespace f4m_1403c7be0 {
@@ -138,7 +139,7 @@ public:
     void AttachObjectToMultibounds(TESObjectREFR* apRef, bool abA, bool abB);
 };
 
-namespace BSContainer { enum ForEachResult { FER_CONTINUE, FER_STOP }; }
+namespace BSContainer { using ::BSContainer::ForEachResult; }
 
 struct MemoryContextScope
 {

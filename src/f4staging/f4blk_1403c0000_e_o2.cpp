@@ -9,6 +9,7 @@
 #include "NiAVObject.h"
 #include "TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ce0d0
 namespace f4m_1403ce0d0 {
@@ -182,11 +183,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -540,11 +538,8 @@ TESObjectREFR* FUN_140408580(NiAVObject* apObject);                     // TESOb
 // BSContainer::ForEachResult (BSVisit::BSVisitControl)  // src: PDB 1.10.155
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::ForEach<cull lambda>  // src: PDB 1.10.155

@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14058d630
 namespace f4m_14058d630 {
@@ -75,11 +76,8 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)
@@ -126,13 +124,13 @@ public:
     {
         iterator it = begin();
         iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (; it != itEnd; ++it) {
             // Q14: the element is reached through a const reference to the iterator; dereferencing the iterator
             // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
             const iterator& itCurrent = it;
             eResult = arFunctor(*itCurrent);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -198,7 +196,7 @@ struct FaceTargetCheck
             if (spref == pRef)
                 bAllow = apAction->AllowFaceTarget(pScene);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSScene* pScene;           // 00

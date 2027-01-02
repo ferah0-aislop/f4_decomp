@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404aa020
 namespace f4m_1404aa020 {
@@ -728,10 +729,8 @@ class BGSFootstep : public TESForm {
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Unknown1404aaee0Array;

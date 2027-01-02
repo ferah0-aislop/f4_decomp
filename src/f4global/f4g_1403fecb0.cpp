@@ -12,6 +12,7 @@
 #include "BGSInventoryItem.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "BIPED_OBJECT.h"
+#include "BSContainer_ForEachResult.h"
 
 class AIProcess;
 class BGSBodyPart;
@@ -25,7 +26,6 @@ class TESContainer;
 class TESRace;
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
 }
 
 class NiAVObject : public NiRefObject {
@@ -127,10 +127,10 @@ static __forceinline BSContainer::ForEachResult ForEach(HeadPartArray &parts, Fu
   BGSHeadPart **first = parts.size == 0 ? 0 : static_cast<BGSHeadPart **>(parts.data);
   BGSHeadPart **last = parts.size == 0 ? 0 : static_cast<BGSHeadPart **>(parts.data) + parts.size;
   for (BSTArrayIterator<BGSHeadPart *> it = first, itEnd = last; it != itEnd; ++it) {
-    if (arFunctor(*it) != BSContainer::Continue)
-      return BSContainer::Stop;
+    if (arFunctor(*it) != BSContainer::kContinue)
+      return BSContainer::kStop;
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 
 template <class T> struct BSAutoLockReadLockPolicy {
@@ -281,7 +281,7 @@ struct FilledSlotsVisitor {
         break;
       }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   }
   unsigned int uiFilledSlots;
 };
@@ -304,7 +304,7 @@ template <class Functor> static __forceinline void ForEachInventoryItem(TESObjec
   if (pList) {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(pList->RWLock);
     for (BGSInventoryItemIterator it = pList->begin(), itEnd = pList->end(); it != itEnd; ++it) {
-      if (arFunctor(*it) != BSContainer::Continue)
+      if (arFunctor(*it) != BSContainer::kContinue)
         break;
     }
   } else {
@@ -325,7 +325,7 @@ static inline BSContainer::ForEachResult EnableSegments(NiAVObject *pChild) {
         pSegments->EnableAllSegments();
     }
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 // TESObjectREFR::FixDisplayedHeadParts uses the reference in the first argument register.
 // src: PC_PDB_2019 0x1403fecb0
@@ -385,8 +385,8 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   pFaceGeometry->SetAppCulled(false);
   if (abEnableAllSegments) {
     NiNode *pFaceNode = pFaceGeometry->IsNode();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (unsigned int i = 0; eResult == BSContainer::Continue && i < pFaceNode->GetArrayCount(); ++i) {
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < pFaceNode->GetArrayCount(); ++i) {
       NiAVObject *pChild = pFaceNode->GetAt(i);
       eResult = EnableSegments(pChild);
     }

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406e9810
 namespace f4m_1406e9810 {
@@ -110,7 +111,9 @@ static inline bool HasHighActorFlag(const Actor* actor) {
 static inline float Elapsed(AITimeStamp stamp) {
     return DAT_145ac7a08 - stamp.fTimeStamp;
 }
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 namespace LockUtils {
 class FindActorToWarn {
     Actor* pActor;
@@ -122,7 +125,7 @@ public:
 
 // src: PC_PDB_2019 0x1406e9810
 BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer<ActorKnowledge>& arspKnowledge) {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     const ActorHandle handle = arspKnowledge.m_pObject->hTarget;
     NiPointer<Actor> sptargActor;
     FUN_140023870(handle, sptargActor);
@@ -140,11 +143,11 @@ BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer
                      !(Elapsed(state->fLastDetectedTimeStamp) >= DAT_14371b480)) &&
                     FUN_140d906e0(pActor, target, 1)) {
                     pActorToWarn = target;
-                    result = BSContainer::Stop;
+                    result = BSContainer::kStop;
                 }
             } else {
                 bNeedToRepeat = true;
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
             }
         }
     }

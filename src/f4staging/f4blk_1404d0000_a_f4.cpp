@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404dae10
 #pragma push_macro("VSLOT")
@@ -11,11 +12,9 @@ namespace f4m_1404dae10 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
@@ -233,7 +232,7 @@ BSContainer::ForEachResult lambda_f95be250e8271d8ad375030edbfb2dd7::operator()(B
             bfound = FUN_1404da810(hobjHandle, pobjType, *pVarName, *pvm, afReturnValue);
         }
     }
-    return bfound ? BSContainer::Stop : BSContainer::Continue;
+    return bfound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1404dae10
 #pragma pop_macro("VSLOT")

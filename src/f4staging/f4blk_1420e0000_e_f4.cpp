@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1420ee200
 #pragma push_macro("SF_INLINE")
@@ -318,17 +319,15 @@ namespace Scaleform
                 BuiltinTraitsType TraitsType;
             };
 
-            enum BuiltinType
-            {
-                AS3Builtin_undefined = 1,
-                AS3Builtin_boolean = 6,
-                AS3Builtin_number = 7,
-                AS3Builtin_string = 8,
-                AS3Builtin_function = 9,
-                AS3Builtin_object = 10,
-                AS3Builtin_xml = 11,
-                AS3Builtin_unknown = 12
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_undefined;
+            using ::Scaleform::GFx::AS3::AS3Builtin_boolean;
+            using ::Scaleform::GFx::AS3::AS3Builtin_number;
+            using ::Scaleform::GFx::AS3::AS3Builtin_string;
+            using ::Scaleform::GFx::AS3::AS3Builtin_function;
+            using ::Scaleform::GFx::AS3::AS3Builtin_object;
+            using ::Scaleform::GFx::AS3::AS3Builtin_xml;
+            using ::Scaleform::GFx::AS3::AS3Builtin_unknown;
 
             // stand-in: the interpreter's operand stack keeps a pointer to its top value
             class ValueStack

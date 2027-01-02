@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14275f150
 namespace f4m_14275f150 {
@@ -73,11 +74,9 @@ int32_t FUN_14275f150(Visitor* pVisitor, void* pContext, SmallArray* pArray)
 namespace f4m_14275f220 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTSmallSharedArray<T>: the count, then one element in place or a pointer to the elements)
@@ -215,11 +214,9 @@ bool FUN_14275f310(uint64_t arg1, uint64_t arg2)
 namespace f4m_14275f7c0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSStorage;

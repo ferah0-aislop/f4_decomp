@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad8090
 namespace f4m_141ad8090 {
@@ -596,11 +597,8 @@ bool IsInArray(BSTEventSinkBSAudioUtil_MasterVolumeChangedEventPtrArray& array, 
 namespace f4m_141ad8920 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 class BSGameSound
@@ -628,7 +626,7 @@ public:
 		BSContainer::ForEachResult operator()(const Entry& arEntry) const
 		{
 			rFunctor(arEntry.Key);
-			return BSContainer::Continue;
+			return BSContainer::kContinue;
 		}
 	};
 };
@@ -662,18 +660,18 @@ public:
 				if (*ppChild)
 				{
 					const BSContainer::ForEachResult result = IterateNode(*ppChild, arFunctor);
-					if (result != BSContainer::Continue)
+					if (result != BSContainer::kContinue)
 						return result;
 				}
 				const BSContainer::ForEachResult result = arFunctor(*pKey);
-				if (result != BSContainer::Continue)
+				if (result != BSContainer::kContinue)
 					return result;
 				++ppChild;
 				++pKey;
 			} while (--i);
-			return *ppChild ? IterateNode(*ppChild, arFunctor) : BSContainer::Continue;
+			return *ppChild ? IterateNode(*ppChild, arFunctor) : BSContainer::kContinue;
 		}
-		return BSContainer::Continue;
+		return BSContainer::kContinue;
 	}
 };
 

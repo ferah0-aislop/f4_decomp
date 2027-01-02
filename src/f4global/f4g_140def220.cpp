@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #include <type_traits>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019, container traversal result
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 // src: PC_PDB_2019 0x141b107a0

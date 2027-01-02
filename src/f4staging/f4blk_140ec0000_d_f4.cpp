@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ecdaa0
 namespace f4m_140ecdaa0 {
@@ -89,11 +90,8 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (CheckGetMatchesPCLevelVisitor; 1 byte, no members)
@@ -373,11 +371,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct lambda_5f30213e88f720f5c33feba8a09438bf

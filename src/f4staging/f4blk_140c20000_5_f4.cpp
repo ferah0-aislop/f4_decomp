@@ -19,6 +19,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c254c0
 namespace f4m_140c254c0 {
@@ -27,7 +28,9 @@ namespace f4m_140c254c0 {
 extern "C" __declspec(thread) int DAT_146a8c9c0;  // the thread's memory context
 
 namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct MemoryContextScope {
@@ -64,11 +67,11 @@ public:
     BSContainer::ForEachResult ForEachTarget(const F& arFunctor) const
     {
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
-            if (arFunctor.FUN_140c287e0(*it) != BSContainer::Continue) {
-                return BSContainer::Stop;
+            if (arFunctor.FUN_140c287e0(*it) != BSContainer::kContinue) {
+                return BSContainer::kStop;
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -95,7 +98,7 @@ BSContainer::ForEachResult PipboyMapData::UpdateQuestTargetFunctor::operator()(T
     UpdateTargetRefFunctor Functor;
     Functor.pThis = this;
     apTarget->ForEachTarget(Functor);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c254c0
 
@@ -384,11 +387,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;

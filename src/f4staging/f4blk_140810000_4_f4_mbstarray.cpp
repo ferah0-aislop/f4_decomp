@@ -6,6 +6,7 @@
 #include "BSTEventSink.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140814920
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,11 +16,8 @@ namespace f4m_140814920 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

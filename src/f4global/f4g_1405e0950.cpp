@@ -27,6 +27,7 @@
 #include "BSAutoReadLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 class Actor;
 struct BSActiveGraphIfInactiveEvent;
@@ -57,11 +58,6 @@ extern __declspec(thread) unsigned int DAT_146a8c9c0;              // the curren
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
 }
 
 namespace BSRandom
@@ -792,9 +788,9 @@ public:
     void FUN_1405eaaa0(FindUnloadedSpecialRefsForRefTypeVisitor& arVisitor) const;   // ForEachSpecialRef<FindUnloadedSpecialRefsForRefTypeVisitor>
     template <class TFunctor> BSContainer::ForEachResult ForEachUniqueNPC(TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         const unsigned int uiCount = UniqueNPCsA.QSize();
-        for (unsigned int i = 0; i < uiCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i)
+        for (unsigned int i = 0; i < uiCount && eResult == BSContainer::kContinue; ++i)
             eResult = arFunctor(UniqueNPCsA[i]);
         return eResult;
     }
@@ -816,7 +812,7 @@ public:
     {
         for (TESForm* pForm : FormArraysA[aeType])
         {
-            if (pForm && arFunctor(pForm) == BSContainer::FOR_EACH_STOP)
+            if (pForm && arFunctor(pForm) == BSContainer::kStop)
                 break;
         }
     }
@@ -987,7 +983,7 @@ struct FindAliasedRef
     {
         if (apRef && apRef->iFormID == uiFormID)
             bFound = true;
-        return bFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& bFound;                       // 0x0
@@ -1182,7 +1178,7 @@ public:
             }
             bFound = true;
         }
-        return bFound ? BSContainer::FOR_EACH_STOP : BSContainer::FOR_EACH_CONTINUE;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     UNLOADED_NPC_DATA& Data;            // 0x0
@@ -1197,13 +1193,13 @@ struct LocationUnloadedUniqueActorFunctor
     // @f4-second-body 0x1405f0ac0
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BGSLocation* plocation = static_cast<BGSLocation*>(apForm);
         plocation->ForEachUniqueNPC(Visitor);
         if (Visitor.bFound)
         {
             pLocation = plocation;
-            eResult = BSContainer::FOR_EACH_STOP;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -1247,7 +1243,7 @@ struct CheckUnloadedRefsFunctor
     // @f4-second-body 0x1405f0450
     BSContainer::ForEachResult operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BGSLocation* plocation = static_cast<BGSLocation*>(apForm);
         if (State.pTimedOutLocation)
         {
@@ -1261,7 +1257,7 @@ struct CheckUnloadedRefsFunctor
             if (pTimer && pTimer->QTimedOut())
             {
                 State.pTimedOutLocation = plocation;
-                eResult = BSContainer::FOR_EACH_STOP;
+                eResult = BSContainer::kStop;
             }
         }
         return eResult;

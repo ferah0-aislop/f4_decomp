@@ -5,16 +5,15 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b80290
 namespace f4m_140b80290 {
 class TESForm;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 namespace nsPauseMenu {
@@ -84,7 +83,7 @@ void FUN_140b80290(PauseMenuObj* self, ArgObj* arg) {
         TESForm** it = list->forms.begin();
         TESForm** end = list->forms.end();
         for (; it != end; ++it) {
-            if (fn(*it) == BSContainer::kAbort) {
+            if (fn(*it) == BSContainer::kStop) {
                 break;
             }
         }

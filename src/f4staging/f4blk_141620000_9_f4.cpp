@@ -3,16 +3,14 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141629b40
 namespace f4m_141629b40 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -89,7 +87,7 @@ public:
     BSContainer::ForEachResult operator()(const PushedSpeedContourInfo& arInfo, bool& rbRemove) const
     {
         rbRemove = rKey.pOwner == arInfo.pOwner && rKey.uiContourID == arInfo.uiContourID;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const PushedSpeedContourInfo& rKey;
@@ -107,8 +105,8 @@ struct PushedSpeedContourArray : public BSTArray<PushedSpeedContourInfo, BSTSmal
 void PushedSpeedContourArray::FUN_141629b40(const PushedSpeedContourMatcher& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<PushedSpeedContourInfo> it = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (it != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

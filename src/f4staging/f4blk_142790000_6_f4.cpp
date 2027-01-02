@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1427962a0
 namespace f4m_1427962a0 {
@@ -256,11 +257,8 @@ namespace f4m_142796f30 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStringPool

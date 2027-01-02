@@ -12,6 +12,7 @@
 #include "TESFile.h"
 #include "TESTexture.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404980d0
 namespace f4m_1404980d0 {
@@ -797,7 +798,8 @@ struct TESFileContainer { class TESFileArray* pFiles; };
 
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESObjectCELL

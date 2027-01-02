@@ -3,6 +3,7 @@
 #include "Workshop_WorkshopMenuNode.h"
 #include "TESDescription.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESConditionItem;
 class ConstructibleItemArray;
@@ -52,7 +53,6 @@ namespace Workshop
 namespace BSContainer
 {
     // src: PC_PDB_2019 and the visitor's continue and stop results.
-    enum ForEachResult : int { Stop, Continue };
 }
 
 // src: PC_PDB_2019 0x140bf9460
@@ -103,7 +103,7 @@ struct lambda_6287f40486250958315c197f118f8b01
 // src: PC_PDB_2019 0x140bfa780
 BSContainer::ForEachResult lambda_6287f40486250958315c197f118f8b01::operator()(TESForm* apForm) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     // Q14: Narrow the shifted flags before testing the deletion bit.
     if (apForm && !(static_cast<unsigned char>(apForm->iFormFlags >> 5) & 1))
     {
@@ -147,7 +147,7 @@ BSContainer::ForEachResult lambda_6287f40486250958315c197f118f8b01::operator()(T
                 }
 
                 added = true;
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
             }
         }
     }

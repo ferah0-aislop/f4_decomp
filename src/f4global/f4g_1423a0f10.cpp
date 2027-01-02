@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GStatRenderer.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1423a0f10
@@ -254,21 +255,6 @@ class Matrix2x4 : public Matrix2x4Data<T>
 };
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
 }
 namespace Scaleform { namespace GFx {
 class ResourceId

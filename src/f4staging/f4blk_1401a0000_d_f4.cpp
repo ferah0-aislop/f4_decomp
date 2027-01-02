@@ -16,6 +16,7 @@
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ad330
 namespace f4m_1401ad330 {
@@ -28,10 +29,9 @@ namespace BGSInventoryListEvent {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 void FUN_141b10930(BSReadWriteLock* apLock); // BSReadWriteLock::LockForRead
@@ -121,7 +121,7 @@ public:
     void ForEach(const Functor& arFunctor) {
         BSAutoLock<BSReadWriteLock, InventoryReadLockPolicy> lock(RWLock);
         for (InventoryArrayIterator<BGSInventoryItem> it = BeginItems(), end = EndItems(); it != end; ++it) {
-            if (arFunctor(*it) == BSContainer::kAbort) {
+            if (arFunctor(*it) == BSContainer::kStop) {
                 break;
             }
         }
@@ -379,7 +379,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda's enclosing class (the function is in BGSInventoryList.cpp); only the owner handle at +0x74 is used.

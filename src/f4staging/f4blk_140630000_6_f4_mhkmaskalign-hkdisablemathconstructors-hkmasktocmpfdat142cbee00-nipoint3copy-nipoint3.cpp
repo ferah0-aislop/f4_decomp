@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406366a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -195,7 +196,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The set of body ids queued for warping. Layout of the game's scatter table; only what this function touches.
@@ -244,10 +246,10 @@ struct BodyIdSet {
     return iterator();
   }
   template <class F> __forceinline void ForEach(F &aFunctor) {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     iterator it = begin();
     iterator itEnd = end();
-    for (; it != itEnd && eResult == BSContainer::Continue; ++it)
+    for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
       eResult = aFunctor(*it);
   }
   template <class F> __forceinline void ClearWith(F aFunctor) {

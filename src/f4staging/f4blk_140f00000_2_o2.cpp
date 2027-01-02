@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f023a0
 namespace f4m_140f023a0 {
@@ -249,10 +250,9 @@ bool FUN_140f02640(const Unknown140f02640Array* source, Unknown140f02640Array* t
 namespace f4m_140f027d0 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TESRegionPointList;  // src: PDB 1.10.155

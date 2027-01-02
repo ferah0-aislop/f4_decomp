@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1421a47e0
 namespace f4m_1421a47e0 {
@@ -523,11 +524,9 @@ namespace Scaleform
         namespace AS3
         {
             // src: PDB 1.10.155 (enum values)
-            enum BuiltinType
-            {
-                AS3Builtin_undefined = 1,
-                AS3Builtin_null = 2
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_undefined;
+            using ::Scaleform::GFx::AS3::AS3Builtin_null;
 
             // src: PDB 1.10.155 (base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

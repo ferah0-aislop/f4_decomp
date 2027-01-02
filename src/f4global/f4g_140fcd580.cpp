@@ -29,6 +29,7 @@
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
 #include "COL_LAYER.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -264,12 +265,6 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
@@ -345,11 +340,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(const TFunctor& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }

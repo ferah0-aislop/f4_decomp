@@ -11,6 +11,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "ForEachResult_140b01300.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a98030
 namespace f4m_140a98030 {
@@ -206,11 +207,9 @@ void FUN_140a98200(LockedContainerOwner* owner, LockedVisitor& visitor)
 namespace f4m_140a98250 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -269,19 +268,19 @@ inline BSContainer::ForEachResult HealthiestBatteryCollector::operator()(const B
     uiStackID = 0;
     FUN_140a98c50(arItem, *this);
     if (fBestHealth < DAT_14372a848)
-        return BSContainer::Continue;
-    return BSContainer::Stop;
+        return BSContainer::kContinue;
+    return BSContainer::kStop;
 }
 
 // BSTArray<BGSInventoryItem>::ForEach<HealthiestBatteryCollector>: visits the items until the functor stops.
 // src: PC_PDB_2019 0x140a98250
 BSContainer::ForEachResult FUN_140a98250(const BSTArray<BGSInventoryItem>& arItems, HealthiestBatteryCollector& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArray<BGSInventoryItem>::const_iterator it = arItems.begin(), itEnd = arItems.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -376,7 +375,8 @@ uint32_t FUN_140a98320(RecordList* list, Holder* holder)
 
 // @f4 0x140a983b0
 namespace f4m_140a983b0 {
-namespace BSContainer {enum ForEachResult{kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
 class TESBoundObject;

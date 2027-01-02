@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f93170
 #pragma push_macro("g_vectorfConstants")
@@ -379,11 +380,8 @@ public:
 namespace BSContainer
 {
     // Whether a container walk goes on.  src: RTTI
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ObjectHandle

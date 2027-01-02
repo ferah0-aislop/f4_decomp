@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include <type_traits>
 #include <functional>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142733100
 namespace f4m_142733100 {
@@ -35,11 +36,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -1112,11 +1110,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTThreadScrapFunction: a std::function kept on the thread's scrap heap)
@@ -1308,8 +1303,8 @@ void BSScript::Internal::VirtualMachine::ForEachBoundObject(unsigned __int64 aCO
     if (kAttachedScripts.GetAt(aCObjHandle, attachedList))
     {
         const AttachedScript* pScripts = attachedList.data();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; i < attachedList.size() && eResult == BSContainer::Continue; ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; i < attachedList.size() && eResult == BSContainer::kContinue; ++i)
             eResult = aFunctor(pScripts[i].GetObject());
     }
 }

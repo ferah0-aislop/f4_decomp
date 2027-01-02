@@ -8,6 +8,7 @@
 #include <new>
 #include "NiObjectNET.h"
 #include "NiTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d69fc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -24,12 +25,8 @@ namespace f4m_141d69fc0 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (function and parameter names)
@@ -342,7 +339,7 @@ struct SurvivingChildMover
             pdestNode->AttachChild(apChild, true);
             physicsBoneA.Add(apChild);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSConnectPoint::SkinAttach* const& skinAttach;
@@ -355,8 +352,8 @@ struct SurvivingChildMover
 template <>
 BSContainer::ForEachResult NiNode::ForEachChild<SurvivingChildMover>(const SurvivingChildMover& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (unsigned int i = 0; result == BSContainer::kContinue && i < m_kChildren.GetSize(); ++i)
     {
         NiAVObject* child = m_kChildren.GetAt(i);
         if (child)

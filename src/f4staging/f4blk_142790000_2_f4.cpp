@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1427920b0
 namespace f4m_1427920b0 {
@@ -59,7 +60,8 @@ struct FunctionDebugInfo
 
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1, kStop = 0 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 
     template <class T>
     struct ArrayElementDeleter

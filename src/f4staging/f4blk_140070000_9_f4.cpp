@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140079080
 namespace f4m_140079080 {
@@ -10,11 +11,9 @@ namespace MagicSystem { enum Delivery { DELIVERY_SELF = 0 }; }
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -41,10 +40,10 @@ public:
     {
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::FER_CONTINUE)
-                return BSContainer::FER_STOP;
+            if (arFunctor(*it) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -102,11 +101,9 @@ class EffectItem;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -133,10 +130,10 @@ public:
     {
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::FER_CONTINUE)
-                return BSContainer::FER_STOP;
+            if (arFunctor(*it) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -187,11 +184,9 @@ class EffectItem;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -218,10 +213,10 @@ public:
     {
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::FER_CONTINUE)
-                return BSContainer::FER_STOP;
+            if (arFunctor(*it) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -272,11 +267,9 @@ class EffectItem;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -303,10 +296,10 @@ public:
     {
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
-            if (arFunctor(*it) != BSContainer::FER_CONTINUE)
-                return BSContainer::FER_STOP;
+            if (arFunctor(*it) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

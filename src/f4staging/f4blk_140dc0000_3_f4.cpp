@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dc3b10
 namespace f4m_140dc3b10 {
@@ -400,11 +401,8 @@ bool Actor::DoShouldDecelerateToStop(float afCurrentSpeedC, float& arfNonDeceler
 namespace f4m_140dc3f20 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSReadWriteLock
@@ -550,7 +548,7 @@ public:
             uiCount = 0;
         }
         fWeight += static_cast<float>(uiCount) * fItemWeight;
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     Actor* pActor;
@@ -652,7 +650,7 @@ public:
             BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->aData.end();
             for (; it != itEnd; ++it)
             {
-                if (FUN_1401a6c20(&*it, 0) && arFunctor(*it) != BSContainer::FER_CONTINUE)
+                if (FUN_1401a6c20(&*it, 0) && arFunctor(*it) != BSContainer::kContinue)
                     break;
             }
         }

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140691190
 namespace f4m_140691190 {
@@ -946,7 +947,9 @@ void FUN_140691b80(const EntryGroup& group, const RemovalContext& context)
 // @f4 0x140691c20
 namespace f4m_140691c20 {
 enum ENUM_FORM_ID {}; enum SEX {};
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
  class TESRace; class BGSTextureSet;
 class TESNPC {public:SEX GetSex();TESRace* Race()const{return *reinterpret_cast<TESRace*const*>(reinterpret_cast<const char*>(this)+440);}};
 class BGSHeadPart:public TESForm {
@@ -970,7 +973,7 @@ template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BS
 class HeadPartMatch {public:TESNPC* npc;BGSHeadPart*const& reference;BGSHeadPart*& found;
  BSContainer::ForEachResult operator()(TESForm* form)const{
   BGSHeadPart*part=static_cast<BGSHeadPart*>(form);
-  if(!part)return BSContainer::Continue;
+  if(!part)return BSContainer::kContinue;
   if(part->Type()==2&&part->GetIsValidForRace(npc->Race())&&part->AllowsSex(npc->GetSex())&&part->Texture()==reference->Texture())found=part;
   return static_cast<BSContainer::ForEachResult>(found==0);
  }
@@ -984,7 +987,7 @@ class TESDataHandler {public:
 template<>void TESDataHandler::ForEachFormOfType<HeadPartMatch>(ENUM_FORM_ID type,const HeadPartMatch&functor){
  auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
   BGSHeadPart*part=static_cast<BGSHeadPart*>(form);
-  BSContainer::ForEachResult result=BSContainer::Continue;
+  BSContainer::ForEachResult result=BSContainer::kContinue;
   if(part){
    if(part->Type()==2&&part->GetIsValidForRace(functor.npc->Race())&&part->AllowsSex(functor.npc->GetSex())&&part->Texture()==functor.reference->Texture())functor.found=part;
    result=static_cast<BSContainer::ForEachResult>(functor.found==0);
@@ -992,7 +995,7 @@ template<>void TESDataHandler::ForEachFormOfType<HeadPartMatch>(ENUM_FORM_ID typ
   return result;
  };
  const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
- for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
+ for(;current!=finish;++current){if(callback(*current)==BSContainer::kStop)break;}
 }
 }   // namespace f4m_140691c20
 

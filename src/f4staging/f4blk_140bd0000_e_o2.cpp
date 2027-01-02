@@ -14,6 +14,7 @@
 #include "NiAVObject.h"
 #include "ActorValueInfo.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bde3c0
 namespace f4m_140bde3c0 {
@@ -300,11 +301,8 @@ namespace f4m_140bdeb90 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3

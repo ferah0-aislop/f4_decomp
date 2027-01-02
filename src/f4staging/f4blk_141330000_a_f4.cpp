@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14133a210
 namespace f4m_14133a210 {
@@ -722,11 +723,8 @@ namespace f4m_14133a700 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStringPool

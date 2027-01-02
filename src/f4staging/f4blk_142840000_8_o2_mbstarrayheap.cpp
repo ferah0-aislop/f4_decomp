@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142848280
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,12 +21,9 @@ namespace f4m_142848280 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSGraphics
@@ -139,7 +137,7 @@ public:
         bsuccess = __this->AddShape(apShape, arData.uiVerts, aTotalPrims * 3,
                                      aExtra.pGeomDataIDA[offsetIndex]);
         ++offsetIndex;
-        return bsuccess ? BSContainer::Continue : BSContainer::Stop;
+        return bsuccess ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     BSPackedSharedGeometryBuilder* __this;                            // 00
@@ -286,10 +284,10 @@ void BSTScatterTableBase<TTraits>::FUN_142848280(const lambda_992ea5f00aaa6c4eeb
 {
     ConstIterator iter(pTable, this->uiSize);
     ConstIterator iterEnd(pTable ? pTable + this->uiSize : 0, pTable ? pTable + this->uiSize : 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     while (iter != iterEnd)
     {
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
         ++iter;

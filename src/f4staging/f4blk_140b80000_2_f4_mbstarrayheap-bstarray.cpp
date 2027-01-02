@@ -22,6 +22,7 @@
 #include "UI_MESSAGE_RESULTS.h"
 #include "BSISoundDescriptor.h"
 #include "BGSSoundDescriptorForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -158,12 +159,7 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace BSStringPool

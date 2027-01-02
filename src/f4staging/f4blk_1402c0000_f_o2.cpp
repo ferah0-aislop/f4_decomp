@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "BGSSoundDescriptorForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402cf000
 namespace f4m_1402cf000 {
@@ -193,10 +194,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -428,11 +428,9 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -725,10 +723,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -856,10 +853,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1299,11 +1295,9 @@ uint32_t FUN_1402cfe00(uint64_t arg1, uint64_t arg2)
 namespace f4m_1402cfe40 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BGSSoundDescriptorForm;
@@ -1359,10 +1353,9 @@ BSContainer::ForEachResult FUN_1402cfe40(SetForEachShim* self,
 // @f4 0x1402cfe90
 namespace f4m_1402cfe90 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSSoundDescriptor;
@@ -1398,7 +1391,7 @@ namespace {
             if (!found && akKey && maxDepth) {
                 found = FUN_1404bf0b0(akKey, target, maxDepth - 1);
             }
-            return found ? BSContainer::kAbort : BSContainer::kContinue;
+            return found ? BSContainer::kStop : BSContainer::kContinue;
         }
     };
 }

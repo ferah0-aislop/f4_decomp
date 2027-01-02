@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ed03f0
 namespace f4m_140ed03f0 {
@@ -90,7 +91,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Name is a guess: the inner lambda's closure type; FUN_140ec7850 is its operator().
@@ -197,11 +200,8 @@ class HandleManager;
 // src: reasoned name (the enumerators: 1 lets the walk go on)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -307,7 +307,7 @@ struct lambda_e15454ee7c98f4f52d50859e6b3f00c4
                 pSearch->rFoundRefs.PushBack(spref.m_pObject);
             }
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -783,11 +783,9 @@ public:
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (CombatMember, the element of CombatGroup::MemberArray)

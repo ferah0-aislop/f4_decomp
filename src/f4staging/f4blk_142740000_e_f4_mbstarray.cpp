@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14274ead0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -134,7 +135,8 @@ namespace BSScript
     }
 }
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template<class T> class BSTArrayConstIterator {
 public:
@@ -218,7 +220,7 @@ namespace BSScript
                     kDeadlockedStacks.Add(arStack);
                     abRemove = true;
                 }
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             const StackIDSet* pPotentiallyDeadlockedStacks;                     // +0x00
@@ -233,8 +235,8 @@ typedef BSTArray<BSScript::Internal::SuspendedStack, BSTArrayHeapAllocator> Susp
 template<> template<>
 void SuspendedStackArray::ConditionalRemove(BSScript::Internal::DeadlockedStacksCollectionFunctor& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {

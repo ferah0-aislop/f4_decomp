@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "TBO_InstanceData.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd2c20
 namespace f4m_140dd2c20 {
@@ -67,10 +68,8 @@ bool HasIndexedStackActivity(const void* apItem, uint32_t auiIndex);
 
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // What the visit captures: the array collecting the instances.
@@ -129,6 +128,6 @@ BSContainer::ForEachResult Unknown140dd2c20Array::FUN_140dd2c20(const Unknown140
             instances->Add(BGSObjectInstance(object, item.GetInstanceData(item.GetEquippedStackID())));
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140dd2c20

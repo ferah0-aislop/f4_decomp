@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403d6950
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -17,11 +18,9 @@ template <class T0, class T1> class BSTArray;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T> class NiPointer
@@ -118,7 +117,7 @@ namespace
     // src: PC_PDB_2019 0x1403d6950
     BSContainer::ForEachResult BuildTeleportDoorsA::operator()(NiPointer<TESObjectREFR>& aspRef) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         TESObjectREFR* pRef = aspRef.m_pObject;
         if (pRef)
         {
@@ -144,7 +143,7 @@ namespace
             {
                 if (pFilter(pRef, pFilterData))
                 {
-                    eResult = BSContainer::Stop;
+                    eResult = BSContainer::kStop;
                     const_cast<BuildTeleportDoorsA*>(this)->bFound = true;
                 }
                 else

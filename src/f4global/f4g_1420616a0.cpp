@@ -2,6 +2,8 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_PickType.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1420616a0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -419,17 +421,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                // src: PDB 1.10.155 (enumerations and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0,
-                    NS_Protected = 1,
-                    NS_StaticProtected = 2,
-                    NS_Private = 3,
-                    NS_Explicit = 4,
-                    NS_PackageInternal = 5
-                };
 
                 enum MultinameKind
                 {
@@ -488,11 +479,6 @@ namespace Scaleform
                     };
                 }
             }
-
-            // src: PDB 1.10.155 (enumeration)
-            enum BuiltinType
-            {
-            };
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

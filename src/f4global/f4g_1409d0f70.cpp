@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
+#include "BSContainer_ForEachResult.h"
 
 void FUN_141b10d00(BSTArrayBase* apArray);
 void FUN_141b10fc0(BSTArrayBase* apArray);
@@ -15,11 +16,6 @@ class TESBoundObject;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
 }
 
 
@@ -132,7 +128,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
             BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryItem& rItem : pList->DataA)
             {
-                if (HasIndexedStackActivity(&rItem, 0) && FUN_1409d1130(&kCollect, &rItem) != BSContainer::FER_CONTINUE)
+                if (HasIndexedStackActivity(&rItem, 0) && FUN_1409d1130(&kCollect, &rItem) != BSContainer::kContinue)
                     break;
             }
         }
@@ -141,7 +137,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
         MoveArmorToFurnitureFunctor kMove = { arWearer, apArmorFurniture };
         for (BGSInventoryItem& rItem : kWornItems)
         {
-            if (FUN_1409d1200(&kMove, &rItem) != BSContainer::FER_CONTINUE)
+            if (FUN_1409d1200(&kMove, &rItem) != BSContainer::kContinue)
                 break;
         }
     }

@@ -18,6 +18,7 @@
 #include "NiUpdateData.h"
 #include "IKeywordFormBase.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -72,7 +73,8 @@ class BGSLightingTemplate;
 int BSsprintf(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 namespace BSContainer {
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSVisit {
@@ -577,7 +579,7 @@ struct AttachReferenceFunctor {
                 rpWorld->AddObjects(spclone, true, true, 0, true, nullptr);
             }
         }
-        return BSContainer::CONTINUE;
+        return BSContainer::kContinue;
     }
 
     NiTransform& rDeltaTransform;

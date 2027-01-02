@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140bc44b0
@@ -224,10 +225,8 @@ public:
 
 // What a visitor returns.  src: PC_PDB_2019 (enum name BSContainer::ForEachResult); values src: reasoned
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Audio conversions.  src: PC_PDB_2019 (namespace name)

@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402001f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,12 +24,9 @@ namespace f4m_1402001f0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -189,7 +187,7 @@ public:
 // src: PDB 1.10.155 0x1402001f0 (the lambda's call operator)
 BSContainer::ForEachResult lambda_711f7a2c204187dfe096886a41265be1::operator()(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>& snapPoint) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     unsigned int uiWantedType = aLinkType; // Q14: wanted link type, kept for the bytes (the PDB lists no such local; without it 485 vs 484 bytes, 460 differing bytes)
     unsigned int uiLinkType = (snapPoint->Name.pData == DAT_1458d5478.pData) ? 1 : (snapPoint->Name.pData == DAT_1458d5480.pData) ? 2 : 0;
     if ((uiLinkType != 0 || snapPoint->Name.pData == DAT_1458d5470.pData) && uiLinkType == uiWantedType)
@@ -204,7 +202,7 @@ BSContainer::ForEachResult lambda_711f7a2c204187dfe096886a41265be1::operator()(c
         }
         else
             arSnapLocationWS = transf * snapPoint->Pos;
-        eResult = BSContainer::Stop;
+        eResult = BSContainer::kStop;
     }
     return eResult;
 }

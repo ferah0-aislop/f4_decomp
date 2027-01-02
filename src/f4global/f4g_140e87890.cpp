@@ -4,15 +4,10 @@
 #include "BSFixedString.h"
 #include "Actor.h"
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 class TESObjectWEAP;

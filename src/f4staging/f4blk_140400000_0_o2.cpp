@@ -7,6 +7,7 @@
 #include "ActorValueInfo.h"
 #include "BSReadWriteLock.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140400050
 namespace f4m_140400050 {
@@ -341,11 +342,9 @@ void TESObjectREFR::RestoreActorValue(const ActorValueInfo& arInfo, float afAmou
 namespace f4m_140400b30 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 0,
-    kAbort = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TESObjectREFR;
@@ -397,10 +396,10 @@ BSContainer::ForEachResult TESObjectREFR::FindRefFunctor::operator()(const Extra
     if (handle->bits == bits)
     {
         this->found = 1;
-        return BSContainer::kContinue;
+        return BSContainer::kStop;
     }
     ++this->stackId;
-    return BSContainer::kAbort;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140400b30
 
@@ -472,7 +471,9 @@ class TESBoundObject;
 class BGSInventoryItem;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct OutfitArray140400fe0 : BSTArrayHeapAllocator, BSTArrayBase {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140317050
 namespace f4m_140317050 {
@@ -645,11 +646,8 @@ bool ScatterTable64_Remove_1403178f0(ScatterTable64* table, ScatterTableEntry64*
 namespace f4m_140317a20 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kAbort = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 class TESFile;

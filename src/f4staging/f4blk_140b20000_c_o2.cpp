@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b2c350
 namespace f4m_140b2c350 {
@@ -988,10 +989,9 @@ found:
 // @f4 0x140b2cfd0
 namespace f4m_140b2cfd0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSMod {
@@ -1070,15 +1070,15 @@ struct ExamineMenuModMatchLambda {
         ExamineMenuModMatchOuter* o = outer;
         if (data.optional == 0) {
             if (*o->skipLoosePtr && ((uint8_t)(mod->flags >> 7) & 1)) {
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
             ExamineMenuModMatchInner* inner = o->inner;
             if (mod == inner->mod && *inner->rankPtr == data.rank) {
                 *inner->foundPtr = true;
             }
-            return (*inner->foundPtr == 0) ? BSContainer::Continue : BSContainer::Stop;
+            return (*inner->foundPtr == 0) ? BSContainer::kContinue : BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -1104,7 +1104,7 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const ExamineMenuModMatchLambda
     for (uint32_t i = 0; i < count; ++i) {
         BGSMod::Attachment::Mod* mod = GetModFromID(entries[i].modID);
         if (mod) {
-            if (arFunctor(mod, entries[i]) == BSContainer::Stop) {
+            if (arFunctor(mod, entries[i]) == BSContainer::kStop) {
                 break;
             }
         }

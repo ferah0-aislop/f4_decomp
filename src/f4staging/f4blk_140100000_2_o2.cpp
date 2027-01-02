@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140102000
 namespace f4m_140102000 {
@@ -314,10 +315,9 @@ namespace BSDeferredDecal {
 
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Updates the multibound visibility of every decal.
@@ -426,11 +426,9 @@ struct QueueCellReferencesFunctor
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct CellPointerArray
@@ -922,7 +920,9 @@ class TESWorldSpace {
 public:
     class TESObjectCELL* GetSkyCell();
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -998,11 +998,9 @@ template<> ForEachResult TES::ForEachLoadedCell(const ForEachReferenceFunc<Loade
 namespace f4m_140102f00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        ForEachResult_Continue = 0,
-        ForEachResult_Stop = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct GridCellArray;
@@ -1048,7 +1046,7 @@ BSContainer::ForEachResult FUN_140102ce0(
 inline BSContainer::ForEachResult TESFinishLoadGameLambda::operator()(TESObjectCELL* apCell) const
 {
     FUN_1403c20f0(apCell);
-    return BSContainer::ForEachResult_Stop;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140102f00
@@ -1057,7 +1055,7 @@ BSContainer::ForEachResult FUN_140102f00(
     const TESFinishLoadGameLambda& arFunc,
     TESObjectCELL* apStartCell)
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::kStop;
     if (DAT_145aa4288->currentCell)
     {
         result = arFunc(DAT_145aa4288->currentCell);
@@ -1065,7 +1063,7 @@ BSContainer::ForEachResult FUN_140102f00(
     else
     {
         result = FUN_140102ce0(apThis->gridCellArray, arFunc, apStartCell);
-        if (result == BSContainer::ForEachResult_Stop)
+        if (result == BSContainer::kContinue)
         {
             TESWorldSpace* worldSpace = apThis->worldSpace;
             TESObjectCELL* skyCell = worldSpace ? worldSpace->GetSkyCell() : 0;

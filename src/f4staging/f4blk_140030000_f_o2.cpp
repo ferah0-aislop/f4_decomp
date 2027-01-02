@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14003f040
 namespace f4m_14003f040 {
@@ -411,11 +412,9 @@ namespace f4m_14003f770 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct ObjectInstanceSearch
@@ -433,13 +432,13 @@ struct lambda_5b40e9bd10bb74aa54bc2cb1dfd234a1
 
 BSContainer::ForEachResult lambda_5b40e9bd10bb74aa54bc2cb1dfd234a1::operator()(unsigned int* apID) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     TESForm* pForm = TESForm::GetFormByNumericID(*apID);
     if (pForm && pForm->cFormType == 0x90)
     {
         ObjectInstanceSearch* s = &rCapture;
         *s->pbFound = pForm->iFormID == s->pTarget->iFormID;
-        eResult = *s->pbFound ? BSContainer::STOP : BSContainer::CONTINUE;
+        eResult = *s->pbFound ? BSContainer::kStop : BSContainer::kContinue;
     }
     return eResult;
 }
@@ -485,11 +484,7 @@ int FUN_14003f7e0(FormVisitor* visitor, const uint32_t& formID)
 namespace f4m_14003f8c0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
 }
 
 class BGSMod
@@ -633,11 +628,8 @@ namespace BGSMod
 // One attached mod of an object instance: the mod's form ID, its attach index and rank, and whether it is off.
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ModEntry
@@ -662,7 +654,7 @@ struct ModVisitorCaptures
 
     BSContainer::ForEachResult operator()(TESForm* apForm, const ModEntry& arData) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (!arData.bDisabled && (!rbSkipFlagged || !apForm->GetFlag(7)))
             eResult = rApplyMod.FUN_14003e7f0(reinterpret_cast<BGSMod::Attachment::Mod*>(apForm), arData.ucAttachIndex, arData.ucRank);
         return eResult;
@@ -680,7 +672,7 @@ struct ModEntryVisitor
 
 BSContainer::ForEachResult ModEntryVisitor::operator()(const ModEntry& arData) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     TESForm* pForm = TESForm::GetFormByNumericID(arData.uiModID);
     if (pForm && pForm->cFormType == 0x90)
         eResult = rCaptures(pForm, arData);

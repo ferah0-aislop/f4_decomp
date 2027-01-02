@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402230e0
 #pragma push_macro("NIOBJ_VSLOT")
@@ -73,11 +74,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 
     template <class Container, class Functor>
     ForEachResult ForEach(Container& arContainer, Functor& arFunctor)

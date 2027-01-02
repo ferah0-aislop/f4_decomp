@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14023d050
 namespace f4m_14023d050 {
@@ -1122,11 +1123,7 @@ inline void GameHeapFree(void* memory)
 namespace BSContainer
 {
     // Whether a container walk goes on.  src: RTTI
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace PowerUtils

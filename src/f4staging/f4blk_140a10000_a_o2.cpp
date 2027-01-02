@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a1a0e0
 namespace f4m_140a1a0e0 {
@@ -230,10 +231,8 @@ int FUN_140a1a3c0(__int64 a0, __int64 a1)
 // @f4 0x140a1a440
 namespace f4m_140a1a440 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -462,10 +461,9 @@ bool FUN_140a1a610(void* first, void* second, uint32_t mode)
 // @f4 0x140a1a630
 namespace f4m_140a1a630 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;

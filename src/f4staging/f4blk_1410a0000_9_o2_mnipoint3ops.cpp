@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410a9df0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -16,11 +17,8 @@ namespace f4m_1410a9df0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities
@@ -152,7 +150,7 @@ BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(u
             pRequest->FUN_1411edb70(kNode);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1410a9df0
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140762710
 namespace f4m_140762710 {
@@ -97,7 +98,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { STOP = 0, CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class DebugTextPrinterFunctor {
@@ -116,6 +118,6 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::FUN_140762db0(unsigned int a
         for (uint32_t j = 0; j < arspArray->ObstacleArray[i]->NavMeshArray.GetSize(); ++j)
             pPrinter->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[i]->NavMeshArray[j]->uiNavMeshID);
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140762db0

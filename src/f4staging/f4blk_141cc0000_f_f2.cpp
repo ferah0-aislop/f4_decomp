@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x141ccf370
@@ -21,11 +22,8 @@ struct SubGroup;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (NiBound: center, radius)

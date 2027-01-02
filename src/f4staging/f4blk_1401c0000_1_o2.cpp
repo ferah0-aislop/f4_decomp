@@ -16,6 +16,7 @@
 #include "NiNode.h"
 #include "NiRTTI.h"
 #include "TESModel.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401c15b0
 namespace f4m_1401c15b0 {
@@ -632,10 +633,8 @@ void BipedAnim::AttachToSkeleton(NiNode *apSkeleton, NiAVObject *apSkin,
 // @f4 0x1401c1d50
 namespace f4m_1401c1d50 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class NiNode;

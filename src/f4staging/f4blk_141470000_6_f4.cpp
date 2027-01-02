@@ -4,16 +4,14 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141476880
 namespace f4m_141476880 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -127,7 +125,7 @@ public:
         rbRemove = iStatValue >= arTarget.second;
         if (rbRemove)
             FUN_141475080(arTarget, pStatData, iStatValue, pDispatchData);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     void* pStatData;
@@ -141,9 +139,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

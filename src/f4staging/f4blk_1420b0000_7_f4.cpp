@@ -6,6 +6,8 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_AbsoluteIndex.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1420b7460
 namespace f4m_1420b7460 {
@@ -100,9 +102,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            enum BuiltinType
-            {
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
@@ -112,10 +112,7 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum value)
-                enum NamespaceKind
-                {
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 
                 // src: PDB 1.10.155 (members, GetKind, GetNameURI)
                 class NamespaceInfo
@@ -343,7 +340,7 @@ struct StringManagerHolder_1420b7590
 namespace AS3 {
 
 namespace Abc {
-enum NamespaceKind { NS_Undefined = -1 };
+using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 class NamespaceInfo
 {
 public:

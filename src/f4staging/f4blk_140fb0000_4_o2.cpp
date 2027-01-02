@@ -12,6 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fb4060
 namespace f4m_140fb4060 {
@@ -86,7 +87,8 @@ unsigned int FindFirstGreaterEqualSorted<Explosion::ExplodedLimb, CompareExplode
 namespace f4m_140fb4100 {
 // BSTArray<BSSoundHandle,BSTSmallArrayHeapAllocator<32> >::ForEach<<lambda_6b8bcab96e4a6fe27364a0b74a53b3f9> >
 // src: PC_PDB_2019 0x140fb4100
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class BSSoundHandle
 {

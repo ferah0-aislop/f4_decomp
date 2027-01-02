@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140baafc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -21,7 +22,8 @@ namespace f4m_140baafc0 {
 class BGSKeyword;
 
 namespace BSContainer {
-enum ForEachResult { STOP, CONTINUE };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -113,7 +115,7 @@ public:
                 T* position = begin();
         T*& it = position;   // Q14: the walk goes through a reference
         for (T* last = end(); it != last; ++it) {
-            if (function(*it) != BSContainer::CONTINUE)
+            if (function(*it) != BSContainer::kContinue)
                 break;
         }
     }

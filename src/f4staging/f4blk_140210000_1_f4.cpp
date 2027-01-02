@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402118e0
 namespace f4m_1402118e0 {
@@ -18,7 +19,9 @@ enum WorkshopFormType {
 
 namespace BSContainer {
 // src: PC_PDB_2019, container callback result
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSListForm : public TESForm {
@@ -68,10 +71,10 @@ struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     BSContainer::ForEachResult ForEach(const Visitor& visitor) const
     {
         for (auto current = begin(), last = end(); current != last; ++current) {
-            if (visitor(*current) == BSContainer::Stop)
-                return BSContainer::Stop;
+            if (visitor(*current) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     // src: reasoned name, append an element to the heap array
@@ -155,7 +158,7 @@ struct RecipeVisitor {
 
     BSContainer::ForEachResult operator()(TESForm* recipe) const
     {
-        return recipe ? FUN_140211bf0(recipe) : BSContainer::Continue;
+        return recipe ? FUN_140211bf0(recipe) : BSContainer::kContinue;
     }
 
     TESForm*& keyword;
@@ -235,6 +238,6 @@ BSContainer::ForEachResult lambda_73129c84541bfde391f8dbef643cbd40::operator()(T
 
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1402118e0

@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "VisitAction.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410971b0
 namespace f4m_1410971b0 {
@@ -754,10 +755,9 @@ template unsigned int FindFirstGreaterEqualSorted<FloatTuple, TupleUtils::FirstO
 namespace f4m_141097e20 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -853,10 +853,9 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace f4m_141097ef0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

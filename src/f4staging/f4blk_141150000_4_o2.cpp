@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141154380
 namespace f4m_141154380 {
@@ -194,7 +195,9 @@ private:
 
 // src: reasoned names for the perch search result and its captured inputs.
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct CombatActorContext {

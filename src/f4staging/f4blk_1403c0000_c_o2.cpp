@@ -9,16 +9,14 @@
 #include "NiPoint3.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403cc0d0
 namespace f4m_1403cc0d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct CollectedObjectData;

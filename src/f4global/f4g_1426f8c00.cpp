@@ -3,6 +3,7 @@
 #include "BSScript_TypeInfo.h"
 #include "BSTArray_inst.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 class BSBitReader {
 public:
@@ -30,7 +31,6 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
 }
 
 namespace BSScript {

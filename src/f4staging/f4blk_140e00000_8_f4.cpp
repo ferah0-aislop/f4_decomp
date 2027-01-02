@@ -3,13 +3,15 @@
 #include "f4_common.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140e081c0
 namespace f4m_140e081c0 {
 // <lambda_1460b8ccd97678ce942612c6fb71eeca>::operator()
 // src: PC_PDB_2019 0x140e081c0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 
 

@@ -15,6 +15,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c8f7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -68,12 +69,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 // src: PDB 1.10.155 (enumeration BSEventNotifyControl)
@@ -508,7 +505,7 @@ inline void TESDataHandler::ForEachFormOfType<SoundCategoryFormVisit>(ENUM_FORM_
 {
     for (TESForm* pForm : pFormArrayA[aeType])
     {
-        if (pForm && arFunc.FUN_140c8fd80(pForm) == BSContainer::Stop)
+        if (pForm && arFunc.FUN_140c8fd80(pForm) == BSContainer::kStop)
             break;
     }
 }

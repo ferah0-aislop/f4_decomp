@@ -8,6 +8,7 @@
 #include <memory>
 #include "BSTArray_inst.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140535000
 namespace f4m_140535000 {
@@ -126,11 +127,8 @@ namespace f4m_140535690 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESQuest;
@@ -188,7 +186,7 @@ namespace
             pObjective->SetState(QUEST_OBJECTIVE_STATE_DISPLAYED);
             pObjective->SetState(QUEST_OBJECTIVE_STATE_COMPLETED_DISPLAYED);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 }
 }   // namespace f4m_140535690

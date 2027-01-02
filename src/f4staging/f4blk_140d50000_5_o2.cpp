@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d55030
 namespace f4m_140d55030 {
@@ -642,11 +643,8 @@ uint32_t FUN_140d55c20(char* arg0, char* arg1, char* arg2, uint32_t arg3)
 namespace f4m_140d55c60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -716,7 +714,7 @@ namespace MiscStatManager
             pBuffer->SaveString(arStatID.QString(), 0);
             pBuffer->SaveData(static_cast<unsigned char>(aeType));
             pBuffer->SaveData(iValue);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     }
 }

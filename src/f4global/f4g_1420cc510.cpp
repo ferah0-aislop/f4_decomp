@@ -8,6 +8,7 @@
 #include "Scaleform_PickType.h"
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 void* operator new(size_t, void* p);
 inline void operator delete(void* p, void* p2);
@@ -339,16 +340,6 @@ enum { StatMV_VM_VM_Mem = 329 };
 
 namespace Abc
 {
-    enum NamespaceKind
-    {
-        NS_Undefined = -1,
-        NS_Public,
-        NS_Protected,
-        NS_StaticProtected,
-        NS_Private,
-        NS_Explicit,
-        NS_PackageInternal
-    };
 }
 
 struct TypeInfo

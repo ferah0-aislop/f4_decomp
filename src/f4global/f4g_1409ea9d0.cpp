@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "TBO_InstanceData.h"
 #include "STAGGER_MAGNITUDE.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x1409ea9d0 (function name and parameter)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method and parameter names and the layouts of
@@ -16,13 +17,6 @@
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class Actor;
@@ -194,7 +188,7 @@ namespace BuildABot
             auto end = count ? effects->data + count : nullptr;
             for (; it != end; ++it)
             {
-                if (RemoveBuildABotItem(&removal, *it) != BSContainer::Continue)
+                if (RemoveBuildABotItem(&removal, *it) != BSContainer::kContinue)
                     break;
             }
         }

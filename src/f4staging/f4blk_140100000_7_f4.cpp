@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401076a0
 namespace f4m_1401076a0 {
@@ -32,10 +33,8 @@ struct Unknown1401076a0Functor {
 
 namespace BSContainer {
 // What a ForEach callback asks for next.  src: PC_PDB_2019 BSContainer::ForEachResult
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

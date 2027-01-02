@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x14205fb80 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, member, method and enumerator names, layouts, virtual slots, template
@@ -191,9 +192,6 @@ namespace Scaleform
 
         namespace AS3
         {
-            enum BuiltinType
-            {
-            };
 
             // src: PDB 1.10.155 (base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

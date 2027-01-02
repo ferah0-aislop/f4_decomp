@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BGSLoadGameBuffer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407fb190
 namespace f4m_1407fb190 {
@@ -106,11 +107,8 @@ extern "C" int FUN_1407fb280(void** self, void** a2, uint8_t* out)
 namespace f4m_1407fb2d0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESQuest
@@ -149,7 +147,7 @@ BSContainer::ForEachResult FreeQuestInfosFunctor::operator()(TESQuest* const& ap
     {
         abRemove = apQuest->IsRunning() && !apQuest->IsStopping();
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1407fb2d0
 

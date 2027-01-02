@@ -4,6 +4,7 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af2080
 namespace f4m_140af2080 {
@@ -89,11 +90,8 @@ int NumberSetter::FUN_140af2080(GameForm* a_form, int a_number)
 namespace f4m_140af2190 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class EffectItem;
@@ -145,11 +143,11 @@ BSContainer::ForEachResult EnchantmentVisitor::FUN_140af2190(EnchantmentItem* ap
         const EffectVisitor visitor = { pCapture0, pCapture1, pCapture2 };
         for (EffectItem* pEffect : apEnch->listOfEffects)
         {
-            if (visitor.FUN_140af2a80(pEffect) != BSContainer::FER_CONTINUE)
+            if (visitor.FUN_140af2a80(pEffect) != BSContainer::kContinue)
                 break;
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140af2190
 

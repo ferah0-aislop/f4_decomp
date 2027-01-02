@@ -12,6 +12,7 @@
 #include "BSFastNavmeshTriHandle.h"
 #include "EDGE_EXTRA_INFO_TYPE.h"
 #include "CombatRange.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410bc0c0
 namespace f4m_1410bc0c0 {
@@ -1031,11 +1032,9 @@ uint32_t FUN_1410bcef0(EntryArray_1410bcef0& a_array, const Functor_1410bcef0& a
 namespace f4m_1410bcfa0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct EquippedItemObject

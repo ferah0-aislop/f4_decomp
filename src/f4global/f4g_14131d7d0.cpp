@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // Converts a merged bound script's saved property values into script variables for a game object.
 
@@ -35,12 +36,6 @@ public:
 
 
 namespace BSContainer {
-// src: PC_PDB_2019 (enum name)
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
 }
 
 template <class TSwapValue>
@@ -362,8 +357,8 @@ void ObjectBindPolicy::ConvertProperties(unsigned __int64 auiCObjTarget, const B
         ConvertPropertyFunctor kfunctor(auiCObjTarget, pobjType, *pVM, pBindInterface, tempProperties, abConstOnly);
         BSTScrapHashMap<BSFixedString, BSScript::BoundScript::SimpleValue>::iterator kIter = kmergedProperties.begin();
         BSTScrapHashMap<BSFixedString, BSScript::BoundScript::SimpleValue>::iterator kEnd = kmergedProperties.end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (; kIter != kEnd && eResult == BSContainer::Continue; ++kIter) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; kIter != kEnd && eResult == BSContainer::kContinue; ++kIter) {
             eResult = kfunctor.FUN_14131f2f0(kIter.pCur->key, kIter.pCur->value);
         }
         arkProperties.Swap(tempProperties);

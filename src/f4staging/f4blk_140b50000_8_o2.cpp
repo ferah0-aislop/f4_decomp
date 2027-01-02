@@ -5,6 +5,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include <vector>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b58160
 namespace f4m_140b58160 {
@@ -452,10 +453,9 @@ namespace CreationClub {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 
     // src: PC_PDB_2019 (struct name)
     template <class T>
@@ -463,7 +463,7 @@ namespace BSContainer {
         ForEachResult operator()(T*& apElement) const
         {
             delete apElement;
-            return Continue;
+            return kContinue;
         }
     };
 }
@@ -504,11 +504,11 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
     const auto first = begin();
     const auto last = end();
     for (auto item = first; item != last; ++item) {
-        if (functor(*item) == BSContainer::Stop) {
-            return BSContainer::Stop;
+        if (functor(*item) == BSContainer::kStop) {
+            return BSContainer::kStop;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 template BSContainer::ForEachResult

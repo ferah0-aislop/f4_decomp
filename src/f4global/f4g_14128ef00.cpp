@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x14128ef00
 // Inventory3DManager lambda (Game/Interface/Inventory3DManager.cpp): folds the name of each attached mod into a
@@ -61,11 +62,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 // Reasoned: the lambda's captures (the running hash, by reference).

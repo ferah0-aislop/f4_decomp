@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407fc290
 namespace f4m_1407fc290 {
@@ -73,10 +74,8 @@ int FUN_1407fc2f0(PairArray_1407fc2f0* array, const PairKey_1407fc2f0* key)
 // @f4 0x1407fc410
 namespace f4m_1407fc410 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct TESQuest {
@@ -807,14 +806,15 @@ class BGSStoryTeller {public:bool GetIsQuestStarted(TESQuest*)const;};
 extern BGSSaveLoadGame* DAT_145a73360;
 extern BGSStoryTeller* DAT_1458d0778;
 extern void FUN_1407fce80(bool,BGSStoryTeller*,TESQuest*);
-namespace BSContainer {enum ForEachResult {STOP,CONTINUE};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 namespace {
 struct StartUpStartUpQuestsFunctor {BSContainer::ForEachResult operator()(TESForm*);};
 // src: PC_PDB_2019 0x1407fcca0
 BSContainer::ForEachResult StartUpStartUpQuestsFunctor::operator()(TESForm* apForm) {
  TESQuest* quest=static_cast<TESQuest*>(apForm);
  if(quest && quest->Data().TestFlag(4) && !DAT_145a73360->GetChange(apForm,BGSChangeFlags(2)) && !DAT_1458d0778->GetIsQuestStarted(quest))FUN_1407fce80(false,DAT_1458d0778,quest);
- return BSContainer::CONTINUE;
+ return BSContainer::kContinue;
 }
 }
 }   // namespace f4m_1407fcca0

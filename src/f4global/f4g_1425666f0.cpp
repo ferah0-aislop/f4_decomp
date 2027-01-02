@@ -9,11 +9,10 @@
 #include <intrin.h>
 #include "BSNavmeshVertex.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 
 namespace BSContainer {
-// src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; the visitor returns 1 to keep going)
-enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
 // src: PC_PDB_2019 BSIntrusiveRefCounted
@@ -240,7 +239,7 @@ BSContainer::ForEachResult BuildOpenEdgeListsVisitor::operator()(BSNavmesh* apMe
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }
 }

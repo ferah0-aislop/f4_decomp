@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "CombatBlackboard.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409b6a50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -87,12 +88,8 @@ public:
 // src: PDB 1.10.155 (enumeration)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class and its member; the size, 0x40)
@@ -309,7 +306,7 @@ BSContainer::ForEachResult lambda_be87cff8af2b271e3c28f2b28210baab::operator()(A
             SortedInsert(partnerScoreArray, BSTTuple<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>(apMember->GetActorHandle(), fWeight * fScore), TupleUtils::SecondObjectReverseSortingFunctor<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float>());
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1409b6a50
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ac9450
 namespace f4m_141ac9450 {
@@ -11,11 +12,7 @@ namespace f4m_141ac9450 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace BSCRC32

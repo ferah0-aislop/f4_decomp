@@ -8,6 +8,7 @@
 #include <cstring>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14275e6b0
 namespace f4m_14275e6b0 {
@@ -82,7 +83,9 @@ private:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };  // src: reasoned from the return value
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;  // src: reasoned from the return value
 }
 
 // src: reasoned as the thread-local heap to use when formatting save errors
@@ -430,10 +433,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSScript {

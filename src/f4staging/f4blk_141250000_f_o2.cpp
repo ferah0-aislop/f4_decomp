@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14125f560
 namespace f4m_14125f560 {
@@ -60,11 +61,8 @@ struct ConsoleScripts
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 extern TESObjectREFR* DAT_1459d6fd0;    // PlayerCharacter singleton reference

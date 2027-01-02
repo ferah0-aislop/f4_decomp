@@ -7,16 +7,15 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1427114f0
 namespace f4m_1427114f0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs
@@ -236,7 +235,9 @@ BSContainer::ForEachResult FUN_1427114f0(WriteTypeClosure* apClosure, const BSFi
 // @f4 0x142711780
 namespace f4m_142711780 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs {
@@ -385,7 +386,9 @@ BSContainer::ForEachResult FUN_142711780(WriteTypeClosure *apClosure, const BSFi
 namespace f4m_142711ef0 {
 // <lambda_f85adb581cccb68194607cd78f76c131>::operator()
 // src: PC_PDB_2019 0x142711ef0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 
 class BSStorage;

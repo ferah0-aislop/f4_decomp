@@ -8,6 +8,7 @@
 #include "ExtraDataList.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a98890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,11 +17,8 @@ namespace f4m_140a98890 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

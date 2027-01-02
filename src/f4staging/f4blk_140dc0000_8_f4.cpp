@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TBO_InstanceData.h"
 #include "BIPED_OBJECT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dc8ed0
 namespace f4m_140dc8ed0 {
@@ -70,11 +71,8 @@ extern const BSFixedString DAT_1458d5340;   // the weapon charge graph variable 
 
 // src: BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // what the lambda captured

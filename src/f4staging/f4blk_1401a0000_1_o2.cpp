@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401a1040
 namespace f4m_1401a1040 {
@@ -622,7 +623,8 @@ uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
 namespace f4m_1401a17c0 {
 
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct SubgraphIdentifier

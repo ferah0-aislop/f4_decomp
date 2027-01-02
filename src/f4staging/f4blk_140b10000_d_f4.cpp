@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b1d660
 namespace f4m_140b1d660 {
@@ -284,10 +285,9 @@ class TESForm;
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // A form and a count, as kept in a recipe's component list.  src: PC_PDB_2019 (class name BSTTuple)

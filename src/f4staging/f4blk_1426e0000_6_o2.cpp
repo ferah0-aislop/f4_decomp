@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1426e62a0
 namespace f4m_1426e62a0 {
@@ -98,11 +99,9 @@ uint32_t FUN_1426e66a0(Pair_1426e66a0* pair, void** value)
 namespace f4m_1426e66f0 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 class BSStorage;
@@ -527,7 +526,9 @@ extern "C" void FUN_1426e6cf0(Cls_1426e6cf0* self, Dst_1426e6cf0* dst)
 
 // @f4 0x1426e6df0
 namespace f4m_1426e6df0 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -655,11 +656,9 @@ extern "C" int FUN_1426e6e50(Iter* self, void** visitor)
 namespace f4m_1426e6f00 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount

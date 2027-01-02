@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BGSSaveFormBuffer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d04110
 namespace f4m_140d04110 {
@@ -51,7 +52,8 @@ extern uint32_t DAT_145a73690;
 extern uint32_t DAT_143789f10[];
 
 namespace BSContainer {
-	enum ForEachResult { kStop = 0, kContinue = 1 };
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 namespace BGSSaveLoadGameUtil {

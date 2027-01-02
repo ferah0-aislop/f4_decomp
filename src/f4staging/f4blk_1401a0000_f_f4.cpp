@@ -10,12 +10,14 @@
 #include "BGSInventoryItem.h"
 #include "BSReadWriteLock.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401afbd0
 namespace f4m_1401afbd0 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -158,7 +160,8 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESContainer : public BaseFormComponent {

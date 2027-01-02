@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "ForEachResult_1405e77c0.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e7000
 namespace f4m_1405e7000 {
@@ -184,10 +185,9 @@ struct HeapObject {
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 
     template <class T>
     struct ArrayElementDeleter {
@@ -436,10 +436,9 @@ int FUN_1405e7530(HandleArray_1405e7530* handles, void* visitor)
 // @f4 0x1405e75b0
 namespace f4m_1405e75b0 {
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32 {
@@ -541,7 +540,7 @@ public:
 template <>
 template <>
 BSContainer::ForEachResult BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::ForEach<FindForceIntoFunc>(FindForceIntoFunc& functor) const {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     const_iterator it = begin();
     const_iterator itEnd = end();
     while (it != itEnd) {
@@ -553,8 +552,8 @@ BSContainer::ForEachResult BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::ForEa
                 functor.bFound = true;
             }
         }
-        eResult = functor.bFound ? BSContainer::Stop : BSContainer::Continue;
-        if (eResult != BSContainer::Continue) {
+        eResult = functor.bFound ? BSContainer::kStop : BSContainer::kContinue;
+        if (eResult != BSContainer::kContinue) {
             break;
         }
         ++it;
@@ -1245,11 +1244,9 @@ uint32_t EntryArray::FUN_1405e7d90(VisitContext& context) {
 namespace f4m_1405e7eb0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSBaseAlias

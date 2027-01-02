@@ -10,6 +10,7 @@
 #include "BGSLocation.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140388460
 namespace f4m_140388460 {
@@ -222,10 +223,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    STOP,
-    CONTINUE
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct UnloadedRefData {
@@ -346,6 +345,6 @@ BSContainer::ForEachResult RefTypeFlagCheckCounter::operator()(const SpecialRefD
                 ++uiFoundCount;
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140388a30

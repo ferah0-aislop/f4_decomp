@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "PROCESS_TYPE.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140da0350
 namespace f4m_140da0350 {
@@ -13,11 +14,7 @@ namespace f4m_140da0350 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 class BSIntrusiveRefCounted

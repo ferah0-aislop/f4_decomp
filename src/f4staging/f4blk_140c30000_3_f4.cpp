@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "TESDescription.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c334d0
 namespace f4m_140c334d0 {
@@ -18,11 +19,7 @@ namespace f4m_140c334d0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // The thread's current task, restored on scope exit.

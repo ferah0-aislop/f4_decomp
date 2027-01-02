@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e310b0
 namespace f4m_140e310b0 {
@@ -405,11 +406,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda's closure: it captures the reference by reference.

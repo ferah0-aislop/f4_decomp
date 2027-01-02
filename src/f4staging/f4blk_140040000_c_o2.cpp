@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14004c2a0
 namespace f4m_14004c2a0 {
@@ -492,10 +493,8 @@ BSContainer::ForEachResult_14004cbb0 BGSMod::Container_14004cbb0::FUN_14004cbb0(
 // @f4 0x14004ccc0
 namespace f4m_14004ccc0 {
 namespace BSContainer {
-enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 class TESFile;

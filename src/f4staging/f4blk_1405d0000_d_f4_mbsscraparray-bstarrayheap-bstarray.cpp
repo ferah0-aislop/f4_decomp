@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ddde0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -19,12 +20,7 @@ namespace f4m_1405ddde0 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-	Stop = 0,
-	Continue = 1,
-	SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
 }
 
 class TESQuest;

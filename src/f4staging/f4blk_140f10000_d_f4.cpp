@@ -13,6 +13,7 @@
 #include "HandleManager.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f1d0d0
 namespace f4m_140f1d0d0 {
@@ -905,11 +906,8 @@ extern TESObjectREFR* DAT_1459d6fd0;
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (SyncQueueObj, the base of RefrInteraction at 0)

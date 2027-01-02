@@ -18,6 +18,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -612,12 +613,8 @@ namespace f4m_1409db610 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -788,7 +785,7 @@ struct ReequipAddonQueuer
                     modelArray->FUN_1409d76c0(functor);
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESObjectARMO*& parmor;
@@ -800,8 +797,8 @@ struct ReequipAddonQueuer
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonQueuer>(const ReequipAddonQueuer& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
         result = arFunctor(*stack);
     return result;
 }
@@ -868,12 +865,8 @@ namespace f4m_1409dbb30 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -1047,7 +1040,7 @@ struct ReequipAddonDegradeSetter
                     modelArray->FUN_1409d7730(functor);
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESObjectARMO*& parmor;
@@ -1060,8 +1053,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<ReequipAddonDegradeSetter>(
     const ReequipAddonDegradeSetter& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
         result = arFunctor(*stack);
     return result;
 }
@@ -1142,7 +1135,8 @@ struct ModVisitor {
 void FUN_1409db020(BSExtraData* apInstanceExtra, ModVisitor& arVisitor);
 
 namespace BSContainer {
-enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct lambda_1409dbbd0 {
@@ -1175,7 +1169,7 @@ __forceinline BSContainer::ForEachResult lambda_1409dbbd0::operator()(Stack& arS
             FUN_1409db020(pInstanceExtra, visitor);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 
 struct InventoryItem {
@@ -1185,9 +1179,9 @@ struct InventoryItem {
 
 BSContainer::ForEachResult FUN_1409dbbd0(InventoryItem* apItem, const lambda_1409dbbd0& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     Stack* pStack = apItem->pStackData;
-    while (eResult == BSContainer::FER_CONTINUE && pStack) {
+    while (eResult == BSContainer::kContinue && pStack) {
         eResult = arFunctor(*pStack);
         pStack = pStack->pNextStack;
     }

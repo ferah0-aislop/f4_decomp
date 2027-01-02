@@ -14,6 +14,7 @@
 #include "BGSInventoryList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e2370
 namespace f4m_1412e2370 {
@@ -408,11 +409,9 @@ namespace f4m_1412e28c0 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

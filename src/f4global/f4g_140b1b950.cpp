@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -93,12 +94,6 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (the pair of members)
@@ -459,7 +454,7 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
         }
         for (TESForm* pForm : DAT_1458cf080->pFormArrayA[143])
         {
-            if (pForm && forEachRecipe.FUN_140b23960(pForm) == BSContainer::Stop)
+            if (pForm && forEachRecipe.FUN_140b23960(pForm) == BSContainer::kStop)
                 break;
         }
     }
@@ -474,7 +469,7 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
                 ForEachFormClosure forEachForm(&arItem, forEachInvItem.pkeyword, forEachInvItem.apObj, forEachInvItem.pstack, &forEachInvItem.__this);
                 for (TESForm* pForm : DAT_1458cf080->pFormArrayA[144])
                 {
-                    if (pForm && forEachForm.FUN_140b23c50(pForm) == BSContainer::Stop)
+                    if (pForm && forEachForm.FUN_140b23c50(pForm) == BSContainer::kStop)
                         break;
                 }
             }

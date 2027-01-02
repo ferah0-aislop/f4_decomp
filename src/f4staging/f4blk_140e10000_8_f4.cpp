@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "ExtraDataList.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e187c0
 namespace f4m_140e187c0 {
@@ -29,7 +30,8 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class and member names)
@@ -325,7 +327,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 template BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char, const EquippedItemVisitor&) const;
@@ -335,11 +337,8 @@ template BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char
 namespace f4m_140e18a00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 enum ENUM_FORM_ID
@@ -443,7 +442,7 @@ namespace
             UnloadEnchantmentFunctor kUnload;
             TBO_InstanceData* pInstanceData = arItem.pStackData->spExtra->GetInstanceData();
             FUN_140e18530(arItem.pObject, arItem.pStackData->spExtra.get(), pInstanceData, kUnload);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         static void FUN_140e18530(TESBoundObject* apObject, ExtraDataList* apExtra, TBO_InstanceData* apInstanceData,
@@ -463,7 +462,7 @@ void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && arFunctor(*pItem) != BSContainer::Continue)
+            if (HasIndexedStackActivity(pItem, 0) && arFunctor(*pItem) != BSContainer::kContinue)
                 break;
         }
     }

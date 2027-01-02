@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSAutoWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141036050
 namespace f4m_141036050 {
@@ -342,10 +343,8 @@ void Owner::FUN_141036180(Arg* arg)
 namespace f4m_141036210 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class CombatCluster;
@@ -705,11 +704,9 @@ namespace f4m_141036770 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 enum ACTOR_COMBAT_STATE
@@ -770,7 +767,7 @@ struct InCombatWithMemberLambda
 {
     BSContainer::ForEachResult operator()(Actor* apMember) const
     {
-        return pActor->IsInCombatWithActor(apMember) ? BSContainer::Stop : BSContainer::Continue;
+        return pActor->IsInCombatWithActor(apMember) ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     Actor* pActor;
@@ -793,8 +790,8 @@ public:
 // src: PC_PDB_2019 0x141036770
 BSContainer::ForEachResult CombatGroup::FUN_141036770(const InCombatWithMemberLambda& arFunctor, Actor* apIgnoreMember) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (uint32_t i = 0; i < MemberArray.size && eResult == BSContainer::Continue; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (uint32_t i = 0; i < MemberArray.size && eResult == BSContainer::kContinue; ++i)
     {
         ActorPtr spmember(const_cast<BSTArray<CombatMember>&>(MemberArray)[i].hActor);
         if (spmember && spmember != apIgnoreMember)
@@ -835,11 +832,9 @@ bool FUN_1403f4d70(Actor* pMember);
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct lambda_509375cc0e7aa36f11a4391f60f01685
@@ -893,11 +888,9 @@ namespace f4m_141036920 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 enum ACTOR_COMBAT_STATE
@@ -981,7 +974,7 @@ BSContainer::ForEachResult CombatGroup::FUN_141036920(const MarkMemberSearchingL
         if (spmember && spmember != apIgnoreMember)
             arFunctor(spmember);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141036920
 

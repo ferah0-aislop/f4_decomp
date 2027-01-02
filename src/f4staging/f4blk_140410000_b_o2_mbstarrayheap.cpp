@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041b2f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,12 +17,8 @@ namespace f4m_14041b2f0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (base; the size, 0x68)
@@ -141,7 +138,7 @@ struct ComponentCountVisit
             unsigned int uiClamped = abCountComponents ? uiValue : (uiValue < 1 ? uiValue : 1);
             uicount += arItem.SumStackCounts() * uiClamped;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -187,11 +184,11 @@ public:
 BSContainer::ForEachResult FUN_14041b2f0(const BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& arArray,
                                          const ComponentCountVisit& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArrayConstIterator<BGSInventoryItem> iter = arArray.begin(), iterEnd = arArray.end(); iter != iterEnd; ++iter)
     {
         eResult = functor(*iter);
-        if (eResult != BSContainer::Continue) break;
+        if (eResult != BSContainer::kContinue) break;
     }
     return eResult;
 }

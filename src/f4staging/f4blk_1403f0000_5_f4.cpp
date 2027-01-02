@@ -22,6 +22,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403f5d70
 namespace f4m_1403f5d70 {
@@ -143,10 +144,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        FOR_EACH_STOP = 0,       // src: reasoned (0x1401ab280 returns 0 once it found its item)
-        FOR_EACH_CONTINUE = 1    // src: reasoned (0x1401afab0 goes on while the functor returns 1)
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -188,10 +188,10 @@ public:
     template<class Functor> void ForEach(Functor& aFunctor) const
     {
         BSAutoReadLock kLock(&RWLock);
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = aFunctor(*it);
-            if (eResult != BSContainer::FOR_EACH_CONTINUE) {
+            if (eResult != BSContainer::kContinue) {
                 break;
             }
         }
@@ -266,10 +266,10 @@ public:
     HasAliasedObjectFunctor() : bFound(false) {}
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arItem.HasExtra(EXTRA_ALIAS_INSTANCE_ARRAY)) {
             bFound = true;
-            eResult = BSContainer::FOR_EACH_STOP;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }

@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140725000
 namespace f4m_140725000 {
@@ -973,7 +974,8 @@ namespace f4m_140725df0 {
 class TESPackage;
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class PackageList {

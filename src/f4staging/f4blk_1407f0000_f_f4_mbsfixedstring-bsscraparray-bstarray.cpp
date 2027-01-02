@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407ff980
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -15,11 +16,9 @@
 namespace f4m_1407ff980 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 // AnimationSystemUtils::GetClipInfoFromEvent: the clip that plays an animation event on a reference, if the event
 // would change the reference's animation state. Bases and the string handle are the shared headers; the animation
@@ -248,7 +247,7 @@ namespace AnimationSystemUtils
                     arClipData.fCurrentTime = 0.0f;
                     arClipData.pAnimData = clipData.pAnimData;
                 }
-                return bResult ? BSContainer::kAbort : BSContainer::kContinue;
+                return bResult ? BSContainer::kStop : BSContainer::kContinue;
             });
             if (bResult && WillEventChangeState(arObjectToCheck, arEventName))
                 return true;

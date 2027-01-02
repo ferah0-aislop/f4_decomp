@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "TESObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141240f90
 namespace f4m_141240f90 {
@@ -31,10 +32,8 @@ public:
 };
 
 namespace BSContainer { // src: PDB 1.10.155
-    enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class CombatAIFormulas { // src: PC_PDB_2019 (CalcTimeUntilReload is the map name of 0x1412406a0)

@@ -10,16 +10,15 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -49,11 +48,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -119,7 +118,7 @@ public:
         const FindEquipIndexCaptures& rCapture = rCaptures;
         if (arItem.spData->uiValue >= 1 && arItem.spData->uiValue <= 6)
             rCapture.rEquipIndex = arItem.kEquipIndex;
-        return rCapture.rEquipIndex == DAT_1436e000c ? BSContainer::Continue : BSContainer::Stop;
+        return rCapture.rEquipIndex == DAT_1436e000c ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     const FindEquipIndexCaptures& rCaptures;
@@ -133,7 +132,7 @@ struct EquippedItemTypeVisitor
     {
         if (arItem.pObject->cFormType == ucFormType)
             return rFunctor(arItem);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -152,7 +151,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem(unsigned char aeFormTy
         const EquippedItemTypeVisitor<F> kVisitor = { arFunctor, aeFormType };
         return pItems->ForEach(kVisitor);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 template BSContainer::ForEachResult AIProcess::ForEachEquippedItem<lambda_42b7009fab268de6a302703614fdccf9>(unsigned char aeFormType,
@@ -342,10 +341,9 @@ namespace BGSInventoryListEvent {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class GetCurrentWeaponHealthPctFunctor {

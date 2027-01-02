@@ -6,6 +6,7 @@
 #include <math.h>
 #include "BSTArray_inst.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1411f0ab0
 namespace f4m_1411f0ab0 {
@@ -64,11 +65,9 @@ unsigned Find<BSFastNavmeshTriLocation, ArrayEqualFunctor<BSFastNavmeshTriLocati
 namespace f4m_1411f0f50 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct StaticAvoidNode

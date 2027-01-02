@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140103b20
 namespace f4m_140103b20 {
@@ -20,7 +21,8 @@ class TESWorldSpace {
 public:
     class TESObjectCELL* GetSkyCell();
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;

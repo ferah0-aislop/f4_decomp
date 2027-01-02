@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409ec0c0
 namespace f4m_1409ec0c0 {
@@ -154,10 +155,8 @@ namespace BGSMod {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        kContinue = 1,
-        kStop = 0
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -667,11 +666,8 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BuildABotAddLooseModFunctor

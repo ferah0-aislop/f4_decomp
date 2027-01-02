@@ -5,15 +5,10 @@
 #include <new>
 #include "NiPointer.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-// src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
 }
 
 class Actor;

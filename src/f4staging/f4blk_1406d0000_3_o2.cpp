@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406d3000
 namespace f4m_1406d3000 {
@@ -119,11 +120,9 @@ int FUN_1406d31a0(void* apArg1)
 namespace f4m_1406d31e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -156,8 +155,8 @@ public:
         TESBoundObject* pObject = arItem.pObject;
         const bool bEquipped = arItem.FUN_1401a6c20(0);
         if (ValidateAndAddToObjectList(pObject, bEquipped) && bDone)
-            return BSContainer::Stop;
-        return BSContainer::Continue;
+            return BSContainer::kStop;
+        return BSContainer::kContinue;
     }
 
     char cData[0x20];
@@ -185,7 +184,7 @@ public:
 // src: PC_PDB_2019 0x1406d31e0
 BSContainer::ForEachResult ContainerObjectLambda::FUN_1406d31e0(const ContainerObject* apObject) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (apObject)
     {
         BGSInventoryItem& rItem = rScratchItem;
@@ -251,10 +250,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

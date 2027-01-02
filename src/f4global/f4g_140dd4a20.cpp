@@ -2,16 +2,12 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "Actor.h"
+#include "BSContainer_ForEachResult.h"
 
 class ActorValueInfo;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        STOP = 0,
-        CONTINUE = 1
-    };
 }
 
 class ActorValue
@@ -56,9 +52,9 @@ struct RestoreNegativeModifiers
     {
         rfValue = pActor->GetModifier(ACTOR_VALUE_MODIFIER(2), *apInfo);
         if (rfValue >= 0.0f)
-            return BSContainer::CONTINUE;
+            return BSContainer::kContinue;
         pActor->RestoreActorValue(*apInfo, 1.0f - rfValue);
-        return BSContainer::CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -78,7 +74,7 @@ void FUN_140dd4a20(const RestoreNegativeModifiers& arFunctor, ActorValue::AVType
             last = (ActorValueInfo**)values.data + values.size;
         for (ActorValueInfo** it = first; it != last; ++it)
         {
-            if (*it && arFunctor.FUN_140dc8150(*it) == BSContainer::STOP)
+            if (*it && arFunctor.FUN_140dc8150(*it) == BSContainer::kStop)
                 return;
         }
     }
@@ -98,7 +94,7 @@ void FUN_140dd4a20(const RestoreNegativeModifiers& arFunctor, ActorValue::AVType
             ActorValueInfo* info = *it;
             if (info && (aeType == ActorValue::AVTYPE_ANY || info->eAVType == aeType) && !((unsigned char)(info->uFlags >> 1) & 1))
             {
-                if (arFunctor.FUN_140dc8150(info) == BSContainer::STOP)
+                if (arFunctor.FUN_140dc8150(info) == BSContainer::kStop)
                     return;
             }
         }

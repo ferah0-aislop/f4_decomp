@@ -7,6 +7,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424a7570
 namespace f4m_1424a7570 {
@@ -340,11 +341,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Continue,
-        Stop
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace

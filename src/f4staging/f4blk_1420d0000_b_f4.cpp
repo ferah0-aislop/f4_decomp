@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_StatMovieView.h"
 
 // @f4 0x1420db0e0
 namespace f4m_1420db0e0 {
@@ -392,11 +394,15 @@ namespace Scaleform { namespace Render {
 template <typename T> class Matrix2x4Data { };
 }}
 namespace Scaleform { namespace GFx {
-enum StatMovieView {
- StatMV_MovieClip_Mem = 322, StatMV_ActionScript_Mem = 323, StatMV_Other_Mem = 327, StatMV_VM = 328,
- StatMV_VM_SlotInfo_Mem = 332, StatMV_VM_SlotInfoHash_Mem = 333, StatMV_VM_Instance_Mem = 337,
- StatMV_VM_AbcFile_Mem = 338
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
+using ::Scaleform::GFx::StatMV_ActionScript_Mem;
+using ::Scaleform::GFx::StatMV_Other_Mem;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_SlotInfo_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfoHash_Mem;
+using ::Scaleform::GFx::StatMV_VM_Instance_Mem;
+using ::Scaleform::GFx::StatMV_VM_AbcFile_Mem;
 }}
 namespace Scaleform {
 template<int SID = Stat_Default_Mem> class AllocatorBaseLH { };
@@ -814,7 +820,8 @@ private:
 namespace ClassTraits { class Traits; }
 struct ThunkInfo;
 namespace Abc {
-  enum NamespaceKind { NS_Public = 0 };
+  using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+  using ::Scaleform::GFx::AS3::Abc::NS_Public;
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {

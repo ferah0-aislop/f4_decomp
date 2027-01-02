@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141cae0b0
 namespace f4m_141cae0b0 {
@@ -815,10 +816,8 @@ bool FUN_141cae860(ManagedObject* const& object)
 namespace f4m_141cae8c0 {
 namespace BSContainer
 {
-    enum ForEachResult : uint32_t
-    {
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct NiAVObject140cae8c0;
@@ -874,7 +873,7 @@ BSContainer::ForEachResult FUN_141cae8c0(NiNode140cae8c0* self,
             child->vtable->SetAppCulled(child, *aFunctor.bAppCulled);
         ++index;
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141cae8c0
 

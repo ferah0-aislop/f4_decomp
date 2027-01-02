@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c91140
 namespace f4m_140c91140 {
@@ -330,11 +331,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class Traits>
@@ -851,11 +849,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

@@ -11,6 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424b72a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -505,7 +506,7 @@ void BSTScatterTableBase<TTraits>::ForEachImpl(TFunctor& aFunctor) const
         pEnd = pTable + this->uiSize;
     while (pIter != pEnd)
     {
-        if (aFunctor(pIter->QKey(), pIter->QValue()) == BSContainer::Stop)
+        if (aFunctor(pIter->QKey(), pIter->QValue()) == BSContainer::kStop)
             break;
         do
             ++pIter;
@@ -524,12 +525,9 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult, with its enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct template BSTSetTraits; the typedef name is ours)
@@ -730,7 +728,7 @@ namespace
         BSContainer::ForEachResult operator()(unsigned short ausIndex)
         {
             Add(ausIndex);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     };
 }

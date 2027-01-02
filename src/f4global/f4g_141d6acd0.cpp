@@ -3,14 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 // src: modding community (BSTArray over the shared allocator and base)

@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403d0000
 namespace f4m_1403d0000 {
@@ -794,11 +795,8 @@ void AcquireSlotAndDispatch_1403d0cf0(SlotPool_1403d0cf0 *pool, unsigned long lo
 // @f4 0x1403d0db0
 namespace f4m_1403d0db0 {
 namespace BSContainer {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -935,7 +933,8 @@ class NiNode;
 
 // src: reasoned names for the traversal outcome and callback state.
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace {

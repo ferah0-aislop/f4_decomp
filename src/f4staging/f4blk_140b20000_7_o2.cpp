@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b272e0
 namespace f4m_140b272e0 {
@@ -109,11 +110,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem;
@@ -168,7 +167,7 @@ BSContainer::ForEachResult lambda_ff017d0328a708522381027773876886::FUN_140b2737
     {
         *piFilterFlag = arEntry.GetFilterFlag();
     }
-    return *piFilterFlag ? BSContainer::Stop : BSContainer::Continue;
+    return *piFilterFlag ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_140b27370
 
@@ -244,7 +243,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 

@@ -7,15 +7,15 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd7000
 namespace f4m_140dd7000 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESForm {
@@ -227,10 +227,9 @@ uint32_t AIProcess::FUN_140dd7710(uint8_t aeFormType)
 namespace f4m_140dd7b00 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESForm {
@@ -306,10 +305,9 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown140dd7b00Lambda
 namespace f4m_140dd7c00 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESForm {
@@ -369,10 +367,9 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<Unknown140dd7c00Lambda
 // @f4 0x140dd7fb0
 namespace f4m_140dd7fb0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

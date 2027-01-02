@@ -8,6 +8,7 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401f7440
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -20,7 +21,7 @@ namespace f4m_1401f7440 {
 TESForm* FUN_140152c90(unsigned int auiFormID);
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
 }
 
 // table of the std::function holder made for CalculateCapacityAndLoad's node lambda (a compiler-named lambda)

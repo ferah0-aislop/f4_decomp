@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407fc240
 namespace f4m_1407fc240 {
@@ -35,10 +36,8 @@ void FUN_1407fc240(PackedRecordArray* array, uint32_t index, uint32_t count, con
 // @f4 0x1407fc350
 namespace f4m_1407fc350 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -103,7 +102,7 @@ public:
             if (apQuest && apQuest->IsRunning()) {
                 apQuest->CompleteREFSceneAction(pRef);
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         TESObjectREFR* pRef;
@@ -117,10 +116,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

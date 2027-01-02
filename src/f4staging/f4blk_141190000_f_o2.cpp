@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14119f010
 namespace f4m_14119f010 {
@@ -40,10 +41,9 @@ uint32_t FindWordKeyAt8Stride18FromIndex_14119f060(const BSTArrayHeapAllocator* 
 namespace f4m_14119f0b0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

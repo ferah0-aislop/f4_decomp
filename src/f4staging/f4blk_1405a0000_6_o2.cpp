@@ -10,6 +10,7 @@
 #include "TESFullName.h"
 #include "TESFaction.h"
 #include "FIGHT_REACTION.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405a6080
 namespace f4m_1405a6080 {
@@ -390,11 +391,8 @@ namespace f4m_1405a65c0 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (FormType 0x0E = FACT)

@@ -13,6 +13,9 @@
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 
 // @f4 0x14207e100
 namespace f4m_14207e100 {
@@ -218,10 +221,8 @@ namespace Scaleform
 
             namespace Abc
             {
-                enum NamespaceKind
-                {
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Public;
             }
 
             namespace InstanceTraits
@@ -1729,11 +1730,16 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView {
- StatMV_VM = 328, StatMV_VM_VM_Mem = 329, StatMV_VM_CallFrame_Mem = 330, StatMV_VM_VTable_Mem = 331,
- StatMV_VM_SlotInfo_Mem = 332, StatMV_VM_SlotInfoHash_Mem = 333, StatMV_VM_AbcFile_Mem = 338,
- StatMV_VM_AbcConstPool_Mem = 339, StatMV_VM_VMAbcFile_Mem = 340
-};
+using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_VM_Mem;
+using ::Scaleform::GFx::StatMV_VM_CallFrame_Mem;
+using ::Scaleform::GFx::StatMV_VM_VTable_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfo_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfoHash_Mem;
+using ::Scaleform::GFx::StatMV_VM_AbcFile_Mem;
+using ::Scaleform::GFx::StatMV_VM_AbcConstPool_Mem;
+using ::Scaleform::GFx::StatMV_VM_VMAbcFile_Mem;
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
@@ -1766,7 +1772,8 @@ public:
 template<class Builtin_Type, unsigned Builtin_Count> class ASStringBuiltinManagerT { };
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinType { AS3BuiltinConst_Count_ = 65 };
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3BuiltinConst_Count_;
 class StringManager
   : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { };
 }}}
@@ -1809,7 +1816,9 @@ namespace ClassTraits { class Traits; }
 struct TypeInfo { };
 struct ThunkInfo;
 namespace Abc {
-  enum NamespaceKind { NS_Protected = 1, NS_Private = 3 };
+  using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+  using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+  using ::Scaleform::GFx::AS3::Abc::NS_Private;
   typedef SInt32 SInd;
   class MiInd {
   public:

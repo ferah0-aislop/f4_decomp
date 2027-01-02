@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a19060
 namespace f4m_140a19060 {
@@ -678,10 +679,9 @@ uint32_t FUN_140a19f10(VisitedItem* const& item)
 // @f4 0x140a19fe0
 namespace f4m_140a19fe0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectWEAP {

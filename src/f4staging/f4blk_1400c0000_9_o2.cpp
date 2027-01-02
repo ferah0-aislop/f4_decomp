@@ -17,6 +17,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400c9030
 namespace f4m_1400c9030 {
@@ -442,12 +443,8 @@ namespace f4m_1400c9a10 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -597,7 +594,7 @@ BSContainer::ForEachResult lambda_16ee2c427cd40dc5fd65c8f5d03528f0::operator()(
     apSaveGameBuffer->SaveString(soundKey.QString(), 0);
     apSaveGameBuffer->SaveString(spdata->NodeName.QString(), 0);
     apSaveGameBuffer->SaveData(&spdata->DescriptorID, sizeof(spdata->DescriptorID), 0);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1400c9a10
 

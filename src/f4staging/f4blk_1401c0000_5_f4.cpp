@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401c51e0
 namespace f4m_1401c51e0 {
@@ -110,11 +111,8 @@ namespace BSSkin
 namespace BSContainer
 {
     // src: reasoned (the engine's ForEach result: an int-sized enum, kContinue = 1)
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The biped's bone-binding lambda (captures the root, the skin instance and the running index by reference).

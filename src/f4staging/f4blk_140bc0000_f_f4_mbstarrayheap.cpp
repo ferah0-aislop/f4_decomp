@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bcf890
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -18,12 +19,9 @@ namespace f4m_140bcf890 {
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enumerators)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
@@ -145,7 +143,7 @@ public:
             arItem.spStackData->QExtra().GetUniqueID(arusCurrentHolotapeRefID, aruiCurrentHolotapeBaseID);
             arhHolotapeOriginalRef = arItem.spStackData->QExtra().GetOriginalReference();
         }
-        return BSContainer::Stop;
+        return BSContainer::kStop;
     }
 
     BGSNote*& pterminalHolotape;
@@ -159,11 +157,11 @@ template <>
 BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GetCurrentHolotapeLambda>(
     const GetCurrentHolotapeLambda& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayConstIterator<BGSInventoryItem> it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

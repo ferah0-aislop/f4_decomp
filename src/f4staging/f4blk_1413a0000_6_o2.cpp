@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413a6050
 namespace f4m_1413a6050 {
@@ -691,7 +692,8 @@ public:
 extern ProcessLists* DAT_1458cee98;  // pinstanceS
 
 namespace BSContainer {
-    enum ForEachResult { STOP, CONTINUE };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Counting visitor the lambda captures by reference (adds one per matching actor). Name is a guess.
@@ -721,12 +723,12 @@ int mem_EncounterZone_CountActors(BSScript::IVirtualMachine* apVM, unsigned int 
     BGSKeyword* excluded = arg2;
     lambda_8a7466084a65bc66e5a651a5a7392753 visit = { apSelf, required, excluded, visitor };
     ProcessLists* lists = DAT_1458cee98;
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
-    for (unsigned int level = 0; level < 4 && result == BSContainer::CONTINUE; ++level) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (unsigned int level = 0; level < 4 && result == BSContainer::kContinue; ++level) {
         BSTArray<ActorHandle>* actors = lists->AllProcessArrays[level];
         for (ActorHandle handle : *actors) {
             result = FUN_1413a6f90(&visit, handle);
-            if (result != BSContainer::CONTINUE)
+            if (result != BSContainer::kContinue)
                 break;
         }
     }

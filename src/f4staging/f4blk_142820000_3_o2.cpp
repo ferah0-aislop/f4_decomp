@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142823060
 namespace f4m_142823060 {
@@ -116,11 +117,9 @@ class BSTriShape;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 1,
-    kStop = 0
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
+using ::BSContainer::kStop;
 }
 
 // Allocator base of the arena (the arena's own fields start at offset 8).

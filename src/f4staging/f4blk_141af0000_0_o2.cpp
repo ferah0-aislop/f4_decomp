@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141af0270
 namespace f4m_141af0270 {
@@ -351,11 +352,9 @@ void ScoreArray::FUN_141af0870(const ScorePredicate& predicate, uint32_t first, 
 namespace f4m_141af0900 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kBreak = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BSSoundHandle
@@ -380,7 +379,7 @@ struct Lambda_141af0900
     BSContainer::ForEachResult operator()(BSMultisoundComponent& aComponent) const
     {
         *pbResult = FUN_141ac81f0(&aComponent.soundHandle);
-        return *pbResult == false ? BSContainer::kContinue : BSContainer::kBreak;
+        return *pbResult == false ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 

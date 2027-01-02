@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e8f300
 namespace f4m_140e8f300 {
@@ -157,11 +158,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

@@ -5,14 +5,14 @@
 #include <stdint.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad7040
 namespace f4m_141ad7040 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -71,7 +71,7 @@ namespace BSContainer {
         ForEachResult operator()(T*& arpElement)
         {
             delete arpElement;
-            return Continue;
+            return kContinue;
         }
     };
 }
@@ -116,10 +116,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -183,11 +183,9 @@ int IdList::FUN_141ad7140(BuildContext& context) {
 namespace f4m_141ad7260 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The heap or local block of a BSTSmallArray: the top bit of the first word says the local buffer is in use.
@@ -274,11 +272,11 @@ class lambda_5c0da07845efcd8ae3b243489e475e74
 public:
     BSContainer::ForEachResult operator()(BSTSmallArray<unsigned int, 2>* apFamily) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apFamily->GetItemIndex(uiSoundID) != (unsigned int)-1)
         {
             rpFamily = apFamily;
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -293,11 +291,11 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -464,10 +462,8 @@ namespace f4m_141ad7570 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class Visitor
@@ -489,14 +485,14 @@ public:
 
 BSContainer::ForEachResult BSTArray::FUN_141ad7570(const Visitor& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     uint32_t* begin = count == 0 ? 0 : data;
     uint32_t* end = count == 0 ? 0 : data + count;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
         result = functor.FUN_141ad4ec0(value);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;
@@ -1029,11 +1025,9 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -1320,10 +1314,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1418,11 +1411,9 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

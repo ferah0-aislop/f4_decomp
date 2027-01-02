@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f55b40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,12 +32,8 @@ namespace f4m_140f55b40 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -283,7 +280,7 @@ BSContainer::ForEachResult lambda_9205c370d64fcd64ccb339ac30703676::operator()(c
     if (!spref || spref->GetPersistentFlag() || spref->IsDead(false))
     {
         abRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const unsigned int uiIndex = pavoidNodeArray->QSize();  // Q14: index of the new element, kept for the bytes (the PDB lists no such local); re-reading the size after growing the array instead is 340 B against 336 B
@@ -291,7 +288,7 @@ BSContainer::ForEachResult lambda_9205c370d64fcd64ccb339ac30703676::operator()(c
     (*pavoidNodeArray)[uiIndex] = BSPathingAvoidNode(spref->data.Location, favoidNodeRadius,
                                                    favoidNodeRadius * favoidNodeRadius > 100.0f ? favoidNodeRadius * favoidNodeRadius : 100.0f,
                                                    BSPathingAvoidNode::AVOID_NODE_SPHERE);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140f55b40
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

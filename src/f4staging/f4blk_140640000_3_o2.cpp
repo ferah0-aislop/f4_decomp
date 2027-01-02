@@ -6,6 +6,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140643030
 namespace f4m_140643030 {
@@ -523,7 +524,8 @@ namespace f4m_140643710 {
 // src: PC_PDB_2019 0x140643710
 // BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::SetForEachConstShimFunctor<<lambda_fcd86065518896d613a06576ac24d166>>::operator()
 
-namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 struct hknpBody {};
 

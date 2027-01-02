@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "CFilter.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c69010
 namespace f4m_140c69010 {
@@ -498,7 +499,9 @@ RefPtr& FUN_140c69840(RefPtr* self, RefPtr* source)
 // @f4 0x140c698b0
 namespace f4m_140c698b0 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue, SkipChildren };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -562,14 +565,16 @@ public:
 BSContainer::ForEachResult PrepareSoundFunctor::operator()(MagicSystem::SoundID aeID) const
 {
     rCaster.PrepareSound(aeID, pSpell);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c698b0
 
 // @f4 0x140c698e0
 namespace f4m_140c698e0 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue, SkipChildren };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace MagicSystem {
@@ -609,14 +614,16 @@ BSContainer::ForEachResult ReleaseSoundFunctor::operator()(MagicSystem::SoundID 
     if (caster.hSounds[static_cast<uint32_t>(aeID)].IsValid()) {
         caster.hSounds[static_cast<uint32_t>(aeID)].Release(true);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c698e0
 
 // @f4 0x140c69930
 namespace f4m_140c69930 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue, SkipChildren };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace MagicSystem {
@@ -652,7 +659,7 @@ public:
 BSContainer::ForEachResult StopSoundFunctor::operator()(MagicSystem::SoundID aeID) const
 {
     rCaster.hSounds[static_cast<uint32_t>(aeID)].Stop();
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c69930
 

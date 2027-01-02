@@ -10,6 +10,7 @@
 #include <new.h>
 #include <string.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -25,7 +26,6 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
 }
 
 class INISettingCollection;

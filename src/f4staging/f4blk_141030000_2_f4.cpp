@@ -11,6 +11,7 @@
 #include <new>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141032b80
 namespace f4m_141032b80 {
@@ -121,10 +122,8 @@ class Actor : public TESObjectREFR {
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The save-game writer.  src: f4decomp_symbols.json (BGSSaveGameBuffer::SaveFormID)
@@ -165,7 +164,7 @@ struct Unknown141032b80Lambda {
 BSContainer::ForEachResult Unknown141032b80Lambda::FUN_141032b80(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& data) const
 {
     CombatBlackboardUtilities::SaveObject(rpBuffer, data);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141032b80
 

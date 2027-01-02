@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141032000
 namespace f4m_141032000 {
@@ -464,11 +465,8 @@ namespace f4m_141032460 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 enum ACTOR_COMBAT_STATE
@@ -551,7 +549,7 @@ BSContainer::ForEachResult AddMemberStrengthFunctor::FUN_141032460(CombatMember&
         pGroup->fAttackStrength += arMember.fAttackStrength;
         pGroup->fDefendStrength += arMember.fDefendStrength;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141032460
 

@@ -8,6 +8,7 @@
 #include "Scaleform_Render_BlendMode.h"
 #include "Scaleform_Render_EventType.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_GStatRenderer.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421de460
@@ -259,21 +260,6 @@ class StrideArray
 };
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
 }
 namespace Scaleform { namespace Render {
 class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>

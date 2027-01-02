@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 class AIProcess;
 class Actor;
@@ -115,7 +116,6 @@ public:
 namespace BSContainer
 {
     // src: reasoned (the visitor's result is compared with 1 to go on)
-    enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 // Smart pointer that holds one reference (NiRefObject style IncRefCount / DecRefCount)

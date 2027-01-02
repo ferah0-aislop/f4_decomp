@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140107450
 namespace f4m_140107450 {
@@ -87,7 +88,8 @@ public:
         return *this;
     }
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace {
 struct FindClosestReference {
     NiPoint3 Center;
@@ -177,7 +179,8 @@ public:
 };
 
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace {
 struct CollectReferences;
 template<class T> struct FilterReferencesForAllKeywordsOfSet;
@@ -325,7 +328,8 @@ public:
 };
 
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace {
 
@@ -514,7 +518,8 @@ public:
 };
 
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace {
 
@@ -703,7 +708,8 @@ public:
 };
 
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace {
 

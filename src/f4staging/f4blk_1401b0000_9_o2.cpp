@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "FORM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401b9080
 namespace f4m_1401b9080 {
@@ -522,11 +523,8 @@ namespace f4m_1401b9750 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct QueryTarget1401b92e0

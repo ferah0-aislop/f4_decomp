@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14003e510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -117,7 +118,9 @@ struct ParentMap
     }
 };
 
-namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 struct RemoveLambda
 {
@@ -163,7 +166,7 @@ BSContainer::ForEachResult RemoveLambda::FUN_14003e510(const BGSObjectInstanceEx
             }
         }
     }
-    return *pDone ? BSContainer::STOP : BSContainer::CONTINUE;
+    return *pDone ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_14003e510
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

@@ -6,16 +6,14 @@
 #include <new>
 #include "TESForm.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412ed410
 namespace f4m_1412ed410 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -78,9 +76,9 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BSTArrayIterator<T> it = begin();
-        while (it != end() && eResult == BSContainer::Continue)
+        while (it != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*it, bRemove);
@@ -125,7 +123,7 @@ namespace GameScript
             Filters.ConditionalRemove([aObject](const HitFilter& arFilter, bool& rbRemove) -> BSContainer::ForEachResult
             {
                 rbRemove = arFilter.uiObject == aObject;
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }, false);
         }
     }

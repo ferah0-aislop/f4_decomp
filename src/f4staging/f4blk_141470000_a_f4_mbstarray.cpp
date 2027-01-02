@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14147a800
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -184,11 +185,8 @@ public:
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

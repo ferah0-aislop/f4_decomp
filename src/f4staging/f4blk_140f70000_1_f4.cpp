@@ -10,6 +10,7 @@
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f71b00
 namespace f4m_140f71b00 {
@@ -68,7 +69,9 @@ void FUN_140f71b00(Container* container, void* context)
 
 // @f4 0x140f71da0
 namespace f4m_140f71da0 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class TBO_InstanceData;
 class BGSEquipSlot;
 class EquippedItemData;
@@ -91,7 +94,7 @@ struct AttackStateResult {
  BSContainer::ForEachResult operator()(const EquippedItemData* data)const {
   unsigned int state=reinterpret_cast<const EquippedWeaponData*>(data)->AttackState();
   found=found||(state>=1&&state<=6);
-  return state!=0&&state>=15&&state<=17?BSContainer::Stop:BSContainer::Continue;
+  return state!=0&&state>=15&&state<=17?BSContainer::kStop:BSContainer::kContinue;
  }
 };
 struct EquippedAttackVisitor {
@@ -107,11 +110,11 @@ template<>
 BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedAttackVisitor>(unsigned char aeFormType,const EquippedAttackVisitor& arFunctor)const {
  BSAutoLock<BSSpinLock> lock(FUN_140e7ace0(this));
  const BSTArray<EquippedItem>* items=FUN_140e7ad00(this);
- BSContainer::ForEachResult result=BSContainer::Continue;
+ BSContainer::ForEachResult result=BSContainer::kContinue;
  if(items){
   BSTArrayConstIterator<EquippedItem> current=items->begin();const EquippedItem* end=items->end();
   for(;current!=end;++current){
-   if(current->Item.pObject->cFormType==aeFormType){if(arFunctor(*current)==BSContainer::Stop){result=BSContainer::Stop;break;}}
+   if(current->Item.pObject->cFormType==aeFormType){if(arFunctor(*current)==BSContainer::kStop){result=BSContainer::kStop;break;}}
   }
  }
  return result;

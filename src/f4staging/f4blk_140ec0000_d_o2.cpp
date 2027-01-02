@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ecd010
 namespace f4m_140ecd010 {
@@ -677,7 +678,8 @@ unsigned int FUN_140ecd990(
 
 // @f4 0x140ecdba0
 namespace f4m_140ecdba0 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class EffectSetting;
 class IKeywordFormBase {public:virtual ~IKeywordFormBase();virtual bool HasKeyword(const BGSKeyword*,const TBO_InstanceData*)const=0;};
 class MagicItem {public:const IKeywordFormBase& Keywords()const{return *reinterpret_cast<const IKeywordFormBase*>(reinterpret_cast<const char*>(this)+128);}};
@@ -712,7 +714,7 @@ struct KeywordEffectDispelVisitor {
     EffectSetting* setting=effect->QEffectSetting();player->Target().Dispel(setting,0);
    }
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  }
 };
 // src: PC_PDB_2019 0x140ecdba0
@@ -721,8 +723,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<KeywordEffectDispelVisitor>(const KeywordEffectDispelVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 }   // namespace f4m_140ecdba0
@@ -753,11 +755,8 @@ void TESObjectREFR::FUN_140ecdc70()
 namespace f4m_140ecdca0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The base object of an equipped item; only the form type byte is read here.

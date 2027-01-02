@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 struct BSReadWriteLock { uint32_t writerThread; uint32_t lockState; };
 
 class BGSBaseAlias;
@@ -35,7 +36,6 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };  // src: reasoned from the traversal's stop condition
 }
 
 // src: PC_PDB_2019, const array iterator
@@ -184,8 +184,8 @@ public:
 
     template <class Visitor>
     BSContainer::ForEachResult ForEachTopicInfo(const Visitor& visitor) const {
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (uint32_t infoIndex = 0; result == BSContainer::Continue && infoIndex < topicInfos.size;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (uint32_t infoIndex = 0; result == BSContainer::kContinue && infoIndex < topicInfos.size;
              ++infoIndex)
             result = visitor(topicInfos[infoIndex]);
         return result;
@@ -207,7 +207,7 @@ class QuestTopicInfoUnloader {
 public:
     BSContainer::ForEachResult operator()(TESTopicInfo* info) const {
         DAT_145a73360->UnloadForm(info,false);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 struct BranchTopicInfoVisitor {
@@ -221,12 +221,12 @@ struct BranchTopicInfoVisitor {
 // src: PC_PDB_2019 0x1405eb320
 template <>
 BSContainer::ForEachResult TESQuest::ForEachTopicInfo<QuestTopicInfoUnloader>(const QuestTopicInfoUnloader& arFunctor) const {
-    BSContainer::ForEachResult eresult = BSContainer::Continue;
-    for (uint32_t branchType = 0; eresult == BSContainer::Continue && branchType < 2; ++branchType) {
+    BSContainer::ForEachResult eresult = BSContainer::kContinue;
+    for (uint32_t branchType = 0; eresult == BSContainer::kContinue && branchType < 2; ++branchType) {
         BranchedDialogueA[branchType].table.FUN_1405e98a0(BranchTopicInfoVisitor(eresult, arFunctor));
     }
 
-    for (uint32_t topicType = 0; eresult == BSContainer::Continue && topicType < 6; ++topicType) {
+    for (uint32_t topicType = 0; eresult == BSContainer::kContinue && topicType < 6; ++topicType) {
         const auto& topics = TopicsA[topicType];
         auto topic = topics.begin();
         const auto end = topics.EndPointer();

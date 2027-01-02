@@ -9,7 +9,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "TESObjectCELL.h"
-#include "BSContainer_ForEachResult_140cf5760.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403cf4e0
 namespace f4m_1403cf4e0 {
@@ -96,11 +96,8 @@ class CollectedObjectData;
 
 namespace BSContainer
 {
-enum ForEachResult : int
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The set of form IDs already handed on (BSTScrapSet<unsigned int>, a B-tree policy).
@@ -350,10 +347,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -473,10 +468,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -696,10 +689,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -819,10 +810,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -933,7 +922,7 @@ namespace f4m_1403cfe40 {
 
 namespace BSContainer
 {
-using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 }
 
@@ -951,13 +940,13 @@ public:
 };
 
 class GridCellArray_140cf5760;
-BSContainer::ForEachResult_140cf5760 FUN_1403cedd0(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult_140cf5760 FUN_1403c8550(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
+BSContainer::ForEachResult FUN_1403cedd0(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult FUN_1403c8550(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
 
 class TES_140cf5760
 {
 public:
-    BSContainer::ForEachResult_140cf5760 FUN_1403cfe40(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
+    BSContainer::ForEachResult FUN_1403cfe40(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
 
     char pad00[0x18];
     GridCellArray_140cf5760* pGridCellA;
@@ -969,9 +958,9 @@ extern TES_140cf5760* DAT_145aa4288;
 TESObjectCELL_140cf5760* FUN_1400f5350(const TES_140cf5760* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult_140cf5760 TES_140cf5760::FUN_1403cfe40(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
+BSContainer::ForEachResult TES_140cf5760::FUN_1403cfe40(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
 {
-    BSContainer::ForEachResult_140cf5760 result;
+    BSContainer::ForEachResult result;
     TESObjectCELL_140cf5760* cell = DAT_145aa4288->pInteriorCell;
     if (cell)
         result = FUN_1403c8550(arFunc, cell);

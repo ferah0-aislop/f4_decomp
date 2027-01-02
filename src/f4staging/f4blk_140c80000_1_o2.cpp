@@ -17,6 +17,7 @@
 #include "NiNode.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c81140
 namespace f4m_140c81140 {
@@ -874,10 +875,8 @@ void GetTextureFromHandle(NiPointer<NiTexture>& arTexture, Handle& arHandle);
 }  // namespace BSTextureDB
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct TexturePair {

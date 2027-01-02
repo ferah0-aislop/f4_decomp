@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a315c0
 namespace f4m_140a315c0 {
@@ -108,7 +109,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Name is a guess: the inner lambda's closure type; FUN_140a310c0 is its operator().

@@ -11,6 +11,7 @@
 #include "BGSKeyword.h"
 #include "BGSLocation.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140c02750 (function name, parameter and locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -25,12 +26,6 @@ class TBO_InstanceData;
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 #include "BSPointerHandle.h"
@@ -266,9 +261,9 @@ struct HasKeywordVisit
         if (HasKeyword(pWorkshop, static_cast<const BGSKeyword*>(apForm)))
         {
             bHasKeyword = true;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -332,7 +327,7 @@ BSContainer::ForEachResult lambda_48aeedab92ba05d92af2b3787a010dd6::operator()(
                     const HasKeywordVisit hasKeywordVisit = { spownedWorkshop, hasKeyword };
                     for (TESForm* apForm : arData.apIncludeList->ArrayOfForms)
                     {
-                        if (hasKeywordVisit(apForm) == BSContainer::Stop) break;
+                        if (hasKeywordVisit(apForm) == BSContainer::kStop) break;
                     }
                     bWorkshopValid = hasKeyword;
                 }
@@ -343,7 +338,7 @@ BSContainer::ForEachResult lambda_48aeedab92ba05d92af2b3787a010dd6::operator()(
                     const HasKeywordVisit hasKeywordVisit = { spownedWorkshop, hasKeyword };
                     for (TESForm* apForm : arData.apExcludeList->ArrayOfForms)
                     {
-                        if (hasKeywordVisit(apForm) == BSContainer::Stop) break;
+                        if (hasKeywordVisit(apForm) == BSContainer::kStop) break;
                     }
                     bWorkshopValid = !hasKeyword;
                 }
@@ -389,7 +384,7 @@ BSContainer::ForEachResult lambda_48aeedab92ba05d92af2b3787a010dd6::operator()(
             }
         }
     }
-    return bContinue ? BSContainer::Continue : BSContainer::Stop;
+    return bContinue ? BSContainer::kContinue : BSContainer::kStop;
 }
 
 // @f4-second-body 0x140c03060

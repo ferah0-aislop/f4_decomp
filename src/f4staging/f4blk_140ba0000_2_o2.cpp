@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ba2170
 namespace f4m_140ba2170 {
@@ -878,7 +879,9 @@ void FUN_140ba2e70(Object* apThis)
 namespace f4m_140ba2ef0 {
 enum EQUIP_TYPE { EQUIP_TYPE_NONE, EQUIP_TYPE_EQUIPPED };
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {

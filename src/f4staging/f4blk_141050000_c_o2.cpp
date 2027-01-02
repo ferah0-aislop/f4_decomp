@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "TBO_InstanceData.h"
 #include "ATTACK_STATE_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14105c160
 namespace f4m_14105c160 {
@@ -307,10 +308,9 @@ class TESForm;
 class BGSLocation;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // An object together with its (reference-counted) instance data.

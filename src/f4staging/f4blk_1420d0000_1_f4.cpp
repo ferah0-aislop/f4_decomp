@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1420d1140
 namespace f4m_1420d1140 {
@@ -910,10 +911,7 @@ namespace Scaleform
 
             namespace Abc
             {
-                enum NamespaceKind
-                {
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 
                 enum MultinameKind
                 {

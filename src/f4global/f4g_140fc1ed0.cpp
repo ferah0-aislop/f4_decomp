@@ -1,17 +1,13 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 class ActorValueInfo;
 class EffectItem;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 namespace MagicSystem

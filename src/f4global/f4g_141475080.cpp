@@ -31,11 +31,6 @@ namespace BSScript
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
 }
 
 struct BSTSmartPointerIntrusiveRefCount

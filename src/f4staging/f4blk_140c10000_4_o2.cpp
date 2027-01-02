@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c14000
 namespace f4m_140c14000 {
@@ -165,11 +166,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct AddStackFunctor

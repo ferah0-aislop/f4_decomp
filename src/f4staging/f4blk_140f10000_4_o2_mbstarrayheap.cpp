@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f14ec0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,12 +23,8 @@ class BSTArray;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template BSTArrayConstIterator: member, protected constructor, copy constructor, destructor, operator!=, operator*, operator++)
@@ -187,7 +184,7 @@ public:
     BSContainer::ForEachResult operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, bool& abRemove) const
     {
         abRemove = !BSPointerHandleManagerInterface<Actor, HandleManager>::IsValid(handle);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -197,8 +194,8 @@ template <>
 void BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>::ConditionalRemove<lambda_148230801d3d009e2122a3816ada04b4>(const lambda_148230801d3d009e2122a3816ada04b4& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > > iter(*this, 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != BSTArrayIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >(*this, size) && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (iter != BSTArrayIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >(*this, size) && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
 

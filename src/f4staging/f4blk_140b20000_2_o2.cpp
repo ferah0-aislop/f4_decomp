@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BGSKeyword.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b226c0
 namespace f4m_140b226c0 {
@@ -120,11 +121,9 @@ uint32_t FUN_140b22ae0(char* arg0, char* arg1)
 namespace f4m_140b22c80 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -154,11 +153,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -205,7 +204,7 @@ struct FindKeywordIndicesFunctor
         if (pKeyword == rEntryB.pKeyword)
             ruiIndexB = ruiIndex;
         ++ruiIndex;
-        return ruiIndexA != 0xffffffff && ruiIndexB != 0xffffffff ? BSContainer::Stop : BSContainer::Continue;
+        return ruiIndexA != 0xffffffff && ruiIndexB != 0xffffffff ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const SortEntry& rEntryA;

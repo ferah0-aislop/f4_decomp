@@ -23,6 +23,7 @@
 #include "NiAVObject.h"
 #include "NiMatrix3.h"
 #include "PROCESS_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -640,7 +641,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace {

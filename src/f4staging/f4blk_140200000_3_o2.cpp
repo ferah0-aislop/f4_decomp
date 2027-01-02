@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140203090
 namespace f4m_140203090 {
@@ -38,7 +39,8 @@ uint64_t FUN_140203090(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 // @f4 0x1402030e0
 namespace f4m_1402030e0 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils {

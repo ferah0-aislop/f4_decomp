@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14054b060
 namespace f4m_14054b060 {
@@ -1115,11 +1116,9 @@ int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace anonymous_namespace_14054bca0

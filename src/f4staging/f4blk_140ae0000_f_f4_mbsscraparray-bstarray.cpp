@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140aef450
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -558,12 +559,7 @@ class BGSInventoryItem;
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 struct FillEquippedDamageTypesFunctor;
@@ -830,12 +826,7 @@ class BGSInventoryItem;
 // src: PDB 1.10.155 (enum BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 struct FillEquippedResistTypesClosure;

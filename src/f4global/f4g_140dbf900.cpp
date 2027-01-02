@@ -10,6 +10,7 @@
 #include "MagicSystem_CastingSource.h"
 #include "TESEnchantableForm.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 class Actor;
 class ActorValueInfo;
@@ -24,11 +25,6 @@ class TESObjectARMO;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 namespace MagicSystem
@@ -663,7 +659,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         SetSelectedSpell(eSource, 0);
                     if (pammo)
                     {
-                        if (!pCurrentProcess || pCurrentProcess->ForEachEquippedWeapon(EquippedAmmoFunctor(pammo)) != BSContainer::Stop)
+                        if (!pCurrentProcess || pCurrentProcess->ForEachEquippedWeapon(EquippedAmmoFunctor(pammo)) != BSContainer::kStop)
                         {
                             if (TESAmmo::GetReloadsWithAmmoRef(pammo))
                             {

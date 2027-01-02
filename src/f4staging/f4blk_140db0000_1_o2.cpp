@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db14b0
 namespace f4m_140db14b0 {
@@ -220,7 +221,8 @@ class Actor;
 extern void FUN_140e749c0(AIProcess*, Actor*, int);
 extern TESForm* FUN_140152c90(unsigned);
 extern bool FUN_140f92450(Actor&, TESActionData&, const BSFixedString&);
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
     char actorData[0x300-0x138];
@@ -255,7 +257,7 @@ BSContainer::ForEachResult Actor::OnPlayIdle(const MovementMessagePlayIdle& arPl
     IMovementSelectIdle* select = spMovementController ?
         static_cast<IMovementSelectIdle*>(spMovementController->QueryInterface(DAT_146594690)) : 0;
     if (!played && select) select->IdleFailed();
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140db14e0
 

@@ -5,15 +5,14 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402b7290
 namespace f4m_1402b7290 {
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Unknown1402b7290Element;

@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ae0a0
 namespace f4m_1401ae0a0 {
@@ -99,11 +100,9 @@ class TESObjectREFR;
 // src: reasoned name for the result that controls inventory traversal.
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -272,10 +271,9 @@ uint32_t ItemVisitor::FUN_1401ae380(void** item) {
 namespace f4m_1401ae420 {
 // src: modding community (BSContainer::ForEachResult)
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // A 32-bit handle passed by value with its own copy constructor (so it travels through a copied temporary).
@@ -870,11 +868,9 @@ void Collection1401aed90::FUN_1401aed90(void* argument)
 namespace f4m_1401aede0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -933,8 +929,8 @@ public:
     BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) const
     {
         if (arItem.FindAndWriteStackData(rCompare, rWrite, false, rRef) && !rbWriteAll)
-            return BSContainer::Stop;
-        return BSContainer::Continue;
+            return BSContainer::kStop;
+        return BSContainer::kContinue;
     }
 
     BGSInventoryItem::StackDataCompareFunctor& rCompare;
@@ -949,11 +945,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

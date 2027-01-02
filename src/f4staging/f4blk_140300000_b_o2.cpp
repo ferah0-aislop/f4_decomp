@@ -12,6 +12,7 @@
 #include "TESFile.h"
 #include "BGSInventoryItem.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14030b020
 namespace f4m_14030b020 {
@@ -370,10 +371,8 @@ class ContainerItemExtra;
 
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // An object and its stacks.  src: PC_PDB_2019 (BGSInventoryItem)
@@ -450,7 +449,7 @@ struct Unknown14030b5a0 {
                 found.Add(object);
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -468,8 +467,8 @@ public:
 
 BSContainer::ForEachResult TESContainer::FUN_14030b5a0(Unknown14030b5a0& arFunc) const
 {
-    BSContainer::ForEachResult result = BSContainer::FER_CONTINUE;
-    for (uint32_t i = 0; i < uiNumContainerObjects && result == BSContainer::FER_CONTINUE; ++i) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (uint32_t i = 0; i < uiNumContainerObjects && result == BSContainer::kContinue; ++i) {
         ContainerObject* object = pContainerObjectsA[i];
         if (object) {
             result = arFunc(*object);

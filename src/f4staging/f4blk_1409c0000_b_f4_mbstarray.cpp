@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409cb8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -33,11 +34,8 @@ struct INSTANCE_FILTER;
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -428,7 +426,7 @@ public:
             InventoryItemIterator kEnd(pList->uiSize == 0 ? 0 : pList->pData + pList->uiSize);
             for (; kIter != kEnd; ++kIter)
             {
-                if (arFunctor(*kIter) != BSContainer::CONTINUE)
+                if (arFunctor(*kIter) != BSContainer::kContinue)
                     break;
             }
         }

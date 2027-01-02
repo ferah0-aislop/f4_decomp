@@ -15,16 +15,15 @@
 #include "BGSInventoryList.h"
 #include "ContainerObject.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041f080
 namespace f4m_14041f080 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BaseFormComponent
@@ -131,11 +130,9 @@ namespace f4m_14041f160 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (TESForm)
@@ -577,11 +574,9 @@ class TESBoundObject;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSReadWriteLock
@@ -709,7 +704,7 @@ public:
     public:
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack* apStack)
         {
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             bool bAnyStack = uiStackID == (unsigned int)-1;
             if (!bAnyStack && uiStackID)
             {
@@ -719,7 +714,7 @@ public:
             {
                 bEquipped = (apStack->usFlags & 7) != 0;
                 if (bEquipped || !bAnyStack)
-                    eResult = BSContainer::FER_STOP;
+                    eResult = BSContainer::kStop;
             }
             return eResult;
         }
@@ -752,8 +747,8 @@ void TESObjectREFR::ForEachEquippedItem(T& arFunctor) const
         if (FUN_1401a6c20(&*it, 0) && it->pObject == arFunctor.pObject)
         {
             BGSInventoryItem::Stack* pStack = it->pStackData;
-            BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-            for (; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->pNextStack)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            for (; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
                 eResult = arFunctor(pStack);
             break;
         }
@@ -850,7 +845,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -982,7 +979,9 @@ int Owner_14041fb30::FUN_14041fb30(Query_14041fb30* query)
 
 // @f4 0x14041fbd0
 namespace f4m_14041fbd0 {
-namespace BSContainer { enum ForEachResult { kContinue = 0, kStop = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class BSExtraData { public: char unk00[0x18]; unsigned int iID; };
 struct BGSOutfit { char unk00[0x14]; unsigned int iFormID; };
 struct FindOutfitFunctor { const BGSOutfit* rOutfit; void* pTargetObj; unsigned char bFound; };
@@ -999,7 +998,7 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>(FindOutfitFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::kStop;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     Stack* pStack = spStackData;
     while (pStack)
     {
@@ -1017,8 +1016,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>
             bFound = false;
         arFunctor.bFound = (unsigned char)bFound;
         pStack = pStack->spNext;
-        eResult = ((unsigned char)bFound != 0) ? BSContainer::kContinue : BSContainer::kStop;
-        if (eResult == BSContainer::kStop)
+        eResult = ((unsigned char)bFound != 0) ? BSContainer::kStop : BSContainer::kContinue;
+        if (eResult == BSContainer::kContinue)
             continue;
         break;
     }
@@ -1032,11 +1031,9 @@ class TESObjectREFR;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <int A, int B>
@@ -1094,11 +1091,11 @@ class TESObjectREFR::FindRefFunctor
 public:
     BSContainer::ForEachResult operator()(ExtraDataList* apList)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apList->GetOriginalReferenceHandle() == MakeRefHandle(&rRef))
         {
             bFound = true;
-            eResult = BSContainer::FER_STOP;
+            eResult = BSContainer::kStop;
         }
         else
         {
@@ -1134,8 +1131,8 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<TESObjectREFR::FindRefFunctor>(TESObjectREFR::FindRefFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (Stack* pStack = pStackData; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->pNextStack)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
         eResult = arFunctor(pStack->pExtra);
     return eResult;
 }
@@ -1154,7 +1151,9 @@ inline Handle fromRef(TESObjectREFR* ref) {
 class ExtraDataList { public: Handle FUN_14008b620() const; };
 class BSExtraData;
 BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList*);
-namespace BSContainer { enum ForEachResult { Stop,Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class FindTextDataFunctor {
 public:
     TESObjectREFR* reference;
@@ -1164,7 +1163,7 @@ public:
         unsigned target = fromRef(reference).id;
         if (list->FUN_14008b620().id == target) {
             text = GetTextDisplayDataExtraData(list);
-            result = BSContainer::Stop;
+            result = BSContainer::kStop;
         }
         return result;
     }
@@ -1177,8 +1176,8 @@ public:
     template<class F> BSContainer::ForEachResult ForEachExtraList(F&) const;
 };
 template<> BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList(FindTextDataFunctor& visit) const {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (Stack* node=stack; result == BSContainer::Continue && node; node=node->next) result = visit(node->extra);
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (Stack* node=stack; result == BSContainer::kContinue && node; node=node->next) result = visit(node->extra);
     return result;
 }
 }   // namespace f4m_14041fd20
@@ -1191,10 +1190,9 @@ class ExtraDataList;
 
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

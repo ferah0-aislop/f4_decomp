@@ -6,11 +6,13 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14074f3c0
 namespace f4m_14074f3c0 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSReadWriteLock {

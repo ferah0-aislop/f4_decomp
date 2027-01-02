@@ -9,14 +9,10 @@
 #include "BSPointerHandle.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 
@@ -82,8 +78,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -142,7 +138,7 @@ struct ForEachContainerObjectFindFormID
             NiPointer<TESObjectREFR> spRefr(GetSmartPointer(arStack.spExtra->GetOriginalReferenceHandle()));
             if (spRefr && spRefr->iFormID == rFind.uiFormID)
                 rFind.bFound = true;
-            return rFind.bFound ? BSContainer::Stop : BSContainer::Continue;
+            return rFind.bFound ? BSContainer::kStop : BSContainer::kContinue;
         }
 
         ForEachContainerObjectFindFormID& rFind;
@@ -157,7 +153,7 @@ struct ForEachContainerObjectFindFormID
             StackVisitor kStackVisitor = { *this };
             arItem.ForEachStack(kStackVisitor);
         }
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     unsigned int uiFormID;
@@ -190,8 +186,8 @@ bool TESObjectREFR::HasObjectId(unsigned int aId, bool abSkipRefHandleCheck) con
             else if (!findFormID.bSkipRefHandleCheck)
             {
                 ForEachContainerObjectFindFormID::StackVisitor kStackVisitor = { findFormID };
-                BSContainer::ForEachResult eStackResult = BSContainer::Continue;
-                for (const BGSInventoryItem::Stack* pStack = it->pStackData; eStackResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+                BSContainer::ForEachResult eStackResult = BSContainer::kContinue;
+                for (const BGSInventoryItem::Stack* pStack = it->pStackData; eStackResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
                     eStackResult = kStackVisitor(*pStack);
             }
             if (findFormID.bFound)

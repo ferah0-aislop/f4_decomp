@@ -5,12 +5,14 @@
 #include "BSIntrusiveRefCounted.h"
 #include "TESBoundObject.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140421760
 namespace f4m_140421760 {
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -90,7 +92,7 @@ public:
             stackWeight = (stack.uiCount - adjustedCount) * weight + adjustedCount * adjustedWeight;
         }
         fItemWeight += stackWeight;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -99,9 +101,9 @@ template<>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CalcContainerWeight>(
     CalcContainerWeight& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     Stack* stack = spStackData.ptr;
-    while (result == BSContainer::Continue) {
+    while (result == BSContainer::kContinue) {
         if (!stack)
             break;
         result = arFunctor(*stack);

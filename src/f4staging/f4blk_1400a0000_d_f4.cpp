@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400ad7a0
 namespace f4m_1400ad7a0 {
@@ -92,10 +93,8 @@ class BGSKeyword;
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Visits the references linked to a reference.  src: PC_PDB_2019 TESObjectREFRDef::ILinkedReferenceFunctor
@@ -133,7 +132,7 @@ BSContainer::ForEachResult ForEachLinkedRefChildFunctor::operator()(const ExtraL
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arLink.hREFR, spref);
     rFunctor(arLink.pKeyword, spref);
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 
 }

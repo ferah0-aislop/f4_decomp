@@ -15,6 +15,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 
 
@@ -40,11 +41,6 @@ namespace BSScript
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
 }
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -277,6 +273,6 @@ BSContainer::ForEachResult EventClosure_141337fb0::FUN_1412f0080(const ObjectPtr
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 		pVM->DispatchMethodCall(apRegisteredObj, DAT_145adcb80, kFunc, spCallback);
 	}
-	return BSContainer::Continue;
+	return BSContainer::kContinue;
 }
 

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 namespace Scaleform
 {
@@ -407,11 +408,6 @@ namespace Scaleform
                 SPtr<Instances::fl::Namespace> DefXMLNamespace;
                 Value* PrevFirstStackPos;
                 Value Invoker;
-            };
-
-            enum BuiltinType
-            {
-                NumBuiltins = 65
             };
 
             template <class T, int Count>

@@ -1,18 +1,13 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include <math.h>
+#include "BSContainer_ForEachResult.h"
 
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace
@@ -221,9 +216,9 @@ namespace
             if (SyncToTransmitter(arNewRcvr, *apTransData))
             {
                 bsynced = true;
-                return BSContainer::Stop;
+                return BSContainer::kStop;
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         };
         FUN_140cca530(DAT_1437895d0, &fnSync);
         return bsynced;

@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140199140
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -99,11 +100,7 @@ struct SubGraphData;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: PC_PDB_2019 (IRaceSubGraphDataFunctor)

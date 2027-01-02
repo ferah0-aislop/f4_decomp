@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c4d0d0
 namespace f4m_140c4d0d0 {
@@ -137,11 +138,9 @@ void* FUN_140c4d180(void* owner, void* value, void* extra)
 namespace f4m_140c4d4b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 1,
-        kStop = 0
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
+    using ::BSContainer::kStop;
 }
 
 template <class T, class Allocator>

@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "BGSInventoryItem.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca6040
 namespace f4m_140ca6040 {
@@ -226,11 +227,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -281,7 +279,7 @@ void ActorUtils::ModifyEquippedItemActorValueProperties(Actor& arActor)
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if ((*it).IsEquipped(0) && kLambda.FUN_140ca7670(*it) != BSContainer::Continue)
+            if ((*it).IsEquipped(0) && kLambda.FUN_140ca7670(*it) != BSContainer::kContinue)
                 break;
         }
     }

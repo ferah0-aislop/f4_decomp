@@ -12,6 +12,7 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140184280
 namespace f4m_140184280 {
@@ -21,11 +22,8 @@ template <class T> class NiPointer;
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
@@ -326,7 +324,9 @@ public:
 
 extern "C" char DAT_1458d45f0[];   // the RTTI object of the decal temp effect
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 // The decal manager's lambda: flags decal temp effects owned by the given cell.
 struct RemoveDecalsInCell
@@ -337,7 +337,7 @@ struct RemoveDecalsInCell
         BSTempEffect* pEffect = arEffect.m_pObject;
         if (pEffect && pEffect->GetRTTI() == reinterpret_cast<const NiRTTI*>(DAT_1458d45f0) && pEffect->pCell == rpCell)
             abRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -401,8 +401,8 @@ template<> template<>
 void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::FUN_140184460(
     const RemoveDecalsInCell& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {
@@ -532,10 +532,8 @@ extern MemoryManager DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The predicate of BGSDecalManager::RemoveAllDecalsFromCell over its emitter array: the cell is held by
@@ -679,11 +677,9 @@ namespace f4m_140184a00 {
 // the lambda's operator() are from the symbols).
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Reference count at +0x08; slot 1 of the vtable frees the object when the count reaches zero.
@@ -778,8 +774,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (curr != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         // Guess: the raw pointer is read into a local before the flag is cleared; the original line is not known.
         BSTempEffect* pItem = *curr;
@@ -850,7 +846,9 @@ public:
 
 extern "C" char DAT_1458d45f0[];   // the RTTI object of the decal temp effect
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 // The decal manager's lambda: flags decal temp effects owned by the given cell.
 struct RemoveDecalsInCell
@@ -861,7 +859,7 @@ struct RemoveDecalsInCell
         BSTempEffect* pEffect = arEffect.m_pObject;
         if (pEffect && pEffect->GetRTTI() == reinterpret_cast<const NiRTTI*>(DAT_1458d45f0) && pEffect->pCell == rpCell)
             abRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -925,8 +923,8 @@ template<> template<>
 void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::FUN_140184bd0(
     const RemoveDecalsInCell& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {
@@ -968,8 +966,10 @@ public:
     static void operator delete(void* memory){MemoryManager::GetSingleton().Deallocate(memory,false);}
 };
 namespace BSContainer {
-    enum ForEachResult { Stop,Continue };
-    template<class T> struct ArrayElementDeleter {ForEachResult operator()(T*& element){delete element;return Continue;}};
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
+    template<class T> struct ArrayElementDeleter {ForEachResult operator()(T*& element){delete element;return kContinue;}};
 }
 template<class T> class BSTArrayConstIterator {
 protected: const T* pCurrent;
@@ -991,8 +991,8 @@ public:
 };
 namespace BSContainer {
 template<class Iterator,class End,class Functor> ForEachResult ForEach(Iterator& current,const End& end,Functor& functor) {
-    for(;current!=end;++current) if(functor(*current)==Stop)return Stop;
-    return Continue;
+    for(;current!=end;++current) if(functor(*current)==kStop)return kStop;
+    return kContinue;
 }
 }
 template<class T,class Allocator> class BSTArray : public Allocator,public BSTArrayBase {

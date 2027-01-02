@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140759170
 namespace f4m_140759170 {
@@ -55,7 +56,8 @@ class NavMeshObstacleManager {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x14075de00 (ProcessNewReferences lambda)

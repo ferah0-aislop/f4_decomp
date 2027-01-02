@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dcd0d0
 namespace f4m_140dcd0d0 {
@@ -574,10 +575,9 @@ namespace f4m_140dcda00 {
 // src: PC_PDB_2019 0x140dcda00
 
 namespace BSContainer {
-    enum ForEachResult {
-        kContinue = 1,
-        kBreak = 0
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
+    using ::BSContainer::kStop;
 }
 
 struct TESBoundObject;
@@ -606,7 +606,7 @@ BSContainer::ForEachResult ActorInventoryFunctor::operator()(const BGSInventoryI
         bFound = true;
         bEquipped = arItem.IsEquipped(0);
         count = (uint16_t)arItem.SumStackCounts();
-        res = BSContainer::kBreak;
+        res = BSContainer::kStop;
     }
     return res;
 }

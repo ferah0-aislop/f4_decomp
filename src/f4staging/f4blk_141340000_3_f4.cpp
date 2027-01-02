@@ -7,6 +7,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413431d0
 namespace f4m_1413431d0 {
@@ -20,11 +21,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

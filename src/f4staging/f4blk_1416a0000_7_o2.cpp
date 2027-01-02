@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1416a7400
 namespace f4m_1416a7400 {
@@ -226,10 +227,8 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSetKeyValuePolicy {

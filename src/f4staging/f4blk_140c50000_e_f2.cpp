@@ -10,12 +10,14 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c5e600
 namespace f4m_140c5e600 {
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>

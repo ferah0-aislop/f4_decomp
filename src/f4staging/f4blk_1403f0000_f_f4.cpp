@@ -9,16 +9,14 @@
 #include "TESForm.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ffea0
 namespace f4m_1403ffea0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -51,11 +49,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -104,9 +102,9 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         Stack* pStack = pStackData;
-        while (eResult == BSContainer::Continue && pStack)   // Q14: result test first keeps the stack walk top-tested, as in the game
+        while (eResult == BSContainer::kContinue && pStack)   // Q14: result test first keeps the stack walk top-tested, as in the game
         {
             eResult = arFunctor(*pStack);
             pStack = pStack->pNextStack;
@@ -151,7 +149,7 @@ struct KeywordItemCountFunctor   // src: reasoned name
             pCurrentObject = arItem.pObject;
             arItem.ForEachStack(*this);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack)
@@ -162,7 +160,7 @@ struct KeywordItemCountFunctor   // src: reasoned name
             if (pOutObjects)
                 AddUnique(*pOutObjects, pCurrentObject);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSScrapArray<TESForm*>* pOutObjects;

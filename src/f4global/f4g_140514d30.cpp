@@ -5,6 +5,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "ExtraDataList.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 
 
@@ -34,11 +35,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
 }
 
 class BGSInventoryItem

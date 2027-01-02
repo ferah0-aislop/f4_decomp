@@ -11,6 +11,7 @@
 #include <new>
 #include <string.h>
 #include "BSResource_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -21,12 +22,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (namespace and enumeration names and enumerators of the stand-in types)
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1,
-		SkipChildren = 2
-	};
 }
 
 // src: PDB 1.10.155 (the constructors, the destructor, its parameters, QString and the member)
@@ -295,7 +290,7 @@ namespace
 		BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spstream;
 		BSResource::GetOrCreateStream(pfilename, spstream, false, 0);
 
-		BSContainer::ForEachResult eResult = BSContainer::Continue;
+		BSContainer::ForEachResult eResult = BSContainer::kContinue;
 		if (spstream.GetPtr() != 0 && spstream->Open(true, true) == BSResource::EC_NONE)
 		{
 			if (spstream->QTotalSize() != 0)
@@ -324,7 +319,7 @@ namespace
 						}
 					}
 
-					for (unsigned int uiLine = 0; uiLine < linesA.size && eResult == BSContainer::Continue; ++uiLine)
+					for (unsigned int uiLine = 0; uiLine < linesA.size && eResult == BSContainer::kContinue; ++uiLine)
 					{
 						BSScrapArray<BSFixedStringCS> linedataA;
 						linedataA.InitialReserve(3);
@@ -337,7 +332,7 @@ namespace
 			spstream->Close();
 		}
 
-		if (eResult == BSContainer::Continue)
+		if (eResult == BSContainer::kContinue)
 		{
 			BSFixedString defaultname;
 			BSFixedStringCS defaultdisplay;

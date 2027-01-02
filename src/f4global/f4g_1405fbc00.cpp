@@ -25,6 +25,7 @@
 #include "BSPointerHandleManager.h"
 #include "TESCondition.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager (declared only here).
 
@@ -46,13 +47,6 @@ enum PATHING_MESSAGE_TYPE
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // BSHandleRefObject: shared header BSHandleRefObject.h (via TESObjectREFR.h).
@@ -295,7 +289,7 @@ BSContainer::ForEachResult lambda_8420aa5de5113fd768680bc6d98bfd44::operator()(T
 {
     if (apData && apData->spPathMessageQueue.pPtr)
     {
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     if (!apData || !arQuest.IsAliasedRef(__this->uiTargetAlias, apData->hReference))
@@ -322,5 +316,5 @@ BSContainer::ForEachResult lambda_8420aa5de5113fd768680bc6d98bfd44::operator()(T
         apData->_TeleportPath.~TeleportPath();
         MemoryManager::Instance().Deallocate(apData, false);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

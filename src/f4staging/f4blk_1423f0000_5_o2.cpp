@@ -10,6 +10,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_DICommandType.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GStatRenderer.h"
 
 // @f4 0x1423f5940
 namespace f4m_1423f5940 {
@@ -298,21 +299,13 @@ class StrideArray
 };
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
+using ::Scaleform::GStatRenderer;
+using ::Scaleform::StatRender_Mem;
+using ::Scaleform::StatRender_RenderPipeline_Mem;
+using ::Scaleform::StatRender_MeshCacheMgmt_Mem;
+using ::Scaleform::StatRender_Context_Mem;
+using ::Scaleform::StatRender_TreeCache_Mem;
+using ::Scaleform::StatRender_TextureManager_Mem;
 }
 namespace Scaleform { namespace Render {
     template <typename T>

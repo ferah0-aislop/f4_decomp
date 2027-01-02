@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d43200
 namespace f4m_140d43200 {
@@ -92,7 +93,9 @@ void FUN_140d43200(RefArray* arr, void*, bool removeFast) {
 namespace f4m_140d43940 {
 // TESDataHandler::ForEachFormOfType<`anonymous namespace'::FindStartingWorld>
 // src: PC_PDB_2019 0x140d43940
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class BSFixedString
 {

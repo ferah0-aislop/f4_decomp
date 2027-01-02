@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140427070
 namespace f4m_140427070 {
@@ -728,10 +729,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryList {
@@ -774,7 +773,7 @@ BSContainer::ForEachResult CalcContainerWeight::operator()(const BGSInventoryIte
         fWeight = (arStack.uiCount - uiModified) * fBaseWeight + uiModified * fModifiedWeight;
     }
     fItemWeight += fWeight;
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140427d40
 

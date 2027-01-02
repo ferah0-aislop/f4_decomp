@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141d33110
 namespace f4m_141d33110 {
@@ -1046,11 +1047,9 @@ extern "C" void FUN_141d33bb0(void* self, void* arg2, void* arg3)
 namespace f4m_141d33be0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSGraphics::CubeMapRenderTargetProperties  // src: PDB 1.10.155

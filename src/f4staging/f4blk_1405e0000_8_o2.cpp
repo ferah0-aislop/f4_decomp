@@ -12,16 +12,15 @@
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
 #include "ForEachResult_1405e77c0.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405e8140
 namespace f4m_1405e8140 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSBaseAlias;
@@ -370,11 +369,9 @@ namespace f4m_1405e83e0 {
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm;
@@ -629,7 +626,9 @@ int ItemArray::FUN_1405e8740(const ItemVisitor& visitor)
 // @f4 0x1405e87b0
 namespace f4m_1405e87b0 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSDialogueBranch;
@@ -659,7 +658,7 @@ public:
         {
             if ((!pBranch || topic->ownerBranch == pBranch) && topic->data.subtype == eSubtype)
                 pResult = topic;
-            return pResult ? BSContainer::Stop : BSContainer::Continue;
+            return pResult ? BSContainer::kStop : BSContainer::kContinue;
         }
     };
 };
@@ -689,10 +688,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;
@@ -914,11 +913,9 @@ int NodeArray::FUN_1405e8a00() {
 namespace f4m_1405e8a80 {
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSScene
@@ -979,10 +976,9 @@ BSTArray<BGSScene*, BSTArrayHeapAllocator>::ForEach<TESQuest::RestartSceneAction
 // @f4 0x1405e8af0
 namespace f4m_1405e8af0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1060,7 +1056,7 @@ public:
                     apScene->RunScene();
                 }
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         TESQuest* pQuest;
@@ -1074,10 +1070,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -1236,11 +1232,9 @@ namespace f4m_1405e8e30 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR>, reduced)
@@ -1342,11 +1336,9 @@ namespace f4m_1405e8ef0 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 (enum name)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1446,11 +1438,9 @@ class BGSLocation;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // BSUntypedPointerHandle<21, 5>: BSUntypedPointerHandle_21_5.h has the layout only. The game's handle has a user-declared

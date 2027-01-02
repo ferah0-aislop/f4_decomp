@@ -11,6 +11,7 @@
 #include "BaseExtraList.h"
 #include "BGSLoadGameBuffer.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -127,7 +128,6 @@ struct ActorVisitor {
     TESObjectREFR **actor;
 };
 namespace BSContainer {
-enum ForEachResult { Continue, Stop };
 }
 extern BSContainer::ForEachResult FUN_1400a5b50(void *, const ActorVisitor &);
 extern BSContainer::ForEachResult FUN_1400a5a80(void *, const LinkedRefVisitor &);

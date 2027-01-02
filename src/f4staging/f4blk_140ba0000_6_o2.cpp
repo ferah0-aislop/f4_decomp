@@ -9,6 +9,7 @@
 #include "BGSInventoryItem.h"
 #include "ContainerObject.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ba6040
 namespace f4m_140ba6040 {
@@ -872,7 +873,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {
@@ -1161,7 +1164,9 @@ int FUN_140ba6e60(Scan* scan, ScanState* state)
 // @f4 0x140ba6f50
 namespace f4m_140ba6f50 {
 // BGSInventoryItem::ForEachStack<<lambda_8a9ad0e58934075848bbf27337d2ca79> > (src: PC_PDB_2019 0x140ba6f50)
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 
 struct IndexArray_140ba6f50

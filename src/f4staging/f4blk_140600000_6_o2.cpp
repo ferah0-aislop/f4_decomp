@@ -7,6 +7,7 @@
 #include <new>
 #include <malloc.h>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140606480
 namespace f4m_140606480 {
@@ -155,11 +156,9 @@ BGSCharacterMorph::BONE_MODIFIER_MIN_MAX* TESRace::GetBodyMorphBoneModifiers(SEX
 namespace f4m_140606590 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -207,11 +206,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -284,7 +283,7 @@ public:
                 break;
             }
         }
-        return rpPreset ? BSContainer::Stop : BSContainer::Continue;
+        return rpPreset ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const unsigned int& ruiID;

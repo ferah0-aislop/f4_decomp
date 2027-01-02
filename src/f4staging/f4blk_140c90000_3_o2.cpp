@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include "TESAudio_CategoryDuckingType.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c93210
 namespace f4m_140c93210 {
@@ -615,11 +616,8 @@ uint32_t FUN_140c93b00(uint8_t* arr, const uint64_t* key, uint32_t start)
 namespace f4m_140c93b70 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace TESAudio

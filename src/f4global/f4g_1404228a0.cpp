@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -17,13 +18,6 @@ inline void operator delete(void* apPtr)
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class TESObjectREFR;
@@ -217,7 +211,7 @@ public:
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(aRefHndl);
         if (spref.getPtr() != 0)
             StopLoopingSoundOnRefr(*spref, 0);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

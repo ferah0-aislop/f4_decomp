@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e8a690
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -26,12 +27,8 @@ namespace f4m_140e8a690 {
 // game's code inlines it.// src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the enumerator used here)
@@ -169,7 +166,7 @@ struct FireLocationGenerator
     {
         arEquippedWeapon.QData()->GenerateFireLocationData(arActor, arEquippedWeapon.QWeapon(),
                                                            arEquippedWeapon.QEquipIndex());
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const Actor& arActor;
@@ -196,7 +193,7 @@ template <>
 BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedWeaponForwarder>(
     unsigned char aeFormType, const EquippedWeaponForwarder& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     BSAutoLock<BSSpinLock> locker(GetEquippedItemArrayLock());
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>* pitems = GetEquippedItemArray();
     if (pitems)
@@ -206,7 +203,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedWeaponForwarde
             if (item.QItem().QObject()->GetFormType() == aeFormType)
             {
                 result = arFunctor(item);
-                if (result != BSContainer::Continue)
+                if (result != BSContainer::kContinue)
                     break;
             }
         }

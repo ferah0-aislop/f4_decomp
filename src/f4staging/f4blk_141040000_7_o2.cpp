@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141047240
 namespace f4m_141047240 {
@@ -776,10 +777,9 @@ namespace f4m_141047be0 {
 // src: PC_PDB_2019 0x141047be0
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TBO_InstanceData;
@@ -837,7 +837,7 @@ BSContainer::ForEachResult FUN_141047be0(
 {
     BSTSmartPointer<CombatInventoryItem>* it = self->begin();
     BSTSmartPointer<CombatInventoryItem>* last = self->end();
-    BSContainer::ForEachResult result = BSContainer::CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     ItemRef cur;
     for (; it != last; ++it) {
         cur.p = (CombatItem*)it->ptr;
@@ -847,8 +847,8 @@ BSContainer::ForEachResult FUN_141047be0(
                        functor.target->spInstanceData.ptr == tmp.spInstanceData.ptr) ? 1u : 0u;
             *functor.out = (*(unsigned char*)&eq) ? (CombatInventoryItem*)cur.p : 0;
         }
-        result = (*functor.out == 0) ? BSContainer::CONTINUE : BSContainer::STOP;
-        if (result != BSContainer::CONTINUE)
+        result = (*functor.out == 0) ? BSContainer::kContinue : BSContainer::kStop;
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

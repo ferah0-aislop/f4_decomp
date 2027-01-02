@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "PROCESS_TYPE.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dba9e0
 namespace f4m_140dba9e0 {
@@ -22,11 +23,8 @@ class TESObjectWEAP;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the enum name); its one enumerator is a stand-in for the value the weapon search below passes
@@ -126,7 +124,7 @@ public:
         auto visit = [&]() { return arFunctor(*it); };
         for (const_iterator itEnd = end(); it != itEnd; ++it)
         {
-            if (visit() != BSContainer::Continue)
+            if (visit() != BSContainer::kContinue)
                 break;
         }
     }

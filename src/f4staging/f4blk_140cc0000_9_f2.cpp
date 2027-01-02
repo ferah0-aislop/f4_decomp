@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc90e0
 namespace f4m_140cc90e0 {
@@ -117,7 +118,8 @@ namespace f4m_140cc9e10 {
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class K, class T> struct RadioMap {

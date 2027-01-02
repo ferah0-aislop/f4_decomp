@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSLocation;
 class BGSScene;
@@ -14,7 +15,6 @@ class IAIWorldLocation;
 // src: reasoned (a container walk continues on 0 and stops on 1)
 namespace BSContainer
 {
-    enum ForEachResult { kContinue = 0, kStop = 1 };
 }
 
 template <unsigned Bit>
@@ -125,7 +125,7 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
 
     Actor* pTalkActor = sptalkactor.m_pObject;
     Actor* pStartActor = this->pStartActor;
-    BSContainer::ForEachResult result = BSContainer::kStop;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (pTalkActor == nullptr)
         return result;
     if (pStartActor != nullptr)
@@ -197,7 +197,7 @@ BSContainer::ForEachResult RandomDialogueFunctor::operator()(const BSPointerHand
                             FUN_140d89690(this->pStartActor, &hStartHandle);
                         if (pTalkProcess->pHigh != nullptr)
                             pTalkProcess->pHigh->hDialogTarget.iBits = pActorHandle->iBits;
-                        result = BSContainer::kContinue;
+                        result = BSContainer::kStop;
                     }
                 }
             }

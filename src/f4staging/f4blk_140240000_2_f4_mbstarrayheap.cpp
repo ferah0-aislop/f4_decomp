@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140242160
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,11 +15,7 @@ class TESObjectREFR;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue,
-        kStop
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 namespace PowerUtils

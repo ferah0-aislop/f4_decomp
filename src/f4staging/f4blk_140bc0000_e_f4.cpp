@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bce460
 namespace f4m_140bce460 {
@@ -208,10 +209,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Copies a string without its carriage returns.

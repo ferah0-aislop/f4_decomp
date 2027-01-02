@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14105c8b0
 namespace f4m_14105c8b0 {
@@ -69,11 +70,8 @@ inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor> handle)
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (<lambda_046db60ea36cc45748cbc251cb19c566>, a lambda of Game/AI/Combat/CombatMagicCaster.cpp
@@ -218,11 +216,8 @@ inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor> handle)
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/AI/Combat/CombatMagicCaster.cpp that takes each live actor)

@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f03ba0
 namespace f4m_140f03ba0 {
@@ -23,10 +24,8 @@ class TESObjectREFR;
 
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectCELL {
@@ -168,11 +167,8 @@ class HandleManager;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 

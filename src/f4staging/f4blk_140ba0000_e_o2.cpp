@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bae2e0
 namespace f4m_140bae2e0 {
@@ -131,10 +132,9 @@ bool FUN_140bae330(void* key, uint8_t mode, void* out, uint8_t flag)
 // @f4 0x140bae820
 namespace f4m_140bae820 {
 namespace BSContainer {
-enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 

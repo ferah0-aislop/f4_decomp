@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402fe850
 namespace f4m_1402fe850 {
@@ -67,11 +68,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSTScatterTableDefaultKVStorage

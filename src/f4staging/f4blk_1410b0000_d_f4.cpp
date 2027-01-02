@@ -4,12 +4,15 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410bd660
 namespace f4m_1410bd660 {
 // StaticAvoidNodeManager::ForEachAvoidNode<<lambda_5d91e673d4412315e1...> >
 // src: PC_PDB_2019 0x1410bd660
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 struct Lambda_1410bd660 { void* pCapture; };
 
@@ -255,10 +258,9 @@ uint32_t FUN_1410bd900(Owner* owner, Visitor& visitor)
 // @f4 0x1410bd990
 namespace f4m_1410bd990 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -414,10 +416,9 @@ uint32_t FUN_1410bda90(Owner* owner, Visitor& visitor)
 // @f4 0x1410bdbb0
 namespace f4m_1410bdbb0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c28430
 namespace f4m_140c28430 {
@@ -230,11 +231,8 @@ public:
 // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 extern BSPointerHandle<TESObjectREFR> DAT_1438cce04;

@@ -11,6 +11,7 @@
 #include "TESDescription.h"
 #include "BGSPickupPutdownSounds.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402121a0
 namespace f4m_1402121a0 {
@@ -215,11 +216,9 @@ class BGSKeyword;
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32

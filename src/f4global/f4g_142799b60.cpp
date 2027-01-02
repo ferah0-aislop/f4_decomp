@@ -8,6 +8,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x142799b60 (function name, parameter and local names)
 
@@ -22,11 +23,6 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 struct MemoryContextScope

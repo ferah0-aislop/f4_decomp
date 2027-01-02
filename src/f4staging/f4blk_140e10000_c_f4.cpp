@@ -9,6 +9,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e1c0b0
 namespace f4m_140e1c0b0 {
@@ -176,11 +177,8 @@ void ActorEquipManager::UnequipSpell(Actor* apActor, SpellItem* apSpell, const B
 namespace f4m_140e1c690 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 enum ENUM_FORM_ID
@@ -269,7 +267,7 @@ void ActorEquipManager::UnequipFormType(Actor& arActor, ENUM_FORM_ID aeFormType,
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
             const BGSInventoryItem* pItem = &*it;
-            if (HasIndexedStackActivity(pItem, 0) && kFunctor(*pItem) != BSContainer::Continue)
+            if (HasIndexedStackActivity(pItem, 0) && kFunctor(*pItem) != BSContainer::kContinue)
                 break;
         }
     }

@@ -5,6 +5,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BGSLocalizedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d47d0
 namespace f4m_1402d47d0 {
@@ -140,11 +141,8 @@ void BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator>::Construc
 namespace f4m_1402d4f00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Only Remove is a symbol name here; ConditionalRemove, iterator, GetData, begin, end, IteratorAt and RemoveAt are reasoned names.
@@ -188,8 +186,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor)
 {
     iterator iter = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (iter != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove;
         eResult = aFunctor(*iter, bRemove);
@@ -238,7 +236,7 @@ namespace
         BSContainer::ForEachResult operator()(BGSInstanceNamingRules::RuleData& arRule, bool& abRemove) const
         {
             abRemove = arRule.ucRemove != 0;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     };
 
@@ -247,7 +245,7 @@ namespace
         BSContainer::ForEachResult operator()(BGSInstanceNamingRules::RuleSet& arRuleSet) const
         {
             arRuleSet.Rules.ConditionalRemove(RemoveFlaggedRules());
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     };
 }
@@ -256,8 +254,8 @@ namespace
 template <class Functor>
 void BGSInstanceNamingRules::ForEachRuleSet(const Functor& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (uint32_t i = 0; eResult == BSContainer::Continue && i < 10; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (uint32_t i = 0; eResult == BSContainer::kContinue && i < 10; ++i)
         eResult = arFunctor(pRuleSetA[i]);
 }
 

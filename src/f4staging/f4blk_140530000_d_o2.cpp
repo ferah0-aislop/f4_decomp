@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14053d010
 namespace f4m_14053d010 {
@@ -594,11 +595,8 @@ struct BSTObjectArenaScrapAlloc
 // src: PC_PDB_2019 return type
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 arena layout and callee symbols

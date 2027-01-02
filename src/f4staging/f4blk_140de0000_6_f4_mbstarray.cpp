@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140de67e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -229,7 +230,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -286,7 +289,7 @@ public:
 
 BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInventoryItem& arItem)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (arItem.pObject == pObj) {
         ExtraDataList* pExtra = arItem.spStackData->pExtra;
         NiPointer<TESObjectREFR> spref = GetSmartPointer(pExtra->GetOriginalReferenceHandle());
@@ -301,7 +304,7 @@ BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInvent
             rSourceRef.RemoveItem(data);
             iNumber += rSourceRef.GetInventoryObjectCount(pObj) - uiBefore;
         }
-        eResult = BSContainer::FER_STOP;
+        eResult = BSContainer::kStop;
     }
     return eResult;
 }

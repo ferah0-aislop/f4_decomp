@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402261e0
 namespace f4m_1402261e0 {
@@ -295,7 +296,8 @@ int FUN_140226ad0(TES_14053fd70* self, ForEachReferenceFunc_14053fd70& arFunc) {
 // @f4 0x140226b60
 namespace f4m_140226b60 {
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 using BSContainer::ForEachResult;
 
@@ -408,7 +410,7 @@ struct lambda_1b331e4343800d0e4e1fa335c350a4a7 {
     {
         if (pCell->GetWorldSpace() == rpCell->GetWorldSpace())
             FUN_140227ca0(pCell, rVisitReferences);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -427,7 +429,7 @@ ForEachResult TES::ForEachLoadedCell<lambda_1b331e4343800d0e4e1fa335c350a4a7>(co
         result = arFunc(pCell);
     } else {
         result = FUN_140223ad0(pGridCellA, arFunc, apStartCell);
-        if (result == BSContainer::Continue) {
+        if (result == BSContainer::kContinue) {
             TESObjectCELL* pSkyCell = GetSkyCell();
             if (pSkyCell && pSkyCell->cCellState == 8)
                 result = FUN_140212f10(arFunc, pSkyCell);
@@ -445,7 +447,8 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class LambdaD67039b4 { public: void* pArg; };
 typedef LambdaD67039b4 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 class TESObjectCELL;
 class GridCellArray {
@@ -524,7 +527,8 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class Lambda0d86108d;
 typedef Lambda0d86108d LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -606,7 +610,8 @@ struct NiFogProperty;
 class lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 class lambda_e6d372fb0353050c23c27b164e4f5965 : public lambda_3f2169ccefc70eb09a2669d4a0b9edc6 {};
 typedef lambda_e6d372fb0353050c23c27b164e4f5965 LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;

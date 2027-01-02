@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiColor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140374040
 namespace f4m_140374040 {
@@ -575,11 +576,8 @@ class BSTArray;
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;

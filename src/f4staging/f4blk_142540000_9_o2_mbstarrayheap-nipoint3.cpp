@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142549f90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -32,11 +33,9 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <int N>

@@ -8,11 +8,13 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140516360
 namespace f4m_140516360 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class ExtraDataList;
@@ -83,11 +85,11 @@ BSContainer::ForEachResult DisplayInventoryFunctor::operator()(const ExtraDataLi
             uint32_t id = outfit->formID;
             const char* name = dispatch->GetName(outfit);
             FormatBSString(&OutfitString, " - Outfit '%s (%08X)'", name, id);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
         FormatBSString(&OutfitString, " - Outfit 'MISSING (%08X)'", extra->outfitID);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140516360
 

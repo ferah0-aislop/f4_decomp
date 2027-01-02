@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PDB 1.10.155 0x1420bad50 (function name, the local v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -853,18 +854,6 @@ enum MultinameKind
     MN_Invalid = 0x20
 };
 }
-
-// src: PDB 1.10.155 (enumeration and the enumerators of the event names this text uses)
-enum BuiltinType
-{
-    AS3Builtin_added = 29,
-    AS3Builtin_addedToStage = 30,
-    AS3Builtin_removed = 31,
-    AS3Builtin_removedFromStage = 32,
-    AS3Builtin_enterFrame = 34,
-    AS3Builtin_frameConstructed = 35,
-    AS3Builtin_exitFrame = 36
-};
 
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

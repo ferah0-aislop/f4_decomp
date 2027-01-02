@@ -4,6 +4,7 @@
 #include "Scaleform_Render_BlendMode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1420899b0 (function name, the locals ccinfo and pos)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -1085,11 +1086,6 @@ namespace Scaleform
 
         namespace AS3
         {
-            // src: PDB 1.10.155 (enumeration)
-            enum BuiltinType
-            {
-                AS3Builtin_textInput = 62
-            };
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

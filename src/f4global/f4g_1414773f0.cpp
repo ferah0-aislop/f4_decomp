@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::StatsEventList, <lambda_f42dd06617fc23b9f4f6b11ee1a5c7d4> >, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -290,13 +291,6 @@ namespace BSScript
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // The lambda of GameScript::Internal::StatsEventList::Unregister, written out as the closure the compiler generates (its

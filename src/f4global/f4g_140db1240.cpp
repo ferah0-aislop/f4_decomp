@@ -24,6 +24,7 @@
 #include "BSPointerHandleManager.h"
 #include "DEFAULT_OBJECT.h"
 #include "PROCESS_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -57,12 +58,6 @@ namespace PerkValueEvents
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: IncRef and DecRef)
@@ -469,7 +464,7 @@ public:
 // src: PC_PDB_2019 0x140db1240
 BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDoor& arActivateDoor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
 
     if (!pCurrentProcess)
         return eResult;
@@ -496,21 +491,21 @@ BSContainer::ForEachResult Actor::OnActivateDoor(const MovementMessageActivateDo
                     }
                     else
                     {
-                        eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
-                        if (eResult == BSContainer::Stop)
+                        eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::kContinue : BSContainer::kStop;
+                        if (eResult == BSContainer::kStop)
                             uiFlags |= 0x8000000;
                     }
                 }
                 else
                 {
-                    eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::Continue : BSContainer::Stop;
-                    if (eResult == BSContainer::Stop)
+                    eResult = sptesDoor.getPtr()->ActivateRef(this, 0, 1, false, false, false) ? BSContainer::kContinue : BSContainer::kStop;
+                    if (eResult == BSContainer::kStop)
                         uiFlags |= 0x8000000;
                 }
                 if (sptesDoor.getPtr()->GetTeleport() && IsEscortingPlayer())
                 {
                     ClearPath();
-                    eResult = BSContainer::Stop;
+                    eResult = BSContainer::kStop;
                 }
             }
         }

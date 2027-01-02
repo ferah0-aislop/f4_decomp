@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140202b50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,12 +15,8 @@ namespace f4m_140202b50 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -219,7 +216,7 @@ BSContainer::ForEachResult lambda_752d96296264bc5b6a9f808d6546998f::operator()(T
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140202b50
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

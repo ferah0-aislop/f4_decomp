@@ -20,6 +20,7 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "BGSBipedObjectForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
@@ -44,11 +45,9 @@ private:
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -228,7 +227,7 @@ public:
             BGSInventoryItemIterator itEnd(pList->uiSize == 0 ? 0 : pList->pData + pList->uiSize);
             for (; it != itEnd; ++it)
             {
-                if (arFunctor(*it) != BSContainer::CONTINUE)
+                if (arFunctor(*it) != BSContainer::kContinue)
                     break;
             }
         }
@@ -403,7 +402,7 @@ BSContainer::ForEachResult AttachItemFunctor::FUN_1409d3700(TESForm* apForm) con
                             {
                                 for (unsigned int i = 0; i < mods.uiCount; ++i)
                                 {
-                                    if (FUN_1409d3100(pRoot, mods.apMods[i]) != BSContainer::CONTINUE)
+                                    if (FUN_1409d3100(pRoot, mods.apMods[i]) != BSContainer::kContinue)
                                         break;
                                 }
                                 UpdateNode(pRoot);
@@ -432,7 +431,7 @@ BSContainer::ForEachResult AttachItemFunctor::FUN_1409d3700(TESForm* apForm) con
                                     {
                                         for (unsigned int i = 0; i < mods.uiCount; ++i)
                                         {
-                                            if (FUN_1409d3100(pRoot, mods.apMods[i]) != BSContainer::CONTINUE)
+                                            if (FUN_1409d3100(pRoot, mods.apMods[i]) != BSContainer::kContinue)
                                                 break;
                                         }
                                     }
@@ -463,7 +462,7 @@ BSContainer::ForEachResult AttachItemFunctor::FUN_1409d3700(TESForm* apForm) con
             }
         }
     }
-    return bfound ? BSContainer::STOP : BSContainer::CONTINUE;
+    return bfound ? BSContainer::kStop : BSContainer::kContinue;
 }
 
 struct FindArmorStackFunctor;
@@ -510,7 +509,7 @@ struct FindArmorStackFunctor
                 else
                 {
                     uiarmorStackID = 0;
-                    containerResult = BSContainer::STOP;
+                    containerResult = BSContainer::kStop;
                 }
             }
         }
@@ -546,7 +545,7 @@ void PowerArmor::HandleItemTransfer(TESObjectREFR& arArmorFurniture, TESBoundObj
     for (BSTArray<TESForm*>::iterator it = rForms.begin(), itEnd = rForms.end(); it != itEnd; ++it)
     {
         TESForm* pForm = *it;
-        if (pForm && attachItem.FUN_1409d3700(pForm) == BSContainer::STOP)
+        if (pForm && attachItem.FUN_1409d3700(pForm) == BSContainer::kStop)
             break;
     }
     if (!battachesToArmor && !abFromContainer)
@@ -559,10 +558,10 @@ void PowerArmor::HandleItemTransfer(TESObjectREFR& arArmorFurniture, TESBoundObj
             {
                 unsigned int uiarmorStackID = 0;
                 TESBoundObject* pobj = 0;
-                BSContainer::ForEachResult containerResult = BSContainer::CONTINUE;
+                BSContainer::ForEachResult containerResult = BSContainer::kContinue;
                 FindArmorStackFunctor findArmorStack(pobj, pbipObj, arItem, uiarmorStackID, aspItemExtra, containerResult);
                 arArmorFurniture.ForEachInventoryItem(findArmorStack);
-                if (containerResult == BSContainer::STOP)
+                if (containerResult == BSContainer::kStop)
                 {
                     MoveItemToPlayerInventory(arArmorFurniture, *pobj, uiarmorStackID);
                 }

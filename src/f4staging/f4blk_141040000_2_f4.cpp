@@ -19,6 +19,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "MagicSystem_CastingSource.h"
 #include "CombatRange.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -1232,7 +1233,7 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult : int {};
+    using ::BSContainer::ForEachResult;
 }
 
 class MagicItemTraversalFunctor

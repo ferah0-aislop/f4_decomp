@@ -8,10 +8,10 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
-#include "BSContainer_ForEachResult_140d23300.h"
 #include "ContainerObject.h"
 #include "TESEnchantableForm.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd61d0
 namespace f4m_140dd61d0 {
@@ -153,7 +153,9 @@ uint32_t FUN_140dd6380(const InventoryEntries* inventory, const EntryVisit* visi
 
 // @f4 0x140dd6410
 namespace f4m_140dd6410 {
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESBoundObject:public TESForm {};
 class MagicItem:public TESBoundObject {
@@ -221,7 +223,9 @@ template<>BSContainer::ForEachResult TESContainer::ForEachContainerObject<Contai
 
 // @f4 0x140dd6500
 namespace f4m_140dd6500 {
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class ExtraDataList;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;};
@@ -968,10 +972,9 @@ extern "C" uint32_t FUN_140dd6be0(Cls_140dd6be0* self, Cls_140dd6be0_arg* arg)
 // @f4 0x140dd6c90
 namespace f4m_140dd6c90 {
 namespace BSContainer {
-enum ForEachResult {
-    kContinue = 0,
-    kBreak = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 typedef volatile long InterlockedLong;
@@ -1067,7 +1070,7 @@ BSContainer::ForEachResult AIProcess140dd6c90::ForEachEquippedItem(unsigned char
 {
     BSAutoLock140dd6c90 guard(FUN_140e7ace0(this));
     EquippedItemArray140dd6c90* array = FUN_140e7ad00(this);
-    BSContainer::ForEachResult result = BSContainer::kBreak;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (array) {
         for (EquippedItemArray140dd6c90::Iterator it = array->begin(), end = array->end(); it != end; ++it) {
             EquippedItem140dd6c90* item = *it;
@@ -1087,8 +1090,8 @@ namespace f4m_140dd6f10 {
 // items under the equip lock and calls the functor for every item of the given form type.
 
 namespace BSContainer {
-using ::BSContainer::ForEachResult_140d23300;
-using ::BSContainer::Continue;
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct AIProcess_140d23300;
@@ -1126,11 +1129,11 @@ struct Lambda_46c95da931c95f837b881d834a372dc9_140d23300 {
 BSSpinLock* __fastcall FUN_140e7ace0(AIProcess_140d23300* thisPtr);
 EquippedItemArray_140d23300* __fastcall FUN_140e7ad00(AIProcess_140d23300* thisPtr);
 
-BSContainer::ForEachResult_140d23300 __fastcall FUN_140dc8ed0(
+BSContainer::ForEachResult __fastcall FUN_140dc8ed0(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925_140d23300* arFunctor,
 	EquippedItem_140d23300* arItem);
 
-BSContainer::ForEachResult_140d23300 __fastcall FUN_140dd6f10(
+BSContainer::ForEachResult __fastcall FUN_140dd6f10(
 	AIProcess_140d23300* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9_140d23300& arFunctor)
@@ -1140,11 +1143,11 @@ BSContainer::ForEachResult_140d23300 __fastcall FUN_140dd6f10(
 		pLock->Lock();
 	}
 	EquippedItemArray_140d23300* pItems = FUN_140e7ad00(thisPtr);
-	BSContainer::ForEachResult_140d23300 result;
+	BSContainer::ForEachResult result;
 	if (!pItems) {
-		result = BSContainer::Continue;
+		result = BSContainer::kContinue;
 	} else {
-		result = BSContainer::Continue;
+		result = BSContainer::kContinue;
 		EquippedItem_140d23300* pIter = nullptr;
 		if (pItems->uiSize) {
 			pIter = pItems->pData;
@@ -1154,9 +1157,9 @@ BSContainer::ForEachResult_140d23300 __fastcall FUN_140dd6f10(
 			if (pIter->pObject->ucFormType == aeFormType) {
 				result = FUN_140dc8ed0(arFunctor.arFunctor, pIter);
 			} else {
-				result = BSContainer::Continue;
+				result = BSContainer::kContinue;
 			}
-			if (result != BSContainer::Continue) {
+			if (result != BSContainer::kContinue) {
 				break;
 			}
 		}

@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b57310
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -244,12 +245,8 @@ namespace CreationClub
 namespace BSContainer
 {
     // src: PDB 1.10.155 (enumeration ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Mod library Scaleform::GFx::Value object with no shared-map name (src: PDB 1.10.155)
@@ -289,7 +286,7 @@ BSContainer::ForEachResult lambda_b1f9f1be5bfa667e5816c3fc5490d7a8::operator()(c
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b57310
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

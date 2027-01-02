@@ -14,6 +14,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af9200
 namespace f4m_140af9200 {
@@ -227,7 +228,8 @@ public:
     void* heapData; // Shares storage with the inline elements.
 };
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArrayIterator {
@@ -267,8 +269,8 @@ public:
     void ConditionalRemove(const Functor& predicate, bool fast)
     {
         iterator it = begin();
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        while (it != end() && result == BSContainer::Continue) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        while (it != end() && result == BSContainer::kContinue) {
             bool erase;
             result = predicate(*it, erase);
             if (erase) {
@@ -333,7 +335,7 @@ struct RemoveMatchingStack {
             removed = true;
             erase = entry.usStackIndexA.size == 0;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

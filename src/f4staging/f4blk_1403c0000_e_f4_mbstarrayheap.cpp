@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ce980
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,8 @@ namespace f4m_1403ce980 {
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enumerators)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
@@ -136,7 +133,7 @@ struct AttachNodeLambda
             pportalgraph->AttachQAlwaysRenderChild(spNode.m_pObject);
             DAT_1458d0aa8->RegisterDynamicObject(spNode.m_pObject);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSPortalGraph* pportalgraph;
@@ -149,11 +146,11 @@ template <>
 BSContainer::ForEachResult BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::ForEach<AttachNodeLambda>(
     const AttachNodeLambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayIterator<NiPointer<NiNode> > it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;
@@ -173,12 +170,8 @@ namespace f4m_1403ced20 {
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enumerators)
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The heap allocator's buffer accessor, which BSTArray.h declares, with the body of the game's own copy
@@ -290,7 +283,7 @@ struct DetachNodeLambda
             pportalgraph->DetachQAlwaysRenderChild(spNode.m_pObject);
             DAT_1458d0aa8->UnregisterDynamicObject(spNode.m_pObject);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSPortalGraph* pportalgraph;
@@ -303,11 +296,11 @@ template <>
 BSContainer::ForEachResult BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::ForEach<DetachNodeLambda>(
     const DetachNodeLambda& functor)
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BSTArrayIterator<NiPointer<NiNode> > it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         result = functor(*it);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             break;
     }
     return result;

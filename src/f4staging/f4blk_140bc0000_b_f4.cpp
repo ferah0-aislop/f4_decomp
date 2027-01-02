@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "HUDColorTypes.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bcb060
 namespace f4m_140bcb060 {
@@ -220,10 +221,9 @@ enum ENUM_FORM_ID {
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

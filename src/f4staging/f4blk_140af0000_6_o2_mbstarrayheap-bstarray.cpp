@@ -12,6 +12,7 @@
 #include "ExtraDataList.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af68f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -22,7 +23,8 @@ namespace f4m_140af68f0 {
 
 namespace BSContainer {
     // src: modding community
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -273,7 +275,7 @@ public:
         }
 
         ++stackIndex;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -282,9 +284,9 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_af80ec7b665694b9764561e6f8b32104>(
     const lambda_af80ec7b665694b9764561e6f8b32104& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     const Stack* stack = spStackData.pPtr;
-    while (result == BSContainer::Continue) {
+    while (result == BSContainer::kContinue) {
         if (!stack)
             break;
         result = arFunctor(*stack);

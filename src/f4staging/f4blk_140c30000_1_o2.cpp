@@ -9,6 +9,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c31040
 namespace f4m_140c31040 {
@@ -374,11 +375,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -756,11 +754,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -1043,11 +1038,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -1677,11 +1669,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -1769,7 +1758,7 @@ BSContainer::ForEachResult SerializeMembersClosure::FUN_140c31e90(const BSFixedS
         serializer->buffer->Write(&uimemberId, sizeof(uimemberId));
         serializer->Serialize(arKey.QString(), arKey.QLength());
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c31e90
 

@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bde050
 namespace f4m_140bde050 {
@@ -249,7 +250,8 @@ bool FUN_140699520(unsigned int auiAction);   // ActionPoints::IsMeleeAttackActi
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct lambda_d574a3c9249452263a2d7de9a7e87a4f

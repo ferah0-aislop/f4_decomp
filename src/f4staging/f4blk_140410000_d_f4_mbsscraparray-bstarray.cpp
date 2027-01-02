@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041d820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,11 +19,8 @@ namespace f4m_14041d820 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.

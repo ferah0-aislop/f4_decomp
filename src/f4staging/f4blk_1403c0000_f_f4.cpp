@@ -12,6 +12,7 @@
 #include "NiTArray.h"
 #include "BaseExtraList.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403cf060
 namespace f4m_1403cf060 {
@@ -71,12 +72,8 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, virtual slots 2 to 39 with their parameters; the IsNode
@@ -266,7 +263,7 @@ public:
             NiPointer<TESObjectREFR> spRef(apRef);
             ProcessReference(&fnShowHideRef, apRef);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     lambda_4406c6e1b5988c7d8ebe5959ac5ba5ff& fnShowHideRef;
@@ -318,7 +315,7 @@ BSContainer::ForEachResult lambda_838016aff36c66bc8d94084289796761::operator()(N
 {
     if (apChild && apChild->IsNode())
         apChild->IsNode()->FUN_1403cef30(lambda_2d4453cd76f123c175bf7590ea924d6b(fnShowHideRef));
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // NiNode::ForEachChild<lambda_2d4453cd76f123c175bf7590ea924d6b> (src: PDB 1.10.155, with its parameter aFunctor)
@@ -327,8 +324,8 @@ BSContainer::ForEachResult lambda_838016aff36c66bc8d94084289796761::operator()(N
 // Continue, and its last answer is returned.
 BSContainer::ForEachResult NiNode::FUN_1403cef30(const lambda_2d4453cd76f123c175bf7590ea924d6b& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (unsigned int uiIndex = 0; result == BSContainer::Continue && uiIndex < m_kChildren.GetSize(); ++uiIndex)
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (unsigned int uiIndex = 0; result == BSContainer::kContinue && uiIndex < m_kChildren.GetSize(); ++uiIndex)
     {
         NiAVObject* apChild = m_kChildren.GetAt(uiIndex);
         if (apChild)
@@ -342,8 +339,8 @@ BSContainer::ForEachResult NiNode::FUN_1403cef30(const lambda_2d4453cd76f123c175
 // the functor while it answers Continue, and its last answer is returned.
 BSContainer::ForEachResult NiNode::FUN_1403cf060(const lambda_838016aff36c66bc8d94084289796761& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (unsigned int uiIndex = 0; result == BSContainer::Continue && uiIndex < m_kChildren.GetSize(); ++uiIndex)
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (unsigned int uiIndex = 0; result == BSContainer::kContinue && uiIndex < m_kChildren.GetSize(); ++uiIndex)
     {
         NiAVObject* apChild = m_kChildren.GetAt(uiIndex);
         if (apChild)
@@ -626,10 +623,8 @@ void TESObjectCELL::FUN_1403cf660(const ForEachCombinedRefFunctor& arFunctor) co
 // @f4 0x1403cfed0
 namespace f4m_1403cfed0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;

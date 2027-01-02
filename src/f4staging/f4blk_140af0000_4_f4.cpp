@@ -18,6 +18,7 @@
 #include "IKeywordFormBase.h"
 #include "ForEachResult.h"
 #include "VisitAction.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af4380
 namespace f4m_140af4380 {
@@ -259,7 +260,8 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArrayIterator
@@ -498,7 +500,8 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArrayIterator

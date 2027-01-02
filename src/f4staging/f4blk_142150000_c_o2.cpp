@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14215c070
 namespace f4m_14215c070 {
@@ -181,14 +182,9 @@ public:
 
 namespace AS3 {
 
-enum BuiltinType {
-    Builtin_empty = 0,
-    Builtin_undefined = 1,
-    Builtin_null = 2,
-    Builtin_void = 3,
-    Builtin_true = 4,
-    Builtin_false = 5
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::Builtin_true;
+using ::Scaleform::GFx::AS3::Builtin_false;
 
 class StringManager {
 public:

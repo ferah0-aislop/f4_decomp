@@ -8,14 +8,10 @@
 #include "BSReadWriteLock.h"
 #include "ActorValueOwner.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 void FUN_141b10930(BSReadWriteLock* apLock);   // BSReadWriteLock::LockForRead
@@ -459,8 +455,8 @@ public:
     {
         iterator it = begin();
         const iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (it != itEnd && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != itEnd && eResult == BSContainer::kContinue)
         {
             eResult = arFunctor(it->kKey, it->kValue);
             ++it;

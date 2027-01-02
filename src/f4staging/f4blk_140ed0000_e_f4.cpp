@@ -7,16 +7,15 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ede140
 namespace f4m_140ede140 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_RESULT_STOP = 0,
-        FOR_EACH_RESULT_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 inline long AtomicDecrement(volatile long* v)
@@ -57,13 +56,13 @@ public:
 // src: PC_PDB_2019 0x140ede140
 BSContainer::ForEachResult FindReplacementSlotFunctor::operator()(const BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> >& arhRune, unsigned int auiArrayIndex)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_RESULT_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     NiPointer<Projectile> sprune;
     BSPointerHandleManagerInterface<Projectile, HandleManager>::GetSmartPointer(arhRune, sprune);
     if (!sprune)
     {
         uiReplacementIndex = auiArrayIndex;
-        eResult = BSContainer::FOR_EACH_RESULT_STOP;
+        eResult = BSContainer::kStop;
     }
     else if (!(fMaxAge >= sprune->fAge))
     {

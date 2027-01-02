@@ -6,12 +6,9 @@
 #include "TESObjectREFR.h"
 #include "BGSInventoryItem.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 class TESQuest;
@@ -68,10 +65,10 @@ public:
         ItemConstIterator<BGSInventoryItem> it(QBuffer());
         ItemConstIterator<BGSInventoryItem> last(QEnd());
         for (; it != last; ++it) {
-            if (arFunctor(*it) == BSContainer::Stop)
-                return BSContainer::Stop;
+            if (arFunctor(*it) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -132,7 +129,7 @@ public:
         TESBoundObject* pObj = arItem.pObject;
         if (listObjects.GetIndex(pObj) < listObjects.size)
             uiCount += arItem.SumStackCounts();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BoundObjectScrapArray listObjects;

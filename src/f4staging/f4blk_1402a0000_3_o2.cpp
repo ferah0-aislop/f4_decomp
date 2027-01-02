@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402a3300
 namespace f4m_1402a3300 {
@@ -76,11 +77,8 @@ void BGSCharacterMorph::TransformMinMax::CalcWeightedTransform(BGSCharacterMorph
 namespace f4m_1402a35e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSCharacterMorph
@@ -349,11 +347,8 @@ void FUN_1402a3890(Object* apArg1)
 namespace f4m_1402a38a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSCharacterMorph

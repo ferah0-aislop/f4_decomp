@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405dca50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -34,12 +35,8 @@ namespace BSStringPool
 namespace BSContainer
 {
     // src: PDB 1.10.155 (enumeration)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -318,7 +315,7 @@ void TESQuest::OutputAliases()
                     BSTArrayIterator<ObjectRefHandle>* pit = &it;
                     for (BSTArrayIterator<ObjectRefHandle> end(uiSize == 0 ? 0 : static_cast<ObjectRefHandle*>(rHandles.QBuffer()) + uiSize); *pit != end; ++*pit)
                     {
-                        if (FUN_1405e3cd0(&kFunctor, **pit) != BSContainer::Continue)
+                        if (FUN_1405e3cd0(&kFunctor, **pit) != BSContainer::kContinue)
                             break;
                     }
                 }

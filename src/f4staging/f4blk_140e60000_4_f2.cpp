@@ -12,6 +12,7 @@
 #include <new>
 #include <utility>
 #include "BGSWorldLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e64460
 namespace f4m_140e64460 {
@@ -599,12 +600,8 @@ bool CheckShouldAvoid(Actor* apOwner, Actor* apTarget)
 namespace f4m_140e64e70 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSAttractionRule;
@@ -815,6 +812,6 @@ BSContainer::ForEachResult lambda_ce48759b82db5b174c4cf4cb276f15a1::operator()(T
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e64e70

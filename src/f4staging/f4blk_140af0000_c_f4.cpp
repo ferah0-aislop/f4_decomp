@@ -13,6 +13,7 @@
 #include "BGSObjectInstance.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140afc450
 namespace f4m_140afc450 {
@@ -912,11 +913,8 @@ public:
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The lambda's captures: the array (by reference) and the running index.

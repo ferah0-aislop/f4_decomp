@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410d4070
 namespace f4m_1410d4070 {
@@ -714,10 +715,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -813,7 +812,8 @@ void Collection1410d47d0::FUN_1410d47d0(void* argument)
 
 // @f4 0x1410d4820
 namespace f4m_1410d4820 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 class BaseFormComponent {public:virtual ~BaseFormComponent();};
 class TESBoundObject;
 class ExtraDataList;
@@ -868,11 +868,8 @@ class TESBoundObject;
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kBreak    = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 namespace PowerArmor

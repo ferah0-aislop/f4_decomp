@@ -5,16 +5,15 @@
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041e040
 namespace f4m_14041e040 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -91,9 +90,9 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerV
         ContainerObject* entry = pContainerObjectsA[i];
         if (entry)
         {
-            if (arFunc(entry) == BSContainer::kAbort)
+            if (arFunc(entry) == BSContainer::kStop)
             {
-                return BSContainer::kAbort;
+                return BSContainer::kStop;
             }
         }
     }
@@ -105,11 +104,9 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(const ContainerV
 namespace f4m_14041e0f0 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 struct StackNode
@@ -200,11 +197,9 @@ namespace f4m_14041e1a0 {
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -363,11 +358,9 @@ extern "C" uint32_t FUN_14041e260(Cls_14041e260* self, List_14041e260* list)
 namespace f4m_14041e2f0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct ContainerObject_14041e2f0
@@ -409,7 +402,7 @@ struct Lambda_63fc9b834b1d800de286947d5b4937f8
 
     BSContainer::ForEachResult operator()(ContainerObject_14041e2f0* entry) const
     {
-        BSContainer::ForEachResult result = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         if (entry)
         {
             uint32_t count = entry->count;
@@ -424,11 +417,11 @@ struct Lambda_63fc9b834b1d800de286947d5b4937f8
                 }
                 stack->count = count;
             }
-            result = BSContainer::FOR_EACH_CONTINUE;
+            result = BSContainer::kContinue;
             if (item->object == functor->ref->form)
             {
                 FUN_14041fc80(item, functor);
-                result = BSContainer::FOR_EACH_STOP;
+                result = BSContainer::kStop;
             }
         }
         return result;
@@ -448,11 +441,11 @@ public:
 // src: PC_PDB_2019 0x14041e2f0
 BSContainer::ForEachResult TESContainer_14041e2f0::FUN_14041e2f0(Lambda_63fc9b834b1d800de286947d5b4937f8 const& arFunc)
 {
-    BSContainer::ForEachResult result = BSContainer::FOR_EACH_CONTINUE;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (uint32_t index = 0; index < uiNumContainerObjects; ++index)
     {
         result = arFunc(pContainerObjectsA[index]);
-        if (result != BSContainer::FOR_EACH_CONTINUE)
+        if (result != BSContainer::kContinue)
         {
             index = uiNumContainerObjects;
         }
@@ -465,11 +458,9 @@ BSContainer::ForEachResult TESContainer_14041e2f0::FUN_14041e2f0(Lambda_63fc9b83
 namespace f4m_14041e3a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -514,11 +505,11 @@ struct HasAliasedObjectFunctor
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         bool& rbResult = rbAliased;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arItem.HasExtra(EXTRA_DATA_TYPE_ALIAS_INSTANCE_ARRAY))
         {
             rbResult = true;
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -532,7 +523,7 @@ class lambda_674b5da7f809830817d51aab7b5088d5
 public:
     BSContainer::ForEachResult operator()(const ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
@@ -554,11 +545,11 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
         eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
     return eResult;
@@ -739,7 +730,9 @@ uint32_t FUN_14041e450(Container_14041e450* container, ArFunc_14041e450* arFunc)
 // @f4 0x14041e520
 namespace f4m_14041e520 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class ExtraDataList;
@@ -1036,11 +1029,9 @@ namespace f4m_14041e950 {
 namespace BSContainer
 {
 // src: PC_PDB_2019
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESAmmo;

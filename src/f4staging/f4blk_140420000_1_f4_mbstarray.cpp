@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140421390
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,12 +24,8 @@ namespace f4m_140421390 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (members, QAllocSize and QBuffer); the members with the bodies of the game's own copies
@@ -217,7 +214,7 @@ struct InstanceDataGatherer
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
     {
         AddUnique(instanceDataArray, arStack.QExtra().GetInstanceData());
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTSmallArray<TBO_InstanceData*, 64>& instanceDataArray;
@@ -229,8 +226,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<InstanceDataGatherer>(
     const InstanceDataGatherer& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
         result = arFunctor(*stack);
     return result;
 }
@@ -247,12 +244,8 @@ namespace f4m_140421500 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -420,7 +413,7 @@ struct MostValuableStackFinder
             }
         }
         ++ithisStackID;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const BGSInventoryItem& arItem;
@@ -439,8 +432,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<MostValuableStackFinder>(
     const MostValuableStackFinder& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
         result = arFunctor(*stack);
     return result;
 }

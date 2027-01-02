@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14016d160
 namespace f4m_14016d160 {
@@ -129,10 +130,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The captures of the lambda that drops the sounds the reference no longer plays: the reference, by reference.
@@ -194,7 +193,7 @@ BSContainer::ForEachResult Unknown14016d160Lambda::FUN_14016d160(BSPointerHandle
         arspSounds->FUN_1401710c0();
         arRemoveRef = true;
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14016d160
 
@@ -202,11 +201,7 @@ BSContainer::ForEachResult Unknown14016d160Lambda::FUN_14016d160(BSPointerHandle
 namespace f4m_14016d490 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 class BGSSoundDescriptorForm;

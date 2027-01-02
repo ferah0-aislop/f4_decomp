@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142198130
 namespace f4m_142198130 {
@@ -48,7 +49,7 @@ namespace Scaleform
 
 		namespace AS3
 		{
-			namespace Abc { enum NamespaceKind {}; }
+			namespace Abc { using ::Scaleform::GFx::AS3::Abc::NamespaceKind; }
 			namespace Instances { namespace fl { class Namespace; } }
 
 			class Value
@@ -753,11 +754,8 @@ namespace Scaleform
                 using ::Scaleform::GFx::AS3::Abc::MN_Attr;
 
                 // src: PDB 1.10.155 (enum values)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Public;
             }
 
             // src: PDB 1.10.155 (slots, layout)

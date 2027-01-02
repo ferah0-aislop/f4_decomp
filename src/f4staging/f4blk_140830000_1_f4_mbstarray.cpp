@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140831260
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -11,10 +12,9 @@ namespace f4m_140831260 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

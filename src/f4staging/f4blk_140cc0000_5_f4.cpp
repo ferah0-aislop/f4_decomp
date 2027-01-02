@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc57a0
 namespace f4m_140cc57a0 {
@@ -367,7 +368,8 @@ float FUN_14082faa0(); // QPipboyRadioMaxFrequency
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct BSTObjectArenaScrapAlloc {
@@ -756,7 +758,8 @@ float FUN_14082faa0(); // QPipboyRadioMaxFrequency
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace A0xa30a2e76 {

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e1c390
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -44,7 +45,9 @@ public:
     unsigned EquipIndex;
     NiPointer<EquippedItemData> spData;
 };
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class BSTArrayIteratorBase { public: ~BSTArrayIteratorBase() {} };
 template<class T> class BSTArrayIterator : public BSTArrayIteratorBase {
 public:
@@ -66,10 +69,10 @@ public:
         if (size) {
             for (auto it = begin(), last = end(); it != last; ++it) {
                 BSContainer::ForEachResult result = functor(*it);
-                if (result != BSContainer::Continue) return result;
+                if (result != BSContainer::kContinue) return result;
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
     void DestructItems(unsigned startIndex, unsigned count) {
         T* item = static_cast<T*>(data) + startIndex;
@@ -112,8 +115,8 @@ bool ActorEquipManager::UnequipSlot(Actor* apActor, const BGSEquipSlot* apSlot, 
         BSScrapArray<EquippedItem> unequippedItems;
         process->GetItemsInSlot(apSlot, unequippedItems);
         bool canUnequip = abForceEquip || unequippedItems.ForEach([&](const EquippedItem& item) {
-            return apActor->CanUnequipObject(item.Item, item.pEquipSlot) ? BSContainer::Continue : BSContainer::Stop;
-        }) == BSContainer::Continue;
+            return apActor->CanUnequipObject(item.Item, item.pEquipSlot) ? BSContainer::kContinue : BSContainer::kStop;
+        }) == BSContainer::kContinue;
         if (canUnequip) {
             EquippedItem* it = unequippedItems.begin().current;
             EquippedItem* last;

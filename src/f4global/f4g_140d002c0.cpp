@@ -11,6 +11,7 @@
 #include "TESWorldSpace.h"
 #include "BGSSaveGameBuffer.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSSaveLoadStatsMap;
 class BGSSaveLoadFormInfo;
@@ -20,7 +21,6 @@ struct MiscSaveStat;
 enum INITIAL_DATA_TYPE {};
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 namespace BSCRC32 {

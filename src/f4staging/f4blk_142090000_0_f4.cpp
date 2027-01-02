@@ -10,6 +10,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x142090240
 namespace f4m_142090240 {
@@ -4528,9 +4529,7 @@ struct MethodInfo
 };
 
 // src: PDB 1.10.155 (enumeration, the built-in string kinds; the enumerators are not used here)
-enum BuiltinType
-{
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
 
 // src: PDB 1.10.155 (class, base: the string manager of the machine)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

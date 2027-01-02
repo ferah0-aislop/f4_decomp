@@ -5,6 +5,7 @@
 #include <new>
 #include <windows.h>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409eb0d0
 namespace f4m_1409eb0d0 {
@@ -69,10 +70,8 @@ int FUN_1409eb0d0(Holder_1409eb0d0* self, Node_1409eb0d0* other)
 // @f4 0x1409eb1a0
 namespace f4m_1409eb1a0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ModEntry {
@@ -358,10 +357,8 @@ int FUN_1409eb420(void* context, Object_1409eb420* object)
 // @f4 0x1409eb5e0
 namespace f4m_1409eb5e0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ModEntry {

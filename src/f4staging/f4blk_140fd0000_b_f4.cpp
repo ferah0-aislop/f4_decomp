@@ -5,16 +5,14 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fdb250
 namespace f4m_140fdb250 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -105,7 +103,7 @@ public:
             rbRemove = true;
         else if (pProjectile->IsFlagSet(25) && (pProjectile->uiCount120 == 0 || pProjectile->IsFlagSet(22)))
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -115,9 +113,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);
@@ -160,11 +158,8 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct CellReferenceRemoveFunctor;
@@ -312,10 +307,8 @@ public:
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjectileHandle;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda of Projectile.cpp handed to ConditionalRemove.

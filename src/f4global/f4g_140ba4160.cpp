@@ -24,6 +24,7 @@
 #include "RESET_3D_FLAGS.h"
 #include "UI_MESSAGE_RESULTS.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -186,12 +187,6 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 
@@ -705,7 +700,7 @@ public:
         for (BSTArrayIterator<InventoryUserUIInterfaceEntry> iter = StackedEntriesA.begin(), iterEnd = StackedEntriesA.end();
              iter != iterEnd && !bEntriesInvalid; ++iter)
         {
-            if (arForEachFunc(*iter) == BSContainer::Stop) break;
+            if (arForEachFunc(*iter) == BSContainer::kStop) break;
         }
     }
 
@@ -904,7 +899,7 @@ struct EquipFindEntryVisit
             arEntry.ForEachEntryStack(stackVisit);
         }
         ++curindex;
-        return newindex == 0xffffffff ? BSContainer::Continue : BSContainer::Stop;
+        return newindex == 0xffffffff ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 

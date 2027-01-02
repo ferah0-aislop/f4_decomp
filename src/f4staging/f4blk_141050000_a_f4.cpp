@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14105a590
 namespace f4m_14105a590 {
@@ -126,10 +127,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The visitor the handle lambda forwards each live actor to.
@@ -154,7 +153,7 @@ BSContainer::ForEachResult Unknown14105a8b0Lambda::FUN_14105a590(BSPointerHandle
     if (spactor) {
         return rFunctor.FUN_141059f10(*spactor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14105a590
 
@@ -275,10 +274,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The visitor the handle lambda forwards each live actor to.
@@ -303,6 +300,6 @@ BSContainer::ForEachResult Unknown14105a8b0Lambda::FUN_14105a8b0(BSPointerHandle
     if (spactor) {
         return rFunctor.FUN_14105a800(*spactor);
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14105a8b0

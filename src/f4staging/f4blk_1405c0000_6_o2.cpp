@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405c6040
 namespace f4m_1405c6040 {
@@ -570,11 +571,9 @@ uint32_t FUN_1405c62d0(ItemList* list, void* arg, Key** keyRef)
 namespace f4m_1405c6450 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class NiAVObject;
@@ -625,10 +624,10 @@ public:
         for (unsigned int i = 0; i < m_kChildren.GetSize(); ++i)
         {
             NiAVObject* pChild = m_kChildren.GetAt(i);
-            if (pChild && aFunctor(pChild) == BSContainer::FER_STOP)
-                return BSContainer::FER_STOP;
+            if (pChild && aFunctor(pChild) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     unsigned char m_aucAVObjectData[0x120 - 0x30];
@@ -796,15 +795,15 @@ struct SetSegmentFromBodyPart
                 }
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
 // NiNode::ForEachChild over the TESNPC body-part segment lambda
 BSContainer::ForEachResult FUN_1405c6450(const NiNode* apNode, const SetSegmentFromBodyPart& aFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < apNode->m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < apNode->m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = apNode->m_kChildren.GetAt(i);
         if (pChild)

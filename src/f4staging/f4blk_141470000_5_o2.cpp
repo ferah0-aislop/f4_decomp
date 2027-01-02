@@ -5,6 +5,7 @@
 #include <cstring>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1414751b0
 namespace f4m_1414751b0 {
@@ -382,11 +383,9 @@ extern "C" int FUN_141475a50(FUN_141475a50_Arg1* self, FUN_141475a50_Arg2* other
 namespace f4m_141475ab0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs

@@ -18,6 +18,7 @@
 #include "TBO_InstanceData.h"
 #include "BGSEquipType.h"
 #include "BGSWorldLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -504,11 +505,7 @@ class Actor;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // Closure of the lambda CalculateDesiredAttackRange passes to the equipped item array's ForEach

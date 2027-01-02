@@ -5,14 +5,10 @@
 #include "BSTArray_inst.h"
 #include <intrin.h>
 #include "NiObjectNET.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
 }
 
 
@@ -188,7 +184,7 @@ struct lambda_c0906444cb43e2cb3e56c59073085d9c
                 }
             }
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -196,9 +192,9 @@ struct lambda_c0906444cb43e2cb3e56c59073085d9c
 template <class T>
 BSContainer::ForEachResult NiNode::ForEachChild(const T& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     uint32_t i = 0;
-    while (eResult == BSContainer::FER_CONTINUE && i < usSize)
+    while (eResult == BSContainer::kContinue && i < usSize)
     {
         NiAVObject* pChild = ppChildren[i];
         if (pChild)

@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14020e120
 namespace f4m_14020e120 {
@@ -266,11 +267,8 @@ void Object2::FUN_14020e150()
 namespace f4m_14020e260 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -300,11 +298,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F aFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = aFunctor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -361,7 +359,7 @@ struct HasScrapComponentFunctor
         const TESForm* pComponent = arEntry.pComponent;
         if (pComponent->cFormType == 8 && static_cast<const BGSComponent*>(pComponent)->pScrapItem)
             rbResult = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     bool& rbResult;

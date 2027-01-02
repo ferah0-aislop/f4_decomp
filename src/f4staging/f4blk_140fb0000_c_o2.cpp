@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fbc000
 namespace f4m_140fbc000 {
@@ -800,11 +801,8 @@ float FUN_140fbc810(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 namespace f4m_140fbc840 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
@@ -837,11 +835,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;

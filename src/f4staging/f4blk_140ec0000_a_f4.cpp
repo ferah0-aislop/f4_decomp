@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140eca400
 namespace f4m_140eca400 {
@@ -276,14 +277,15 @@ struct PlayerCharacter {
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BehaviorRootPredicate {
     const PlayerCharacter* player;
     BSContainer::ForEachResult operator()(const BGSBehaviorRootData& root, bool& arbRemove) const {
         arbRemove = root.bFirstPerson != !player->Is3rdPersonVisible();
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -326,8 +328,8 @@ void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::ConditionalRemove(
     const BehaviorRootPredicate& aFunctor, bool abRemoveFast)
 {
     Iterator current = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && current != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && current != end()) {
         bool shouldDelete = false;
         result = aFunctor(*current.pCurrent, shouldDelete);
         if (shouldDelete) {

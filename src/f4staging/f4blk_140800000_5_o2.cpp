@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <atomic>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408050a0
 namespace f4m_1408050a0 {
@@ -1010,10 +1011,8 @@ namespace f4m_140805e10 {
 // src: PC_PDB_2019 0x140805e10
 
 namespace BSContainer {
-enum ForEachResult {
-    kContinue = 1,
-    kStop = 0
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BShkbAnimationGraph;

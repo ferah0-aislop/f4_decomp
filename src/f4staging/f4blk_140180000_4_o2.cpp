@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140184040
 namespace f4m_140184040 {
@@ -197,11 +198,9 @@ void FUN_140184240(RecordArray* array, bool freeMemory)
 namespace f4m_140184ea0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -330,11 +329,9 @@ static BSContainer::ForEachResult FUN_1401839e0(const DecalOverlapLambda* apLamb
 namespace f4m_140184f00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

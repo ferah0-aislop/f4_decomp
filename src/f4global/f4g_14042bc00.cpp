@@ -18,6 +18,7 @@
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -293,12 +294,6 @@ class TESNPC : public TESActorBase, public TESRaceForm
 // src: PDB 1.10.155
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop,
-    Continue,
-    SkipChildren
-};
 }
 
 class InventoryScoringFunctor

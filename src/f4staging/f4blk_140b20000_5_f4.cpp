@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b259a0
 namespace f4m_140b259a0 {
@@ -88,12 +89,8 @@ int ExamineFunctor::operator()(const ArgObj& arg) const {
 namespace f4m_140b25f50 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct ComponentSourceEntry
@@ -177,10 +174,10 @@ BSContainer::ForEachResult lambda_3e5ceb78fa7dc9d54de231a5f332dd27::operator()(T
 {
     // Q14: inlined BSTArray::ConditionalRemove loop (eContinue guard preserves the
     // conditional temporary flag) and value-copied entry decrement for exact codegen.
-    BSContainer::ForEachResult eContinue = BSContainer::Continue;
+    BSContainer::ForEachResult eContinue = BSContainer::kContinue;
     ComponentSourceArray& rSources = componentSourcesA;
     for (ComponentSourceIterator iter = rSources.begin();
-         iter != rSources.end() && eContinue == BSContainer::Continue; )
+         iter != rSources.end() && eContinue == BSContainer::kContinue; )
     {
         ComponentSourceEntry entry = *iter;
         bool bRemove = false;
@@ -194,6 +191,6 @@ BSContainer::ForEachResult lambda_3e5ceb78fa7dc9d54de231a5f332dd27::operator()(T
         else
             ++iter;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b25f50

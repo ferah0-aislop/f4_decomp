@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404dc0c0
 namespace f4m_1404dc0c0 {
@@ -77,11 +78,9 @@ int FUN_1404dc0c0(const ItemArray* array, const Visitor_1404dc0c0* functor)
 namespace f4m_1404dc1b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -160,7 +159,7 @@ struct ArmorCoversBodyPartLambda
         TESForm* pObject = arItem.pObject;
         if (pObject->cFormType == 0x1d && static_cast<TESObjectARMO*>(pObject)->BipedObjectForm.TestBodyPartByIndex(ruiBodyPart))
             rfResult = 1.0F;
-        return rfResult == 1.0F ? BSContainer::Stop : BSContainer::Continue;
+        return rfResult == 1.0F ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const unsigned int& ruiBodyPart;
@@ -174,7 +173,7 @@ struct EquippedItemLambda
     {
         if (arItem.FUN_1401a6c20(0))
             return rFunctor(arItem);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const ArmorCoversBodyPartLambda& rFunctor;
@@ -184,11 +183,11 @@ struct EquippedItemLambda
 // src: PC_PDB_2019 0x1404dc1b0
 BSContainer::ForEachResult FUN_1404dc1b0(const BSTArray<BGSInventoryItem>& arItems, const EquippedItemLambda& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArray<BGSInventoryItem>::const_iterator it = arItems.begin(), itEnd = arItems.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

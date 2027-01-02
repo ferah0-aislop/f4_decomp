@@ -11,8 +11,9 @@
 #include <new>
 #include "BGSInventoryItem.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "BSContainer_ForEachResult.h"
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer {  }
 namespace BSScript
 {
 class IVirtualMachine;

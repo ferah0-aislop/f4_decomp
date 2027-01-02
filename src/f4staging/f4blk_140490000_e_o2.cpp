@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "ChunkID.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14049e030
 namespace f4m_14049e030 {
@@ -401,11 +402,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -634,11 +632,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

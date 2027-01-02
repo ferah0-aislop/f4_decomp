@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <new>
 #include <stdlib.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402ceb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -102,12 +103,8 @@ namespace BSResource
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSAudioMonitor
@@ -326,7 +323,7 @@ BSContainer::ForEachResult lambda_9a949e21a00a02c892d18425be3d9c13::operator()(B
         arResolutionA[arResolutionA.Add()] = res;
         bresult = true;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1402ceb60
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e18050
 namespace f4m_140e18050 {
@@ -211,10 +212,9 @@ uint32_t FUN_140e181f0(RecordList* list, Holder* holder)
 // @f4 0x140e18280
 namespace f4m_140e18280 {
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TBO_InstanceData;
@@ -259,7 +259,7 @@ struct ForEachContainerLambda {
     FindEquippedExtraFunctor* pFunctor;
 
     BSContainer::ForEachResult operator()(ContainerObject* apObj) const {
-        BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObj) {
             uint32_t uiCount = static_cast<uint32_t>(apObj->iCount);
             InventoryItem* pCurItem = pItem;
@@ -274,7 +274,7 @@ struct ForEachContainerLambda {
 
             FindEquippedExtraFunctor* pData = pFunctor;
             InventoryItem* pItemPtr = pItem;
-            eResult = BSContainer::CONTINUE;
+            eResult = BSContainer::kContinue;
             if (pItemPtr->pObject == pData->pObject) {
                 InventoryStack* pIter = pItemPtr->spStackData;
                 do {
@@ -289,7 +289,7 @@ struct ForEachContainerLambda {
                     }
                     pIter = pIter->spNextStack;
                 } while (!pData->pExtra);
-                eResult = BSContainer::STOP;
+                eResult = BSContainer::kStop;
             }
         }
         return eResult;
@@ -313,10 +313,10 @@ public:
 // src: PC_PDB_2019 0x140e18280
 template <>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ForEachContainerLambda>(const ForEachContainerLambda& arFunc) {
-    BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (uint32_t uiIndex = 0; uiIndex < uiNumContainerObjects; ++uiIndex) {
         eResult = arFunc(pContainerObjectsA[uiIndex]);
-        if (eResult != BSContainer::CONTINUE) {
+        if (eResult != BSContainer::kContinue) {
             uiIndex = uiNumContainerObjects;
         }
     }
@@ -891,10 +891,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

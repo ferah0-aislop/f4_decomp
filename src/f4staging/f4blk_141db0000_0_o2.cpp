@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141db0200
 namespace f4m_141db0200 {
@@ -298,11 +299,9 @@ void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::ConstructItems<NiPoint3>(unsign
 namespace f4m_141db07a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        ForEachResult_Stop = 0,
-        ForEachResult_Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct Mesh
@@ -350,7 +349,7 @@ extern "C" __declspec(dllimport) int __cdecl strncmp(const char*, const char*, u
 
 BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     Page* page = pHead;
     uint32_t count = Size;
     Mesh* curr = (Mesh*)pCurrHeadPos;
@@ -358,7 +357,7 @@ BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
     while (count != 0)
     {
         --count;
-        if (result != BSContainer::ForEachResult_Continue)
+        if (result != BSContainer::kContinue)
             break;
         NameHolder* holder = aFunctor.m_holder;
         const char* raw = holder->m_string;
@@ -366,8 +365,8 @@ BSContainer::ForEachResult Arena::ForEach(const Functor& aFunctor) const
         int len = FUN_1414b0240((const void*)((char*)holder + 0x10));
         if (strncmp(curr->m_name, str, len) == 0)
             *aFunctor.m_ppResult = curr;
-        result = (*aFunctor.m_ppResult == 0) ? BSContainer::ForEachResult_Continue
-                                            : BSContainer::ForEachResult_Stop;
+        result = (*aFunctor.m_ppResult == 0) ? BSContainer::kContinue
+                                            : BSContainer::kStop;
         curr = (Mesh*)((char*)curr + 0x28);
         if ((char*)curr >= end)
         {
@@ -404,11 +403,9 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

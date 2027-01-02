@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142080150
 namespace f4m_142080150 {
@@ -478,15 +479,13 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 namespace Abc
 {
 
-enum NamespaceKind
-{
-    NS_Public = 0,
-    NS_Protected = 1,
-    NS_StaticProtected = 2,
-    NS_Private = 3,
-    NS_Explicit = 4,
-    NS_PackageInternal = 5
-};
+using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+using ::Scaleform::GFx::AS3::Abc::NS_Public;
+using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+using ::Scaleform::GFx::AS3::Abc::NS_StaticProtected;
+using ::Scaleform::GFx::AS3::Abc::NS_Private;
+using ::Scaleform::GFx::AS3::Abc::NS_Explicit;
+using ::Scaleform::GFx::AS3::Abc::NS_PackageInternal;
 
 }
 

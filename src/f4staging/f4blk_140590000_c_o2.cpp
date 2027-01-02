@@ -10,6 +10,7 @@
 #include "TESFile.h"
 #include "COMMAND_TYPE.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14059c0e0
 namespace f4m_14059c0e0 {
@@ -258,11 +259,8 @@ class TESFile;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSSceneAction_59c370

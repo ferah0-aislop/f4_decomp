@@ -14,6 +14,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141132760
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -536,11 +537,8 @@ namespace f4m_141132c40 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -737,7 +735,7 @@ public:
         query.Location = arLocation;
         query.fRadius = afRadius;
         lambda_65d78d845d16d96f17746701a962be3a functor = { query };
-        return FUN_14111f670(&ShapesA, &functor) == BSContainer::Continue;
+        return FUN_14111f670(&ShapesA, &functor) == BSContainer::kContinue;
     }
 
     unsigned __int64 unknown00;

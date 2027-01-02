@@ -10,6 +10,7 @@
 #include "NiObject.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140040010
 namespace f4m_140040010 {
@@ -156,11 +157,9 @@ namespace f4m_1400401b0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSScrapArrayAllocator;
@@ -1505,11 +1504,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct DataBufferHeader
@@ -1589,10 +1586,10 @@ void FUN_140040c30(const BGSObjectInstanceExtra* self, const ModIndexFunctor& ar
             if (!pItem->bDisabled && (!*pContext->pbSkipDeleted || !(static_cast<bool>((pForm->iFormFlags >> 7) & 1)))) {
                 const ModMatchFunctor* pMatch = pContext->pMatchFunctor;
                 *pMatch->pbFound = (pMatch->pMod == pForm && *pMatch->puiIndex == static_cast<uint32_t>(pItem->cIndex) && *pMatch->pcRank == pItem->cRank);
-                eResult = (*pMatch->pbFound) ? BSContainer::kAbort : BSContainer::kContinue;
+                eResult = (*pMatch->pbFound) ? BSContainer::kStop : BSContainer::kContinue;
             }
         }
-        if (eResult == BSContainer::kAbort)
+        if (eResult == BSContainer::kStop)
             break;
     }
 }

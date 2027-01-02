@@ -10,6 +10,8 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 typedef __int64 ptrdiff_t;
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void* memcpy(void* dst, const void* src, size_t count);
@@ -219,11 +221,6 @@ public:
 };
 }
 namespace Scaleform { namespace GFx {
-enum StatMovieView {
- StatMV_VM = 328, StatMV_VM_VM_Mem = 329, StatMV_VM_CallFrame_Mem = 330, StatMV_VM_VTable_Mem = 331,
- StatMV_VM_SlotInfo_Mem = 332, StatMV_VM_SlotInfoHash_Mem = 333, StatMV_VM_AbcFile_Mem = 338,
- StatMV_VM_AbcConstPool_Mem = 339, StatMV_VM_VMAbcFile_Mem = 340
-};
 }}
 namespace Scaleform { namespace GFx {
 class ASStringManager;
@@ -261,7 +258,6 @@ public:
 template<class Builtin_Type, unsigned Builtin_Count> class ASStringBuiltinManagerT { };
 }}
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum BuiltinType { AS3BuiltinConst_Count_ = 65 };
 class StringManager
   : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { };
 }}}

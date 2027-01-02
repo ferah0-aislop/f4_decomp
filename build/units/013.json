@@ -22283,7 +22283,7 @@
 "??_7bhkQuadOrientationController@f4m_141e165c0@@6B@":"0x142e9a8c8",
 "?DAT_146542bc0@f4m_141e165c0@@3VBSFixedString@@A":"0x146542bc0",
 "?DAT_146543de8@f4m_141e165c0@@3IA":"0x146543de8",
-"?FUN_141e17b00@f4m_141e165c0@@YA?AW4ForEachResult@BSContainer@1@AEBUlambda_39e3075390aa3a95e547f87d3239eff7@1@AEBV?$BSTSmartPointer@VParent@BSConnectPoint@f4m_141e165c0@@@1@@Z":"0x141e17b00",
+"?FUN_141e17b00@f4m_141e165c0@@YA?AW4ForEachResult@BSContainer@@AEBUlambda_39e3075390aa3a95e547f87d3239eff7@1@AEBV?$BSTSmartPointer@VParent@BSConnectPoint@f4m_141e165c0@@@1@@Z":"0x141e17b00",
 "?GetExtraData@NiObjectNET@f4m_141e165c0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?GetMaterialForShape@bhkUtilFunctions@f4m_141e165c0@@YAIPEBVhknpShape@2@I@Z":"0x141d8c310",
 "?GetShape@bhkCharacterController@f4m_141e165c0@@QEBAPEAVhknpShape@2@XZ":"0x14082c130",
@@ -23336,7 +23336,7 @@
 },
 {
 "address":"0x141e1be40",
-"symbol":"??RCollisionHandlerFunc@bhkCharacterPointCollector@f4m_141e1be40@@QEAA?AW4ForEachResult@BSContainer@2@AEAUCollisionData@12@@Z",
+"symbol":"??RCollisionHandlerFunc@bhkCharacterPointCollector@f4m_141e1be40@@QEAA?AW4ForEachResult@BSContainer@@AEAUCollisionData@12@@Z",
 "size":167
 }
 ],
@@ -23451,7 +23451,7 @@
 },
 {
 "address":"0x141e1c300",
-"symbol":"?FUN_141e1c300@Unknown141e1c300Array@f4m_141e1c300@@QEBA?AW4ForEachResult@BSContainer@2@AEBUUnknown141e1c300Lambda@2@@Z",
+"symbol":"?FUN_141e1c300@Unknown141e1c300Array@f4m_141e1c300@@QEBA?AW4ForEachResult@BSContainer@@AEBUUnknown141e1c300Lambda@2@@Z",
 "size":204
 },
 {
@@ -79603,7 +79603,7 @@
 },
 {
 "address":"0x1420464d0",
-"symbol":"??$ForEach@Vlambda_6c28e7ae4a850ec095e8f337ba7df0a8@f4m_1420464d0@@@?$BSTArray@V?$Ptr@VIMenu@f4m_1420464d0@@@Scaleform@f4m_1420464d0@@VBSTArrayHeapAllocator@@@f4m_1420464d0@@QEAA?AW4ForEachResult@BSContainer@1@AEAVlambda_6c28e7ae4a850ec095e8f337ba7df0a8@1@@Z",
+"symbol":"??$ForEach@Vlambda_6c28e7ae4a850ec095e8f337ba7df0a8@f4m_1420464d0@@@?$BSTArray@V?$Ptr@VIMenu@f4m_1420464d0@@@Scaleform@f4m_1420464d0@@VBSTArrayHeapAllocator@@@f4m_1420464d0@@QEAA?AW4ForEachResult@BSContainer@@AEAVlambda_6c28e7ae4a850ec095e8f337ba7df0a8@1@@Z",
 "size":205
 }
 ],
@@ -79653,7 +79653,7 @@
 "?FUN_141b41d40@f4m_1420462d0@@YAXPEAVBSFixedString@1@PEBD@Z":"0x141b41d40",
 "?FUN_141b41e60@f4m_1420468f0@@YAXPEAX@Z":"0x141b41e60",
 "?FUN_142046a80@f4m_142046c10@@YA_NPEAUScatterTable@1@PEAXIPEB_K_K3@Z":"0x142046a80",
-"?FUN_142047f80@CloseAllMenusFunctor@?A0x@f4m_1420466e0@@QEAA?AW4ForEachResult@BSContainer@3@AEAVBSFixedString@@AEAUUIMenuEntry@3@@Z":"0x142047f80",
+"?FUN_142047f80@CloseAllMenusFunctor@?A0x@f4m_1420466e0@@QEAA?AW4ForEachResult@BSContainer@@AEAVBSFixedString@@AEAUUIMenuEntry@3@@Z":"0x142047f80",
 "?FUN_142048df0@f4m_1420469e0@@YAXPEAUPart@1@PEAUItem@1@@Z":"0x142048df0",
 "?FUN_1420490f0@f4m_142046a30@@YAXPEAUPart@1@PEAUItem@1@@Z":"0x1420490f0",
 "?FUN_142049dd0@f4m_142046c10@@YAXPEAUScatterTable@1@@Z":"0x142049dd0",
@@ -81595,7 +81595,7 @@
 },
 {
 "address":"0x14204d1f0",
-"symbol":"??$ForEach@UFindUIMessageFunc@?A0x@f4m_14204d1f0@@@?$BSTArray@V?$unique_ptr@VUIMessage@f4m_14204d1f0@@U?$default_delete@VUIMessage@f4m_14204d1f0@@@std@@@std@@V?$BSTSmallArrayHeapAllocator@$0CAA@@f4m_14204d1f0@@@f4m_14204d1f0@@QEBA?AW4ForEachResult@BSContainer@1@AEAUFindUIMessageFunc@?A0x@1@@Z",
+"symbol":"??$ForEach@UFindUIMessageFunc@?A0x@f4m_14204d1f0@@@?$BSTArray@V?$unique_ptr@VUIMessage@f4m_14204d1f0@@U?$default_delete@VUIMessage@f4m_14204d1f0@@@std@@@std@@V?$BSTSmallArrayHeapAllocator@$0CAA@@f4m_14204d1f0@@@f4m_14204d1f0@@QEBA?AW4ForEachResult@BSContainer@@AEAUFindUIMessageFunc@?A0x@1@@Z",
 "size":173
 }
 ],
@@ -85210,7 +85210,7 @@
 "?GetInternedNamespace@VMFile@AS3@GFx@Scaleform@f4m_1420614a0@@QEAAAEAVNamespace@fl@Instances@2345@_K@Z":"0x1420a78f0",
 "?GetInternedNamespaceSet@VMFile@AS3@GFx@Scaleform@f4m_1420614a0@@QEAAAEAVNamespaceSet@2345@_K@Z":"0x1420a79d0",
 "?GetInternedString@VMFile@AS3@GFx@Scaleform@f4m_1420614a0@@QEAA?AVASString@345@_K@Z":"0x1420a7ab0",
-"?MakeInternedInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_1420618a0@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420618a0@@@67@W4NamespaceKind@Abc@4567@AEBVASString@567@AEBVValue@4567@@Z":"0x142197fa0",
+"?MakeInternedInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_1420618a0@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420618a0@@@67@W4NamespaceKind@Abc@456@AEBVASString@567@AEBVValue@4567@@Z":"0x142197fa0",
 "?PostProcessName@Multiname@AS3@GFx@Scaleform@f4m_142061280@@AEAAX_N@Z":"0x1420bee50",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_1420618a0@@AEBAXXZ":"0x1420c6790",
 "?ReleaseNode@ASStringNode@GFx@Scaleform@f4m_1420611e0@@QEAAXXZ":"0x1421aca00",
@@ -85749,7 +85749,7 @@
 "??0Function@InstanceTraits@AS3@GFx@Scaleform@f4m_142064870@@IEAA@AEAVVM@2345@AEBUClassInfo@2345@@Z":"0x142165ec0",
 "??0GlobalObject@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_142064870@@QEAA@AEAVVM@3456@@Z":"0x1421662d0",
 "??0GlobalObjectCPP@fl@Instances@AS3@GFx@Scaleform@f4m_142064870@@QEAA@AEAVVM@3456@AEAVTraits@InstanceTraits@3456@@Z":"0x142166370",
-"??0Namespace@fl@Instances@AS3@GFx@Scaleform@f4m_142064870@@AEAA@AEAVVM@3456@W4NamespaceKind@Abc@3456@PEBD@Z":"0x142166c00",
+"??0Namespace@fl@Instances@AS3@GFx@Scaleform@f4m_142064870@@AEAA@AEAVVM@3456@W4NamespaceKind@Abc@345@PEBD@Z":"0x142166c00",
 "??0VMAppDomain@AS3@GFx@Scaleform@f4m_142064870@@QEAA@AEAVVM@1234@PEAV01234@@Z":"0x142065690",
 "??0ValueStack@AS3@GFx@Scaleform@@QEAA@XZ":"0x142065ea0",
 "??0Void@InstanceTraits@AS3@GFx@Scaleform@f4m_142064870@@QEAA@AEAVVM@2345@@Z":"0x142065f20",
@@ -90823,7 +90823,7 @@
 "?GetPrevSlotIndex@Slots@AS3@GFx@Scaleform@f4m_14207e850@@QEBA_J_J@Z":"0x1420aa3b0",
 "?GetSlotInfo@Slots@AS3@GFx@Scaleform@f4m_14207e850@@QEBAAEBVSlotInfo@2345@VAbsoluteIndex@2345@@Z":"0x1420ac520",
 "?GetVT@Traits@AS3@GFx@Scaleform@f4m_14207e850@@QEBAAEAVVTable@2345@XZ":"0x1420ae460",
-"?MakeInternedInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_14207e100@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_14207e100@@@67@W4NamespaceKind@Abc@4567@AEBVASString@567@AEBVValue@4567@@Z":"0x142197fa0",
+"?MakeInternedInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_14207e100@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_14207e100@@@67@W4NamespaceKind@Abc@456@AEBVASString@567@AEBVValue@4567@@Z":"0x142197fa0",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_14207e100@@AEBAXXZ":"0x1420c6790",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_14207e430@@AEBAXXZ":"0x1420c6790",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_14207e850@@AEBAXXZ":"0x1420c6790",
@@ -91129,7 +91129,7 @@
 "?CreateConstStringNode@ASStringManager@GFx@Scaleform@f4m_142080860@@QEAAPEAUASStringNode@23@PEBD_KK@Z":"0x1421abe60",
 "?CreateStringNode@ASStringManager@GFx@Scaleform@f4m_142080860@@QEAAPEAUASStringNode@23@PEBD_K@Z":"0x1421ac390",
 "?DAT_146577eb0@Scaleform@f4m_142080860@@3PEAVMemoryHeap@12@EA":"0x146577eb0",
-"?FUN_142080ce0@AS3@GFx@Scaleform@f4m_142080860@@YAPEBDW4NamespaceKind@Abc@1234@@Z":"0x142080ce0",
+"?FUN_142080ce0@AS3@GFx@Scaleform@f4m_142080860@@YAPEBDW4NamespaceKind@Abc@123@@Z":"0x142080ce0",
 "?FinishFormatD@MsgFormat@Scaleform@f4m_142080860@@QEAAXXZ":"0x1421b7960",
 "?Parse@MsgFormat@Scaleform@f4m_142080860@@QEAAXPEBD@Z":"0x1421b9580",
 "?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ":"0x1421aca00",
@@ -91226,7 +91226,7 @@
 },
 {
 "address":"0x142080ce0",
-"symbol":"?FUN_142080ce0@AS3@GFx@Scaleform@f4m_142080ce0@@YAPEBDW4NamespaceKind@Abc@1234@@Z",
+"symbol":"?FUN_142080ce0@AS3@GFx@Scaleform@f4m_142080ce0@@YAPEBDW4NamespaceKind@Abc@123@@Z",
 "size":108
 }
 ],
@@ -92706,7 +92706,7 @@
 },
 {
 "address":"0x14208a040",
-"symbol":"?CreateConstString@?$ASStringBuiltinManagerT@W4BuiltinType@AS3@GFx@Scaleform@f4m_14208a040@@$0EB@@GFx@Scaleform@f4m_14208a040@@QEBA?AVASString@234@PEBD@Z",
+"symbol":"?CreateConstString@?$ASStringBuiltinManagerT@W4BuiltinType@AS3@GFx@Scaleform@@$0EB@@GFx@Scaleform@f4m_14208a040@@QEBA?AVASString@234@PEBD@Z",
 "size":59
 },
 {
@@ -101109,8 +101109,8 @@
 "?IsNumericType@Tracer@AS3@GFx@Scaleform@f4m_1420b7f90@@QEBA_NPEBVTraits@2345@@Z":"0x1420b4720",
 "?JoinSNodesUpdateType@Tracer@AS3@GFx@Scaleform@f4m_1420b7f90@@AEBAXAEAVValue@2345@AEBV62345@AEAVTraits@ClassTraits@2345@@Z":"0x1420b6030",
 "?JoinSNodesUpdateType@Tracer@AS3@GFx@Scaleform@f4m_1420b7f90@@AEBAXAEAVValue@2345@AEBV62345@AEAVTraits@InstanceTraits@2345@@Z":"0x1420b6140",
-"?MakeInternedNamespace@VM@AS3@GFx@Scaleform@f4m_1420b7460@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b7460@@@45@W4NamespaceKind@Abc@2345@AEBVASString@345@@Z":"0x1420b72a0",
-"?MakeInternedNamespace@VM@AS3@GFx@Scaleform@f4m_1420b7590@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b7590@@@45@W4NamespaceKind@Abc@2345@AEBVASString@345@@Z":"0x1420b72a0",
+"?MakeInternedNamespace@VM@AS3@GFx@Scaleform@f4m_1420b7460@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b7460@@@45@W4NamespaceKind@Abc@234@AEBVASString@345@@Z":"0x1420b72a0",
+"?MakeInternedNamespace@VM@AS3@GFx@Scaleform@f4m_1420b7590@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b7590@@@45@W4NamespaceKind@Abc@234@AEBVASString@345@@Z":"0x1420b72a0",
 "?MergeLists@Tracer@AS3@GFx@Scaleform@f4m_1420b7f90@@AEAA?AVCheckResult@2345@AEAVState@TR@2345@AEBV782345@_NW4MergeSet@82345@@Z":"0x1420b89e0",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_1420b7630@@AEBAXXZ":"0x1420c6790",
 "?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ":"0x1421aca00",
@@ -101176,7 +101176,7 @@
 },
 {
 "address":"0x1420b77d0",
-"symbol":"?MakeNamespace@VM@AS3@GFx@Scaleform@f4m_1420b77d0@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b77d0@@@45@W4NamespaceKind@Abc@2345@AEBVASString@345@AEBVValue@2345@@Z",
+"symbol":"?MakeNamespace@VM@AS3@GFx@Scaleform@f4m_1420b77d0@@QEBA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b77d0@@@45@W4NamespaceKind@Abc@234@AEBVASString@345@AEBVValue@2345@@Z",
 "size":47
 },
 {
@@ -101278,7 +101278,7 @@
 "?FUN_1421b0770@f4m_1420b7770@@YAX_KPEAE0I@Z":"0x1421b0770",
 "?FUN_142936bcc@f4m_1420b72a0@@YAPEAXP6AXXZPEAUObject4@1@HPEAUObject@1@@Z":"0x142936bcc",
 "?FUN_142c01110@f4m_1420b72a0@@YAXXZ":"0x142c01110",
-"?MakeInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_1420b77d0@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b77d0@@@67@W4NamespaceKind@Abc@4567@AEBVASString@567@AEBVValue@4567@@Z":"0x1420b70b0",
+"?MakeInstance@Namespace@fl@InstanceTraits@AS3@GFx@Scaleform@f4m_1420b77d0@@QEAA?AV?$Pickable@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420b77d0@@@67@W4NamespaceKind@Abc@456@AEBVASString@567@AEBVValue@4567@@Z":"0x1420b70b0",
 "?Pick@Value@AS3@GFx@Scaleform@f4m_1420b7840@@QEAAXPEAVObject@2345@@Z":"0x1420be0d0",
 "DAT_146577eb0":"0x146577eb0",
 "FUN_1420c6890":"0x1420c6890",
@@ -108802,7 +108802,7 @@
 "??0Error@VM@AS3@GFx@Scaleform@f4m_1420e2e10@@QEAA@W4ErrorID@12345@AEAV12345@@Z":"0x14205fb80",
 "??0Multiname@AS3@GFx@Scaleform@f4m_1420e2580@@QEAA@AEAVVMFile@1234@AEBV0Abc@1234@@Z":"0x1420614a0",
 "??0Multiname@AS3@GFx@Scaleform@f4m_1420e26e0@@QEAA@AEAVVMFile@1234@AEBV0Abc@1234@@Z":"0x1420614a0",
-"??0Namespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420e2f20@@IEAA@AEAVVM@3456@PEAVNamespaceInstanceFactory@3456@W4NamespaceKind@Abc@3456@AEBVASString@456@AEBVValue@3456@@Z":"0x142166c80",
+"??0Namespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420e2f20@@IEAA@AEAVVM@3456@PEAVNamespaceInstanceFactory@3456@W4NamespaceKind@Abc@345@AEBVASString@456@AEBVValue@3456@@Z":"0x142166c80",
 "??1Multiname@AS3@GFx@Scaleform@f4m_1420e2580@@QEAA@XZ":"0x14206ccf0",
 "??1Multiname@AS3@GFx@Scaleform@f4m_1420e26e0@@QEAA@XZ":"0x14206ccf0",
 "?Assign@Value@AS3@GFx@Scaleform@f4m_1420e2020@@QEAAXAEBV12345@@Z":"0x142080fd0",

@@ -11,6 +11,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "CombatBehaviorStack.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1408881d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -251,7 +252,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 template <class Array, class Functor> __forceinline void ForEach(Array &arArray, Functor aFunctor) {
   for (auto it = arArray.begin(), last = arArray.end(); it != last; ++it) {
     if (aFunctor(*it) == kStop)

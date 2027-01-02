@@ -10,6 +10,7 @@
 #include <new>
 #include "MEM_CONTEXT.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 inline void ourFree(void* aPtr) {
     MemoryManager::Instance().Deallocate(aPtr, false);
@@ -590,11 +591,6 @@ inline bool BSScript::Object::GetBoundToCObject() const {
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
 }
 
 template <class Ptr, uint32_t FlagBits>
@@ -699,8 +695,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& aFunc) const {
         const T* pData = QPtr();
-        BSContainer::ForEachResult eRes = BSContainer::Continue;
-        for (uint32_t i = 0; i < uiSize && eRes == BSContainer::Continue; ++i) {
+        BSContainer::ForEachResult eRes = BSContainer::kContinue;
+        for (uint32_t i = 0; i < uiSize && eRes == BSContainer::kContinue; ++i) {
             eRes = aFunc(pData[i]);
         }
         return eRes;
@@ -1425,7 +1421,7 @@ bool VirtualMachine::LoadObjectTable(
                                         uifoundIndex = uicurIndex;
                                     }
                                     ++uicurIndex;
-                                    return (uifoundIndex == 0xFFFFFFFFu) ? BSContainer::Continue : BSContainer::Stop;
+                                    return (uifoundIndex == 0xFFFFFFFFu) ? BSContainer::kContinue : BSContainer::kStop;
                                 });
                                 if (uifoundIndex != 0xFFFFFFFFu) {
                                     attachedList.RemoveFast(uifoundIndex);

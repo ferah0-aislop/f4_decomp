@@ -9,6 +9,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_StatMovieView.h"
 
 
 // @f4 0x1422251b0
@@ -177,7 +179,7 @@ public:
     ASString CreateString(const wchar_t* pwstr, int64_t len = -1) { return ASString(CreateStringNode(pwstr, len)); }
 };
 namespace AS3 {
-enum BuiltinType { AS3Builtin_comma = 14 };
+using ::Scaleform::GFx::AS3::BuiltinType;
 class StringManager {
 public:
     const ASString& GetBuiltin(BuiltinType btype) const { return Builtins[btype]; }
@@ -503,33 +505,18 @@ template<class C, int Stat>
 class RefCountBaseWeakSupport : public RefCountBaseStatImpl<RefCountWeakSupportImpl, Stat> { }; template<class C> class Ptr { protected: C *pObject; public:
 inline operator C* () const { return pObject; } }; template<class C> class WeakPtr { private:
 mutable Ptr<WeakPtrProxy> pProxy; }; }
-namespace Scaleform { namespace GFx { enum StatMovieView {
-StatMV_Default = StatGroup_GFxMovieView, StatMV_Mem,
-StatMV_MovieClip_Mem,
-StatMV_ActionScript_Mem,
-StatMV_ASString_Mem, StatMV_Text_Mem, StatMV_XML_Mem, StatMV_Other_Mem, StatMV_VM, StatMV_VM_VM_Mem,
-StatMV_VM_CallFrame_Mem,
-StatMV_VM_VTable_Mem,
-StatMV_VM_SlotInfo_Mem,
-StatMV_VM_SlotInfoHash_Mem,
-StatMV_VM_CTraits_Mem,
-StatMV_VM_Class_Mem,
-StatMV_VM_ITraits_Mem,
-StatMV_VM_Instance_Mem,
-StatMV_VM_AbcFile_Mem,
-StatMV_VM_AbcConstPool_Mem,
-StatMV_VM_VMAbcFile_Mem,
-StatMV_VM_Tracer_Mem, StatMV_Tks, StatMV_Advance_Tks, StatMV_Action_Tks, StatMV_Seek_Tks,
-StatMV_Timeline_Tks, StatMV_Input_Tks, StatMV_Mouse_Tks,
-StatMV_ScriptCommunication_Tks,
-StatMV_GetVariable_Tks,
-StatMV_SetVariable_Tks, StatMV_Invoke_Tks,
-StatMV_InvokeAction_Tks, StatMV_Display_Tks,
-StatMV_FontThrash_Tks,
-StatMV_GradientGen_Tks,
-StatMV_FontMiss_Tks, StatMV_Counters, StatMV_Invoke_Cnt,
-StatMV_MCAdvance_Cnt,
-StatMV_Tessellate_Cnt }; }}
+namespace Scaleform { namespace GFx { using ::Scaleform::GFx::StatMovieView;
+using ::Scaleform::GFx::StatMV_MovieClip_Mem;
+using ::Scaleform::GFx::StatMV_ActionScript_Mem;
+using ::Scaleform::GFx::StatMV_ASString_Mem;
+using ::Scaleform::GFx::StatMV_Other_Mem;
+using ::Scaleform::GFx::StatMV_VM;
+using ::Scaleform::GFx::StatMV_VM_VM_Mem;
+using ::Scaleform::GFx::StatMV_VM_CallFrame_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfo_Mem;
+using ::Scaleform::GFx::StatMV_VM_SlotInfoHash_Mem;
+using ::Scaleform::GFx::StatMV_VM_Instance_Mem;
+using ::Scaleform::GFx::StatMV_VM_AbcFile_Mem; }}
 namespace Scaleform { namespace GFx { class ASString;
 class ASStringManager; struct ASStringNode { const char* pData;
 ASStringManager* pManager; union {
@@ -561,37 +548,23 @@ return str.GetHashFlags(); } };
 template<class U, class BaseType>
 class ASStringHashBase : public BaseType { }; template <class U>
 class ASStringHash : public ASStringHashBase<U, HashUncachedLH<ASString, U, ASStringHashFunctor, StatMV_ASString_Mem> > { }; }}
-namespace Scaleform { namespace GFx { namespace AS3 { enum BuiltinType { AS3Builtin_empty_,
-AS3Builtin_undefined, AS3Builtin_null, AS3Builtin_void, AS3Builtin_true, AS3Builtin_false, AS3Builtin_boolean, AS3Builtin_number, AS3Builtin_string,
-AS3Builtin_function, AS3Builtin_object, AS3Builtin_xml, AS3Builtin_unknown, AS3Builtin_hitArea, AS3Builtin_comma, AS3Builtin_zero, AS3Builtin_NaN,
-AS3Builtin_Infinity,
-AS3Builtin_minusInfinity_,
-AS3Builtin_objPrefix,
-AS3Builtin_squareBracketClose,
-AS3Builtin_namespace, AS3Builtin_global, AS3Builtin_length,
-AS3Builtin_toString, AS3Builtin_valueOf, AS3Builtin_Class, AS3Builtin_Date,
-AS3Builtin_activate, AS3Builtin_added,
-AS3Builtin_addedToStage, AS3Builtin_removed,
-AS3Builtin_removedFromStage,
-AS3Builtin_deactivate,
-AS3Builtin_enterFrame,
-AS3Builtin_frameConstructed,
-AS3Builtin_exitFrame, AS3Builtin_timer,
-AS3Builtin_timerComplete,
-AS3Builtin_complete,
-AS3Builtin_progress,
-AS3Builtin_socketData, AS3Builtin_open, AS3Builtin_init, AS3Builtin_render, AS3Builtin_resize,
-AS3Builtin_mouseCursorChange, AS3Builtin_click,
-AS3Builtin_doubleClick,
-AS3Builtin_mouseDown,
-AS3Builtin_mouseMove,
-AS3Builtin_mouseOut,
-AS3Builtin_mouseOver, AS3Builtin_mouseUp,
-AS3Builtin_mouseWheel, AS3Builtin_rollOut,
-AS3Builtin_rollOver, AS3Builtin_keyDown, AS3Builtin_keyUp,
-AS3Builtin_gamePadAnalogChange, AS3Builtin_update, AS3Builtin_status,
-AS3Builtin_textInput, AS3Builtin_change, AS3Builtin_scroll,
-AS3BuiltinConst_Count_ }; class StringManager
+namespace Scaleform { namespace GFx { namespace AS3 { using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3Builtin_activate;
+using ::Scaleform::GFx::AS3::AS3Builtin_deactivate;
+using ::Scaleform::GFx::AS3::AS3Builtin_enterFrame;
+using ::Scaleform::GFx::AS3::AS3Builtin_frameConstructed;
+using ::Scaleform::GFx::AS3::AS3Builtin_exitFrame;
+using ::Scaleform::GFx::AS3::AS3Builtin_render;
+using ::Scaleform::GFx::AS3::AS3Builtin_resize;
+using ::Scaleform::GFx::AS3::AS3Builtin_click;
+using ::Scaleform::GFx::AS3::AS3Builtin_doubleClick;
+using ::Scaleform::GFx::AS3::AS3Builtin_mouseDown;
+using ::Scaleform::GFx::AS3::AS3Builtin_mouseOut;
+using ::Scaleform::GFx::AS3::AS3Builtin_mouseOver;
+using ::Scaleform::GFx::AS3::AS3Builtin_mouseUp;
+using ::Scaleform::GFx::AS3::AS3Builtin_rollOut;
+using ::Scaleform::GFx::AS3::AS3Builtin_rollOver;
+using ::Scaleform::GFx::AS3::AS3BuiltinConst_Count_; class StringManager
 : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_> { }; }}} namespace Scaleform {
 enum { Mem_Stat = GFx::StatMV_VM }; }
 namespace Scaleform { namespace GFx { namespace AS3 { class Object; class Class; class VM; class VMAppDomain;

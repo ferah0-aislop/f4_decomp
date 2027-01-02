@@ -10,9 +10,9 @@ enum SampleMode : int
 {
     Sample_Point = 0x00, // 20 copies
     Sample_Shift = 1,    // 14 copies
-    Sample_Count = 2     // 15 copies
+    Sample_Count = 2,    // 15 copies
+    Sample_Linear = 2    // also: 20 copies
 };
-// left out: Sample_Linear: 2 in 20, 1 in 1
 // left out: Sample_Mask: another name of Sample_Count, and no source uses it
 }
 }

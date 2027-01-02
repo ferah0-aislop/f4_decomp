@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include <new>
 #include "MagicItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e16060
 namespace f4m_140e16060 {
@@ -363,7 +364,8 @@ struct WornEnchantmentContext {
 
 // src: container visitor result from symbol names.
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: reasoned name for the captures used when applying a worn enchantment.
@@ -1450,11 +1452,9 @@ uint32_t FUN_140e16e80(uint64_t arg1, uint64_t arg2)
 namespace f4m_140e16f70 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1495,11 +1495,11 @@ struct FindEquippedExtraVisitor
     BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) const
     {
         FindEquippedExtraFunctor& rFind = rFunctor;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (arItem.pObject == rFind.pObject)
         {
             arItem.FUN_140e18e30(rFind);
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
         return eResult;
     }
@@ -1520,7 +1520,7 @@ public:
 
 BSContainer::ForEachResult ContainerObjectLambda::FUN_140e16f70(const ContainerObject* apObject) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (apObject)
     {
         BGSInventoryItem& rItem = rScratchItem;

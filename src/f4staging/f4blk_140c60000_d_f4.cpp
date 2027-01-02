@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c6d2f0
 namespace f4m_140c6d2f0 {
@@ -10,11 +11,9 @@ template <class T0, class T1> class BSTArray;
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // An active magic effect: its reference count and unique ID only.  src: PC_PDB_2019 (layout)

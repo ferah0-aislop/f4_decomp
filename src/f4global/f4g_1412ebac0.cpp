@@ -9,6 +9,7 @@
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -24,9 +25,6 @@ struct MemoryContextScope
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-    };
 }
 
 

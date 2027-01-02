@@ -8,6 +8,7 @@
 #include <new>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405bfdb0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,11 +24,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

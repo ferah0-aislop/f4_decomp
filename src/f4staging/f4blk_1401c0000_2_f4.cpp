@@ -15,6 +15,7 @@
 #include "NiRTTI.h"
 #include "BIPED_OBJECT.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401c2e60
 namespace f4m_1401c2e60 {
@@ -299,12 +300,7 @@ public:
 namespace BSContainer
 {
     // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 class lambda_8a2b0c07a04a53207c7c700ccae44fb2;

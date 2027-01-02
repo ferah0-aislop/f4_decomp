@@ -7,6 +7,7 @@
 #include "BSAutoReadLock.h"
 #include "AITimeStamp.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410a92f0
 namespace f4m_1410a92f0 {
@@ -23,7 +24,8 @@ public:
 class CombatPathingRequest : public BSPathingRequest {};
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 template <class Key, class Value> struct BSTScatterTableEntry {
   Key kKey;

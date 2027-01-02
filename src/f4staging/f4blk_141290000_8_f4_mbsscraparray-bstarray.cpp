@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include <limits.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412989e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -129,7 +130,8 @@ static __forceinline void AppendScreen(ScreenArray<TESLoadScreen*, Allocator>& s
     }
 }
 
-namespace BSContainer { enum ForEachResult : int { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 // The loop passes the collector first and tests the full return code for zero.
 // @f4-second-body 0x14129b7c0
 BSContainer::ForEachResult FUN_14129b7c0(CollectGoodLoadingScreensFunctor* self, TESForm* apForm)
@@ -152,7 +154,7 @@ BSContainer::ForEachResult FUN_14129b7c0(CollectGoodLoadingScreensFunctor* self,
         }
         AppendScreen(*self->validScreens, screen);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 extern unsigned FUN_14129a9d0(BSTArray<TESLoadScreen*, BSTArrayHeapAllocator>&, const LoadScreenSortFunc&, unsigned, unsigned);

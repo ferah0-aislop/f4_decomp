@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400a43c0
 namespace f4m_1400a43c0 {
@@ -76,11 +77,9 @@ void Array_1400a43c0::ForEachRemovable(Ctx_1400a43c0& ctx, bool fastRemove) {
 namespace f4m_1400a4510 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -196,7 +195,7 @@ struct lambda_d55fd5cec22e87b015e1b64071368245
     BSContainer::ForEachResult operator()(const InteractionPtr& interaction, bool& remove) const
     {
         remove = interaction->hActor.iBits == hActor.iBits;
-        return remove ? BSContainer::Stop : BSContainer::Continue;
+        return remove ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -206,8 +205,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (curr != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         bool bshouldDelete = false;
         eResult = aFunctor(*curr, bshouldDelete);

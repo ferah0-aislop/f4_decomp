@@ -11,6 +11,7 @@
 #include "BGSInventoryItem.h"
 #include "MEM_CONTEXT.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESFaction;
 class TESActorBase;
@@ -20,7 +21,6 @@ class TESObjectREFR;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
 }
 
 // The game's memory context (TLS), set for the scope of the call.

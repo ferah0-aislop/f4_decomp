@@ -13,6 +13,7 @@
 #include "TBO_InstanceData.h"
 #include "BGSInventoryItem.h"
 #include "DETECTION_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140de5030
 namespace f4m_140de5030 {
@@ -387,7 +388,9 @@ inline AliasEntry* FindEntry(const BGSRefAlias* alias)
     return found;
 }
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 namespace {
 class AliasAddPackagesToListFunc
@@ -436,11 +439,9 @@ BSContainer::ForEachResult AliasAddPackagesToListFunc::operator()(const BGSRefAl
 namespace f4m_140de5c60 {
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 

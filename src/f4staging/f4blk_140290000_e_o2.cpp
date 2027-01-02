@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14029e070
 namespace f4m_14029e070 {
@@ -301,7 +302,9 @@ int FUN_14029e760(ElementList* list, void* context)
 namespace f4m_14029e7d0 {
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSGeometrySegmentData
@@ -677,7 +680,9 @@ int32_t FUN_14029eb70(EntryArray14029eb70* array, Visitor14029eb70* visitor)
 namespace f4m_14029ec60 {
 namespace BSContainer
 {
-    enum ForEachResult { kAbort = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSFlattenedBoneTree
@@ -713,7 +718,7 @@ BSContainer::ForEachResult BSFlattenedBoneTree::ForEachChild(int aBoneIndex, con
         {
             const FlattenedBone& current = pBoneA[(int16_t)child];
             result = arFunctor(*this, (int16_t)child);
-            if (result == BSContainer::kAbort)
+            if (result == BSContainer::kStop)
                 break;
             child = current.nextSibling;
         }

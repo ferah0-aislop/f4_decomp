@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "BSTArray_inst.h"
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e25c40
 namespace f4m_140e25c40 {
@@ -98,11 +99,8 @@ void ActorValueStorage::SetBaseActorValue(const ActorValueInfo& arInfo, float af
 namespace f4m_140e25d20 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -165,9 +163,9 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BSTArrayIterator<T> it = begin();
-        while (it != end() && eResult == BSContainer::Continue)
+        while (it != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*it, bRemove);
@@ -236,7 +234,7 @@ void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
     BaseValues.ConditionalRemove([&](const ActorValueStorageEntry& arEntry, bool& rbRemove) -> BSContainer::ForEachResult
     {
         rbRemove = arEntry.uiFormID == arInfo.iFormID;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }, false);
 }
 }   // namespace f4m_140e25d20

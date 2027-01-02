@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140241100
 namespace f4m_140241100 {
@@ -255,7 +256,7 @@ void ChunkQueue_PopFrontItem_140241500(ChunkQueue_140241500* q, bool freePages)
 namespace f4m_1402415b0 {
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
 }
 
 namespace PowerUtils
@@ -376,11 +377,7 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // A BSScrapArray with the inline members this function uses.

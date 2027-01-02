@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd5060
 namespace f4m_140dd5060 {
@@ -752,11 +753,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiNode : public NiAVObject

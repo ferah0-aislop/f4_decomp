@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b250a0
 namespace f4m_140b250a0 {
@@ -388,11 +389,9 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct ExamineMenuAddLooseModFunctor
@@ -424,7 +423,9 @@ BSContainer::ForEachResult ExamineMenuAddLooseModFunctor::FUN_140b256e0(const BG
 
 // @f4 0x140b258a0
 namespace f4m_140b258a0 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 namespace BGSMod { namespace Attachment { class Mod; } }
 

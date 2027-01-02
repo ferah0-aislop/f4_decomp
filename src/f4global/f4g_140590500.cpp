@@ -5,14 +5,10 @@
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 class BGSScene;

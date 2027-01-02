@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405640f0
 namespace f4m_1405640f0 {
@@ -115,11 +116,8 @@ bool BGSEquipSlot::UsesSlot(const BGSEquipSlot* slot, bool skipOptional) const
 namespace f4m_140564240 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -164,7 +162,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
         ++ruiCount;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     unsigned int& ruiCount;
@@ -198,7 +196,7 @@ unsigned int BGSEquipSlot::GetBaseSlotCount() const
     {
         for (BSTArray<BGSEquipSlot*>::const_iterator it = ParentSlotA.begin(), itEnd = ParentSlotA.end(); it != itEnd; ++it)
         {
-            if ((*it)->FUN_1405652e0(kFilter, kCount) != BSContainer::Continue)
+            if ((*it)->FUN_1405652e0(kFilter, kCount) != BSContainer::kContinue)
                 break;
         }
     }
@@ -518,7 +516,8 @@ unsigned int BGSEquipSlot_140564530::FUN_140564530(const BGSEquipSlot_140564530*
 
 // @f4 0x1405645f0
 namespace f4m_1405645f0 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class BGSEquipSlot;
 struct SlotTraversalCheck {};
 struct SlotIndexVisitor {
@@ -541,7 +540,7 @@ public:
  void Traverse(const SlotTraversalCheck& check,const SlotIndexVisitor& visitor)const {
   if(ParentSlotA.size()!=0 && !(uiFlags&1)) {
    for(BGSEquipSlot** it=ParentSlotA.begin(),**last=ParentSlotA.end();it!=last;++it) {
-    if(FUN_140565930(*it,check,visitor)!=BSContainer::Continue)break;
+    if(FUN_140565930(*it,check,visitor)!=BSContainer::kContinue)break;
    }
   } else visitor.result=visitor.remaining--==0?this:0;
  }
@@ -562,11 +561,9 @@ const BGSEquipSlot* BGSEquipSlot::GetSlot(unsigned int auiSlotIndex)const {
 namespace f4m_140564860 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BaseSlotFunctor_1405656e0 {};

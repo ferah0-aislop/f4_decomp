@@ -12,6 +12,7 @@
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 template <class T> class BGSInstanceDataPointer {
 public:
@@ -62,7 +63,6 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
 }
 class BSTArrayIteratorBase {
 public:
@@ -94,10 +94,10 @@ public:
   __forceinline BSContainer::ForEachResult ForEach(const Functor &arFunctor) {
     for (auto it = begin(), last = end(); it != last; ++it) {
       BSContainer::ForEachResult result = arFunctor(*it);
-      if (result != BSContainer::Continue)
+      if (result != BSContainer::kContinue)
         return result;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   }
   void DestructItems(unsigned int auiStart, unsigned int auiCount) {
     T *item = static_cast<T *>(this->data) + auiStart;
@@ -128,7 +128,7 @@ struct CanUnequipVisitor {
   Actor *&apEquipper;
   __forceinline BSContainer::ForEachResult operator()(const EquippedItem &arItem) const {
     ballowEquip = ballowEquip && FUN_1403fb640(apEquipper, arItem.Item, arItem.pEquipSlot);
-    return ballowEquip ? BSContainer::Continue : BSContainer::Stop;
+    return ballowEquip ? BSContainer::kContinue : BSContainer::kStop;
   }
 };
 

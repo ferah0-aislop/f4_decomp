@@ -6,6 +6,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409c9020
 namespace f4m_1409c9020 {
@@ -334,7 +335,8 @@ class Actor;
 class BGSPerk;
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class PerkRankData {
@@ -434,11 +436,8 @@ struct PerkRankData;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>

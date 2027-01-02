@@ -10,6 +10,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ae0280
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -176,11 +177,9 @@ void FUN_141ad3c30(BSGameSound* apSound, const BSISoundDescriptor::Resolution& a
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace
@@ -222,7 +221,7 @@ BSContainer::ForEachResult SourceInvalidator::operator()(const unsigned int&, BS
             apSound->Stop(false);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }
 }   // namespace f4m_141ae0280

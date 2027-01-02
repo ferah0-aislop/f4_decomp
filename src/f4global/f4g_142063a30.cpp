@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -1465,11 +1466,6 @@ struct MethodInfo
     unsigned __int64 MaxOpStackSize;
     ArrayLH_POD<unsigned __int64, 338, ArrayDefaultPolicy> OpCode;
     Abc::MethodBodyInfo::Exception Exception;
-};
-
-// src: PDB 1.10.155 (enumeration, the built-in string kinds; the enumerators are not used here)
-enum BuiltinType
-{
 };
 
 // src: PDB 1.10.155 (class, base: the string manager of the machine)

@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "TESObjectCELL.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e9f180
 namespace f4m_140e9f180 {
@@ -142,10 +143,8 @@ public:
 
 
 namespace BSContainer {
-enum class ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class NiNode : public NiAVObject {

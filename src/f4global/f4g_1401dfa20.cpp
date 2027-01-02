@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "NiColorA.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESObjectCELL : public TESForm {
 public:
@@ -173,7 +174,7 @@ class NiNode : public NiAVObject {
 public:
     virtual void AttachChild(NiAVObject *child, bool firstAvailable);
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer {  }
 class BuildOverlayFunctor {
 public:
     NiNode *pparent;

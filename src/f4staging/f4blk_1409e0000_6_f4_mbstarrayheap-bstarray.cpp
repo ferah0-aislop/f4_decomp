@@ -11,6 +11,7 @@
 #include <new>
 #include <algorithm>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409e6e20
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -115,7 +116,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
 }
 
 class BGSListForm : public TESForm {

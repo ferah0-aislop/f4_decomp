@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142713040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -634,7 +635,9 @@ void GenerateCRC(unsigned int& aiCRC, unsigned __int64 auiData, unsigned int aIn
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct ScrapArrayFunctor {

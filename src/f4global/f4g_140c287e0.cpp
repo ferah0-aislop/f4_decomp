@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140c287e0 (function name and locals)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method, virtual function and template argument names, the layouts
@@ -30,13 +31,6 @@ namespace Json
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enum ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PC_PDB_2019 0x1400030d0
@@ -698,7 +692,7 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(objectRefr, reinterpret_cast<NiPointer<TESObjectREFR>&>(pRefr));
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spobjectRefr(pRefr);
     if (!pRefr)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
 
     TESBoundObject* pObjectReference = pRefr->data.pObjectReference;
     PipboyObject* pQuestMarker = 0;
@@ -761,5 +755,5 @@ BSContainer::ForEachResult lambda_c0c602dd18c66440fed55adf833614e5::operator()(T
     float fHeightReference = __this->fHeightReference;
     PipboyMapData::UpdateQuestTargetMarker(*pQuestMarker, __this->rObjective, objectRefr, bSharedMarker, __this->eScope, fHeightReference);
     __this->rActiveMarkerHandles.AddElementUnique(objectRefr);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

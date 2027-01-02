@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "Actor.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: modding community (weapon instance data and staff type)
 class TESObjectWEAP : public TESForm
@@ -49,7 +50,6 @@ enum MagicFormType
 // src: PC_PDB_2019 0x1410be7e0 (return type)
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
 }
 
 // src: PC_PDB_2019 0x1410be7e0 (functor); flags named for their form checks.

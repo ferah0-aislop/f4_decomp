@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1428570d0
 namespace f4m_1428570d0 {
@@ -1021,11 +1022,8 @@ uint32_t FUN_142857f70(ItemArray* items, Context* context)
 namespace f4m_142857fe0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (NiBound)
@@ -1078,7 +1076,7 @@ struct AddChildToCullingGroup
     BSContainer::ForEachResult operator()(NiAVObject* apChild) const
     {
         pCullingGroup->Add(apChild, apChild->GetWorldBound(), 0);
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -1096,8 +1094,8 @@ public:
 // NiNode::ForEachChild<lambda> (BSShader/DrawWorld.cpp), instantiated for the culling-group lambda.
 BSContainer::ForEachResult NiNode::FUN_142857fe0(const AddChildToCullingGroup& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (unsigned int i = 0; eResult == BSContainer::FER_CONTINUE && i < m_kChildren.GetSize(); ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < m_kChildren.GetSize(); ++i)
     {
         NiAVObject* pChild = m_kChildren.GetAt(i);
         if (pChild)

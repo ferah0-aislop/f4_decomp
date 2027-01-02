@@ -13,6 +13,7 @@
 #include <type_traits>
 #include <typeinfo>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413726e0
 namespace f4m_1413726e0 {
@@ -154,11 +155,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -786,7 +784,8 @@ private:
 };
 
 namespace BSContainer {
-enum ForEachResult { kContinue, kStop };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
 }
 
 typedef BSTObjectArena<BSTSmartPointer<BSScript::Object>, BSTObjectArenaScrapAlloc, 32>

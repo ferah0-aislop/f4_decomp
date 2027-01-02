@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSAutoReadLock.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
@@ -99,11 +100,6 @@ public:
 // src: PDB 1.10.155 (base, the destructor, the constructor, static members, the members, the size, 0x28)
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 class NiObjectNET : public NiObject
@@ -135,8 +131,8 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEachExtraData(const TFunctor& aFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned short i = 0; eResult == BSContainer::Continue && i < GetExtraDataSize(); ++i)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned short i = 0; eResult == BSContainer::kContinue && i < GetExtraDataSize(); ++i)
         {
             NiExtraData* pkextra = GetExtraDataAt(i);
             if (pkextra)
@@ -682,7 +678,7 @@ namespace BSGraphics
                 pgeom->m_uFlags = apTriShape->m_uFlags;
                 pgeom->SetSegmentData(apTriShape->GetSegmentData());
 
-                apTriShape->ForEachExtraData([&pgeom](NiExtraData* pkextra) -> BSContainer::ForEachResult { pgeom->AddExtraData(pkextra); return BSContainer::Continue; });
+                apTriShape->ForEachExtraData([&pgeom](NiExtraData* pkextra) -> BSContainer::ForEachResult { pgeom->AddExtraData(pkextra); return BSContainer::kContinue; });
 
                 void* prendererdata = apTriShape->pRendererData;
                 pgeom->FUN_141bb15e0(prendererdata);

@@ -4,6 +4,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;  // src: PDB 1.10.155
 
@@ -21,7 +22,7 @@ public:
 
 int FUN_140d79810(Actor* apActor);   // Actor::InitializeChairBedQuickPosition (returns QUICK_FURN_INIT)
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer {  }
 
 // The lambda ProcessLists::ProcessInitAnimPositionQueue hands to the queue: drops actors that are gone or
 // whose quick furniture init is no longer pending.
@@ -32,7 +33,7 @@ struct InitAnimPositionQueueLambda
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arHandle, spActor);
         abRemove = !spActor || FUN_140d79810(spActor) != 2;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -107,8 +108,8 @@ template<>
 void BSTArray<ActorHandle, BSTArrayHeapAllocator>::FUN_140f15210(
     const InitAnimPositionQueueLambda& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {

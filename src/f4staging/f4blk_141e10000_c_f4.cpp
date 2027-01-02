@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141e1c030
 namespace f4m_141e1c030 {
@@ -83,7 +84,8 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct CollisionRemovalPredicate {
@@ -91,7 +93,7 @@ struct CollisionRemovalPredicate {
         removed = item.eColState == bhkCharacterPointCollector::COLLISION_OBJECT_REMOVED;
         if (!removed)
             item.eColState = bhkCharacterPointCollector::COLLISION_OBJECT_REMOVED;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -132,8 +134,8 @@ void BSTArray<CollisionData, BSTAlignedHeapArrayAllocator<16>::Allocator>::Condi
     const CollisionRemovalPredicate& aFunctor, bool abRemoveFast)
 {
     Iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {

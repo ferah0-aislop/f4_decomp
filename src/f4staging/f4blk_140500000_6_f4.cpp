@@ -6,16 +6,14 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405061e0
 namespace f4m_1405061e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -157,7 +155,7 @@ bool Script::ShowInventoryFunction(const SCRIPT_PARAMETER* apParameters, const c
             BSAutoReadLock kLock(pList->rwLock);
             for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
             {
-                if (displayInventory(*it) != BSContainer::Continue)
+                if (displayInventory(*it) != BSContainer::kContinue)
                     break;
             }
         }

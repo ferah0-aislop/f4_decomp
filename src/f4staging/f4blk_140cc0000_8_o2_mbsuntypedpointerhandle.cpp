@@ -5,6 +5,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc85d0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -30,12 +31,8 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template BSTSmartPointer: the stored pointer)
@@ -315,7 +312,7 @@ BSContainer::ForEachResult lambda_b2753e73f6e329d8bb95ec5f82725d9a::operator()(B
     {
         arbRemoveRec = true;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140cc85d0
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

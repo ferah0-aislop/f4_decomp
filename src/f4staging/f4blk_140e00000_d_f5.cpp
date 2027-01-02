@@ -5,16 +5,14 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0d250
 namespace f4m_140e0d250 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 class TESForm;
@@ -122,7 +120,7 @@ BSContainer::ForEachResult GetCurrentWeaponHealthPctFunctor::operator()(const BG
         if (arStack.usFlags & (1 << static_cast<unsigned int>(uiSlot)))
         {
             fHealth = arStack.pExtra->HasExtraLocked(0x25) ? ClampHealth(arStack.pExtra->GetHealthPerc(), 0.0f, 1.0f) : 1.0f;
-            eResult = BSContainer::FER_STOP;
+            eResult = BSContainer::kStop;
         }
     }
     return eResult;

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ff200
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -106,12 +107,9 @@ public:
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace
@@ -165,7 +163,7 @@ BSContainer::ForEachResult lambda_5a6045c16f6fe1a592ed05ef81bcbebb::operator()(
         }
     }
 
-    return arStatus.Status == SRPS_SNAP_POINT_FOUND ? BSContainer::Stop : BSContainer::Continue;
+    return arStatus.Status == SRPS_SNAP_POINT_FOUND ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1401ff200
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

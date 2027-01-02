@@ -6,6 +6,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142166100
 namespace f4m_142166100 {
@@ -1079,7 +1080,7 @@ public:unsigned long Flags;unsigned __int64 Bonus;unsigned __int64 value[2];
     Value():Flags(0),Bonus(0){}
 };
 class NamespaceInstanceFactory;
-namespace Abc {enum NamespaceKind {UnknownNamespace=0};}
+namespace Abc {using ::Scaleform::GFx::AS3::Abc::NamespaceKind;}
 namespace Instances {namespace fl {
 class Namespace:public GASRefCountBase {
 public:

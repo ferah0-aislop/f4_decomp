@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "FIGHT_REACTION.h"
 #include "BIPED_OBJECT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dc0050
 namespace f4m_140dc0050 {
@@ -17,11 +18,8 @@ namespace f4m_140dc0050 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>

@@ -18,6 +18,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e37c0
 namespace f4m_1412e37c0 {
@@ -211,11 +212,8 @@ void GameScript::HandlePolicy::GetInventoryObjOrFormFromHandle(uint64_t ahCObj, 
 namespace f4m_1412e3960 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
@@ -411,7 +409,7 @@ namespace GameScript
                         const BGSInventoryItem* pItem = spContainer->GetInventoryItem(arpInWorldREFR->GetObjectReference());
                         if (pItem)
                         {
-                            FindUniqueIDVisitor kVisitor = { arpInWorldREFR, BSContainer::Continue, 0 };
+                            FindUniqueIDVisitor kVisitor = { arpInWorldREFR, BSContainer::kContinue, 0 };
                             pItem->ForEachExtraList(kVisitor);
                             arusUniqueID = kVisitor.usUniqueID;
                             if (arusUniqueID)
@@ -575,7 +573,7 @@ public:
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
 }
 
 extern char DAT_14380b2ac;   // the end-of-chain marker of an empty scatter table

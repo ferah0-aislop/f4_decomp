@@ -10,6 +10,7 @@
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -25,7 +26,6 @@ namespace BSScript {
 } // namespace BSScript
 using BSScript::IObjectHandlePolicy;
 namespace BSContainer {
-enum ForEachResult : int { kStop = 0, kContinue = 1 };
 }
 class BGSRefAlias;
 class IAliasFunctor {

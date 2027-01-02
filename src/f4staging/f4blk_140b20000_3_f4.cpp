@@ -5,17 +5,15 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b23180
 #pragma push_macro("VSLOT")
 namespace f4m_140b23180 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

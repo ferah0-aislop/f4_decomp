@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "BGSMod_Template_Items.h"
+#include "BSContainer_ForEachResult.h"
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData;
 class ExtraDataList {
@@ -161,7 +162,6 @@ public:
   };
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
 }
 class AddCalcedObjectToInventoryFunctor {
 public:
@@ -231,5 +231,5 @@ BSContainer::ForEachResult AddCalcedObjectToInventoryFunctor::operator()(
       remaining -= count;
     } while (remaining);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }

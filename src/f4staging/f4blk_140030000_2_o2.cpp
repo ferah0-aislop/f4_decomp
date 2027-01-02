@@ -3,13 +3,16 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400324d0
 namespace f4m_1400324d0 {
 // src: PC_PDB_2019 0x1400324d0
 
 namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct SubgraphIdentifier {
@@ -30,8 +33,8 @@ struct SubGraphDataArray {
     template <class F>
     BSContainer::ForEachResult ForEach(const F& f) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::Continue; ++i) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; i < uiSize && eResult == BSContainer::kContinue; ++i) {
             eResult = f(pData[i]);
         }
         return eResult;
@@ -44,7 +47,7 @@ struct FindByIdentifier {
     BSContainer::ForEachResult operator()(const SubGraphData& arData) const
     {
         rpResult = arData.Identifier.ulIdentifier == rIdentifier.ulIdentifier ? &arData : 0;
-        return rpResult == 0 ? BSContainer::Continue : BSContainer::Stop;
+        return rpResult == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
     const SubgraphIdentifier& rIdentifier;
     const SubGraphData*& rpResult;
@@ -57,10 +60,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachSubGraphData(const F& f) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (unsigned int i = 0; i < 10 && eResult == BSContainer::Continue; ++i) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (unsigned int i = 0; i < 10 && eResult == BSContainer::kContinue; ++i) {
             const SubGraphDataArray& rArray = SubGraphDataArrayA[i];
-            for (unsigned int j = 0; j < rArray.uiSize && eResult == BSContainer::Continue; ++j) {
+            for (unsigned int j = 0; j < rArray.uiSize && eResult == BSContainer::kContinue; ++j) {
                 eResult = f(rArray.pData[j]);
             }
         }

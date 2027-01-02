@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401a9550
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,12 +26,9 @@ namespace f4m_1401a9550 {
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class ScrapHeap;
@@ -180,10 +178,10 @@ public:
     {
         for (unsigned int i = 0; i < BGSInventoryEquipSlotIndex::MAX; ++i)
         {
-            if (QSlot(i) && arFunctor(BGSInventoryEquipSlotIndex(i)) == BSContainer::Stop)
-                return BSContainer::Stop;
+            if (QSlot(i) && arFunctor(BGSInventoryEquipSlotIndex(i)) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
 private:
@@ -243,7 +241,7 @@ struct EquipSlotAdder
     BSContainer::ForEachResult operator()(BGSInventoryEquipSlotIndex aSlotIndex) const
     {
         arEquipSlotArray.Add(BGSEquipType::GetEquipSlot(object, aSlotIndex.QIndex()));
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSScrapArray<const BGSEquipSlot*>& arEquipSlotArray;
@@ -267,7 +265,7 @@ struct EquippedSlotGatherer
             BGSObjectInstance object(item->QObject(), arStack.QExtra().GetInstanceData());
             arStack.GetEquipSlots().ForEachEquipSlotIndex(EquipSlotAdder(arEquipSlotArray, object));
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const BGSInventoryItem* item;
@@ -280,8 +278,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<EquippedSlotGatherer>(
     const EquippedSlotGatherer& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
         result = arFunctor(*stack);
     return result;
 }

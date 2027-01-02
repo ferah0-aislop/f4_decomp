@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <vector>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c2b0c0
 namespace f4m_140c2b0c0 {
@@ -88,11 +89,8 @@ void FUN_140c2b1e0(Object* object, uint32_t* id, void* arg, void* extra)
 namespace f4m_140c2b2a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -121,7 +119,7 @@ public:
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             const BSContainer::ForEachResult eResult = arFunctor.FUN_140c287e0(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
     }

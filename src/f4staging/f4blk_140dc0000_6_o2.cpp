@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dc6010
 namespace f4m_140dc6010 {
@@ -877,11 +878,9 @@ bool FUN_140dc6770(TESLevItem* apItem, Actor& arActor) {
 namespace f4m_140dc6a50 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSFixedString

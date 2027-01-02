@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b23b60
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,9 @@ namespace f4m_140b23b60 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -163,10 +161,10 @@ BSContainer::ForEachResult FUN_140b23b60(const ModListOuterVisit& arVisit, const
         const ModListInnerVisit innerVisit(arItem, arVisit.pkeyword, arVisit.apObj, arVisit.pstack, arVisit.__this);
         for (TESForm* pForm : DAT_1458cf080->pFormArrayA)
         {
-            if (pForm && FUN_140b23c50(innerVisit, pForm) == BSContainer::Stop) break;
+            if (pForm && FUN_140b23c50(innerVisit, pForm) == BSContainer::kStop) break;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b23b60
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -182,12 +180,9 @@ namespace f4m_140b23c50 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -367,18 +362,18 @@ public:
 // src: PDB 1.10.155 0x140b23c50 (the lambda's call operator)
 BSContainer::ForEachResult lambda_b6ecc8c14dd810a7027d9a7acd22016e::operator()(TESForm* apForm) const
 {
-    if (!apForm) return BSContainer::Continue;
+    if (!apForm) return BSContainer::kContinue;
 
     BGSMod::Attachment::Mod* pMod = static_cast<BGSMod::Attachment::Mod*>(apForm);
     TESBoundObject* pObject = arItem.pObject;  // Q14: the item's object, kept for the bytes (the PDB lists no such local)
-    if (pMod->GetLooseMod() != pObject) return BSContainer::Continue;
-    if (pMod->pAttachPoint.GetKeyword() != pkeyword) return BSContainer::Continue;
-    if (!pMod->CanBeUsedOnForm(apObj, pstack->QExtra())) return BSContainer::Continue;
+    if (pMod->GetLooseMod() != pObject) return BSContainer::kContinue;
+    if (pMod->pAttachPoint.GetKeyword() != pkeyword) return BSContainer::kContinue;
+    if (!pMod->CanBeUsedOnForm(apObj, pstack->QExtra())) return BSContainer::kContinue;
 
     ExamineMenu* pMenu = __this;
-    for (BSTArrayConstIterator<WorkbenchMenuBase::ModChoiceData> iter = pMenu->ModChoiceArray.begin(), iterEnd = pMenu->ModChoiceArray.end(); iter != iterEnd; ++iter) if ((*iter).pMod == pMod) return BSContainer::Continue;
+    for (BSTArrayConstIterator<WorkbenchMenuBase::ModChoiceData> iter = pMenu->ModChoiceArray.begin(), iterEnd = pMenu->ModChoiceArray.end(); iter != iterEnd; ++iter) if ((*iter).pMod == pMod) return BSContainer::kContinue;
     pMenu->ModChoiceArray.Add(nullptr, pMod, static_cast<unsigned char>(1));
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b23c50
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

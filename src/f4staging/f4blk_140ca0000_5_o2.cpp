@@ -13,6 +13,7 @@
 #include "BGSObjectInstance.h"
 #include "ExtraDataList.h"
 #include "COMMAND_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca5050
 namespace f4m_140ca5050 {
@@ -1130,7 +1131,9 @@ BSFixedString &FUN_141b41d40(BSFixedString &arString, const char *apChars);     
 void FUN_141b41e60(BSFixedString &arString);                                                   // BSFixedString::~BSFixedString
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 extern BSTArray<BGSKeyword *, BSTArrayHeapAllocator> DAT_1459da468;
@@ -1153,9 +1156,9 @@ struct FindOwnedKeyword {
     {
         if (apKeyword && apKeyword->GetFormEditorID() && reinterpret_cast<ActorKeywordForm *>(pActor)->HasKeyword(apKeyword, nullptr)) {
             *ppFound = apKeyword;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -1185,7 +1188,7 @@ static __forceinline BGSKeyword *FindArchetypeInline(Actor &arActor)
     BGSKeyword **ppItem = FirstItem();
     BGSKeyword **ppEnd = EndItem();
     for (; ppItem != ppEnd; ++ppItem) {
-        if (finder(*ppItem) == BSContainer::Stop)
+        if (finder(*ppItem) == BSContainer::kStop)
             break;
     }
     return pFound;
@@ -1269,7 +1272,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -1297,9 +1302,9 @@ struct FindOwnedKeyword {
     {
         if (apKeyword && apKeyword->GetFormEditorID() && pActor->HasKeyword(apKeyword, 0)) {
             *ppFound = apKeyword;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -1317,7 +1322,7 @@ static __forceinline BGSKeyword *FindArchetypeInline(Actor &arActor)
     BGSKeyword *pFound = 0;
     FindOwnedKeyword finder = { &arActor, &pFound };
     for (BSTArray<BGSKeyword *, BSTArrayHeapAllocator>::Iterator it = DAT_1459da4f8.begin(), itEnd = DAT_1459da4f8.end(); it != itEnd; ++it) {
-        if (finder(*it) == BSContainer::Stop)
+        if (finder(*it) == BSContainer::kStop)
             break;
     }
     return pFound;

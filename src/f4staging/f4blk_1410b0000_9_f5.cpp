@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "TBO_InstanceData.h"
 #include "CombatRange.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410b9320
 namespace f4m_1410b9320 {
@@ -331,7 +332,7 @@ struct AccurateAttackRangeVisitor {
     float& result;
 };
 
-namespace BSContainer { enum ForEachResult { Continue, Stop }; }
+namespace BSContainer { using ::BSContainer::ForEachResult; }
 
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

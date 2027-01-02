@@ -4,15 +4,10 @@
 #include "Setting.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 enum ExplosiveIndicatorType
@@ -179,5 +174,5 @@ BSContainer::ForEachResult lambda_28899d4a1dd87cda080105e5209b22bb::operator()(T
         }
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

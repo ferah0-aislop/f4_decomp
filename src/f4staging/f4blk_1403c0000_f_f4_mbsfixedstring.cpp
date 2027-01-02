@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include <new>
 #include "NiUpdateData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403cf160
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -216,7 +217,8 @@ extern unsigned DAT_1436d9b50;
 extern const char DAT_142c87508[sizeof("%08X_%08X_OC_%u")];
 
 namespace BSContainer {
-enum ForEachResult : int { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 struct CreateFadeNode {
     TESObjectCELL **ppCell;

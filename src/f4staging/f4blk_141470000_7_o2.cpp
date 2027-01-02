@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141477030
 namespace f4m_141477030 {
@@ -504,10 +505,9 @@ namespace f4m_141477ab0 {
 // src: PC_PDB_2019 0x141477ab0
 
 namespace BSContainer {
-enum ForEachResult {
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs {

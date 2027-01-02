@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406905e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,12 +21,8 @@ namespace f4m_1406905e0 {
 // src: PDB 1.10.155 (class, member, method, enumeration and template names, layouts of the stand-ins)
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1,
-		SkipChildren = 2
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 enum SEX
@@ -151,7 +148,7 @@ BSContainer::ForEachResult lambda_320eee73c544e869c5506fb460641dbc::operator()(c
 				arFaceNPC.SetMorphSliderValue(uiSliderID, fValue);
 		}
 	}
-	return BSContainer::Continue;
+	return BSContainer::kContinue;
 }
 }   // namespace f4m_1406905e0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

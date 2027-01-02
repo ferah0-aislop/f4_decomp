@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14270f340
 namespace f4m_14270f340 {
@@ -654,12 +655,8 @@ namespace BSCRC32
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted, its member, IncRef and DecRef)
@@ -1173,7 +1170,7 @@ namespace BSScript
     template <class TFunctor>
     BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(TFunctor& arFunctor, ParentTraversalOrder aeTraverseParents) const throw()
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (eLinkedValid == 3)
         {
             if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
@@ -1186,7 +1183,7 @@ namespace BSScript
             unsigned __int64 uiBitInWord = 0;
             for (const VariableInfo* pVariable = pVariables; pVariable != pEnd; ++pVariable)
             {
-                if (eResult != BSContainer::Continue)
+                if (eResult != BSContainer::kContinue)
                     break;
 
                 unsigned int uiFlags = 0;
@@ -1216,7 +1213,7 @@ namespace BSScript
                 eResult = arFunctor(pVariable->name, pVariable->type, uiFlags, pVariable->isConst);
             }
 
-            if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::Continue)
+            if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && eResult == BSContainer::kContinue)
                 return pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
         }
         return eResult;
@@ -1267,7 +1264,7 @@ BSContainer::ForEachResult lambda_7c11f344ebd99a45ac3aa48b25bd7c6b::operator()(c
     BSFixedString sTypeName;
     BSScript::TypeAsString(akType, sTypeName);
     rStr.AddToStringTable(sTypeName);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x14270faa0

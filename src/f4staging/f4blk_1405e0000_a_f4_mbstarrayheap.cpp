@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405ea860
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,8 @@ namespace f4m_1405ea860 {
 // the game's code inlines it.// src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
@@ -78,11 +75,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -127,7 +124,7 @@ struct AllQuestsSceneChangesLoader
     {
         DAT_145a73360->LoadForm(apScene);
         apScene->iFormFlags &= ~0x200000u;  // a form flag the PDB does not name
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -155,12 +152,8 @@ namespace f4m_1405ea930 {
 // the game's code inlines it.// src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructors, the destructor and the comparison with their parameters); the copy
@@ -214,11 +207,11 @@ public:
     template <class ItemFunctor>
     BSContainer::ForEachResult ForEach(const ItemFunctor& functor)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -263,7 +256,7 @@ struct SceneChangesLoader
     {
         DAT_145a73360->LoadForm(apScene);
         apScene->iFormFlags &= ~0x200000u;  // a form flag the PDB does not name
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

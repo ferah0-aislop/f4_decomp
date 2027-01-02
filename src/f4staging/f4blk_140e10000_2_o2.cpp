@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e12040
 namespace f4m_140e12040 {
@@ -364,11 +365,9 @@ namespace f4m_140e12560 {
 class Actor;
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace MagicSystem

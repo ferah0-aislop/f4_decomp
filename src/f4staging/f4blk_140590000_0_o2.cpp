@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140590010
 namespace f4m_140590010 {
@@ -170,10 +171,9 @@ class BGSScene;
 
 namespace BSContainer {
     // src: RTTI-style name from the target's decorated symbol
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: decorated symbol of TESQuest::GetAliasedRef
@@ -334,7 +334,9 @@ namespace f4m_140590ff0 {
 class BGSScene;
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)

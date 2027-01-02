@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x141350890
 namespace BSStorageDefs {  }
@@ -8,7 +9,7 @@ class BSStorage
 public:
     template <class T> BSStorageDefs::ErrorCode Write(T aValue);
 };
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer {  }
 
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefManager> class BSTSmartPointer

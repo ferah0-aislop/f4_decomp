@@ -3,6 +3,7 @@
 #include "BSScrapArray.h"
 #include "IKeywordFormBase.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 class BGSKeyword;
 
@@ -45,11 +46,6 @@ namespace BSContainer
 {
     // What a for-each functor tells the container after one item (the values are reasoned from this functor, which
     // always asks for the next item).
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
 }
 
 // One subgraph record (layout from the 2019 PC symbols; only the keyword arrays are used here).
@@ -139,7 +135,7 @@ namespace
         {
             AddUnique(*pQualifyingSubgraphA, arSubGraphData.Identifier);
             bFoundSubgraph = true;
-            return BSContainer::FER_CONTINUE;
+            return BSContainer::kContinue;
         }
         if (pTargetFormA->size
             && (!pActorForm || (SubGraphDataUtils::GetAllKeywordsMatch(ActorKeywordA, arSubGraphData.ActorKeywordA) && arSubGraphData.ActorKeywordA.size >= uiActorKeywordCount))
@@ -157,6 +153,6 @@ namespace
             uiActorKeywordCount = pActorForm ? arSubGraphData.ActorKeywordA.size : 0;
             bFoundSubgraph = true;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 }

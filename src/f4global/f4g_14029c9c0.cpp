@@ -23,6 +23,7 @@
 #include <DirectXMath.h>
 #include "ScrapHeap.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 using namespace DirectX;
 extern const __m128 DAT_1458e2940;
 extern const XMVECTORF32 DAT_142c4a520;
@@ -330,7 +331,7 @@ template <int Alignment>
 struct BSTObjectArenaScrapAlignAlloc : BSTObjectArenaScrapAllocBase
 {
 };
-namespace BSContainer { enum ForEachResult { Continue = 0 }; }
+namespace BSContainer {  }
 template <typename T, typename Allocator, int BufferCount>
 class BSTObjectArena : Allocator
 {

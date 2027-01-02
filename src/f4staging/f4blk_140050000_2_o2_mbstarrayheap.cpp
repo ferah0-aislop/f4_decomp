@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400521e0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,9 @@ namespace f4m_1400521e0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -113,7 +111,7 @@ public:
     {
         if (apKey && apKey->QRestrictedKeyword())
             bpasses = arFilter.GetKeywordChance(apKey) != 0;
-        return bpasses ? BSContainer::Continue : BSContainer::Stop;
+        return bpasses ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     bool& bpasses;                      // 00
@@ -135,7 +133,7 @@ void BGSMod::Template::Item::FUN_1400521e0(lambda_00bed3d4bc4d503c5df92f8c14dfc8
     {
         for (unsigned int uiKeyword = 0; uiKeyword < cKeywords; ++uiKeyword)
         {
-            if (aFunctor(pNameKeywordA[uiKeyword]) != BSContainer::Continue)
+            if (aFunctor(pNameKeywordA[uiKeyword]) != BSContainer::kContinue)
                 return;
         }
     }

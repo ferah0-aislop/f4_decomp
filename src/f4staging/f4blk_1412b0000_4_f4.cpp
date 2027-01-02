@@ -11,16 +11,14 @@
 #include "BSEventNotifyControl.h"
 #include "UI_MESSAGE_TYPE.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412b41e0
 namespace f4m_1412b41e0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -99,7 +97,7 @@ public:
     {
         if (arInfo.iTimeLeft <= 0)
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -109,9 +107,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

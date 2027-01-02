@@ -13,6 +13,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandleManager.h"
 #include "TESContainer.h"
+#include "BSContainer_ForEachResult.h"
 
 
 
@@ -127,7 +128,7 @@ struct ContainerVisitor {
     FindTextDataFunctor &findTextData;
 };
 // The container iteration call takes both captured references in a single argument.
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer {  }
 extern BSContainer::ForEachResult FUN_14041edc0(TESContainer *, const ContainerVisitor &);
 extern BaseFormComponent *FUN_140154b60(TESForm *, unsigned);
 extern const char *FUN_1401599b0(const TESForm *);

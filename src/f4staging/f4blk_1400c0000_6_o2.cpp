@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "NiNode.h"
 #include "VisitAction.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400c6060
 namespace f4m_1400c6060 {
@@ -850,11 +851,9 @@ void* FUN_1400c6970(char* rcx, char* rdx)
 namespace f4m_1400c6990 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -883,7 +882,7 @@ public:
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             const BSContainer::ForEachResult eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
     }
@@ -920,7 +919,7 @@ namespace BreakableFXManager
         BSContainer::ForEachResult operator()(TESForm* apForm)
         {
             if (!apForm)
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             return FUN_1400c9ff0(apForm);
         }
 

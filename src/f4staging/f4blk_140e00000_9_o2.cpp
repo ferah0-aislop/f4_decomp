@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
 #include "ATTACK_STATE_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -216,10 +217,9 @@ TwoPointers* FUN_140e09340(TwoPointers* ptr, void* first, void* second)
 // @f4 0x140e09360
 namespace f4m_140e09360 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct WeaponTypeData {
@@ -452,7 +452,9 @@ void* FUN_140e09870(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x140e09880
 namespace f4m_140e09880 {
-namespace BSContainer {enum ForEachResult {kStop,kContinue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;class NiAVObject;
 class EquippedItemData:public NiRefObject {};
 class EquippedWeaponData:public EquippedItemData {
@@ -489,7 +491,8 @@ void* FUN_140e098d0(void** self, void* value) { *self = value; return self; }
 
 // @f4 0x140e098e0
 namespace f4m_140e098e0 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class EquippedItemData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
@@ -501,7 +504,7 @@ struct AttackStateResult {
  BSContainer::ForEachResult operator()(const EquippedItemData* data)const {
   unsigned int state=reinterpret_cast<const EquippedWeaponData*>(data)->AttackState();
   found=found||(state>=1&&state<=6);
-  if(state!=0)return static_cast<BSContainer::ForEachResult>(!EquippedWeaponData::StopsTraversal(state));return BSContainer::Continue;
+  if(state!=0)return static_cast<BSContainer::ForEachResult>(!EquippedWeaponData::StopsTraversal(state));return BSContainer::kContinue;
  }
 };
 struct EquippedAttackBlockVisitor {
@@ -899,10 +902,9 @@ int FUN_140e09f20(EquippedItemArray& items, const FindEquipIndex& visitor)
 // @f4 0x140e09fd0
 namespace f4m_140e09fd0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // Read-only iterator over a BSTArray.

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14021d140
 namespace f4m_14021d140 {
@@ -92,11 +93,8 @@ namespace f4m_14021d200 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTTuple<T1,T2>)

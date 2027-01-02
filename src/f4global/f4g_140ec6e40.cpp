@@ -21,6 +21,7 @@
 #include "BIPED_OBJECT.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -81,12 +82,6 @@ class MagicCaster;
 // src: PDB 1.10.155 (namespace, enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (class, member and the reference counting; the size, 0x120)
@@ -356,5 +351,5 @@ BSContainer::ForEachResult lambda_f601dcb35765f421f90f8e020102dee7::operator()(c
             DAT_146721b70.pShadowSceneNode[0]->FindAndCullLight(sptorch->GetParent(), true, false);
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

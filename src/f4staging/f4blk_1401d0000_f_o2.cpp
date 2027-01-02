@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
-#include "BSContainer_ForEachResult_140cf5760.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401df080
 namespace f4m_1401df080 {
@@ -108,7 +108,7 @@ namespace f4m_1401df1e0 {
 
 namespace BSContainer
 {
-using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 }
 
@@ -126,13 +126,13 @@ public:
 };
 
 class GridCellArray_140cf5760;
-BSContainer::ForEachResult_140cf5760 FUN_1401df080(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult_140cf5760 FUN_1401df940(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
+BSContainer::ForEachResult FUN_1401df080(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult FUN_1401df940(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
 
 class TES_140cf5760
 {
 public:
-    BSContainer::ForEachResult_140cf5760 FUN_1401df1e0(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
+    BSContainer::ForEachResult FUN_1401df1e0(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
 
     char pad00[0x18];
     GridCellArray_140cf5760* pGridCellA;
@@ -144,9 +144,9 @@ extern TES_140cf5760* DAT_145aa4288;
 TESObjectCELL_140cf5760* FUN_1400f5350(const TES_140cf5760* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult_140cf5760 TES_140cf5760::FUN_1401df1e0(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
+BSContainer::ForEachResult TES_140cf5760::FUN_1401df1e0(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
 {
-    BSContainer::ForEachResult_140cf5760 result;
+    BSContainer::ForEachResult result;
     TESObjectCELL_140cf5760* cell = DAT_145aa4288->pInteriorCell;
     if (cell)
         result = FUN_1401df940(arFunc, cell);
@@ -170,7 +170,7 @@ namespace f4m_1401df270 {
 
 namespace BSContainer
 {
-using ::BSContainer::ForEachResult_140cf5760;
+using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 }
 
@@ -188,13 +188,13 @@ public:
 };
 
 class GridCellArray_140cf5760;
-BSContainer::ForEachResult_140cf5760 FUN_1401df130(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
-BSContainer::ForEachResult_140cf5760 FUN_1401dfa20(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
+BSContainer::ForEachResult FUN_1401df130(GridCellArray_140cf5760* apGrid, const LoadedCellLambda_140cf5760& arFunc);   // GridCellArray::ForEachAttachedCell
+BSContainer::ForEachResult FUN_1401dfa20(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apCell);   // lambda operator()
 
 class TES_140cf5760
 {
 public:
-    BSContainer::ForEachResult_140cf5760 FUN_1401df270(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
+    BSContainer::ForEachResult FUN_1401df270(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const;
 
     char pad00[0x18];
     GridCellArray_140cf5760* pGridCellA;
@@ -206,9 +206,9 @@ extern TES_140cf5760* DAT_145aa4288;
 TESObjectCELL_140cf5760* FUN_1400f5350(const TES_140cf5760* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult_140cf5760 TES_140cf5760::FUN_1401df270(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
+BSContainer::ForEachResult TES_140cf5760::FUN_1401df270(const LoadedCellLambda_140cf5760& arFunc, TESObjectCELL_140cf5760* apStartCell) const
 {
-    BSContainer::ForEachResult_140cf5760 result;
+    BSContainer::ForEachResult result;
     TESObjectCELL_140cf5760* cell = DAT_145aa4288->pInteriorCell;
     if (cell)
         result = FUN_1401dfa20(arFunc, cell);
@@ -710,11 +710,8 @@ namespace f4m_1401df940 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiCamera;

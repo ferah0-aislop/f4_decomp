@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1421bc0e0
 namespace f4m_1421bc0e0 {
@@ -1553,10 +1554,8 @@ namespace Scaleform
                 } value;
             };
 
-            enum BuiltinType
-            {
-                AS3BuiltinTypeCount = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3BuiltinTypeCount;
 
             // the AS3 builtin strings, then the string manager they came from
             class StringManager

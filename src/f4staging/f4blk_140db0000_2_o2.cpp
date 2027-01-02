@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db2280
 namespace f4m_140db2280 {
@@ -140,7 +141,8 @@ void FUN_140db2370(void* self, ElementContainer* container)
 // @f4 0x140db23d0
 namespace f4m_140db23d0 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class MovementMessagePathCleared;

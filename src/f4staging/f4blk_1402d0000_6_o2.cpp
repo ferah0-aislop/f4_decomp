@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "ChunkID.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d6030
 namespace f4m_1402d6030 {
@@ -504,7 +505,8 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue) throw();
 }
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class Key, class Value, template<class, class> class Policy = BSTDefaultScatterTable>
 class BSTHashMap {
@@ -575,9 +577,9 @@ public:
             last = i.end;
         }
         Slot *end = entries ? entries + capacity : 0;
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         while (it != end) {
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
             result = f(it->key, it->value.swap);
             do {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e8a010
 namespace f4m_140e8a010 {
@@ -83,7 +84,8 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class and member names)
@@ -134,16 +136,16 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<lambda_0d0b60ed39e666b
     BSAutoLock<BSSpinLock> locker(pMiddleHigh ? &pMiddleHigh->equippedItemsLock : 0);
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>* items = pMiddleHigh ? &pMiddleHigh->equippedItems : 0;
     if (items) {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (auto iter = items->begin(), last = items->end(); iter != last; ++iter) {
             const EquippedItem& item = *iter;
-            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::Continue;
-            if (result != BSContainer::Continue)
+            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::kContinue;
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e8a3a0
 
@@ -167,7 +169,8 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class and member names)
@@ -218,16 +221,16 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<lambda_39f31f38ffbfe5e
     BSAutoLock<BSSpinLock> locker(pMiddleHigh ? &pMiddleHigh->equippedItemsLock : 0);
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>* items = pMiddleHigh ? &pMiddleHigh->equippedItems : 0;
     if (items) {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (auto iter = items->begin(), last = items->end(); iter != last; ++iter) {
             const EquippedItem& item = *iter;
-            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::Continue;
-            if (result != BSContainer::Continue)
+            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::kContinue;
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e8a590
 
@@ -244,11 +247,8 @@ namespace DeferredDeleter
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The base object of an equipped item; only the form type byte is read here.
@@ -390,7 +390,8 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class and member names)
@@ -442,16 +443,16 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<EquippedItemFormTypeFi
     BSAutoLock<BSSpinLock> locker(pMiddleHigh ? &pMiddleHigh->equippedItemsLock : 0);
     const BSTArray<EquippedItem, BSTArrayHeapAllocator>* items = pMiddleHigh ? &pMiddleHigh->equippedItems : 0;
     if (items) {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (auto iter = items->begin(), last = items->end(); iter != last; ++iter) {
             const EquippedItem& item = *iter;
-            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::Continue;
-            if (result != BSContainer::Continue)
+            result = item.pObject->cFormType == aeFormType ? arFunctor(item) : BSContainer::kContinue;
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e8a9d0
 

@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "BGSEquipIndex.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dce000
 namespace f4m_140dce000 {
@@ -884,10 +885,9 @@ int FUN_140dce970(void** self, void* arg2) {
 // @f4 0x140dcea50
 namespace f4m_140dcea50 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem;
@@ -1099,11 +1099,9 @@ extern TaskQueueInterface* DAT_145ac64f0;
 // src: reasoned result of visiting one equipped item
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class lambda_b991f485a86890ff344c9059e3e9c16e

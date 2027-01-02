@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include <stddef.h>
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af40b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -25,12 +26,8 @@ namespace f4m_140af40b0 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -360,7 +357,7 @@ BSContainer::ForEachResult FUN_140af40b0(const AddEntriesFunctor* apClosure, con
         apClosure->__this->stateChangeEventSource.Notify(newAddEvent);
     }
 
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140af40b0
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

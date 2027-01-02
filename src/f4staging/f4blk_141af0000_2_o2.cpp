@@ -10,16 +10,15 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141af2140
 namespace f4m_141af2140 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<Size>: local storage while bit 31 of the first word is set)

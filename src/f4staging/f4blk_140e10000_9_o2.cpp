@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e19040
 namespace f4m_140e19040 {
@@ -602,11 +603,8 @@ ForEachResult_140e199e0 CheckSummonedActorEffect_140e199e0::operator()(const BST
 namespace f4m_140e19ac0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSRefAlias;
@@ -718,7 +716,7 @@ namespace
                 pActor->kMagicTarget.Dispel(FUN_140e1add0(arRefAlias)->pData[i], DAT_1438cce04, 0);
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 }
 }   // namespace f4m_140e19ac0
@@ -1074,11 +1072,8 @@ namespace f4m_140e19ef0 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -1305,7 +1300,7 @@ BSContainer::ForEachResult StopStartEquipabilityFunctor::operator()(EffectItem* 
             pAbility->Traverse(functor);
         }
     }
-    return BSContainer::FOR_EACH_CONTINUE;
+    return BSContainer::kContinue;
 }
 }
 }   // namespace f4m_140e19ef0

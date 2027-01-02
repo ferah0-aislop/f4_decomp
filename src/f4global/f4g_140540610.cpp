@@ -6,6 +6,7 @@
 #include <memory>
 #include "ExtraDataList.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 class TESBoundObject;
@@ -17,7 +18,6 @@ struct VMPtr {
   VM *ptr;
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
 }
 struct PrintStack;
 class BGSInventoryItem {
@@ -220,7 +220,7 @@ inline BSContainer::ForEachResult PrintStack::operator()(BGSInventoryItem::Stack
     AliasPrinter printer(*vm, filter, header);
     FUN_1403f7960(original.m_pObject, &printer);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140540610
@@ -228,8 +228,8 @@ template <>
 BSContainer::ForEachResult
 BGSInventoryItem::ForEachStack<PrintStack>(const PrintStack &arFunctor) const throw() {
   unsigned index = 0;
-  BSContainer::ForEachResult result = BSContainer::Continue;
-  for (Stack *current = spStackData; result == BSContainer::Continue && current;
+  BSContainer::ForEachResult result = BSContainer::kContinue;
+  for (Stack *current = spStackData; result == BSContainer::kContinue && current;
        current = current->spNextStack)
     result = arFunctor(*current, index++);
   return result;

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141200930
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -29,12 +30,8 @@ template <class FirstType, class SecondType> struct BSTTuple;
 namespace BSContainer
 {
     // src: PDB 1.10.155 (enumerator names and values)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class CombatPathingSolution;
@@ -127,7 +124,7 @@ public:
 // src: PDB 1.10.155 0x141200930 (function name, parameter name)
 BSContainer::ForEachResult CombatPathingSolution::FUN_141200930(const LocationNearPathFunctor& arFunctor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     NiPoint3A currentPathLocation;
 
     if (spPath && spPath->CurrentPathingNodes.size >= 2 && spPath->ComputeLocationFromParameter(fPosition, currentPathLocation))
@@ -136,7 +133,7 @@ BSContainer::ForEachResult CombatPathingSolution::FUN_141200930(const LocationNe
         if (!(fPosition - flooredPosition >= 0.0f))
             flooredPosition -= DAT_142c48d60;
         unsigned int startIndex = static_cast<unsigned int>(static_cast<int>(flooredPosition));
-        for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && result == BSContainer::Continue; ++i)
+        for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && result == BSContainer::kContinue; ++i)
         {
             float startFraction = (i == startIndex) ? fPosition - static_cast<float>(startIndex) : 0.0f; // Q14: the first segment's fraction, kept for the bytes (420 B with it, 426 B without; the PDB lists no such local)
             const NiPoint3* startLocation = (i == startIndex) ? static_cast<const NiPoint3*>(&currentPathLocation) : &spPath->CurrentPathingNodes[i].Location; // Q14: the segment's start point, kept for the bytes (420 B with it, 419 B without; the PDB lists no such local)

@@ -8,16 +8,15 @@
 #include "BaseFormComponent.h"
 #include <type_traits>
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141393000
 namespace f4m_141393000 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -41,8 +40,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -58,7 +57,7 @@ struct QuickkeyMatcher
     {
         if (arExtra.GetQuickkeyIndex() == rcQuickkeyIndex)
             rcQuickkeyIndex = -1;
-        return rcQuickkeyIndex != -1 ? BSContainer::Continue : BSContainer::Stop;
+        return rcQuickkeyIndex != -1 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     char& rcQuickkeyIndex;
@@ -70,10 +69,10 @@ struct QuickkeyInUseLambda
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         const QuickkeyMatcher kMatcher = { rcQuickkeyIndex };
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = kMatcher(*pStack->spExtra);
-        return rcQuickkeyIndex != -1 ? BSContainer::Continue : BSContainer::Stop;
+        return rcQuickkeyIndex != -1 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     char& rcQuickkeyIndex;
@@ -100,7 +99,7 @@ public:
 // src: PC_PDB_2019 0x141393000
 BSContainer::ForEachResult ContainerObjectLambda::FUN_141393000(const ContainerObject* apObject) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (apObject)
     {
         BGSInventoryItem& rItem = rScratchItem;
@@ -986,11 +985,9 @@ int FUN_1413938e0(PointerList* list, MatchContext* context) {
 namespace f4m_141393960 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -1040,8 +1037,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(const F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -1057,7 +1054,7 @@ struct ClearUsedQuickkeyFunctor
     {
         if (arStack.spExtra->GetQuickkeyIndex() == rcIndex)
             rcIndex = -1;
-        return rcIndex == -1 ? BSContainer::Stop : BSContainer::Continue;
+        return rcIndex == -1 ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     char& rcIndex;
@@ -1071,7 +1068,7 @@ public:
     {
         const ClearUsedQuickkeyFunctor kStackFunctor = { rcQuickkeyIndex };
         arItem.ForEachStack(kStackFunctor);
-        return rcQuickkeyIndex != -1 ? BSContainer::Continue : BSContainer::Stop;
+        return rcQuickkeyIndex != -1 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     char& rcQuickkeyIndex;
@@ -1083,11 +1080,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -1179,11 +1176,9 @@ uint32_t FUN_141393a70(ItemList* list, void* arg, Key** keyRef)
 namespace f4m_141393b40 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1207,8 +1202,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -1224,7 +1219,7 @@ struct QuickkeyMatcher
     {
         if (arExtra.GetQuickkeyIndex() == rcQuickkeyIndex)
             rcQuickkeyIndex = -1;
-        return rcQuickkeyIndex != -1 ? BSContainer::Continue : BSContainer::Stop;
+        return rcQuickkeyIndex != -1 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     char& rcQuickkeyIndex;
@@ -1236,10 +1231,10 @@ struct QuickkeyInUseLambda
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         const QuickkeyMatcher kMatcher = { rcQuickkeyIndex };
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = kMatcher(*pStack->spExtra);
-        return rcQuickkeyIndex != -1 ? BSContainer::Continue : BSContainer::Stop;
+        return rcQuickkeyIndex != -1 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     char& rcQuickkeyIndex;
@@ -1269,7 +1264,7 @@ class lambda_16c8da74ebde66f40ec5bf77190664d2
 public:
     BSContainer::ForEachResult operator()(const ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
@@ -1291,11 +1286,11 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
         eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
     return eResult;

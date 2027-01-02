@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409dc010
 namespace f4m_1409dc010 {
@@ -364,11 +365,8 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Only the member this function uses: the game's Add for a temporary (its kept copies do not test the new index).
@@ -431,7 +429,7 @@ BSContainer::ForEachResult FindPowerArmorUnwearablesConditionFunctor::operator()
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }
 }   // namespace f4m_1409dc5a0

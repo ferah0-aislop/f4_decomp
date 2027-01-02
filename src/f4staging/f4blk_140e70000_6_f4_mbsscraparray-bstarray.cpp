@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "NiRefObject.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e76f60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -54,7 +55,9 @@ public:
             data->DecRefCount();
     }
 };
-namespace BSContainer { enum ForEachResult { Stop = 0, Continue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 template<class T> class ItemIterator {
 public:
@@ -84,7 +87,7 @@ public:
     ItemIterator<T> end() { return ItemIterator<T>(!this->size ? 0 : static_cast<T*>(this->data) + this->size); }
 
     template<class F> BSContainer::ForEachResult ForEach(F& visit) {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         T* pCur = !this->size ? 0 : static_cast<T*>(this->data);
         T* pSpill;
         T** apSpill[1] = { &pSpill };
@@ -92,7 +95,7 @@ public:
         T* pEnd = !this->size ? 0 : static_cast<T*>(this->data) + this->size;
         for (; pCur != pEnd; ++pCur, *apSpill[0] = pCur) {
             result = visit(*pCur);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
         return result;
@@ -183,7 +186,7 @@ void AIProcess::ComputeShouldUseTorch(Actor* apActor) {
         TorchCollector collect = {torchArray};
         FUN_140e8a4a0(this, 0x22, collect);
         lambda_e232aac21399607187c788e62a77e6da visitor = {apActor};
-        if (torchArray.ForEach(visitor) == BSContainer::Stop)
+        if (torchArray.ForEach(visitor) == BSContainer::kStop)
             return;
         if (pMiddleHigh && !(pMiddleHigh->torchTimer >= 0.0f)) {
 

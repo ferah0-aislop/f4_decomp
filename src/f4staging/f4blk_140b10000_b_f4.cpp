@@ -7,6 +7,7 @@
 #include <limits.h>
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b1b280
 namespace f4m_140b1b280 {
@@ -87,11 +88,9 @@ int32_t Menu::FUN_140b1b280() {
 namespace f4m_140b1b310 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -121,11 +120,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -366,9 +365,9 @@ public:
         BSContainer::ForEachResult operator()(const BSTTuple<NiAVObject*, const BGSKeyword*>& arSlot) const
         {
             if (arSlot.second == pKeyword)
-                return BSContainer::Stop;
+                return BSContainer::kStop;
             ++pMenu->uiSlotObjectIndex;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         ExamineMenu* pMenu;
@@ -631,10 +630,8 @@ public:
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BGSComponent;

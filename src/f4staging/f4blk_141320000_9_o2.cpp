@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <utility>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141329080
 namespace f4m_141329080 {
@@ -656,10 +657,9 @@ void FUN_1413299e0(uint64_t *a1,uint8_t *a2)
 // @f4 0x141329aa0
 namespace f4m_141329aa0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs {

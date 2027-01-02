@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1420b7040
 namespace f4m_1420b7040 {
@@ -519,7 +520,7 @@ namespace AS3 {
 
 class Value;
 
-namespace Abc { enum NamespaceKind { Kind_Public = 0 }; }
+namespace Abc { using ::Scaleform::GFx::AS3::Abc::NamespaceKind; }
 
 namespace Instances { namespace fl { class Namespace; } }
 

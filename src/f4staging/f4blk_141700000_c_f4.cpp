@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14170c100
 namespace f4m_14170c100 {
@@ -267,7 +268,8 @@ extern BSFixedString DAT_145b04758;
 extern "C" int (__cdecl* const __imp__strnicmp)(const char*, const char*, size_t);
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class First, class Second>

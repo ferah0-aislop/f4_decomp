@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <atomic>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14081f000
 namespace f4m_14081f000 {
@@ -203,11 +204,8 @@ struct MemoryContextScope
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BShkbAnimationGraph;

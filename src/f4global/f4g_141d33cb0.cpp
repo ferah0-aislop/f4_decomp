@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
 }
 
 namespace BSGraphics
@@ -78,9 +74,9 @@ struct FindRenderTarget
         if (apHandles->Properties == *pProperties)
         {
             *ppFound = apHandles;
-            return BSContainer::FER_STOP;
+            return BSContainer::kStop;
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     const BSGraphics::RenderTargetProperties* pProperties;  // 0x00
@@ -95,8 +91,8 @@ BSContainer::ForEachResult BSTArray<RenderTargetHandles*, BSTArrayHeapAllocator>
     const iterator itEnd = rkArray.FUN_141d356b0();
     for (iterator it = itBegin; it != itEnd; ++it)
     {
-        if (functor(*it) == BSContainer::FER_STOP)
-            return BSContainer::FER_STOP;
+        if (functor(*it) == BSContainer::kStop)
+            return BSContainer::kStop;
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }

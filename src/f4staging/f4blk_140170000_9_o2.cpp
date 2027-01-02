@@ -11,6 +11,7 @@
 #include "TESObjectCELL.h"
 #include "TESForm.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401791d0
 namespace f4m_1401791d0 {
@@ -303,7 +304,7 @@ struct ConstructFormData {
 };
 
 namespace BSContainer {
-enum ForEachResult { CONTINUE, STOP };
+using ::BSContainer::ForEachResult;
 }
 
 // The array type with its iteration helpers.
@@ -867,7 +868,8 @@ struct BSTArray_ForEach : BSTArrayHeapAllocator {
     T* end() { return base.size == 0 ? 0 : (T*)data + base.size; }
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class BGSConstructedForms {
 public:

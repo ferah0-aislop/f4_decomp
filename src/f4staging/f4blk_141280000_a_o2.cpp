@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14128a280
 namespace f4m_14128a280 {
@@ -524,7 +525,9 @@ class TESForm;
 class ExtraDataList;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {

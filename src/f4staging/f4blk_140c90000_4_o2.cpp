@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TESAudio_CategoryDuckingType.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c94100
 namespace f4m_140c94100 {
@@ -83,11 +84,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -467,11 +465,8 @@ void FUN_140c94230(const TargetTable* apTable, const TESAudio::StepTransitionFun
 namespace f4m_140c942b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace TESAudio

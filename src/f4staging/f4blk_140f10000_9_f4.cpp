@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f196a0
 namespace f4m_140f196a0 {
@@ -77,11 +78,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>: data, capacity, size)
@@ -114,10 +113,10 @@ public:
     {
         for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
         {
-            if (arFunctor(*kIter) == BSContainer::Stop)
-                return BSContainer::Stop;
+            if (arFunctor(*kIter) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTempEffect** pData;      // 0x00
@@ -156,7 +155,7 @@ namespace
         {
             if (apEffect && apEffect->GetStackable() && apEffect->GetStackableMatch(pEffect))
                 apEffect->Pop();
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BSTempEffect* pEffect;

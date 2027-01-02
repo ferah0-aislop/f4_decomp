@@ -5,6 +5,7 @@
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142192110
 namespace f4m_142192110 {
@@ -255,11 +256,8 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enum values)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Public;
             }
 
             class VM;

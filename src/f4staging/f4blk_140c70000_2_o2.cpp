@@ -10,6 +10,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "MagicItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c72000
 namespace f4m_140c72000 {
@@ -457,7 +458,9 @@ uint32_t FUN_140c72670(char* arg0, char* arg1)
 // @f4 0x140c726c0
 namespace f4m_140c726c0 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class MagicItem;
@@ -508,11 +511,9 @@ BSContainer::ForEachResult IsSpellTargetFunctor::operator()(
 namespace f4m_140c72710 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace MagicSystem

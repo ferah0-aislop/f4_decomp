@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "CFilter.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141e1b0d0
 namespace f4m_141e1b0d0 {
@@ -148,10 +149,8 @@ void FUN_141e1bb10(Object* apArg1)
 namespace f4m_141e1be40 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 1  // src: reasoned from the collision visitor's return value
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

@@ -11,6 +11,7 @@
 #include "BGSKeywordForm.h"
 #include "BGSObjectInstance.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e89020
 namespace f4m_140e89020 {
@@ -53,10 +54,9 @@ namespace f4m_140e890a0 {
 // src: PC_PDB_2019 0x140e890a0
 
 namespace BSContainer {
-enum ForEachResult {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 typedef struct {
@@ -168,7 +168,7 @@ public:
             if (slot)
                 *slot = *itRef.p;
         }
-        return BSContainer::kStop;
+        return BSContainer::kContinue;
     }
 };
 
@@ -844,10 +844,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1100,10 +1099,8 @@ namespace f4m_140e89940 {
 // src: PC_PDB_2019 0x140e89940
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectWEAP {
@@ -1186,7 +1183,7 @@ BSContainer::ForEachResult FUN_140e89940(BSTArrayT<EquippedItem, BSTArrayHeapAll
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e89940
 
@@ -1493,10 +1490,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

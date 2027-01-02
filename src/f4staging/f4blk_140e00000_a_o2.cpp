@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0a080
 namespace f4m_140e0a080 {
@@ -132,11 +133,9 @@ ForEachResult_140e0a080 FUN_140e0a080(EntryArray_140e0a080* entries, Visitor_140
 namespace f4m_140e0a160 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -228,9 +227,9 @@ public:
             const unsigned int uiValue = arItem.spData->uiValue;
             pCaptures->rbFound = pCaptures->rbFound || IsValueInFirstRange(uiValue);
             if (uiValue)
-                return IsValueInSecondRange(uiValue) ? BSContainer::Stop : BSContainer::Continue;
+                return IsValueInSecondRange(uiValue) ? BSContainer::kStop : BSContainer::kContinue;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const unsigned char& rcFormType;
@@ -243,11 +242,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -368,11 +367,8 @@ uint32_t FUN_140e0a370(ItemArray* items, Context* context)
 namespace f4m_140e0a480 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct EquippedItemData
@@ -422,7 +418,7 @@ struct EquippedItemLambda
             if (uiCategory != 0)
                 return FUN_140e08330(pOuter->pCallback, uiCategory, &arItem, arItem.uiEquipIndex);
         }
-        return BSContainer::FER_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 
@@ -450,11 +446,11 @@ public:
 template <>
 BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEach(const EquippedItemLambda& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::FER_CONTINUE)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -465,11 +461,9 @@ BSContainer::ForEachResult BSTArray<EquippedItem, BSTArrayHeapAllocator>::ForEac
 namespace f4m_140e0a590 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -540,9 +534,9 @@ public:
         {
             const FindEquipIndexCaptures* pCaptures = rpCaptures;
             pCaptures->rEquipIndex = arItem.spData->uiValue == pCaptures->ruiValue ? arItem.kEquipIndex : BGSEquipIndex(DAT_1436e000c);
-            return pCaptures->rEquipIndex.uiIndex == 0xffffffff ? BSContainer::Continue : BSContainer::Stop;
+            return pCaptures->rEquipIndex.uiIndex == 0xffffffff ? BSContainer::kContinue : BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const unsigned char& rcFormType;
@@ -555,11 +549,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -850,11 +844,9 @@ int ListedEntryArray::FUN_140e0a810(const EntryVisitor& visitor)
 namespace f4m_140e0a8d0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -937,9 +929,9 @@ public:
             const unsigned int uiValue = arItem.spData->uiValue;
             pCaptures->rbFound = pCaptures->rbFound || IsValueInFirstRange(uiValue);
             if (uiValue)
-                return IsValueInSecondRange(uiValue) ? BSContainer::Stop : BSContainer::Continue;
+                return IsValueInSecondRange(uiValue) ? BSContainer::kStop : BSContainer::kContinue;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const unsigned char& rcFormType;
@@ -952,11 +944,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -1235,10 +1227,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct EquippedItemState {

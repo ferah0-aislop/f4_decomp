@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141031540
 namespace f4m_141031540 {
@@ -168,10 +169,8 @@ int FUN_141031790(Container_141031790* container, Object_141031790* object)
 // @f4 0x141031830
 namespace f4m_141031830 {
 namespace BSContainer {
-enum ForEachResult {
-    kForEachResult_Stop = 0,
-    kForEachResult_Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class CombatCluster {
@@ -220,10 +219,10 @@ public:
 
     template <class Func>
     BSContainer::ForEachResult ForEach(const Func& arFunc) {
-        BSContainer::ForEachResult eResult = BSContainer::kForEachResult_Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
             eResult = arFunc(*it);
-            if (eResult != BSContainer::kForEachResult_Continue) {
+            if (eResult != BSContainer::kContinue) {
                 break;
             }
         }
@@ -247,7 +246,7 @@ public:
             if (arMember.pCluster == &arCluster) {
                 return arFunc(arMember);
             }
-            return BSContainer::kForEachResult_Continue;
+            return BSContainer::kContinue;
         });
     }
 };
@@ -275,7 +274,7 @@ BSContainer::ForEachResult FUN_141031910(const lambda_80bedc4142502cd45a70591b3b
         apClosure->ruinewClusterIndex = apClosure->rpNewGroup->kClusters.Add(apClosure->rCluster.Clone());
     }
     arMember.SetCluster(apClosure->rpNewGroup->kClusters.QBuffer()[apClosure->ruinewClusterIndex], (arMember.cFlags & 1) != 0);
-    return BSContainer::kForEachResult_Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x141031830
@@ -289,7 +288,7 @@ struct lambda_4fa3c3ebb54ded6793b2d8c893a22543 {
 BSContainer::ForEachResult lambda_4fa3c3ebb54ded6793b2d8c893a22543::operator()(const CombatCluster& arCluster) const {
     uint32_t uinewClusterIndex = static_cast<uint32_t>(-1);
     rpNewGroup->ForEachCombatMemberInCluster(arCluster, lambda_80bedc4142502cd45a70591b3b570531(uinewClusterIndex, rpNewGroup, arCluster));
-    return BSContainer::kForEachResult_Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141031830
 
@@ -309,10 +308,8 @@ uint32_t FUN_1410318d0(void*** entry)
 namespace f4m_141031910 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

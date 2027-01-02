@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x142087eb0 (function name, parameter names, the locals buffer and v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -796,13 +797,6 @@ namespace Scaleform
             namespace Abc
             {
             }
-
-            // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")
-            enum BuiltinType
-            {
-                AS3Builtin_toString = 24,
-                AS3Builtin_valueOf = 25
-            };
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

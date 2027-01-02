@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <vector>
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406a0010
 namespace f4m_1406a0010 {
@@ -434,10 +435,8 @@ namespace f4m_1406a0700 {
 // src: PC_PDB_2019 0x1406a0700
 
 namespace BSContainer {
-enum ForEachResult {
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -479,7 +478,7 @@ BSContainer::ForEachResult FUN_1406a0700(BSTArrayT<ActorValueInfo*, BSTArrayHeap
             info->callback = cb;
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1406a0700
 
@@ -487,11 +486,9 @@ BSContainer::ForEachResult FUN_1406a0700(BSTArrayT<ActorValueInfo*, BSTArrayHeap
 namespace f4m_1406a0820 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -521,11 +518,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -590,7 +587,7 @@ public:
         const unsigned int uiIndex = (rCacheType == 0x10) ? apInfo->uiFullCacheIndex : apInfo->uiPermanentCacheIndex;
         if (uiIndex == ruiIndex)
             rpResult = apInfo;
-        return rpResult ? BSContainer::Stop : BSContainer::Continue;
+        return rpResult ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const int& rCacheType;
@@ -606,7 +603,7 @@ struct ActorValueVisitor
     {
         if (apInfo)
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -620,7 +617,7 @@ struct ActorValueTypeVisitor
     {
         if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -642,7 +639,7 @@ void FUN_1406a0820(const lambda_65c0172ddb18be5e55824d96c346c9b4& arFunctor, Act
         const BSTArray<ActorValueInfo*>& kList = DAT_1458cf080->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
-            if (kVisitor(*it) == BSContainer::Stop)
+            if (kVisitor(*it) == BSContainer::kStop)
                 break;
         }
     }
@@ -653,11 +650,9 @@ void FUN_1406a0820(const lambda_65c0172ddb18be5e55824d96c346c9b4& arFunctor, Act
 namespace f4m_1406a0970 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -687,11 +682,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -759,7 +754,7 @@ struct ActorValueVisitor
     {
         if (apInfo)
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -773,7 +768,7 @@ struct ActorValueTypeVisitor
     {
         if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -788,7 +783,7 @@ public:
     {
         if (apInfo->HasOldActorValue() && apInfo->iOldActorValue == riOldActorValue)
             rpResult = apInfo;
-        return rpResult ? BSContainer::Stop : BSContainer::Continue;
+        return rpResult ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const int& riOldActorValue;
@@ -810,7 +805,7 @@ void FUN_1406a0970(const lambda_d6fbed786a58c8691e84ae8a74d831b7& arFunctor, Act
         const BSTArray<ActorValueInfo*>& kList = DAT_1458cf080->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
-            if (kVisitor(*it) == BSContainer::Stop)
+            if (kVisitor(*it) == BSContainer::kStop)
                 break;
         }
     }

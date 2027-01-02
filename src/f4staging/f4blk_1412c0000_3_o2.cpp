@@ -8,6 +8,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412c3000
 namespace f4m_1412c3000 {
@@ -440,7 +441,9 @@ uint32_t FUN_1412c36a0(RecordList* list, Holder* holder)
 
 // @f4 0x1412c3730
 namespace f4m_1412c3730 {
-namespace BSContainer { enum ForEachResult {kStop,kContinue}; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 class TESObjectREFR;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};

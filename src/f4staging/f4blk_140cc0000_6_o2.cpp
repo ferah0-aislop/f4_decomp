@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc6030
 namespace f4m_140cc6030 {
@@ -29,11 +30,9 @@ struct FindOtherActiveVisitor
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 BSContainer::ForEachResult FUN_140cc6030(FindOtherActiveVisitor* visitor, const uint32_t& handle)
@@ -349,7 +348,9 @@ template <class T>
 inline const T& Max(const T& a, const T& b) { return a > b ? a : b; }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace {

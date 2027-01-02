@@ -24,6 +24,7 @@
 #include "BSAutoWriteLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "COL_LAYER.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402fe090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -40,11 +41,8 @@ class bhkNPCollisionObject;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOREACH_STOP = 0,
-        FOREACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace SettingHandlerMap
@@ -348,11 +346,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOREACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         Page* pPage = pHead;
         T* pPos = pBegin;
         T* pPageEnd = reinterpret_cast<T*>(pPage->cBuffer + sizeof(pPage->cBuffer));
-        for (unsigned int uiCount = uiSize; uiCount-- && eResult == BSContainer::FOREACH_CONTINUE; )
+        for (unsigned int uiCount = uiSize; uiCount-- && eResult == BSContainer::kContinue; )
         {
             eResult = arFunctor(*pPos);
             ++pPos;
@@ -567,8 +565,8 @@ public:
             while (ShouldSkip(pEntry, pLast)) ++pEntry;
         }
         Entry* pStop = pTable ? pTable + uiSize : 0;
-        BSContainer::ForEachResult eResult = BSContainer::FOREACH_CONTINUE;
-        while (pEntry != pStop && eResult == BSContainer::FOREACH_CONTINUE)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (pEntry != pStop && eResult == BSContainer::kContinue)
         {
             eResult = static_cast<BSContainer::ForEachResult>(arFunctor(pEntry->key, pEntry->value));
             do

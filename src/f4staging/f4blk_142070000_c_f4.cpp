@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x14207c120
 namespace f4m_14207c120 {
@@ -1221,16 +1222,9 @@ namespace Scaleform
                 struct TraitInfo;
 
                 // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             namespace ClassTraits

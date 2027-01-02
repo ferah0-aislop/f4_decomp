@@ -12,6 +12,7 @@
 #include "TESBoundObject.h"
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14030d040
 namespace f4m_14030d040 {
@@ -730,7 +731,8 @@ struct InventoryStack {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The closure: adds each stack's value, scaled by its health and a multiplier, to a running total.

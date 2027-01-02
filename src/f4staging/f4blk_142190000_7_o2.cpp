@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1421971e0
 namespace f4m_1421971e0 {
@@ -1650,13 +1651,7 @@ class ASString : public ASConstString {
 namespace AS3 {
 
 namespace Abc {
-enum NamespaceKind {
-    NAMESPACE_KIND_PUBLIC = 0,
-    NAMESPACE_KIND_INTERNAL,
-    NAMESPACE_KIND_PROTECTED,
-    NAMESPACE_KIND_PRIVATE,
-    NAMESPACE_KIND_EXPLICIT
-};
+using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 }
 
 class Value {

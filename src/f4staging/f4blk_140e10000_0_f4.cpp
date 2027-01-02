@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BaseExtraList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e103f0
 namespace f4m_140e103f0 {
@@ -21,11 +22,8 @@ class Actor;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, template <class> class RefCount>

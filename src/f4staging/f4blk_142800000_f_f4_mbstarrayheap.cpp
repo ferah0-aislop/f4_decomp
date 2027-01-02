@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14280fe80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,11 +21,8 @@ namespace f4m_14280fe80 {
 namespace BSContainer
 {
 // src: PDB 1.10.155 (enum ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the enumerator this function uses, with its literal value)

@@ -17,6 +17,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d8a290
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -40,9 +41,8 @@ namespace BGSInventoryListEvent {
 
 
 namespace BSContainer {
-    enum ForEachResult {
-        CONTINUE = 1   // src: reasoned (the walk goes on while the visitor returns 1)
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 BSTSmartPointer<BGSInventoryItem::Stack,BSTSmartPointerIntrusiveRefCount> (one pointer, pPtr, as the
@@ -143,7 +143,7 @@ public:
         if (pList) {
             BSAutoReadLock lock(&pList->RWLock);   // src: reasoned (local name)
             for (ItemIterator it = ItemBegin(pList->DataA), itEnd = ItemEnd(pList->DataA); it != itEnd; ++it) {   // src: reasoned (local/parameter name)
-                if (it->IsEquipped(0) && arVisitor(*it) != BSContainer::CONTINUE)
+                if (it->IsEquipped(0) && arVisitor(*it) != BSContainer::kContinue)
                     break;
             }
         }
@@ -195,7 +195,7 @@ BSContainer::ForEachResult FUN_140de6400(GetClothingValueVisitor* apVisitor, con
         iTenths += (fTenths - (float)iTenths >= 0.5f);
         visitor.fValue += (float)iTenths * 0.1f * visitor.fScale + visitor.fBase;
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140d8a290

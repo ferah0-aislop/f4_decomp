@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14137f030
 namespace f4m_14137f030 {
@@ -616,11 +617,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Stand-in for `anonymous namespace'::SaveDelayedFunctorsFunctor (BGSGameVM.cpp)
@@ -636,7 +635,7 @@ struct SaveDelayedFunctorsFunctor_14137f7c0
 BSContainer::ForEachResult SaveDelayedFunctorsFunctor_14137f7c0::FUN_14137f7c0(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& arkFunctor)
 {
     bSuccess = bSuccess && arkFunctor->Save(*pStorage);
-    return bSuccess ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
+    return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_14137f7c0
 
@@ -644,11 +643,9 @@ BSContainer::ForEachResult SaveDelayedFunctorsFunctor_14137f7c0::FUN_14137f7c0(c
 namespace f4m_14137f800 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -743,7 +740,7 @@ namespace
     BSContainer::ForEachResult SaveUserLogFunctor::operator()(const BSFixedString& arName, const BSScript::ErrorLogger* apLogger)
     {
         bSuccess = bSuccess && pStorage->WriteString(arName.QString());
-        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+        return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
     }
 }
 }   // namespace f4m_14137f800

@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_ALL_CLASSES
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140c38370
@@ -339,10 +340,8 @@ extern BSFixedString DAT_145a698f8;
 extern BSFixedString DAT_145a69928;
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct QuestChangedEvent {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14216fe00
 namespace f4m_14216fe00 {
@@ -57,9 +58,7 @@ namespace Scaleform
             class WeakProxy;
 
             // src: PDB 1.10.155 (the builtin string kind; only its name is used here)
-            enum BuiltinType
-            {
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

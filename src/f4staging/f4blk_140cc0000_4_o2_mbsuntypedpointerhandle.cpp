@@ -5,6 +5,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc4c30
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -20,12 +21,8 @@ class TESObjectREFR;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -248,10 +245,10 @@ public:
     {
         ConstIterator iter = begin();
         ConstIterator iterEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         while (iter != iterEnd)
         {
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
             eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
             ++iter;
@@ -416,7 +413,7 @@ public:
             if (handles.hVoice.FUN_141ac81f0())
                 handles.hVoice.Release(false);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     ReceiverData& arRcvrData;
@@ -440,7 +437,7 @@ BSContainer::ForEachResult lambda_cfe156acb178deb52b9705221a9fccdd::operator()(c
     RangeInfo* pRangeInfo = 0;  // Q14: holds the range entry found in the receiver's range map, kept for the bytes (the PDB lists no such local)
     if (arRcvrData.RangeMap.GetAt(apTransData->hRef, pRangeInfo))
         pRangeInfo->IsSynced = false;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140cc4c30
 #pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")

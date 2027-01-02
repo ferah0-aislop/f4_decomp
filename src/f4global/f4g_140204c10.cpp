@@ -21,19 +21,13 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 0x140204c10 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class HandleManager;
@@ -334,11 +328,11 @@ BSContainer::ForEachResult lambda_6a5107356313abfd0bb485140bf7f92a::operator()(B
     {
         const char* pPrefix = DAT_1436dbd68; // Q14: the keyword prefix string, kept for the bytes (the PDB lists no such local); 293 B with it, 318 B reading the stored prefix at each use
         if (_strnicmp(apKeyword->GetFormEditorID(), pPrefix, strlen(pPrefix)) != 0)
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spchild(arhChild);
         if (!spchild)
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
 
         if (pworkbenchExtra->GetPowerGrid(*spchild) == pterminalGrid)
         {
@@ -349,15 +343,15 @@ BSContainer::ForEachResult lambda_6a5107356313abfd0bb485140bf7f92a::operator()(B
                     uiFound = i;
             }
             if (uiFound != 0xffffffff)
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
         }
         refsToUnlinkA.Add(spchild);
 
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
     else
     {
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
 }

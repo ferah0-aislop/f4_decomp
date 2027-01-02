@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c6bdd0
 namespace f4m_140c6bdd0 {
@@ -13,7 +14,7 @@ struct Effect;
 class EffectItem;
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
 }
 
 class MagicItemTraversalFunctor {

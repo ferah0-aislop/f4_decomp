@@ -8,6 +8,8 @@
 #include "Scaleform_Render_ImageUse.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_SampleMode.h"
 
 // @f4 0x142265960
 #pragma push_macro("SF_INLINE")
@@ -552,21 +554,8 @@ class Hash
 };
 }
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
+using ::Scaleform::GStatRenderer;
+using ::Scaleform::StatRender_TreeCache_Mem;
 }
 namespace Scaleform { namespace Render {
     template <typename T>
@@ -681,14 +670,9 @@ enum WrapMode
     Wrap_Mask    = 0x01,
     Wrap_Count   = 2
 };
-enum SampleMode
-{
-    Sample_Point = 0x00,
-    Sample_Linear= 0x02,
-    Sample_Mask  = 0x02,
-    Sample_Count = 2,
-    Sample_Shift = 1
-};
+using ::Scaleform::Render::SampleMode;
+using ::Scaleform::Render::Sample_Point;
+using ::Scaleform::Render::Sample_Linear;
 struct ImageFillMode
 {
     UByte Fill;

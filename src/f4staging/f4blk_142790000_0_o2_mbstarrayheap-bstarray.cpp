@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142790640
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,12 +37,8 @@ namespace BSStringPool
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultHashPolicy: Hash)
@@ -319,7 +316,7 @@ namespace BSContainer
         BSContainer::ForEachResult operator()(const TLookup&, TStored apItem)
         {
             delete apItem;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
     };
 }
@@ -352,7 +349,7 @@ public:
             apState->ClearEach(BSContainer::HashMapDeleter<BSFixedString, BSScript::UnlinkedTypes::Function*>(), true);
             delete apState;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

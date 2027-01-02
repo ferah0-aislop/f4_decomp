@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "DIALOGUE_SUBTYPE.h"
 #include "DIALOGUE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405dd0a0
 namespace f4m_1405dd0a0 {
@@ -789,7 +790,8 @@ namespace f4m_1405ddba0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32

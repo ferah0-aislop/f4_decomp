@@ -9,6 +9,7 @@
 #include "BGSLocalizedString.h"
 #include "TESCondition.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402a8140
 namespace f4m_1402a8140 {
@@ -389,11 +390,9 @@ int EntryArray_1402a8670::FUN_1402a8670()
 namespace f4m_1402a8750 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BSCRC32
@@ -568,10 +567,9 @@ BSContainer::ForEachResult TintGroupArray::FUN_1402a8750(const TintPositionFinde
 // @f4 0x1402a88e0
 namespace f4m_1402a88e0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace BGSCharacterTint {
@@ -933,11 +931,8 @@ uint32_t FUN_1402a8cc0(ItemArray* items, Context* context)
 namespace f4m_1402a8d30 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSCharacterTint
@@ -979,11 +974,11 @@ public:
 
     BSContainer::ForEachResult ForEachOption(const OptionVisitor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor.FUN_1402a6f50(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -992,11 +987,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -1033,11 +1028,11 @@ struct TintGroupArray : public BSTArray<BGSCharacterTint::Template::Group*, BSTA
 // src: PC_PDB_2019 0x1402a8d30
 BSContainer::ForEachResult TintGroupArray::FUN_1402a8d30(const GroupVisitor& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -1048,11 +1043,9 @@ BSContainer::ForEachResult TintGroupArray::FUN_1402a8d30(const GroupVisitor& fun
 namespace f4m_1402a8e00 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

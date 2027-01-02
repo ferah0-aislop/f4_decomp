@@ -10,15 +10,10 @@
 #include "TESForm.h"
 #include "ENUM_FORM_ID.h"
 #include "TESFullName.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 template <class T>
@@ -146,7 +141,7 @@ public:
                 PauseUnpauseCategory(aPause, pCategory, true, usFadeMS);
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -158,7 +153,7 @@ void TESDataHandler::ForEachFormOfType<lambda_4fc26ab7d95545bebfcdf7fe2144d538>(
 {
     for (TESForm* pForm : pFormArrayA[aeType])
     {
-        if (pForm && arFunc(pForm) == BSContainer::Stop)
+        if (pForm && arFunc(pForm) == BSContainer::kStop)
             break;
     }
 }

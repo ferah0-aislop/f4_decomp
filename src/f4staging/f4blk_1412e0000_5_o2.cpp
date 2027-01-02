@@ -9,6 +9,7 @@
 #include <new>
 #include "BaseFormComponent.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e52f0
 namespace f4m_1412e52f0 {
@@ -523,11 +524,9 @@ void TESObjectREFR::FUN_1412e5bf0()
 namespace f4m_1412e5c10 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -583,10 +582,10 @@ struct FindBaseObjVisitor
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         pCurrentObject = arItem.pObject;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = (*this)(*pStack->spExtra);
-        return pFoundObject ? BSContainer::Stop : BSContainer::Continue;
+        return pFoundObject ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     BSContainer::ForEachResult operator()(const ExtraDataList& arExtra)
@@ -596,7 +595,7 @@ struct FindBaseObjVisitor
         arExtra.GetUniqueID(usID, uiFormID);
         if (usID == usUniqueID)
             pFoundObject = pCurrentObject;
-        return pFoundObject ? BSContainer::Stop : BSContainer::Continue;
+        return pFoundObject ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     TESBoundObject* pFoundObject;
@@ -608,11 +607,11 @@ struct FindBaseObjVisitor
 // src: PC_PDB_2019 0x1412e5c10
 BSContainer::ForEachResult FUN_1412e5c10(const BSTArray<BGSInventoryItem>& arItems, FindBaseObjVisitor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArray<BGSInventoryItem>::const_iterator it = arItems.begin(), itEnd = arItems.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -679,10 +678,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -839,11 +836,9 @@ void HandlerOwner::FUN_1412e5e10(void* a_argument)
 namespace f4m_1412e5e50 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -893,10 +888,10 @@ struct FindUniqueIDVisitor
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
         pCurrentObject = arItem.pObject;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = (*this)(*pStack->spExtra);
-        return pFoundObject ? BSContainer::Stop : BSContainer::Continue;
+        return pFoundObject ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     BSContainer::ForEachResult operator()(const ExtraDataList& arExtra)
@@ -906,7 +901,7 @@ struct FindUniqueIDVisitor
         arExtra.GetUniqueID(usID, uiFormID);
         if (usID == usUniqueID)
             pFoundObject = pCurrentObject;
-        return pFoundObject ? BSContainer::Stop : BSContainer::Continue;
+        return pFoundObject ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     TESBoundObject* pFoundObject;
@@ -920,7 +915,7 @@ class lambda_2cbcd0390020ab116c186f63a1e7efa2
 public:
     BSContainer::ForEachResult operator()(const ContainerObject* apObject) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (apObject)
         {
             BGSInventoryItem& rItem = rScratchItem;
@@ -942,11 +937,11 @@ public:
 template <class F>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
         eResult = arFunc(pContainerObjectsA[i]);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
     return eResult;

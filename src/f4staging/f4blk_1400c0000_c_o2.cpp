@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400cc000
 namespace f4m_1400cc000 {
@@ -177,10 +178,8 @@ template bool CompareArrays<ArrowItem, BSTArrayHeapAllocator, BSTArrayHeapAlloca
 namespace f4m_1400cc580 {
 // ForEachResult, the iterator and the Remove helpers below are reasoned names (only ConditionalRemove is from the symbols).
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BreakableFXManager {
@@ -244,8 +243,8 @@ template <>
 void BSTArray<BreakableFXManager::ActiveFX, BSTArrayHeapAllocator>::ConditionalRemove<ActiveFXRemoveTest>(const ActiveFXRemoveTest& aFunctor, bool abRemoveFast)
 {
     iterator it(this, 0);
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (it != iterator(this, size) && result == BSContainer::Continue) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (it != iterator(this, size) && result == BSContainer::kContinue) {
         bool bshouldDelete = false;
         result = FUN_1400ca740(&aFunctor, it.ptr, bshouldDelete);
         if (bshouldDelete) {

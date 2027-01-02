@@ -7,6 +7,7 @@
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include <type_traits>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410be020
 namespace f4m_1410be020 {
@@ -485,7 +486,9 @@ namespace f4m_1410be7e0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm

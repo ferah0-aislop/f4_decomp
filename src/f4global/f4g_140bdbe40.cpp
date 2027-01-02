@@ -31,6 +31,7 @@
 #include <xmmintrin.h>
 #include <DirectXMath.h>
 #include "UI_MESSAGE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 
 class __declspec(align(16)) NiPoint3AAlign : public NiPoint3
@@ -382,11 +383,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
 }
 
 template <class T> class BSTArrayConstIterator
@@ -428,11 +424,11 @@ public:
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(QEmpty() ? 0 : QItems() + QSize()); }
     template <class TFunctor> BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const T& item : *this)
         {
             eResult = arFunctor(item);
-            if (eResult != BSContainer::FOR_EACH_CONTINUE)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -1076,7 +1072,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
                         ++uivalidAttacks;
                 }
                 ++uinumCommands;
-                return BSContainer::FOR_EACH_CONTINUE;
+                return BSContainer::kContinue;
             });
 
         BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData vaultBoyAnim = CurrentPerkVB.CopyEventData(COPY_EVENT_DATA_CLEAR_RECEIVED);

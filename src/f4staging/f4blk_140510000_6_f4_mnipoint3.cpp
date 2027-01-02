@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405165f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -22,11 +23,8 @@ namespace BSStringPool
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class hkbCharacter;

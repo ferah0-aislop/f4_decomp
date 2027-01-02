@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dd0400
 namespace f4m_140dd0400 {
@@ -87,11 +88,8 @@ template uint32_t BSTArray<TESObjectREFR*, BSScrapArrayAllocator>::Add_140dd0400
 namespace f4m_140dd0640 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The heap or local block of a BSTSmallArray: the top bit of the first word says the local buffer is in use.
@@ -204,7 +202,7 @@ public:
         arEntry.fDelay -= DAT_145b5b6d0;
         if (!(arEntry.fDelay > 0.0f))
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -214,9 +212,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

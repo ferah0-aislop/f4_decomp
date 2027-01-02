@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405b91a0
 namespace f4m_1405b91a0 {
@@ -227,10 +228,8 @@ class BGSHeadPart;
 
 namespace BSContainer {
     // What a ForEach functor tells the loop.  src: PC_PDB_2019 BSContainer::ForEachResult
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // A BSTArray of head parts on the scrap heap.  src: PC_PDB_2019 (BSScrapArray layout)
@@ -305,7 +304,7 @@ public:
     void ForEach(const F& functor) const
     {
         for (BGSHeadPart** it = begin(), **last = end(); it != last; ++it) {
-            if (functor(*it) != BSContainer::Continue) {
+            if (functor(*it) != BSContainer::kContinue) {
                 break;
             }
         }

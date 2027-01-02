@@ -22,6 +22,7 @@
 #include "TESModel.h"
 #include "BIPED_OBJECT.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401c3a10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,11 +67,9 @@ namespace BSVisit
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOREACH_STOP = 0,
-        FOREACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -112,10 +111,10 @@ public:
         TElement* pEnd = end();
         for (; pIter != pEnd; ++pIter)
         {
-            if (arFunctor(*pIter) != BSContainer::FOREACH_CONTINUE)
-                return BSContainer::FOREACH_STOP;
+            if (arFunctor(*pIter) != BSContainer::kContinue)
+                return BSContainer::kStop;
         }
-        return BSContainer::FOREACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

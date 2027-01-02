@@ -3,16 +3,14 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca8170
 namespace f4m_140ca8170 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Form base: the first 58 virtual slots are not used here.
@@ -349,10 +347,8 @@ namespace f4m_140ca85e0 {
 // src: PC_PDB_2019 0x140ca85e0
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 extern "C" void FUN_140ca8d60(void* a, void* b);
@@ -415,7 +411,7 @@ BSContainer::ForEachResult FUN_140ca85e0(BSTArrayT<BGSInventoryItem, BSTArrayHea
             }
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140ca85e0
 
@@ -545,11 +541,9 @@ struct BSTTuple
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -579,7 +573,7 @@ public:
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             const BSContainer::ForEachResult eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
     }
@@ -622,7 +616,7 @@ namespace
             const unsigned int uiValue = arEntry.second;
             if (pDamageType && uiValue)
                 rFunctor(pDamageType, uiValue);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         F& rFunctor;

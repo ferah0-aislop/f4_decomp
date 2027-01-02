@@ -28,6 +28,7 @@
 #include "UI_MESSAGE_RESULTS.h"
 #include "WARNING_TYPES.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -248,12 +249,8 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, operator!=)
@@ -561,7 +558,7 @@ public:
         for (BSTArrayIterator<InventoryUserUIInterfaceEntry> iter = StackedEntriesA.begin(), iterEnd = StackedEntriesA.end();
              iter != iterEnd && !bEntriesInvalid; ++iter)
         {
-            if (arForEachFunc(*iter) == BSContainer::Stop)
+            if (arForEachFunc(*iter) == BSContainer::kStop)
                 break;
         }
     }
@@ -666,7 +663,7 @@ namespace BGSTypedFormValuePair
             for (BSTArrayConstIterator<BSTTuple<TESForm*, SharedVal> > iter = apArray->begin(), iterEnd = apArray->end();
                  iter != iterEnd; ++iter)
             {
-                if (arFunctor(iter->First, iter->Second.i) == BSContainer::Stop)
+                if (arFunctor(iter->First, iter->Second.i) == BSContainer::kStop)
                     break;
             }
         }

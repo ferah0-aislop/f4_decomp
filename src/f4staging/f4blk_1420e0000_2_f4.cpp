@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1420e2020
 #pragma push_macro("SF_INLINE")
@@ -4129,9 +4130,8 @@ class NamespaceInstanceFactory;
 
 namespace Abc {
 
-enum NamespaceKind {
-    NS_Public = 0
-};
+using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+using ::Scaleform::GFx::AS3::Abc::NS_Public;
 
 }  // namespace Abc
 

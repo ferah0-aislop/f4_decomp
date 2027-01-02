@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141271f10
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -17,12 +18,8 @@ namespace f4m_141271f10 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class template, member, conversion and dereference)
@@ -184,7 +181,7 @@ inline void PipboyInventoryData::ForEachItem<lambda_eaef85d283fa556c9c45e0479211
 {
     for (PipboyObject* pItem : SortedItems)
     {
-        if (arFunc(pItem) != BSContainer::Continue)
+        if (arFunc(pItem) != BSContainer::kContinue)
             break;
     }
 }

@@ -4,6 +4,8 @@
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x14208be80 (function name, parameter names, local names, the traits, machine and element layouts)
 namespace Scaleform
@@ -690,11 +692,6 @@ protected:
 
 namespace Abc
 {
-enum NamespaceKind
-{
-  NS_Undefined = -1,
-  NS_Public = 0
-};
 
 enum MultinameKind
 {
@@ -1334,13 +1331,6 @@ public:
 private:
   VMAppDomain* ParentDomain;
   MultinameHash<ClassTraits::Traits*, 329> ClassTraitsSet;
-};
-
-enum BuiltinType
-{
-  // Q14: the two enumerators are named after the built-in strings they select
-  AS3Builtin_true = 4,
-  AS3Builtin_false = 5
 };
 
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

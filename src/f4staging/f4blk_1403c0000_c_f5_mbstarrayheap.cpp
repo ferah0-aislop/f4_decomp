@@ -19,6 +19,7 @@
 #include "NiTArray.h"
 #include "TESTexture.h"
 #include "NiUpdateData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403cc5c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -78,12 +79,8 @@ namespace BSStringPool
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (enumeration ENUM_LOD_MULT)
@@ -562,7 +559,7 @@ BSContainer::ForEachResult lambda_0693e0c7bda52bb46ecfc4de6ec55248::operator()(N
         apPortalGraph->AttachAlwaysRenderChild(spFadeNode.getPtr());
     }
     __this->pLoadedData->PreCombinedA.Add(spFadeNode);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1403cc5c0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

@@ -7,6 +7,7 @@
 #include "TESObjectCELL.h"
 #include "TESForm.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400fc380
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -99,10 +100,8 @@ struct GatherQueuedRefFunctor {
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,      // src: reasoned
-    Continue = 1,  // src: reasoned
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct BSTTupleActorCount {
@@ -148,16 +147,16 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         FUN_140104160(DAT_145aa4288->interiorCell, functor);
     } else {
         GridCellArray* grid = pGridCellA;
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (uint32_t x = 0; x < grid->dimension && result == BSContainer::Continue; ++x) {
-            for (uint32_t y = 0; y < grid->dimension && result == BSContainer::Continue; ++y) {
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (uint32_t x = 0; x < grid->dimension && result == BSContainer::kContinue; ++x) {
+            for (uint32_t y = 0; y < grid->dimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* cell = grid->Get(x, y)->cell;
                 if (cell && cell->cCellState == 8) {
                     result = FUN_140104160(cell, functor);
                 }
             }
         }
-        if (result == BSContainer::Continue && pWorldSpace) {
+        if (result == BSContainer::kContinue && pWorldSpace) {
             TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
             if (skyCell && skyCell->cCellState == 8) {
                 FUN_140104160(skyCell, functor);

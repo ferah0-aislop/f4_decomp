@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405b31a0
 namespace f4m_1405b31a0 {
@@ -552,7 +553,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct FindAssociationType {
@@ -565,9 +568,9 @@ struct FindAssociationType {
     BSContainer::ForEachResult operator()(const BGSRelationship* apRel) {
         if (apRel && apRel->pAssocType == pSearchType) {
             bFound = true;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -599,10 +602,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor) {
         for (iterator it = begin(), last = end(); it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 return result;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -648,7 +651,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct FindFamilyType {
@@ -661,9 +666,9 @@ struct FindFamilyType {
     BSContainer::ForEachResult operator()(const BGSRelationship* apRel) {
         if (apRel && apRel->pAssocType && apRel->pAssocType->QFamilyAssociation()) {
             bFound = true;
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -695,10 +700,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor) {
         for (iterator it = begin(), last = end(); it != last; ++it) {
             BSContainer::ForEachResult result = functor(*it);
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 return result;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

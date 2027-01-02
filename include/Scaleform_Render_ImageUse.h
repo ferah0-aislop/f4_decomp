@@ -13,12 +13,12 @@ enum ImageUse : int
     ImageUse_Update = 0x0010,        // 11 copies
     ImageUse_PartialUpdate = 0x0020, // 12 copies
     ImageUse_MapSimThread = 0x0040,  // 12 copies
+    ImageUse_MapRenderThread = 128,  // 13 copies
     ImageUse_Map_Mask = 0xc0,        // 12 copies, 1 cites the PDB
     ImageUse_ReadOnly_Mask = 240,    // 11 copies
     ImageUse_NoDataLoss = 0x100,     // 12 copies, 1 cites the PDB
-    ImageUse_InitOnly = 0x0100       // also: 11 copies
+    ImageUse_InitOnly = 0x0100,      // also: 11 copies
+    ImageUse_RenderTarget = 1024     // 13 copies
 };
-// left out: ImageUse_MapRenderThread: 128 in 13, 1024 in 1
-// left out: ImageUse_RenderTarget: 1024 in 13, 128 in 1
 }
 }

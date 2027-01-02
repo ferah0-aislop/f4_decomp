@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1421cb190
 namespace f4m_1421cb190 {
@@ -310,10 +311,7 @@ namespace Scaleform
             class RefCountCollector;
 
             // src: PDB 1.10.155 (enumeration, the count)
-            enum BuiltinType
-            {
-                AS3Builtin_Count = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

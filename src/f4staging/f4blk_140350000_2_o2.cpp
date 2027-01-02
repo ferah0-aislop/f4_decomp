@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140352010
 namespace f4m_140352010 {
@@ -1514,12 +1515,9 @@ namespace f4m_140352ae0 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (enumeration ENUM_FORM_ID: the enumerator the code uses)
@@ -1621,7 +1619,7 @@ BSContainer::ForEachResult lambda_fb832080b2847d2d5842650945f27d49::operator()(c
 {
     TESForm* pForm = arMod.QType() == BGSMod::Property::T_FORM ? arMod.QForm() : 0;
     bresult = pForm && (pForm->iFormID == aiFormID || (pForm->cFormType == LVLI_ID && static_cast<TESLevItem*>(pForm)->HasObject(aiFormID)));
-    return bresult ? BSContainer::Stop : BSContainer::Continue;
+    return bresult ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_140352ae0
 

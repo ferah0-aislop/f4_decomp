@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b9aaf0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,9 @@ inline bool operator==(const BSFixedString& arLHS, const BSFixedString& arRHS)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: members, QKey, QValue)
@@ -291,9 +289,9 @@ BSContainer::ForEachResult ForEachObjectiveVisit::FUN_140b9aaf0(PipboyObject& ar
         {
             arFunc.FUN_140b9a210(*static_cast<PipboyObject*>(pObjectives->Elements[i]));
         }
-        return BSContainer::Stop;
+        return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b9aaf0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -312,12 +310,9 @@ inline bool operator==(const BSFixedString& arLHS, const BSFixedString& arRHS)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (struct template BSTScatterTableDefaultKVStorage: members, QKey, QValue)
@@ -580,9 +575,9 @@ struct ForEachObjectiveVisit
             {
                 arFunc.FUN_140b9a210(*static_cast<PipboyObject*>(pObjectives->Elements[i]));
             }
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

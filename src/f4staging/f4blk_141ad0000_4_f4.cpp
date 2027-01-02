@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141ad4020
 namespace f4m_141ad4020 {
@@ -223,7 +224,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSAudioManager {

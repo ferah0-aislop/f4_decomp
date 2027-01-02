@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d4650
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -36,12 +37,8 @@ namespace BSStringPool
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -218,7 +215,7 @@ struct lambda_2b4a9a74ecc86f03cf78737459299398
     BSContainer::ForEachResult operator()(const BGSInstanceNamingRules::RuleData& arRuleData, bool& arbRemove) const
     {
         arbRemove = arRuleData.bRevert;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -227,8 +224,8 @@ void FUN_1402d4650(BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAlloca
                    const lambda_2b4a9a74ecc86f03cf78737459299398& aFunctor, bool abRemoveFast)
 {
     BSTArrayIterator<BGSInstanceNamingRules::RuleData> iter = apArray->begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (iter != apArray->end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (iter != apArray->end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*iter, bRemove);

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <functional>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14146e360
 namespace f4m_14146e360 {
@@ -122,10 +123,8 @@ void __fastcall target_14146e420(Obj_146e420* self) {
 // @f4 0x14146e560
 namespace f4m_14146e560 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript {
@@ -246,10 +245,8 @@ void GameScript::TimerEventHandler::ForEachTimer(
 // @f4 0x14146e680
 namespace f4m_14146e680 {
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript {

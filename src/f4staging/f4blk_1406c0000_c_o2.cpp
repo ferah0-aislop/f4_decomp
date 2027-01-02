@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESBoundObject.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406cc010
 namespace f4m_1406cc010 {
@@ -773,10 +774,9 @@ void GuardedTable::FUN_1406ccc70(EntryVisitor* visitor)
 // @f4 0x1406cccc0
 namespace f4m_1406cccc0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESForm;

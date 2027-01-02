@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <atomic>
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1421b3340
 namespace f4m_1421b3340 {
@@ -462,15 +463,13 @@ namespace Scaleform
                 template <typename T>
                 int ReadU30(const T*& p);
 
-                enum NamespaceKind
-                {
-                    NS_Public = 0,
-                    NS_Protected = 1,
-                    NS_StaticProtected = 2,
-                    NS_Private = 3,
-                    NS_Explicit = 4,
-                    NS_PackageInternal = 5
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Public;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_StaticProtected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
+                using ::Scaleform::GFx::AS3::Abc::NS_Explicit;
+                using ::Scaleform::GFx::AS3::Abc::NS_PackageInternal;
 
                 enum
                 {

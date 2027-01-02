@@ -9,10 +9,13 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c70010
 namespace f4m_140c70010 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 // Traversal/API precedent: submitted sub_6bafddc8f1d44a628ccb,
 // sol-3/clm_cc464684ba994ff0ab28/candidate.cpp. Own target semantics below.
 // Layouts: PC_PDB_2019 Mathisto edec9b8; lane2 600-active174 Library evidence.
@@ -73,7 +76,7 @@ struct RecalculateResistanceEffectsVisitor {
                 effect->ResetMagnitude<MagicTarget::IPostCreationModification>(value,0,0);
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 // src: PC_PDB_2019 0x140c70010
@@ -82,8 +85,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<RecalculateResistanceEffectsVisitor>(const RecalculateResistanceEffectsVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 
@@ -235,7 +238,9 @@ void TESObjectREFR::FUN_140c70200()
 
 // @f4 0x140c70220
 namespace f4m_140c70220 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class MagicItem;class Actor;struct EffectItem;
 class ActiveEffect {
 public:
@@ -263,9 +268,9 @@ struct DispelMatchingEffectsVisitor {
   ActiveEffect* effect=entry.get();
   if(effect&&!effect->TestFlag(18)&&effect->Spell()==spell&&(!caster||effect->IsCaster(caster))&&effect->Effect()==effectRecord){
    effect->Dispel(true);
-   if(stopAfterOne)return BSContainer::Stop;
+   if(stopAfterOne)return BSContainer::kStop;
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  }
 };
 // src: PC_PDB_2019 0x140c70220
@@ -274,8 +279,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<DispelMatchingEffectsVisitor>(const DispelMatchingEffectsVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 }   // namespace f4m_140c70220
@@ -353,7 +358,9 @@ void TESObjectREFR::FUN_140c70390()
 namespace f4m_140c703b0 {
 // BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<<lambda_777eb10d8304d61b253faf882e59cba2> >
 // src: PC_PDB_2019 0x140c703b0
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class Actor;
 class EffectItem
@@ -608,7 +615,9 @@ uint32_t Array_140c706b0::FUN_140c706b0(Visitor_140c706b0* visitor)
 
 // @f4 0x140c70720
 namespace f4m_140c70720 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class Actor;class EffectSetting;
 class ActiveEffect {
 public:
@@ -641,7 +650,7 @@ struct DispelSettingVisitor {
   if(effect&&!effect->TestFlag(18)&&effect->QEffectSetting()==setting&&casterMatches){
    effect->Dispel(true);target->QueueRemoveEffect(*effect);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  }
 };// src: PC_PDB_2019 0x140c70720
 // src: reasoned name for matching-effect visitor captures
@@ -649,8 +658,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<DispelSettingVisitor>(const DispelSettingVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 }   // namespace f4m_140c70720
@@ -842,7 +851,9 @@ void TESObjectREFR::FUN_140c70960()
 
 // @f4 0x140c70980
 namespace f4m_140c70980 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class Actor;class EffectSetting;
 class MagicItem;struct EffectItem;class MagicTarget;class TESBoundObject;class ReferenceEffect;
 class ActiveEffect {
@@ -876,7 +887,7 @@ struct DispelOtherSpellSettingVisitor {
   if(effect&&!effect->TestFlag(18)&&effect->QEffectSetting()==setting&&effect->pSpell!=excludedSpell){
    effect->Dispel(true);target->QueueRemoveEffect(*effect);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  }
 };
 // src: PC_PDB_2019 0x140c70980
@@ -884,8 +895,8 @@ struct DispelOtherSpellSettingVisitor {
  template<>template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<DispelOtherSpellSettingVisitor>(const DispelOtherSpellSettingVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 }   // namespace f4m_140c70980
@@ -916,11 +927,9 @@ void TESObjectREFR::FUN_140c70a20()
 namespace f4m_140c70a40 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class ActiveEffect
@@ -1097,7 +1106,9 @@ void TESObjectREFR::FUN_140c70b50()
 
 // @f4 0x140c70b70
 namespace f4m_140c70b70 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
 class Actor;
 namespace EffectArchetypes {enum ArchetypeID:int;}
 class EffectSetting {
@@ -1135,7 +1146,7 @@ struct DispelArchetypeVisitor {
   if(effect&&!effect->TestFlag(18)&&effect->QEffectSetting()->data.eArchetype==archetype&&casterMatches){
    effect->Dispel(true);target->QueueRemoveEffect(*effect);
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  }
 };// src: PC_PDB_2019 0x140c70b70
 // src: reasoned name for matching-effect visitor captures
@@ -1143,8 +1154,8 @@ template<>
 template<>
 BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<DispelArchetypeVisitor>(const DispelArchetypeVisitor& functor) {
  BSTArrayConstIterator<BSTSmartPointer<ActiveEffect> > current=begin();const BSTSmartPointer<ActiveEffect>* finish=end();
- BSContainer::ForEachResult result=BSContainer::Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}
+ BSContainer::ForEachResult result=BSContainer::kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::kContinue)break;}
  return result;
 }
 }   // namespace f4m_140c70b70
@@ -1615,7 +1626,9 @@ namespace f4m_140c70fb0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class ActiveEffect

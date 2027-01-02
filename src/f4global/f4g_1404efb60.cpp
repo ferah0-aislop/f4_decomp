@@ -15,6 +15,7 @@
 #include "BGSInventoryItem.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -24,10 +25,6 @@ struct BSAutoLockReadLockPolicy {
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
 namespace BSContainer {
-    enum ForEachResult {
-        ForEachResult_Stop = 0,
-        ForEachResult_Continue = 1
-    };
 }
 
 template <class T>
@@ -338,7 +335,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         if (pList) {
             BSAutoReadLock lock(pList->rwLock);
             for (const BGSInventoryItem& item : pList->data) {
-                if (findIt(item) != BSContainer::ForEachResult_Continue)
+                if (findIt(item) != BSContainer::kContinue)
                     break;
             }
         } else {

@@ -18,6 +18,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "CFilter.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14075d160
 namespace f4m_14075d160 {
@@ -584,7 +585,9 @@ void FUN_14075d420(const Unknown14075d420ObstaclePtr& apData, Unknown14075d420Ce
 namespace f4m_14075d910 {
 // <lambda_ba8eb63499612935aea6af78ca4414e6>::operator()
 // src: PC_PDB_2019 0x14075d910
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 
 class BGSCollisionLayer

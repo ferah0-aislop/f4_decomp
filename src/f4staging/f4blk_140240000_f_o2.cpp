@@ -4,6 +4,7 @@
 #include <xutility>
 #include "MemoryManager.h"
 #include <functional>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14024f000
 namespace f4m_14024f000 {
@@ -735,7 +736,8 @@ void FUN_14024f620(Object* apArg1)
 // @f4 0x14024f630
 namespace f4m_14024f630 {
 namespace BSContainer {
-enum ForEachResult { FOR_EACH_RESULT_CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils {
@@ -778,7 +780,7 @@ BSContainer::ForEachResult FuncImplLambda_Do_call(FuncImplLambda* obj, const Pow
         FUN_14023f150(grid, node, connection, connector);
         FUN_14023f150(grid, connection, node, connector);
     }
-    return BSContainer::FOR_EACH_RESULT_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14024f630
 

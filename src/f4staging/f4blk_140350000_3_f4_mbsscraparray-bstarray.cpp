@@ -8,6 +8,7 @@
 #include <new>
 #include "TESForm.h"
 #include "TESModel.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403530f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -183,7 +184,8 @@ extern TESDataHandler* DAT_1458cf080;   // TESDataHandler::pinstanceS
 
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct lambda_ea9bc667c51182e4de43315833dfad0c

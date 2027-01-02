@@ -11,6 +11,7 @@
 #include "ActorValueInfo.h"
 #include "MagicItem.h"
 #include "CombatObjectBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141053020
 namespace f4m_141053020 {
@@ -1017,7 +1018,8 @@ CombatMagicItemData::CombatMagicItemData(const MagicItem* magic,CombatController
 // @f4 0x141053d70
 namespace f4m_141053d70 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 namespace EffectArchetypes {
 enum ArchetypeID {};

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402b90b0
 namespace f4m_1402b90b0 {
@@ -15,11 +16,9 @@ class NiNode;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -78,8 +77,8 @@ public:
 template <>
 BSContainer::ForEachResult NiNode::ForEachChild<lambda_ec2ceb6391c7248898396184d2381c55>(const lambda_ec2ceb6391c7248898396184d2381c55& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (unsigned int i = 0; eResult == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (unsigned int i = 0; eResult == BSContainer::kContinue && i < m_kChildren.m_usSize; ++i)
     {
         NiAVObject* pChild = m_kChildren.m_pBase[i].m_pObject;
         if (pChild)
@@ -88,10 +87,10 @@ BSContainer::ForEachResult NiNode::ForEachChild<lambda_ec2ceb6391c7248898396184d
             if (pExtra && pExtra->uiUnk18 == aFunctor.pRequest->uiUnk8C)
             {
                 aFunctor.rspNode = pChild->IsNode();
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
             }
             else
-                eResult = BSContainer::Continue;
+                eResult = BSContainer::kContinue;
         }
     }
     return eResult;

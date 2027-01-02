@@ -7,6 +7,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140cc3120
 namespace f4m_140cc3120 {
@@ -573,7 +574,8 @@ template <class T> struct BSAutoLockWriteLockPolicy {
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 struct ReceiverData;

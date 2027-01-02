@@ -8,6 +8,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GStatRenderer.h"
 
 // @f4 0x142438000
 namespace f4m_142438000 {
@@ -406,21 +407,10 @@ public:
 };
 }}
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
+using ::Scaleform::GStatRenderer;
+using ::Scaleform::StatRender_TreeCache_Mem;
+using ::Scaleform::StatRender_TextureManager_Mem;
+using ::Scaleform::StatRender_Font_Mem;
 }
 namespace Scaleform { namespace Render {
 class TextureManager;

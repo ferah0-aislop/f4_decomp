@@ -12,11 +12,14 @@
 #include "BGSKeywordForm.h"
 #include "ExtraDataList.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140228490
 namespace f4m_140228490 {
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 using BSContainer::ForEachResult;
 using BSContainer::kContinue;
@@ -142,7 +145,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {

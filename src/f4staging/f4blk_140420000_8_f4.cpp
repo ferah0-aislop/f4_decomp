@@ -5,16 +5,15 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404283a0
 namespace f4m_1404283a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -79,7 +78,7 @@ struct FindOutfitFunctor
 BSContainer::ForEachResult FindOutfitFunctor::operator()(const ExtraDataList& arList)
 {
     bFound = arList.HasType(0x8e) && IsItemOfOutfit(arList, rOutfit);
-    return bFound ? BSContainer::Stop : BSContainer::Continue;
+    return bFound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1404283a0
 
@@ -92,11 +91,7 @@ namespace f4m_140428930 {
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
 }
 
 // BSTArrayBase constructor / destructor (not declared by the shared header yet).

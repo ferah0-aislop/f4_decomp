@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406090a0
 namespace f4m_1406090a0 {
@@ -713,11 +714,9 @@ ForEachResult TintTemplateEntryArray::FUN_140609db0(const ForwardingFunctor& fun
 namespace f4m_140609e30 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -801,11 +800,9 @@ BSContainer::ForEachResult GroupArray::FUN_140609e30(const FindPresetByIDFunctor
 namespace f4m_140609ed0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -896,11 +893,9 @@ BSContainer::ForEachResult BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAlloc
 namespace f4m_140609ff0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140638cf0
 namespace f4m_140638cf0 {
@@ -35,7 +36,7 @@ struct GridCell {
     TESObjectCELL *pCell;
 };
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
 }
 class GridCellArray {
   public:

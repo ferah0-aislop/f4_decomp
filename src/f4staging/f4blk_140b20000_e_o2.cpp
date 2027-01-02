@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b2e100
 namespace f4m_140b2e100 {
@@ -44,7 +45,9 @@ namespace InventoryInterface
     };
 }
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class BGSInventoryItem
 {

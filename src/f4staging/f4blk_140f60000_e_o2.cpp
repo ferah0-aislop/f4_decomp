@@ -10,6 +10,7 @@
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
 #include "ATTACK_STATE_ENUM.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f6e060
 namespace f4m_140f6e060 {
@@ -1113,11 +1114,8 @@ enum GUN_STATE
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
 }
 
 // Closure of the lambda this function passes to Actor::ForEachAttackState (<lambda_7a2acddf96a8d48b6213a8e566565283>):

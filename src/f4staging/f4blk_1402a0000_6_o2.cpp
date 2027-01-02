@@ -9,6 +9,7 @@
 #include "TESFile.h"
 #include "BGSLocalizedString.h"
 #include "TESCondition.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402a6030
 namespace f4m_1402a6030 {
@@ -925,11 +926,8 @@ int CollectHeapPointer(void* context, void* description)
 namespace f4m_1402a6f50 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The tint layers a character can wear.
@@ -1010,6 +1008,6 @@ BSContainer::ForEachResult AddMissingEntries::FUN_1402a6f50(const BGSCharacterTi
         pNew->pTemplate = apTemplate;
         pEntries->push_back(pNew);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1402a6f50

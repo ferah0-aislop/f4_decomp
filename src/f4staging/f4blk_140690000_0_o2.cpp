@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "TESModel.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406901a0
 namespace f4m_1406901a0 {
@@ -32,7 +33,9 @@ public:
 
 // src: PC_PDB_2019
 namespace BSContainer {
-enum class ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019
@@ -81,10 +84,10 @@ public:
         Iterator first = begin();
         const Iterator last = end();
         for (; first != last; first++) {
-            if (visit(*first) == BSContainer::ForEachResult::Stop)
-                return BSContainer::ForEachResult::Stop;
+            if (visit(*first) == BSContainer::ForEachResult::kStop)
+                return BSContainer::ForEachResult::kStop;
         }
-        return BSContainer::ForEachResult::Continue;
+        return BSContainer::ForEachResult::kContinue;
     }
 };
 
@@ -110,7 +113,7 @@ struct RemoveExtraHeadPart {
     BSContainer::ForEachResult operator()(BGSHeadPart* part) const
     {
         npc->RemoveHeadPart(part, false);
-        return BSContainer::ForEachResult::Continue;
+        return BSContainer::ForEachResult::kContinue;
     }
 };
 
@@ -120,7 +123,7 @@ struct AddExtraHeadPart {
     BSContainer::ForEachResult operator()(BGSHeadPart* part) const
     {
         npc->AddHeadPart(part, false, false, false);
-        return BSContainer::ForEachResult::Continue;
+        return BSContainer::ForEachResult::kContinue;
     }
 };
 

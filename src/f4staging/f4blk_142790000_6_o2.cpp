@@ -5,6 +5,7 @@
 #include <atomic>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142796040
 namespace f4m_142796040 {
@@ -140,7 +141,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -294,7 +297,7 @@ BSContainer::ForEachResult BSScript::Internal::EventRelay::SaveRelayFunctor::ope
   } else {
     bSuccess = bSuccess && rkStorage.WriteData(0u) == 0;
   }
-  return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+  return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_142796100
 

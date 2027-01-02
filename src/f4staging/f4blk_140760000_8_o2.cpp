@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <atomic>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140768100
 namespace f4m_140768100 {
@@ -219,7 +220,8 @@ bool FUN_140768300(void*, void* target)
 // @f4 0x1407683a0
 namespace f4m_1407683a0 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -285,7 +287,7 @@ inline void NavMeshArray::ForEachNonDeleted(Functor& arFunctor)
     NonDeletedWrapper<Functor> wrapper = { arFunctor };
     DAT_145a05fd0.LockForRead();
     for (BSTArray<BSTSmartPointer<NavMesh> >::iterator it = NavMeshes.begin(), itEnd = NavMeshes.end(); it != itEnd; ++it) {
-        if (FUN_140773c70(&wrapper, *it) != BSContainer::Continue)
+        if (FUN_140773c70(&wrapper, *it) != BSContainer::kContinue)
             break;
     }
     DAT_145a05fd0.UnlockRead();

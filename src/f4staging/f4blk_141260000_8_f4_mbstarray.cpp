@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141268300
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -11,11 +12,8 @@ namespace f4m_141268300 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -83,8 +81,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachStack(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (Stack* pStack = pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
             eResult = arFunctor(*pStack);
         return eResult;
     }
@@ -109,10 +107,10 @@ namespace nsContainerMenu
         {
             pCurrItem = &arItem;
             uiStackID = 0;
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
-            for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            for (const BGSInventoryItem::Stack* pStack = arItem.pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
                 eResult = (*this)(*pStack);
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         __forceinline BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack)
@@ -136,7 +134,7 @@ namespace nsContainerMenu
                 }
             }
             ++uiStackID;
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BSTArray<Data> ItemDataA;
@@ -148,11 +146,11 @@ namespace nsContainerMenu
 // src: PC_PDB_2019 0x141268300  (BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<nsContainerMenu::BatteryCollector>)
 BSContainer::ForEachResult FUN_141268300(const BSTArray<BGSInventoryItem>& arArray, nsContainerMenu::BatteryCollector& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArray<BGSInventoryItem>::const_iterator it = arArray.begin(), itEnd = arArray.end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

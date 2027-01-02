@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140513040
 namespace f4m_140513040 {
@@ -897,7 +898,8 @@ extern ConsoleLog* DAT_1458e0ae0;
 
 namespace BSContainer {
     // src: PC_PDB_2019 (result type); enumerator named for traversal behavior
-    enum ForEachResult { Continue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (const iterator type used by BSTArray)
@@ -944,6 +946,6 @@ BSContainer::ForEachResult FUN_140513fb0(
         const char* text = objective->displayText.QString();
         DAT_1458e0ae0->PrintLine("%u %s %s", static_cast<unsigned int>(objective->index), text, status);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140513fb0

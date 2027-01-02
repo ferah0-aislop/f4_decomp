@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14134b750
 namespace f4m_14134b750 {
@@ -120,11 +121,8 @@ bool ScriptWithStage::Load(const BSStorage& akStorage)
 namespace f4m_14134bc40 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs
@@ -252,8 +250,8 @@ public:
     {
         const_iterator it = begin();
         const const_iterator itEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (; it != itEnd && eResult == BSContainer::Continue; ++it)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (; it != itEnd && eResult == BSContainer::kContinue; ++it)
             eResult = arFunctor(it->key, it->value);
         return eResult;
     }

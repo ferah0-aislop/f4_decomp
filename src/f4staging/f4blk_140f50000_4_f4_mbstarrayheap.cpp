@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
 #include "DETECTION_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f54700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -25,12 +26,8 @@ namespace f4m_140f54700 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -336,8 +333,8 @@ public:
     void ConditionalRemove(const TFunctor& aFunctor, bool abRemoveFast)
     {
         BSTArrayIterator<T> iter = begin();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (iter != end() && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (iter != end() && eResult == BSContainer::kContinue)
         {
             bool bshouldDelete = false;
             eResult = aFunctor(*iter, bshouldDelete);
@@ -489,7 +486,7 @@ void FleePackage::UpdateAvoidedRefList(Actor& arActor)
                     }
                 }
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         },
         false);
 }

@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <utility>
 #include "HandleManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140416f30
 namespace f4m_140416f30 {
@@ -119,10 +120,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 // What a container's visitor tells the loop after one item.  src: PC_PDB_2019 BSContainer::ForEachResult
 namespace BSContainer {
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace RefrAudioUtils {
@@ -152,7 +151,7 @@ struct Unknown140416f30Lambda {
         if (spref.m_pObject) {
             FUN_140416d10(*spref.m_pObject, 0);
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 
     // The lambda as a plain function.

@@ -1710,12 +1710,6 @@ inline Value::Value(VSBase& stack)
     stack.Release0();
 }
 
-// src: PDB 1.10.155 (enumeration and the enumerator of the built-in string "valueOf")
-enum BuiltinType
-{
-    AS3Builtin_valueOf = 25
-};
-
 
 struct TypeInfo;
 extern const TypeInfo DAT_142ebdf70;   // fl::TypeErrorTI (src: PDB 1.10.155)

@@ -18,6 +18,7 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -281,12 +282,9 @@ namespace Scaleform
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -449,11 +447,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(const TFunctor& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = functor(*iter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -875,7 +873,7 @@ struct HasKeyVisit
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         bhasKey = arItem.QObject() == plock->pKey;
-        return bhasKey ? BSContainer::Stop : BSContainer::Continue;
+        return bhasKey ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 

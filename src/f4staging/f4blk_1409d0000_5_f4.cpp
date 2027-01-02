@@ -7,6 +7,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BGSBipedObjectForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d5000
 namespace f4m_1409d5000 {
@@ -84,7 +85,8 @@ struct EquipStackVisitor {
 };
 
 namespace BSContainer {
-enum ForEachResult { FER_STOP = 0, FER_CONTINUE = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 BSContainer::ForEachResult FUN_1409d5000(EquipStackVisitor& arSelf, Stack& arStack)
@@ -106,7 +108,7 @@ BSContainer::ForEachResult FUN_1409d5000(EquipStackVisitor& arSelf, Stack& arSta
             FUN_1409db020(pInstanceExtra, visitor);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1409d5000
 

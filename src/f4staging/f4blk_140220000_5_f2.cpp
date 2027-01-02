@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140220000_5_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x1402250a0
@@ -9,11 +10,9 @@ namespace f4m_1402250a0 {
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kAbort = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kStop;
+	using ::BSContainer::kContinue;
 }
 
 class ActorValueInfo;
@@ -115,7 +114,7 @@ namespace PowerUtils
 						}
 					}
 				}
-				return *foundConnector ? BSContainer::kAbort : BSContainer::kContinue;
+				return *foundConnector ? BSContainer::kStop : BSContainer::kContinue;
 			}
 		};
 	};

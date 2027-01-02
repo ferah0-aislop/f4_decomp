@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <functional>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14054c120
 namespace f4m_14054c120 {
@@ -58,11 +59,8 @@ namespace f4m_14054c1a0 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class ConsoleLog;
@@ -832,10 +830,7 @@ namespace f4m_14054cb80 {
 // The function object's virtual table base; its slot 5 is the deleting destructor.
 // src: RTTI (std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, ...>)
 namespace BSContainer {
-enum ForEachResult {
-    ForEachResult_Continue,
-    ForEachResult_Stop
-};
+using ::BSContainer::ForEachResult;
 }
 
 namespace BSScript {

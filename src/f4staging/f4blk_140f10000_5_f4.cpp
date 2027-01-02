@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f15030
 namespace f4m_140f15030 {
@@ -83,7 +84,8 @@ public:
 
 extern "C" void FUN_140d24370(const NiPointer<BSTempEffect>& effect);
 
-namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class ParticlePredicate {
 public:
@@ -98,7 +100,7 @@ public:
             FUN_140d24370(particle);
             remove = true;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
 };
@@ -162,8 +164,8 @@ template<> template<>
 void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove(
     const ParticlePredicate& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {
@@ -183,11 +185,8 @@ namespace f4m_140f158e0 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).

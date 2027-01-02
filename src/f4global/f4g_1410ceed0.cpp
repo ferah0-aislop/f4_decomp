@@ -16,6 +16,7 @@
 #include "BGSInventoryItem.h"
 #include "TBO_InstanceData.h"
 #include "BGSWorldLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 
 
@@ -384,7 +385,6 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult { kStop, kContinue };
 }
 
 namespace ActorUtils

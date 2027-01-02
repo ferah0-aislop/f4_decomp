@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140047310
 namespace f4m_140047310 {
@@ -644,10 +645,8 @@ struct BSTTuple {
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

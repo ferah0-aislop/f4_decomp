@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d3070
 namespace f4m_1409d3070 {
@@ -522,10 +523,9 @@ class TESBoundObject;
 class TESObjectREFR;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // A form; only the form ID is used here.  src: RTTI (class key)

@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407582c0
 namespace f4m_1407582c0 {
@@ -20,10 +21,8 @@ template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>

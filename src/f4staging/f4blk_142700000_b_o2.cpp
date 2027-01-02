@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14270b5d0
 namespace f4m_14270b5d0 {
@@ -191,11 +192,8 @@ namespace f4m_14270b8d0 {
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 struct BSTScatterTableDefaultKVStorage
@@ -471,11 +469,8 @@ namespace f4m_14270b9b0 {
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		kStop = 0,
-		kContinue = 1
-	};
+	using ::BSContainer::ForEachResult;
+	using ::BSContainer::kContinue;
 }
 
 struct BSTScatterTableDefaultKVStorage

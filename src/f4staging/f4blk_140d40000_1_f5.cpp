@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d41ab0
 namespace f4m_140d41ab0 {
@@ -175,11 +176,8 @@ extern "C" float DAT_142c48d60;
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (<lambda_774c312478e3f5808debc6c3e76528a0>, a lambda of Game/Misc/Main.cpp)
@@ -244,6 +242,6 @@ BSContainer::ForEachResult lambda_774c312478e3f5808debc6c3e76528a0::operator()(B
         }
     }
     // The search goes on with the next actor.
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140d41ab0

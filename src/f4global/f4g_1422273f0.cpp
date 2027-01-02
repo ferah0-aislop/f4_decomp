@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1422273f0 (function name, parameter names, local names str, sb, asstr, prop, asval and mn)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -378,12 +379,6 @@ namespace Scaleform
                 FindGet = 0,
                 FindSet = 1,
                 FindCall = 2
-            };
-
-            // src: PDB 1.10.155 (enumeration, enumerator AS3Builtin_empty_; 65 entries in all)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0
             };
 
             // src: PDB 1.10.155 (class, base)

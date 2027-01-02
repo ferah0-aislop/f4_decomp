@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c15e70
 namespace f4m_140c15e70 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 extern char DAT_1438cc980[];       // cbuffer
 extern unsigned int DAT_1438cce00;  // uiinitFence

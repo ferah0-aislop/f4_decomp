@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "Actor.h"
 #include "ENUM_FORM_ID.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409cb3f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,11 +28,7 @@ BGSKeyword* FUN_1401e2a30();
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
 }
 
 // src: PC_PDB_2019 (BSScrapArray)

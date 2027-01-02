@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140034060
 namespace f4m_140034060 {
@@ -133,10 +134,8 @@ int FUN_140034170(SearchArray* array, SearchValue* target)
 namespace f4m_1400341c0 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // class key unknown (no RTTI)

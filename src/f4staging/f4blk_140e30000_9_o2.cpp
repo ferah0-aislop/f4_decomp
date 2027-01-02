@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e39010
 namespace f4m_140e39010 {
@@ -1849,7 +1850,8 @@ bool Handler_140e39e10::FUN_140e39e10(Actor_140e39e10* actor)
 
 // @f4 0x140e39f20
 namespace f4m_140e39f20 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class Actor;
 typedef BSPointerHandle<Actor> ActorHandle;
 namespace {struct RandomDialogueFunctor {Actor*pStartActor;};}
@@ -1866,7 +1868,7 @@ void AIProcess::SendRandomDialogue(Actor*apActor){
  RandomDialogueFunctor func={apActor};
  const BSTArray<ActorHandle>&actors=DAT_1458cee98->HighActors();
  const ActorHandle*current=actors.begin();const ActorHandle*finish=actors.end();
- for(;current!=finish;++current){if(FUN_140e61b60(&func,*current)!=BSContainer::Continue)break;}
+ for(;current!=finish;++current){if(FUN_140e61b60(&func,*current)!=BSContainer::kContinue)break;}
 }
 }   // namespace f4m_140e39f20
 

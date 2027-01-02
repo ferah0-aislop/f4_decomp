@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c03860
 namespace f4m_140c03860 {
@@ -64,11 +65,8 @@ private:
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (namespace Workshop; only the functions used here)

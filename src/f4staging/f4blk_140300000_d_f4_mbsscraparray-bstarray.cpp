@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14030dc10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -15,11 +16,8 @@ namespace f4m_14030dc10 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -63,13 +61,13 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& aFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (size)
         {
             for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
             {
                 eResult = aFunctor(*it);
-                if (eResult != BSContainer::CONTINUE)
+                if (eResult != BSContainer::kContinue)
                     break;
             }
         }

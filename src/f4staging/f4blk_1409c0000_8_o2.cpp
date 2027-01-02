@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409c8020
 namespace f4m_1409c8020 {
@@ -875,7 +876,8 @@ void FUN_141b10fd0(BSTArrayHeapAllocator* apThis) throw();   // BSTArrayHeapAllo
 void FUN_141b10d00(BSTArrayBase* apThis) throw();            // BSTArrayBase::BSTArrayBase; Q14: nothrow
 bool FUN_141b10d50(BSTArrayBase* apThis, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCount, uint32_t auiItemSize) throw();   // BSTArrayBase::InitialReserve; Q14: nothrow
 
-namespace BSContainer { enum ForEachResult { STOP = 0, CONTINUE = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -900,7 +902,7 @@ public:
         T* p = begin();
         T* pEnd = end();
         for (; p != pEnd; ++p)
-            if (arFunctor(*p) != BSContainer::CONTINUE)
+            if (arFunctor(*p) != BSContainer::kContinue)
                 break;
     }
 };

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140db0950
 namespace f4m_140db0950 {
@@ -115,7 +116,8 @@ void Actor::ActivatedReference(TESObjectREFR* reference, TESBoundObject* object,
 // @f4 0x140db0fc0
 namespace f4m_140db0fc0 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

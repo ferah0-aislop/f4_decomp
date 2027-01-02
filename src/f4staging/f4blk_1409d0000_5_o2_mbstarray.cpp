@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "ITEM_REMOVE_REASON.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409d5f00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -120,7 +121,9 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The lambda in PowerArmor.cpp that removes the first component of the armor's recipe (its own name cannot be spelled).

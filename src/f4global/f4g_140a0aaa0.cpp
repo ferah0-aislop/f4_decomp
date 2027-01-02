@@ -1,14 +1,10 @@
 #include "f4_common.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include "Setting.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kBreak = 0,
-        kContinue = 1
-    };
 }
 
 class EffectSetting

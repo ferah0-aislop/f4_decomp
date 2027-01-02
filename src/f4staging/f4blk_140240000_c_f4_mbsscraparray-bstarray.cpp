@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14024cf40
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -23,11 +24,9 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESForm

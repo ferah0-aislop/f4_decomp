@@ -7,16 +7,15 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412c2580
 namespace f4m_1412c2580 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -118,7 +117,7 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
             BSAutoReadLock kLock(pList->rwLock);
             for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
             {
-                if (func(*it) != BSContainer::Continue)
+                if (func(*it) != BSContainer::kContinue)
                     break;
             }
         }
@@ -132,6 +131,6 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
             }
         }
     }
-    return rbFound ? BSContainer::Stop : BSContainer::Continue;
+    return rbFound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1412c2580

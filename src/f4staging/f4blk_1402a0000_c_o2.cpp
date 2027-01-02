@@ -5,6 +5,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <type_traits>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402ac0e0
 namespace f4m_1402ac0e0 {
@@ -276,10 +277,9 @@ int SmallUIntArray::FUN_1402ac560( void* target )
 namespace f4m_1402ac600 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

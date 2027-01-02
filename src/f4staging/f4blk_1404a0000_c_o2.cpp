@@ -15,6 +15,7 @@
 #include "FORM.h"
 #include "TESModel.h"
 #include "ChunkID.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404ac130
 namespace f4m_1404ac130 {
@@ -1311,11 +1312,7 @@ bool BGSImpactDataSet::Load(TESFile* file)
 namespace f4m_1404acd20 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)

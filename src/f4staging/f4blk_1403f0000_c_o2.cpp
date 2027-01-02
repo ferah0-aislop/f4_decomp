@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403fc730
 namespace f4m_1403fc730 {
@@ -462,9 +463,7 @@ struct CALCED_OBJECT
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 struct AddCalcedObjectToInventoryFunctor

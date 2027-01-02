@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiRTTI.h"
 #include "NiObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f8e0f0
 namespace f4m_140f8e0f0 {
@@ -541,11 +542,9 @@ int FUN_140f8e9f0(Object* object)
 namespace f4m_140f8ea60 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -842,10 +841,9 @@ int FUN_140f8ee80(ElementList* list, void* context)
 // @f4 0x140f8eef0
 namespace f4m_140f8eef0 {
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSFixedString;

@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14145f480
 namespace f4m_14145f480 {
@@ -752,11 +753,8 @@ namespace BSScript
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 extern const BSFixedString DAT_145adf308;    // sOnAliasInitEventC

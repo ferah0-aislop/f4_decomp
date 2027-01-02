@@ -8,6 +8,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b26a80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -18,12 +19,8 @@ namespace f4m_140b26a80 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class FirstType, class SecondType>
@@ -65,8 +62,8 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEachStack(const TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (const Stack* pStack = pStackData; result == BSContainer::Continue && pStack; pStack = pStack->QNext())
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (const Stack* pStack = pStackData; result == BSContainer::kContinue && pStack; pStack = pStack->QNext())
             result = arFunctor(*pStack);
         return result;
     }
@@ -109,7 +106,7 @@ BSContainer::ForEachResult lambda_5fbeff62ef068090e7eb59983bd11f4a::operator()(c
                 unsigned int itemCount = 0;
                 arItem.ForEachStack([&itemCount](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult {
                     itemCount += arStack.QCount();
-                    return BSContainer::Continue;
+                    return BSContainer::kContinue;
                 });
                 uitotal += itemCount * uiValue;
             }
@@ -119,11 +116,11 @@ BSContainer::ForEachResult lambda_5fbeff62ef068090e7eb59983bd11f4a::operator()(c
             unsigned int& rTotal = uitotal;
             arItem.ForEachStack([&rTotal](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult {
                 rTotal += arStack.QCount();
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             });
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b26a80
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

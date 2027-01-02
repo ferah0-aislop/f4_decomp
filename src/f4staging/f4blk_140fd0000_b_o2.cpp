@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140fdb710
 namespace f4m_140fdb710 {
@@ -576,10 +577,8 @@ public:
 
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // What the inner visit captures: the form type looked for, the array collecting the indices and the running index.
@@ -633,6 +632,6 @@ BSContainer::ForEachResult TESContainer::FUN_140fdbeb0(const Unknown140fdbeb0Vis
             Visit(arFunc.item, arFunc.match);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140fdbeb0

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSStringPool
 {
@@ -106,11 +107,6 @@ namespace BSScript
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 // A small array that keeps one element in place and shares a heap block for more.  src: reasoned

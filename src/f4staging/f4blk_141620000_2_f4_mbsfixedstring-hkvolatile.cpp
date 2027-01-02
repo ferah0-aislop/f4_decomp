@@ -12,6 +12,7 @@
 #include <string.h>
 #include "BSTArray_inst.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141622430
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -34,11 +35,8 @@ namespace BSResource
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155
@@ -666,8 +664,8 @@ public:
     {
         const_iterator it = begin();
         const_iterator endIt = end();
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (; it != endIt && result == BSContainer::Continue; ++it)
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (; it != endIt && result == BSContainer::kContinue; ++it)
         {
             result = arFunctor(it.pCurr->Key, it.pCurr->Value);
         }

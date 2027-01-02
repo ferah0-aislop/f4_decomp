@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "ChunkID.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140077040
 namespace f4m_140077040 {
@@ -555,7 +556,8 @@ class EffectItem;
 class EffectSetting;
 class QueuedFile;
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace MagicSystem { enum Delivery { kSelf = 0, kTouch = 1, kAimed = 2, kTargetActor = 3, kTargetLocation = 4 }; }
 
 class __declspec(novtable) MagicItemTraversalFunctor {

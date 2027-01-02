@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include "BGSLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140384080
 namespace f4m_140384080 {
@@ -1183,7 +1184,9 @@ void FUN_140384e50(void* self, void* value)
 // @f4 0x140384ee0
 namespace f4m_140384ee0 {
 enum ENUM_FORM_ID {};
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;}
  class BGSLocation;
 class TESQuest:public TESForm {public:BGSLocation* NonDormantLocation()const{return *reinterpret_cast<BGSLocation*const*>(reinterpret_cast<const char*>(this)+216);}void SetWantDormant(bool);};
 class WakeLocationQuests {public:BGSLocation* location;};template<class T>class BSTArrayConstIterator {const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T*p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T*end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
@@ -1198,10 +1201,10 @@ template<>void TESDataHandler::ForEachFormOfType<WakeLocationQuests>(ENUM_FORM_I
  auto callback=[&functor](TESForm*form)->BSContainer::ForEachResult {
   TESQuest*quest=static_cast<TESQuest*>(form);
   if(quest&&quest->NonDormantLocation()==functor.location)quest->SetWantDormant(false);
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
  };
  const BSTArray<TESForm*>& forms=Forms(type);BSTArrayConstIterator<TESForm*> current=forms.begin();TESForm*const*finish=forms.end();
- for(;current!=finish;++current){if(callback(*current)==BSContainer::Stop)break;}
+ for(;current!=finish;++current){if(callback(*current)==BSContainer::kStop)break;}
 }
 }   // namespace f4m_140384ee0
 
@@ -1230,10 +1233,9 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

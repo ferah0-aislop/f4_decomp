@@ -5,6 +5,7 @@
 #include <string.h>
 #include <math.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ecefb0
 namespace f4m_140ecefb0 {
@@ -113,11 +114,8 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Applies the Pip-Boy screen glow colour to every glow mesh below a node and shows or hides it.
@@ -166,7 +164,7 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
             const bool showChildren = *show;
             UpdateGlowMeshes(child, recurseChildren, showChildren);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const char* prefix = strPipboyScreenGlowEffect.uValue.str;
@@ -195,13 +193,13 @@ inline BSContainer::ForEachResult GlowMeshVisitor::operator()(NiAVObject* child)
         }
         child->SetAppCulled(!*show);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 BSContainer::ForEachResult NiNode::FUN_140ecefb0(const GlowMeshVisitor& visitor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (uint32_t index = 0; result == BSContainer::Continue && index < childCount; ++index) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (uint32_t index = 0; result == BSContainer::kContinue && index < childCount; ++index) {
         NiAVObject* child = children[index];
         if (child)
             result = visitor(child);

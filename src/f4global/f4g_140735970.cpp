@@ -6,14 +6,10 @@
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-	enum ForEachResult
-	{
-		Stop = 0,
-		Continue = 1
-	};
 }
 
 class NiNode;
@@ -94,5 +90,5 @@ BSContainer::ForEachResult lambda_1b931a86bab5ae2777a1a22085aba727::operator()(N
 	pkObject->m_pkParent->m_kWorld.m_Rotate.Transpose(*mat);
 	*pkLocalRotate = *mat * *matPI;
 
-	return BSContainer::Continue;
+	return BSContainer::kContinue;
 }

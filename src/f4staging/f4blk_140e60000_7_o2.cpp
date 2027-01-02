@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e67010
 namespace f4m_140e67010 {
@@ -139,11 +140,8 @@ int FUN_140e67110(PointerList* list, MatchContext* context) {
 namespace f4m_140e671a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The base object of an equipped item; only the form type byte is read here.
@@ -272,10 +270,8 @@ namespace f4m_140e672e0 {
 // src: PC_PDB_2019 0x140e672e0
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectWEAP {
@@ -338,7 +334,7 @@ BSContainer::ForEachResult FUN_140e672e0(BSTArrayT<EquippedItem, BSTArrayHeapAll
             it->weaponData->GenerateFireLocationData(**h->actor, *(BGSObjectInstanceT<TESObjectWEAP> const*)it, it->equipIndex);
         }
     }
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140e672e0
 

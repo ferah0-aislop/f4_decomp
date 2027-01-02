@@ -19,6 +19,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ce0020
 namespace f4m_140ce0020 {
@@ -595,11 +596,8 @@ uint32_t FUN_140ceaa80(TESForm* pForm, BGSChangeFlags kFlags);
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSSaveLoadGameUtil

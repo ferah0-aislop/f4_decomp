@@ -17,6 +17,7 @@
 #include "BaseExtraList.h"
 #include "BSIntrusiveRefCounted.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c77730
 namespace f4m_140c77730 {
@@ -680,7 +681,8 @@ void FUN_140c77b50(void*);
 
 namespace BSContainer
 {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Capture names inferred from NonActorMagicCaster::Manager::Update.
@@ -705,6 +707,6 @@ BSContainer::ForEachResult lambda_ada1221760370fee7fc2d726353515a2::operator()(
         else
             DAT_145ac64f0->QueueNonActorMagicCasterUpdate(*ref, deltaTime);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c77c70

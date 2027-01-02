@@ -10,10 +10,12 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c13930
 namespace f4m_140c13930 {
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 template <class T>
 class BSTArrayIterator

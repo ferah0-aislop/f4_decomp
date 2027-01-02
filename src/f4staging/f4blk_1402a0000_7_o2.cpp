@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402a7070
 namespace f4m_1402a7070 {
@@ -184,10 +185,8 @@ int FUN_1402a7120(Closure *self, BGSCharacterTint::Entry *apEntry) {
 namespace f4m_1402a7320 {
 // src: PDB 1.10.155
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155

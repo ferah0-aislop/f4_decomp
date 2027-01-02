@@ -10,6 +10,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14278f780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -210,12 +211,8 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored,
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript
@@ -427,7 +424,7 @@ BSContainer::ForEachResult BSScript::UnlinkedTypes::UnpackInstructionsFunctor::o
         }
     }
     ++uiCurArgument;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14278f780
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

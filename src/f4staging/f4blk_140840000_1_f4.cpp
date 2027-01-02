@@ -8,14 +8,13 @@
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140841c60
 namespace f4m_140841c60 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

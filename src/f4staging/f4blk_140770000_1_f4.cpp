@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140771420
 namespace f4m_140771420 {
@@ -369,11 +370,8 @@ namespace f4m_1407716c0 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    STOP = 0,
-    CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The lock that guards the loaded navmeshes.
@@ -515,11 +513,11 @@ inline BSTArrayIterator<T> EndOf(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 template <class T, class F>
 inline BSContainer::ForEachResult ForEachItem(BSTArray<T, BSTArrayHeapAllocator>& arArray, F& arFunctor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArrayIterator<T> kIter = BeginOf(arArray), kEnd = EndOf(arArray); kIter != kEnd; ++kIter)
     {
         eResult = arFunctor(*kIter);
-        if (eResult != BSContainer::CONTINUE)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;
@@ -532,7 +530,7 @@ struct FetchNavmeshPtr
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh>& aspNavmesh)
     {
         AddItem(rArray, aspNavmesh);
-        return BSContainer::CONTINUE;
+        return BSContainer::kContinue;
     }
 
     Array& rArray;
@@ -550,7 +548,7 @@ public:
         {
             if (!aspNavMesh->IsDeleted())
                 return rFunctor(aspNavMesh);
-            return BSContainer::CONTINUE;
+            return BSContainer::kContinue;
         }
 
         F& rFunctor;

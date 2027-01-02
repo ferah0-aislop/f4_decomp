@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca9030
 namespace f4m_140ca9030 {
@@ -672,7 +673,9 @@ namespace f4m_140ca9b80 {
 // src: PC_PDB_2019 return type, with enumerator names inferred from callback behavior.
 namespace BSContainer
 {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class Actor;
@@ -968,7 +971,9 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 namespace f4m_140ca9f90 {
 class ActorValueInfo;
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.

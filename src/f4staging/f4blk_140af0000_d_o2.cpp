@@ -7,6 +7,7 @@
 #include "BSExtraData.h"
 #include "NiPointer.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140afd0e0
 namespace f4m_140afd0e0 {
@@ -322,7 +323,9 @@ uint32_t FUN_140afd650(VisitedItem* const& item)
 // @f4 0x140afd690
 namespace f4m_140afd690 {
 // <lambda_14de808ac7286414d64d69972b5ccd23>::operator() (src: PC_PDB_2019 0x140afd690), bound by address
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 struct EntryHandle_140afd690
 {

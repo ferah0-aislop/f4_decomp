@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "MEM_CONTEXT.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140574be0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -15,7 +16,8 @@ namespace f4m_140574be0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)

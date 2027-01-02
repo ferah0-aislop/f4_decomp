@@ -13,6 +13,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403e5020
 namespace f4m_1403e5020 {
@@ -651,10 +652,9 @@ struct BSAnimationGraphEventQueueEntry {
 
 namespace BSContainer {
     // src: reasoned iteration results
-    enum ForEachResult {
-        kStop,
-        kContinue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 namespace {

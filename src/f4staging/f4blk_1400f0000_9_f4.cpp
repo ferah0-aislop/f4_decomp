@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400f9570
 namespace f4m_1400f9570 {
@@ -38,11 +39,9 @@ struct BSTTuple
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -118,7 +117,7 @@ void TES::ClearDeadCount(TESActorBase* apObject)
     while (it != DeadCount.end() && eResult == BSContainer::kContinue)
     {
         bool bMatched = (it->first == apObject);
-        eResult = bMatched ? BSContainer::kAbort : BSContainer::kContinue;
+        eResult = bMatched ? BSContainer::kStop : BSContainer::kContinue;
         if (bMatched)
         {
             it = DeadCount.Erase(it);

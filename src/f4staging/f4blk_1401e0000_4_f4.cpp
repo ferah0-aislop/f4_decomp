@@ -12,15 +12,15 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiUpdateData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401e4420
 namespace f4m_1401e4420 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BShkbAnimationGraph;

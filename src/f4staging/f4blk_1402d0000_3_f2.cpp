@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d37f0
 namespace f4m_1402d37f0 {
@@ -23,11 +24,9 @@ template <class T> class SettingT;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (class BGSLocalizedString: member and QString; size 0x8)
@@ -61,7 +60,7 @@ public:
     {
         for (unsigned int uiIndex = 0; uiIndex < uiNumKeywords; ++uiIndex)
         {
-            if (arFunctor(pKeywordsA[uiIndex]) == BSContainer::Stop)
+            if (arFunctor(pKeywordsA[uiIndex]) == BSContainer::kStop)
                 uiIndex = uiNumKeywords;
         }
 
@@ -213,7 +212,7 @@ struct HasKeywordFunctor
     BSContainer::ForEachResult operator()(const BGSKeyword* apKeyword) const
     {
         bok = pkeywordForm->HasKeyword(apKeyword, apInstanceData);
-        return bok ? BSContainer::Continue : BSContainer::Stop;
+        return bok ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 
@@ -312,11 +311,11 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
             bvalidName = true;
         }
 
-        eResult = BSContainer::Stop;
+        eResult = BSContainer::kStop;
     }
     else
     {
-        eResult = BSContainer::Continue;
+        eResult = BSContainer::kContinue;
     }
     return eResult;
 }

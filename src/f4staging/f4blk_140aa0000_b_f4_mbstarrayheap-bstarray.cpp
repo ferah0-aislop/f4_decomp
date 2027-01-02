@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140aab2b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -31,12 +32,8 @@ inline void operator delete(void* apPtr)
 
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct BSIntrusiveRefCounted
@@ -171,11 +168,11 @@ public:
     template <class TCallback>
     BSContainer::ForEachResult ForEach(TCallback& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = functor(*iter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -483,7 +480,7 @@ BSContainer::ForEachResult lambda_5cc831d302680f033c86e7fb6d038099::operator()(
     {
         __this->AddActiveEffect(damageData);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // @f4-second-body 0x140aaa960

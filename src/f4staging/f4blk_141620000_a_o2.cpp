@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14162a0a0
 namespace f4m_14162a0a0 {
@@ -636,10 +637,8 @@ unsigned int FUN_14162a870(const SmallStateArray& arArray, const StateTuple& arV
 // @f4 0x14162a940
 namespace f4m_14162a940 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -689,7 +688,7 @@ public:
         if (apController) {
             apController->SyncOutput(rOutput);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     hkbGeneratorOutput& rOutput;
@@ -702,10 +701,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -718,10 +717,8 @@ template BSContainer::ForEachResult BSTArray<BShkNonTransformController*, BSTArr
 // @f4 0x14162a9a0
 namespace f4m_14162a9a0 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -802,7 +799,7 @@ public:
             kInfo.pRoot = pRoot;
             apController->FindTarget(kInfo.kTarget, kInfo.pRoot);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     hkRefPtr<const hkaSkeleton> pSkeleton;
@@ -817,10 +814,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -855,10 +852,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405fc010
 namespace f4m_1405fc010 {
@@ -272,11 +273,9 @@ uint32_t SmallIdArray::FUN_1405fc5e0(IdVisitor& visitor)
 namespace f4m_1405fc680 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct TESQuestTarget

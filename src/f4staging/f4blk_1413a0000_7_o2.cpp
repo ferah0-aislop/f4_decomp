@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413a72b0
 namespace f4m_1413a72b0 {
@@ -357,11 +358,8 @@ uint32_t FormIdArray::FUN_1413a7520(FormVisitor* visitor)
 namespace f4m_1413a75a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -391,11 +389,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -455,8 +453,8 @@ namespace GameScript
         {
             ProcessLists* pLists = DAT_1458cee98;
             const lambda_8a7466084a65bc66e5a651a5a7392753<F> kVisitor = { arZone, apRequired, apExcluded, functor };
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
-            for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::Continue; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::kContinue; ++i)
                 eResult = pLists->pAllProcesses[i]->ForEach(kVisitor);
         }
 
@@ -471,11 +469,8 @@ namespace GameScript
 namespace f4m_1413a7650 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -505,11 +500,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -569,8 +564,8 @@ namespace GameScript
         {
             ProcessLists* pLists = DAT_1458cee98;
             const lambda_ceb76a2ce2581d2dc1e5d0cd88da9f2f<F> kVisitor = { arZone, apRequired, apExcluded, functor };
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
-            for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::Continue; ++i)
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
+            for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::kContinue; ++i)
                 eResult = pLists->pAllProcesses[i]->ForEach(kVisitor);
         }
 

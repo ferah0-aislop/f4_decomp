@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412b4030
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -41,7 +42,8 @@ struct SubtitleInfo {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct HideSubtitlePredicate {

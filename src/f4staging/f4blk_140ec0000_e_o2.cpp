@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ece000
 namespace f4m_140ece000 {
@@ -50,11 +51,8 @@ void Collection140ece000::FUN_140ece000(void* argument)
 namespace f4m_140ece0b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSScrapArrayAllocator
@@ -373,11 +371,9 @@ namespace f4m_140ece500 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESQuest;
@@ -446,7 +442,7 @@ struct FindObjectiveInsertion
     BSContainer::ForEachResult operator()(BGSQuestObjective* apObjective) const
     {
         if (rPlayer.ObjectiveA[ruiCurrentIndex].pObjective != apObjective || rPlayer.ObjectiveA[ruiCurrentIndex].uiInstanceID != ruiInstanceID)
-            return BSContainer::FOR_EACH_CONTINUE;
+            return BSContainer::kContinue;
         if (rpSelectedObjective->usIndex > apObjective->usIndex)
         {
             ruiInsertionIndex = ruiCurrentIndex + 1;
@@ -456,7 +452,7 @@ struct FindObjectiveInsertion
             ruiInsertionIndex = ruiCurrentIndex;
             rbInsertNew = false;
         }
-        return BSContainer::FOR_EACH_STOP;
+        return BSContainer::kStop;
     }
 
     const PlayerCharacter& rPlayer;
@@ -476,7 +472,7 @@ public:
 // Calls the functor on each object in order until it says stop.
 BSContainer::ForEachResult QuestObjectiveArena::FUN_140ece500(const FindObjectiveInsertion& aFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     Page* pPage = pHead;
     BGSQuestObjective** ppEnd = pPage->Buffer + 32;
     BGSQuestObjective** ppIter = pCurrHeadPos;
@@ -484,7 +480,7 @@ BSContainer::ForEachResult QuestObjectiveArena::FUN_140ece500(const FindObjectiv
     while (uiRemaining)
     {
         --uiRemaining;
-        if (eResult != BSContainer::FOR_EACH_CONTINUE)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(*ppIter);
         ++ppIter;
@@ -594,10 +590,8 @@ void Collection140ece6f0::FUN_140ece6f0(void* argument)
 // @f4 0x140ece900
 namespace f4m_140ece900 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -693,7 +687,7 @@ public:
         InventoryInterface::CountChangedEvent kEvent(uiOwnerFormID, kHandle.uiID, arItem.SumStackCounts(), 0);
         DAT_1458d4980->kCountChangedSource.Notify(kEvent);
         FUN_1401a3530(&kHandle);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -702,12 +696,12 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     auto current = begin();
     const auto last = end();
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
         ++current;

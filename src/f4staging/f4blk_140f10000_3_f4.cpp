@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "PROCESS_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f13180
 #pragma push_macro("VF1")
@@ -224,7 +225,8 @@ struct CleanupClosure {
 };
 
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 0x140f13180

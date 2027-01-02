@@ -7,16 +7,14 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiRTTI.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c53c20
 namespace f4m_140c53c20 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

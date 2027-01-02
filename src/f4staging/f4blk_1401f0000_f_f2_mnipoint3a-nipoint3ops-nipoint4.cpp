@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <math.h>
 #include "NiAVObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ff910
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -86,11 +87,9 @@ struct SnapPoint
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 extern bool FUN_1401fec90(class BSFixedString const* apParentName, class BSFixedString const* apChildName);

@@ -11,6 +11,7 @@
 #include "TESTexture.h"
 #include "TESWorldSpace.h"
 #include "NiColor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140493020
 namespace f4m_140493020 {
@@ -1001,11 +1002,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

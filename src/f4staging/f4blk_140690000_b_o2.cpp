@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14069b000
 namespace f4m_14069b000 {
@@ -162,11 +163,9 @@ void FUN_14069b220()
 namespace f4m_14069b280 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kForEachStop = 0,
-    kForEachContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -180,10 +179,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor)
     {
         for (T* item = begin(), * const last = end(); item != last; ++item) {
-            if (functor(*item) == BSContainer::kForEachStop)
-                return BSContainer::kForEachStop;
+            if (functor(*item) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::kContinue;
     }
 
     T* data;
@@ -271,9 +270,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         if (info && !info->IsUnused()) {
             if (info->GetIndex(kind) == index)
                 found = info;
-            return found == 0 ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+            return found == 0 ? BSContainer::kContinue : BSContainer::kStop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::kContinue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
     DAT_1458cf080->actorValues.ForEach(visit);
@@ -292,11 +291,9 @@ const ActorValueInfo* GetInfoOfCachedValue(unsigned int index)
 namespace f4m_14069b310 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kForEachStop = 0,
-    kForEachContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -310,10 +307,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor& functor)
     {
         for (T* item = begin(), * const last = end(); item != last; ++item) {
-            if (functor(*item) == BSContainer::kForEachStop)
-                return BSContainer::kForEachStop;
+            if (functor(*item) == BSContainer::kStop)
+                return BSContainer::kStop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::kContinue;
     }
 
     T* data;
@@ -401,9 +398,9 @@ inline const ActorValueInfo* FindActorValueInfo(CACHED_VALUE_KIND kind, unsigned
         if (info && !info->IsUnused()) {
             if (info->GetIndex(kind) == index)
                 found = info;
-            return found == 0 ? BSContainer::kForEachContinue : BSContainer::kForEachStop;
+            return found == 0 ? BSContainer::kContinue : BSContainer::kStop;
         }
-        return BSContainer::kForEachContinue;
+        return BSContainer::kContinue;
     };
     auto visit = [&checkInfo](const ActorValueInfo* info) -> BSContainer::ForEachResult { return checkInfo(info); };
     DAT_1458cf080->actorValues.ForEach(visit);
@@ -422,11 +419,9 @@ const ActorValueInfo* GetInfoOfCachedPermanentValue(unsigned int index)
 namespace f4m_14069b3a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -456,11 +451,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -531,7 +526,7 @@ struct ActorValueVisitor
     {
         if (apInfo)
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -545,7 +540,7 @@ struct ActorValueTypeVisitor
     {
         if (apInfo && (eType == ActorValue::AVT_ALL || apInfo->eType == (unsigned int)eType) && !apInfo->IsDisabled())
             return rFunctor(apInfo);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const F& rFunctor;
@@ -567,7 +562,7 @@ void ActorValue::ForEachActorValue(const F& arFunctor, AVType aeType)
         const BSTArray<ActorValueInfo*>& kList = DAT_1458cf080->kActorValueInfos;
         for (BSTArray<ActorValueInfo*>::const_iterator it = kList.begin(), itEnd = kList.end(); it != itEnd; ++it)
         {
-            if (kVisitor(*it) == BSContainer::Stop)
+            if (kVisitor(*it) == BSContainer::kStop)
                 break;
         }
     }
@@ -581,7 +576,7 @@ public:
     {
         if (apInfo->HasOldActorValue() && apInfo->iOldActorValue == iOldActorValue)
             rpResult = apInfo;
-        return rpResult ? BSContainer::Stop : BSContainer::Continue;
+        return rpResult ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const ActorValueInfo*& rpResult;

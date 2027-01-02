@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include <memory>
 #include "NiPointer.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140bda210 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names, the layouts of the
@@ -24,12 +25,6 @@ class TESBoundObject;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 namespace VATSMenuPrivate

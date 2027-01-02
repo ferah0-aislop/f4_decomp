@@ -3,6 +3,7 @@
 //      Kernel/SF_String.h, GFx/AS3/Abc/AS3_Abc_Type.h, GFx/AS3/Abc/AS3_Abc_ConstPool.h, GFx/AS3/Abc/AS3_Abc_Read.h
 // src: PC_PDB_2019 0x1421b2030
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 extern "C" size_t strlen(const char* text);
 
 namespace Scaleform {
@@ -299,16 +300,6 @@ enum
 };
 
 // src: Scaleform GFx 4.3.28 GFx/AS3/Abc/AS3_Abc_Type.h
-enum NamespaceKind
-{
-    NS_Undefined = -1,
-    NS_Public,
-    NS_Protected,
-    NS_StaticProtected,
-    NS_Private,
-    NS_Explicit,
-    NS_PackageInternal
-};
 typedef SInt32 SInd;
 typedef UInt32 UInd;
 

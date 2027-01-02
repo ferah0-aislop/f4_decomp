@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x141313f40 (GameScript::Internal::CustomEventRelay::RelayEvent; the name, the parameters and the
 // locals)
@@ -266,12 +267,6 @@ class BSScrapArray;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // The lambda of GameScript::Internal::CustomEventRelay::RelayEvent, written out as the closure the compiler generates

@@ -20,6 +20,7 @@
 #include "COL_LAYER.h"
 #include "DEFAULT_OBJECT.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -44,12 +45,7 @@ class hknpBSWorld;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 struct hknpMotionPropertiesId

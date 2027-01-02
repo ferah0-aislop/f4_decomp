@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
 #include "BSResource_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141af7050
 namespace f4m_141af7050 {
@@ -891,10 +892,9 @@ unsigned int FindFirstGreaterEqualSorted(
 // @f4 0x141af7e40
 namespace f4m_141af7e40 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -996,12 +996,12 @@ public:
     public:
         BSContainer::ForEachResult operator()(const BSResource::ID& arID)
         {
-            BSContainer::ForEachResult result = BSContainer::Continue;
+            BSContainer::ForEachResult result = BSContainer::kContinue;
             const BSResource::ID kCandidate(pBaseID->uiFile, arID.uiExt, pBaseID->uiDir);
             eResult = BSResource::GetAsyncStream(kCandidate, rspStream);
             if (eResult == BSResource::RE_NONE && rspStream.pPtr) {
                 uiFoundExt = arID.uiExt;
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
             }
             return result;
         }
@@ -1018,12 +1018,12 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     auto current = begin();
     const auto last = end();
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
         ++current;
@@ -1070,7 +1070,9 @@ ErrorCode GetStream(const ID& id, StreamPtr& stream);
 }
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSXAudio2DataSrc;

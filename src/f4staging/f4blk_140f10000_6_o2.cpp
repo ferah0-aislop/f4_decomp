@@ -13,10 +13,13 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSSaveGameBuffer.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f16020
 namespace f4m_140f16020 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 enum TEMP_EFFECT_TYPE { };
 
@@ -176,7 +179,9 @@ template BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHe
 
 // @f4 0x140f160e0
 namespace f4m_140f160e0 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 enum TEMP_EFFECT_TYPE { };
 
@@ -338,11 +343,9 @@ template BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHe
 namespace f4m_140f161a0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSTempEffect
@@ -1145,10 +1148,9 @@ public:
 
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1174,7 +1176,7 @@ namespace {
                 pBuffer->SaveDataEndian(&uiType, 4, 4, 0);
                 spEffect->SaveGame(pBuffer);
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         BGSSaveGameBuffer* pBuffer;
@@ -1186,12 +1188,12 @@ template <>
 template <>
 BSContainer::ForEachResult BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ForEach<SaveTempEffectVisitor>(SaveTempEffectVisitor& functor)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     iterator pIter = begin();
     iterator pEnd = end();
     for (; pIter != pEnd; ++pIter) {
         eResult = functor(*pIter);
-        if (eResult == BSContainer::Stop) {
+        if (eResult == BSContainer::kStop) {
             break;
         }
     }

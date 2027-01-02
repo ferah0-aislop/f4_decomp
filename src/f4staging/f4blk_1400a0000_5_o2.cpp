@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400a5250
 namespace f4m_1400a5250 {
@@ -456,10 +457,9 @@ int FUN_0x1400a57e0(Arr* arr, Ctx* ctx)
 // @f4 0x1400a58c0
 namespace f4m_1400a58c0 {
 namespace BSContainer {
-enum ForEachResult : int32_t {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -856,10 +856,9 @@ int FUN_1400a5ce0(EntryList_1400a5ce0* list, Context_1400a5ce0* ctx)
 namespace f4m_1400a5db0 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BGSKeyword;     // src: PDB 1.10.155

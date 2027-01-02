@@ -8,6 +8,7 @@
 #include "BGSInventoryItem.h"
 #include "MagicItem.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c421c0
 namespace f4m_140c421c0 {
@@ -667,7 +668,8 @@ private:
 };
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>
@@ -754,7 +756,7 @@ public:
                     rStatsData.AddEffect(arEffect);
                 }
             }
-            return BSContainer::Continue;
+            return BSContainer::kContinue;
         }
 
         PipboyStatsData& rStatsData;
@@ -768,10 +770,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

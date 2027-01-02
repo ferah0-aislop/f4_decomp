@@ -16,6 +16,7 @@
 #include <float.h>
 #include <new.h>
 #include <xmmintrin.h>
+#include "BSContainer_ForEachResult.h"
 
 namespace DirectX
 {
@@ -159,10 +160,6 @@ enum SEX : int;
 // The enumerator names and the functor member names below are ours.
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kContinue = 1
-};
 }
 
 namespace BGSAnimationSubGraphDataSingleton

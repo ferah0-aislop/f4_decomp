@@ -11,6 +11,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403ff2d0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -77,7 +78,8 @@ public:
       : BGSObjectInstance(instance) {}
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 class ExtraDataList {
 public:
@@ -190,7 +192,7 @@ struct InstanceDataGatherer {
       if (i != ~0u)
         new (targets.buffer() + i) TBO_InstanceData *(candidate);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   }
   explicit InstanceDataGatherer(InstanceArray &a) : array(a) {}
 };
@@ -198,14 +200,14 @@ struct InstanceDataGatherer {
 template <class F>
 BSContainer::ForEachResult
 BGSInventoryItem::ForEachStack(const F &visitor) const {
-  auto result = BSContainer::Continue;
+  auto result = BSContainer::kContinue;
   Stack *stack = spStackData;
   do {
     if (!stack)
       break;
     result = visitor(stack);
     stack = stack->spNextStack;
-  } while (result == BSContainer::Continue);
+  } while (result == BSContainer::kContinue);
   return result;
 }
 
@@ -286,7 +288,8 @@ class TESAmmo;
 class TESContainer;
 
 namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -460,7 +463,7 @@ struct lambda_78f18ee269838c4f0065e78b9e64b46e
                 }
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTSmallArray<TBO_InstanceData*, 64>& rInstances;
@@ -468,8 +471,8 @@ struct lambda_78f18ee269838c4f0065e78b9e64b46e
 
 inline BSContainer::ForEachResult BGSInventoryItem::FUN_140421390(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::Continue; pStack = pStack->pNextStack) {
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::kContinue; pStack = pStack->pNextStack) {
         eResult = arFunctor(*pStack);
     }
     return eResult;
@@ -541,21 +544,21 @@ TESAmmo* TESObjectREFR::GetBestAmmo(unsigned int* apuiCount) const
     if (BGSInventoryList* list = pInventoryList)
     {
         BSAutoReadLock locker(&list->Lock);
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArray<BGSInventoryItem>::iterator item = list->Data.begin(), itemEnd = list->Data.end(); item != itemEnd; ++item)
         {
             {
                 BSTSmallArray<TBO_InstanceData*, 64> instances;
                 (*item).FUN_140421390(lambda_78f18ee269838c4f0065e78b9e64b46e(instances));
-                result = BSContainer::Continue;
+                result = BSContainer::kContinue;
                 for (TBO_InstanceData* data : instances)
                 {
                     result = rFunctor(*item, BGSObjectInstance(reinterpret_cast<TESForm*>((*item).pObject), data));
-                    if (result != BSContainer::Continue)
+                    if (result != BSContainer::kContinue)
                         break;
                 }
             }
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
     }
@@ -645,7 +648,8 @@ public:
       : BGSObjectInstance(instance) {}
 };
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 class ExtraDataList {
 public:
@@ -762,7 +766,7 @@ struct InstanceDataGatherer {
       if (i != ~0u)
         new (targets.buffer() + i) TBO_InstanceData *(candidate);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   }
   explicit InstanceDataGatherer(InstanceArray &a) : array(a) {}
 };
@@ -770,14 +774,14 @@ struct InstanceDataGatherer {
 template <class F>
 BSContainer::ForEachResult
 BGSInventoryItem::ForEachStack(const F &visitor) const {
-  auto result = BSContainer::Continue;
+  auto result = BSContainer::kContinue;
   Stack *stack = spStackData;
   do {
     if (!stack)
       break;
     result = visitor(stack);
     stack = stack->spNextStack;
-  } while (result == BSContainer::Continue);
+  } while (result == BSContainer::kContinue);
   return result;
 }
 
@@ -865,7 +869,8 @@ class TESObjectLIGH;
 class TESContainer;
 
 namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -1039,7 +1044,7 @@ struct lambda_78f18ee269838c4f0065e78b9e64b46e
                 }
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTSmallArray<TBO_InstanceData*, 64>& rInstances;
@@ -1047,8 +1052,8 @@ struct lambda_78f18ee269838c4f0065e78b9e64b46e
 
 inline BSContainer::ForEachResult BGSInventoryItem::FUN_140421390(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::Continue; pStack = pStack->pNextStack) {
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::kContinue; pStack = pStack->pNextStack) {
         eResult = arFunctor(*pStack);
     }
     return eResult;
@@ -1120,21 +1125,21 @@ TESObjectLIGH* TESObjectREFR::GetBestLight() const
     if (BGSInventoryList* list = pInventoryList)
     {
         BSAutoReadLock locker(&list->Lock);
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArray<BGSInventoryItem>::iterator item = list->Data.begin(), itemEnd = list->Data.end(); item != itemEnd; ++item)
         {
             {
                 BSTSmallArray<TBO_InstanceData*, 64> instances;
                 (*item).FUN_140421390(lambda_78f18ee269838c4f0065e78b9e64b46e(instances));
-                result = BSContainer::Continue;
+                result = BSContainer::kContinue;
                 for (TBO_InstanceData* data : instances)
                 {
                     result = rFunctor(*item, BGSObjectInstance(reinterpret_cast<TESForm*>((*item).pObject), data));
-                    if (result != BSContainer::Continue)
+                    if (result != BSContainer::kContinue)
                         break;
                 }
             }
-            if (result != BSContainer::Continue)
+            if (result != BSContainer::kContinue)
                 break;
         }
     }

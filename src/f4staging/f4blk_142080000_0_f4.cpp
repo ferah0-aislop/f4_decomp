@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x142080860
 namespace f4m_142080860 {
@@ -343,25 +345,12 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumeration and its enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public = 0,
-                    NS_Protected = 1,
-                    NS_StaticProtected = 2,
-                    NS_Private = 3,
-                    NS_Explicit = 4,
-                    NS_PackageInternal = 5
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
             }
 
             // src: PDB 1.10.155 (enumeration and the enumerators used here)
-            enum BuiltinType
-            {
-                AS3Builtin_empty_ = 0,
-                AS3Builtin_undefined = 1,
-                AS3Builtin_null = 2
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_null;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

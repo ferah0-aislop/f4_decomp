@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142220000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x142220130
@@ -373,29 +374,27 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration, the built-in names of the events dispatched below)
-            enum BuiltinType
-            {
-                AS3Builtin_activate = 0x1c,
-                AS3Builtin_deactivate = 0x21,
-                AS3Builtin_enterFrame = 0x22,
-                AS3Builtin_render = 0x2c,
-                AS3Builtin_resize = 0x2d,
-                AS3Builtin_click = 0x2f,
-                AS3Builtin_doubleClick = 0x30,
-                AS3Builtin_mouseDown = 0x31,
-                AS3Builtin_mouseMove = 0x32,
-                AS3Builtin_mouseOut = 0x33,
-                AS3Builtin_mouseOver = 0x34,
-                AS3Builtin_mouseUp = 0x35,
-                AS3Builtin_mouseWheel = 0x36,
-                AS3Builtin_rollOut = 0x37,
-                AS3Builtin_rollOver = 0x38,
-                AS3Builtin_keyDown = 0x39,
-                AS3Builtin_keyUp = 0x3a,
-                AS3Builtin_gamePadAnalogChange = 0x3b,
-                AS3Builtin_update = 0x3c,
-                AS3Builtin_status = 0x3d
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3Builtin_activate;
+            using ::Scaleform::GFx::AS3::AS3Builtin_deactivate;
+            using ::Scaleform::GFx::AS3::AS3Builtin_enterFrame;
+            using ::Scaleform::GFx::AS3::AS3Builtin_render;
+            using ::Scaleform::GFx::AS3::AS3Builtin_resize;
+            using ::Scaleform::GFx::AS3::AS3Builtin_click;
+            using ::Scaleform::GFx::AS3::AS3Builtin_doubleClick;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseDown;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseMove;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseOut;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseOver;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseUp;
+            using ::Scaleform::GFx::AS3::AS3Builtin_mouseWheel;
+            using ::Scaleform::GFx::AS3::AS3Builtin_rollOut;
+            using ::Scaleform::GFx::AS3::AS3Builtin_rollOver;
+            using ::Scaleform::GFx::AS3::AS3Builtin_keyDown;
+            using ::Scaleform::GFx::AS3::AS3Builtin_keyUp;
+            using ::Scaleform::GFx::AS3::AS3Builtin_gamePadAnalogChange;
+            using ::Scaleform::GFx::AS3::AS3Builtin_update;
+            using ::Scaleform::GFx::AS3::AS3Builtin_status;
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

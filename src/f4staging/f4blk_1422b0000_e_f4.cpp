@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x1422be2a0
 namespace f4m_1422be2a0 {
@@ -479,7 +480,8 @@ public:
     ASStringNode* pNode;
 };
 namespace AS3 {
-enum BuiltinType { AS3Builtin_comma = 14 };
+using ::Scaleform::GFx::AS3::BuiltinType;
+using ::Scaleform::GFx::AS3::AS3Builtin_comma;
 class StringManager {
 public:
     const ASString& GetBuiltin(BuiltinType btype) const { return Builtins[btype]; }

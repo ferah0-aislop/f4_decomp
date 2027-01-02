@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x1420c52a0
 namespace f4m_1420c52a0 {
@@ -678,16 +679,7 @@ class GASRefCountBase : public RefCountBaseGC<328>
 namespace Abc
 {
 // src: PDB 1.10.155 (enumeration and enumerators)
-enum NamespaceKind
-{
-    NS_Undefined = -1,
-    NS_Public,
-    NS_Protected,
-    NS_StaticProtected,
-    NS_Private,
-    NS_Explicit,
-    NS_PackageInternal
-};
+using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
 
 // src: PDB 1.10.155 (class, members Ind, NextIndex and NameIndex, GetNameInd, GetNamespaceInd); the kind is one gap
 class Multiname

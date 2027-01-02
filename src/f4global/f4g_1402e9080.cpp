@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "TESBoundObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 (function name over the lambda of RequiredItemArrayHasItem and the functor parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -12,12 +13,6 @@
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class lambda_aa5ef5230115dd9bb3aca6976dacdb7e;
@@ -122,7 +117,7 @@ public:
                     *apiOutNeedsMore = 0;
             }
         }
-        return bhasit ? BSContainer::Stop : BSContainer::Continue;
+        return bhasit ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -130,11 +125,11 @@ public:
 BSContainer::ForEachResult BSTArray<BSTTuple<TESBoundObject*, unsigned int>, BSScrapArrayAllocator>::FUN_1402e9080(
     const lambda_aa5ef5230115dd9bb3aca6976dacdb7e& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (BSTArrayConstIterator<BSTTuple<TESBoundObject*, unsigned int> > iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
     {
         eResult = functor(*iter);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

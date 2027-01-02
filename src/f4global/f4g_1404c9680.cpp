@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "ScrapHeap.h"
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // The allocator behind BSTThreadScrapFunction: the thread's scrap heap.  // src: PDB 1.10.155
@@ -105,9 +106,6 @@ public:
 namespace BSContainer
 {
     // What a callable returns to say whether the walk goes on.  // src: PDB 1.10.155
-    enum ForEachResult
-    {
-    };
 }
 
 // Intrusive reference count of the script engine's objects.  // src: PDB 1.10.155

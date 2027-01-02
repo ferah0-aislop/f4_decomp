@@ -5,6 +5,7 @@
 #include "Scaleform_LogConstants.h"
 #include "Scaleform_Render_TextUnderlineStyle.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GStatRenderer.h"
 
 // @f4 0x1423e99c0
 #pragma push_macro("GFX_TEXT_GUTTER")
@@ -31,21 +32,9 @@ using ::Scaleform::StatGroup_Renderer;
 
 namespace Scaleform {
 
-enum GStatRenderer
-{
-    StatRender_Default            = StatGroup_Renderer,
-    StatRender_Mem                = StatRender_Default + 1,
-    StatRender_MeshStaging_Mem    = StatRender_Mem + 1,
-    StatRender_RenderPipeline_Mem = StatRender_Mem + 2,
-    StatRender_MeshCacheMgmt_Mem  = StatRender_Mem + 3,
-    StatRender_Context_Mem        = StatRender_Mem + 4,
-    StatRender_NodeData_Mem       = StatRender_Mem + 5,
-    StatRender_TreeCache_Mem      = StatRender_Mem + 6,
-    StatRender_TextureManager_Mem = StatRender_Mem + 7,
-    StatRender_MatrixPool_Mem     = StatRender_Mem + 8,
-    StatRender_Text_Mem           = StatRender_Mem + 9,
-    StatRender_Font_Mem           = StatRender_Mem + 10
-};
+using ::Scaleform::GStatRenderer;
+using ::Scaleform::StatRender_Text_Mem;
+using ::Scaleform::StatRender_Font_Mem;
 
 } // Scaleform
 

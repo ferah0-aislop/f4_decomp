@@ -8,6 +8,7 @@
 #include <new>
 #include "TESForm.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140244150
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -16,11 +17,8 @@ namespace f4m_140244150 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils
@@ -339,11 +337,8 @@ namespace f4m_1402443d0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils

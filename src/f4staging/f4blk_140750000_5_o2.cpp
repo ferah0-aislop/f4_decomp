@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140755390
 namespace f4m_140755390 {
@@ -274,10 +275,9 @@ int SegmentedPointerArray_IndexOf_140755750(SegmentedPointerArray140755750* arra
 // @f4 0x140755830
 namespace f4m_140755830 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class E>
@@ -419,7 +419,9 @@ BSContainer::ForEachResult TESWorldSpace::ForEachCell<const ForEachReferenceFunc
 // @f4 0x140755980
 namespace f4m_140755980 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESObjectCELL;
@@ -770,7 +772,9 @@ void FUN_140755a20(ObjectListOwner140755a20* owner, int listIndex, ObjectVisitCo
 namespace f4m_140755ab0 {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 namespace { struct CheckRefAgainstConditionsFunc { void* p; }; }
 
@@ -829,10 +833,9 @@ namespace f4m_140755b60 {
 
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace {

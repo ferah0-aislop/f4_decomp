@@ -9,6 +9,7 @@
 #include "BGSInventoryItem.h"
 #include "ExtraDataList.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140222060
 namespace f4m_140222060 {
@@ -1026,11 +1027,8 @@ namespace f4m_140222d20 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

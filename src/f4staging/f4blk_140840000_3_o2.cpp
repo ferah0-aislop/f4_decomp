@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140843130
 namespace f4m_140843130 {
@@ -426,11 +427,9 @@ uint32_t FUN_1408436f0(ScrapArray_1408436f0* array, float x, float y)
 namespace f4m_1408437b0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -516,16 +515,16 @@ public:
     {
         if (arItem.pObject->cFormType == rcFormType)
         {
-            BSContainer::ForEachResult eResult = BSContainer::Continue;
+            BSContainer::ForEachResult eResult = BSContainer::kContinue;
             const ApplyAimEntryPointCaptures* pCaptures = rpCaptures;
             if (arItem.spData->pOwner == pCaptures->pOwner)
             {
                 BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(134), pCaptures->pOwner->pActor, &arItem, pCaptures->pfValue);
-                eResult = BSContainer::Stop;
+                eResult = BSContainer::kStop;
             }
             return eResult;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const unsigned char& rcFormType;
@@ -538,11 +537,11 @@ template <class T>
 template <class F>
 BSContainer::ForEachResult BSTArray<T>::ForEach(const F& functor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
     {
         eResult = functor(*it);
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
     }
     return eResult;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142400000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 
 // @f4 0x1424007c0
@@ -271,10 +272,8 @@ namespace Scaleform
                 } value;
             };
 
-            enum BuiltinType
-            {
-                AS3BuiltinTypeCount = 65
-            };
+            using ::Scaleform::GFx::AS3::BuiltinType;
+            using ::Scaleform::GFx::AS3::AS3BuiltinTypeCount;
 
             // the AS3 builtin strings, then the string manager they came from
             class StringManager

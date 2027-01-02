@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1420d5030 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -900,12 +901,6 @@ void Value::PickUnsafe(Object* object)
     SetKind(kObject);
     value = object;
 }
-
-// src: PDB 1.10.155 (enumeration and the enumerator of the built-in string "valueOf")
-enum BuiltinType
-{
-    AS3Builtin_valueOf = 25
-};
 
 // src: PDB 1.10.155 (class, base)
 class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

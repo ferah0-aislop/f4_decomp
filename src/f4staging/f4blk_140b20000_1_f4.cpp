@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "BSEventNotifyControl.h"
 #include "BackgroundColorTypes.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b211b0
 namespace f4m_140b211b0 {
@@ -533,10 +534,9 @@ void FUN_141b10fc0(BSTArrayBase* array);
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class ScrapHeap;

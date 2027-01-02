@@ -101,7 +101,7 @@ uint32_t FUN_140dd8150(void* object, FlagValue flag, void* input)
 
 // @f4 0x140dd83e0
 namespace f4m_140dd83e0 {
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer {  }
 
 struct EntryLock140dd83e0 {
     uint32_t words[2];

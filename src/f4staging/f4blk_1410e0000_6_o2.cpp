@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "CombatPathingGoalPolicy.h"
 #include "CombatPathingGoalPolicyAvoidThreat.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410e60f0
 namespace f4m_1410e60f0 {
@@ -1212,10 +1213,9 @@ int FUN_1410e6be0(SearchArray* array, SearchKey* wanted, unsigned int start)
 namespace f4m_1410e6c30 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {
@@ -1311,10 +1311,9 @@ BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallA
 namespace f4m_1410e6d00 {
 namespace BSContainer {
 // What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace CombatMathUtilities {

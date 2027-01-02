@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14022af40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -13,11 +14,9 @@ namespace f4m_14022af40 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BSScrapArrayAllocatorInit : public BSScrapArrayAllocator

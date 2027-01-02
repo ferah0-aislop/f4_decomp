@@ -19,6 +19,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "ContainerObject.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b25290
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -35,12 +36,9 @@ namespace f4m_140b25290 {
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectREFR;
@@ -308,11 +306,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = arFunctor(*iter);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }
@@ -506,7 +504,7 @@ BSContainer::ForEachResult lambda_a53904bf36f58ee2e3a05f6d6e838a85::operator()(T
         }
     }
     ++uicount;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140b25290
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -534,12 +532,9 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESObjectMISC;
@@ -733,11 +728,11 @@ public:
 
     BSContainer::ForEachResult FUN_140b2ad50(const GiveSpareInnerVisit& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
             eResult = arFunctor.FUN_140b26300(*iter);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }
@@ -811,7 +806,7 @@ struct GiveSpareRequiredVisit
         auiCount = Workshop::AdjustComponentCount(aRepairing, auiCount);
         unsigned int required = 0;
         componentSourcesA.FUN_140b2ad50(GiveSpareInnerVisit(apForm, auiCount, required, spareChangeCounts));
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -826,7 +821,7 @@ namespace BGSTypedFormValuePair
             for (BSTArrayConstIterator<BSTTuple<TESForm*, SharedVal> > iter = apPairs->begin(), iterEnd = apPairs->end();
                  iter != iterEnd; ++iter)
             {
-                if (arFunc((*iter).First, (*iter).Second.i) == BSContainer::Stop) break;
+                if (arFunc((*iter).First, (*iter).Second.i) == BSContainer::kStop) break;
             }
         }
     }
@@ -841,7 +836,7 @@ namespace BGSTypedFormValuePair
             for (BSTArrayConstIterator<BSTTuple<TESForm*, SharedVal> > iter = apPairs->begin(), iterEnd = apPairs->end();
                  iter != iterEnd; ++iter)
             {
-                if (arFunc.FUN_140b25f50((*iter).First, (*iter).Second.i) == BSContainer::Stop) break;
+                if (arFunc.FUN_140b25f50((*iter).First, (*iter).Second.i) == BSContainer::kStop) break;
             }
         }
     }
@@ -903,7 +898,7 @@ struct GiveSpareCountVisit
             }
         }
         if (!bRequired) spareChangeCounts.Add(BSTTuple<TESForm*, unsigned int>(apForm, uiCount * auiCount));
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

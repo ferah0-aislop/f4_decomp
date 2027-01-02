@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "MagicItem.h"
 #include "TESEnchantableForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c71070
 namespace f4m_140c71070 {
@@ -31,10 +32,9 @@ void TESObjectREFR::FUN_140c71070()
 // @f4 0x140c71090
 namespace f4m_140c71090 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -98,10 +98,10 @@ public:
 
     BSContainer::ForEachResult operator()(EffectItem* apEffect)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         if (Match(apEffect)) {
             iFoundIndex = iIndex;
-            result = BSContainer::Stop;
+            result = BSContainer::kStop;
         } else {
             ++iIndex;
         }
@@ -119,10 +119,10 @@ class FindEffectKeywordOnTargetFunctor : public EffectItemMatchFunctor {
 public:
     BSContainer::ForEachResult operator()(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         if (arspEffect) {
             result = EffectItemMatchFunctor::operator()(arspEffect->pEffect);
-            if (result == BSContainer::Stop) {
+            if (result == BSContainer::kStop) {
                 pSpell = arspEffect->pSpell;
             }
         }
@@ -139,10 +139,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -207,11 +207,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class IsSpellTargetFunctor
@@ -285,10 +283,9 @@ void TESObjectREFR::FUN_140c71210()
 // @f4 0x140c71230
 namespace f4m_140c71230 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -357,7 +354,7 @@ public:
     {
         bFound = arspEffect && arspEffect->pSpell && arspEffect->pSpell->GetSpellType() == eSpellType &&
                  !arspEffect->IsInactive();
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     MagicSystem::SpellType eSpellType;
@@ -371,10 +368,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }
@@ -409,10 +406,9 @@ void TESObjectREFR::FUN_140c712e0()
 // @f4 0x140c71300
 namespace f4m_140c71300 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -495,7 +491,7 @@ public:
             arspEffect->QEffectSetting()->HasKeyword(pCurrentKeyword, nullptr)) {
             arspEffect->Dispel(true);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spThisEffect;
@@ -509,10 +505,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 {
     auto current = begin();
     const auto last = end();
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; current != last; ++current) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
     }

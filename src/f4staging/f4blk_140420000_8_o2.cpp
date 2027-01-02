@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <stdint.h>
 #include "BGSKeywordForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140428020
 namespace f4m_140428020 {
@@ -398,7 +399,8 @@ class BGSKeyword;
 template <class T, class Allocator> class BSTArray;
 
 namespace BSContainer {
-enum ForEachResult { kContinue = 1, kStop = 0 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 
@@ -698,10 +700,8 @@ uint32_t FUN_1404286f0(uint64_t arg1, uint64_t arg2)
 // @f4 0x140428720
 namespace f4m_140428720 {
 namespace BSContainer {
-enum ForEachResult {
-    kAbort = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 enum ENUM_FORM_ID {
@@ -1026,9 +1026,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;

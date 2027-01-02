@@ -3,11 +3,14 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424f1860
 namespace f4m_1424f1860 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 template <class A, class B> struct BSTTuple {

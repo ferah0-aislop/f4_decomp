@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "ExtraDataList.h"
 #include "BGSKeyword.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b2a090
 namespace f4m_140b2a090 {
@@ -302,10 +303,9 @@ namespace Attachment {
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The kinds of forms.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
@@ -500,11 +500,9 @@ void FUN_140b2a620(void* apA, void* apB, void* apC)
 namespace f4m_140b2a640 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over an allocator and the shared base)
@@ -535,11 +533,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -591,7 +589,7 @@ struct FindKeywordIndicesFunctor
         if (pKeyword == rEntryB.second)
             ruiIndexB = ruiIndex;
         ++ruiIndex;
-        return ruiIndexA == 0xFFFFFFFFu || ruiIndexB == 0xFFFFFFFFu ? BSContainer::Continue : BSContainer::Stop;
+        return ruiIndexA == 0xFFFFFFFFu || ruiIndexB == 0xFFFFFFFFu ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     const SortEntry& rEntryA;
@@ -803,11 +801,9 @@ int FUN_140b2a8c0(ItemArray* arr, void* self)
 namespace f4m_140b2a940 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -1167,10 +1163,9 @@ int Array_140b2ac60::FUN_140b2ac60(void* visitor)
 // @f4 0x140b2ad50
 namespace f4m_140b2ad50 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTTuple<TESBoundObject*, unsigned int>: an object pointer and a count, padded to 16 bytes.

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401082e0
 namespace f4m_1401082e0 {
@@ -27,11 +28,8 @@ namespace f4m_140108300 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kBreak = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // A 3D point, 12 bytes.
@@ -241,7 +239,8 @@ inline short CellCoordinate(float position) {
     return static_cast<short>(static_cast<int>(floored) >> 12);
 }
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace {
 class RunCellTestFunctor {
 public:
@@ -271,7 +270,7 @@ BSContainer::ForEachResult RunCellTestFunctor::operator()(TESForm* apForm) {
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }
 }   // namespace f4m_140108430

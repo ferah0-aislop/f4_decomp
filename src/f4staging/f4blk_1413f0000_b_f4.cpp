@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413fb0b0
 namespace f4m_1413fb0b0 {
@@ -599,10 +600,9 @@ namespace BSScript {
 
 namespace BSContainer {
     // What a ForEach functor tells the loop.  src: PC_PDB_2019 BSContainer::ForEachResult
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
@@ -689,10 +689,10 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (T* it = begin(), *last = end(); it != last; ++it) {
             result = functor(*it);
-            if (result != BSContainer::Continue) {
+            if (result != BSContainer::kContinue) {
                 break;
             }
         }
@@ -901,7 +901,7 @@ struct Unknown1413fbbe0CheckRedress {
 
     BSContainer::ForEachResult operator()(const CALCED_OBJECT& arObject) const
     {
-        return ActorUtils::ShouldRedressForObject(*rpActor, *reinterpret_cast<const TESBoundObject*>(arObject.pObject)) ? BSContainer::Stop : BSContainer::Continue;
+        return ActorUtils::ShouldRedressForObject(*rpActor, *reinterpret_cast<const TESBoundObject*>(arObject.pObject)) ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     Actor*& rpActor;
@@ -942,7 +942,7 @@ void FUN_1413fbbe0(TESObjectREFR* apTarget, TESForm* apItem, uint32_t auiCount, 
     apTarget->AddCalcedObjectsToInventory(calcobjA, abSilent, nullptr);
     Actor* actor = apTarget->GetFormType() == ACHR_ID ? static_cast<Actor*>(apTarget) : nullptr;
     if (actor && apTarget != DAT_1459d6fd0) {
-        if (calcobjA.ForEach(Unknown1413fbbe0CheckRedress(actor)) == BSContainer::Stop) {
+        if (calcobjA.ForEach(Unknown1413fbbe0CheckRedress(actor)) == BSContainer::kStop) {
             SetDoorMode(reinterpret_cast<DoorOwner*>(actor), false);
         }
     }

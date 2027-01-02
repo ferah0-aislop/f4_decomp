@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141db66b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -15,12 +16,8 @@ namespace f4m_141db66b0 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop,
-        Continue,
-        SkipChildren
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class hkaSkeleton;
@@ -314,7 +311,7 @@ BSContainer::ForEachResult lambda_058319d3136ae36fa1da7d13a3c16fd8::operator()(i
             arColObj.FUN_141d7f880()->disableBodyFlags(arColObj.GetBodyId(), hknpCollisionFlags(0x100), (hknpWorld::RebuildCachesMode)0);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_141db66b0
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

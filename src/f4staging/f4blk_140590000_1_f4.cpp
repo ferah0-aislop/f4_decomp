@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405915f0
 namespace f4m_1405915f0 {
@@ -66,11 +67,9 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
@@ -162,10 +161,10 @@ BSContainer::ForEachResult CalculateDialogueActionPlayerFOVFunctor::operator()(B
             BGSSceneActionDialogue* pDialogue = static_cast<BGSSceneActionDialogue*>(apAction);
             fFOV = pDialogue->GetMaxDialogueFOV();
             fChangeRate = pDialogue->GetFOVChangeRate();
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1405915f0
 
@@ -223,11 +222,9 @@ public:
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BGSSceneAction; 0x20 bytes)
@@ -303,10 +300,10 @@ BSContainer::ForEachResult CompleteReferenceCurrentActionFunctor::operator()(BGS
         // The action belongs to the reference this functor completes actions for: end it and stop the walk.
         if (spref && spref == pRef) {
             apAction->EndAction(pParentScene);
-            return BSContainer::Stop;
+            return BSContainer::kStop;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1405916f0
 

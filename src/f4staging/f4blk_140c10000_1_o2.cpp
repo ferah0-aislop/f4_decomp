@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "TESForm.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c11040
 namespace f4m_140c11040 {
@@ -113,7 +114,7 @@ class PipboyArray;
 extern BSFixedString DAT_145a69468;
 
 namespace BSContainer {
-enum ForEachResult { kContinue, kStop };  // src: reasoned names for traversal results
+using ::BSContainer::ForEachResult;  // src: reasoned names for traversal results
 }
 
 class PipboyObject;

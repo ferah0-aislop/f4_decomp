@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140421290
 namespace f4m_140421290 {
@@ -42,7 +43,8 @@ void ExtraDataList::FUN_140421290(const Callback& callback) const {
 // @f4 0x140421a10
 namespace f4m_140421a10 {
 namespace BSContainer {
-enum ForEachResult { Stop, Continue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 enum SEX { SEX_MALE, SEX_FEMALE };
 
@@ -173,7 +175,7 @@ public:
       }
       break;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
   }
 };
 
@@ -181,14 +183,14 @@ template <>
 // src: PC_PDB_2019 0x140421a10
 BSContainer::ForEachResult
 BGSInventoryItem::ForEachStack<InitWornFunctor>(InitWornFunctor &arFunctor) const {
-  BSContainer::ForEachResult result = BSContainer::Continue;
+  BSContainer::ForEachResult result = BSContainer::kContinue;
   const Stack *stack = spStackData;
   do {
     if (!stack)
       break;
     result = arFunctor(stack);
     stack = stack->spNextStack;
-  } while (result == BSContainer::Continue);
+  } while (result == BSContainer::kContinue);
   return result;
 }
 }   // namespace f4m_140421a10

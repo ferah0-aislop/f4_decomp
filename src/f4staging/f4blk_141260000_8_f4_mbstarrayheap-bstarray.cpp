@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141268480
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -30,12 +31,8 @@ inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add, AddUninitialized and
@@ -140,8 +137,8 @@ public:
     template <class StackFunctor>
     BSContainer::ForEachResult ForEachStack(StackFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::kContinue && stack; stack = stack->QNext())
             result = arFunctor(*stack);
         return result;
     }
@@ -200,7 +197,7 @@ BSContainer::ForEachResult nsContainerMenu::BatteryCollector::operator()(const B
     if (PowerArmor::IsPowerArmorBattery(pCurrItem->QObject()))
         ItemDataA.Add(arStack.QCount(), pCurrItem->QObject(), uiStackID);
     ++uiStackID;
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 BSContainer::ForEachResult nsContainerMenu::BatteryCollector::operator()(const BGSInventoryItem& arItem)
@@ -208,7 +205,7 @@ BSContainer::ForEachResult nsContainerMenu::BatteryCollector::operator()(const B
     pCurrItem = &arItem;
     uiStackID = 0;
     arItem.ForEachStack(*this);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (the closure's members in its order and kind, its constructor, its call operator with its
@@ -228,7 +225,7 @@ struct ContainerObjectVisitor
             ritem.SetBaseObject(apContObj->pObj, BSMAX(1u, static_cast<unsigned int>(apContObj->i_count)));
             return arFunctor(ritem);
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     BGSInventoryItem& ritem;
@@ -242,11 +239,11 @@ template <>
 BSContainer::ForEachResult TESContainer::ForEachContainerObject<ContainerObjectVisitor>(
     const ContainerObjectVisitor& arFunc)
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
     {
         result = arFunc(pContainerObjectsA[i]);
-        if (result != BSContainer::Continue)
+        if (result != BSContainer::kContinue)
             i = uiNumContainerObjects;
     }
     return result;

@@ -15,15 +15,12 @@
 #include "BGSLocation.h"
 #include "TESWorldSpace.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESQuest;
 class BSCullingProcess;
 
 namespace BSContainer {
-    enum ForEachResult {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 struct Block40 {
@@ -103,9 +100,9 @@ public:
 
     template <class F>
     BSContainer::ForEachResult ForEachCell(F& arFunctor) {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (uint32_t x = 0; x < uiLength && eResult == BSContainer::Continue; ++x) {
-            for (uint32_t y = 0; y < uiLength && eResult == BSContainer::Continue; ++y) {
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        for (uint32_t x = 0; x < uiLength && eResult == BSContainer::kContinue; ++x) {
+            for (uint32_t y = 0; y < uiLength && eResult == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->IsAttached())
                     eResult = arFunctor(pCell);
@@ -134,7 +131,7 @@ public:
         if (pInteriorCell)
             return arFunctor(pInteriorCell);
         BSContainer::ForEachResult eResult = pGridCells->ForEachCell(arFunctor);
-        if (eResult == BSContainer::Continue) {
+        if (eResult == BSContainer::kContinue) {
             TESObjectCELL* pSky = GetSkyCell();
             if (pSky && pSky->IsAttached())
                 eResult = arFunctor(pSky);
@@ -831,7 +828,7 @@ void BGSSaveLoadManager::EndLoadGame()
     CollectLocationsFunctor collect = { &loadlocations };
     if (pInterior) {
         collect(pInterior);
-    } else if (pTES->pGridCells->ForEachCell(collect) == BSContainer::Continue) {
+    } else if (pTES->pGridCells->ForEachCell(collect) == BSContainer::kContinue) {
         TESObjectCELL* pSky = pTES->GetSkyCell();
         if (pSky && pSky->IsAttached())
             collect(pSky);

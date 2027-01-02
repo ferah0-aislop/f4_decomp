@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1403fd150
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -24,11 +25,8 @@ namespace f4m_1403fd150 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 extern bool DAT_1459d6ee0;   // gbInitializing
@@ -97,11 +95,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> pIter = begin(), pEnd = end(); pIter != pEnd; ++pIter)
         {
             eResult = arFunctor(*pIter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;

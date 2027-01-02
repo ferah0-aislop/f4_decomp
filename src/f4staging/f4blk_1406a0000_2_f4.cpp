@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "DETECTION_PRIORITY.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1406a23e0
 namespace f4m_1406a23e0 {
@@ -16,7 +17,9 @@ namespace f4m_1406a23e0 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class HandleManager;

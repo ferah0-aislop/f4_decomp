@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d63690
 namespace f4m_140d63690 {
@@ -139,11 +140,8 @@ namespace f4m_140d63810 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

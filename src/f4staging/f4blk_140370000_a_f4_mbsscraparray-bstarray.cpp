@@ -17,6 +17,7 @@
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14037a500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -89,7 +90,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

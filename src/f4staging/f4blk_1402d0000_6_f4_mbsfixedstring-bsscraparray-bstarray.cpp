@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402d6f00
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -24,11 +25,9 @@ namespace f4m_1402d6f00 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BGSMaterialSwap
@@ -256,7 +255,7 @@ BSContainer::ForEachResult lambda_8b297e853be91dc3c22f6b8186142a5b::operator()(c
         }
     }
 
-    return bfound ? BSContainer::Stop : BSContainer::Continue;
+    return bfound ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace f4m_1402d6f00
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1411f10d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -19,12 +20,9 @@ namespace f4m_1411f10d0 {
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 } // namespace BSContainer
 
 class BSNavmeshInfo;
@@ -51,8 +49,8 @@ struct lambda_e9f2ec19a750afb90d69d68b2b6cd245
         const float fSqrLength = kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z;
         if (fSqrLength < arAvoidNode.fRadius * arAvoidNode.fRadius &&
             sqrtf(fSqrLength) + arAvoidNode.fRadius > afRadius)
-            return BSContainer::Stop;
-        return BSContainer::Continue;
+            return BSContainer::kStop;
+        return BSContainer::kContinue;
     }
 
     const NiPoint3 &arLocation;
@@ -102,12 +100,12 @@ template <class T, class TAllocator> class BSTArray : protected TAllocator, publ
 
     template <class TFunctor> BSContainer::ForEachResult ForEach(const TFunctor &functor) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         for (BSTArrayConstIterator<T> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
         {
-            if (functor(*iter) == BSContainer::Stop)
+            if (functor(*iter) == BSContainer::kStop)
             {
-                result = BSContainer::Stop;
+                result = BSContainer::kStop;
                 break;
             }
         }
@@ -293,10 +291,10 @@ void BSTScatterTableBase<AvoidNodeTraits>::ForEachImpl<lambda_e605f7e88eeafd7473
 {
     ConstIterator iter(pTable, this->uiSize);
     ConstIterator iterEnd(pTable ? pTable + this->uiSize : 0, pTable ? pTable + this->uiSize : 0);
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     while (iter != iterEnd)
     {
-        if (eResult != BSContainer::Continue)
+        if (eResult != BSContainer::kContinue)
             break;
         eResult = aFunctor(iter.pCurr->QKey(), iter.pCurr->QValue());
         ++iter;

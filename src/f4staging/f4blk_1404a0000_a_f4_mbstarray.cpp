@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <utility>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1404aac10
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,11 +15,8 @@ namespace f4m_1404aac10 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BGSFootstep;

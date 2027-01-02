@@ -3,10 +3,12 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e5b40
 namespace f4m_1412e5b40 {
-namespace BSContainer {enum ForEachResult {Stop,Continue};}
+namespace BSContainer {using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;}
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class ActiveEffect:public BSIntrusiveRefCounted {public:virtual ~ActiveEffect();unsigned char omittedMembers[128];unsigned short usUniqueID;};struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {
@@ -53,8 +55,8 @@ public:unsigned short usEffectID;BSTSmartPointer<ActiveEffect> spEffect;
 }}
 namespace BSContainer {
 template<class Iterator,class End,class F>inline ForEachResult ForEach(Iterator& current,const End& finish,F& functor) {
- ForEachResult result=Continue;
- for(;current!=finish;++current){result=functor(*current);if(result!=Continue)break;}
+ ForEachResult result=kContinue;
+ for(;current!=finish;++current){result=functor(*current);if(result!=kContinue)break;}
  return result;
 }
 }

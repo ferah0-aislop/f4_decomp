@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BGSObjectInstance.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca7020
 namespace f4m_140ca7020 {
@@ -193,7 +194,8 @@ extern float FUN_140665150(float afItemHealth, const TESObjectARMO *apArmor, con
 extern bool FUN_140560d00(int aeEntryPoint, Actor *apActor, ...) throw();
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace ActorUtils {

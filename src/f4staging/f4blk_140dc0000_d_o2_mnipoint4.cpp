@@ -8,6 +8,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "NiNode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140dcd7d0
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -21,7 +22,8 @@ class NiRTTI;
 
 namespace BSContainer
 {
-    enum ForEachResult : int { kStop, kContinue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct PickEndClosure

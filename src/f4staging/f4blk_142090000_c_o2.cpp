@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142090000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 
 // @f4 0x14209c340
@@ -134,16 +135,9 @@ namespace Scaleform
                 struct TraitInfo;
 
                 // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             namespace ClassTraits
@@ -486,16 +480,9 @@ namespace Scaleform
                 struct TraitInfo;
 
                 // src: PDB 1.10.155 (enumeration and enumerators)
-                enum NamespaceKind
-                {
-                    NS_Undefined = -1,
-                    NS_Public,
-                    NS_Protected,
-                    NS_StaticProtected,
-                    NS_Private,
-                    NS_Explicit,
-                    NS_PackageInternal
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             namespace ClassTraits
@@ -839,11 +826,9 @@ namespace Scaleform
             namespace Abc
             {
                 // src: PDB 1.10.155 (enumerators)
-                enum NamespaceKind
-                {
-                    NS_Protected = 1,
-                    NS_Private = 3
-                };
+                using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+                using ::Scaleform::GFx::AS3::Abc::NS_Protected;
+                using ::Scaleform::GFx::AS3::Abc::NS_Private;
             }
 
             namespace Instances

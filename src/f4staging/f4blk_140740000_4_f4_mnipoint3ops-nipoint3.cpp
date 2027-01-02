@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "BSNavmeshVertex.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140744120
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -20,7 +21,8 @@ public:
     static void TransformVertices(const NiMatrix3&, const NiPoint3&, unsigned, const NiPoint3*, NiPoint3*);
 };
 class NiTransform { public: NiMatrix3 rotate; NiPoint3 translate; float scale; };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 template <class T, class Allocator> class BSTArray;
 
 class BSTIteratorBase { public: ~BSTIteratorBase() {} };

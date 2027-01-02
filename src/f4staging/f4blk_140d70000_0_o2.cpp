@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "BSISoundDescriptor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d701d0
 namespace f4m_140d701d0 {
@@ -1194,11 +1195,7 @@ void* FUN_140d70ab0(void* unused, Actor_140d70ab0* actor, uint8_t arg3, uint8_t 
 namespace f4m_140d70af0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
 }
 
 // Sets the thread's memory context for as long as it lives.

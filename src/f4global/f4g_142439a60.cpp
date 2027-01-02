@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x142439a60
 #include "f4_common.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_ImageUse.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) { }
@@ -44,7 +45,6 @@ public:
 };
 typedef Size<unsigned long> ImageSize;
 
-enum ImageUse { ImageUse_PartialUpdate = 0x20, ImageUse_MapRenderThread = 0x80 };
 enum PrimitiveFillType { PrimFill_None, PrimFill_Mask, PrimFill_SolidColor, PrimFill_VColor, PrimFill_VColor_EAlpha };
 
 class Texture : public RefCountVImpl { };

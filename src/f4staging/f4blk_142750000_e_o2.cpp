@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14275e1b0
 namespace f4m_14275e1b0 {
@@ -40,11 +41,9 @@ uint32_t FUN_14275e1d0(uint64_t arg1, uint64_t arg2)
 namespace f4m_14275e200 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -230,11 +229,9 @@ uint32_t FUN_14275e330(uint64_t arg1, uint64_t arg2)
 namespace f4m_14275e390 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-	kStop = 0,
-	kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -479,10 +476,8 @@ uint32_t FUN_14275e560(Context_14275e560* context, void* unused, void** target)
 namespace f4m_14275e590 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 1  // src: reasoned name
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BSScript
@@ -644,11 +639,9 @@ namespace BSStorageDefs
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSStorage

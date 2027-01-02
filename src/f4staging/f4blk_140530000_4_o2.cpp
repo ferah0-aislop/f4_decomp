@@ -7,6 +7,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "NiColorA.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140534180
 namespace f4m_140534180 {
@@ -405,7 +406,8 @@ public:
 	bool IsRunning() const { return IsStarted() && !IsStopping() && !unk2D0; }
 };
 
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 BSContainer::ForEachResult FUN_1405346c0(TESForm* apForm)
 {

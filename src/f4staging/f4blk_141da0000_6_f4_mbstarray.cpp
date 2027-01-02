@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141da64a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -45,11 +46,9 @@ class hkaSkeleton : public hkReferencedObject
 namespace BSContainer
 {
     // src: reasoned (the callees return 1 to go on)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // The name of the extra data block (a BSFixedString global).

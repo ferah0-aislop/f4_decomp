@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a49090
 namespace f4m_140a49090 {
@@ -132,7 +133,9 @@ struct ThrottleMessageData
     bool uiUnknown10; // meaning unknown
 };
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 struct BSTObjectArenaHeapAlloc {};
 template<class T, class Alloc, unsigned N> struct BSTObjectArena : Alloc
 {
@@ -154,8 +157,8 @@ template<class T, class Alloc, unsigned N> struct BSTObjectArena : Alloc
         Page* page = pHead;
         const T* entry = reinterpret_cast<const T*>(pCurrHeadPos);
         const T* end = page->entries + N;
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (unsigned remaining = Size; remaining-- && result == BSContainer::Continue; )
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (unsigned remaining = Size; remaining-- && result == BSContainer::kContinue; )
         {
             result = visit(*entry++);
             if (entry >= end && (page = page->next))
@@ -196,7 +199,7 @@ bool HUDMessagesModel::IsThrottled(const BSFixedString& arMessageText) const
         BSAutoLock<BSSpinLock> guard(ThrottleArenaLock);
         ThrottleA.ForEach([&](const ThrottleMessageData& item) {
             isThrottled = item.messageText == arMessageText;
-            return isThrottled ? BSContainer::Stop : BSContainer::Continue;
+            return isThrottled ? BSContainer::kStop : BSContainer::kContinue;
         });
     }
     return isThrottled;

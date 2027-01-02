@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "BSContainer_ForEachResult.h"
 
 class BSStorage;
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 namespace BSScript

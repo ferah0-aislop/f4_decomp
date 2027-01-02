@@ -15,6 +15,7 @@
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
 #include "BGSEquipType.h"
+#include "BSContainer_ForEachResult.h"
 
 class Actor;
 class ActorValueInfo;
@@ -37,11 +38,6 @@ namespace BGSInventoryListEvent
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
 }
 
 

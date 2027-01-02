@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "TBO_InstanceData.h"
 #include "TESEnchantableForm.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0b050
 namespace f4m_140e0b050 {
@@ -28,10 +29,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct EquippedItemState {

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142749700
 namespace f4m_142749700 {
@@ -398,11 +399,8 @@ namespace f4m_142749f90 {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace BSStorageDefs

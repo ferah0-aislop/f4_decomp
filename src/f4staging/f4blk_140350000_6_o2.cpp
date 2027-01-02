@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140356420
 namespace f4m_140356420 {
@@ -74,10 +75,9 @@ scanLoop:
 // @f4 0x1403564d0
 namespace f4m_1403564d0 {
 namespace BSContainer {
-    enum ForEachResult {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class TESLeveledList {
@@ -155,7 +155,7 @@ struct WeaponModHasFormFunctor {
         bFound = pForm &&
             (pForm->GetFormID() == uiFormID ||
              (pForm->cFormType == 0x38 && static_cast<TESLevItem*>(pForm)->kLeveledList.HasObject(uiFormID)));
-        return bFound ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 };
 
@@ -165,9 +165,9 @@ BSContainer::ForEachResult BGSMod::Container::ForEachPropertyMod<WeaponModHasFor
     const WeaponModHasFormFunctor& arFunctor) {
     BGSMod::Property::Mod* pMods;
     unsigned int uiModCount = GetBuffer<BGSMod::Property::Mod>(1, pMods);
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     unsigned int i = 0;
-    while (eResult == BSContainer::FER_CONTINUE) {
+    while (eResult == BSContainer::kContinue) {
         if (i >= uiModCount) {
             break;
         }

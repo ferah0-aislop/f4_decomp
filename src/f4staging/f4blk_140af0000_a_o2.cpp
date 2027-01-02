@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140afa220
 namespace f4m_140afa220 {
@@ -44,7 +45,8 @@ public:
   void *stackData;
 };
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 struct StackVisitor {
   int &capsOwedByPlayer;

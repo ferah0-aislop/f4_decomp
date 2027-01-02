@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
 template <int N>
@@ -185,11 +186,6 @@ class BSTHashMap : public Table<Key, Value>
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kAbort = 0,
-        kContinue = 1
-    };
 }
 
 class lambda_adca726c99bbb16ae76c37c241f2092b;

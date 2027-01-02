@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402be030
 namespace f4m_1402be030 {
@@ -1002,15 +1003,16 @@ public:
 };
 
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 class NiNode : public NiAVObject
 {
 public:
     template<class F> BSContainer::ForEachResult ForEachChild(const F& visit) const
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (unsigned int i = 0; result == BSContainer::Continue && i < m_kChildren.m_usSize; ++i)
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (unsigned int i = 0; result == BSContainer::kContinue && i < m_kChildren.m_usSize; ++i)
         {
             NiAVObject* child = m_kChildren.m_pBase[i].m_pObject;
             if (child)
@@ -1069,7 +1071,7 @@ bool BSDismember::FindRootFunctor::DoFind(NiNode* apNode)
         NiNode* node = child->IsNode();
         if (node && DoFind(node))
             ++count;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     });
 
     bool found = rMap.Contains(apNode->m_kName);

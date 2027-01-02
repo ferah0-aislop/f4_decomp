@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "EXTRA_DATA_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14041eae0
 namespace f4m_14041eae0 {
@@ -71,10 +72,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult {
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Adds the item's object to the array when the item carries extra data 0x8e.
@@ -122,6 +121,6 @@ BSContainer::ForEachResult TESContainer::FUN_14041eae0(const Unknown14041eae0Vis
             Collect(arFunc.objects, arFunc.item);
         }
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14041eae0

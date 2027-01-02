@@ -4,6 +4,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141266150
 namespace f4m_141266150 {
@@ -15,10 +16,9 @@ void FUN_141b10fc0(BSTArrayBase* array);
 // The engine's containers.  src: PC_PDB_2019 (namespace name)
 namespace BSContainer {
     // Whether a visit goes on.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class ScrapHeap;

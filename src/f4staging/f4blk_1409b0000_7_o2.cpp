@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1409b7020
 namespace f4m_1409b7020 {
@@ -321,10 +322,9 @@ unsigned int FindFirstGreaterEqualSorted<BSTTuple<BSPointerHandle<Actor, BSUntyp
 namespace f4m_1409b7460 {
 // What a visitor tells the iteration.  src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140f14380
 namespace f4m_140f14380 {
@@ -166,14 +167,15 @@ public:
 typedef BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> SyncPointer;
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue, SkipChildren };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class ProcessSyncPositionQueuePredicate {
 public:
     BSContainer::ForEachResult operator()(SyncPointer& arObj, bool& abRemove) const {
         abRemove = !arObj.pPtr || arObj.pPtr->QueuedSync() != SyncQueueObj::SYNC_WAIT;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -220,8 +222,8 @@ template<> template<>
 void BSTArray<SyncPointer, BSTArrayHeapAllocator>::ConditionalRemove<ProcessSyncPositionQueuePredicate>(
     const ProcessSyncPositionQueuePredicate& aFunctor, bool abRemoveFast) {
     Iterator curr = begin();
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    while (result == BSContainer::Continue && curr != end()) {
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (result == BSContainer::kContinue && curr != end()) {
         bool remove = false;
         result = aFunctor(*curr, remove);
         if (remove) {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412910b0
 namespace f4m_1412910b0 {
@@ -96,10 +97,9 @@ struct Handle {
 }
 
 namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // A small array: the high bit of the capacity marks the in-place buffer.
@@ -154,17 +154,17 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const T& arFunctor) const
             if (!pStack) {
                 break;
             }
-            eResult = BSContainer::Continue;
+            eResult = BSContainer::kContinue;
             if (usStackIndexA[uiIndex] == uiStackIndex) {
                 arFunctor(*pStack);
                 ++uiIndex;
                 if (uiIndex == usStackIndexA.size()) {
-                    eResult = BSContainer::Stop;
+                    eResult = BSContainer::kStop;
                 }
             }
             pStack = pStack->pNextStack;
             ++uiStackIndex;
-        } while (eResult == BSContainer::Continue);
+        } while (eResult == BSContainer::kContinue);
     }
 }
 
@@ -449,11 +449,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>

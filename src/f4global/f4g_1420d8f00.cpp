@@ -2,6 +2,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // src: PC_PDB_2019 0x1420d8f00 (function name, parameter name, the local v)
 // src: PC_PDB_2019 0x1420a4460 (function name, parameter names, the locals value and v)
@@ -701,13 +702,6 @@ namespace Scaleform
                     MN_Invalid = 0x20
                 };
             }
-
-            // src: PDB 1.10.155 (enumeration and the enumerators of the built-in strings "toString" and "valueOf")
-            enum BuiltinType
-            {
-                AS3Builtin_toString = 24,
-                AS3Builtin_valueOf = 25
-            };
 
             // src: PDB 1.10.155 (class, base)
             class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>

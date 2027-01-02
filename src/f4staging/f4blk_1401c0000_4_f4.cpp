@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BIPED_OBJECT.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401c4840
 namespace f4m_1401c4840 {
@@ -250,10 +251,8 @@ namespace f4m_1401c4fc0 {
 // its object and world transform; a missing bone is reported to the root.
 
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiMatrix3 {
@@ -451,6 +450,6 @@ BSContainer::ForEachResult FUN_1401c4fc0(AttachBoneClosure* pThis, const NiPoint
             pRoot->HandleMissingAttachBone(apBone, true);
     }
     ++(*pThis->m_pIndex);
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1401c4fc0

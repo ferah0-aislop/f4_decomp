@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140393e90
 namespace f4m_140393e90 {
@@ -18,11 +19,8 @@ class DoorTeleportData;
 // src: reasoned name (the enumerators: 1 lets the walk go on)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -126,7 +124,7 @@ struct lambda_67051cf450bbd97d8509da78b2530e03
                     TESObjectDOOR::AttachTransitionCell(*spref);
             }
         }
-        return BSContainer::FOR_EACH_CONTINUE;
+        return BSContainer::kContinue;
     }
 };
 

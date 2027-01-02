@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
 #include "WARNING_TYPES.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1413730b0
 namespace f4m_1413730b0 {
@@ -353,10 +354,8 @@ void FUN_141373ab0(uint8_t *self,uint8_t *a1)
 // @f4 0x141373c50
 namespace f4m_141373c50 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 

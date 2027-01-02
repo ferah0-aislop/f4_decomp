@@ -6,6 +6,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 
 // @f4 0x142064870
 namespace f4m_142064870 {
@@ -220,7 +221,8 @@ class ValueRegisterFile {
         pCurrent = pCurrentPage->Values;
     }
 };
-namespace Abc { enum NamespaceKind { NS_Public }; }
+namespace Abc { using ::Scaleform::GFx::AS3::Abc::NamespaceKind;
+using ::Scaleform::GFx::AS3::Abc::NS_Public; }
 namespace Instances { namespace fl {
 class Namespace : public GASRefCountBase {
     friend class AS3::VM;

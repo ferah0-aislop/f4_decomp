@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1426e90f0
 namespace f4m_1426e90f0 {
@@ -459,7 +460,9 @@ int Owner1426e98e0::SetValue(void* value)
 // @f4 0x1426e9940
 namespace f4m_1426e9940 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -524,11 +527,9 @@ BSContainer::ForEachResult FindBoundObjectOnChildFunctor::operator()(const BSTSm
 namespace f4m_1426e99a0 {
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 

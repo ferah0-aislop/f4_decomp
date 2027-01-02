@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140815010
 namespace f4m_140815010 {
@@ -309,10 +310,9 @@ BSContainer::ForEachResult_1408151a0 SceneEventArena::FUN_1408151a0(SceneEventFu
 // @f4 0x1408152b0
 namespace f4m_1408152b0 {
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSFixedString {
@@ -448,7 +448,9 @@ namespace f4m_140815380 {
 void FUN_141b10740(uint32_t& auiCRC, const void* apData, uint32_t auiSize, uint32_t auiSeed);
 
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct SceneEventData {

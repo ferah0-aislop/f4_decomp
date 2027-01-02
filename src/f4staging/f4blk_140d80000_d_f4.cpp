@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSInventoryItem.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d8dd60
 namespace f4m_140d8dd60 {
@@ -30,10 +31,9 @@ namespace BGSInventoryListEvent {
 }
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 

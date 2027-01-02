@@ -6,6 +6,7 @@
 #include "BGSEquipIndex.h"
 #include "ExtraDataList.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d6e0c0
 namespace f4m_140d6e0c0 {
@@ -570,7 +571,7 @@ class NiAVObject;
 class TESPackage;
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
 }
 
 class PackageList {

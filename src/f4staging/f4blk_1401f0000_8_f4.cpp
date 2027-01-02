@@ -3,16 +3,14 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401f8550
 namespace f4m_1401f8550 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -75,9 +73,9 @@ public:
     template <class F>
     void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BSTArrayIterator<T> it = begin();
-        while (it != end() && eResult == BSContainer::Continue)
+        while (it != end() && eResult == BSContainer::kContinue)
         {
             bool bRemove = false;
             eResult = aFunctor(*it, bRemove);
@@ -129,8 +127,8 @@ namespace Workshop
     void ExtraData::CleanUpEmptyPowerGrids()
     {
         BSTArrayIterator<PowerUtils::PowerGrid*> it = PowerGrids.begin();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (it != PowerGrids.end() && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != PowerGrids.end() && eResult == BSContainer::kContinue)
         {
             const bool bRemove = (*it)->IsEmpty();
             if (bRemove)

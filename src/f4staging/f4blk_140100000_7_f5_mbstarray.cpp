@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140107b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -66,7 +67,8 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 template<class T> struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {};
 struct BaseObjectSet {
     void* pUnk;

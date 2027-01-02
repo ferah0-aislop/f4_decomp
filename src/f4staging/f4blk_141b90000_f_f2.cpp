@@ -7,10 +7,13 @@
 #include <math.h>
 #include <float.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141b9f180
 namespace f4m_141b9f180 {
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue; }
 
 class ScrapHeap;
 template<unsigned Alignment>
@@ -112,7 +115,7 @@ struct lambda_b81da4bb1dc3d543ff31717ba426f6bc {
                 }
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -126,8 +129,8 @@ BSContainer::ForEachResult BSTObjectArena<T, Alloc, N>::ForEach(const F& aFuncto
     T* end = page->items + N;
     unsigned remaining = Size;
     while (remaining--) {
-        if (aFunctor(*pos) == BSContainer::Stop)
-            return BSContainer::Stop;
+        if (aFunctor(*pos) == BSContainer::kStop)
+            return BSContainer::kStop;
         if (++pos >= end) {
             page = page->pNext;
             if (page) {
@@ -136,7 +139,7 @@ BSContainer::ForEachResult BSTObjectArena<T, Alloc, N>::ForEach(const F& aFuncto
             }
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 typedef BSTObjectArena<unsigned, BSTObjectArenaScrapAlignAlloc<16>, 32> IndexArena;

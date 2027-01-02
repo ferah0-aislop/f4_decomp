@@ -15,14 +15,10 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "BaseExtraList.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1
-};
 }
 
 class TESBoundObject : public TESForm
@@ -160,11 +156,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (BSTArrayIterator<T> pIter = begin(), pEnd = end(); pIter != pEnd; ++pIter)
         {
             eResult = arFunctor(*pIter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -252,7 +248,7 @@ public:
                 pStack = pStack->spNextStack.get();
             } while (!bFound);
         }
-        return bFound ? BSContainer::Stop : BSContainer::Continue;
+        return bFound ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     BGSOutfit* pOutfit;           // 00

@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BGSLocation.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405f00c0
 namespace f4m_1405f00c0 {
@@ -265,11 +266,9 @@ void FUN_1405f0440(void* apArg1, void* apArg2, void* apArg3)
 namespace f4m_1405f0450 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FOR_EACH_STOP = 0,
-        FOR_EACH_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -306,9 +305,9 @@ public:
     template <class Visitor>
     BSContainer::ForEachResult ForEachUniqueNPC(Visitor& arVisitor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         const uint32_t uiCount = uiUniqueNPCCount;
-        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::FOR_EACH_CONTINUE; ++i)
+        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::kContinue; ++i)
         {
             const UniqueNPCData* const pData = pUniqueNPCs;
             eResult = arVisitor(pData[i]);
@@ -394,7 +393,7 @@ namespace
     // src: PC_PDB_2019 0x1405f0450
     BSContainer::ForEachResult CheckUnloadedRefsFunctor::operator()(TESForm* apForm)
     {
-        BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         if (pSearch->pResumeLocation)
         {
             if (pSearch->pResumeLocation == apForm)
@@ -409,7 +408,7 @@ namespace
             if (pTimeBudget && BSPrecisionTimer::GetTimer() - pTimeBudget->iStart > pTimeBudget->iLimit)
             {
                 pSearch->pResumeLocation = pLocation;
-                eResult = BSContainer::FOR_EACH_STOP;
+                eResult = BSContainer::kStop;
             }
         }
         return eResult;
@@ -540,11 +539,9 @@ int FUN_1405f0680(FindUnloadedUniqueActorForAliasVisitor* apThis, Object3* aData
 namespace f4m_1405f0740 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -794,7 +791,7 @@ BSContainer::ForEachResult FindUnloadedUniqueNPCRefsForAliasVisitor::operator()(
             pResults->Add(data);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1405f0740
 

@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1424f0010
 namespace f4m_1424f0010 {
@@ -182,10 +183,8 @@ namespace f4m_1424f0200 {
 // src: PC_PDB_2019 0x1424f0200
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // A resizable array of unsigned ints holding its allocator state and its elements on the heap.

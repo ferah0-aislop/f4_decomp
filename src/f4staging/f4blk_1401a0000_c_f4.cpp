@@ -13,6 +13,7 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401ac3e0
 namespace f4m_1401ac3e0 {
@@ -250,11 +251,9 @@ void BGSInventoryList::ProcessWeaponStrikeMagic(
 namespace f4m_1401ac610 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSReadWriteLock::LockForRead, UnlockRead)
@@ -305,11 +304,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult == BSContainer::Stop)
+            if (eResult == BSContainer::kStop)
                 break;
         }
         return eResult;
@@ -342,9 +341,9 @@ struct FindDisplayNameFunctor
         {
             rpName = arItem.GetDisplayFullName(uiStackID);
             if (rpName)
-                return BSContainer::Stop;
+                return BSContainer::kStop;
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 

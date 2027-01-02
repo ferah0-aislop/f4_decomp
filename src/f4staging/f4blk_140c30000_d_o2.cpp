@@ -5,6 +5,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140c3d450
 namespace f4m_140c3d450 {
@@ -86,11 +87,8 @@ void PipboyPlayerInfoData::UpdateGoldData()
 namespace f4m_140c3d600 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTTuple)
@@ -171,7 +169,7 @@ BSContainer::ForEachResult lambda_f660576b5ebea5e87e1331fefea895a5::operator()(c
                     1.0f / uiMatches);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140c3d600
 
@@ -573,11 +571,8 @@ void Collection140c3df90::FUN_140c3df90(void* argument)
 namespace f4m_140c3dfe0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T, class Allocator>

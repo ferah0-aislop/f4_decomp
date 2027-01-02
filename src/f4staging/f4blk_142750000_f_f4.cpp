@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14275f340
 namespace f4m_14275f340 {
@@ -14,7 +15,9 @@ namespace BSStringPool { class Entry; }
 
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted {
@@ -170,13 +173,13 @@ BSContainer::ForEachResult WriteStackTableFunctor::operator()(unsigned int auiSt
 {
     bSuccess = bSuccess && pStorage->Write(auiStackID) == BSStorageDefs::kSuccess;
     bSuccess = bSuccess && pStorage->Write(pVM->UnknownVirtual180(auiStackID) != false) == BSStorageDefs::kSuccess;
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (!bSuccess) {
         AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(18), false, 0, 0);
         char serrorText[1024];  // real fixed-size text buffer (0x400 passed to BSsprintf)
         BSsprintf(serrorText, sizeof(serrorText), "Failed to write stack table entry for stack %u to save game", auiStackID);
         pVM->PostErrorToLogger(serrorText, ErrorLogger::kError);
-        eResult = BSContainer::Stop;
+        eResult = BSContainer::kStop;
     }
     return eResult;
 }
@@ -191,7 +194,9 @@ namespace BSStringPool { class Entry; }
 
 
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted {
@@ -367,7 +372,7 @@ struct WriteStacksFunctor
 // src: PC_PDB_2019 0x14275f520
 BSContainer::ForEachResult WriteStacksFunctor::operator()(unsigned int auiStackID, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> const& akStack)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (akStack.pPtr) {
         bSuccess = bSuccess && pStorage->Write(akStack.pPtr->uiStackID) == BSStorageDefs::kSuccess;
         bSuccess = bSuccess && akStack.pPtr->SaveStack(*pStorage, *pSaveLoad, *pVM, *pCallback);
@@ -376,14 +381,14 @@ BSContainer::ForEachResult WriteStacksFunctor::operator()(unsigned int auiStackI
             char serrorText[1024];
             BSsprintf(serrorText, sizeof(serrorText), "Failed to write stack %u to save game", auiStackID);
             pVM->PostErrorToLogger(serrorText, ErrorLogger::kError);
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         }
     } else {
         bSuccess = bSuccess && pStorage->Write(0u) == BSStorageDefs::kSuccess;
         bSuccess = bSuccess && Stack::SaveEmptyStack(*pStorage, *pSaveLoad, *pCallback);
         if (!bSuccess) {
             pVM->PostErrorToLogger("Failed to write Null stack to save game", ErrorLogger::kError);
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
         } else {
             pVM->PostErrorToLogger("Null stack written to save game", ErrorLogger::kWarning);
         }

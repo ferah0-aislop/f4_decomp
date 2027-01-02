@@ -50,12 +50,6 @@ extern __declspec(thread) bool DAT_146a8c708;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (namespace, the generators and the CRC templates over them)

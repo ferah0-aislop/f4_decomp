@@ -5,6 +5,7 @@
 #include "Scaleform_Render_SampleMode.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GStatRenderer.h"
 
 
 // @f4 0x1422665e0
@@ -300,21 +301,8 @@ class Hash
 };
 }
 namespace Scaleform {
-enum GStatRenderer
-{
-    StatRender_Default = StatGroup_Renderer,
-    StatRender_Mem,
-        StatRender_MeshStaging_Mem,
-        StatRender_RenderPipeline_Mem,
-        StatRender_MeshCacheMgmt_Mem,
-        StatRender_Context_Mem,
-        StatRender_NodeData_Mem,
-        StatRender_TreeCache_Mem,
-        StatRender_TextureManager_Mem,
-        StatRender_MatrixPool_Mem,
-        StatRender_Text_Mem,
-        StatRender_Font_Mem
-};
+using ::Scaleform::GStatRenderer;
+using ::Scaleform::StatRender_TreeCache_Mem;
 }
 namespace Scaleform { namespace Render {
 namespace ContextImpl {

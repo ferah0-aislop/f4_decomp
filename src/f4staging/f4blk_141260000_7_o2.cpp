@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "TESObject.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x141267110
 namespace f4m_141267110 {
@@ -23,11 +24,9 @@ int32_t FUN_141267110(void** owner)
 namespace f4m_141267140 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSScrapArrayAllocator
@@ -120,11 +119,9 @@ BSContainer::ForEachResult MergeEntryFunctor::FUN_141267140(const InventoryUserU
 namespace f4m_141267230 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -400,11 +397,9 @@ struct InventoryStack
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 struct lambda_ddaa98aa32d5d4bf21938e7fed09bc7a

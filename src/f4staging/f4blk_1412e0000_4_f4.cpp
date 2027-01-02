@@ -21,6 +21,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1412e4180
 namespace f4m_1412e4180 {
@@ -45,11 +46,8 @@ namespace BSCRC32
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <class T1, class T2>
@@ -349,11 +347,9 @@ void GameScript::HandlePolicy::HandleSaveLoadRemap(unsigned int aOldFormID, unsi
 namespace f4m_1412e4cf0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -531,7 +527,7 @@ namespace GameScript
                 {
                     NiPointer<TESObjectREFR> spRefr(GetSmartPointer(pExtra->GetOriginalReferenceHandle()));
                     pRefr = spRefr;
-                    eResult = BSContainer::Stop;
+                    eResult = BSContainer::kStop;
                 }
                 return eResult;
             }
@@ -562,17 +558,17 @@ namespace GameScript
             TESObjectREFR* pContainerRef = pForm ? pForm->IsReference() : 0;
             if (pContainerRef)
             {
-                InventoryObjectRefrVisitor kvisitor = { 0, BSContainer::Continue, ausInventoryID };
+                InventoryObjectRefrVisitor kvisitor = { 0, BSContainer::kContinue, ausInventoryID };
                 BGSInventoryList* pList = pContainerRef->pInventoryList;
                 if (pList)
                 {
                     BSAutoReadLock kLock(pList->rwLock);
                     for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
                     {
-                        BSContainer::ForEachResult eStackResult = BSContainer::Continue;
-                        for (const BGSInventoryItem::Stack* pStack = it->pStackData; eStackResult == BSContainer::Continue && pStack; pStack = pStack->pNextStack)
+                        BSContainer::ForEachResult eStackResult = BSContainer::kContinue;
+                        for (const BGSInventoryItem::Stack* pStack = it->pStackData; eStackResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
                             eStackResult = kvisitor(*pStack);
-                        if (kvisitor.eResult != BSContainer::Continue)
+                        if (kvisitor.eResult != BSContainer::kContinue)
                             break;
                     }
                 }

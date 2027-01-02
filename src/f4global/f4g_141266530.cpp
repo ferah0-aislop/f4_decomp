@@ -22,6 +22,7 @@
 #include "BIPED_OBJECT.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -94,12 +95,6 @@ enum AQUIRE_TYPE
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (class, base, the constants, the destructor, IncRefCount, DecRefCount and QHandleEntryIndex)

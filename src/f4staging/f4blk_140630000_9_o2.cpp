@@ -9,6 +9,7 @@
 #include <string.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140639000
 namespace f4m_140639000 {
@@ -341,10 +342,8 @@ class hkLocalArray : public hkArray<T> {
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // The invisible walls around the loaded area.

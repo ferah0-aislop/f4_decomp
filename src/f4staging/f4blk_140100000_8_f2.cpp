@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401080e0
 namespace f4m_1401080e0 {
@@ -62,7 +63,8 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 namespace {
 struct FindClosestReference;
 template<class T> struct FilterReferencesOfBaseObject {

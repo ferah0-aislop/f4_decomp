@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bce010
 namespace f4m_140bce010 {
@@ -914,7 +915,9 @@ struct BGSInventoryItem
 
 namespace BSContainer
 {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 struct TerminalNoteResult

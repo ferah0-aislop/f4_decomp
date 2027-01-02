@@ -10,6 +10,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14274e000
 namespace f4m_14274e000 {
@@ -46,7 +47,9 @@ void FUN_14274e060(void* apArg1, void* apArg2)
 // @f4 0x14274e100
 namespace f4m_14274e100 {
 namespace BSContainer {
-    enum ForEachResult { Stop, Continue };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 class BSIntrusiveRefCounted {
@@ -142,7 +145,7 @@ BSContainer::ForEachResult lambda_7749ac3992c77a9bda53d67a638dc77c::operator()(
         success = storage.Write(aspCurReturn->uiStackID) == BSStorageDefs::kSuccess;
         success = success && aspCurReturn->returnValue.WriteVariable(storage, *vm);
     }
-    return success ? BSContainer::Continue : BSContainer::Stop;
+    return success ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace f4m_14274e100
 

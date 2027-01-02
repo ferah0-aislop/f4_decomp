@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1400342a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,12 +15,8 @@ class BGSKeyword;
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 template <unsigned int BufferBytes>
@@ -131,14 +128,14 @@ template <>
 void RaceSubGraphData::ForEachSubGraphData<lambda_2b465da35de771582277d6dc3c22fb0e>(
     unsigned int aAddedRaceFilterID, const lambda_2b465da35de771582277d6dc3c22fb0e& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     const unsigned int uiRaceIndex = Find(OwnedRaceA, aAddedRaceFilterID, 0);
-    for (unsigned int uiIndex = 0; uiRaceIndex < OwnedRaceA.QSize() && uiIndex < 10 && eResult == BSContainer::Continue;
+    for (unsigned int uiIndex = 0; uiRaceIndex < OwnedRaceA.QSize() && uiIndex < 10 && eResult == BSContainer::kContinue;
          ++uiIndex)
     {
         const SubGraphDataArray& arSubGraphDataArray = SubGraphDataArrayA[uiIndex];
         for (unsigned int uiSubGraphIndex = 0;
-             uiSubGraphIndex < arSubGraphDataArray.QSize() && eResult == BSContainer::Continue; ++uiSubGraphIndex)
+             uiSubGraphIndex < arSubGraphDataArray.QSize() && eResult == BSContainer::kContinue; ++uiSubGraphIndex)
         {
             if (arSubGraphDataArray[uiSubGraphIndex].OwnedRaceIndex == uiRaceIndex)
                 eResult = arFunctor(arSubGraphDataArray[uiSubGraphIndex]);

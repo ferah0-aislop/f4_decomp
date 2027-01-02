@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140604020
 namespace f4m_140604020 {
@@ -23,7 +24,8 @@ bool FUN_140604020(const FlagsHolder_140604020* holder, int bit)
 namespace f4m_140604140 {
 // The result of a ForEach functor: kContinue keeps iterating, kStop ends the pass.
 namespace BSContainer {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace BGSCharacterTint {
@@ -360,11 +362,9 @@ uint8_t* FUN_1406047a0(uint8_t* self, int32_t a1, uint32_t a2)
 namespace f4m_140604930 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -394,11 +394,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -451,7 +451,7 @@ public:
     {
         if (apRegion->uiID == ruiID)
             rpRegion = apRegion;
-        return rpRegion ? BSContainer::Stop : BSContainer::Continue;
+        return rpRegion ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     const unsigned int& ruiID;
@@ -480,11 +480,9 @@ BGSCharacterMorph::FacialBoneRegion* TESRace::GetFacialBoneRegion(unsigned int a
 namespace f4m_1406049c0 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -514,11 +512,11 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(const F& functor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = functor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -567,7 +565,7 @@ public:
     {
         if (apRegion->uiID == ruiID)
             reSex = static_cast<SEX>(ruiSex);
-        return reSex == SEX_COUNT ? BSContainer::Continue : BSContainer::Stop;
+        return reSex == SEX_COUNT ? BSContainer::kContinue : BSContainer::kStop;
     }
 
     const unsigned int& ruiID;
@@ -859,11 +857,9 @@ extern "C" void* FUN_140604e20(void* pThis, int aeSex, unsigned int aPresetID)
 namespace f4m_140604e80 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)

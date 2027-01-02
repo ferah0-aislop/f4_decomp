@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ca70c0
 namespace f4m_140ca70c0 {
@@ -87,12 +88,8 @@ class TESRace;
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 
@@ -332,7 +329,7 @@ public:
 BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(TESForm* apForm) const
 {
     const ActorValueInfo* pInfo = apForm ? static_cast<BGSDamageType*>(apForm)->QResistance() : 0;
-    if (!pInfo) return BSContainer::Continue;
+    if (!pInfo) return BSContainer::kContinue;
 
     float fTotalValue = (pactorRace ? static_cast<BGSPropertySheet*>(pactorRace)->GetPropertyValue(*pInfo) : 0)
         + (pactorClass ? static_cast<BGSPropertySheet*>(pactorClass)->GetPropertyValue(*pInfo) : 0)
@@ -344,6 +341,6 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
     }
 
     arActor.SetActorValue(*pInfo, 0);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140ca7450

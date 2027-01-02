@@ -9,6 +9,7 @@
 #include "NiAVObject.h"
 #include "TESWorldSpace.h"
 #include "TESObjectCELL.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140d3d590
 namespace f4m_140d3d590 {
@@ -37,11 +38,9 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class HandleManager;
@@ -178,7 +177,7 @@ struct AnyActorVisibleFunctor
         NiPointer<Actor> spActor = GetActorFromHandle(handle);
         rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.pObject)->Get3D() &&
                     !static_cast<bool>((static_cast<PlayerCharacter*>(spActor.pObject)->Get3D()->m_uFlags >> 39) & 1);
-        return rbVisible ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
+        return rbVisible ? BSContainer::kStop : BSContainer::kContinue;
     }
 
     bool& rbVisible;
@@ -548,7 +547,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
             pIter = static_cast<ActorHandle*>(DAT_1458cee98->HighActorHandleArrayAlloc.data);
         ActorHandle* pEnd = !DAT_1458cee98->uiHighActorHandleCount ? 0 : static_cast<ActorHandle*>(DAT_1458cee98->HighActorHandleArrayAlloc.data) + DAT_1458cee98->uiHighActorHandleCount;
         for (; pIter != pEnd; ++pIter) {
-            if (findVisible(*pIter) != BSContainer::FER_CONTINUE)
+            if (findVisible(*pIter) != BSContainer::kContinue)
                 break;
         }
     }

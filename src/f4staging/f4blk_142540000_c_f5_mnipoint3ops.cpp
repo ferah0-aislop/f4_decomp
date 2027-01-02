@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14254caa0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -13,10 +14,9 @@ namespace f4m_14254caa0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 namespace BSContainer {
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class NiPoint3A {

@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include <new>
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 class TESBoundObject;
 
@@ -180,7 +181,6 @@ struct PartialUpdateContext {
 
 // src: PC_PDB_2019, inventory stack iteration result
 namespace BSContainer {
-    enum ForEachResult { kContinue = 1 };
 }
 
 // src: PC_PDB_2019 0x140af4600, stack grouping closure

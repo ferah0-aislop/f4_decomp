@@ -10,16 +10,15 @@
 #include "BaseExtraList.h"
 #include "BGSEquipIndex.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e0c3d0
 namespace f4m_140e0c3d0 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    FER_STOP = 0,
-    FER_CONTINUE = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class TESBoundObject;
@@ -118,9 +117,9 @@ struct FindBestStack
 template <>
 BSContainer::ForEachResult BGSInventoryItem::FUN_140e0c3d0<FindBestStack>(const FindBestStack& arFunctor) const
 {
-    BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (const Stack* pStack = pStackData; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->pNextStack)
-        eResult = arFunctor(pStack) ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    for (const Stack* pStack = pStackData; eResult == BSContainer::kContinue && pStack; pStack = pStack->pNextStack)
+        eResult = arFunctor(pStack) ? BSContainer::kContinue : BSContainer::kStop;
     return eResult;
 }
 }   // namespace f4m_140e0c3d0
@@ -162,7 +161,9 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BGSInventoryItem {
@@ -217,7 +218,9 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_f6564e63f8297b1
 // @f4 0x140e0c550
 namespace f4m_140e0c550 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 class BSReadWriteLock {

@@ -10,10 +10,10 @@
 #include "BSFixedString.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop, kContinue };
 }
 
 namespace BSStringPool { class Entry; }

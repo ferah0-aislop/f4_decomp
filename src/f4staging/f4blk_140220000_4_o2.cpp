@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BGSKeyword.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140224060
 namespace f4m_140224060 {
@@ -928,7 +929,8 @@ void FUN_140224dc0(Owner* owner, int index, Query* query) {
 // @f4 0x140224e50
 namespace f4m_140224e50 {
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils {

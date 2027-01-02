@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
@@ -42,7 +43,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };   // enumerator names are guesses
 
     template <class K, class V>
     class HashMapDeleter

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140bf9040
 namespace f4m_140bf9040 {
@@ -15,7 +16,8 @@ namespace BSStringPool { class Entry; }
 
 namespace BSContainer
 {
-    enum ForEachResult { Stop = 0, Continue = 1 };   // value names are guesses
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;   // value names are guesses
 }
 
 namespace Scaleform {
@@ -189,6 +191,6 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
         tmpVal.SetMember("perkRank", Scaleform::GFx::Value(iRank));
         perkArray->PushBack(tmpVal);
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140bf9040

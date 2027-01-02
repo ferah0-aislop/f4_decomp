@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142711120
 namespace f4m_142711120 {
@@ -330,11 +331,9 @@ void FUN_141b41ed0(BSFixedString* dest, const BSFixedString& source);      // BS
 namespace BSContainer
 {
     // src: modding community (CommonLibF4 BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // Fills one still-empty slot of a string array that starts at a base index; the result

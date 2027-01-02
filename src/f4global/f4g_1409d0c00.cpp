@@ -20,6 +20,7 @@
 #include "DEFAULT_OBJECT.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 0x1409d0c00 (the target)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, template and parameter names, the captured
@@ -28,12 +29,6 @@
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class ActorCause;
@@ -677,11 +672,11 @@ BSContainer::ForEachResult lambda_f3bea1f7320754c139bffade9fbe4700::operator()(c
         if (arExternalBodyPart.QActorValue())
             arHitActor.SetActorValue(*arExternalBodyPart.QActorValue(), fnewHealth * 100.0f);
 
-        eresult = BSContainer::Stop;
+        eresult = BSContainer::kStop;
     }
     else
     {
-        eresult = BSContainer::Continue;
+        eresult = BSContainer::kContinue;
         ++uistackcount;
     }
 

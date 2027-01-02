@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BGSKeyword.h"
 #include "ConditionCheckParams.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140578130
 namespace f4m_140578130 {
@@ -656,10 +657,8 @@ struct TESCondition {};
 struct REF_DATA {};
 
 namespace BSContainer {
-enum ForEachResult {
-    kContinue = 1,
-    kStop = 0
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class BSScrapArrayAllocator {};

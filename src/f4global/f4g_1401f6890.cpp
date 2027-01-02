@@ -6,6 +6,7 @@
 #include "BSExtraData.h"
 #include "TESObjectREFR.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace Workshop
 {
@@ -19,12 +20,6 @@ void ConnectToRadiator(TESObjectREFR& arPowerRadiator, TESObjectREFR& arReceiver
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
 }
 
 class ActorValueInfo;
@@ -92,7 +87,7 @@ public:
     BSContainer::ForEachResult operator()(TESObjectREFR* prefr) const
     {
         PowerUtils::ConnectToRadiator(arPowerRadiator, *prefr, arExtra);
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESObjectREFR& arPowerRadiator;
@@ -142,21 +137,21 @@ BSContainer::ForEachResult BSTScrapSet<T>::ForEach(const TVisitor& arFunctor) co
     SetForEachConstShimFunctor<TVisitor> kShim(arFunctor);
     const BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node* pNode = Map.pRoot;
     if (!pNode || !pNode->uiUsedEntries)
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     unsigned int uiUsedEntries = pNode->uiUsedEntries;
     const Entry* pEntry = pNode->Entries;
     const BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node* const* ppChild = pNode->pNodes;
     do
     {
-        if (*ppChild && FUN_140229630(*ppChild, kShim) != BSContainer::Continue)
-            return BSContainer::Stop;
+        if (*ppChild && FUN_140229630(*ppChild, kShim) != BSContainer::kContinue)
+            return BSContainer::kStop;
         kShim(pEntry->Elem, pEntry->Elem);
         ++pEntry;
         ++ppChild;
     } while (--uiUsedEntries);
     if (*ppChild)
         FUN_140229630(*ppChild, kShim);
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 
 namespace PowerUtils

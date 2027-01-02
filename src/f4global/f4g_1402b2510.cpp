@@ -3,14 +3,10 @@
 #include "NiAVObject.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
 }
 
 class NiNode;
@@ -60,5 +56,5 @@ BSContainer::ForEachResult CloneNodesVisitor::FUN_1402b2510(NiAVObject* apObject
                 new (&static_cast<NiNode**>(rClones.data)[uiIndex]) NiNode*(pClone);
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

@@ -14,6 +14,7 @@
 #include <new>
 #include <utility>
 #include "BSScript_IObjectHandlePolicy.h"
+#include "BSContainer_ForEachResult.h"
 
 extern "C" void FUN_14270a120(void*);
 extern "C" void FUN_14270a140(void*);
@@ -38,12 +39,6 @@ inline void operator delete(void* apPtr)
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
 {
-    enum ForEachResult : int
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (the intrusive ref-count policy template, Acquire and Release with their parameters)
@@ -149,11 +144,11 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
         {
             eResult = arFunctor(*kIter);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -289,8 +284,8 @@ public:
     {
         const_iterator kIter = begin();
         const_iterator kEnd = end();
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
-        while (kIter != kEnd && eResult == BSContainer::Continue)
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (kIter != kEnd && eResult == BSContainer::kContinue)
         {
             eResult = arFunctor(kIter->Key, kIter->Value);
             ++kIter;

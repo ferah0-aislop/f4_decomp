@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140b29550
 namespace f4m_140b29550 {
@@ -484,7 +485,8 @@ struct lambda_0f881832d1ec985b3fd5319fc03fb414
     const InventoryUserUIUtils::ItemSorter& sorting;
 };
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }  // enumerator names are guesses
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }  // enumerator names are guesses
 BSContainer::ForEachResult FUN_140b29160(const lambda_0f881832d1ec985b3fd5319fc03fb414&, BGSInventoryItem&);
 
 // src: PC_PDB_2019 0x140b29c00
@@ -515,11 +517,8 @@ void InventoryUserUIInterface::AddEntries(
 namespace f4m_140b29e90 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (BSTArrayIterator<T>: a pointer to the element)
@@ -620,7 +619,7 @@ public:
     {
         if (IsMatch(arEntry))
             rbRemove = true;
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     TESBoundObject* const& rpObject;
@@ -633,9 +632,9 @@ template <class T, class Allocator>
 template <class F>
 void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveFast)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     BSTArrayIterator<T> it = begin();
-    while (it != end() && eResult == BSContainer::Continue)
+    while (it != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove = false;
         eResult = aFunctor(*it, bRemove);

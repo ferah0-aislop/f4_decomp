@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_BuiltinType.h"
 
 // @f4 0x14208a040
 namespace f4m_14208a040 {
@@ -34,9 +35,7 @@ struct ASStringNodeHolder {
 };
 
 namespace AS3 {
-enum BuiltinType {
-    AS3Builtin_empty_
-};
+using ::Scaleform::GFx::AS3::BuiltinType;
 } // namespace AS3
 
 template <class BuiltinType, int BuiltinCount>

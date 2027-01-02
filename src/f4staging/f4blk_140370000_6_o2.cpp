@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140376060
 namespace f4m_140376060 {
@@ -212,10 +213,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -375,10 +374,8 @@ public:
 
 namespace BSContainer {
 // What a visitor returns: keep walking or stop.  src: reasoned name
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // Removes the overlapping large-reference data held in one array.  src: modding community

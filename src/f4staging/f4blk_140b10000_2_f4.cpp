@@ -4,6 +4,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeyword.h"
 #include "TESDescription.h"
+#include "BSContainer_ForEachResult.h"
 
 
 // @f4 0x140b121b0
@@ -272,11 +273,8 @@ extern const char DAT_142c9e610[];
 
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The element visited: a keyword after its key.

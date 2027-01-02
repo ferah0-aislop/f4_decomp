@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "MEM_CONTEXT.h"
+#include "BSContainer_ForEachResult.h"
 
 // The game heap: a static buffer that is set up on first use.
 extern char DAT_1438cc980[];          // cbuffer
@@ -61,11 +62,6 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Continue,
-        Stop
-    };
 }
 
 namespace BSScript

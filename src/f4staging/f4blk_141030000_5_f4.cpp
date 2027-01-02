@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "Actor.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410356b0
 namespace f4m_1410356b0 {
@@ -90,11 +91,8 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // The inner callback this lambda hands each live actor to (compiled out of line in CombatGroup.cpp; the shared map

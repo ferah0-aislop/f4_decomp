@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1410f1130
 namespace f4m_1410f1130 {
@@ -679,11 +680,9 @@ public:
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 template <class T>
@@ -708,11 +707,11 @@ public:
     template <class Functor>
     BSContainer::ForEachResult ForEach(Functor& arFunctor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         for (iterator it = begin(), itEnd = end(); it != itEnd; ++it)
         {
             eResult = arFunctor(*it);
-            if (eResult != BSContainer::Continue)
+            if (eResult != BSContainer::kContinue)
                 break;
         }
         return eResult;
@@ -889,9 +888,9 @@ bool CombatBehaviorContextBlock::CheckForThreat() const
     CombatHandlePtr<Actor> spattacker = DAT_146a8c8f0->pController->pCombatController->GetAttacker();
     auto CheckThreat = [&spattacker](NiPointer<CombatThreat>& arspThreat)
     {
-        return spattacker.pPointer->IsPointInAimCone(arspThreat->kLocation, DAT_145ad8f08) ? BSContainer::Stop : BSContainer::Continue;
+        return spattacker.pPointer->IsPointInAimCone(arspThreat->kLocation, DAT_145ad8f08) ? BSContainer::kStop : BSContainer::kContinue;
     };
-    return DAT_146a8c8f0->pController->pCombatController->pState->AnticipatedThreats.ForEach(CheckThreat) == BSContainer::Stop;
+    return DAT_146a8c8f0->pController->pCombatController->pState->AnticipatedThreats.ForEach(CheckThreat) == BSContainer::kStop;
 }
 }   // namespace f4m_1410f1b00
 

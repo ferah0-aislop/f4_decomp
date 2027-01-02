@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14021b0a0
 namespace f4m_14021b0a0 {
@@ -293,7 +294,8 @@ namespace f4m_14021b620 {
 
 namespace BSContainer
 {
-    enum ForEachResult { kStop = 0, kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 namespace PowerUtils

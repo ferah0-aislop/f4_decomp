@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x14163a2f0
 namespace f4m_14163a2f0 {
@@ -1235,11 +1236,8 @@ int FUN_14163aa50(void* const* value, Visitor_14163aa50* visitor)
 namespace f4m_14163aa80 {
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        FER_STOP = 0,
-        FER_CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class hkStringPtr
@@ -1313,7 +1311,7 @@ BSContainer::ForEachResult NonTransControllerTargetFinder::operator()(BShkNonTra
         cinfo.pRoot = pRoot;
         apController->Init(cinfo.Params, cinfo.pRoot);
     }
-    return BSContainer::FER_CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_14163aa80
 

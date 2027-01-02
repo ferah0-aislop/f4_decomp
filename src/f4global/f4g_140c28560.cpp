@@ -11,6 +11,7 @@
 #include <math.h>
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 class BSBinarySerializer;
 class BGSKeyword;
@@ -22,12 +23,6 @@ namespace Json { class Value; }
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 
@@ -148,7 +143,7 @@ public:
 // src: PC_PDB_2019 0x140c28560
 BSContainer::ForEachResult lambda_dce3c2e47ac3a8c08604a10971c43ac9::operator()(const SpecialRefData& arData) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     if (DAT_1459dd760.QForm() && arData.pType == DAT_1459dd760.QForm())
     {
         TESObjectREFR* pRefr = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(arData.RefData.iRefID));
@@ -172,7 +167,7 @@ BSContainer::ForEachResult lambda_dce3c2e47ac3a8c08604a10971c43ac9::operator()(c
             rlocationObj.CreateMember<float>(DAT_145a69748,
                 pRefr->GetActorValue(*static_cast<ActorValueInfo*>(DAT_1459dc6c0.QForm())));
         }
-        result = BSContainer::Stop;
+        result = BSContainer::kStop;
     }
     return result;
 }

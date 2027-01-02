@@ -9,6 +9,7 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140af5590
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -47,12 +48,9 @@ public:
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, the constructor, comparison, dereference and increment)
@@ -150,7 +148,7 @@ struct ComparisonItemFilter
     {
         if (arItem.pObject->cFormType == apObject->cFormType && arItem.IsEquipped(0))
             aComparisonItems.Add(&arItem, arItem.GetEquippedStackID());
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 
     const TESBoundObject*& apObject;
@@ -167,10 +165,10 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 {
     for (const BGSInventoryItem& item : *this)
     {
-        if (functor(item) == BSContainer::Stop)
-            return BSContainer::Stop;
+        if (functor(item) == BSContainer::kStop)
+            return BSContainer::kStop;
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_140af5590
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")

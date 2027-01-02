@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x142743ea0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -48,12 +49,8 @@ namespace BSStringPool
 namespace BSContainer
 {
     // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
@@ -292,9 +289,9 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor& arFunctor) const
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         const T* pData = QPtr();
-        for (unsigned int uiIndex = 0; uiIndex < uiSize && eResult == BSContainer::Continue; ++uiIndex)
+        for (unsigned int uiIndex = 0; uiIndex < uiSize && eResult == BSContainer::kContinue; ++uiIndex)
             eResult = arFunctor(pData[uiIndex]);
         return eResult;
     }
@@ -356,14 +353,14 @@ public:
     template <class TFunctor>
     BSContainer::ForEachResult ForEach(TFunctor& functor)
     {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         BSTArrayConstIterator<T> iter = begin();
         BSTArrayConstIterator<T>* pIt = &iter;
         BSTArrayConstIterator<T> iterEnd = end();
         for (; *pIt != iterEnd; ++(*pIt))
         {
             eResult = functor(**pIt);
-            if (eResult != BSContainer::Continue) break;
+            if (eResult != BSContainer::kContinue) break;
         }
         return eResult;
     }
@@ -485,7 +482,7 @@ protected:
         const_iterator iterEnd = end();
         while (iter != iterEnd)
         {
-            if (aFunctor(iter.pCurrent->QKey(), iter.pCurrent->QValue()) != BSContainer::Continue)
+            if (aFunctor(iter.pCurrent->QKey(), iter.pCurrent->QValue()) != BSContainer::kContinue)
                 break;
             ++iter;
         }
@@ -830,14 +827,14 @@ namespace BSScript { namespace Internal
             BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& akObj)
             {
                 if (akObj.GetPtr()) akObj->PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(const AttachedScript& akScript)
             {
                 ++uiObjectCount;
                 if (akScript.QPtr()) akScript->PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(unsigned __int64 akHandle, const BSTSmallSharedArray<AttachedScript>& akList)
@@ -848,39 +845,39 @@ namespace BSScript { namespace Internal
             BSContainer::ForEachResult operator()(unsigned int akStackID, const BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount>& akStack)
             {
                 if (akStack.GetPtr()) akStack->PreSave(rSaveLoadInterface, TheVM);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount>& akStruct)
             {
                 ++uiStructCount;
                 if (akStruct.GetPtr()) akStruct->PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount>& akArray)
             {
                 ++uiArrayCount;
                 if (akArray.GetPtr()) akArray->PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(const FunctionMessage& akMessage)
             {
                 akMessage.PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(const SuspendedStack& akStack)
             {
                 akStack.PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSContainer::ForEachResult operator()(unsigned __int64 akHandle, const BSTSmartPointer<EventRelay, BSTSmartPointerIntrusiveRefCount>& akRelay)
             {
                 if (akRelay.GetPtr()) akRelay->PreSave(rSaveLoadInterface);
-                return BSContainer::Continue;
+                return BSContainer::kContinue;
             }
 
             BSScript::IVMSaveLoadInterface& rSaveLoadInterface;

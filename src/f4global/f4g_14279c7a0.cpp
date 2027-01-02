@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "ScrapHeap.h"
+#include "BSContainer_ForEachResult.h"
 
 
 namespace BSCRC32 {
@@ -338,7 +339,7 @@ extern "C" void ErrorLogger_PostCachedError_FUN_14270a8f0(
     ErrorLogger* logger, const ICachedErrorMessage& message, ErrorLogger::Severity severity);
 }
 
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer {  }
 
 struct BSTScatterTableDefaultKVStorage;
 template<class K> struct BSTScatterTableDefaultHashPolicy;

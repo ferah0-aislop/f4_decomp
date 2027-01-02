@@ -7,6 +7,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BGSInventoryItem.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140514080
 namespace f4m_140514080 {
@@ -149,10 +150,9 @@ void LockedEntryList::FUN_1405141e0(EntryVisitor& visitor)
 // @f4 0x140514230
 namespace f4m_140514230 {
 namespace BSContainer {
-    enum ForEachResult {
-        Stop,
-        Continue
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kStop;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -194,12 +194,12 @@ class GatherDataFunctor {
 public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        BSContainer::ForEachResult result = BSContainer::Continue;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
         if (arItem.pObject == pObj) {
             bHasObject = true;
             bObjectIsEquipped = FUN_1401a6c20(&arItem, 0);
             usCount = static_cast<unsigned short>(arItem.SumStackCounts());
-            result = BSContainer::Stop;
+            result = BSContainer::kStop;
         }
         return result;
     }
@@ -215,12 +215,12 @@ template <class T, class Allocator>
 template <class F>
 BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 {
-    BSContainer::ForEachResult result = BSContainer::Continue;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
     auto current = begin();
     const auto last = end();
     while (current != last) {
         result = functor(*current);
-        if (result != BSContainer::Continue) {
+        if (result != BSContainer::kContinue) {
             break;
         }
         ++current;

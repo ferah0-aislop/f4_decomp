@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSBaseAlias.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1405911d0
 namespace f4m_1405911d0 {
@@ -14,7 +15,8 @@ class TESObjectREFR;
 class TESQuest;
 class NiAVObject;
 
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectHandle;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -136,6 +138,6 @@ BSContainer::ForEachResult BGSScene::FindCenterPointFunctor::operator()(unsigned
       }
     }
   }
-  return BSContainer::Continue;
+  return BSContainer::kContinue;
 }
 }   // namespace f4m_1405911d0

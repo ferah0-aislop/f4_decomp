@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140754de0
 namespace f4m_140754de0 {
@@ -127,10 +128,8 @@ public:
 extern TES* DAT_145aa4288;
 
 namespace BSContainer {
-    enum ForEachResult {
-        kAbort = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSNavmeshInfoMap {
@@ -408,10 +407,9 @@ extern Pathing* DAT_1458cd038;
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
-enum ForEachResult {
-    Stop = 0,
-    Continue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 namespace {
@@ -535,19 +533,19 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
     findRoadMarkers.pKeyword = (pForm && pForm->cFormType == 0x24) ? reinterpret_cast<BGSKeyword*>(pForm) : nullptr;
     {
         TESDataHandler* pDataHandler = DAT_1458cf080;
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
         uint32_t uiCount = pDataHandler->arrayInteriorCells.usSize;
         ForEachReferenceFunc<FindRoadMarkersFunctor> func(findRoadMarkers);
-        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::Continue; ++i) {
+        for (uint32_t i = 0; i < uiCount && eResult == BSContainer::kContinue; ++i) {
             TESObjectCELL* pCell = static_cast<TESObjectCELL**>(pDataHandler->arrayInteriorCells.pBase)[i];
             if (pCell) {
                 eResult = pCell->FUN_140755ca0(findRoadMarkers);
             }
         }
-        if (eResult == BSContainer::Continue) {
+        if (eResult == BSContainer::kContinue) {
             Unknown140754fc0FormArray& worldSpaces = DAT_1458cf080->pFormArrayA[74];
             for (TESWorldSpace** it = worldSpaces.begin<TESWorldSpace>(), **last = worldSpaces.end<TESWorldSpace>(); it != last; ++it) {
-                if (*it && (*it)->FUN_140755830(func, nullptr) == BSContainer::Stop) {
+                if (*it && (*it)->FUN_140755830(func, nullptr) == BSContainer::kStop) {
                     break;
                 }
             }

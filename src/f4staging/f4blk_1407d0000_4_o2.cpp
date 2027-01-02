@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "VisitAction.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1407d4080
 namespace f4m_1407d4080 {
@@ -343,10 +344,8 @@ namespace f4m_1407d4a50 {
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class BSSoundHandle

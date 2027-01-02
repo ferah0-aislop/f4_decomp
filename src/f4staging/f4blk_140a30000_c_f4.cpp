@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ACTOR_LIFE_STATE.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140a3c050
 namespace f4m_140a3c050 {
@@ -588,11 +589,8 @@ extern Actor* DAT_145aa4388;
 namespace BSContainer
 {
     // src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: PC_PDB_2019 (the closure of a lambda in Game/Interface/HUD/HUDMarkerUtils.cpp; it captures the hostile
@@ -730,11 +728,8 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 // src: modding-community layout (the two values)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 // src: reasoned name (the list of HUD marker references the callback walks: the handles at 08, their count at 18)

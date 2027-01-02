@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -434,12 +435,6 @@ class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored,
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 struct lambda_d6df150ae2b77fe58f029c42beac9fc2;
@@ -660,5 +655,5 @@ BSContainer::ForEachResult lambda_d6df150ae2b77fe58f029c42beac9fc2::operator()(c
             pstructTypeInfo->eLinkedValid = BSScript::StructTypeInfo::CURRENTLY_LINKING;
         }
     }
-    return BSContainer::Continue;
+    return BSContainer::kContinue;
 }

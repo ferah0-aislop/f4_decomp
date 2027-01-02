@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSGraphics_SetRenderTargetMode.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401dd040
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -155,7 +156,8 @@ public:
     GridCell* Get(unsigned int, unsigned int) const;
 };
 namespace BSContainer {
-enum ForEachResult { kStop = 0, kContinue = 1 };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 namespace {
 struct AccumulateSceneFunctor {

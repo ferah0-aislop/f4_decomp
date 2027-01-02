@@ -27,19 +27,13 @@
 #include "ExtraDataList.h"
 #include "BGSKeyword.h"
 #include "ActorValueInfo.h"
+#include "BSContainer_ForEachResult.h"
 
 // src: PDB 1.10.155 0x1402172b0 (the target)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
 namespace BSContainer
 {
-    // src: PDB 1.10.155 (enumeration)
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
-    };
 }
 
 class HandleManager;
@@ -344,5 +338,5 @@ BSContainer::ForEachResult lambda_a51ed7bf7388483aa26c2292d1687327::operator()(E
             }
         }
     }
-    return (category == Workshop::UNASSIGNED || category == Workshop::MISCELLANEOUS) ? BSContainer::Continue : BSContainer::Stop;
+    return (category == Workshop::UNASSIGNED || category == Workshop::MISCELLANEOUS) ? BSContainer::kContinue : BSContainer::kStop;
 }

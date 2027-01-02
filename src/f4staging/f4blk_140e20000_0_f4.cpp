@@ -7,16 +7,15 @@
 #include "TESBoundObject.h"
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140e20840
 namespace f4m_140e20840 {
 namespace BSContainer
 {
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kStop;
+using ::BSContainer::kContinue;
 }
 
 
@@ -192,7 +191,7 @@ public:
 // src: PC_PDB_2019 0x140e20840
 BSContainer::ForEachResult UnequipFormTypeFunctor::operator()(const BGSInventoryItem& arItem)
 {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (arItem.pObject && arItem.pObject->cFormType == eFormType && !arItem.IsAnyStackFlagged(BGSInventoryItem::Stack::FLAG_3))
     {
         {   // Q14: the instance in its own scope (released before the bMultiple test, as in the game)
@@ -200,7 +199,7 @@ BSContainer::ForEachResult UnequipFormTypeFunctor::operator()(const BGSInventory
             DAT_1459d75c8->UnequipObject(&rActor, kInstance, 1, 0, 0xffffffff, false, false, true, false, 0);
         }
         if (!bMultiple)
-            eResult = BSContainer::Stop;
+            eResult = BSContainer::kStop;
     }
     return eResult;
 }

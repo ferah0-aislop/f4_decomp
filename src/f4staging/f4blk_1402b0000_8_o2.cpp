@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1402b80d0
 namespace f4m_1402b80d0 {
@@ -836,7 +837,8 @@ int FUN_1402b8af0(ElementList* list, void* context)
 namespace f4m_1402b8b60 {
 // BSTArray<BSDismember::DismemberCSData*,BSTArrayHeapAllocator>::ForEach<<lambda_c90618e4b80914671ef5f5fa35f54d2d> >
 // src: PC_PDB_2019 0x1402b8b60
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 
 namespace BSGraphics {
 class StructuredBuffer;
@@ -954,10 +956,8 @@ uint32_t FUN_1402b8ce0(ItemArray* items, Context* context)
 namespace f4m_1402b8d50 {
 namespace BSContainer {
 // src: PDB 1.10.155 (BSVisit::BSVisitControl)
-enum ForEachResult {
-    kStop = 0,
-    kContinue = 1,
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }  // namespace BSContainer
 
 struct NiMatrix3 {  // src: PDB 1.10.155
@@ -1044,11 +1044,8 @@ public:
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class Actor
@@ -1151,10 +1148,8 @@ inline MemoryManager& GetMemoryManager()
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum ForEachResult {
-    kStop,
-    kContinue
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 
 // A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -1356,10 +1351,8 @@ public:
 };
 
 namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiAVObject {

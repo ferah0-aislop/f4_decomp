@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140ec5230
 namespace f4m_140ec5230 {
@@ -51,11 +52,8 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 
 namespace BSContainer
 {
-enum ForEachResult
-{
-    kStop = 0,
-    kContinue = 1
-};
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 // TESObjectREFR::GetTeleport and TESObjectREFR::GetDistanceSqFromReference; the shared header does not declare them yet.

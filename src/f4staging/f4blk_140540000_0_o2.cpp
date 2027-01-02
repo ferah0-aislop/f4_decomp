@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESFullName.h"
 #include "ExtraDataList.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140540040
 namespace f4m_140540040 {
@@ -17,7 +18,8 @@ struct NiDirectionalLight;
 struct NiFogProperty;
 class lambda_a5f6bec27ce70096ed4d6e4ff5d588cb;
 typedef lambda_a5f6bec27ce70096ed4d6e4ff5d588cb LoadedRefFunc;
-namespace BSContainer { enum ForEachResult { kStop, kContinue }; }
+namespace BSContainer { using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; }
 using BSContainer::ForEachResult;
 template<class F> struct ForEachReferenceFunc {
     const F& arFunc;
@@ -259,7 +261,8 @@ uint32_t GuardedItemOwner::FUN_140540230(ReverseVisitor& visitor)
 // @f4 0x1405404a0
 namespace f4m_1405404a0 {
 namespace BSContainer {
-    enum ForEachResult : uint32_t { kContinue = 1 };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 struct TESBoundObject;
@@ -433,7 +436,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -570,7 +574,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -707,7 +712,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -844,7 +850,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; // src: reasoned traversal results
 }
 
 namespace BSScript {
@@ -981,7 +988,8 @@ public:
 };
 
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue }; // src: reasoned traversal results
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue; // src: reasoned traversal results
 }
 
 namespace BSScript {

@@ -10,14 +10,13 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x1401723f0
 namespace f4m_1401723f0 {
 namespace BSContainer {
-    enum ForEachResult {
-        STOP = 0,
-        CONTINUE = 1
-    };
+    using ::BSContainer::ForEachResult;
+    using ::BSContainer::kContinue;
 }
 
 class NiMatrix3 {
@@ -208,7 +207,7 @@ BSContainer::ForEachResult FUN_1401723f0(AttachBoneClosure* pThis, const NiPoint
         (*pThis->m_ppRoot)->HandleMissingAttachBone(apBone, true);
     }
     ++(*pThis->m_pIndex);
-    return BSContainer::CONTINUE;
+    return BSContainer::kContinue;
 }
 }   // namespace f4m_1401723f0
 

@@ -10,11 +10,13 @@
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
+#include "BSContainer_ForEachResult.h"
 
 // @f4 0x140102f80
 namespace f4m_140102f80 {
 namespace BSContainer {
-enum ForEachResult { kStop, kContinue };
+using ::BSContainer::ForEachResult;
+using ::BSContainer::kContinue;
 }
 
 class GridDistantArray;

@@ -5,14 +5,10 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
+#include "BSContainer_ForEachResult.h"
 
 namespace BSContainer
 {
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1
-    };
 }
 
 extern char DAT_1438cc980[];          // cbuffer
@@ -194,7 +190,7 @@ struct lambda_71b4343a3c6e1fc0801a7f26dcc8666e
                 bRemove = true;
             }
         }
-        return BSContainer::Continue;
+        return BSContainer::kContinue;
     }
 };
 
@@ -204,8 +200,8 @@ template <class Functor>
 void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abRemoveFast)
 {
     iterator curr = begin();
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    while (curr != end() && eResult == BSContainer::Continue)
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    while (curr != end() && eResult == BSContainer::kContinue)
     {
         bool bRemove;
         eResult = aFunctor(*curr, bRemove);
