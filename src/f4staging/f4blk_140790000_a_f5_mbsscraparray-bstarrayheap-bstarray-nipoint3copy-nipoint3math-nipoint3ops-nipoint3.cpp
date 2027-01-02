@@ -16,6 +16,8 @@
 #include <new>
 #include <stdint.h>
 #include "BSNavmeshVertex.h"
+#include "BSFastNavmeshEdgeHandle.h"
+#include "BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x14079a350
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -58,7 +60,6 @@ class BSPathingLockData;
 class MovementMessage;
 class BSPathingRequest;
 struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 template <class TNode, class TLink> class AStarNode;
 
 // src: PDB 1.10.155 (struct, member, IncRef and DecRef)
@@ -226,17 +227,7 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // 10
 };
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;  // 10
-};
 
-// src: PDB 1.10.155 (struct over its base, member)
-struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle
-{
-    NiPoint3 Location;  // 18
-};
 
 // src: PDB 1.10.155 (struct, members)
 struct BSNavmeshTriHandle

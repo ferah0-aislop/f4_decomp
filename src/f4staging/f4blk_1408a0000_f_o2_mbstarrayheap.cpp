@@ -11,6 +11,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1408af3a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -123,12 +124,6 @@ public:
     NiPoint3 Location;
 };
 
-// src: PDB 1.10.155 (base, the member at its offset, the size, 0x18)
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-    uint8_t unknown014[0x4];
-};
 
 // src: PDB 1.10.155 (base, the constructor and its parameters, the members at their offsets, the size, 0x28)
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation

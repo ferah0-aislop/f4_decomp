@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415b9ae0
 namespace f4m_1415b9ae0 {
@@ -15,7 +16,7 @@ template <class Codec> struct DynamicStorage {
     hkArray<Codec> m_nodes;
 };
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 template <class Storage> struct Tree : Storage {
     hkAabb m_domain;
     struct NodeContext {
@@ -160,7 +161,7 @@ template <class Codec> struct DynamicStorage {
     hkArray<Codec> m_nodes;
 };
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 template <class Storage> struct Tree : Storage {
     hkAabb m_domain;
     struct NodeContext {

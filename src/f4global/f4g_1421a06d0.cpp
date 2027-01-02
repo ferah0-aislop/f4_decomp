@@ -264,9 +264,6 @@ namespace Abc
     class MiInd
     {
     };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -413,9 +410,6 @@ class MethodBodyInfo : public HasTraits
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

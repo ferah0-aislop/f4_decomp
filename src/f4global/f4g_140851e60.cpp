@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define BSFASTNAVMESHEDGEHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -20,6 +21,7 @@
 #include <new>
 #include "BSFastNavmeshTriHandle.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // src: PC_PDB_2019 0x140851e60 (function name, parameter and local names, the policy's layout)
 // Partial layouts use the PDB bases and fields needed here. Unused bases are folded into their derived types.
@@ -101,19 +103,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;   // 0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    BSFastNavmeshEdgeHandle() {}
-    // Q14: Copy the edge fields individually so Add can construct its argument in place (as in 0x141132c40).
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arOther)
-    {
-        pNavMesh = arOther.pNavMesh;
-        usTriangle = arOther.usTriangle;
-        iEdgeIndex = arOther.iEdgeIndex;
-    }
-
-    int iEdgeIndex;   // 0x10
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 {

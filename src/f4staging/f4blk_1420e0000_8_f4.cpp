@@ -10,6 +10,7 @@
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 // @f4 0x1420e80b0
 #pragma push_macro("SF_INLINE")
@@ -2719,10 +2720,7 @@ namespace GFx {
 namespace AS3 {
 
 namespace Abc {
-class MbiInd {
-public:
-    int32_t Index;
-};
+using ::Scaleform::GFx::AS3::Abc::MbiInd;
 }
 
 class VM;

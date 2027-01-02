@@ -8,6 +8,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkcdRayCastCapsuleHitType.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 // src: PDB 1.10.155 (struct and members); the shared header has no getDirection()
 struct hkcdRay
@@ -1014,11 +1016,7 @@ namespace hkcdStaticTree
 		hkArray<NODE, hkContainerHeapAllocator> m_nodes;
 	};
 
-	// src: PDB 1.10.155 (class)
-	class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 
-	// src: PDB 1.10.155 (class)
-	class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
 
 	// src: PDB 1.10.155 (class and members)
 	template <typename STORAGE>

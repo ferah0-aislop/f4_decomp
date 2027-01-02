@@ -2,6 +2,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "TESObjectCELL.h"
+#include "ModelLoader.h"
 
 namespace BSScript
 {
@@ -40,11 +41,6 @@ public:
     GridCellArray* pGridCells; // 0x18
 };
 
-class ModelLoader
-{
-public:
-    bool IsFileQueuedForCell(TESObjectCELL* cell, bool highPriorityOnly);
-};
 
 namespace GameScript
 {

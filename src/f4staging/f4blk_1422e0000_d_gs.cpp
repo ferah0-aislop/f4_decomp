@@ -290,9 +290,6 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>

@@ -4,6 +4,7 @@
 #include "IKeywordFormBase.h"
 #include "BSFixedString.h"
 #include "BSContainer_ForEachResult.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 class BGSKeyword;
 
@@ -27,14 +28,6 @@ class BSTSmallArray<BSFixedString, 1> : public BSTArray<BSFixedString, BSTSmallA
 {
 };
 
-class BGSAnimationSubGraphDataSingleton
-{
-public:
-    // The role a subgraph plays (its values are not used here).
-    enum Role
-    {
-    };
-};
 
 // The identifier of one animation subgraph (8 bytes; its fields are not used here).
 struct SubgraphIdentifier

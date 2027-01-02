@@ -1,7 +1,9 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+#define SCALEFORM_REFCOUNTNTSIMPLCORE_DESTRUCTOR_MEMBERS
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_RefCountNTSImplCore.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1423a0f10
@@ -124,13 +126,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
-protected:
-    mutable int    RefCount;
-public:
-     virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
 {

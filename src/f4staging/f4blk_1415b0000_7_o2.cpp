@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415b70b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -28,12 +29,7 @@ public:
         hkUint8 m_loData;
     };
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -276,12 +272,7 @@ public:
         hkUint8 m_loData;
     };
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {

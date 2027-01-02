@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_TessBase.h"
+#include "Scaleform_Render_Tessellator.h"
 
 
 // @f4 0x142374000
@@ -1144,14 +1145,7 @@ public:
         MonoVertexType* next;
     };
 
-    struct TriangleType
-    {
-        union
-        {
-            struct { MonoVertexType *v1, *v2, *v3; } m;
-            struct { unsigned v1, v2, v3; } t;
-        } d;
-    };
+    typedef ::Scaleform::Render::Tessellator::TriangleType TriangleType;
 
 private:
     struct PathType

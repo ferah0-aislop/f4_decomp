@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "MEM_CONTEXT.h"
 #include "CFilter.h"
+#include "hknpThreadSafetyCheck.h"
 
 // bhkCollisionQuery::Process: runs the queued physics query batches (ray casts, shape casts and
 // closest-point queries) against the Havok world, under the query buffer write lock and a
@@ -438,20 +439,6 @@ public:
     _RTL_CRITICAL_SECTION m_section;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    struct State {
-        unsigned int m_numReaders : 5;
-        unsigned int m_numWriters : 3;
-        unsigned int m_writerThreadId : 24;
-    };
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    State m_state;
-    hkCriticalSection m_criticalSection;
-    hkBool m_enabled;
-};
 
 class hkIntSpaceUtil {
 public:

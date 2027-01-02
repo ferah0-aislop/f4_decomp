@@ -4,6 +4,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkcdRay.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415cf840
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -27,7 +28,7 @@ struct Codec3Axis4;
 template <class Codec> struct DynamicStorage {
   hkArray<Codec> m_nodes;
 };
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
 template <class Storage> struct Tree : Storage {
   hkAabb m_domain;

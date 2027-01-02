@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x142203810
 namespace f4m_142203810 {
@@ -540,12 +541,7 @@ namespace f4m_142203b00 {
 
 namespace Scaleform { namespace Render {
 
-// A packed 32-bit color: either raw or as byte channels.
-class Color
-{
-public:
-    unsigned long Raw;      // 0x00
-};
+using ::Scaleform::Render::Color;
 
 }} // Scaleform::Render
 

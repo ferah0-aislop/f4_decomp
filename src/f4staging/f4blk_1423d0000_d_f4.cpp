@@ -9,6 +9,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1423dd4b0
 namespace f4m_1423dd4b0 {
@@ -477,11 +479,7 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
+                using ::Scaleform::GFx::AS3::Abc::MbiInd;
             }
 
             struct ArrayDefaultPolicy
@@ -919,31 +917,7 @@ namespace Scaleform
             T y;
         };
 
-        class Color
-        {
-        public:
-            struct Rgb32
-            {
-                unsigned char Blue;
-                unsigned char Green;
-                unsigned char Red;
-                unsigned char Alpha;
-            };
-
-            unsigned char GetAlpha() const { return Channels.Alpha; }
-            void SetAlpha(unsigned char a) { Channels.Alpha = a; }
-            void SetColor(unsigned long raw, unsigned char alpha)
-            {
-                Raw = raw;
-                Channels.Alpha = alpha;
-            }
-
-            union
-            {
-                Rgb32 Channels;
-                unsigned long Raw;
-            };
-        };
+        using ::Scaleform::Render::Color;
 
         using ::Scaleform::Render::FilterType;
 
@@ -1260,11 +1234,7 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
+                using ::Scaleform::GFx::AS3::Abc::MbiInd;
             }
 
             struct ArrayDefaultPolicy
@@ -2030,11 +2000,7 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
+                using ::Scaleform::GFx::AS3::Abc::MbiInd;
             }
 
             struct ArrayDefaultPolicy

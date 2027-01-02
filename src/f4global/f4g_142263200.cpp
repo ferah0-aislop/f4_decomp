@@ -41,14 +41,6 @@ namespace Scaleform
             }
         };
 
-        class Color
-        {
-        public:
-            Color(unsigned raw) : Raw(raw) {}
-            Color(const Color& c) : Raw(c.Raw) {}
-
-            unsigned Raw;
-        };
 
         class DIPixelProvider
         {

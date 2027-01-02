@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "hknpThreadSafetyCheck.h"
 
 // @f4 0x140059010
 namespace f4m_140059010 {
@@ -787,10 +788,6 @@ void FUN_140059800(char* self)
 
 // @f4 0x140059840
 namespace f4m_140059840 {
-struct hknpThreadSafetyCheck {
-  void acquireReadAccess();
-  void releaseReadAccess();
-};
 
 struct ReadAccessGuard {
   hknpThreadSafetyCheck* check;

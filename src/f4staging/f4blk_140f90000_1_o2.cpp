@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140f915c0
 namespace f4m_140f915c0 {
@@ -212,7 +213,6 @@ template <class T, int N> class BSTSmallArray;
 template <class A, class B> struct BSTTuple;
 struct BSTObjectArenaHeapAlloc;
 template <class T, class A, int N> class BSTObjectArena;
-struct BGSAnimationSubGraphDataSingleton { enum Role { R_DUMMY }; };
 class Actor {
 public:
     TESRace* GetRace() const { return ((TESRace*(*)(const Actor*))(*(void***)this)[0x488 / 8])(this); }

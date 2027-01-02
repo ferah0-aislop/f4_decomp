@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_141480000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define JSON_OURREADER_ERRORINFO_COPY_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string>
 #include <memory>
 #include <cstdlib>
 #include <utility>
+#include "Json_OurReader.h"
 
 // @f4 0x141486020
 namespace f4m_141486020 {
@@ -308,7 +310,7 @@ namespace f4m_1414867d0 {
 // src: PC_PDB_2019 0x1414867d0
 
 namespace Json { namespace OurReader {
-class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
+typedef ::Json::OurReader::ErrorInfo ErrorInfo;
 } }
 
 typedef Json::OurReader::ErrorInfo ErrorInfo;
@@ -323,7 +325,7 @@ namespace f4m_141486800 {
 // src: PC_PDB_2019 0x141486800
 
 namespace Json { namespace OurReader {
-class ErrorInfo { public: ErrorInfo(const ErrorInfo& other); };
+typedef ::Json::OurReader::ErrorInfo ErrorInfo;
 } }
 
 typedef Json::OurReader::ErrorInfo ErrorInfo;

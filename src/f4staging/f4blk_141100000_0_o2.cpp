@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x141100000
 namespace f4m_141100000 {
@@ -601,10 +602,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // +0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdge;  // +0x10
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 {
@@ -779,10 +776,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // +0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdge;  // +0x10
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 {

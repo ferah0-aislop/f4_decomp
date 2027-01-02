@@ -9,6 +9,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <type_traits>
+#include "BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x1424d50f0
 namespace f4m_1424d50f0 {
@@ -111,10 +112,6 @@ struct BSFastNavmeshEdgeHandle
     unsigned __int64 uiEdge;    // +0x10
 };
 
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle
-{
-    NiPoint3 Location;  // +0x18
-};
 
 struct BSPathSmootherPOVLink
 {

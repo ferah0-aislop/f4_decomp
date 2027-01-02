@@ -5,6 +5,8 @@
 #define HK_DISABLE_AABB_CONSTRUCTORS
 #define HK_SIMDFLOAT32_MEMBER_COMPARISONS
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 // The function's own table: the corner a quad starts from, by the side its first triangle shares.
 extern const hkUint8 DAT_14382aba0[];
@@ -577,11 +579,7 @@ namespace hkcdStaticTree
 		hkArray<CodecT> m_nodes;
 	};
 
-	// src: PDB 1.10.155 (class and members)
-	struct DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 
-	// src: PDB 1.10.155 (class and members)
-	struct DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
 
 	// src: PDB 1.10.155 (class and members)
 	template <typename StorageT>

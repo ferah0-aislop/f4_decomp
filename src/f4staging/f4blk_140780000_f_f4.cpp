@@ -6,6 +6,7 @@
 #include <float.h>
 #include <new>
 #include <intrin.h>
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14078f150
 namespace f4m_14078f150 {
@@ -452,10 +453,6 @@ public:
 
 class BSNavmeshInfo;
 
-struct BSFastNavmeshEdgeHandle
-{
-    uint64_t unk00[3];
-};
 
 struct BSFastNavmeshTriLocation
 {

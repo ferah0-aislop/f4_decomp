@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142060000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 
 // @f4 0x1420690a0
@@ -771,10 +772,7 @@ private:
 };
 
 namespace Abc {
-    class MbiInd {
-    public:
-        int32_t Value;
-    };
+    using ::Scaleform::GFx::AS3::Abc::MbiInd;
 }
 
 namespace InstanceTraits {

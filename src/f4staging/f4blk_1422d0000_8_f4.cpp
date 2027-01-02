@@ -15,6 +15,8 @@
 #include "Scaleform_Render_BlendMode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_RefCountNTSImplCore.h"
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1422d8400
 namespace f4m_1422d8400 {
@@ -409,9 +411,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
+using ::Scaleform::RefCountNTSImplCore;
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -1036,14 +1036,7 @@ public:
     inline RefCountImplCore() : RefCount(1) { }
     virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-protected:
-    mutable int    RefCount;
-public:
-    inline RefCountNTSImplCore() : RefCount(1) { }
-    virtual ~RefCountNTSImplCore();
-};
+using ::Scaleform::RefCountNTSImplCore;
 class RefCountImpl : public RefCountImplCore
 {
 public:
@@ -1300,15 +1293,7 @@ class ArrayLH_POD : public ArrayBase<ArrayData<T, AllocatorLH_POD<T, SID>, SizeP
 
 namespace Scaleform { namespace Render {
 
-class Color
-{
-public:
-    union
-    {
-        UInt32  Raw;
-    };
-    inline Color() { Raw = 0; }
-};
+using ::Scaleform::Render::Color;
 
 struct __declspec(align(16)) Cxform
 {
@@ -2221,14 +2206,7 @@ public:
     inline RefCountImplCore() : RefCount(1) { }
     virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-protected:
-    mutable int    RefCount;
-public:
-    inline RefCountNTSImplCore() : RefCount(1) { }
-    virtual ~RefCountNTSImplCore();
-};
+using ::Scaleform::RefCountNTSImplCore;
 class RefCountImpl : public RefCountImplCore
 {
 public:
@@ -2366,15 +2344,7 @@ public:
 
 namespace Scaleform { namespace Render {
 
-class Color
-{
-public:
-    union
-    {
-        UInt32  Raw;
-    };
-    inline Color() { Raw = 0; }
-};
+using ::Scaleform::Render::Color;
 
 struct __declspec(align(16)) Cxform
 {

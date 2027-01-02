@@ -141,9 +141,6 @@ class GlobalSlotIndex;
 using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -688,9 +685,6 @@ class GlobalSlotIndex;
 using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }

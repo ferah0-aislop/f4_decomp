@@ -6,6 +6,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 // @f4 0x1420e8320
 namespace f4m_1420e8320 {
@@ -1371,10 +1372,7 @@ using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
 using ::Scaleform::GFx::AS3::Abc::Code::op_newactivation;
 }
 
-class MbiInd {
-public:
-    int32_t Ind;
-};
+using ::Scaleform::GFx::AS3::Abc::MbiInd;
 }
 
 namespace InstanceTraits {

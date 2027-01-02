@@ -7,6 +7,7 @@
 #include <float.h>
 #include <math.h>
 #include <new>
+#include "CombatMathUtilities_NiMatrix3.h"
 
 // @f4 0x1408f4290
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -92,10 +93,7 @@ template <class T> class ShapeT {
 public:
   unsigned int shapeType;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public ShapeT<Box> {
 public:
   NiMatrix3 Orientation;

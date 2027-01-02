@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hknpThreadSafetyCheck.h"
 
 // @f4 0x141f93990
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -155,7 +156,6 @@ class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
 struct hknpStepInput;
 class hknpSurfaceVelocity;
-class hknpThreadSafetyCheck;
 class hknpTriangleShape;
 class hknpWeldingModifier;
 class hknpWorld;
@@ -758,20 +758,6 @@ class hkCriticalSection
 {
 public:
     _RTL_CRITICAL_SECTION m_section;
-};
-class hknpThreadSafetyCheck
-{
-public:
-    struct State;
-    struct State
-    {
-        unsigned int m_numReaders : 5;
-        unsigned int m_numWriters : 3;
-        unsigned int m_writerThreadId : 24;
-    };
-    hknpThreadSafetyCheck::State m_state;
-    hkCriticalSection m_criticalSection;
-    hkBool m_enabled;
 };
 template<> struct hkSignal1<hknpWorld *> : public hkSignal
 {

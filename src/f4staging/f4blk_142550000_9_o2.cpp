@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x1425598f0
 namespace f4m_1425598f0 {
@@ -125,11 +126,6 @@ struct BSPathSmootherPOV
     Sphere SphereData;      // 04
 };
 
-// src: PC_PDB_2019 (class key, 0x28 bytes; its members are not read here)
-struct BSFastNavmeshEdgeLocation
-{
-    uint64_t uiData[5];
-};
 
 // src: PC_PDB_2019 (layout)
 struct GenerateNodeForArcParameters
@@ -185,10 +181,6 @@ struct BSFastNavmeshEdgeHandle {
     uint64_t extraData;
 };
 
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;
-    uint32_t pad24;
-};
 
 class FindMatchingEdgeFunctorUseHandles {
 };

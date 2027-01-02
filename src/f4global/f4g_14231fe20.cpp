@@ -111,9 +111,6 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 public:

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 namespace Scaleform
 {
@@ -318,11 +319,6 @@ namespace Scaleform
 
             namespace Abc
             {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
             }
 
             struct ArrayDefaultPolicy

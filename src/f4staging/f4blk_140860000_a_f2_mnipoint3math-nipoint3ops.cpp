@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14086a130
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -41,11 +42,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;              // 0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;                 // 0x10
-    uint8_t unk14[4];
-};
 
 template <class T0>
 class CombatFlagsT

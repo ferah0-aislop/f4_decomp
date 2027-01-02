@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdDynamicTree_Codec32.h"
 
 // @f4 0x14153eae0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -362,15 +363,7 @@ __forceinline void hkTransformAabbIntoLocalSpaceStandIn(const hkTransformf& loca
 
 namespace hkcdDynamicTree
 {
-struct Codec32
-{
-    __forceinline hkUint32 getData() const { return m_children[1]; }
-
-    float m_min[3];
-    hkUint32 m_parent;
-    float m_max[3];
-    hkUint16 m_children[2];
-};
+using ::hkcdDynamicTree::Codec32;
 
 struct DynamicStorage16;
 

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x142557080
 namespace f4m_142557080 {
@@ -1207,11 +1208,6 @@ public:
     char data[0x28];
 };
 
-struct BSFastNavmeshEdgeLocation
-{
-    uint64_t handle[3];
-    NiPoint3 Location;      // 0x18
-};
 
 extern const float DAT_1438ad198;
 

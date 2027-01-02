@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "CombatMathUtilities_NiMatrix3.h"
 
 // @f4 0x1409a00b0
 namespace f4m_1409a00b0 {
@@ -216,10 +217,7 @@ class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public Shape {
 public:
   NiMatrix3 Orientation;
@@ -314,10 +312,7 @@ class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public Shape {
 public:
   NiMatrix3 Orientation;
@@ -412,10 +407,7 @@ class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public Shape {
 public:
   NiMatrix3 Orientation;
@@ -612,10 +604,7 @@ class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public Shape {
 public:
   NiMatrix3 Orientation;

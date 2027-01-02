@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "CombatBlackboard.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14086a280
 namespace f4m_14086a280 {
@@ -150,10 +151,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;  // +0x10
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdge;  // +0x10
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
 {

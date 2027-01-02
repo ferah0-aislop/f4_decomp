@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <emmintrin.h>
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415bb060
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -19,12 +20,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -1078,12 +1074,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -1311,12 +1302,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -1545,12 +1531,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -1779,12 +1760,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -2001,12 +1977,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {

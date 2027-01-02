@@ -14,6 +14,7 @@
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x140c0fef0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -451,15 +452,6 @@ namespace InventoryInterface
 
 
 
-// src: PDB 1.10.155 (class BSCriticalSection: CriticalSection, Lock and Unlock)
-class BSCriticalSection
-{
-public:
-    void Lock(const char* = 0) { EnterCriticalSection(&CriticalSection); }
-    void Unlock() { LeaveCriticalSection(&CriticalSection); }
-
-    _RTL_CRITICAL_SECTION CriticalSection;
-};
 
 class PipboyThrottleManager;
 

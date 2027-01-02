@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x14210a100
 namespace f4m_14210a100 {
@@ -605,7 +606,7 @@ struct Rect
 typedef Rect<float> RectF;
 
 struct Matrix2x4F { float M[2][4]; };
-struct Color { unsigned Raw; };
+using ::Scaleform::Render::Color;
 
 class TreeNode
 {

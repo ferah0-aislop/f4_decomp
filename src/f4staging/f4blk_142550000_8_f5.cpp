@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1425581f0
 namespace f4m_1425581f0 {
@@ -81,9 +82,6 @@ public:
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;
@@ -269,9 +267,6 @@ struct GenerateNodeForArcParameters;
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     NiPoint3 Location;

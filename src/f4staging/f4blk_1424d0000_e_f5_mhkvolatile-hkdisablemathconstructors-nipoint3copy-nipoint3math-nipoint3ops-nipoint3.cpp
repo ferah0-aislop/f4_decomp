@@ -11,6 +11,7 @@
 #include "havok_base.h"
 #include "NiPoint3.h"
 #include <new>
+#include "hknpThreadSafetyCheck.h"
 
 // @f4 0x1424de730
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -166,12 +167,6 @@ public:
   hknpCollisionFilter *m_collisionFilter;
 };
 
-class hknpThreadSafetyCheck {
-public:
-  void acquireReadAccess();
-  void releaseReadAccess();
-  char m_state[56];
-};
 
 struct ReadAccessScope {
   hknpThreadSafetyCheck &check;

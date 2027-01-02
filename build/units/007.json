@@ -104035,7 +104035,7 @@
 "functions":[
 {
 "address":"0x140da5e20",
-"symbol":"?CreateBloodOnWeapon@Actor@f4m_140da5e20@@QEAAXMAEBUHitData@2@PEAU12@@Z",
+"symbol":"?CreateBloodOnWeapon@Actor@f4m_140da5e20@@QEAAXMAEBVHitData@@PEAU12@@Z",
 "size":611
 }
 ],
@@ -132558,7 +132558,7 @@
 "?FUN_140f95010@f4m_140e38380@@YAXAEAUIdleManagerRootArena@1@AEAVAIProcess@1@@Z":"0x140f95010",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140e38380@@VHandleManager@2@@f4m_140e38380@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_140e38380@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@f4m_140e38380@@@2@@Z":"0x14000ab60",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140e38540@@VHandleManager@2@@f4m_140e38540@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_140e38540@@V?$BSUntypedPointerHandle@$0BF@$04@@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140e38540@@@@@Z":"0x14000ab60",
-"?RequestAnimationSubGraph@BGSAnimationSystemUtils@f4m_140e38540@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4Role@BGSAnimationSubGraphDataSingleton@2@AEBVIKeywordFormBase@@AEBW4IO_TASK_PRIORITY@2@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e38540@@$01@2@@Z":"0x140f91980"
+"?RequestAnimationSubGraph@BGSAnimationSystemUtils@f4m_140e38540@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4Role@BGSAnimationSubGraphDataSingleton@@AEBVIKeywordFormBase@@AEBW4IO_TASK_PRIORITY@2@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e38540@@$01@2@@Z":"0x140f91980"
 }
 },
 {
@@ -137216,7 +137216,7 @@
 "?DAT_1438cce04@f4m_140e63820@@3V?$BSPointerHandle@VTESObjectREFR@f4m_140e63820@@V?$BSUntypedPointerHandle@$0BF@$04@@@1@B":"0x1438cce04",
 "?DAT_145a73360@f4m_140e63820@@3PEAVBGSSaveLoadGame@1@EA":"0x145a73360",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140e63820@@VHandleManager@2@@f4m_140e63820@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140e63820@@V?$BSUntypedPointerHandle@$0BF@$04@@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140e63820@@@@@Z":"0x14000ac90",
-"?RequestAnimationSubGraph@BGSAnimationSystemUtils@f4m_140e63820@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4Role@BGSAnimationSubGraphDataSingleton@2@AEBVIKeywordFormBase@@AEBW4IO_TASK_PRIORITY@@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e63820@@$01@2@@Z":"0x140f91980",
+"?RequestAnimationSubGraph@BGSAnimationSystemUtils@f4m_140e63820@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4Role@BGSAnimationSubGraphDataSingleton@@AEBVIKeywordFormBase@@AEBW4IO_TASK_PRIORITY@@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e63820@@$01@2@@Z":"0x140f91980",
 "?RequestDefaultSubGraph@?A0x@f4m_140e63820@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4IO_TASK_PRIORITY@@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e63820@@$01@2@AEAV?$BSTSmallArray@USubgraphIdentifier@f4m_140e63820@@$01@2@@Z":"0x140e636c0",
 "?RequestWeaponSubGraph@?A0x@f4m_140e63820@@YA_NAEBVActor@2@AEBVBSAnimationGraphManager@2@AEBW4IO_TASK_PRIORITY@@AEAV?$BSTSmallArray@USubgraphHandle@f4m_140e63820@@$01@2@AEAV?$BSTSmallArray@USubgraphIdentifier@f4m_140e63820@@$01@2@@Z":"0x140e63520"
 }

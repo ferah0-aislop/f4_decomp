@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_1423f0000_0_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_REFCOUNTNTSIMPLCORE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_RefCountNTSImplCore.h"
+#include "Scaleform_Render_Color.h"
 
 
 // @f4 0x1423f0920
@@ -63,13 +66,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-protected:
-    mutable int    RefCount;
-public:
-     virtual ~RefCountNTSImplCore();
-};
+using ::Scaleform::RefCountNTSImplCore;
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -213,18 +210,7 @@ class Matrix2x4 : public Matrix2x4Data<T>
 };
 }}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
+using ::Scaleform::Render::Color;
 }}
 namespace Scaleform {
 namespace Render {

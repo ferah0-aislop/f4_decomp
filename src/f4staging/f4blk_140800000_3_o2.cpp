@@ -1,12 +1,14 @@
 // src/f4staging/f4blk_140800000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
+#define BGSANIMATIONSUBGRAPHDATASINGLETON_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140803230
 namespace f4m_140803230 {
@@ -55,10 +57,6 @@ struct RefCounted {
 };
 struct Singleton {
     virtual ~Singleton();
-};
-class BGSAnimationSubGraphDataSingleton {
-public:
-    ~BGSAnimationSubGraphDataSingleton() throw();
 };
 
 extern RefCounted* DAT_145a58570;

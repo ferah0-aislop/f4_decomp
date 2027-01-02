@@ -2,6 +2,7 @@
 #include "Json_CommentPlacement.h"
 #include "Json_ValueType.h"
 #include "Json_PathArgument.h"
+#include "Json_OurFeatures.h"
 
 #ifndef JSON_JSON_H_INCLUDED
 #define JSON_JSON_H_INCLUDED
@@ -765,19 +766,6 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <memory>
 #include <set>
 namespace Json {
-class OurFeatures {
-public:
-  static OurFeatures all();
-  OurFeatures();
-  bool allowComments_;
-  bool strictRoot_;
-  bool allowDroppedNullPlaceholders_;
-  bool allowNumericKeys_;
-  bool allowSingleQuotes_;
-  bool failIfExtra_;
-  bool rejectDupKeys_;
-  int stackLimit_;
-};
 class OurReader {
 public:
   typedef char Char;

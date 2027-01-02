@@ -15,6 +15,7 @@
 #include <string.h>
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x140c36de0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -320,10 +321,6 @@ class PipboyThrottleManager;
 namespace PlayerCharacterQuestEvent { struct Event; }
 namespace TESQuestEvent { struct Event; }
 
-class BSCriticalSection {
-public:
-    RTL_CRITICAL_SECTION uiUnknown00;  // meaning unknown
-};
 
 class PipboyDataGroup : public BSTEventSource<PipboyValueChangedEvent> {
 public:

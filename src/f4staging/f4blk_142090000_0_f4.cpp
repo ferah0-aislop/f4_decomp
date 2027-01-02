@@ -11,6 +11,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 // @f4 0x142090240
 namespace f4m_142090240 {
@@ -4246,16 +4247,7 @@ public:
     MultinameKind Kind;
 };
 
-// src: PDB 1.10.155 (class, member Ind, the constructor, Get)
-class MbiInd
-{
-public:
-    explicit MbiInd(long ind) : Ind(ind) {}
-    long Get() const { return Ind; }
-
-private:
-    long Ind;
-};
+using ::Scaleform::GFx::AS3::Abc::MbiInd;
 
 // src: PDB 1.10.155 (struct, members Kind and ValueIndex, GetKind, GetIndex)
 struct ValueDetail

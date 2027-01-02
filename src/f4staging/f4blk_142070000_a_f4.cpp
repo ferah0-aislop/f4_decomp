@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142070000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_SLOTINFO_COPY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x14207a290
 namespace f4m_14207a290 {
@@ -723,19 +725,7 @@ public:
 
 namespace AS3 {
 
-class SlotInfo
-{
-public:
-    int32_t Flags;
-    int32_t Padding01;
-    void* pNs;
-    void* CTraits;
-    void* File;
-    const void* TI;
-
-    SlotInfo(const SlotInfo& other);
-    ~SlotInfo();
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 
 class AbsoluteIndex
 {
@@ -1148,14 +1138,7 @@ namespace Scaleform
                 UPInt operator()(const Ptr<ASStringNode>& p) const { return p->HashFlags; }
             };
 
-            class SlotInfo
-            {
-            public:
-                SlotInfo(const SlotInfo& o);
-                ~SlotInfo();
-
-                char data[0x28];
-            };
+            using ::Scaleform::GFx::AS3::SlotInfo;
 
             class AbsoluteIndex
             {

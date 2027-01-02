@@ -5,14 +5,12 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14111c190
 namespace f4m_14111c190 {
 class BSNavmesh;
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;

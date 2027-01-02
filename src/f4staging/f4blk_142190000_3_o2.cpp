@@ -1622,9 +1622,6 @@ namespace ClassTraits
 namespace Abc
 {
     typedef SInt32 SInd;
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
@@ -1785,9 +1782,6 @@ class File;
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

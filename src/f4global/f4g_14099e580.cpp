@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <math.h>
+#include "CombatMathUtilities_NiMatrix3.h"
 
 class NiPoint3 {
 public:
@@ -46,10 +47,6 @@ public:
 class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
-};
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
 };
 class Box : public Shape {
 public:

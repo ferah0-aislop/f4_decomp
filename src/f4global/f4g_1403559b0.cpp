@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 enum ENUM_FORM_ID : int;
 
@@ -67,11 +68,6 @@ public:
     }
 };
 
-class BGSAnimationSubGraphDataSingleton
-{
-public:
-    void ForEachDataOfRace(uint32_t aiFormID, IRaceSubGraphDataFunctor& arFunctor) const;
-};
 
 extern BGSAnimationSubGraphDataSingleton* DAT_1458ced70; // BGSAnimationSubGraphDataSingleton::pinstanceS
 

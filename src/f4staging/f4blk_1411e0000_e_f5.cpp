@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "CombatPathingGoalPolicy.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1411ee870
 namespace f4m_1411ee870 {
@@ -100,9 +101,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 struct FindTriangleForLocationFilter {
     virtual bool CheckTriangle() const;

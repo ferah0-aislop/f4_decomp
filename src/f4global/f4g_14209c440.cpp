@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 namespace Scaleform
 {
@@ -133,11 +134,6 @@ namespace Scaleform
                 SPInt Index;
             };
 
-            class SlotInfo
-            {
-            public:
-                void* unk00[5];
-            };
 
             class Slots
             {

@@ -7,6 +7,7 @@
 #include <atomic>
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b4d070
 namespace f4m_141b4d070 {
@@ -148,10 +149,6 @@ public:
 
 
 
-class BSCriticalSection {
-public:
-    CRITICAL_SECTION Section;   // guess: wraps a Windows critical section (40 bytes)
-};
 
 template<class T>
 class BSTSingletonImplicit {

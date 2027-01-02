@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string>
 #include <deque>
+#include "Json_OurReader.h"
 
 // @f4 0x1414954a0
 namespace f4m_1414954a0 {
@@ -332,12 +333,7 @@ public:
     tokenEndOfStream = 0, tokenObjectBegin, tokenObjectEnd, tokenArrayBegin, tokenArrayEnd, tokenString,
     tokenNumber, tokenTrue, tokenFalse, tokenNull, tokenArraySeparator, tokenMemberSeparator, tokenComment, tokenError
   };
-  class Token {
-  public:
-    TokenType type_;
-    Location start_;
-    Location end_;
-  };
+  typedef ::Json::OurReader::Token Token;
   class ErrorInfo {
   public:
     Token token_;

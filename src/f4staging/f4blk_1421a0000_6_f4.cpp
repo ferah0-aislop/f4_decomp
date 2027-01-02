@@ -575,9 +575,6 @@ namespace Abc
     class MiInd
     {
     };
-    class MbiInd
-    {
-    };
 }
 }}}
 namespace Scaleform { namespace Render {
@@ -815,20 +812,6 @@ private:
 }}}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-public:
-    enum
-    {
-        aReadOnlyOffset     = 0,
-        aDontEnumOffset     = 1,
-        aDontDeleteOffset   = 2,
-        aInternalOffset     = 3,
-        aCppBindingOffset   = 4,
-        aBindingTypeOffset  = 5,
-        aValueIndOffset     = 9
-    };
-};
 }}}
 namespace Scaleform {
 template<class T> class AutoPtr

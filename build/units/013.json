@@ -62597,10 +62597,10 @@
 }
 ],
 "symbols":{
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f97980@@QEAAXXZ":"0x1414b2500",
+"?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ":"0x1414b2500",
 "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z":"0x141506f20",
 "?applyForcesFromStep@hknpVehicleInstance@f4m_141f97980@@QEAAXAEAUStepResults@12@@Z":"0x141f97f70",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f97980@@QEAAXXZ":"0x1414b2640",
+"?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ":"0x1414b2640",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0",
 "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A":"0x145b02960",
 "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z":"0x141507190",
@@ -63535,10 +63535,10 @@
 ],
 "symbols":{
 "?DAT_143828480@f4m_141f9d5a0@@3VhkSimdFloat32@@B":"0x143828480",
-"?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f9d5a0@@QEAAXXZ":"0x1414b2500",
+"?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ":"0x1414b2500",
 "?castRay@hknpWorld@f4m_141f9d5a0@@QEBAXAEBUhknpRayCastQuery@2@PEAVhknpCollisionQueryCollector@2@@Z":"0x14151fc50",
 "?hkSse_floatTwo@hkMath@@3QBHB":"0x142db9e90",
-"?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f9d5a0@@QEAAXXZ":"0x1414b2640",
+"?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ":"0x1414b2640",
 "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee":"0x142c4b200"
 }
 },
@@ -83436,7 +83436,7 @@
 },
 {
 "address":"0x1420577a0",
-"symbol":"??$add@UNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@UNodeHashF@123@@23@@Scaleform@f4m_1420577a0@@AEAAXPEAXAEBUNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@12@_K@Z",
+"symbol":"??$add@UNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@UNodeHashF@123@@23@@Scaleform@f4m_1420577a0@@AEAAXPEAXAEBUNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@12@_K@Z",
 "size":437
 },
 {
@@ -83451,7 +83451,7 @@
 }
 ],
 "symbols":{
-"??4?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@QEAAXAEBUNodeRef@012@@Z":"0x1420703a0",
+"??4?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@QEAAXAEBUNodeRef@012@@Z":"0x1420703a0",
 "?FUN_142071530@f4m_142057c50@@YAXPEAUGCPtr@1@PEBU21@@Z":"0x142071530",
 "?FUN_142071dc0@f4m_142057030@@YAXPEAUKeyValue@1@PEBU21@@Z":"0x142071dc0",
 "?FUN_142083410@f4m_142057960@@YAXPEAX0@Z":"0x142083410",
@@ -83462,7 +83462,7 @@
 "?FUN_1421aca00@CountedObject@f4m_142057df0@@QEAAXXZ":"0x1421aca00",
 "?FUN_1421aca00@f4m_142057240@@YAXPEAUASStringNode_142057240@1@@Z":"0x1421aca00",
 "?FUN_1421aca00@f4m_142057960@@YAXPEAUASStringNode@1@@Z":"0x1421aca00",
-"?setRawCapacity@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420577a0@@@56@@Scaleform@f4m_1420577a0@@UNodeHashF@123@@23@@Scaleform@f4m_1420577a0@@AEAAXPEAX_K@Z":"0x1420ef8c0",
+"?setRawCapacity@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420577a0@@@345f4m_1420577a0@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420577a0@@UNodeHashF@123@@23@@Scaleform@f4m_1420577a0@@AEAAXPEAX_K@Z":"0x1420ef8c0",
 "FUN_142071450":"0x142071450",
 "FUN_142083460":"0x142083460",
 "FUN_1420ef5c0":"0x1420ef5c0",
@@ -86603,7 +86603,7 @@
 },
 {
 "address":"0x142069710",
-"symbol":"??1?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_142069710@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_142069710@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_142069710@@@56@@Scaleform@f4m_142069710@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_142069710@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_142069710@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_142069710@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_142069710@@@56@@Scaleform@f4m_142069710@@UNodeHashF@123@@23@@Scaleform@f4m_142069710@@QEAA@XZ",
+"symbol":"??1?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_142069710@@@345f4m_142069710@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_142069710@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_142069710@@@345f4m_142069710@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_142069710@@UNodeHashF@123@@23@@Scaleform@f4m_142069710@@QEAA@XZ",
 "size":162
 },
 {
@@ -90220,7 +90220,7 @@
 "functions":[
 {
 "address":"0x14207a720",
-"symbol":"?Add@SlotContainerType@AS3@GFx@Scaleform@f4m_14207a720@@QEAA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVSlotInfo@2345@@Z",
+"symbol":"?Add@SlotContainerType@AS3@GFx@Scaleform@f4m_14207a720@@QEAA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVSlotInfo@234@@Z",
 "size":513
 },
 {
@@ -90230,7 +90230,7 @@
 },
 {
 "address":"0x14207a930",
-"symbol":"?Add@Slots@AS3@GFx@Scaleform@f4m_14207a930@@IEAA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVSlotInfo@2345@@Z",
+"symbol":"?Add@Slots@AS3@GFx@Scaleform@f4m_14207a930@@IEAA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVSlotInfo@234@@Z",
 "size":573
 },
 {
@@ -90241,11 +90241,9 @@
 ],
 "symbols":{
 "??$add@UNodeRef@?$HashNode@V?$Ptr@UASStringNode@GFx@Scaleform@f4m_14207a930@@@Scaleform@f4m_14207a930@@KVASStringNodePtrHashFunc@AS3@GFx@23@@Scaleform@f4m_14207a930@@@?$HashSetBase@U?$HashNode@V?$Ptr@UASStringNode@GFx@Scaleform@f4m_14207a930@@@Scaleform@f4m_14207a930@@KVASStringNodePtrHashFunc@AS3@GFx@23@@Scaleform@f4m_14207a930@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@V?$Ptr@UASStringNode@GFx@Scaleform@f4m_14207a930@@@Scaleform@f4m_14207a930@@$0BEN@@23@V?$HashsetNodeEntry@U?$HashNode@V?$Ptr@UASStringNode@GFx@Scaleform@f4m_14207a930@@@Scaleform@f4m_14207a930@@KVASStringNodePtrHashFunc@AS3@GFx@23@@Scaleform@f4m_14207a930@@UNodeHashF@123@@23@@Scaleform@f4m_14207a930@@AEAAXPEAXAEBUNodeRef@?$HashNode@V?$Ptr@UASStringNode@GFx@Scaleform@f4m_14207a930@@@Scaleform@f4m_14207a930@@KVASStringNodePtrHashFunc@AS3@GFx@23@@12@_K@Z":"0x142057240",
-"??0SlotInfo@AS3@GFx@Scaleform@f4m_14207a720@@QEAA@AEBV01234@@Z":"0x142063420",
-"??0SlotInfo@AS3@GFx@Scaleform@f4m_14207a930@@QEAA@AEBV01234@@Z":"0x142063420",
+"??0SlotInfo@AS3@GFx@Scaleform@@QEAA@AEBV0123@@Z":"0x142063420",
 "??0State@TR@AS3@GFx@Scaleform@f4m_14207ad30@@QEAA@AEBV012345@@Z":"0x142063730",
-"??1SlotInfo@AS3@GFx@Scaleform@f4m_14207a720@@QEAA@XZ":"0x14206dde0",
-"??1SlotInfo@AS3@GFx@Scaleform@f4m_14207a930@@QEAA@XZ":"0x14206dde0",
+"??1SlotInfo@AS3@GFx@Scaleform@@QEAA@XZ":"0x14206dde0",
 "??HASString@GFx@Scaleform@f4m_14207a290@@QEBA?AV0123@AEBV0123@@Z":"0x1421ab780",
 "?Assign@Value@AS3@GFx@Scaleform@f4m_14207a290@@QEAAXAEBV12345@@Z":"0x142080fd0",
 "?Assign@Value@AS3@GFx@Scaleform@f4m_14207a290@@QEAAXAEBVASString@345@@Z":"0x1420810c0",
@@ -92964,8 +92962,7 @@
 }
 ],
 "symbols":{
-"??1SlotInfo@AS3@GFx@Scaleform@f4m_14208ef70@@QEAA@XZ":"0x14206dde0",
-"??1SlotInfo@AS3@GFx@Scaleform@f4m_14208efc0@@QEAA@XZ":"0x14206dde0",
+"??1SlotInfo@AS3@GFx@Scaleform@@QEAA@XZ":"0x14206dde0",
 "??_C@_04BHIIPFEC@base?$AA@":"0x142eb430c",
 "??_C@_04GPMDFGEJ@type?$AA@":"0x142d13058",
 "??_C@_04MEMAJGDJ@name?$AA@":"0x142d1edac",
@@ -94239,7 +94236,7 @@
 }
 ],
 "symbols":{
-"??0PropRef@AS3@GFx@Scaleform@f4m_14209b7a0@@QEAA@AEBVValue@1234@PEBVSlotInfo@1234@_K@Z":"0x142062010",
+"??0PropRef@AS3@GFx@Scaleform@f4m_14209b7a0@@QEAA@AEBVValue@1234@PEBVSlotInfo@123@_K@Z":"0x142062010",
 "??4PropRef@AS3@GFx@Scaleform@f4m_14209b410@@QEAAAEAV01234@AEBV01234@@Z":"0x142072030",
 "??4PropRef@AS3@GFx@Scaleform@f4m_14209b7a0@@QEAAAEAV01234@AEBV01234@@Z":"0x142072030",
 "??4PropRef@AS3@GFx@Scaleform@f4m_14209bef0@@QEAAAEAV01234@AEBV01234@@Z":"0x142072030",
@@ -94256,7 +94253,7 @@
 "?DAT_146577eb0@Scaleform@f4m_14209bef0@@3PEAVMemoryHeap@12@EA":"0x146577eb0",
 "?FindClassTraits@AS3@GFx@Scaleform@f4m_14209b7a0@@YAPEBVTraits@ClassTraits@1234@AEAVVM@1234@AEBVMultiname@1234@AEAVVMAppDomain@1234@@Z":"0x142099f20",
 "?FindFixedSlot@AS3@GFx@Scaleform@f4m_14209b410@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
-"?FindFixedSlot@AS3@GFx@Scaleform@f4m_14209b7a0@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
+"?FindFixedSlot@AS3@GFx@Scaleform@f4m_14209b7a0@@YAPEBVSlotInfo@123@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
 "?FindFixedSlot@AS3@GFx@Scaleform@f4m_14209bba0@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
 "?FindFixedSlot@AS3@GFx@Scaleform@f4m_14209bef0@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
 "?FindGOProperty@AS3@GFx@Scaleform@f4m_14209b7a0@@YAXAEAVPropRef@1234@AEAVVM@1234@AEBV?$ArrayLH@PEAVGlobalObject@fl@Instances@AS3@GFx@Scaleform@f4m_14209b7a0@@$01UArrayDefaultPolicy@6@@34@AEBVMultiname@1234@PEBVTraits@ClassTraits@1234@@Z":"0x14209af90",
@@ -95233,7 +95230,7 @@
 },
 {
 "address":"0x1420a1a20",
-"symbol":"?GetFunctionTraits_1420a1a20@VMAbcFile@AS3@GFx@Scaleform@f4m_1420a1a20@@QEAAPEAVTraits@InstanceTraits@2345@VMbiInd@Abc@2345@@Z",
+"symbol":"?GetFunctionTraits_1420a1a20@VMAbcFile@AS3@GFx@Scaleform@f4m_1420a1a20@@QEAAPEAVTraits@InstanceTraits@2345@VMbiInd@Abc@234@@Z",
 "size":217
 },
 {
@@ -95308,8 +95305,8 @@
 }
 ],
 "symbols":{
-"??$add@UNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@Scaleform@f4m_1420a1a20@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@@23@@Scaleform@f4m_1420a1a20@@AEAAXPEAXAEBUNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@12@_K@Z":"0x1420577a0",
-"??$findIndexAlt@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420a1a20@@@56@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@@23@@Scaleform@f4m_1420a1a20@@AEBA_JAEBVMbiInd@Abc@AS3@GFx@12@@Z":"0x1420583a0",
+"??$add@UNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420a1a20@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@@23@@Scaleform@f4m_1420a1a20@@AEAAXPEAXAEBUNodeRef@?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@12@_K@Z":"0x1420577a0",
+"??$findIndexAlt@VMbiInd@Abc@AS3@GFx@Scaleform@@@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420a1a20@@@345f4m_1420a1a20@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420a1a20@@UNodeHashF@123@@23@@Scaleform@f4m_1420a1a20@@AEBA_JAEBVMbiInd@Abc@AS3@GFx@1@@Z":"0x1420583a0",
 "?AssignUnsafe@Value@AS3@GFx@Scaleform@f4m_1420a1820@@QEAAXPEAVNamespace@fl@Instances@2345@@Z":"0x142180fa0",
 "?DAT_142d20df0@f4m_1420a1da0@@3NB":"0x142d20df0",
 "?FUN_142088350@f4m_1420a1d40@@YA_J_J0@Z":"0x142088350",
@@ -107772,7 +107769,7 @@
 "?AssignString@String@Scaleform@f4m_1420d94c0@@QEAAXPEBD_K@Z":"0x142124510",
 "?Clear@?$HashSetBase@U?$HashNode@KV?$SPtr@VFunction@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@K@45@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@K$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@KV?$SPtr@VFunction@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@K@45@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@@23@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142083cb0",
 "?Clear@?$HashSetBase@U?$HashNode@UKey@?$AbcMultinameHash@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@3456@V?$FixedSizeHash@UKey@?$AbcMultinameHash@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@AS3@GFx@Scaleform@f4m_1420d9e00@@@56@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@UKey@?$AbcMultinameHash@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@UKey@?$AbcMultinameHash@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@3456@V?$FixedSizeHash@UKey@?$AbcMultinameHash@V?$SPtr@VNamespace@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@AS3@GFx@Scaleform@f4m_1420d9e00@@@56@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@@23@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142083f40",
-"?Clear@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420d9e00@@@56@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420d9e00@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@3456@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@f4m_1420d9e00@@@56@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@@23@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142084320",
+"?Clear@?$HashSetBase@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@345f4m_1420d9e00@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@UNodeAltHashF@123@U?$AllocatorLH@VMbiInd@Abc@AS3@GFx@Scaleform@@$0BFE@@23@V?$HashsetCachedNodeEntry@U?$HashNode@VMbiInd@Abc@AS3@GFx@Scaleform@@V?$SPtr@VTraits@InstanceTraits@AS3@GFx@Scaleform@f4m_1420d9e00@@@345f4m_1420d9e00@@V?$FixedSizeHash@VMbiInd@Abc@AS3@GFx@Scaleform@@@57@@Scaleform@f4m_1420d9e00@@UNodeHashF@123@@23@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142084320",
 "?Clear@?$HashSetBase@V?$Ptr@UASStringNode@GFx@Scaleform@@@Scaleform@f4m_1420d9e00@@VASStringNodePtrHashFunc@AS3@GFx@23@V45623@U?$AllocatorLH@V?$Ptr@UASStringNode@GFx@Scaleform@@@Scaleform@f4m_1420d9e00@@$0BFE@@23@V?$HashsetEntry@V?$Ptr@UASStringNode@GFx@Scaleform@@@Scaleform@f4m_1420d9e00@@VASStringNodePtrHashFunc@AS3@GFx@23@@23@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x1420843d0",
 "?Clear@?$HashSetBase@V?$SPtr@VGASRefCountBase@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@V?$SPtr@VGASRefCountBase@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@@45@V645@U?$AllocatorLH@V?$SPtr@VGASRefCountBase@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$01@45@V?$HashsetCachedEntry@V?$SPtr@VGASRefCountBase@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@V?$SPtr@VGASRefCountBase@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@@45@@45@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142084460",
 "?Clear@?$HashSetBase@V?$SPtr@VGlobalObjectScript@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@V?$SPtr@VGlobalObjectScript@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@@45@V645@U?$AllocatorLH@V?$SPtr@VGlobalObjectScript@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@$01@45@V?$HashsetCachedEntry@V?$SPtr@VGlobalObjectScript@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@V?$FixedSizeHash@V?$SPtr@VGlobalObjectScript@fl@Instances@AS3@GFx@Scaleform@f4m_1420d9e00@@@AS3@GFx@Scaleform@f4m_1420d9e00@@@45@@45@@Scaleform@f4m_1420d9e00@@QEAAXXZ":"0x142084510",
@@ -109768,7 +109765,7 @@
 "?DAT_146577eb0@f4m_1420e8410@@3PEAVMemoryHeap@Scaleform@1@EA":"0x146577eb0",
 "?DAT_146577eb0@f4m_1420e84c0@@3PEAVMemoryHeap@Scaleform@1@EA":"0x146577eb0",
 "?FUN_1420c6890@f4m_1420e8f00@@YAXPEAUValue@AS3@GFx@Scaleform@1@@Z":"0x1420c6890",
-"?GetActivationInstanceTraits@VMFile@AS3@GFx@Scaleform@f4m_1420e8f00@@QEAAAEAVTraits@InstanceTraits@2345@VMbiInd@Abc@2345@@Z":"0x1420a1a20",
+"?GetActivationInstanceTraits@VMFile@AS3@GFx@Scaleform@f4m_1420e8f00@@QEAAAEAVTraits@InstanceTraits@2345@VMbiInd@Abc@234@@Z":"0x1420a1a20",
 "?IsOfType@VM@AS3@GFx@Scaleform@f4m_1420e8160@@QEBA_NAEBVValue@2345@AEBVTraits@ClassTraits@2345@@Z":"0x1420b4ac0",
 "?IsOfType@VM@AS3@GFx@Scaleform@f4m_1420e8230@@QEBA_NAEBVValue@2345@AEBVTraits@ClassTraits@2345@@Z":"0x1420b4ac0",
 "?POSITIVE_INFINITY@NumberUtil@GFx@Scaleform@f4m_1420e8a20@@YANXZ":"0x1421ae900",
@@ -109936,7 +109933,7 @@
 "?FUN_1421aca00@f4m_1420e86c0@@YAXPEAUASStringNode_1420e86c0@1@@Z":"0x1421aca00",
 "?FUN_142936bcc@f4m_1420e83b0@@YAXP6AXXZ@Z":"0x142936bcc",
 "?FUN_142c01110@f4m_1420e83b0@@YAXXZ":"0x142c01110",
-"?GetActivationInstanceTraits@VMFile@AS3@GFx@Scaleform@f4m_1420e8e80@@QEAAAEAVTraits@InstanceTraits@2345@VMbiInd@Abc@2345@@Z":"0x1420a1a20",
+"?GetActivationInstanceTraits@VMFile@AS3@GFx@Scaleform@f4m_1420e8e80@@QEAAAEAVTraits@InstanceTraits@2345@VMbiInd@Abc@234@@Z":"0x1420a1a20",
 "?PushNewOpCode@Tracer@AS3@GFx@Scaleform@f4m_1420e8e80@@AEAAXW4OpCode@Code@Abc@234@@Z":"0x1420c2b00",
 "?ReleaseInternal@Value@AS3@GFx@Scaleform@f4m_1420e8790@@AEAAXXZ":"0x1420c6890",
 "?ReleaseInternal@Value@AS3@GFx@Scaleform@f4m_1420e88c0@@AEAAXXZ":"0x1420c6890",
@@ -116151,7 +116148,7 @@
 "?DAT_146577eb0@f4m_14210a100@@3PEAVAllocator_14210a100@1@EA":"0x146577eb0",
 "?DAT_146577eb0@f4m_14210ab00@@3PEAUAllocator_14210ab00@1@EA":"0x146577eb0",
 "?FUN_1421088e0@f4m_14210a6f0@@YAXPEAPEAPEAVElement@1@0I@Z":"0x1421088e0",
-"?FUN_142109090@TreeRoot@Render@Scaleform@f4m_14210a460@@QEAAXAEBUColor@234@@Z":"0x142109090",
+"?FUN_142109090@TreeRoot@Render@Scaleform@f4m_14210a460@@QEAAXAEBVColor@23@@Z":"0x142109090",
 "?FUN_14210a880@f4m_14210ab00@@YAPEAUStringRef_14210ab00@1@PEAUValue_14210ab00@1@PEAU21@PEAX@Z":"0x14210a880",
 "?FUN_14210c1b0@MovieImpl@GFx@Scaleform@f4m_14210a460@@QEAAXXZ":"0x14210c1b0",
 "?FUN_14210ec90@f4m_14210a750@@YAXPEAUHandler_14210a750@1@@Z":"0x14210ec90",

@@ -19,6 +19,7 @@
 #include <new.h>
 #include <string.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadius;
 extern SettingT<GameSettingCollection> fCombatCoveredPathCoverSearchRadiusStartMin;
@@ -45,7 +46,6 @@ class BSNavmesh;
 class BSPathingCell;
 class Actor;
 struct BSFastNavmeshTriLocation;
-struct BSFastNavmeshEdgeHandle;
 class CombatPathingRequest;
 class CombatPathingSearchArea;
 class CombatNavmeshSearch;
@@ -87,13 +87,6 @@ struct BSFastNavmeshTriLocation
     unsigned char unknown01c[4];
 };
 
-// src: PDB 1.10.155 (member layout)
-struct BSFastNavmeshEdgeHandle
-{
-    unsigned __int64 unknown000;
-    unsigned short unknown008;
-    unsigned char unknown00a[0xE];
-};
 
 struct FindTriangleForLocationFilter
 {

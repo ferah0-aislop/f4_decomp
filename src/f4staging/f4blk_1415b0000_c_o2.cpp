@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415bc040
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -18,12 +19,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -240,12 +236,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -462,12 +453,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -684,12 +670,7 @@ public:
     class Codec3Axis4;
     class Codec3Axis5;
 
-    class DynamicStorage4
-    {
-    public:
-        typedef Codec3Axis4 Node;
-        hkArray<Codec3Axis4> m_nodes;
-    };
+    typedef ::hkcdStaticTree::DynamicStorage4 DynamicStorage4;
 
     class DynamicStorage5
     {
@@ -903,7 +884,7 @@ template <class Codec> struct DynamicStorage {
     hkArray<Codec> m_nodes;
 };
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 template <class Storage> struct Tree : Storage {
     hkAabb m_domain;
     struct NodeContext {
@@ -1042,7 +1023,7 @@ template <class Codec> struct DynamicStorage {
     hkArray<Codec> m_nodes;
 };
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 template <class Storage> struct Tree : Storage {
     hkAabb m_domain;
     struct NodeContext {

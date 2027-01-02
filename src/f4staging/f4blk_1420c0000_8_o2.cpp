@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 
 // @f4 0x1420c8040
@@ -908,22 +909,7 @@ class SPtr
     T* pObject;
 };
 
-class SlotInfo
-{
-public:
-    long ReadOnly : 2;
-    long DontEnum : 2;
-    long DontDelete : 2;
-    long Internal : 2;
-    long CppBinding : 2;
-    long BindType : 5;
-    long ValueInd : 17;
-    long Padding01;
-    Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::Instances::fl::Namespace> pNs;
-    Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::ClassTraits::Traits> CTraits;
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> File;
-    const Scaleform::GFx::AS3::Abc::TraitInfo* TI;
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 
 class SlotContainerType
 {
@@ -1096,22 +1082,7 @@ class SPtr
     T* pObject;
 };
 
-class SlotInfo
-{
-public:
-    long ReadOnly : 2;
-    long DontEnum : 2;
-    long DontDelete : 2;
-    long Internal : 2;
-    long CppBinding : 2;
-    long BindType : 5;
-    long ValueInd : 17;
-    long Padding01;
-    Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::Instances::fl::Namespace> pNs;
-    Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::ClassTraits::Traits> CTraits;
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> File;
-    const Scaleform::GFx::AS3::Abc::TraitInfo* TI;
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 
 class Slots
 {

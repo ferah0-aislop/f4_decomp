@@ -13,6 +13,7 @@
 #include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
 #include "Scaleform_GFx_StatMovieView.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x1422a2130
 namespace f4m_1422a2130 {
@@ -983,9 +984,6 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -1404,9 +1402,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 namespace Scaleform { namespace GFx { namespace AS3
 {
 class VTable;
-class SlotInfo
-{
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -2451,9 +2447,6 @@ class HashUncachedLH
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore

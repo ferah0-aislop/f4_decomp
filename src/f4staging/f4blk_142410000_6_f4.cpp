@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142410000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_REFCOUNTNTSIMPLCORE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <cstring>
@@ -7,6 +8,7 @@
 #include "Scaleform_LogConstants.h"
 #include "Scaleform_Render_ImageUse.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_RefCountNTSImplCore.h"
 
 // @f4 0x142416070
 namespace f4m_142416070 {
@@ -1548,13 +1550,7 @@ public:
     virtual void Release();
 };
 
-class RefCountNTSImplCore
-{
-protected:
-    mutable SInt32 RefCount;
-public:
-    virtual ~RefCountNTSImplCore();
-};
+using ::Scaleform::RefCountNTSImplCore;
 
 template<class C>
 class Ptr

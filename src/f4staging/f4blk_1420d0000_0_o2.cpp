@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_1420d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_SLOTINFO_COPY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <atomic>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x1420d0040
 namespace f4m_1420d0040 {
@@ -501,27 +503,7 @@ namespace Scaleform
                 __int64 Index;
             };
 
-            // src: PDB 1.10.155 (class, the bit fields and members, the copy constructor, the destructor)
-            class SlotInfo
-            {
-            public:
-                SlotInfo(const SlotInfo& other);
-                ~SlotInfo();
-
-            private:
-                long ReadOnly : 2;
-                long DontEnum : 2;
-                long DontDelete : 2;
-                long Internal : 2;
-                long CppBinding : 2;
-                long BindType : 5;
-                long ValueInd : 17;
-                long Padding01;
-                SPtr<const Instances::fl::Namespace> pNs;
-                mutable SPtr<const ClassTraits::Traits> CTraits;
-                SPtr<VMAbcFile> File;
-                const Abc::TraitInfo* TI;
-            };
+            using ::Scaleform::GFx::AS3::SlotInfo;
 
             // src: PDB 1.10.155 (class, members Size, VArray and KVHashSet, the nested Pair, SetType, SetKey)
             class SlotContainerType

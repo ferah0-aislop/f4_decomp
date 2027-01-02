@@ -7,6 +7,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_AS3_ThunkInfo.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 // @f4 0x1420d9140
 namespace f4m_1420d9140 {
@@ -2084,12 +2085,7 @@ namespace Scaleform
                 class File;
                 struct ExceptionInfo;
 
-                // src: PDB 1.10.155 (class, member Ind)
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
+                using ::Scaleform::GFx::AS3::Abc::MbiInd;
             }
 
             namespace InstanceTraits

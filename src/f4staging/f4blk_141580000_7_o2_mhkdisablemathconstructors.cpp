@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x141587000
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -571,10 +572,7 @@ struct DynamicStorage
 	__forceinline const CodecType* getNode(int index, bool useCache) const { (void)useCache; return &m_nodes[index]; }
 };
 
-// src: PDB 1.10.155
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4>
-{
-};
+using ::hkcdStaticTree::DynamicStorage4;
 
 // src: PDB 1.10.155
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5>

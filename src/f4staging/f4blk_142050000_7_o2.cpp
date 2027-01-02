@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 // @f4 0x142057030
 namespace f4m_142057030 {
@@ -578,7 +579,7 @@ public:
 }}
 
 namespace GFx { namespace AS3 {
-namespace Abc { class MbiInd { public: int32_t v; }; }
+namespace Abc { using ::Scaleform::GFx::AS3::Abc::MbiInd; }
 namespace InstanceTraits {
 class Traits : public RefCountBaseGC<0x148> {};
 }

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkcdDynamicTree_CodecRawUint.h"
 
 // @f4 0x141f38040
 namespace f4m_141f38040 {
@@ -435,7 +436,7 @@ namespace hkcdDynamicTree {
     struct AnisotropicMetric;
 }
 namespace hkcdDynamicTree {
-    struct CodecRawUint;
+    using ::hkcdDynamicTree::CodecRawUint;
 }
 namespace hkcdDynamicTree {
     class DefaultTree48Storage;
@@ -473,10 +474,6 @@ namespace hkcdDynamicTree {
     };
 }
 namespace hkcdDynamicTree {
-    // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:80  (size 0x30)
-    struct CodecRawUint : public hkcdDynamicTree::CodecRaw<unsigned int>
-    {
-    };
 }
 namespace hkcdDynamicTree {
     // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:84  (size 0x1)

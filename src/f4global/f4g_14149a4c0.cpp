@@ -1,4 +1,5 @@
 #define JSON_PATHARGUMENT_CONSTRUCTOR_MEMBERS
+#define JSON_OURFEATURES_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string>
 #include <vector>
@@ -14,6 +15,7 @@
 #include "Json_CommentPlacement.h"
 #include "Json_ValueType.h"
 #include "Json_PathArgument.h"
+#include "Json_OurFeatures.h"
 namespace Json {
 typedef int Int;
 typedef unsigned int UInt;
@@ -672,19 +674,6 @@ std::ostream& operator<<(std::ostream&, const Value& root);
 #endif
 #endif
 namespace Json {
-class OurFeatures {
-public:
-  static OurFeatures all();
-  OurFeatures();
-  bool allowComments_;
-  bool strictRoot_;
-  bool allowDroppedNullPlaceholders_;
-  bool allowNumericKeys_;
-  bool allowSingleQuotes_;
-  bool failIfExtra_;
-  bool rejectDupKeys_;
-  int stackLimit_;
-};  
 class OurReader {
 public:
   typedef char Char;

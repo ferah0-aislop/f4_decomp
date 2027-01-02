@@ -3,6 +3,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
 #endif
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 extern int DAT_142dcc0f0[4];   // per-type triangle counts (game data)
 
 template<class T0, class T1> struct hkcdStaticMeshTree;
@@ -24,10 +26,8 @@ namespace hkcdStaticTree {
     struct Codec3Axis5;
 }
 namespace hkcdStaticTree {
-    class DynamicStorage4;
 }
 namespace hkcdStaticTree {
-    class DynamicStorage5;
 }
 struct hknpCompressedMeshShapeTreeDataRun;
 struct hknpCompressedMeshShapeTreeDataRunData;
@@ -53,11 +53,6 @@ namespace hkcdStaticTree {
     };
 }
 namespace hkcdStaticTree {
-    // Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:81  (size 0x10)
-    class DynamicStorage4 : public hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis4>
-    {
-    public:
-    };
 }
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictreecodecs.h:212  (size 0x5)
@@ -75,11 +70,6 @@ namespace hkcdStaticTree {
     };
 }
 namespace hkcdStaticTree {
-    // Havok/geometry/internal/datastructures/statictree/hkcdstatictreestorages.h:91  (size 0x10)
-    class DynamicStorage5 : public hkcdStaticTree::DynamicStorage<hkcdStaticTree::Codec3Axis5>
-    {
-    public:
-    };
 }
 namespace hkcdStaticTree {
     // Havok/geometry/internal/datastructures/statictree/hkcdstatictree.h:39  (size 0x30)

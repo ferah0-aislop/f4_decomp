@@ -5,6 +5,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // src: PC_PDB_2019 0x1420e4680 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -523,25 +524,6 @@ namespace Scaleform
                 __int64 Index;
             };
 
-            // src: PDB 1.10.155 (class, the bit fields and members, GetSlotValueUnsafe)
-            class SlotInfo
-            {
-            public:
-                CheckResult GetSlotValueUnsafe(Value&, Object*) const;
-
-                long ReadOnly : 2;
-                long DontEnum : 2;
-                long DontDelete : 2;
-                long Internal : 2;
-                long CppBinding : 2;
-                long BindType : 5;
-                long ValueInd : 17;
-                long Padding01;
-                SPtr<const Instances::fl::Namespace> pNs;
-                SPtr<const ClassTraits::Traits> CTraits;
-                SPtr<VMAbcFile> File;
-                const Abc::TraitInfo* TI;
-            };
 
             // src: PDB 1.10.155 (class, members FirstOwnSlotNum, Parent, VArray and Set, the nested Pair, GetSlotInfo)
             class Slots

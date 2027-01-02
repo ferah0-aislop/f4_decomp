@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x14209b410
 namespace f4m_14209b410 {
@@ -1314,7 +1315,7 @@ extern const TypeInfo DAT_142ebe2d0;   // the verify error's type info (src: PDB
 
 class Object;
 class Traits;
-class SlotInfo;
+using ::Scaleform::GFx::AS3::SlotInfo;
 namespace Instances
 {
 namespace fl
@@ -1746,28 +1747,7 @@ public:
 
 // src: PDB 1.10.155 (class, the bind types of a slot, the bit field of the first word, IsCode, IsMethod, the
 // indexes of the value; IsClass stays out of line)
-class SlotInfo
-{
-public:
-    enum BindingType
-    {
-        BT_ValueArray = 1,
-        BT_ConstChar = 10,
-        BT_Code = 11
-    };
 
-private:
-    long ReadOnly : 2;
-    long DontEnum : 2;
-    long DontDelete : 2;
-    long Internal : 2;
-    long CppBinding : 2;
-    long BindType : 5;
-    long ValueInd : 17;
-    long Padding01;
-    unsigned char unknown008[0x18];
-    const Abc::TraitInfo* TI;
-};
 
 // src: PDB 1.10.155 (class template, member pObject, GetPtr)
 template <class T>

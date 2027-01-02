@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "Json_ValueType.h"
+#include "Json_OurFeatures.h"
 
 // @f4 0x141492300
 namespace f4m_141492300 {
@@ -82,17 +83,7 @@ private:
   unsigned long long limit_;
 };
 
-struct OurFeatures {
-  bool allowComments_;
-  bool strictRoot_;
-  bool allowDroppedNullPlaceholders_;
-  bool allowNumericKeys_;
-  bool allowSingleQuotes_;
-  bool failIfExtra_;
-  bool rejectDupKeys_;
-  bool allowSpecialFloats_;
-  int stackLimit_;
-};
+using ::Json::OurFeatures;
 
 class OurReader {
 public:

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "VisitAction.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b52050
 namespace f4m_141b52050 {
@@ -121,7 +122,6 @@ BSJobs::JobListLocal::JobListLocal(const BSFixedString& arName, unsigned char au
 
 // @f4 0x141b52230
 namespace f4m_141b52230 {
-class BSCriticalSection { public: CRITICAL_SECTION cs; };
 class BSThread {
 public:
     BSThread();

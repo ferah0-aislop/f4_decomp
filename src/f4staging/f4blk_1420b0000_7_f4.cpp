@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 #include "Scaleform_GFx_AS3_Abc_NamespaceKind.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x1420b7460
 namespace f4m_1420b7460 {
@@ -817,7 +818,7 @@ class RefCountCollector;
 class Object;
 class Class;
 class Traits;
-class SlotInfo;
+using ::Scaleform::GFx::AS3::SlotInfo;
 class VM;
 class VMAppDomain;
 
@@ -1276,27 +1277,6 @@ struct TraitInfo
 };
 }
 
-// src: PDB 1.10.155 (class, the bit fields and members, the binding-type enumerators, IsClass, GetDataType)
-class SlotInfo
-{
-public:
-    enum BindingType
-    {
-        BT_Unknown = 0,
-        BT_ValueArray = 1
-    };
-
-    long ReadOnly : 2;
-    long DontEnum : 2;
-    long DontDelete : 2;
-    long Internal : 2;
-    long CppBinding : 2;
-    long BindType : 5;
-    long ValueInd : 17;
-    long Padding01;
-    unsigned char unknown008[0x18];
-    const Abc::TraitInfo* TI;
-};
 
 // src: PDB 1.10.155 (class template, member pObject)
 template <class T>

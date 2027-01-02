@@ -4,6 +4,7 @@
 #endif
 #include "hkPlanarPrelude.h"
 #include "hknpSolverInfo.h"
+#include "hknpThreadSafetyCheck.h"
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, int V2> class hkPtrAndInt;
@@ -143,7 +144,6 @@ class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
 struct hknpStepInput;
 class hknpSurfaceVelocity;
-class hknpThreadSafetyCheck;
 class hknpTriangleShape;
 class hknpTyremarksInfo;
 class hknpTyremarksWheel;
@@ -477,20 +477,6 @@ class hkCriticalSection
 {
 public:
 	_RTL_CRITICAL_SECTION m_section;
-};
-class hknpThreadSafetyCheck
-{
-public:
-	struct State;
-	struct State
-	{
-		unsigned int m_numReaders : 5;
-		unsigned int m_numWriters : 3;
-		unsigned int m_writerThreadId : 24;
-	};
-	hknpThreadSafetyCheck::State m_state;
-	hkCriticalSection m_criticalSection;
-	hkBool m_enabled;
 };
 struct hknpWorldCinfo
 {

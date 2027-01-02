@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "HitData.h"
 
 // @f4 0x140da5e20
 namespace f4m_140da5e20 {
@@ -16,17 +17,11 @@ extern "C" unsigned DAT_1438cce00;
 extern "C" void* DAT_1459d6fd0;
 extern "C" void* DAT_145aa4388;
 
-struct HitData;
 struct Actor;
 struct NiAVObject;
 struct AIProcess;
 
 
-struct HitData {
-    char pad0[0xc4];
-    unsigned int uiFlags;      // src: PDB 1.10.155
-    BGSEquipIndex equipIndex;  // src: PDB 1.10.155
-};
 
 struct TBO_InstanceData {
     void* vtable;
@@ -94,7 +89,7 @@ void Actor::CreateBloodOnWeapon(float afDamage, const HitData& arHitData, Actor*
         return;
 
     AIProcess* pCurrentProcess = (AIProcess*)this->pCurrentProcess;
-    BGSEquipIndex equipIndex = arHitData.equipIndex;
+    BGSEquipIndex equipIndex = arHitData.EquipIndex;
     if (apTarget == nullptr)
         return;
 

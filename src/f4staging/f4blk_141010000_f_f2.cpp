@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 
 // @f4 0x14101fbb0
@@ -58,9 +59,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
         : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t uiEdgeData[3];
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:
@@ -413,9 +411,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle {
         : BSFastNavmeshTriHandle(arRhs), Location(arRhs.Location) {}
 };
 
-struct BSFastNavmeshEdgeHandle {
-    uint64_t uiEdgeData[3];
-};
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
 public:

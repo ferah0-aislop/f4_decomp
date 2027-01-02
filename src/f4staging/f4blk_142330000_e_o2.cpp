@@ -446,9 +446,6 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 }
 namespace Scaleform { namespace Render {
 struct AttributeType

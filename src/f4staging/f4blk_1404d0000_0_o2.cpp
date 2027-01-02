@@ -7,6 +7,7 @@
 #include <math.h>
 #include "Actor.h"
 #include "ConditionCheckParams.h"
+#include "HitData.h"
 
 // @f4 0x1404d0090
 namespace f4m_1404d0090 {
@@ -1085,15 +1086,6 @@ bool FUN_1404d0b40(void* unk1, void* unk2, void* unk3, float* result)
 
 // @f4 0x1404d0c90
 namespace f4m_1404d0c90 {
-// stand-in: HitData (what the actor was last hit by)
-struct HitData {
-    bool IsCritical() const { return (m_flags >> 3) & 1; }
-
-    uint8_t pad00[0xc4];
-    uint32_t m_flags;                   // c4
-    uint8_t pad0c8[0xd0 - 0xc8];
-    int32_t m_location;                 // d0
-};
 class Actor;
 
 // stand-in: TESObjectREFR

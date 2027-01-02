@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "ARCHIVE_TYPE.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b5a370
 namespace f4m_141b5a370 {
@@ -174,11 +175,6 @@ bool ArchiveManager::OpenMasterArchives()
 
 // @f4 0x141b5a970
 namespace f4m_141b5a970 {
-// src: PC_PDB_2019 (sizes); only the file name is read here
-struct BSCriticalSection
-{
-    uint8_t data[40];
-};
 
 class BSFile {
 public:

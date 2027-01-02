@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hkcdDynamicTree_Codec32.h"
 
 class hknpBody;
 class hknpShapeKeyMask;
@@ -251,15 +252,6 @@ __forceinline void _transformAabbIntoLocalSpace(const hkTransformf& localToWorld
 
 namespace hkcdDynamicTree
 {
-struct Codec32
-{
-    __forceinline hkUint32 getData() const { return m_children[1]; }
-
-    float m_min[3];
-    hkUint32 m_parent;
-    float m_max[3];
-    hkUint16 m_children[2];
-};
 
 struct DynamicStorage16;
 

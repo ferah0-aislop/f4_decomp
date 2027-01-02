@@ -6,6 +6,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSFASTNAVMESHEDGEHANDLE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -16,6 +17,7 @@
 #include <math.h>
 #include <new>
 #include "BSNavmeshVertex.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14078a0b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -125,10 +127,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-// src: PC_PDB_2019 (BSFastNavmeshEdgeHandle, 24 bytes)
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
 // src: PC_PDB_2019 (BSPathingAvoidNode, 36 bytes)
 class BSPathingAvoidNode {

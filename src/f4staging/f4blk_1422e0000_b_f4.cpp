@@ -7,6 +7,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1422eb040
 namespace f4m_1422eb040 {
@@ -979,18 +980,7 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
+using ::Scaleform::Render::Color;
 }}
 namespace Scaleform { namespace Render {
 class Cxform
@@ -1677,18 +1667,7 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
+using ::Scaleform::Render::Color;
 }}
 namespace Scaleform { namespace Render {
 class Cxform
@@ -2365,18 +2344,7 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
+using ::Scaleform::Render::Color;
 }}
 namespace Scaleform { namespace Render {
 class Cxform

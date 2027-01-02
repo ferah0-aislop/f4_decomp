@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define BSFASTNAVMESHEDGEHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x140789ce0
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -82,17 +84,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// src: PDB 1.10.155 (base, member iEdgeIndex at offset 0x10, the constructors and the copy assignment, the size, 0x18)
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& aNavMeshEdgeHandle);
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle& aTriangleHandle, int aiEdgeIndex);
-    BSFastNavmeshEdgeHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle, int aiEdgeIndex);
-    BSFastNavmeshEdgeHandle();
-    BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& aNavMeshEdgeHandle);
-
-    int iEdgeIndex;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle>
 // (the parameter names are ours), members at their offsets, the destructor, the constructors and the copy

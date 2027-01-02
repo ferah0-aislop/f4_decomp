@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hknpSolverInfo.h"
 #include "hkPlanarPrelude.h"
+#include "hknpThreadSafetyCheck.h"
 
 // @f4 0x141f97980
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -154,7 +155,6 @@ class hknpSpaceSplitter;
 struct hknpSpaceSplitterData;
 struct hknpStepInput;
 class hknpSurfaceVelocity;
-class hknpThreadSafetyCheck;
 class hknpTriangleShape;
 struct hknpTyremarkPoint;
 class hknpTyremarksInfo;
@@ -390,22 +390,6 @@ class hkCriticalSection
 {
 public:
 	_RTL_CRITICAL_SECTION m_section;
-};
-class hknpThreadSafetyCheck
-{
-public:
-	struct State;
-	struct State
-	{
-		unsigned int m_numReaders : 5;
-		unsigned int m_numWriters : 3;
-		unsigned int m_writerThreadId : 24;
-	};
-	void acquireReadAccess();
-	void releaseReadAccess();
-	hknpThreadSafetyCheck::State m_state;
-	hkCriticalSection m_criticalSection;
-	hkBool m_enabled;
 };
 struct hknpWorldCinfo
 {

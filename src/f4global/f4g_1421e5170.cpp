@@ -1,6 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp, DisplayObject::CreateCharacterHandle
 // src: PC_PDB_2019 0x1421e5170
 // Note: Ptr<C>::operator=(C&) uses __forceinline, which is what the library's SF_INLINE on it (Kernel/SF_RefCount.h:457) expands to on MSVC (Kernel/SF_Types.h:388).
+#define SCALEFORM_GFX_STRING_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#include "Scaleform_GFx_String.h"
 typedef unsigned __int64 UPInt;
 typedef unsigned short UInt16;
 
@@ -89,14 +91,6 @@ public:
     }
 };
 
-class String
-{
-    void* pData;
-public:
-    String();
-    ~String();
-    void operator += (const char* str);
-};
 
 class ASStringManager
 {

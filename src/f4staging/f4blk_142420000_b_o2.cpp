@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_FilterType.h"
+#include "Scaleform_Render_Color.h"
 
 
 // @f4 0x14242b510
@@ -219,12 +220,7 @@ struct PointF
     float x, y;
 };
 
-// 32-bit RGBA color, channel order is blue, green, red, alpha.
-class Color
-{
-public:
-    UByte Blue, Green, Red, Alpha;
-};
+using ::Scaleform::Render::Color;
 
 using ::Scaleform::Render::FilterType;
 

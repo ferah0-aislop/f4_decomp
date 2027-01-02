@@ -925,9 +925,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }
@@ -1819,9 +1816,6 @@ class GlobalSlotIndex;
 class AbsoluteIndex;
 class Multiname;
 class PropRef;
-struct SlotInfo {
-    enum Attribute {};
-};
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}
     operator bool() const { return Result; }

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b4a560
 namespace f4m_141b4a560 {
@@ -24,9 +25,6 @@ public:
     unsigned char reserved[88];
 };
 
-struct BSCriticalSection {
-    unsigned char reserved[40];
-};
 
 struct BSEventFlag {
     void* handle;
@@ -97,9 +95,6 @@ Streamer::~Streamer()
 // @f4 0x141b4af70
 namespace f4m_141b4af70 {
 extern "C" {
-struct BSCriticalSection {
-  char section[40];
-};
 __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection *);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection *);
 __declspec(dllimport) int __stdcall SetEvent(void *);

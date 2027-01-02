@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1407830f0
 namespace f4m_1407830f0 {
@@ -1000,10 +1001,6 @@ struct BSFastNavmeshTriLocation
     unsigned __int64 uiStorage[4];
 };
 
-struct BSFastNavmeshEdgeHandle
-{
-    unsigned __int64 uiStorage[3];
-};
 
 template <class T_LOCATION, class T_EDGE>
 class AStarNode

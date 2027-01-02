@@ -5,6 +5,7 @@
 #define HKVOLATILE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkcdRay.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 extern const hkUint32 DAT_142dbe8c0[33];       // shape key masks, by the number of bits in use
 extern const signed char DAT_142dcb8d0[64][4]; // child order, by the outcome of the six comparisons
@@ -671,8 +672,6 @@ namespace hkcdStaticTree
 	// src: PDB 1.10.155 (class)
 	class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 
-	// src: PDB 1.10.155 (class)
-	class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
 
 	// src: PDB 1.10.155 (class and members)
 	template <typename STORAGE>

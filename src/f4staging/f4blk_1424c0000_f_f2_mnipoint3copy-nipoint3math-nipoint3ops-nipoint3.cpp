@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <math.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1424cffd0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -92,10 +93,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 struct BSPathSmootherPOV
 {

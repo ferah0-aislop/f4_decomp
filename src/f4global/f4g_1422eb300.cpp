@@ -3,6 +3,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_Color.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1422eb300
@@ -304,18 +305,6 @@ public:
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry

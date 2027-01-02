@@ -129,9 +129,6 @@ class CallFrame;
 class GlobalSlotIndex;
 class PropRef;
 
-struct SlotInfo {
-    enum Attribute {};
-};
 
 struct CheckResult {
     CheckResult(bool r) : Result(r) {}

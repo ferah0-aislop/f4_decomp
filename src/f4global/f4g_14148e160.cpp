@@ -24,23 +24,6 @@ public:
     };
 };
 
-class OurReader {
-public:
-    typedef const char* Location;
-    enum TokenType { tokenEndOfStream = 0 };
-    class Token {
-    public:
-        TokenType type_;
-        Location start_;
-        Location end_;
-    };
-    class ErrorInfo {
-    public:
-        Token token_;
-        std::string message_;
-        Location extra_;
-    };
-};
 }
 // std::deque<Json::Reader::ErrorInfo>::_Make_iter  // src: modding community (Buffout 4 PDB)
 template std::deque<Json::Reader::ErrorInfo>::iterator std::deque<Json::Reader::ErrorInfo>::_Make_iter(std::deque<Json::Reader::ErrorInfo>::const_iterator) const;

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1421391d0
 namespace f4m_1421391d0 {
@@ -98,7 +99,7 @@ public:
     volatile T Value;
     void operator=(T val) { AtomicOps::Store_Release(&Value, val); }
 };
-struct Color { uint32_t Raw; };
+using ::Scaleform::Render::Color;
 class Palette
 {
 public:

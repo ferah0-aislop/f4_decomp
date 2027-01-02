@@ -41,9 +41,6 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
@@ -650,11 +647,6 @@ public:
 }}
 namespace Scaleform {
 class RefCountImplCore
-{
-protected:
-public:
-};
-class RefCountNTSImplCore
 {
 protected:
 public:

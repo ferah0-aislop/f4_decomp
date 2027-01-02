@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
+#include "hkcdSimdTree.h"
 
 // @f4 0x1416866b0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -213,7 +214,6 @@ struct hknpCollisionFlags { hkUint32 m_flags; };
 struct hknpMotionId { hkUint32 m_value; };
 struct hknpBodyQualityId { hkUint8 m_value; };
 struct hkAabb16 { hkUint16 m_min[4]; hkUint16 m_max[4]; };
-struct hkcdSimdTree { hkUint64 m_pad[3]; };
 
 template <typename T>
 struct hknpSparseCompactMap

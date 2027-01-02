@@ -1,12 +1,8 @@
 #include "f4_common.h"
 #include "IMemoryStore.h"
+#include "BSCriticalSection.h"
 extern void* DAT_142c17538;
 extern void* DAT_142c17530;
-class BSCriticalSection
-{
-public:
-    char cs[0x28];
-};
 class BSAutoLockCS
 {
 public:

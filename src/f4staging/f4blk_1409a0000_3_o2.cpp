@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "CombatMathUtilities_NiMatrix3.h"
 
 // @f4 0x1409a3060
 namespace f4m_1409a3060 {
@@ -1059,10 +1060,7 @@ class AABB : public Shape {
 public:
   NiPoint3 Min, Max;
 };
-class __declspec(align(16)) NiMatrix3 {
-public:
-  float m_pEntry[3][4];
-};
+using ::CombatMathUtilities::NiMatrix3;
 class Box : public Shape {
 public:
   NiMatrix3 Orientation;

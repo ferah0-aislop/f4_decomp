@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b5c310
 namespace f4m_141b5c310 {
@@ -291,12 +292,6 @@ public:
     unsigned char unk008[0x1a8]; // 0x008
 };
 
-// src: PDB 1.10.155 (BSCriticalSection, 0x28 bytes)
-class BSCriticalSection
-{
-public:
-    unsigned char unk000[0x28]; // 0x00
-};
 
 // src: PDB 1.10.155 (Archive, 0x260 bytes)
 class Archive : public BSFile, public NiRefObject, public BSArchive

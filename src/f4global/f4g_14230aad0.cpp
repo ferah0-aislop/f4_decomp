@@ -1,12 +1,9 @@
+#define SCALEFORM_REFCOUNTNTSIMPLCORE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_RefCountNTSImplCore.h"
 
 namespace Scaleform {
 
-class RefCountNTSImplCore {
-public:
-    virtual ~RefCountNTSImplCore();
-    int RefCount;
-};
 
 class RefCountNTSImpl : public RefCountNTSImplCore {
 };

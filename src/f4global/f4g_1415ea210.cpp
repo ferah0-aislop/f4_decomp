@@ -1,6 +1,7 @@
 #include "f4_common.h"
 
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 // hknpShapeKeyPath: masks of the bits already used, by path length
 extern "C" const hkUint32 DAT_142dbe8c0[];
@@ -247,13 +248,6 @@ public:
     int m_nodesCapacityAndFlags;
 };
 
-class DynamicStorage5
-{
-public:
-    void* m_nodes;
-    int m_nodesSize;
-    int m_nodesCapacityAndFlags;
-};
 
 template <typename STORAGE>
 class Tree : public STORAGE

@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_AbsoluteIndex.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x1420e7660
 namespace f4m_1420e7660 {
@@ -2681,26 +2682,7 @@ namespace Scaleform
 
             using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
-            // src: PDB 1.10.155 (class, the bit fields and members, GetSlotValueUnsafe)
-            class SlotInfo
-            {
-            public:
-                CheckResult GetSlotValueUnsafe(Value&, Object*) const;
-                CheckResult SetSlotValue(VM&, const Value&, Object* const) const;
-
-                long ReadOnly : 2;
-                long DontEnum : 2;
-                long DontDelete : 2;
-                long Internal : 2;
-                long CppBinding : 2;
-                long BindType : 5;
-                long ValueInd : 17;
-                long Padding01;
-                SPtr<const Instances::fl::Namespace> pNs;
-                SPtr<const ClassTraits::Traits> CTraits;
-                SPtr<VMAbcFile> File;
-                const Abc::TraitInfo* TI;
-            };
+            using ::Scaleform::GFx::AS3::SlotInfo;
 
             // src: PDB 1.10.155 (class, members FirstOwnSlotNum, Parent, VArray and Set, the nested Pair, GetSlotInfo)
             class Slots

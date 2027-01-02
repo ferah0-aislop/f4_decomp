@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1422ea800
 namespace f4m_1422ea800 {
@@ -684,18 +685,7 @@ public:
 
 namespace Render {
 
-class Color {
-public:
-    union {
-        uint32_t Raw;
-        struct {
-            uint8_t Blue;
-            uint8_t Green;
-            uint8_t Red;
-            uint8_t Alpha;
-        } Channels;
-    };
-};
+using ::Scaleform::Render::Color;
 
 }
 

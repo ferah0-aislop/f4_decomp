@@ -39,6 +39,7 @@
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_String.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -270,11 +271,6 @@ namespace Scaleform
             }
         };
 
-        class String
-        {
-        public:
-            void* pData;
-        };
 
         struct MemberValue
         {

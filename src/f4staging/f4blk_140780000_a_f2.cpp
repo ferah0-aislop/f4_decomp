@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSNavmeshVertex.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14078a3d0
 namespace f4m_14078a3d0 {
@@ -417,11 +418,6 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// src: PDB 1.10.155
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 // src: PDB 1.10.155
 struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase

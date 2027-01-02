@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_Abc_MbiInd.h"
 
 
 // @f4 0x1420a1790
@@ -627,10 +628,7 @@ public:
 };
 
 namespace Abc {
-class MbiInd {
-public:
-    int Ind;
-};
+using ::Scaleform::GFx::AS3::Abc::MbiInd;
 }
 
 namespace InstanceTraits {

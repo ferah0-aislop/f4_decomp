@@ -19,6 +19,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <new>
+#include "hknpThreadSafetyCheck.h"
 
 // @f4 0x142530f70
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -171,14 +172,6 @@ public:
 
 extern MovementAvoidBoxResultSignal* DAT_1458ceb18;   // DAT_1458ceb18 placeholder from the shared map's unnamed globals
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    uint8_t unknown000[0x38];
-};
 
 // The scoped read access hknpWorld's accessors use (the name and member name are ours; its shape is what the
 // kept copies of getBody 0x140067ee0 and getCollisionFilter 0x140254010 need)

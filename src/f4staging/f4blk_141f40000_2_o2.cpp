@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <windows.h>
+#include "hkcdDynamicTree_CodecRawUint.h"
 
 // @f4 0x141f420e0
 namespace f4m_141f420e0 {
@@ -820,7 +821,7 @@ template <class S> struct Tree
 }
 
 namespace hkcdDynamicTree {
-struct CodecRawUint { char pad[0x28]; unsigned int m_data; };
+using ::hkcdDynamicTree::CodecRawUint;
 struct DynamicStorage32;
 struct DefaultTree48Storage;
 template <class S> struct Tree

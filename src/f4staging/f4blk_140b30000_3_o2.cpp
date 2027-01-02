@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "UIMessageQueue.h"
 
 // @f4 0x140b33060
 namespace f4m_140b33060 {
@@ -173,19 +174,12 @@ struct Scope140b33740
     uint32_t saved;
 };
 
-class UIMessageQueue;
 
 extern "C" BSFixedString* FUN_14204b370();
 extern "C" void FUN_14204cb90(UIMessageQueue* queue, const BSFixedString& message, int type);
 extern "C" void FUN_141b41d40(void* str, const char* text);
 extern "C" int atexit(void (*func)());
 
-class UIMessageQueue
-{
-public:
-    virtual void Unk00();
-    virtual void Push(const BSFixedString& message);
-};
 
 class Base48
 {

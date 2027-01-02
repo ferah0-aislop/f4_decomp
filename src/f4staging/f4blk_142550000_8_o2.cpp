@@ -8,6 +8,7 @@
 #include <math.h>
 #include <float.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x142558010
 namespace f4m_142558010 {
@@ -458,10 +459,6 @@ struct Sphere
 };
 
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 struct BSPathSmootherPOV
 {

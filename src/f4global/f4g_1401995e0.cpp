@@ -18,6 +18,7 @@
 #include "TESForm.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "DEFAULT_OBJECT.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t auiSize)
@@ -598,13 +599,6 @@ public:
     static void Destroy(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle);
 };
 
-// src: PDB 1.10.155 (class, the size, 0x58; untouched members are not used here)
-class BGSAnimationSubGraphDataSingleton
-{
-public:
-    bool RetrieveSubGraphData(unsigned int auiRaceID, const SubgraphIdentifier& arIdentifier, BSFixedString& arSubGraphRoot,
-                              BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arUnusedAnimationPathA) const;
-};
 
 extern BGSAnimationSubGraphDataSingleton* DAT_1458ced70;  // the singleton's pinstanceS (src: PDB 1.10.155)
 extern TESBoundObject* DAT_1459dcbb0;                     // StimpakObject's pForm (src: PDB 1.10.155)

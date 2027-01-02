@@ -6,6 +6,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_Color.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 }
@@ -342,18 +343,6 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-class Color
-{
-public:
-    struct Rgb32
-    {
-    };
-    union
-    {
-        Rgb32   Channels;
-        UInt32  Raw;
-    };
-};
 }}
 namespace Scaleform { namespace Render {
 class Cxform

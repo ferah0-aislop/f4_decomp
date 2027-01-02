@@ -1,4 +1,6 @@
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 extern const __m128i DAT_142dbe6d0;
 extern const __m128i DAT_142dbe6c0;
 extern const __m128i DAT_142dbe6b0;
@@ -12,8 +14,6 @@ struct Codec3Axis5;
 template <class Codec> struct DynamicStorage {
   hkArray<Codec> m_nodes;
 };
-class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 template <class Storage> struct Tree : Storage {
   hkAabb m_domain;
 };

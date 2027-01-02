@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x140869810
 namespace f4m_140869810 {
@@ -10,10 +11,6 @@ struct CombatNavmeshSearchNode
     uint64_t unk00, unk08, unk10, unk18, unk20;
 };
 
-struct BSFastNavmeshEdgeHandle
-{
-    uint64_t unk00, unk08, unk10;
-};
 
 template <class TNode, class TEdge>
 struct AStarNode
@@ -93,10 +90,6 @@ public:
     unsigned char depth, flags;
 };
 
-struct BSFastNavmeshEdgeHandle {
-    BSNavmeshTriangleHandle triangle;
-    unsigned edge;
-};
 
 template <class Location, class Edge>
 class AStarNode {

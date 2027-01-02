@@ -3,19 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSCriticalSection.h"
 
 // @f4 0x141b1e630
 namespace f4m_141b1e630 {
-struct BSCriticalSection {
-    struct {
-        void *debugInfo;
-        long lockCount;
-        long recursionCount;
-        void *owner;
-        void *semaphore;
-        size_t spinCount;
-    } CriticalSection;
-};
 
 extern "C" {
 __declspec(dllimport) void EnterCriticalSection(void *);

@@ -22,6 +22,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140e63820
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -314,19 +315,7 @@ struct MiddleHighProcessData
 };
 
 // src: PDB 1.10.155 (class, nested enumeration Role with its enumerators)
-class BGSAnimationSubGraphDataSingleton
-{
-public:
-    enum Role
-    {
-        SGR_MT = 0,
-        SGR_WEAPON = 1,
-        SGR_FURNITURE = 2,
-        SGR_IDLE = 3,
-        SGR_PIPBOY = 4,
-        SGR_COUNT = 5
-    };
-};
+
 
 // src: PDB 1.10.155 (member at its offset; the size, 0x370)
 class BGSSaveLoadGame

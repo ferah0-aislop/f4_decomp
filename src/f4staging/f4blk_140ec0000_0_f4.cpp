@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140ec01a0
 namespace f4m_140ec01a0 {
@@ -107,10 +108,6 @@ public:
 struct SubgraphHandle { uint64_t value; };
 struct SubgraphIdentifier { uint64_t value; };
 
-class BGSAnimationSubGraphDataSingleton {
-public:
-    enum Role { kPipboy = 4 };
-};
 
 enum IO_TASK_PRIORITY { kImmediate = 0 };
 

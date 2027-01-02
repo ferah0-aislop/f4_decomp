@@ -16,6 +16,7 @@
 #include "NiRefObject.h"
 #include "BSFastNavmeshTriHandle.h"
 #include "CombatPathingGoalPolicy.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x140878000
 namespace f4m_140878000 {
@@ -1147,9 +1148,6 @@ void FUN_140878e70(void* obj)
 namespace f4m_140878e80 {
 class BSNavmesh;
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;

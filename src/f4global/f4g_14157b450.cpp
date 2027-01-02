@@ -6,6 +6,8 @@
 #include "f4_common.h"
 #include <new.h>
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 extern "C" const __m128i DAT_14382ab70;
 extern "C" const __m128i DAT_14382ab80;
@@ -363,12 +365,7 @@ namespace hkcdStaticTree
     };
 
     // src: PDB 1.10.155 (DynamicStorage4 and DynamicStorage5)
-    class DynamicStorage4 : public DynamicStorage<Codec3Axis4>
-    {
-    };
-    class DynamicStorage5 : public DynamicStorage<Codec3Axis5>
-    {
-    };
+
 
     // src: PDB 1.10.155 (Tree: domain, leaf lookup and node box)
     template <typename STORAGE>

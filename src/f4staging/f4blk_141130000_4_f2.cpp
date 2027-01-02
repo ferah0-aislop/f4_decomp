@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1411344d0
 namespace f4m_1411344d0 {
@@ -117,10 +118,6 @@ public:
     CombatFlagsT Flags;
 };
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 // src: PDB 1.10.155
 template <class TNode, class TEdge>

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1411ea020
 namespace f4m_1411ea020 {
@@ -237,9 +238,6 @@ namespace f4m_1411ea2b0 {
 class BSNavmesh;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
-};
 
 struct BSFastNavmeshTriLocation {
     BSFastNavmeshTriHandle handle;

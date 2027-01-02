@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_Color.h"
 
 // @f4 0x1422f7150
 namespace f4m_1422f7150 {
@@ -799,10 +800,7 @@ struct Rect
     T y2;
 };
 
-struct Color
-{
-    unsigned int Raw;
-};
+using ::Scaleform::Render::Color;
 
 }  // namespace Render
 

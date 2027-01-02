@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <cstdint>
+#include "hkcdDynamicTree_CodecRawUint.h"
 
 // @f4 0x141f37200
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -57,7 +58,7 @@ namespace hkcdDynamicTree {
     struct AnisotropicMetric;
 }
 namespace hkcdDynamicTree {
-    struct CodecRawUint;
+    using ::hkcdDynamicTree::CodecRawUint;
 }
 namespace hkcdDynamicTree {
     class DefaultTree48Storage;
@@ -95,10 +96,6 @@ namespace hkcdDynamicTree {
     };
 }
 namespace hkcdDynamicTree {
-    // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:80  (size 0x30)
-    struct CodecRawUint : public hkcdDynamicTree::CodecRaw<unsigned int>
-    {
-    };
 }
 namespace hkcdDynamicTree {
     // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:84  (size 0x1)
@@ -345,7 +342,7 @@ namespace hkcdDynamicTree {
     struct AnisotropicMetric;
 }
 namespace hkcdDynamicTree {
-    struct CodecRawUint;
+    using ::hkcdDynamicTree::CodecRawUint;
 }
 namespace hkcdDynamicTree {
     class DefaultTree48Storage;
@@ -383,10 +380,6 @@ namespace hkcdDynamicTree {
     };
 }
 namespace hkcdDynamicTree {
-    // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:80  (size 0x30)
-    struct CodecRawUint : public hkcdDynamicTree::CodecRaw<unsigned int>
-    {
-    };
 }
 namespace hkcdDynamicTree {
     // Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreemetrics.h:84  (size 0x1)

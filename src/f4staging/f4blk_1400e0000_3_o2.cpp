@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include <Windows.h>
+#include "ModelLoader.h"
 
 // @f4 0x1400e3270
 namespace f4m_1400e3270 {
@@ -363,14 +364,9 @@ bool TryWaitForObjectHandle(const void* object)
 
 // @f4 0x1400e3a00
 namespace f4m_1400e3a00 {
-class ModelLoader;
 class NiBinaryStream;
 namespace BSModelDB { void OutputCache(NiBinaryStream *, unsigned int); }
 void FUN_1400e3a00(uint8_t *self);
-class ModelLoader {
-public:
-    void Shutdown();
-};
 
 extern uint64_t DAT_1458cee90;
 extern int DAT_1458d07b0;

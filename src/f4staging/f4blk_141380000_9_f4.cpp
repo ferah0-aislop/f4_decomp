@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define HITDATA_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -17,6 +18,7 @@
 #include "TBO_InstanceData.h"
 #include "BSScript_ErrorLogger_Severity.h"
 #include "ACTOR_LIFE_STATE.h"
+#include "HitData.h"
 
 // @f4 0x141389010
 namespace f4m_141389010 {
@@ -371,19 +373,6 @@ public:
     NiPointer<TBO_InstanceData> spInstanceData;
 };
 
-// src: PC_PDB_2019 (HitData)
-class HitData
-{
-public:
-    HitData();
-    ~HitData();
-
-    char pad00[0xc4];
-    unsigned int uiFlags;
-    char padC8[0x8];
-    unsigned int iDamageLimb;
-    char padD4[0xc];
-};
 
 namespace BGSBodyPartDefs
 {
@@ -760,7 +749,7 @@ void KillHelper(Actor* apSelf, Actor* apKiller, bool abSendEvent, BSScript::IVir
             HitData hitData;
             apSelf->avOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *pActorValue, apSelf->avOwner.GetActorValue(*pActorValue));
             hitData.uiFlags |= 0x80;
-            hitData.iDamageLimb = 0;
+            hitData.eDamageLimb = 0;
             apSelf->DismemberLimbs(hitData, source, BGSBodyPartDefs::COD_NONE, false, false, false);
         }
     }

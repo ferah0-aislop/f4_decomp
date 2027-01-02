@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdSimdTree.h"
 
 // @f4 0x14157d790
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -182,14 +183,6 @@ struct hknpCompressedMeshShapeTree
 {
 };
 
-struct hkcdSimdTree
-{
-    struct Node;
-
-    virtual ~hkcdSimdTree();
-
-    hkArray<Node> uiUnknown08; // meaning unknown
-};
 
 struct hknpCompressedMeshShapeData : public hkReferencedObject
 {

@@ -215,16 +215,6 @@ namespace Scaleform
         template <class T>
         class Matrix2x4;
 
-        // src: PDB 1.10.155 (class Color: the raw value; the copy constructor is user-declared)
-        class Color
-        {
-        public:
-            Color() : Raw(0) {}
-            Color(unsigned long c) : Raw(c) {}
-            Color(const Color& c) : Raw(c.Raw) {}
-
-            unsigned long Raw;
-        };
 
         class Primitive;
         class PrimitiveBatch;

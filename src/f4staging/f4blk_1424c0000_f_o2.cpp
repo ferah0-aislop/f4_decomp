@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeLocation.h"
 
 // @f4 0x1424cf300
 namespace f4m_1424cf300 {
@@ -35,13 +36,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-};
 
-struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 Location;
-};
 
 struct BSPathSmootherPOV;
 

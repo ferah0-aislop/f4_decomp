@@ -9,6 +9,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSPathingLocation.h"
 #include <intrin.h>
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x142523780
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,9 +38,6 @@ struct BSFastNavmeshTriHandle {
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
   NiPoint3 Location;
-};
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-  int iEdgeIndex;
 };
 
 extern BSPathingLocation *FUN_142488de0(BSPathingLocation *self, const BSPathingLocation &arOther);

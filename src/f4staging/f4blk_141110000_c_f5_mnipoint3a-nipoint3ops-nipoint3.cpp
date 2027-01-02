@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NOOPPREVIOUSVALUEFUNCTOR_CONSTRUCTOR_MEMBERS
+#define BSFASTNAVMESHEDGEHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiRefObject.h"
@@ -17,6 +18,7 @@
 #include <math.h>
 #include "BSFastNavmeshTriHandle.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x14111cb60
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -75,16 +77,6 @@ class CombatPathingRequest;
 class BSPathingLocation;
 
 
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    BSFastNavmeshEdgeHandle() {}
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& arOther)
-    {
-        pNavMesh = arOther.pNavMesh;
-        usTriangle = arOther.usTriangle;
-        iEdgeIndex = arOther.iEdgeIndex;
-    }
-    int iEdgeIndex;
-};
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     NiPoint3 Location;

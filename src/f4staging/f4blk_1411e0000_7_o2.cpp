@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFastNavmeshTriHandle.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1411e7380
 namespace f4m_1411e7380 {
@@ -37,10 +38,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    int iEdgeIndex;
-};
 
 template <class T>
 class CombatFlagsT

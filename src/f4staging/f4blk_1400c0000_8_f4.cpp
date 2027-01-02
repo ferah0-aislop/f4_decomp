@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x1400c86e0
 namespace f4m_1400c86e0 {
@@ -545,14 +546,6 @@ public:
     uint64_t unk30;
 };
 
-// src: PC_PDB_2019 (class name)
-class BGSAnimationSubGraphDataSingleton {
-public:
-    // src: PC_PDB_2019 (enum name)
-    enum Role {
-        ROLE_1 = 1
-    };
-};
 
 typedef BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> IdleManagerRootArena;
 

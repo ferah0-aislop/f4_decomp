@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x141b5b550
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -183,12 +184,6 @@ public:
     unsigned char unknown198[0x18];
 };
 
-// src: PDB 1.10.155 (class, member and the size 0x28)
-class BSCriticalSection
-{
-public:
-    unsigned char unknown000[0x28];
-};
 
 // src: PDB 1.10.155 (class, bases, the destructor, the constructor, members at their offsets, the size 0x260 and
 // method names with their parameters)

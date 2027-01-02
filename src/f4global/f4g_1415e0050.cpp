@@ -1,5 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 namespace hkcdStaticTree {
 struct Codec3Axis4 {
   unsigned char data[4];
@@ -10,8 +12,6 @@ struct Codec3Axis5 {
 template <class Codec> struct DynamicStorage {
   hkArray<Codec> m_nodes;
 };
-class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 template <class Storage> struct Tree : Storage {
   hkAabb m_domain;
 };

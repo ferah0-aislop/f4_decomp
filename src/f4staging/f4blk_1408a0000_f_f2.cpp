@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1408af220
 namespace f4m_1408af220 {
@@ -33,10 +34,6 @@ public:
     char Flags;
 };
 
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
-    int iEdgeIndex;
-    int reserved;
-};
 
 class CombatPathingSearchPolicyStandard {
 public:

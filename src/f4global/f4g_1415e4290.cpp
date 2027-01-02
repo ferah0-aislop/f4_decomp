@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 // src: PDB 1.10.155 (classes, members and layouts)
 namespace hkcdStaticTree
@@ -34,15 +36,7 @@ namespace hkcdStaticTree
         hkArray<CODEC, hkContainerHeapAllocator> m_nodes;
     };
 
-    // src: PDB 1.10.155 (class and layout)
-    class DynamicStorage4 : public DynamicStorage<Codec3Axis4>
-    {
-    };
 
-    // src: PDB 1.10.155 (class and layout)
-    class DynamicStorage5 : public DynamicStorage<Codec3Axis5>
-    {
-    };
 
     // src: PDB 1.10.155 (class and layout)
     template <typename STORAGE>

@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSAnimationSubGraphDataSingleton.h"
 
 // @f4 0x140e38380
 namespace f4m_140e38380 {
@@ -291,15 +292,7 @@ class BSTSmallArray
 };
 
 // src: PC_PDB_2019 (BGSAnimationSubGraphDataSingleton::Role)
-class BGSAnimationSubGraphDataSingleton
-{
-public:
-    // src: reasoned name (the role the furniture subgraph is requested for)
-    enum Role
-    {
-        kFurniture = 2
-    };
-};
+
 
 // src: PC_PDB_2019 (IO_TASK_PRIORITY)
 // src: reasoned name (the first, most urgent priority)

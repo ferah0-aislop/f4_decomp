@@ -2,10 +2,12 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
+#define HITDATA_CONSTRUCTOR_COPY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "NiPoint3A.h"
 #include "NiPointer.h"
+#include "HitData.h"
 
 // @f4 0x140fdf800
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -106,50 +108,7 @@ struct __declspec(align(16)) DamageImpactData
 
 // src: PC_PDB_2019 class layouts with the 1.10.155 names (the special members; the members at their offsets,
 // pointer-size members of a class type held as plain pointers; the size, 0xe0)
-class __declspec(align(16)) HitData
-{
-public:
-    HitData();
-    HitData(const HitData& arThat);
-    HitData& operator=(const HitData& arThat);
-    ~HitData();
 
-    static bool bPredictingBaseDamage;
-
-    DamageImpactData ImpactData;   // 0x0
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAggressor;   // 0x40
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x44
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSourceRef;   // 0x48
-    unsigned int unk4c;   // 0x4c
-    void* spAttackData;   // 0x50
-    TESForm* pObject;   // 0x58
-    void* spInstanceData;   // 0x60
-    SpellItem* pCriticalEffect;   // 0x68
-    SpellItem* pHitEffect;   // 0x70
-    void* spVATSCommand;   // 0x78
-    const TESAmmo* pAmmo;   // 0x80
-    void* pDamageTypesA;   // 0x88
-    float fHealthDamage;   // 0x90
-    float fTotalDamage;   // 0x94
-    float fPhysicalDamage;   // 0x98
-    float fTargetedLimbDamage;   // 0x9c
-    float fPercentBlocked;   // 0xa0
-    float fResistedPhysicalDamage;   // 0xa4
-    float fResistedTypedDamage;   // 0xa8
-    int eStagger;   // 0xac
-    float fSneakAttackBonus;   // 0xb0
-    float fBonusHealthDamageMult;   // 0xb4
-    float fPushBack;   // 0xb8
-    float fReflectedDamage;   // 0xbc
-    float fCriticalDamageMult;   // 0xc0
-    unsigned int uiFlags;   // 0xc4
-    unsigned int EquipIndex;   // 0xc8
-    unsigned int uiMaterial;   // 0xcc
-    int eDamageLimb;   // 0xd0
-    unsigned int unkD4;   // 0xd4
-    unsigned int unkD8;   // 0xd8
-    unsigned int unkDC;   // 0xdc
-};
 
 // src: PC_PDB_2019 class layouts with the 1.10.155 names (base, the special members, the members at their offsets,
 // the size, 0x130)

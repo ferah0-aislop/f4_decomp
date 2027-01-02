@@ -124,9 +124,6 @@ public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };

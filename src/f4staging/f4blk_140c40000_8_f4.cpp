@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BSEventNotifyControl.h"
+#include "BSCriticalSection.h"
 
 // @f4 0x140c48880
 namespace f4m_140c48880 {
@@ -278,11 +279,6 @@ struct _RTL_CRITICAL_SECTION {
     unsigned __int64 SpinCount;
 };
 
-// src: PC_PDB_2019 BSCriticalSection
-class BSCriticalSection {
-public:
-    _RTL_CRITICAL_SECTION CriticalSection;
-};
 
 class PipboyThrottleManager;
 class PipboyValue;

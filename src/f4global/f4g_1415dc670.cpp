@@ -1,6 +1,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkcdStaticTree_DynamicStorage5.h"
 
 struct hkGeometry;
 
@@ -10,7 +11,6 @@ struct Codec3Axis5;
 template <class Codec> struct DynamicStorage {
     hkArray<Codec> m_nodes;
 };
-class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
 class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
 template <class Storage> struct Tree : Storage {
     hkAabb m_domain;

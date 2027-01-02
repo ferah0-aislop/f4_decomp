@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142080000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_SLOTINFO_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_GFx_AS3_BuiltinType.h"
+#include "Scaleform_GFx_AS3_SlotInfo.h"
 
 // @f4 0x14208e310
 namespace f4m_14208e310 {
@@ -751,13 +753,7 @@ public:
 
 namespace AS3
 {
-class SlotInfo
-{
-public:
-    ~SlotInfo();
-
-    uint8_t data[0x28];
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 
 template <class C>
 class StrPtr
@@ -842,17 +838,7 @@ public:
 
 namespace AS3 {
 
-class SlotInfo {
-public:
-    ~SlotInfo();
-
-    unsigned int Flags;
-    int Padding01;
-    void* pNs;
-    void* CTraits;
-    void* File;
-    const void* TI;
-};
+using ::Scaleform::GFx::AS3::SlotInfo;
 
 namespace Slots {
 

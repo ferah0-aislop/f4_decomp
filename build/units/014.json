@@ -48462,7 +48462,7 @@
 },
 {
 "address":"0x142203b00",
-"symbol":"?ReadRgbaTag@LoadProcess@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@34@W4TagType@23@@Z",
+"symbol":"?ReadRgbaTag@LoadProcess@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@3@W4TagType@23@@Z",
 "size":47
 },
 {
@@ -48527,8 +48527,8 @@
 "?FUN_142936bcc@f4m_142203810@@YAXPEAX@Z":"0x142936bcc",
 "?LogError@?$LogBase@VLogState@GFx@Scaleform@f4m_142203a60@@@GFx@Scaleform@f4m_142203a60@@QEBAXPEBDZZ":"0x14212e700",
 "?OverflowAlloc@DataAllocator@GFx@Scaleform@f4m_142203cb0@@AEAAPEAX_K@Z":"0x1421fc420",
-"?ReadRgb@Stream@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@34@@Z":"0x1422fb440",
-"?ReadRgba@Stream@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@34@@Z":"0x1422fb4f0",
+"?ReadRgb@Stream@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@3@@Z":"0x1422fb440",
+"?ReadRgba@Stream@GFx@Scaleform@f4m_142203b00@@QEAAXPEAVColor@Render@3@@Z":"0x1422fb4f0",
 "?Reserve@?$ArrayDataBase@PEAVExecuteTag@GFx@Scaleform@f4m_142203b40@@U?$AllocatorGH@PEAVExecuteTag@GFx@Scaleform@f4m_142203b40@@$01@34@U?$ArrayConstPolicy@$0CA@$0BA@$0A@@34@@Scaleform@f4m_142203b40@@QEAAXPEBX_K@Z":"0x1421369c0",
 "memcpy":"0x142936d44"
 }
@@ -82000,7 +82000,7 @@
 "?FUN_1420aa3f0@Object1422a3600@f4m_1422a3600@@QEAA?AVCheckResult1422a3600@2@AEBUMultiname1422a3600@2@AEAUValue1422a3600@2@@Z":"0x1420aa3f0",
 "?FUN_1420d3a80@Value1422a3600@f4m_1422a3600@@QEAAXI@Z":"0x1420d3a80",
 "?FindFixedSlot@AS3@GFx@Scaleform@f4m_1422a3780@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
-"?FindFixedSlot@AS3@GFx@Scaleform@f4m_1422a3a90@@YAPEBVSlotInfo@1234@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
+"?FindFixedSlot@AS3@GFx@Scaleform@f4m_1422a3a90@@YAPEBVSlotInfo@123@AEAVVM@1234@AEBVTraits@1234@AEBVMultiname@1234@AEA_KPEAVObject@1234@@Z":"0x14209a7c0",
 "?FindSlotInfoIndex@Slots@AS3@GFx@Scaleform@f4m_1422a3200@@IEBA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVNamespace@fl@Instances@2345@@Z":"0x14209c580",
 "?FindSlotInfoIndex@Slots@AS3@GFx@Scaleform@f4m_1422a3400@@IEBA?AVAbsoluteIndex@2345@AEBVASString@345@AEBVNamespace@fl@Instances@2345@@Z":"0x14209c580",
 "?GetMethodInd@Proxy@fl_utils@Instances@AS3@GFx@Scaleform@f4m_1422a3780@@IEBAJPEBD@Z":"0x1422a2d30",
@@ -100295,7 +100295,7 @@
 "?PopulateBuffer1@Stream@GFx@Scaleform@f4m_1422f8ed0@@AEAA_NXZ":"0x1422fa580",
 "?PopulateBuffer@Stream@GFx@Scaleform@f4m_1422f8ed0@@AEAA_NH@Z":"0x1422fa590",
 "?ReadRect@Stream@GFx@Scaleform@f4m_1422f8ed0@@QEAAXPEAV?$Rect@M@Render@34@@Z":"0x1422fb350",
-"?ReadRgba@Stream@GFx@Scaleform@f4m_1422f8ed0@@QEAAXPEAVColor@Render@34@@Z":"0x1422fb4f0",
+"?ReadRgba@Stream@GFx@Scaleform@f4m_1422f8ed0@@QEAAXPEAVColor@Render@3@@Z":"0x1422fb4f0",
 "?ReadString@Stream@GFx@Scaleform@f4m_1422f8ed0@@QEAA_NPEAVString@34@@Z":"0x1422fb790",
 "?ReadUInt@Stream@GFx@Scaleform@f4m_1422f8ed0@@QEAAII@Z":"0x1422fbc20",
 "?Release@Resource@GFx@Scaleform@f4m_1422f8ed0@@QEAAXXZ":"0x142128e20",
@@ -101668,8 +101668,8 @@
 "?Read@StaticTextRecord@GFx@Scaleform@f4m_142300550@@QEAAXPEAVStream@234@HHH@Z":"0x142300a90",
 "?ReadMatrix@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAV?$Matrix2x4@M@Render@34@@Z":"0x1422faf60",
 "?ReadRect@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAV?$Rect@M@Render@34@@Z":"0x1422fb350",
-"?ReadRgb@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAVColor@Render@34@@Z":"0x1422fb440",
-"?ReadRgba@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAVColor@Render@34@@Z":"0x1422fb4f0",
+"?ReadRgb@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAVColor@Render@3@@Z":"0x1422fb440",
+"?ReadRgba@Stream@GFx@Scaleform@f4m_142300550@@QEAAXPEAVColor@Render@3@@Z":"0x1422fb4f0",
 "?Release@Resource@GFx@Scaleform@f4m_142300550@@QEAAXXZ":"0x142128e20"
 }
 },
@@ -117019,7 +117019,7 @@
 }
 ],
 "symbols":{
-"?AddArray@?$ArrayJagged@UTriangleType@Tessellator@Render@Scaleform@f4m_142374d40@@$03$0BA@@Render@Scaleform@f4m_142374d40@@QEAAXXZ":"0x142372400",
+"?AddArray@?$ArrayJagged@UTriangleType@Tessellator@Render@Scaleform@@$03$0BA@@Render@Scaleform@f4m_142374d40@@QEAAXXZ":"0x142372400",
 "?Alloc@LinearHeap@Render@Scaleform@f4m_142374d40@@QEAAPEAX_K@Z":"0x14207ffe0",
 "?FUN_14207ffe0@Arena@f4m_142374560@@QEAAPEAX_K@Z":"0x14207ffe0",
 "?FUN_14207ffe0@f4m_1423744c0@@YAPEAXPEAX_K@Z":"0x14207ffe0",

@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkcdSimdTree.h"
 
 // @f4 0x14165d000
 namespace f4m_14165d000 {
@@ -514,10 +515,6 @@ struct DefaultTreeStorage6 {
   }
 };
 } // namespace hkcdStaticTree
-struct hkcdSimdTree : hkBaseObject {
-  struct Node;
-  hkArray<Node> m_nodes;
-};
 struct hknpExternMeshShapeData : hkReferencedObject {
   hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;
   hkcdSimdTree m_simdTree;

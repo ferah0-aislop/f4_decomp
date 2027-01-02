@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x1415ea750
 namespace f4m_1415ea750 {
@@ -231,13 +232,7 @@ public:
 
 namespace hkcdStaticTree
 {
-class DynamicStorage4
-{
-public:
-    void* m_nodes;
-    int m_nodesSize;
-    int m_nodesCapacityAndFlags;
-};
+using ::hkcdStaticTree::DynamicStorage4;
 
 class DynamicStorage5
 {

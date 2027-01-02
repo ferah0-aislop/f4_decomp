@@ -3,6 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
+#define BSFASTNAVMESHEDGEHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
@@ -11,6 +12,7 @@
 #include "BSFastNavmeshTriHandle.h"
 #include "BSNavmeshVertex.h"
 #include "CombatPathingGoalPolicy.h"
+#include "BSFastNavmeshEdgeHandle.h"
 
 // src: PC_PDB_2019 0x14116ffb0 (the function name, its parameter and the shape below)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -89,17 +91,6 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
     NiPoint3 Location;
 };
 
-// src: PDB 1.10.155 (base, the constructors, the copy assignment, parameter names, members at their offsets, the size, 0x18)
-struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
-{
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& aEdgeHandle);
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshTriHandle& aHandle, int aiEdgeIndex);
-    BSFastNavmeshEdgeHandle(BSNavmesh* apNavMesh, unsigned short ausTriangle, int aiEdgeIndex);
-    BSFastNavmeshEdgeHandle();
-    BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& aEdgeHandle);
-
-    int iEdgeIndex;
-};
 
 // src: PDB 1.10.155 (the class template, from its instance CombatFlagsT<char> (the parameter names are ours), the
 // constructor, parameter names, members at their offsets, the size, 0x1)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkcdStaticTree_DynamicStorage4.h"
 
 // @f4 0x14157db80
 #pragma push_macro("g_vectorfConstants")
@@ -90,7 +91,7 @@ template <class Codec> struct DynamicStorage {
   hkArray<Codec> m_nodes;
 };
 class DynamicStorage5 : public DynamicStorage<Codec3Axis5> {};
-class DynamicStorage4 : public DynamicStorage<Codec3Axis4> {};
+using ::hkcdStaticTree::DynamicStorage4;
 template <class Storage> struct Tree : Storage {
   hkAabb m_domain;
 };

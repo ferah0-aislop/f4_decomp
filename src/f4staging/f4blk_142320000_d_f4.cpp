@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142320000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_REFCOUNTNTSIMPLCORE_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_Render_FillMergeFlags.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_RefCountNTSImplCore.h"
 
 // @f4 0x14232d2f0
 namespace f4m_14232d2f0 {
@@ -44,14 +46,7 @@ namespace Scaleform
         uint8_t unknown008[0x8];
     };
 
-    // src: PDB 1.10.155 (slot 0, member)
-    class RefCountNTSImplCore
-    {
-    public:
-        virtual ~RefCountNTSImplCore();
-
-        mutable int RefCount;
-    };
+    using ::Scaleform::RefCountNTSImplCore;
 
     // src: PDB 1.10.155 (base, Release)
     class RefCountNTSImpl : public RefCountNTSImplCore

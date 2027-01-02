@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "BSCriticalSection.h"
 
 // @f4 0x141b1f110
 namespace f4m_141b1f110 {
@@ -20,9 +21,6 @@ public:
 
 struct HeapBlockFreeHead;
 
-struct BSCriticalSection {
-    char data[40];
-};
 
 class IMemoryHeap {
 public:

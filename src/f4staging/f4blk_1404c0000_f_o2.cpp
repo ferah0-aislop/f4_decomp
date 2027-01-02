@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ConditionCheckParams.h"
+#include "HitData.h"
 
 // @f4 0x1404cf2e0
 namespace f4m_1404cf2e0 {
@@ -1059,15 +1060,6 @@ bool FUN_1404cfd80(const ConditionSubject& subject, const Form* expected, void*,
 
 // @f4 0x1404cfde0
 namespace f4m_1404cfde0 {
-// stand-in: HitData (what the actor was last hit by)
-struct HitData {
-    bool IsCritical() const { return (m_flags >> 3) & 1; }
-
-    uint8_t pad00[0xc4];
-    uint32_t m_flags;                   // c4
-    uint8_t pad0c8[0xd0 - 0xc8];
-    int32_t m_location;                 // d0
-};
 class Actor;
 
 // stand-in: TESObjectREFR
@@ -1098,7 +1090,7 @@ bool Cmd_GetHitLocation_Eval(ConditionCheckParams& params, void* param1, void* p
     if (params.m_actionRef) {
         Actor* actor = params.m_actionRef->AsActor();
         if (actor && actor->FUN_140e006e0())
-            result = (float)actor->FUN_140e006e0()->m_location;
+            result = (float)actor->FUN_140e006e0()->eDamageLimb;
     }
     return true;
 }

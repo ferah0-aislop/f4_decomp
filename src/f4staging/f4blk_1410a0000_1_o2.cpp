@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <type_traits>
+#include "BSFastNavmeshEdgeHandle.h"
 
 // @f4 0x1410a1030
 namespace f4m_1410a1030 {
@@ -617,10 +618,6 @@ public:
   unsigned short edge;
   unsigned char depth, flags;
 };
-struct BSFastNavmeshEdgeHandle {
-  Triangle triangle;
-  unsigned edge;
-};
 template <class T> struct SearchArray : BSTArrayHeapAllocator, BSTArrayBase {
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }
   T &back() const { return (*this)[size - 1]; }
@@ -825,10 +822,6 @@ public:
   float distance;
   unsigned short edge;
   unsigned char depth, flags;
-};
-struct BSFastNavmeshEdgeHandle {
-  Triangle triangle;
-  unsigned edge;
 };
 template <class T> struct SearchArray : BSTArrayHeapAllocator, BSTArrayBase {
   T &operator[](unsigned i) const { return static_cast<T *>(data)[i]; }

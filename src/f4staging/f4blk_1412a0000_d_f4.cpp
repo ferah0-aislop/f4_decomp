@@ -15,6 +15,7 @@
 #include "WARNING_TYPES.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
+#include "UIMessageQueue.h"
 
 // @f4 0x1412ad0b0
 namespace f4m_1412ad0b0 {
@@ -407,12 +408,6 @@ public:
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
 extern BSScaleformManager* DAT_1458de410;
 
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* DAT_1458d0ac8;
 

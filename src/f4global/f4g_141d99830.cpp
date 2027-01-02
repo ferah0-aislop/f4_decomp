@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include <float.h>
+#include "hknpThreadSafetyCheck.h"
 
 // Layouts follow PC_PDB_2019. Names for local helpers, enum values, parameters of
 // reconstructed declarations and unresolved virtual slots are ours.
@@ -206,20 +207,6 @@ public:
     _RTL_CRITICAL_SECTION m_section;
 };
 
-class hknpThreadSafetyCheck {
-public:
-    struct State {
-        unsigned int m_numReaders : 5;
-        unsigned int m_numWriters : 3;
-        unsigned int m_writerThreadId : 24;
-    };
-    void acquireReadAccess();
-    void releaseReadAccess();
-
-    State m_state;
-    hkCriticalSection m_criticalSection;
-    hkBool m_enabled;
-};
 
 class hkIntSpaceUtil {
 public:

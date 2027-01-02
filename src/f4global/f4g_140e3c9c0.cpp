@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "ModelLoader.h"
 
 class AIProcess;
 class Actor;
-class ModelLoader;
 class TESObjectREFR;
 class TaskQueueInterface;
 class AIProcess {
@@ -14,10 +14,6 @@ private:
 public:
     void ClearAll3DUpdateFlags();
     unsigned short GetAll3DUpdateFlags() const;
-};
-class ModelLoader {
-public:
-    bool IsReferenceQueued(::TESObjectREFR const *) const;
 };
 class TaskQueueInterface {
 public:

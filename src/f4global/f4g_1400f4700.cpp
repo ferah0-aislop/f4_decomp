@@ -1,4 +1,5 @@
 #define BSTARRAY_SPECIAL_MEMBERS
+#define MODELLOADER_CONSTRUCTOR_MEMBERS
 #include "BSTArray_inst.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
@@ -6,6 +7,7 @@
 #include "Setting.h"
 #include <new>
 #include <limits.h>
+#include "ModelLoader.h"
 
 class NiNode;
 class TESObjectCELL;
@@ -96,10 +98,6 @@ public:
     {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
-};
-class ModelLoader {
-public:
-    ModelLoader();
 };
 class TESDataHandler {
 public:

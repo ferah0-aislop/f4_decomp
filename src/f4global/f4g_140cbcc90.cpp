@@ -1,11 +1,13 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSCRITICALSECTION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <windows.h>
 #include <memory>
 #include <new>
+#include "BSCriticalSection.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -36,15 +38,6 @@ public:
     void* hEvent;  // 00
 };
 
-// src: PDB 1.10.155 (the critical section: the wrapped section)
-class BSCriticalSection
-{
-public:
-    BSCriticalSection(bool abSpinLock);
-    ~BSCriticalSection();
-
-    _RTL_CRITICAL_SECTION CriticalSection;  // 00
-};
 
 // src: PDB 1.10.155 (the thread base: virtual slots 0 and 1, the static member and the members)
 class BSThread

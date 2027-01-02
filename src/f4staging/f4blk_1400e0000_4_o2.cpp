@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "ModelLoader.h"
 
 // @f4 0x1400e41f0
 namespace f4m_1400e41f0 {
@@ -152,14 +153,8 @@ uint32_t FUN_1400e4750(uint64_t arg1)
 
 // @f4 0x1400e47b0
 namespace f4m_1400e47b0 {
-struct ModelLoader;
 struct Object2;
 
-struct ModelLoader
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
 
 struct Object2
 {
@@ -179,7 +174,7 @@ bool FUN_1400e47b0(ModelLoader* apThis)
     void* dummy;
     void** taskSlot = &dummy + 1;
     *taskSlot = 0;
-    FUN_141ca2690(&apThis->m80, taskSlot);
+    FUN_141ca2690(reinterpret_cast<unsigned char*>(&apThis->AttachDistant3DTaskQueue), taskSlot);
     if (*taskSlot != 0)
     {
         void* value2 = *taskSlot;
@@ -187,7 +182,7 @@ bool FUN_1400e47b0(ModelLoader* apThis)
         do
         {
             cur->vf6();
-            FUN_141ca2690(&apThis->m80, taskSlot);
+            FUN_141ca2690(reinterpret_cast<unsigned char*>(&apThis->AttachDistant3DTaskQueue), taskSlot);
             cur = (Object2*)*taskSlot;
         } while (cur != 0);
     }

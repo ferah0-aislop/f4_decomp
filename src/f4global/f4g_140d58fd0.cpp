@@ -1,7 +1,9 @@
 // src: PC_PDB_2019 0x140d58fd0
+#define HITDATA_COPY_MEMBERS
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <string.h>
+#include "HitData.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -15,11 +17,6 @@ public:
     long m_handleRefCount;
 };
 
-class HitData {
-public:
-    HitData(const HitData& other);
-    uint64_t m_data[0x1c];
-};
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
