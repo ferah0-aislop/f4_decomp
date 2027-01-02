@@ -28,7 +28,7 @@ public:
     // left out: kindIndex: 1 in 37, 0 in 1
     // left out: kindKey: 2 in 37, 1 in 1
     // left out: nullValue: another name of kindNone, and no source uses it
-    unsigned char unk_00[0x20];   // 0x0: 1 functions, 94 copies have `std::basic_string<char> key_`; open
+    unsigned long long unk_00[0x4];   // 0x0: 1 functions, 94 copies have `std::basic_string<char> key_`; open
     unsigned char unk_20[0x4];   // 0x20: 1 functions, 94 copies have `unsigned int index_`; open
     unsigned char unk_24[0x4];   // 0x24: 1 functions, 94 copies have `Kind kind_`; open
 

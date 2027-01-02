@@ -15,7 +15,7 @@ namespace Json {
 class StyledStreamWriter
 {
 public:
-    unsigned char childValues_[0x18];   // 0x0: 2 functions, 86 copies; `std::vector<std::basic_string<char> >`: no header defines std::vector; name only from private copies
+    unsigned long long childValues_[0x3];   // 0x0: 2 functions, 86 copies; `std::vector<std::basic_string<char> >`: no header defines std::vector; name only from private copies
     unsigned char document_[0x8];   // 0x18: 4 functions, 86 copies; `std::ostream *`: nothing says what std::ostream is; name only from private copies
     unsigned char unk_20[0x20];   // 0x20: 1 functions, 86 copies have `std::basic_string<char> indentString_`; open
     unsigned char unk_40[0x4];   // 0x40: 1 functions, 86 copies have `int rightMargin_`; open
