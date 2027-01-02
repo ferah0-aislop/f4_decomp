@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <memory>
 #include <emmintrin.h>
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d450e0
 namespace f4m_141d450e0 {
@@ -13,7 +14,6 @@ namespace f4m_141d450e0 {
 
 struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 typedef _GUID GUID;
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R32G32B32A32_FLOAT = 2 };
 
 struct IWICBitmapSource {
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
@@ -173,7 +173,6 @@ namespace f4m_141d453b0 {
 
 struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 typedef _GUID GUID;
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R32G32B32A32_FLOAT = 2 };
 
 struct IWICBitmapSource {
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
@@ -335,11 +334,6 @@ namespace f4m_141d45680 {
 typedef long HRESULT;
 typedef unsigned long DWORD;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
-
 struct aligned_deleter
 {
     void operator()(void* p) throw() { MemoryManager::Instance().Deallocate(p, true); }
@@ -440,11 +434,6 @@ void FUN_141d45930(void*, void* object)
 namespace f4m_141d45980 {
 // src: DirectXTex (MIT License, Microsoft Corporation), IsTypeless in
 // DirectXTex.inl: true for the DXGI formats without a fixed number type.
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
 
 bool FUN_141d45980(DXGI_FORMAT fmt)
 {

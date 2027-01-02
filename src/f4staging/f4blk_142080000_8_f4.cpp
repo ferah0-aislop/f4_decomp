@@ -5,6 +5,7 @@
 #include <math.h>
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x142088350
 namespace f4m_142088350 {
@@ -1688,10 +1689,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 

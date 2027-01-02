@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stddef.h>
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a1a320
 namespace f4m_141a1a320 {
@@ -48,11 +50,10 @@ struct HksCompilerSettings {
 };
 namespace hks {
 class InternString;
-enum AllocTypes {
-  MethodAllocation = 5,
-  InstructionAllocation = 10,
-  ChildAllocation = 11
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::MethodAllocation;
+using ::hkbInternal::hks::InstructionAllocation;
+using ::hkbInternal::hks::ChildAllocation;
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
 void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
 struct Method {
@@ -225,7 +226,8 @@ struct HksCompilerSettings {
 };
 namespace hks {
 class InternString;
-enum AllocTypes { ConstantAllocation = 6 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ConstantAllocation;
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
 struct Object {
   int type;
@@ -362,7 +364,8 @@ struct lua_State {
 };
 namespace hks {
 class InternString;
-enum AllocTypes { DebugInfoAllocation = 37 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::DebugInfoAllocation;
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
 class StringTable {
 public:
@@ -515,13 +518,12 @@ struct Method {
   Array<Method *> children;
 };
 
-enum Opcode {
-  HKS_OPCODE_NEWSTRUCT = 75,
-  HKS_OPCODE_SETSLOTS = 80,
-  HKS_OPCODE_SETSLOTMT = 81,
-  HKS_OPCODE_CHECKTYPES = 83,
-  HKS_OPCODE_CHECKTYPE_D = 89
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::HKS_OPCODE_NEWSTRUCT;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTS;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTMT;
+using ::hkbInternal::hks::HKS_OPCODE_CHECKTYPES;
+using ::hkbInternal::hks::HKS_OPCODE_CHECKTYPE_D;
 
 class BytecodeReader {
   lua_State *m_state;

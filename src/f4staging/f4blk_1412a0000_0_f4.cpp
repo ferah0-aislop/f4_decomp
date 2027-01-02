@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412a07e0
 namespace f4m_1412a07e0 {
@@ -13,20 +14,6 @@ public:
     bool operator==(const BSFixedString& rhs) const { return data == rhs.data; }
 
     void* data;
-};
-
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4,
-    kScaleformEvent = 5,
-    kUserEvent = 6,
-    kInventoryUpdate = 7,
-    kUserProfileChange = 8,
-    kMUStatusChange = 9,
-    kResumeCaching = 10
 };
 
 enum UI_MESSAGE_RESULTS {

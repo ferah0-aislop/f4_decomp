@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142422180
 namespace f4m_142422180 {
@@ -48,9 +49,7 @@ namespace Scaleform
             unsigned Height;
         };
 
-        enum ImageFormat
-        {
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         class FileImageSource
         {

@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141ce6100
 namespace f4m_141ce6100 {
@@ -96,7 +97,8 @@ public:
       delete this;
   }
 };
-enum ErrorCode { Success };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 } // namespace BSResource
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
@@ -313,7 +315,8 @@ public:
       delete this;
   }
 };
-enum ErrorCode { Success };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 } // namespace BSResource
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {

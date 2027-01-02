@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // Render::D3D1x::TextureManager vftables (RefCountBase part, ImageUpdateSync part)
 extern const void* const DAT_142ebb860[];
@@ -91,11 +92,6 @@ namespace Scaleform
         class TextureCache;
         class Texture;
         class Palette;
-
-        enum ImageFormat
-        {
-            Image_None
-        };
 
         struct ImagePlane
         {

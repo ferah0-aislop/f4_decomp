@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // src: PC_PDB_2019 0x142897840 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
@@ -106,14 +107,6 @@ private:
 // src: PDB 1.10.155 (the texture filter modes)
 namespace BSGraphics
 {
-enum TextureFilterMode
-{
-    TEXTURE_FILTER_MODE_NEAREST = 0,
-    TEXTURE_FILTER_MODE_BILERP = 1,
-    TEXTURE_FILTER_MODE_TRILERP = 2,
-    TEXTURE_FILTER_MODE_ANISO = 3,
-    TEXTURE_FILTER_MODE_COMP_BILERP = 4
-};
 }
 
 class ImageSpaceManager;

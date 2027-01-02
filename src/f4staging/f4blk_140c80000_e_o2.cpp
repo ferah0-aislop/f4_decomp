@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c8e010
 namespace f4m_140c8e010 {
@@ -704,7 +705,6 @@ TESAudio::ScriptedMusicState::ScriptedMusicState()
 
 // @f4 0x140c8ef70
 namespace f4m_140c8ef70 {
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 struct TESLoadGameEvent { };
 

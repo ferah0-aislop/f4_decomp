@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_hks_HksObjectType.h"
 
 // @f4 0x141a23b80
 namespace f4m_141a23b80 {
@@ -14,10 +15,8 @@ namespace hks
 {
 struct StructProto;
 
-enum HksObjectType
-{
-    TNONE = -1
-};
+using ::hkbInternal::hks::HksObjectType;
+using ::hkbInternal::hks::TNONE;
 
 template <class T, int N, int GROWTH>
 class HksDynamicVector

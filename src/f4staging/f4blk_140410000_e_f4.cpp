@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14041eae0
 namespace f4m_14041eae0 {
@@ -48,9 +49,6 @@ struct Unknown14041eae0Stack {
     void* next;
     void* extra;
     uint32_t count;
-};
-
-enum EXTRA_DATA_TYPE {
 };
 
 // An object and its stacks.  src: PC_PDB_2019 0x1401a5eb0

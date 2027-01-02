@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 #include <type_traits>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b38010
 namespace f4m_140b38010 {
@@ -170,7 +171,6 @@ void FUN_140b38350(LevelUpMenu* apThis)
 
 // @f4 0x140b384e0
 namespace f4m_140b384e0 {
-enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 class IUIMessageData;
 class UIMessage {

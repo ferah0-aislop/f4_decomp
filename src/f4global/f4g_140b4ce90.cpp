@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <string.h>
+#include "BSPlatform_BNetResult.h"
 
 // The fixed categories call the one-argument allocator before construction.
 extern void *AllocateDefaultAlignedBytes(size_t aSize);
@@ -217,7 +218,6 @@ void CreateManagedString(Scaleform::GFx::Movie &arMovie, Value *apDestVal, const
 }
 
 namespace BSPlatform {
-enum BNetResult {};
 class BSCreation;
 typedef std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator> &)>
     CreationListCallback;

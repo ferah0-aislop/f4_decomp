@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 template <class T, class A> class BSTArray;
 class BSTArrayHeapAllocator;
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
     class BSLegalDocument;
 }
 

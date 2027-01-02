@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1403e4090
 namespace f4m_1403e4090 {
@@ -135,8 +136,6 @@ struct bhkWorldLock {
     hknpBSWorld* pWorld;
     Mode eMode;
 };
-
-enum BSEventNotifyControl { kContinue, kStop };
 
 // Stops a keyframed body, locking its world for writing unless it is the world already locked (a cell-reference lambda).
 struct StopKeyframedBody {

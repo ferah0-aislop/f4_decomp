@@ -6,6 +6,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14073acb0
 namespace f4m_14073acb0 {
@@ -314,12 +315,6 @@ private:
 
 // src: PC_PDB_2019 (class name)
 struct PositionPlayerEvent;
-
-// src: PC_PDB_2019 (class name)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,  // src: reasoned name
-    BSEventNotifyControl_Stop       // src: reasoned name
-};
 
 template <class Event>
 class BSTEventSource;

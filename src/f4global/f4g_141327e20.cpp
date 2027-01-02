@@ -10,12 +10,7 @@
 #include "TESForm.h"
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
-
-enum BSEventNotifyControl
-{
-    kContinue = 0,
-    kStop = 1
-};
+#include "BSEventNotifyControl.h"
 
 // Sets the thread's memory context for the scope and restores it on exit.
 struct MemoryContextScope

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "bnet_Language.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425b3760
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -163,7 +164,7 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 
 typedef std::function<void(BNetResult, uint64_t)> Fn_1425b3760;
 

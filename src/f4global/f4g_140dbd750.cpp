@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "BSEventNotifyControl.h"
 
 class VATS;
 
@@ -148,7 +149,6 @@ public:
   virtual IMovementMotionDrivenControl *GetInterfaceByName(const BSFixedString &arName);
 };
 
-enum BSEventNotifyControl { kContinue };
 extern float FUN_140fe3da0(VATS const *self, class TESObjectREFR const *apUpdatingRef);
 extern bhkCharacterController *FUN_140e72d50(AIProcess *self);
 extern void FUN_1401a27b0(NiQuaternion const *self, NiMatrix3 &rot);

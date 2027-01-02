@@ -6,6 +6,7 @@
 #include "BSTSingletonSDM.h"
 #include <stdint.h>
 #include "TESForm.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035e010
 namespace f4m_14035e010 {
@@ -21,10 +22,7 @@ namespace BSResource
         struct ClearRegistryEvent;
     }
 
-    enum ErrorCode
-    {
-        ERROR_FLAG_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
 
     struct FileID
     {

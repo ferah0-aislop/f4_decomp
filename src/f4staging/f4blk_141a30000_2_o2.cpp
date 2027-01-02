@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a320b0
 namespace f4m_141a320b0 {
@@ -81,21 +82,7 @@ namespace hks {
 
 struct Metatable;
 
-enum Metamethod {
-    MM_ADD,
-    MM_SUB,
-    MM_MUL,
-    MM_DIV,
-    MM_MOD,
-    MM_POW,
-    MM_CONCAT,
-    MM_EQ,
-    MM_LT,
-    MM_LE,
-    MM_INDEX,
-    MM_NEWINDEX,
-    MM_CALL
-};
+using ::hkbInternal::hks::Metamethod;
 
 struct HashTable {
     HksObject getByString(HksObject key) const;   // 0x141a1baa0

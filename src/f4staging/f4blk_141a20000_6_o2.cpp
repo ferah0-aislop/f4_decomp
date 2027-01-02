@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a260d0
 namespace f4m_141a260d0 {
@@ -99,12 +100,7 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0
-    };
+    using ::hkbInternal::HksObjectType;
 
     namespace hks
     {

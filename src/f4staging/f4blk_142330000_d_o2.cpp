@@ -6,6 +6,7 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_Render_RenderTargetUse.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14233d050
 namespace f4m_14233d050 {
@@ -573,7 +574,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat {};
+using ::Scaleform::Render::ImageFormat;
 
 enum ImageUse { ImageUse_RenderTarget = 0x400 };
 

@@ -9,6 +9,7 @@
 #include "BSGraphics_RasterStateCullMode.h"
 #include "BSGraphics_RasterStateFillMode.h"
 #include "DirectX_TEX_DIMENSION.h"
+#include "BSGraphics_RasterStateScissorMode.h"
 
 // @f4 0x141d200f0
 namespace f4m_141d200f0 {
@@ -437,11 +438,7 @@ void BSGraphics::Renderer::RasterStateSetFillMode(RasterStateFillMode mode)
 namespace f4m_141d208b0 {
 namespace BSGraphics {
 
-enum class RasterStateScissorMode : uint32_t {
-    None = 0,
-    Front = 1,
-    Back = 2,
-};
+using ::BSGraphics::RasterStateScissorMode;
 
 struct RasterStateBlock {
     uint32_t flags;       // +0x00

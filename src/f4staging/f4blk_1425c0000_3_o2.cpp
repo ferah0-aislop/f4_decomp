@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include "BSTArray.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c3190
 namespace f4m_1425c3190 {
@@ -45,7 +46,7 @@ namespace bnet
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_None };
+    using ::BSPlatform::BNetResult;
 
     struct BSErrorLogInfo
     {
@@ -111,7 +112,7 @@ enum BNetError { BNET_OK = 0 };
 }
 
 namespace BSPlatform {
-enum BNetResult {};
+using ::BSPlatform::BNetResult;
 
 struct BSErrorLogInfo {
   unsigned int eType;
@@ -231,7 +232,7 @@ public:
 } // namespace bnet
 
 namespace BSPlatform {
-enum BNetResult {};
+using ::BSPlatform::BNetResult;
 
 struct BSErrorLogInfo {
   unsigned int eType;
@@ -324,7 +325,7 @@ struct BSBethesdaPlatform;
 }
 extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_NONE = 0 };
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase {
 public:

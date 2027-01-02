@@ -24,6 +24,8 @@
 #include "BGSEquipType.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "ContainerMenuMode.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -744,12 +746,6 @@ namespace TESObjectREFRDef
     };
 }
 
-// src: PDB 1.10.155 (enumeration, the enumerator used)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_REFERENCE_HANDLE = 0x1c
-};
-
 // src: PC_PDB_2019 0x1401a5f80 (GetScratchItem), 0x1401a7c70 (GetStackAt), 0x1401a61f0 (GetInstanceData),
 // 0x1401a6390 (IsQuestObject), 0x1401a6c20 (IsEquipped), 0x1401a6d20 (HasExtra), 0x1401a6e50 (GetExtraDataAt),
 // 0x1401a6cd0 (GetEquippedStackID); src: PDB 1.10.155 (class, base, member, QObject, the nested stack with its members)
@@ -1030,20 +1026,6 @@ namespace PowerArmor
 
 // PowerArmor::GetArmorKeyword (src: PDB 1.10.155): the shared map has no name at this address.
 BGSKeyword* FUN_1401e2a10();
-
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum ContainerMenuMode
-{
-    LOOT = 0,
-    STEALING_FROM_CONTAINER = 1,
-    PICKPOCKET = 2,
-    TEAMMATE = 3,
-    POWER_ARMOR = 4,
-    JUNK_JET_RELOAD = 5,
-    WORKBENCH = 6,
-    SYRINGER_RELOAD = 7,
-    STEALING_FROM_POWER_ARMOR = 8
-};
 
 class BGSRefAlias;
 

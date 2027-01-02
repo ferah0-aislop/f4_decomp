@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x141c984c0
@@ -12,7 +13,8 @@ class NiTexture;
 template <class T> class NiPointer;
 
 namespace BSResource {
-enum ErrorCode { kNotFound = 1 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNotFound;
 struct FileID {
     unsigned int uiFile;
     unsigned int uiExt;

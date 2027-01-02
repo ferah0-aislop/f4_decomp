@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b703c0
 namespace f4m_141b703c0 {
@@ -90,7 +91,8 @@ public:
     unsigned writer, readers;
 };
 namespace BSResource {
-enum ErrorCode { EC_UNSUPPORTED = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_UNSUPPORTED;
 class AsyncStream;
 typedef BSTSmartPointer<AsyncStream> AsyncPtr;
 class StreamBase {

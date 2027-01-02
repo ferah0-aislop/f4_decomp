@@ -5,6 +5,7 @@
 #include <setjmp.h>
 #include <stddef.h>
 #include <limits.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a09090
 namespace f4m_141a09090 {
@@ -22,7 +23,7 @@ struct HksObject {
     unsigned __int64 v;
 };
 namespace hks {
-enum AllocTypes { ALLOC0 };
+using ::hkbInternal::hks::AllocTypes;
 class MemoryManager {
 public:
     void* allocateNoHeader(size_t size, AllocTypes type);
@@ -82,10 +83,8 @@ namespace hkbInternal
     {
         struct HashTable;
 
-        enum AllocTypes
-        {
-            kAllocGCStack = 0x1A
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::kAllocGCStack;
 
         class MemoryManager
         {
@@ -171,7 +170,8 @@ namespace f4m_141a092d0 {
 namespace hkbInternal {
 
 namespace hks {
-enum AllocTypes { HKS_MEMCAT_WEAKSTACK = 24 };   // type name from the callee symbol; enumerator named here, value from the call
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::HKS_MEMCAT_WEAKSTACK;   // type name from the callee symbol; enumerator named here, value from the call
 
 struct HashTable;
 
@@ -879,7 +879,8 @@ namespace hks {
 
 struct State;
 
-enum AllocTypes { ALLOC_USERDATA = 0x1b };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_USERDATA;
 
 class MemoryManager {
 public:

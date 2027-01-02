@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bf30d0
 namespace f4m_140bf30d0 {
@@ -14,12 +16,6 @@ struct Unknown140bf30d0ContextScope {
     ~Unknown140bf30d0ContextScope() { DAT_146a8c9c0 = saved; }
 
     uint32_t saved;
-};
-
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
 };
 
 template <class T>
@@ -36,11 +32,6 @@ public:
 namespace InterfaceStrings {
 const BSFixedString& QWorkshopMenu();  // src: PC_PDB_2019 0x14204ca50
 }
-
-// What a menu message asks for; the value names are not known (3 closes the menu).
-enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_TYPE_3 = 3
-};
 
 // The queue of menu messages.  src: PC_PDB_2019 (UIMessageQueue)
 class UIMessageQueue {

@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1403990f0
 namespace f4m_1403990f0 {
@@ -102,7 +103,7 @@ class TESForm{public:virtual void slot0();virtual void slot1();virtual void slot
 void FUN_140154520(TESForm*,TESFile*);void FUN_140153d70(TESForm*,bool);void FUN_140154230(TESForm*,TESFile*);void FUN_1401544d0(TESForm*,TESFile*);void FUN_140051400(void*,TESFile*);
 extern __declspec(thread) int DAT_146a8c9c0;class AllocationContext{public:int previous;AllocationContext():previous(DAT_146a8c9c0){DAT_146a8c9c0=98;}~AllocationContext(){DAT_146a8c9c0=previous;}};
 class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
-class ImageSpaceBaseData{public:float hdr[9];float cinematic[3];float tint[4];float depth[6];ImageSpaceBaseData();};class TESTexture{public:virtual ~TESTexture();const char*texture;void FUN_140169570(TESFile*);};class NiTexture;namespace BSResource{enum ErrorCode{None};}class ImageSpaceManager{public:static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture>&,const BSFixedString&);};
+class ImageSpaceBaseData{public:float hdr[9];float cinematic[3];float tint[4];float depth[6];ImageSpaceBaseData();};class TESTexture{public:virtual ~TESTexture();const char*texture;void FUN_140169570(TESFile*);};class NiTexture;namespace BSResource{using ::BSResource::ErrorCode;}class ImageSpaceManager{public:static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture>&,const BSFixedString&);};
 class TESImageSpace:public TESForm{public:ImageSpaceBaseData Data;TESTexture LutTexture;NiPointer<NiTexture>spLutTexture;virtual bool Load(TESFile*);BSFixedString GetImagespaceLUTTexture()const;};
 bool TESImageSpace::Load(TESFile*apFile){if(FUN_1401312a0(apFile)!=0x5c)return false;FUN_140154520(this,apFile);FUN_140153d70(this,false);ImageSpaceBaseData data;int chunk=FUN_1401316e0(apFile);while(chunk){switch(chunk){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.data;FUN_1401317f0(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}

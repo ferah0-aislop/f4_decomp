@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cb7410
 namespace f4m_141cb7410 {
@@ -209,13 +210,10 @@ struct ID : FileID
     unsigned uiDir;
 };
 
-enum ErrorCode
-{
-    kNone,
-    kNotFound,
-    kInvalidPath,
-    kFileError
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kNotFound;
+using ::BSResource::kFileError;
 
 class StreamBase
 {

@@ -18,6 +18,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "NiAVObject.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -38,12 +39,6 @@ struct LOADED_REF_DATA;
 class BSExtraData;
 template <class T> class hkRefPtr;
 class hknpBSMouseSpringAction;
-
-// src: PDB 1.10.155 (enumeration EXTRA_DATA_TYPE: the enumerator the code passes)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_GUARDED_REF_DATA = 0x78
-};
 
 
 

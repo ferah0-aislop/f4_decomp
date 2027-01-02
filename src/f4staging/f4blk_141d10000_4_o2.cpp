@@ -8,20 +8,16 @@
 #include "Setting.h"
 #include "BSGraphics_AlphaBlendMode.h"
 #include "BSGraphics_AlphaBlendWriteMode.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x141d14410
 namespace f4m_141d14410 {
 namespace BSGraphics
 {
-enum TextureAddressMode
-{
-    TAM_CLAMP = 0
-};
+using ::BSGraphics::TextureAddressMode;
 
-enum TextureFilterMode
-{
-    TFM_POINT = 0
-};
+using ::BSGraphics::TextureFilterMode;
 
 struct SamplerState_141d14410
 {

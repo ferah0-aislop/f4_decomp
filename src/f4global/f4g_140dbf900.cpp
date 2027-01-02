@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "MagicSystem_CastingSource.h"
 #include "TESEnchantableForm.h"
+#include "EXTRA_DATA_TYPE.h"
 
 class Actor;
 class ActorValueInfo;
@@ -33,11 +34,6 @@ namespace BSContainer
 namespace MagicSystem
 {
 }
-
-enum EXTRA_DATA_TYPE
-{
-    REMOVE_ENCHANTMENT_ON_UNEQUIP_EXTRA = 0x9b,
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)
 class BSIntrusiveRefCounted

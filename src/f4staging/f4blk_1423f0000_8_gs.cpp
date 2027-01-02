@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1423f81d0
 namespace f4m_1423f81d0 {
@@ -134,9 +135,7 @@ public:
     Color(const Color& c) throw() : Raw(c.Raw) {}
 };
 
-enum ImageFormat {
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 template <class T>
 class __declspec(align(16)) Matrix2x4Data {
@@ -582,9 +581,7 @@ public:
     Color(const Color& c) throw() : Raw(c.Raw) {}
 };
 
-enum ImageFormat {
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 template <class T>
 class __declspec(align(16)) Matrix2x4Data {
@@ -1030,9 +1027,7 @@ public:
     Color(const Color& c) throw() : Raw(c.Raw) {}
 };
 
-enum ImageFormat {
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 template <class T>
 class __declspec(align(16)) Matrix2x4Data {

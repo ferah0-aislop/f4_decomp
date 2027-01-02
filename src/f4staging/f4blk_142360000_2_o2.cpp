@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142360000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x142362020
@@ -430,7 +431,7 @@ namespace f4m_142362760 {
 namespace Scaleform { namespace Render {
 
 class State;
-enum StateType { State_None };
+using ::Scaleform::Render::StateType;
 
 class StateBag
 {
@@ -517,7 +518,8 @@ public:
 
 namespace Render {
 
-enum StateType { State_Scale9 = 2 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Scale9;
 
 enum NodeFlags
 {

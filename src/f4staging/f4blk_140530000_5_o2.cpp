@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <memory>
 #include "BSTArray_inst.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140535000
 namespace f4m_140535000 {
@@ -542,7 +543,6 @@ extern char DAT_142c9c148[];
 extern class UIMessageQueue* DAT_1458d0ac8;
 
 class BSFixedString;
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_ZERO = 0 };
 
 void* FUN_140535a60(char const* fileName) throw();
 void FUN_14125bde0() throw();

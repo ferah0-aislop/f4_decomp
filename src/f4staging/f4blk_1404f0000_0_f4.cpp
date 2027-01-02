@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1404f01a0
 namespace f4m_1404f01a0 {
@@ -328,7 +329,6 @@ extern bool FUN_1404e37d0(struct SCRIPT_PARAMETER const *arg0, char const *arg1,
                           unsigned int &arg2, class TESObjectREFR *arg3,
                           class TESObjectREFR *arg4, class Script *arg5,
                           class ScriptLocals *arg6, ...);
-enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0 };
 class UIMessageQueue;
 extern UIMessageQueue *DAT_1458d0ac8;
 class UIMessageQueue {

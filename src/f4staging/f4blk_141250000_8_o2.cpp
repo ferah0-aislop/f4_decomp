@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
 #include <stdlib.h>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x141258300
 namespace f4m_141258300 {
@@ -364,11 +365,6 @@ private:
     bool bBookInitialized;
     unsigned int uiOffsetX;
     unsigned int uiOffsetY;
-};
-
-// src: PC_PDB_2019 0x14204cb90
-enum UI_MESSAGE_TYPE {
-    kHide = 3
 };
 
 class UIMessageQueue {

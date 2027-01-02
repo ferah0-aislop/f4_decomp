@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141ca74a0
 namespace f4m_141ca74a0 {
@@ -290,19 +291,6 @@ unsigned IOManagerThread::ThreadProc() {
 
 // @f4 0x141ca7bd0
 namespace f4m_141ca7bd0 {
-
-// src: PDB 1.10.155
-enum BS_TASK_STATE : __int32
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-};
 
 // src: PDB 1.10.155
 enum MEM_CONTEXT : __int32

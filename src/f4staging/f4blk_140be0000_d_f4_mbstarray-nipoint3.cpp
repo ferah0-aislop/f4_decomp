@@ -15,6 +15,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bede90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -29,8 +31,6 @@ class HUDModeType;
 class BSGFxShaderFXTarget;
 class BSInputEnableLayer;
 struct BSTSmartPointerIntrusiveRefCount;
-enum UI_MESSAGE_TYPE { UMT_HIDE = 3 };
-enum HUDColorTypes { HCT_BUTTON_BAR = 2 };
 
 // src: PC_PDB_2019 BSFixedString
 class BSFixedString

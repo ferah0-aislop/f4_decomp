@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142578180
 namespace f4m_142578180 {
@@ -575,7 +576,7 @@ namespace f4m_142578970 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -629,7 +630,7 @@ namespace f4m_1425789c0 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -683,7 +684,7 @@ namespace f4m_142578a60 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -769,7 +770,7 @@ namespace f4m_142578b00 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -823,7 +824,7 @@ namespace f4m_142578bf0 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -877,7 +878,7 @@ namespace f4m_142578c40 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -931,7 +932,7 @@ namespace f4m_142578c90 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;
@@ -985,7 +986,7 @@ namespace f4m_142578ce0 {
 // Copy: if the source holds a callable, copy it; a callable stored in the source's own buffer is copied into
 // this object's buffer, otherwise onto the heap.
 namespace BSPlatform {
-enum BNetResult { BNetResultNone };
+using ::BSPlatform::BNetResult;
 struct BSExternalServerStatusInfo;
 struct BSEntitlement;
 struct BSCreation;

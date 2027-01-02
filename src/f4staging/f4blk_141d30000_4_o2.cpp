@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x141d34010
 namespace f4m_141d34010 {
@@ -3074,26 +3075,9 @@ void FUN_141d34e50(int64_t argument1,uint32_t *argument2,uint32_t argument3,uint
 namespace f4m_141d34ff0 {
 namespace BSGraphics
 {
-    // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState

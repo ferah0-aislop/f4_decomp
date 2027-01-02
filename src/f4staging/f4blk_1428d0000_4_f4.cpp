@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 
 // @f4 0x1428d4ea0
@@ -113,11 +114,8 @@ public:
 
 namespace BSGraphics
 {
-    enum TextureFilterMode
-    {
-        TEXTURE_FILTER_MODE_NEAREST = 0,
-        TEXTURE_FILTER_MODE_BILERP = 1,
-    };
+    using ::BSGraphics::TextureFilterMode;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST;
 }
 
 class ImageSpaceEffect

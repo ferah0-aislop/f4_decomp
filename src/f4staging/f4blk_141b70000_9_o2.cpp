@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b791c0
 namespace f4m_141b791c0 {
@@ -624,9 +625,8 @@ void StateStack::FUN_141b79650(const NiPoint3& position, void* context)
 // @f4 0x141b796f0
 namespace f4m_141b796f0 {
 namespace BSResource {
-enum ErrorCode {
-    kErrorNone = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kErrorNone;
 
 class Stream;
 

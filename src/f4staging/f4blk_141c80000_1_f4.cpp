@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c815d0
 namespace f4m_141c815d0 {
@@ -181,7 +182,8 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode { kNone };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
     class LocationTraverser;
     class Location
     {
@@ -228,7 +230,11 @@ namespace BSStaticTriShapeDB
 // @f4 0x141c81950
 namespace f4m_141c81950 {
 namespace BSResource {
-enum ErrorCode { Success = 0, NotExist = 1, Busy = 6, Unavailable = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotExist;
+using ::BSResource::Busy;
+using ::BSResource::Unavailable;
 struct FileID {
   unsigned uiFile, uiExt;
   FileID() : uiFile(0), uiExt(0) {}

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <ctype.h>
 #include <windows.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d0f090
 namespace f4m_140d0f090 {
@@ -748,11 +749,6 @@ void FUN_140d0fb00()
 
 // @f4 0x140d0fe70
 namespace f4m_140d0fe70 {
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
-};
 
 template <class T> class BSTEventSource;
 

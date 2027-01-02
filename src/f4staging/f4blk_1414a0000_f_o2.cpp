@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414af0b0
 namespace f4m_1414af0b0 {
@@ -449,24 +451,13 @@ void Anonymous_namespace_AnimationFileListenerSDMBase::KillSDM()
 namespace f4m_1414af6e0 {
 class BSFixedString;
 
-// src: PDB 1.10.155 - the sink's answer to an event: carry on, or stop the notification.
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
-};
-
 template <class TEvent>
 class BSTEventSource;
 
 namespace BSResource
 {
     // src: PDB 1.10.155
-    enum ErrorCode
-    {
-        EC_FILE_ERROR = 3,
-        EC_INVALID_PARAM = 7
-    };
+    using ::BSResource::ErrorCode;
 
     // src: PDB 1.10.155
     struct ID

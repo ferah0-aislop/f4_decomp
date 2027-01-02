@@ -15,6 +15,7 @@
 #include "TESFullName.h"
 #include "TESObjectCELL.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140734770
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -49,7 +50,9 @@ namespace BSModelDB
 
 namespace BSResource
 {
-    enum ErrorCode { kNone = 0, kBusy = 6 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kBusy;
 
     struct EntryBase {};
     struct EntryDBBaseUtil

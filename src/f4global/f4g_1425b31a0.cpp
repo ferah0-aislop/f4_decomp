@@ -1,6 +1,7 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425b31a0
 // BSPlatform::BSBNetAccountManager::LoginPS4 (BSPlatform/BSBNetAccountManager.cpp): drops the current user, starts
@@ -56,12 +57,6 @@ namespace bnet
 
 namespace BSPlatform
 {
-    // src: PC_PDB_2019 (BSPlatform::BNetResult, reduced)
-    enum BNetResult
-    {
-        BNET_RESULT_PENDING = 4,
-        BNET_RESULT_NOT_INITIALIZED = 6
-    };
 
     // src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform, reduced)
     class BSBethesdaPlatform

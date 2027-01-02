@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400992c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -18,13 +19,6 @@ namespace f4m_1400992c0 {
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
 
 // Private stand-ins until include/ has the types.
-
-// The heap allocator's accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0); the
-// game's code inlines it.// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_CELL_GRASS_DATA = 0xa7
-};
 
 // src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
 class BSReadWriteLock
@@ -127,13 +121,6 @@ namespace f4m_140099510 {
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
 
 // Private stand-ins until include/ has the types.
-
-// The heap allocator's accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0); the
-// game's code inlines it.// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_CELL_GRASS_DATA = 0xa7
-};
 
 // src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
 class BSReadWriteLock

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <string.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a19300
 namespace f4m_141a19300 {
@@ -365,10 +366,8 @@ namespace hks
 extern const char DAT_142df6840[], DAT_142df4050[], DAT_142df6850[], DAT_142df6898[], DAT_142df68d0[],
     DAT_142df69b0[];
 void pushCompatibilityErrorString(lua_State*, char);
-enum AllocTypes
-{
-    ALLOC_METHOD = 5
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_METHOD;
 void* getMemoryNoSweep(lua_State*, size_t, AllocTypes);
 class InternString;
 struct Method

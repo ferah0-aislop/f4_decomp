@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425d3100
 //
@@ -11,10 +12,6 @@
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-	BNetResult_None
-};
 
 class BSCreation;
 }

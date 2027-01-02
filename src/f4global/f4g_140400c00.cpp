@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include <new>
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
@@ -48,10 +49,6 @@ namespace BSContainer
         SkipChildren = 2
     };
 }
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_OUTFIT_ITEM = 0x8e
-};
 enum ENUM_FORM_ID
 {
     LVLI_ID = 0x38

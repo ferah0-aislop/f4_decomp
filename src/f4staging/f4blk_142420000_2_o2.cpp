@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142422080
 namespace f4m_142422080 {
@@ -512,7 +513,7 @@ extern MemoryHeap* DAT_146577eb0;           // Memory::pGlobalHeap
 
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
 
 struct Color
 {

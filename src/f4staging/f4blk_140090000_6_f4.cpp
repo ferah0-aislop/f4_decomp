@@ -13,6 +13,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "MEM_CONTEXT.h"
 #include "BSAutoWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400961b0
 namespace f4m_1400961b0 {
@@ -125,9 +126,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_Action = 0x0d
 };
 
 enum OBJECT_ACTION {
@@ -300,7 +298,6 @@ void FUN_140096550(ExtraDataList* list, uint32_t value)
 // @f4 0x140096650
 namespace f4m_140096650 {
 enum OBJECT_ACTION {};
-enum EXTRA_DATA_TYPE { kAction = 13 };
 
 
 class ExtraAction : public BSExtraData {
@@ -412,9 +409,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_Action = 0x0d
 };
 
 enum OBJECT_ACTION {

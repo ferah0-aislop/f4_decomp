@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420eb4d0
 namespace f4m_1420eb4d0 {
@@ -262,7 +263,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_popscope = 0x1d };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_popscope;
         }
     }
 
@@ -943,7 +945,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_pushscope = 0x30 };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_pushscope;
         }
     }
 

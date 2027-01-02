@@ -8,6 +8,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6f2a0
 namespace f4m_140b6f2a0 {
@@ -344,9 +345,8 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kLoginSteam = 2,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kLoginSteam;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
@@ -588,9 +588,8 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kLinkSteam = 3,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kLinkSteam;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

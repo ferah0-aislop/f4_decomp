@@ -4,6 +4,7 @@
 #include <setjmp.h>
 #include <string.h>
 #include <stdlib.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a0a040
 namespace f4m_141a0a040 {
@@ -19,10 +20,7 @@ namespace hkbInternal
             UserData* field8;
         };
 
-        enum AllocTypes : unsigned int
-        {
-            ALLOC_USERDATA = 0x1b
-        };
+        using ::hkbInternal::hks::AllocTypes;
 
         struct HksGlobal
         {
@@ -198,13 +196,11 @@ struct HksObject
 namespace hks {
 
 // Allocation categories of the collector's work lists.
-enum AllocTypes
-{
-    ALLOC_RESUME_STACK = 23,
-    ALLOC_WEAK_STACK   = 24,
-    ALLOC_GREY_STACK   = 25,
-    ALLOC_REMARK_STACK = 26
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_RESUME_STACK;
+using ::hkbInternal::hks::ALLOC_WEAK_STACK;
+using ::hkbInternal::hks::ALLOC_GREY_STACK;
+using ::hkbInternal::hks::ALLOC_REMARK_STACK;
 
 struct HksGcWeights
 {
@@ -1021,10 +1017,8 @@ namespace hks
 {
 class MemoryManager;
 
-enum AllocTypes
-{
-    ALLOC_RESUME_STACK = 23  // guessed name; only the value is known
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_RESUME_STACK;
 
 class MemoryManager
 {

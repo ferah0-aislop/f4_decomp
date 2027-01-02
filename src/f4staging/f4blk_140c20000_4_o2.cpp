@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c24200
 namespace f4m_140c24200 {
@@ -274,10 +275,6 @@ namespace LocationMarkerArrayUpdate {
 template <class Event>
 class BSTEventSource;
 
-enum BSEventNotifyControl {
-    kContinue = 0
-};
-
 struct Entry {
     uint32_t handle;
     uint8_t pad4[0x4];
@@ -387,7 +384,6 @@ public:
 };
 struct TESLocationClearedEvent { const BGSLocation* pLoc; };
 template<class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue, kStop };
 template<class T> class BSTEventSink {
 public:
     virtual ~BSTEventSink();

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400863c0
 namespace f4m_1400863c0 {
@@ -39,10 +40,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_Teleport = 0x2b
 };
 
 // src: PC_PDB_2019 (class name)
@@ -139,10 +136,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_MapMarker = 0x2c
 };
 
 // src: PC_PDB_2019 (class name)
@@ -469,10 +462,6 @@ struct BSAutoWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_ShouldWear = 0x96
-};
-
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
@@ -551,11 +540,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_Ghost = 0x1f
 };
 
 
@@ -683,10 +667,6 @@ struct BSAutoWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_CannotWear = 0x3d
-};
-
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
@@ -785,12 +765,6 @@ public:
 
     char unk08[0x10];   // 08 (BSExtraData fields)
     short iCount;       // 18
-};
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kCount = 0x24
 };
 
 // src: PC_PDB_2019 (ExtraDataList)

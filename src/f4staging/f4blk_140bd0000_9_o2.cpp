@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140bd9670
 namespace f4m_140bd9670 {
@@ -308,11 +309,6 @@ void FUN_140bd9900(VatsMenuObj* apThis)
 
 // @f4 0x140bd9a20
 namespace f4m_140bd9a20 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -531,11 +527,6 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
 
 // @f4 0x140bd9ab0
 namespace f4m_140bd9ab0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

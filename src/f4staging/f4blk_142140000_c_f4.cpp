@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "Scaleform_Render_ImageUse.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14214c0f0
 namespace f4m_14214c0f0 {
@@ -153,10 +154,8 @@ namespace Scaleform
         using ::Scaleform::Render::ImageUse_Map_Mask;
 
         // src: PDB 1.10.155 (enum ImageFormat: only the first value and the type are used)
-        enum ImageFormat
-        {
-            Image_None = 0
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         // src: PDB 1.10.155 (class template Size: the converting constructor builds the integer form from the unsigned one)
         template <class T>

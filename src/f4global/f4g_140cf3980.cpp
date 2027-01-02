@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "UI_MESSAGE_TYPE.h"
 
 class BSFixedString;
 class BSUIMessageData;
 class UI;
-enum UI_MESSAGE_TYPE {};
 namespace InterfaceStrings { ::BSFixedString const & QMainMenu(); }
 namespace InterfaceStrings { ::BSFixedString const & QPauseMenu(); }
 namespace InterfaceStrings { ::BSFixedString const & QPauseMenuBackOutFromLoadGame(); }

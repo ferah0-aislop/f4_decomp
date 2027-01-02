@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140f42370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -26,7 +27,6 @@ public:
   unsigned uiCurrInputTimeCount;
   BSInputEventReceiver() : uiCurrInputTimeCount(~0u) {}
 };
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

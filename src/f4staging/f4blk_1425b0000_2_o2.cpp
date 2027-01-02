@@ -9,6 +9,7 @@
 #include <utility>
 #include <chrono>
 #include <type_traits>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425b2070
 namespace f4m_1425b2070 {
@@ -662,7 +663,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;

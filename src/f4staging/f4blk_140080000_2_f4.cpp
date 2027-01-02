@@ -8,6 +8,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140082240
 namespace f4m_140082240 {
@@ -247,12 +248,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_FLAGS = 0xa0
 };
 
 // src: PDB 1.10.155 (the flag values this function uses, with their literal values)

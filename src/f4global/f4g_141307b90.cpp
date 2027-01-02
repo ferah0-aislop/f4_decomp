@@ -7,6 +7,7 @@
 #include <new>
 #include "BSHandleRefObject.h"
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 extern void FUN_141b41ca0(BSFixedString *) throw();
 extern void FUN_141b41e60(BSFixedString *) throw();
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -20,7 +21,6 @@ extern BSFixedString DAT_145adcc50, DAT_145adcc20, DAT_145adcc18;
 extern BSFixedString &FUN_141b41ed0(BSFixedString *, const BSFixedString &);
 extern TESForm *FUN_140152c90(unsigned);
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 

@@ -8,6 +8,8 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a1e050
 namespace f4m_141a1e050 {
@@ -183,10 +185,8 @@ struct HksObject
 };
 namespace hks
 {
-enum AllocTypes
-{
-    instructionProperties = 34
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::instructionProperties;
 class MemoryManager
 {
   public:
@@ -212,22 +212,20 @@ struct lua_State : hks::ChunkHeader
 };
 namespace hks
 {
-enum Opcode
-{
-    HKS_OPCODE_GETFIELD = 0,
-    HKS_OPCODE_CALL_I = 2,
-    HKS_OPCODE_GETTABLE_S = 10,
-    HKS_OPCODE_GETTABLE = 12,
-    HKS_OPCODE_SETFIELD = 15,
-    HKS_OPCODE_SETTABLE_S = 16,
-    HKS_OPCODE_SETTABLE = 20,
-    HKS_OPCODE_SETTABLE_BK = 21,
-    HKS_OPCODE_TAILCALL_I = 22,
-    HKS_OPCODE_CALL = 30,
-    HKS_OPCODE_TAILCALL = 37,
-    HKS_OPCODE_DATA = 76,
-    HKS_OPCODE_MAX = 92
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::HKS_OPCODE_GETFIELD;
+using ::hkbInternal::hks::HKS_OPCODE_CALL_I;
+using ::hkbInternal::hks::HKS_OPCODE_GETTABLE_S;
+using ::hkbInternal::hks::HKS_OPCODE_GETTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_SETFIELD;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_S;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_BK;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL_I;
+using ::hkbInternal::hks::HKS_OPCODE_CALL;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL;
+using ::hkbInternal::hks::HKS_OPCODE_DATA;
+using ::hkbInternal::hks::HKS_OPCODE_MAX;
 struct OpcodeInfo
 {
     int opcode;

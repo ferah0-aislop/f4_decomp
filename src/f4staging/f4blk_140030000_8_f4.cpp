@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1400382a0
 namespace f4m_1400382a0 {
@@ -51,11 +52,9 @@ class BSTSmartPointer;
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_NOT_EXIST;
 
     class FileID
     {

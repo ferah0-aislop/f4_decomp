@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c0d000
 namespace f4m_140c0d000 {
@@ -278,10 +279,6 @@ int HolotapeStateSink::FUN_140c0d200(const void*, void*)
 
 // @f4 0x140c0d2f0
 namespace f4m_140c0d2f0 {
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
 
 namespace BGSInventoryItemEvent {
     struct Event {

@@ -4,11 +4,11 @@
 #include "f4_common.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b7f980
 namespace f4m_140b7f980 {
 
-enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

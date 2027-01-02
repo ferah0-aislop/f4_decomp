@@ -13,6 +13,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "UI_MESSAGE_TYPE.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -845,8 +846,6 @@ public:
     uint64_t unk20;
     WorkbenchMenuInfo* pInfo;  // 0x28
 };
-
-enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 public:

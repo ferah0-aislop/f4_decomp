@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a0d8b0
 namespace f4m_141a0d8b0 {
@@ -70,7 +71,7 @@ void FUN_141a0d8b0(lua_State* s, HashTable* dumped, BytecodeWriter* w, const Str
 namespace f4m_141a0da20 {
 namespace hkbInternal {
 
-enum HksObjectType { HKS_TYPE_NIL };
+using ::hkbInternal::HksObjectType;
 
 namespace hks {
 
@@ -120,9 +121,7 @@ namespace hkbInternal {
 
 struct lua_State;
 
-enum HksObjectType
-{
-};
+using ::hkbInternal::HksObjectType;
 
 namespace hks {
 

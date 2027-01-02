@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bc66d0
 namespace f4m_140bc66d0 {
@@ -293,12 +294,6 @@ public:
 };
 
 extern ControlMap* DAT_1459da210;
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_SHOW = 1,
-    UI_MESSAGE_HIDE = 3,
-};
 
 class UIMessageQueue
 {

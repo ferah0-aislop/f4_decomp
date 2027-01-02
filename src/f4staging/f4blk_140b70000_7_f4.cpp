@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_140b70000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSPlatform_BNetResult.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 
 // @f4 0x140b77020
@@ -236,15 +238,14 @@ public:
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {
-        kResultPending = 0x145,
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::kResultPending;
 }
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {};
+    using ::ModManager::ASYNC_REQUEST_TYPE;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

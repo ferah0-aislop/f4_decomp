@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <cstddef>
+#include "BSPlatform_BNetResult.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -37,8 +38,6 @@ public:
 };
 
 namespace BSPlatform {
-
-enum BNetResult { kBNetResult_OK = 0 };
 
 class BSBNetAccountInfo;
 class BSLegalDocument {

@@ -4,6 +4,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c8d220
 namespace f4m_141c8d220 {
@@ -101,7 +102,7 @@ class NiNode;
 namespace BSResource {
     class Location;
     struct DAP;
-    enum ErrorCode {};
+    using ::BSResource::ErrorCode;
     class Stream;
 
     struct FileID {

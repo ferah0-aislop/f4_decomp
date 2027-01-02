@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a30090
 namespace f4m_141a30090 {
@@ -32,11 +34,8 @@ struct HksObject
 
 namespace hks {
 
-enum Metamethod
-{
-    M_MODE = 0x0,
-    M_INDEX = 0x1,
-};
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::M_INDEX;
 
 struct ChunkHeader
 {
@@ -171,10 +170,8 @@ namespace hkbInternal
             FIRST_TYPE_NAME = 27
         };
 
-        enum Metamethod
-        {
-            HKS_METAMETHOD_INDEX = 1
-        };
+        using ::hkbInternal::hks::Metamethod;
+        using ::hkbInternal::hks::HKS_METAMETHOD_INDEX;
     }
 
     union HksValue
@@ -333,13 +330,12 @@ class HashTable;
 class StructInst;
 }
 
-enum HksObjectType {
-    TNIL = 0,
-    TTABLE = 5,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TTABLE;
+using ::hkbInternal::TIFUNCTION;
+using ::hkbInternal::TCFUNCTION;
+using ::hkbInternal::TSTRUCT;
 
 struct HksObject {
     unsigned int t;
@@ -553,10 +549,8 @@ namespace hks {
     };
 
     // src: reasoned (Lua's metamethod order: index first after the none entry)
-    enum Metamethod
-    {
-        HKS_METAMETHOD_INDEX = 1
-    };
+    using ::hkbInternal::hks::Metamethod;
+    using ::hkbInternal::hks::HKS_METAMETHOD_INDEX;
 }
 
 // src: PC_PDB_2019 (HksValue, reduced)
@@ -623,10 +617,8 @@ namespace hkbInternal
             FIRST_TYPE_NAME = 27
         };
 
-        enum Metamethod
-        {
-            HKS_METAMETHOD_INDEX = 1
-        };
+        using ::hkbInternal::hks::Metamethod;
+        using ::hkbInternal::hks::HKS_METAMETHOD_INDEX;
     }
 
     union HksValue
@@ -953,7 +945,8 @@ struct hksInstruction
 namespace hks {
 
 struct Metatable;
-enum Metamethod { MM_INDEX = 1 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::MM_INDEX;
 
 struct ChunkHeader
 {
@@ -1014,10 +1007,8 @@ namespace hkbInternal
             FIRST_TYPE_NAME = 27
         };
 
-        enum Metamethod
-        {
-            HKS_METAMETHOD_INDEX = 1
-        };
+        using ::hkbInternal::hks::Metamethod;
+        using ::hkbInternal::hks::HKS_METAMETHOD_INDEX;
     }
 
     union HksValue

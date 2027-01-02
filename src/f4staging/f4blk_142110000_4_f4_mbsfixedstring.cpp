@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <utility>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x142114720
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -64,7 +65,9 @@ template <> class BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRe
 };
 namespace BSResource {
 class Location;
-enum ErrorCode { Success, NotFound };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
 struct EntryBase {
     ID NameID;
     unsigned Ctrl;

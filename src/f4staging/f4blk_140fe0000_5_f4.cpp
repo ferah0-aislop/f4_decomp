@@ -19,6 +19,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140fe55d0
 namespace f4m_140fe55d0 {
@@ -294,12 +295,6 @@ public:
     unsigned int uiSourceFormID;           // +0xF8
     unsigned int uiProjectileFormID;       // +0xFC
     bool bUsesHitData;                     // +0x100
-};
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
 };
 
 template <class Event> class BSTEventSource;

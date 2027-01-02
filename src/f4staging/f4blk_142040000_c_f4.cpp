@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include <new>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14204cb90
 namespace f4m_14204cb90 {
@@ -33,7 +34,6 @@ extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
 
 class BSFixedString;
-enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 public:

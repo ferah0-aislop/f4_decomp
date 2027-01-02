@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 namespace BSResource
 {
@@ -18,11 +19,6 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode : unsigned int
-    {
-        kErrorNone = 0,
-        kErrorUnsupported = 8
-    };
 
     enum SeekMode
     {

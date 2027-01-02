@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x1420ab110
@@ -442,7 +443,7 @@ public:
         : x1(x1_), y1(y1_), x2(sz.Width), y2(sz.Height) { }
 };
 
-enum ImageFormat { ImageFormat_None };
+using ::Scaleform::Render::ImageFormat;
 
 class ImageBase
 {

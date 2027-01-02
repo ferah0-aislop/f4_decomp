@@ -13,6 +13,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x140391390
 namespace f4m_140391390 {
@@ -485,7 +486,6 @@ class QueuedFile;
 class TESFileArray;
 struct GridCell { TESObjectCELL *pCell; };
 
-enum BS_TASK_STATE : int {};
 enum MEM_CONTEXT : int {};
 
 // src: PC_PDB_2019 TESFileContainer

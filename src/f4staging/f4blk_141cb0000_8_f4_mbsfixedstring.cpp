@@ -9,13 +9,14 @@
 #include "BSTSingletonSDM.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cb85a0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_141cb85a0 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-enum BSEventNotifyControl { kContinue };
 namespace BSResource {
 class Stream;
 }
@@ -39,7 +40,8 @@ class BSThread {
     virtual ~BSThread();
 };
 namespace BSResource {
-enum ErrorCode { kNone };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 struct ID {
     unsigned file, ext, dir;
     ID() : file(0), ext(0), dir(0) {}

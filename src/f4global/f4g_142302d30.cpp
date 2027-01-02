@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 namespace Scaleform
 {
@@ -39,13 +40,6 @@ public:
 
 namespace Render
 {
-enum ImageFormat
-{
-    Image_None = 0,
-    Image_R8G8B8A8 = 1,
-    Image_R8G8B8 = 3,
-    Image_P8 = 9
-};
 
 class Palette : public RefCountVImpl
 {

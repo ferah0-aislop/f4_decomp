@@ -8,16 +8,11 @@
 #include "BSTEventSource.h"
 #include "TESObjectREFR.h"
 #include <math.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c24a60
 namespace f4m_140c24a60 {
 // src: PC_PDB_2019 0x140c24a60
-
-enum BSEventNotifyControl
-{
-    kEventNotifyControl_Continue = 0,
-    kEventNotifyControl_Stop = 1
-};
 
 namespace ActorValueEvents
 {

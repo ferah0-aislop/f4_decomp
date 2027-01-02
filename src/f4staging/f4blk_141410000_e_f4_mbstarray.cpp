@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14141e210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,12 +38,6 @@ enum ForEachResult
     SkipChildren = 2
 };
 }
-
-// src: PDB 1.10.155 (the enumerator used here)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_LINKED_REF_CHILDREN = 0x51
-};
 
 class BGSKeyword;
 class HandleManager;

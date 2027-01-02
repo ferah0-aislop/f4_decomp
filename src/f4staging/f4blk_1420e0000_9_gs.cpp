@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e9ba0
 namespace f4m_1420e9ba0 {
@@ -49,7 +50,8 @@ namespace GFx { namespace AS3 {
 class Traits;
 
 namespace Abc { namespace Code {
-    enum OpCode { op_newobject = 0x55 };
+    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+    using ::Scaleform::GFx::AS3::Abc::Code::op_newobject;
 } }
 
 // src: Scaleform SDK (AS3::Value: flags with the kind in the low 5 bits, bonus, two value slots)

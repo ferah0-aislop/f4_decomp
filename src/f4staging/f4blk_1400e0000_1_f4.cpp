@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x1400e1500
 namespace f4m_1400e1500 {
@@ -510,10 +511,6 @@ private:
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-enum BS_TASK_STATE
-{
-};
-
 class IOTask
 {
 public:
@@ -995,10 +992,6 @@ namespace BSModelDB
         typedef NiPointer<NiNode> StorageType;
     };
 }
-
-enum BS_TASK_STATE
-{
-};
 
 class IOTask
 {

@@ -11,6 +11,7 @@
 #include <string.h>
 #include "BSAutoReadLock.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035d830
 namespace f4m_14035d830 {
@@ -135,7 +136,9 @@ namespace BSResource {
 namespace Archive2 {
 struct ClearRegistryEvent;
 }
-enum ErrorCode { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNotExist;
+using ::BSResource::kUnsupported;
 struct FileID {
   unsigned uiFile, uiExt;
   FileID(unsigned, unsigned);

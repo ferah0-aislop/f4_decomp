@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b74050
 namespace f4m_140b74050 {
@@ -460,9 +461,8 @@ extern MessageMenuManager* DAT_1458d0ae8;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kInstallMod = 0xb,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kInstallMod;
 
     // Closes the menu when the user answers yes.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
     class CloseModManager_ConfirmCallback : public IMessageBoxCallback {

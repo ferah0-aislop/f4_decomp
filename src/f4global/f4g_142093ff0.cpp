@@ -2,6 +2,7 @@
 #include <math.h>
 #include <new>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // Q14: forced inline: the members marked __forceinline stand for the library's own inline macro. The number on a marked line is
 // the size of VM::ExecuteCode when that one marker is taken off (13460 bytes with it; 8124 without all 86).
@@ -804,33 +805,6 @@ public:
 };
 
 namespace Code {
-// src: PDB 1.10.155 (enumeration and its enumerators)
-enum OpCode {
-    op_nop = 0x02, op_throw, op_getsuper, op_setsuper, op_dxns, op_dxnslate, op_kill, op_label, op_inclocal_ti, op_declocal_ti,
-    op_ifnlt, op_ifnle, op_ifngt, op_ifnge, op_jump, op_iftrue, op_iffalse, op_ifeq, op_ifne, op_iflt, op_ifle, op_ifgt, op_ifge,
-    op_ifstricteq, op_ifstrictne, op_lookupswitch, op_pushwith, op_popscope, op_nextname, op_hasnext, op_pushnull,
-    op_pushundefined, op_not_tb, op_nextvalue, op_pushbyte, op_pushshort, op_pushtrue, op_pushfalse, op_pushnan, op_pop, op_dup,
-    op_swap, op_pushstring, op_pushint, op_pushuint, op_pushdouble, op_pushscope, op_pushnamespace, op_hasnext2, op_iftrue_tb,
-    op_iffalse_tb, op_increment_tu, op_decrement_tu, op_inclocal_tu, op_declocal_tu, op_lf64, op_si8, op_si16, op_si32, op_sf32,
-    op_sf64, op_negate_ti, op_newfunction, op_call, op_construct, op_callmethod, op_callstatic, op_callsuper, op_callproperty,
-    op_returnvoid, op_returnvalue, op_constructsuper, op_constructprop, op_callproplex = 0x4c, op_callsupervoid = 0x4e,
-    op_callpropvoid, op_sxi1, op_sxi8, op_sxi16, op_applytype, op_negate_td, op_newobject, op_newarray, op_newactivation,
-    op_newclass, op_getdescendants, op_newcatch, op_findpropstrict = 0x5d, op_findproperty, op_getlex = 0x60, op_setproperty,
-    op_getlocal, op_setlocal, op_getglobalscope, op_getscopeobject, op_getproperty, op_getouterscope, op_initproperty, op_dup_nrc,
-    op_deleteproperty, op_pop_nrc, op_getslot, op_setslot, op_getglobalslot, op_setglobalslot, op_convert_s, op_esc_xelem,
-    op_esc_xattr, op_convert_i, op_convert_u, op_convert_d, op_convert_b, op_convert_o, op_checkfilter, op_add_ti, op_subtract_ti,
-    op_multiply_ti, op_add_td, op_subtract_td, op_multiply_td, op_divide_td, op_coerce, op_coerce_a = 0x82, op_coerce_s = 0x85,
-    op_astype, op_astypelate, op_ifnlt_ti = 0x8a, op_ifnle_ti, op_ifngt_ti, op_ifnge_ti, op_ifeq_ti, op_ifge_ti, op_negate,
-    op_increment, op_inclocal, op_decrement, op_declocal, op_typeof, op_not, op_bitnot, op_increment_ti, op_decrement_ti,
-    op_add_d = 0x9b, op_ifgt_ti, op_ifle_ti, op_iflt_ti, op_ifne_ti, op_add, op_subtract, op_multiply, op_divide, op_modulo,
-    op_lshift, op_rshift, op_urshift, op_bitand, op_bitor, op_bitxor, op_equals, op_strictequals, op_lessthan, op_lessequals,
-    op_greaterthan, op_greaterequals, op_instanceof, op_istype, op_istypelate, op_in, op_getabsobject, op_getabsslot,
-    op_setabsslot, op_initabsslot, op_callsupermethod, op_callgetter, op_callsupergetter, op_ifgt_td, op_ifle_td, op_iflt_td,
-    op_ifne_td, op_increment_i, op_decrement_i, op_inclocal_i, op_declocal_i, op_negate_i, op_add_i, op_subtract_i, op_multiply_i,
-    op_ifnlt_td, op_ifnle_td, op_ifngt_td, op_ifnge_td, op_ifeq_td, op_ifge_td, op_callobject, op_getlocal0 = 0xd0, op_getlocal1,
-    op_getlocal2, op_getlocal3, op_setlocal0, op_setlocal1, op_setlocal2, op_setlocal3, op_debug = 0xef, op_debugline,
-    op_debugfile, op_0xF2
-};
 }
 }
 

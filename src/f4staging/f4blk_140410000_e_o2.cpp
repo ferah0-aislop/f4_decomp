@@ -4,6 +4,7 @@
 #include "BaseFormComponent.h"
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14041e040
 namespace f4m_14041e040 {
@@ -472,11 +473,6 @@ namespace BSContainer
 }
 
 class TESBoundObject;
-
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_DATA_TYPE_ALIAS_INSTANCE_ARRAY = 0x88,
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
 class BGSInventoryItem

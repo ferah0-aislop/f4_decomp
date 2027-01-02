@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1405b31a0
 namespace f4m_1405b31a0 {
@@ -1005,10 +1006,6 @@ public:
 namespace InterfaceStrings {
 const BSFixedString& QContainerMenu();
 }
-
-enum BSEventNotifyControl {
-    kContinue = 0
-};
 
 class MenuOpenCloseEvent {
 public:

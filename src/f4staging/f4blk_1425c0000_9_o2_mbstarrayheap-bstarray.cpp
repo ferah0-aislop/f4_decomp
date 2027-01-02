@@ -7,6 +7,7 @@
 #include <functional>
 #include <new>
 #include <stdlib.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c97d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -71,7 +72,8 @@ public:
 }
 }
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_OK;
 
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
 

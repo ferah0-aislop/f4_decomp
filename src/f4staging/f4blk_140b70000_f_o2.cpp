@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b70000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "UI_MESSAGE_TYPE.h"
 
 
 // @f4 0x140b7f560
@@ -145,12 +146,6 @@ public:
 
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Hide = 3,
-    kMessage_UserEvent = 6,
-};
 
 // The queue of messages to menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {

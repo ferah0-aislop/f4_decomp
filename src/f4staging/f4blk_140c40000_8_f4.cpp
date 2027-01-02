@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c48880
 namespace f4m_140c48880 {
@@ -329,8 +330,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& aOut, unsigned int aValue, unsigned int aSeed);
 void GenerateCRC(unsigned int& aOut, unsigned long long aValue, unsigned int aSeed);
 }
-
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 class BSFixedStringCS
 {

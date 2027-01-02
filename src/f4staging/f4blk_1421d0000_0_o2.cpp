@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421d0010
 namespace f4m_1421d0010 {
@@ -414,9 +415,8 @@ public:
 
 namespace Render {
 
-enum StateType {
-    State_OrigNodeBounds = 10
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_OrigNodeBounds;
 
 template <class T>
 struct RectData {

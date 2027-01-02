@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <memory>
 #include "NiPointer.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x141257720
 namespace f4m_141257720 {
@@ -52,13 +54,6 @@ namespace InterfaceStrings {
     const BSFixedString& QVignetteMenu();
 }
 
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-};
-
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
 public:
@@ -100,13 +95,6 @@ public:
 // The 3D scene manager singleton.  src: PC_PDB_2019 (UI3DSceneManager* pinstanceS)
 extern UI3DSceneManager* DAT_145aa4730;
 
-// What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
 // The queue of messages to the menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
 public:

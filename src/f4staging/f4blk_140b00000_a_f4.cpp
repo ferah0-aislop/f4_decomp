@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 
 // @f4 0x140b0a3a0
@@ -409,11 +410,6 @@ struct InvInterfaceStateChangeEvent {
     };
     Type eType;                // +00  src: PC_PDB_2019 (field names)
     unsigned int uiItemIndex;  // +04
-};
-
-// Whether a sink wants more events.  src: PC_PDB_2019 (enum name)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,   // src: reasoned
 };
 
 // A source of one kind of event.  src: PC_PDB_2019 (class name)

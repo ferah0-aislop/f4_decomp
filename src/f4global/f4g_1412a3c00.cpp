@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1400030d0
 inline void* operator new(size_t size)
@@ -133,9 +134,6 @@ struct QuickAccountCallbackVTable;
 extern const BSPlatform::QuickAccountCallbackVTable DAT_142d8b718;
 
 namespace BSPlatform {
-enum BNetResult : int {
-    BNetSuccess = 0
-};
 
 // src: reasoned layout from the account constructor, cleanup and accepted document ID
 class BSBNetAccountInfo {

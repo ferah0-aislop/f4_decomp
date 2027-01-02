@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e6330
 namespace f4m_1420e6330 {
@@ -80,7 +81,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_hasnext = 0x1f };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_hasnext;
         }
     }
 
@@ -1304,12 +1306,10 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_iftrue = 0x11,
-                        op_iftrue_tr = 0x33,
-                        op_iffalse_tr = 0x34
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_iftrue;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_iftrue_tr;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_iffalse_tr;
                 }
 
                 template <class T>

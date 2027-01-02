@@ -5,6 +5,7 @@
 #include <memory>
 #include <new>
 #include "TESForm.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14145b020
 namespace f4m_14145b020 {
@@ -986,7 +987,6 @@ uint32_t BasicEventHandler_14145bad0::ProcessEvent(const Event_14145bad0& ev, vo
 // @f4 0x14145bda0
 namespace f4m_14145bda0 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

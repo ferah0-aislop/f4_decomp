@@ -10,6 +10,9 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiColor.h"
+#include "BackgroundColorTypes.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ba11a0
 namespace f4m_140ba11a0 {
@@ -45,10 +48,6 @@ public:
 private:
     uint32_t messageType;
     const char* menuName;
-};
-
-enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_TYPE_SHOW = 1
 };
 
 namespace nsPlayBinkMenu {
@@ -142,18 +141,6 @@ public:
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
 
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-    kHUDColor3 = 3,
-};
-// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum BackgroundColorTypes {
-    kBackgroundColor_Normal = 0,
-    kBackgroundColor_HUD = 1,
-};
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -214,13 +201,6 @@ public:
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
 extern BSScaleformManager* DAT_1458de410;
 
-// What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
 // The queue of messages to the menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
 public:
@@ -367,12 +347,6 @@ public:
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {

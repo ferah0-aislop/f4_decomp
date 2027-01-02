@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <comdef.h>
 #include <string.h>
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d19050
 namespace f4m_141d19050 {
@@ -13,7 +14,6 @@ struct ID3D11DeviceContext;
 struct ID3D11Resource {};
 struct ID3D11Texture2D : ID3D11Resource {};
 struct _GUID;
-enum DXGI_FORMAT { RGBA8 = 28, BGRA8 = 87, BGRX8 = 88 };
 namespace DirectX {
 struct Image {
   size_t width, height;

@@ -3,19 +3,20 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <utility>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a31060
 namespace f4m_141a31060 {
 namespace hkbInternal {
 
-enum HksObjectType {
-    HKS_TNIL = 0,
-    HKS_TNUMBER = 3,
-    HKS_TTABLE = 5,
-    HKS_TIFUNCTION = 9,
-    HKS_TCFUNCTION = 10,
-    HKS_TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TNIL;
+using ::hkbInternal::HKS_TNUMBER;
+using ::hkbInternal::HKS_TTABLE;
+using ::hkbInternal::HKS_TIFUNCTION;
+using ::hkbInternal::HKS_TCFUNCTION;
+using ::hkbInternal::HKS_TSTRUCT;
 
 struct hksInstruction {
     unsigned int code;
@@ -218,7 +219,8 @@ struct HksObject {
   } v;
 };
 namespace hks {
-enum Metamethod { NewIndex = 2 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::NewIndex;
 enum Type {
   Nil = 0,
   String = 4,
@@ -389,15 +391,14 @@ void settable_event_outofline(lua_State *s, HksObject table,
 namespace f4m_141a31a70 {
 namespace hkbInternal {
 
-enum HksObjectType {
-    HKS_TNIL = 0,
-    HKS_TNUMBER = 3,
-    HKS_TTABLE = 5,
-    HKS_TUSERDATA = 7,
-    HKS_TIFUNCTION = 9,
-    HKS_TCFUNCTION = 10,
-    HKS_TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TNIL;
+using ::hkbInternal::HKS_TNUMBER;
+using ::hkbInternal::HKS_TTABLE;
+using ::hkbInternal::HKS_TUSERDATA;
+using ::hkbInternal::HKS_TIFUNCTION;
+using ::hkbInternal::HKS_TCFUNCTION;
+using ::hkbInternal::HKS_TSTRUCT;
 
 struct hksInstruction {
     unsigned int code;
@@ -410,7 +411,8 @@ struct HashTable;
 struct StructInst;
 struct Metatable;
 struct UserData;
-enum Metamethod { HKS_METAMETHOD_INDEX = 1, HKS_METAMETHOD_NEWINDEX = 2 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::HKS_METAMETHOD_NEWINDEX;
 }
 
 union HksValue {

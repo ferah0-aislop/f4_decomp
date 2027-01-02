@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "BGSLocalizedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a64330
 namespace f4m_140a64330 {
@@ -629,9 +630,6 @@ namespace f4m_140a64d70 {
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
 struct HUDModeEvent;
-
-// src: RTTI and event registration signatures.
-enum BSEventNotifyControl { kContinue, kStop };
 
 template <class Event>
 class BSTEventSource;

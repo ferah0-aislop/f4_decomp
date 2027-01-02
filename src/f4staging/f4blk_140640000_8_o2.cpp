@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1406483a0
 namespace f4m_1406483a0 {
@@ -928,7 +929,7 @@ struct PrecipSettings {
 };
 
 namespace BSGraphics {
-enum SetRenderTargetMode {};
+using ::BSGraphics::SetRenderTargetMode;
 enum ClearDepthStencilTarget {};
 class Renderer {
 public:

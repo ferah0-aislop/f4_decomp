@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14134a290
 namespace f4m_14134a290 {
@@ -475,12 +476,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)akKey.pPtr, 0);
         return uiHash;
     }
-};
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
 };
 
 template <class Event>

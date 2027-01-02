@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1413081b0
 namespace f4m_1413081b0 {
@@ -20,7 +21,6 @@ struct TESQuestStageEvent {
   unsigned char ucItemID;
 };
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc48;
@@ -223,7 +223,6 @@ struct TESSceneActionEvent {
   void *pCallback;
 };
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 class TESForm {
   char identity[26];
@@ -454,7 +453,6 @@ struct TESSceneEvent {
   void *spCallback;
 };
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 class TESForm {
   char identity[26];

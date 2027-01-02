@@ -15,10 +15,10 @@
 #include "BSHandleRefObject.h"
 #include <new>
 #include "TESForm.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b9410
 namespace f4m_1412b9410 {
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1 };
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct ScopedMemoryContext {
@@ -184,7 +184,6 @@ class TESBoundObject;
 class HandleManager;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 
-enum UI_MESSAGE_TYPE { kInventoryUpdate = 7 };
 class UIMessage
 {
 public:
@@ -304,11 +303,6 @@ class TESObjectREFR;
 
 
 
-enum UI_MESSAGE_TYPE
-{
-    kUnknown = 0
-};
-
 extern char DAT_1438cc980[];          // cbuffer
 extern unsigned int DAT_1438cce00;    // uiinitFence
 
@@ -386,9 +380,6 @@ void SendUIRefHandleMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeT
 
 // @f4 0x1412b9a70
 namespace f4m_1412b9a70 {
-enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_NONE = 0
-};
 
 
 class TESFormUIData;
@@ -467,15 +458,6 @@ void SendUITESFormMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeTyp
 namespace f4m_1412b9d30 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
-
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {

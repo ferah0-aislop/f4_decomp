@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "MEM_CONTEXT.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -37,12 +38,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_LIGHT_DATA = 0x91
 };
 
 // ExtraLightDataStruct's static default values (src: PDB 1.10.155: fDefaultFOV, fDefaultFade, fDefaultEndDistanceCap,

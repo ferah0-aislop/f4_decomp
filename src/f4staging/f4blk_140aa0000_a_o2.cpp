@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140aaa050
 namespace f4m_140aaa050 {
@@ -85,7 +86,6 @@ namespace f4m_140aaa120 {
 void FUN_141b10d00(BSTArrayBase* array);
 
 // src: RTTI
-enum BSEventNotifyControl { kContinue, kStop };
 struct EndLoadGameEvent;
 struct PlayerActiveEffectChanged {
     struct Event;

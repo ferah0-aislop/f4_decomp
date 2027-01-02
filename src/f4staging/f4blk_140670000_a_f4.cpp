@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x14067adc0
 namespace f4m_14067adc0 {
@@ -77,7 +78,6 @@ public:
 };
 
 // src: PC_PDB_2019 IOTask/QueuedFile. Attach only uses the derived fields beyond this prefix.
-enum BS_TASK_STATE : int {};
 class IOTask
 {
 public:

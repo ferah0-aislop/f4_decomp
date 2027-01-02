@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14002b110
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -36,12 +37,6 @@ private:
 };
 
 template <class T> class BSTEventSource;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class T>
 class BSTEventSink

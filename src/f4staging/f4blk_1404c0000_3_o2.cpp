@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1404c30a0
 namespace f4m_1404c30a0 {
@@ -711,7 +712,7 @@ struct AllocationContextScope_1404c3c10
     void Leave() { DAT_146a8c9c0 = previous; }
 };
 
-namespace BSResource { enum ErrorCode { Okay = 0, Fail = 1 }; }
+namespace BSResource { using ::BSResource::ErrorCode; }
 class BSShaderData { public: char data[8]; };
 namespace BSMaterialDB
 {

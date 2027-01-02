@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1427e1280
 namespace f4m_1427e1280 {
@@ -237,9 +238,7 @@ void FUN_1427e1460(Collection* collection, int32_t first, int32_t last)
 namespace f4m_1427e1510 {
 namespace BSResource
 {
-    enum ErrorCode
-    {
-    };
+    using ::BSResource::ErrorCode;
     class Stream;
 }
 

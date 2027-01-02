@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
+#include "BS_TASK_STATE.h"
 
 template <unsigned int BufferBytes> class BSTSmallArrayHeapAllocator;
 class BSGeometry;
@@ -26,20 +28,6 @@ namespace BSPrecomputedVisibility
     }
 }
 
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
 
 // src: PDB 1.10.155 (class IOTask: virtual slots 0 to 9, members)
 class IOTask
@@ -158,19 +146,6 @@ public:
 
 namespace BSResource
 {
-    // src: PDB 1.10.155 (enumeration ErrorCode)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
 
     // src: PDB 1.10.155 (enumeration ResourceState)
     enum ResourceState

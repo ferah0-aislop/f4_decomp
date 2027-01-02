@@ -6,6 +6,7 @@
 #include <functional>
 #include <utility>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425b5bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -105,7 +106,7 @@ struct FixedStringArg_1425b5bc0 {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSLegalDocument;
 
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> Fn_1425b5bc0;

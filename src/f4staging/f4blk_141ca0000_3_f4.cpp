@@ -13,6 +13,7 @@
 #include "Setting.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141ca3080
 namespace f4m_141ca3080 {
@@ -111,7 +112,6 @@ void IOManager::Shutdown() {
 namespace f4m_141ca3420 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-enum BS_TASK_STATE {};
 enum BSTaskManagerWaitAction : int {};
 class IOManager;
 class IOTask {
@@ -419,19 +419,6 @@ class BSPrecisionTimer
 {
 public:
     static __int64 GetTimer();
-};
-
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 class IOTask

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -104,20 +105,6 @@ namespace BSResource
 {
 	class Stream;
 	class Location;
-
-	// src: PDB 1.10.155 (the enumerators)
-	enum ErrorCode
-	{
-		EC_NONE = 0,
-		EC_NOT_EXIST = 1,
-		EC_INVALID_PATH = 2,
-		EC_FILE_ERROR = 3,
-		EC_INVALID_TYPE = 4,
-		EC_MEMORY_ERROR = 5,
-		EC_BUSY = 6,
-		EC_INVALID_PARAM = 7,
-		EC_UNSUPPORTED = 8
-	};
 
 	struct Info;
 	enum SeekMode;

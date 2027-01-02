@@ -9,6 +9,7 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d51240
 namespace f4m_140d51240 {
@@ -190,12 +191,6 @@ struct Unknown140d516d0ContextScope {
     uint32_t saved;
 };
 
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
-
 template <class T>
 class BSTEventSource;
 
@@ -289,11 +284,6 @@ uint32_t MovementAvoidBoxEventAdapter::FUN_140d51810(const Event_140d51810* even
 namespace f4m_140d51970 {
 // src: PC_PDB_2019 0x140d51970
 
-enum BSEventNotifyControl
-{
-    kControlContinue = 0
-};
-
 struct TESSleepStartEvent
 {
     float fStartTime;
@@ -378,8 +368,6 @@ extern "C" unsigned char DAT_1458cd0c1;
 extern "C" char DAT_1458cd0a8[];
 extern "C" void* FUN_1424a4830(void*);
 extern "C" void DAT_142b51850(void);
-
-enum BSEventNotifyControl { kBSEventNotifyControl_Continue = 0 };
 
 struct TESSleepStopEvent;
 template <class T> class BSTEventSource;
@@ -467,11 +455,6 @@ int32_t FUN_140d51a50()
 // @f4 0x140d51ac0
 namespace f4m_140d51ac0 {
 // src: PC_PDB_2019 0x140d51ac0
-
-enum BSEventNotifyControl
-{
-    kControlContinue = 0
-};
 
 struct TESSleepStartEvent
 {
@@ -697,12 +680,6 @@ class Actor;
 
 // A typed reference handle.  src: PC_PDB_2019 (BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> >)
 
-
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

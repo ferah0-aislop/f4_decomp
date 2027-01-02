@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <utility>
 #include <xutility>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142593050
 namespace f4m_142593050 {
@@ -1213,9 +1214,7 @@ inline void GameHeapFree(void* memory)
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
+    using ::BSPlatform::BNetResult;
 }
 
 // The stored callable of a std::function<void(BSPlatform::BNetResult, uint64_t)> that lives on the game heap.

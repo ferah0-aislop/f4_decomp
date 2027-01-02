@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
 #include "NiUpdateData.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -126,18 +127,7 @@ namespace BSResource
     };
 
     // src: PDB 1.10.155 (enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
 
     // src: PDB 1.10.155 (member, QCtrl)
     struct EntryBase

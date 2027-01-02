@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140aaf010
 namespace f4m_140aaf010 {
@@ -868,11 +869,6 @@ uint32_t FUN_140aafb50(PackedValueSourceFields<float>* source, const BSTValueReq
 
 // @f4 0x140aafbf0
 namespace f4m_140aafbf0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -928,11 +924,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CurrentRadiationSourceCount >::
 
 // @f4 0x140aafc30
 namespace f4m_140aafc30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cc5020
 namespace f4m_141cc5020 {
@@ -577,7 +578,8 @@ namespace f4m_141cc5880 {
 // src: PC_PDB_2019 0x141cc5880
 
 namespace BSResource {
-    enum ErrorCode { ERROR_OK = 0 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::ERROR_OK;
     class Stream;
     class Location;
 }
@@ -673,11 +675,9 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kErrorNone = 0,
-        kErrorInvalidParameter = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorNone;
+    using ::BSResource::kErrorInvalidParameter;
 
     class StreamBase
     {
@@ -785,7 +785,8 @@ BSIOStreamTraits::BSIOStreamTraits(const BSTSmartPointer<BSResource::Stream, BST
 namespace f4m_141cc5a20 {
 namespace BSResource
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kSuccess;
 
     class Stream
     {
@@ -831,10 +832,8 @@ unsigned int BSIOStreamTraits::Read(void* apDest, unsigned int auiBytes)
 namespace f4m_141cc5a80 {
 namespace BSResource
 {
-enum ErrorCode
-{
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 
 class Stream
 {

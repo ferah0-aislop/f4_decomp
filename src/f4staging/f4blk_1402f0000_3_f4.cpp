@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "TESDescription.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1402f3360
 namespace f4m_1402f3360 {
@@ -21,10 +22,8 @@ class BGSMaterialSwap;
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 }
 
 namespace BSTextureDB

@@ -1,6 +1,7 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x14258f240
 //
@@ -10,10 +11,6 @@
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-	BNetResult_None
-};
 
 class BSUserContent;
 }

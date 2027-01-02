@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSLocalizedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bc87c0
 namespace f4m_140bc87c0 {
@@ -241,7 +242,6 @@ public:
     }
 };
 
-enum UI_MESSAGE_TYPE { kHide = 3 };
 class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& menuName, UI_MESSAGE_TYPE type);

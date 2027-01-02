@@ -13,11 +13,11 @@
 #include <stdlib.h>
 #include <utility>
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14145e230
 namespace f4m_14145e230 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -452,7 +452,6 @@ uint32_t BasicEventHandler_14145e5b0::ProcessEvent(const Event_14145e5b0& ev, vo
 // @f4 0x14145e8a0
 namespace f4m_14145e8a0 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

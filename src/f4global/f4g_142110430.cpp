@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
 
 // src: PC_PDB_2019 0x142110430 (function name and the locals translationFile, spfileOpenerBase and parser)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types)
@@ -477,11 +478,6 @@ namespace BSResource
     class Location;
     class Stream;
 
-    // src: PDB 1.10.155 (enum ErrorCode: the resource error)
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
 }
 
 struct BSTSmartPointerIntrusiveRefCount;

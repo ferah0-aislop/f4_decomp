@@ -23,6 +23,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NiColor.h"
+#include "BSResource_ErrorCode.h"
 
 using namespace DirectX;
 
@@ -83,7 +84,6 @@ namespace BSShaderProperty {
 }
 
 namespace BSResource {
-    enum ErrorCode {};
 
     template<class T0, class T1>
     class Entry;

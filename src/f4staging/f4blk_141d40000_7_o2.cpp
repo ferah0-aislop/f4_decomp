@@ -7,12 +7,11 @@
 #include "DirectX_TEX_DIMENSION.h"
 #include "DirectX_TEX_MISC_FLAG.h"
 #include "TEX_DIMENSION.h"
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d47120
 namespace f4m_141d47120 {
 // src: PC_PDB_2019 0x141d47120 DirectX::ComputeMSE (BSGraphics/Win32/DirectXTex/DirectXTexMisc.cpp)
-
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R32G32B32A32_FLOAT = 2 };
 
 namespace DirectX {
 using ::DirectX::TEX_DIMENSION;
@@ -133,8 +132,6 @@ namespace f4m_141d473a0 {
 // src: PC_PDB_2019 0x141d473a0
 // src: DirectXTex jan2013 DirectXTexMisc.cpp, _ComputeMSE (MIT licence, Copyright (c) Microsoft Corporation)
 
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
-
 extern char DAT_1438cc980;
 extern unsigned int DAT_1438cce00;
 class MemoryManager {
@@ -246,22 +243,6 @@ long _ComputeMSE(const Image& image1, const Image& image2, float& mse, float* ms
 
 // @f4 0x141d47600
 namespace f4m_141d47600 {
-enum DXGI_FORMAT {
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_R32G32B32A32_TYPELESS = 1,
-    DXGI_FORMAT_BC4_TYPELESS = 79,
-    DXGI_FORMAT_BC4_UNORM = 80,
-    DXGI_FORMAT_BC4_SNORM = 81,
-    DXGI_FORMAT_BC5_TYPELESS = 82,
-    DXGI_FORMAT_BC5_UNORM = 83,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC6H_UF16 = 95,
-    DXGI_FORMAT_BC6H_SF16 = 96,
-    DXGI_FORMAT_BC7_TYPELESS = 97,
-    DXGI_FORMAT_BC7_UNORM = 98,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 enum D3D_FEATURE_LEVEL {
     D3D_FEATURE_LEVEL_9_1 = 0x9100,
@@ -529,10 +510,6 @@ __forceinline MemoryManager* MemoryManager::GetSingleton() {
     return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
 
-enum DXGI_FORMAT {
-    DXGI_FORMAT_UNKNOWN = 0
-};
-
 struct D3D11_SUBRESOURCE_DATA {
     const void* pSysMem;
     uint32_t SysMemPitch;
@@ -797,11 +774,6 @@ typedef unsigned int UINT;
 #define E_FAIL ((HRESULT)0x80004005L)
 #define FAILED(hr) (((HRESULT)(hr)) < 0)
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
-
 enum
 {
     TEX_MISC_TEXTURECUBE = 0x4
@@ -1029,10 +1001,6 @@ extern "C" {
     extern const GUID DAT_142e352e8;
     extern const GUID DAT_142e3ad60;
 }
-
-enum DXGI_FORMAT {
-    DXGI_FORMAT_UNKNOWN = 0
-};
 
 enum D3D11_RESOURCE_DIMENSION {
     D3D11_RESOURCE_DIMENSION_UNKNOWN = 0,

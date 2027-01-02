@@ -4,6 +4,7 @@
 #include "Scaleform_Render_TreeChangeConstants.h"
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x1421ce010
@@ -54,10 +55,8 @@ namespace Scaleform
         typedef Rect<float> RectF;
 
         // src: PDB 1.10.155 (enumeration; only the value this function uses)
-        enum StateType
-        {
-            State_Scale9 = 2
-        };
+        using ::Scaleform::Render::StateType;
+        using ::Scaleform::Render::State_Scale9;
 
         // src: PDB 1.10.155 (class, member pData)
         class State
@@ -480,21 +479,9 @@ namespace Scaleform { namespace Render {
     typedef Matrix3x4<float> Matrix3F;
 }}
 namespace Scaleform { namespace Render {
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Scale9;
+using ::Scaleform::Render::State_OrigNodeBounds;
 class StateData
 {
 public:

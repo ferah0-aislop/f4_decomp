@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BGSEquipIndex.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140dbe7b0
 namespace f4m_140dbe7b0 {
@@ -96,7 +97,6 @@ public:
   bool SetGraphVariable(const BSFixedString &arVariable, float afValue) throw();
 };
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
 template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:

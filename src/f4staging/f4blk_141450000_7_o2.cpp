@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141457000
 namespace f4m_141457000 {
@@ -415,7 +416,6 @@ namespace Workshop { struct PowerOnEvent; }
 struct WorkshopNPCTransferEvent;
 namespace Workshop { struct WorkshopModeEvent; }
 
-enum BSEventNotifyControl { kContinue, kStop };
 template<class Event> class BSTEventSource;
 template<class Event>
 class __declspec(novtable) BSTEventSink {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142080000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 
 // @f4 0x1420823f0
@@ -155,7 +156,8 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 
 namespace Abc {
 namespace Code {
-enum OpCode { op_newobject = 0x55 };
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_newobject;
 
 // Stack effect of each opcode (two bytes per opcode).
 struct OpCodeInfo

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425b7160
 namespace f4m_1425b7160 {
@@ -14,7 +15,8 @@ class User;
 
 namespace BSPlatform {
 
-enum BNetResult { kResultOk = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kResultOk;
 
 class BSAsyncRequestBase
 {
@@ -167,10 +169,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSLegalDocument;
 typedef BSTArray<BSLegalDocument, BSTArrayHeapAllocator> DocumentArray;
@@ -218,10 +218,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSEntitlement;
 typedef BSTArray<BSEntitlement, BSTArrayHeapAllocator> EntitlementArray;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "TEX_DIMENSION.h"
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d3f000
 namespace f4m_141d3f000 {
@@ -10,15 +11,6 @@ namespace f4m_141d3f000 {
 // DirectXTexImage.cpp: sets up a scratch 1D texture (array) image.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -84,15 +76,6 @@ namespace f4m_141d3f060 {
 // DirectXTexImage.cpp: sets up a scratch 2D texture (array) image.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -194,15 +177,6 @@ namespace f4m_141d3f1e0 {
 // DirectXTexImage.cpp: sets up a scratch volume texture image.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -308,15 +282,6 @@ namespace f4m_141d3f360 {
 
 typedef long HRESULT;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
-
 void* FUN_140042ee0(size_t size);
 
 struct Image
@@ -381,15 +346,6 @@ namespace f4m_141d3f3d0 {
 // DirectXTexImage.cpp: makes a scratch image holding a copy of one image.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -485,15 +441,6 @@ namespace f4m_141d3f510 {
 // DirectXTexImage.cpp: makes a scratch texture array holding copies of several images.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -612,15 +559,6 @@ namespace f4m_141d3f740 {
 
 typedef long HRESULT;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
-
 void* FUN_140042ee0(size_t size);
 
 struct Image
@@ -682,15 +620,6 @@ namespace f4m_141d3f7b0 {
 // DirectXTexImage.cpp: makes a scratch volume texture holding copies of its depth slices.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 void* FUN_140042ee0(size_t size);
 
@@ -789,15 +718,6 @@ namespace f4m_141d3f990 {
 
 typedef long HRESULT;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
-
 
 extern MemoryManager DAT_1438cc980;
 extern uint32_t DAT_1438cce00;
@@ -867,15 +787,6 @@ namespace f4m_141d3fa60 {
 // DirectXTexImage.cpp: finds one image by mip level, array item and depth slice.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 
 struct Image
@@ -967,15 +878,6 @@ namespace f4m_141d3faf0 {
 // DirectXTexImage.cpp: counts the images and pixel bytes a texture needs.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 
 struct Image
@@ -1083,15 +985,6 @@ namespace f4m_141d3fc80 {
 // DirectXTexImage.cpp: fills in the image list over one block of pixel memory.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 
 struct Image
@@ -1234,33 +1127,6 @@ bool FUN_141d3fc80(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metada
 #pragma push_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
 namespace f4m_141d3ff50 {
 // src: PC_PDB_2019 0x141d3ff50, DirectXTex (DirectXTexConvert.cpp), DirectX::Convert
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC1_UNORM = 71,
-    DXGI_FORMAT_BC1_UNORM_SRGB = 72,
-    DXGI_FORMAT_BC2_TYPELESS = 73,
-    DXGI_FORMAT_BC2_UNORM = 74,
-    DXGI_FORMAT_BC2_UNORM_SRGB = 75,
-    DXGI_FORMAT_BC3_TYPELESS = 76,
-    DXGI_FORMAT_BC3_UNORM = 77,
-    DXGI_FORMAT_BC3_UNORM_SRGB = 78,
-    DXGI_FORMAT_BC4_TYPELESS = 79,
-    DXGI_FORMAT_BC4_UNORM = 80,
-    DXGI_FORMAT_BC4_SNORM = 81,
-    DXGI_FORMAT_BC5_TYPELESS = 82,
-    DXGI_FORMAT_BC5_UNORM = 83,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC6H_UF16 = 95,
-    DXGI_FORMAT_BC6H_SF16 = 96,
-    DXGI_FORMAT_BC7_TYPELESS = 97,
-    DXGI_FORMAT_BC7_UNORM = 98,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99,
-    DXGI_FORMAT_FORCE_UINT = 0xffffffff
-};
 
 struct _GUID
 {

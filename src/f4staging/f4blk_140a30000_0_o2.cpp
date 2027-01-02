@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a301a0
 namespace f4m_140a301a0 {
@@ -116,11 +117,6 @@ int FUN_140a30250(void* source, void*, void* target) {
 
 // @f4 0x140a30290
 namespace f4m_140a30290 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

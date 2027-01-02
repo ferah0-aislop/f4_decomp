@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1409d20a0
 namespace f4m_1409d20a0 {
@@ -153,11 +154,6 @@ uint32_t FUN_1409d2880(void* unused, ConditionPair* pair) {
 
 // @f4 0x1409d2910
 namespace f4m_1409d2910 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

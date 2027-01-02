@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSNonReentrantSpinLock.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b6d030
 namespace f4m_141b6d030 {
@@ -610,7 +611,9 @@ struct BSSafeSleep {
 };
 
 namespace BSResource {
-enum ErrorCode : unsigned { Success, NotExist };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotExist;
 class StreamBase {
 public:
     virtual ~StreamBase();
@@ -870,7 +873,9 @@ struct BSSafeSleep {
 };
 
 namespace BSResource {
-enum ErrorCode : unsigned { Success, NotExist };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotExist;
 class Stream;
 }
 

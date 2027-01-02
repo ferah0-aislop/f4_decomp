@@ -7,6 +7,7 @@
 #include <atomic>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14204e030
 namespace f4m_14204e030 {
@@ -1422,10 +1423,7 @@ namespace Scaleform
 {
 namespace Render
 {
-enum ImageFormat
-{
-	kImageFormat_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 namespace D3D1x
 {

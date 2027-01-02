@@ -4,6 +4,7 @@
 #include <memory>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 extern void FUN_141b41ca0(BSFixedString *) throw();
 extern void FUN_141b41e60(BSFixedString *) throw();
 class TESObjectREFR;
@@ -19,7 +20,6 @@ struct TerminalMenuItemRunEvent {
   unsigned short usMenuItemID;
 };
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc30;

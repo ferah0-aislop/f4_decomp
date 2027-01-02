@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b1510
 namespace f4m_1412b1510 {
@@ -32,8 +33,6 @@ class PlayerCharacter {
 public:
     bool CanPassTime(TESObjectREFR* furniture, bool showReason, bool isSleeping);
 };
-
-enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3 };
 
 class UIMessageQueue {
 public:

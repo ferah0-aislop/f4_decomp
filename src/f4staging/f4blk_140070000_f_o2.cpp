@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiRefObject.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14007f020
 namespace f4m_14007f020 {
@@ -1528,8 +1529,6 @@ void BaseExtraList::SetHasExtra(unsigned char acType)
 namespace f4m_14007fed0 {
 // src: PC_PDB_2019 0x14007fed0
 // One change from v3: name the TLS slots g_<address> (standards data names).
-
-enum EXTRA_DATA_TYPE : int {};
 
 class BSExtraData;
 

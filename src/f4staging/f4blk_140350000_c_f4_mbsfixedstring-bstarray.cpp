@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "RequestAction.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035cbc0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -233,7 +234,10 @@ ResourceEntry *FUN_14035fb50(Cache *cache, const ID &arID,
   return result;
 }
 
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 using SDirectory2::Cursor;
 } // namespace BSResource
 using namespace BSResource;

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14066c090
 namespace f4m_14066c090 {
@@ -442,7 +443,7 @@ void OutputCaches(NiBinaryStream* apStream)
 // @f4 0x14066c8d0
 namespace f4m_14066c8d0 {
 namespace BSResource {
-enum ErrorCode {};
+using ::BSResource::ErrorCode;
 struct FileID {
   unsigned uiFile, uiExt;
 };

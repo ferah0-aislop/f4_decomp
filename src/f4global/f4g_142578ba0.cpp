@@ -2,8 +2,9 @@
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
-namespace BSPlatform { enum BNetResult {}; class BSUserContent; }
+namespace BSPlatform {  class BSUserContent; }
 
 template <class T, class Allocator> class BSTArray;
 

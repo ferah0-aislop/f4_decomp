@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "Setting.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140095130
 namespace f4m_140095130 {
@@ -189,9 +190,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_CellSkyRegion = 0x08
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
@@ -278,9 +276,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_NavMeshPortal = 0x57
 };
 
 // src: PC_PDB_2019 (class name)

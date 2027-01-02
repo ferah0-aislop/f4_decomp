@@ -14,6 +14,7 @@
 #include "BSExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400983b0
 namespace f4m_1400983b0 {
@@ -64,10 +65,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_Flags = 0xa0
 };
 
 // src: PC_PDB_2019 (class name)

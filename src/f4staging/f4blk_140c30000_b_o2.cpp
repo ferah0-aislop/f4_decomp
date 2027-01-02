@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c30000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSEventNotifyControl.h"
 
 
 // @f4 0x140c3bb40
@@ -62,12 +63,6 @@ namespace f4m_140c3bb60 {
 class PipboyThrottleManager;
 class PipboyObject;
 class TESObjectREFR;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -716,11 +711,6 @@ void* FUN_140c3bd00(Obj* self) { return self->m_value; }
 
 // @f4 0x140c3bd10
 namespace f4m_140c3bd10 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -956,11 +946,6 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const LevelIncrease::Eve
 
 // @f4 0x140c3bde0
 namespace f4m_140c3bde0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

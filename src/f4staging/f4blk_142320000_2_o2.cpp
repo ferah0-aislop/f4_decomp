@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142320000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x142322060
@@ -585,15 +586,13 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators used here)
-        enum ImageFormat
-        {
-            Image_R8G8B8A8 = 1,
-            Image_B8G8R8A8 = 2,
-            Image_A8 = 9,
-            Image_Y8_U2_V2 = 0xc8,
-            Image_Y8_U2_V2_A8 = 0xc9,
-            ImageFormat_Convertible = 0x100000
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_R8G8B8A8;
+        using ::Scaleform::Render::Image_B8G8R8A8;
+        using ::Scaleform::Render::Image_A8;
+        using ::Scaleform::Render::Image_Y8_U2_V2;
+        using ::Scaleform::Render::Image_Y8_U2_V2_A8;
+        using ::Scaleform::Render::ImageFormat_Convertible;
 
         // src: PDB 1.10.155 (members)
         struct ImagePlane

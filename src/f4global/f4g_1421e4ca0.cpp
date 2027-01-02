@@ -1,4 +1,6 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp, DisplayObjectBase::ConvertToTreeContainer
+#include "Scaleform_Render_StateType.h"
+
 // src: PC_PDB_2019 0x1421e4ca0
 extern "C" void* memset(void*, int, unsigned __int64);
 
@@ -171,8 +173,6 @@ struct EntryRef
     }
     void* GetData() const { return pPage->pSnapshotPage->pData[Index]; }
 };
-
-enum StateType { State_None, State_BlendMode, State_Scale9 };
 
 class State
 {

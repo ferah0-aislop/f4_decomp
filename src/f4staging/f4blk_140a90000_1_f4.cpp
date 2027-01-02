@@ -14,6 +14,9 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
+#include "ContainerMenuMode.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140a91630
 namespace f4m_140a91630 {
@@ -31,14 +34,12 @@ private:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum ContainerMenuMode {};
 struct OpenContainerMenuEventData {
     ObjectRefHandle hContainerRef;
     ContainerMenuMode eMode;
     bool ContainerAnimatingOpen;
 };
 
-enum BSEventNotifyControl { kContinue };
 template <class Event> class BSTEventSource;
 
 template <class Event>
@@ -75,7 +76,6 @@ class HUDQuickContainerDataModel : public BSInputEventUser,
     bool GetPipboyActive() const;
 };
 
-enum UI_MESSAGE_TYPE { kShow = 1 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 extern "C" char DAT_1438cc980[];
@@ -170,7 +170,6 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(
 
 // @f4 0x140a91760
 namespace f4m_140a91760 {
-enum BSEventNotifyControl { kContinue };
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink {
 public:

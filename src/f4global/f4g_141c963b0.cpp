@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 class NiTexture;
 
@@ -61,15 +62,6 @@ public:
 
 namespace BSResource
 {
-    // src: PDB 1.10.155 (enumeration and enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_FILE_ERROR = 3,
-        EC_BUSY = 6,
-        EC_UNSUPPORTED = 8
-    };
 }
 
 namespace BSTextureDB

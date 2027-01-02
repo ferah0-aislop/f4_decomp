@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSResource_ErrorCode.h"
 
 namespace BSSystemFileStreamer
 {
@@ -40,19 +41,6 @@ private:
 
 namespace BSResource
 {
-    // src: PDB 1.10.155
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
 
     namespace
     {

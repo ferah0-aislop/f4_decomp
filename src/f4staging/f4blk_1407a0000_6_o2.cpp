@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1407a6390
 namespace f4m_1407a6390 {
@@ -364,7 +365,7 @@ template <class T> class NiPointer;
 namespace BSTextureDB { struct DBTraits {}; }
 
 namespace BSResource {
-    enum ErrorCode { kErrorNone = 0 };
+    using ::BSResource::ErrorCode;
 
     template <class T> class EntryDB;
     template <class TTraits, class TDB> struct EntryDBTraits {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400971f0
 namespace f4m_1400971f0 {
@@ -57,10 +58,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_ActorCause = 0x5d
 };
 
 // src: PC_PDB_2019 (class name)
@@ -195,12 +192,6 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kAmmo = 0x6a
-};
-
 // src: PC_PDB_2019 (BSExtraData)
 class BSExtraData
 {
@@ -303,10 +294,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_GuardedRefData = 0x78
 };
 
 // src: PC_PDB_2019 (class name)
@@ -426,12 +413,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_GUARDED_REF_DATA = 0x78
 };
 
 class Actor;
@@ -574,9 +555,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_UniqueID = 0x9F
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
@@ -662,11 +640,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_Horse = 0x7b
 };
 
 
@@ -781,11 +754,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_ForcedLandingMarker = 0xa4
 };
 
 

@@ -5,6 +5,7 @@
 #include <math.h>
 #include <new>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e8320
 namespace f4m_1420e8320 {
@@ -1366,9 +1367,8 @@ namespace AS3 {
 
 namespace Abc {
 namespace Code {
-enum OpCode {
-    op_newactivation = 0x57
-};
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_newactivation;
 }
 
 class MbiInd {

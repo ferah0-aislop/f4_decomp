@@ -11,6 +11,7 @@
 #include <functional>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141327160
 namespace f4m_141327160 {
@@ -1323,7 +1324,6 @@ void GameScript::InventoryEventHandler::RemoveAllInventoryEventFilters(const BST
 // @f4 0x141327ad0
 namespace f4m_141327ad0 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

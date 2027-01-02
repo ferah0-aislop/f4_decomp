@@ -22,6 +22,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandleManager.h"
 #include "BGSKeyword.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -73,12 +74,6 @@ enum INTERACTION_EXIT
     INTERACTION_EXIT_QUICK = 1,
     INTERACTION_EXIT_INSTANT = 2,
     INTERACTION_EXIT_COUNT = 3
-};
-
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_ACTOR_INTERACTION = 0xa9,
-    EXTRA_POWER_ARMOR = 0xbb
 };
 
 class ActionQueue;

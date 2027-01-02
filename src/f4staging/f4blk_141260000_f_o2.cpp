@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "TESFullName.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14126f220
 namespace f4m_14126f220 {
@@ -490,8 +491,6 @@ namespace InventoryInterface
         uint32_t uiId;
     };
 }
-
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 namespace BGSInventoryListEvent
 {

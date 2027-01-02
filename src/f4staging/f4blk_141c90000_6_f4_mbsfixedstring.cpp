@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c96760
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -98,18 +99,12 @@ namespace BSResource
     enum SeekMode {};
 
     // src: PDB 1.10.155 (enumeration and enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_NOT_EXIST;
+    using ::BSResource::EC_FILE_ERROR;
+    using ::BSResource::EC_BUSY;
+    using ::BSResource::EC_UNSUPPORTED;
 
     // src: PDB 1.10.155 (struct, members)
     struct FileID

@@ -14,6 +14,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140d93b00
 namespace f4m_140d93b00 {
@@ -100,18 +101,7 @@ extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* DAT_1458d0790;
 namespace BSResource
 {
     // src: PDB 1.10.155 (enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
 
     // src: PDB 1.10.155 (member, the destructor)
     struct EntryBase

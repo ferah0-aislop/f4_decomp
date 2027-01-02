@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421e5360
 namespace f4m_1421e5360 {
@@ -106,7 +107,8 @@ struct Scale9GridData {
     Rect<float> Rect;
 };
 
-enum StateType { State_Scale9 = 2 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Scale9;
 class State {
 public:
     const void* pInterface;

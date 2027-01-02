@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 extern void (*DAT_1465a34c0)(void *);
 
@@ -134,7 +135,6 @@ extern const char *FUN_142596fb0(int);
 
 struct SearchCallback;
 namespace BSPlatform {
-enum BNetResult {};
 class BSCreation;
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Completion;
 class BSSearchParams {

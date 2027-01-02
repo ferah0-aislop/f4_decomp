@@ -8,6 +8,7 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a530b0
 namespace f4m_141a530b0 {
@@ -668,10 +669,8 @@ struct HashTable;
 class UpValue;
 }
 
-enum HksObjectType
-{
-    HKS_TTABLE = 5  // src: reasoned from the environment table tag
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TTABLE;
 
 union HksValue
 {
@@ -2098,12 +2097,10 @@ namespace f4m_141a53ff0 {
 namespace hkbInternal
 {
     // src: Havok Script (object type tags, low 4 bits of HksObject::t)
-    enum HksObjectType
-    {
-        TLIGHTUSERDATA = 2,
-        TTABLE = 5,
-        TUSERDATA = 7
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TLIGHTUSERDATA;
+    using ::hkbInternal::TTABLE;
+    using ::hkbInternal::TUSERDATA;
 
     // src: Havok Script (pseudo indices, as in Lua 5.1)
     enum

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b8a210
 namespace f4m_141b8a210 {
@@ -585,18 +586,10 @@ extern const char DAT_142e13f48[];
 // src: PDB 1.10.155 (enumeration, the enumerators)
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_FILE_ERROR;
+    using ::BSResource::EC_UNSUPPORTED;
 }
 
 class ScrapHeap;
@@ -1160,7 +1153,9 @@ extern const char *FUN_141b41fe0(const BSFixedString *);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 namespace BSResource {
-enum ErrorCode { Success, CopyFailed = 3, Unsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::CopyFailed;
 class Stream {
 public:
   virtual ~Stream();
@@ -1331,9 +1326,7 @@ void FUN_141b8ae90(CountedList* list, void* key) {
 // @f4 0x141b8af10
 namespace f4m_141b8af10 {
 namespace BSResource {
-    enum ErrorCode {
-        kErrorCode_None = 0
-    };
+    using ::BSResource::ErrorCode;
 
     class Location {
     public:

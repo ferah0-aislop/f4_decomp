@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1427bc2c0
 namespace f4m_1427bc2c0 {
@@ -1236,10 +1237,8 @@ namespace BSTextureDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorNone;
 
     template <class TDB>
     class EntryDB;

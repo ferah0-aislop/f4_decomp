@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b5a580
 namespace f4m_140b5a580 {
@@ -293,9 +294,8 @@ public:
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {
-        kResultPending = 0x145,
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::kResultPending;
 }
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)

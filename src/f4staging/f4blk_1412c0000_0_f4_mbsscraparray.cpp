@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412c0e20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -42,7 +43,6 @@ public:
   static UI *GetSingleton();
   bool GetMenuOpen(const BSFixedString &);
 };
-enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3 };
 class UIMessageQueue {
 public:
   static UIMessageQueue *GetSingleton();

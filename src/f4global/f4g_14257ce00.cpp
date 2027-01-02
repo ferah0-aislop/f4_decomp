@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 extern const char DAT_142c67f50[];
 extern void (*DAT_1465a34c0)(void *);
@@ -191,7 +192,6 @@ static __forceinline void addCategory(bnet::UgcCreationInfo &info, const char *t
 
 struct CreateCallback;
 namespace BSPlatform {
-enum BNetResult {};
 enum BNetPlatform {};
 struct PlatformIterator {
   BNetPlatform* current;

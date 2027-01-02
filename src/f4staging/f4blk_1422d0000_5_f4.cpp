@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422d0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x1422d5330
@@ -302,10 +303,8 @@ namespace Scaleform
         class RenderTarget;
         class Fence;
 
-        enum ImageFormat
-        {
-            Image_None
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         template <class T>
         class Size

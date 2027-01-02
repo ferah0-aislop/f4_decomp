@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428cf010
 namespace f4m_1428cf010 {
@@ -10,11 +11,7 @@ namespace f4m_1428cf010 {
 namespace BSGraphics
 {
     // How the renderer samples a texture bound to an effect input slot.
-    enum TextureFilterMode : int
-    {
-        TF_Nearest = 0,
-        TF_Linear = 1
-    };
+    using ::BSGraphics::TextureFilterMode;
 }
 
 class ImageSpaceEffectParam;
@@ -208,13 +205,7 @@ namespace f4m_1428cf1d0 {
 
 namespace BSGraphics
 {
-    enum TextureFilterMode
-    {
-        TF_None,
-        TF_Point,
-        TF_Linear,
-        TF_Anisotropic
-    };
+    using ::BSGraphics::TextureFilterMode;
 }
 
 class ImageSpaceEffectParam;

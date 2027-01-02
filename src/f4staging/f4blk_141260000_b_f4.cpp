@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126b180
 namespace f4m_14126b180 {
@@ -415,11 +416,6 @@ namespace InterfaceStrings {
 }
 // src: PC_PDB_2019 (bound name)
 void** GetDialogueInDialogueCameraString();
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_UserEvent = 6,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {

@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a0a140
 namespace f4m_140a0a140 {
@@ -216,7 +217,6 @@ struct PlayerActiveEffectChanged {
     };
 };
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink {
 public:

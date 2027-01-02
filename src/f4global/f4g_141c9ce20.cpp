@@ -3,6 +3,7 @@
 #include "BSNonReentrantSpinLock.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // Windows API
 extern char DAT_1437892a8[];   // the cache's empty-slot marker object
@@ -25,7 +26,6 @@ namespace BSResource {
         static void* Allocate(unsigned int auiSize);   // parameter name src: reasoned
         static void Deallocate(void* apMemory);   // parameter name src: reasoned
     };
-    enum ErrorCode {};
     struct Info;
 
     // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)

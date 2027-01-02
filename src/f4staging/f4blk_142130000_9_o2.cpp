@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1421391d0
 namespace f4m_1421391d0 {
@@ -183,18 +184,17 @@ class Palette;
 class Texture;
 class ImageUpdateSync;
 template <class T> class Matrix2x4;
-enum ImageFormat {
-    Image_None = 0,
-    Image_DXT1 = 50,
-    Image_First16ByteDXT = 51,
-    Image_LastDXT = 53,
-    Image_First16ByteBlock = 64,
-    Image_Last16ByteBlock = 65,
-    Image_YUV420 = 200,
-    Image_YUVA420 = 201,
-    Image_FormatMask = 0xfff,
-    Image_Convertible = 0x100000
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
+using ::Scaleform::Render::Image_DXT1;
+using ::Scaleform::Render::Image_First16ByteDXT;
+using ::Scaleform::Render::Image_LastDXT;
+using ::Scaleform::Render::Image_First16ByteBlock;
+using ::Scaleform::Render::Image_Last16ByteBlock;
+using ::Scaleform::Render::Image_YUV420;
+using ::Scaleform::Render::Image_YUVA420;
+using ::Scaleform::Render::Image_FormatMask;
+using ::Scaleform::Render::Image_Convertible;
 typedef void (*ScanlineCopy)(unsigned char *, const unsigned char *, size_t, Palette *, void *);
 
 struct ImagePlane {

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b6f390
 namespace f4m_141b6f390 {
@@ -100,7 +101,9 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode { EC_NONE = 0, EC_UNSUPPORTED = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_NONE;
+using ::BSResource::EC_UNSUPPORTED;
 
 struct ID {
     ID(const char* apName);  // 0x141b6f0e0

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <algorithm>
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d44370
 namespace f4m_141d44370 {
@@ -69,11 +70,6 @@ namespace f4m_141d444b0 {
 // src: PC_PDB_2019 0x141d444b0
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
-
 namespace DirectX
 {
 
@@ -119,11 +115,6 @@ long _ConvertFromR32G32B32A32(const Image& srcImage, const Image& destImage)
 namespace f4m_141d44570 {
 // src: PC_PDB_2019 0x141d44570
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
 
 namespace DirectX
 {
@@ -181,11 +172,6 @@ long _ConvertFromR32G32B32A32(const Image& srcImage, DXGI_FORMAT format, Scratch
 namespace f4m_141d44620 {
 // src: PC_PDB_2019 0x141d44620
 // src: DirectXTex jan2013 DirectXTexConvert.cpp
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0
-};
 
 namespace DirectX
 {
@@ -352,7 +338,6 @@ namespace f4m_141d44f20 {
 
 struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 typedef _GUID GUID;
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0, DXGI_FORMAT_R32G32B32A32_FLOAT = 2 };
 
 struct IWICBitmapSource {
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;

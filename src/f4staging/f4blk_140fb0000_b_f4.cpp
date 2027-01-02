@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140fbb2f0
 namespace f4m_140fbb2f0 {
@@ -246,10 +247,7 @@ struct DBTraits
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    EC_NONE = 0
-};
+using ::BSResource::ErrorCode;
 
 template <class T>
 class EntryDB

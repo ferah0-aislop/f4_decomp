@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiObject.h"
 #include "BSGraphics_DepthStencilDepthMode.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x14282d000
 namespace f4m_14282d000 {
@@ -1334,7 +1335,8 @@ inline RendererShadowState &CurrentPassState() {
 }
 
 namespace BSGraphics {
-enum SetRenderTargetMode { Preserve = 3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::Preserve;
 using ::BSGraphics::DepthStencilDepthMode;
 using ::BSGraphics::DepthRead;
 using ::BSGraphics::DepthDefault;

@@ -7,6 +7,8 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "BackgroundColorTypes.h"
 
 // @f4 0x140ab1500
 namespace f4m_140ab1500 {
@@ -111,9 +113,6 @@ public:
 
 struct ApplyColorUpdateEvent;
 template <class Event> class BSTEventSource;
-enum BSEventNotifyControl {
-    kContinue = 0,
-};
 
 // A receiver of one event type.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -121,11 +120,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-enum BackgroundColorTypes {
-    kBackgroundColorDefault = 0,
-    kBackgroundColorStandard = 1,
 };
 
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)

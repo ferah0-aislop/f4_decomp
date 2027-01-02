@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a33860
 namespace f4m_140a33860 {
@@ -115,12 +116,6 @@ struct BSTValueEvent {
     explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
 
     BSTOptional<ValueType> optionalValue;
-};
-
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
 };
 
 template <class Event>
@@ -255,8 +250,6 @@ public:
     __declspec(align(8)) unsigned char Storage[sizeof(T)];    // 0x00
     bool bIsValueValid;                                      // sizeof(T)
 };
-
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 template <class T> class BSTEventSource;
 

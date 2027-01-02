@@ -7,11 +7,11 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141328570
 namespace f4m_141328570 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

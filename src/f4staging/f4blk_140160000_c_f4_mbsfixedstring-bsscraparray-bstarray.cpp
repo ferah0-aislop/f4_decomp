@@ -21,6 +21,7 @@
 #include <emmintrin.h>
 #include "NiAVObject.h"
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -463,8 +464,6 @@ public:
 namespace TESAudio {
     bool SoundDistanceTest(const BGSSoundDescriptorForm& descriptor, const TESObjectREFR& owner, const NiPoint3* point);
 }
-
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
 
 
 template<class T, class Manager>

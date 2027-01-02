@@ -5,6 +5,7 @@
 #include <vector>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c93c0
 namespace f4m_1425c93c0 {
@@ -72,15 +73,8 @@ class BSStringT;
 namespace BSPlatform {
 
 
-enum BNetResult : __int32
-{
-    BNET_SUCCESS = 0x0,
-    BNET_IN_PROGRESS = 0x1,
-    BNET_INVALID_REQUEST_ID = 0x2,
-    BNET_INVALID_ARGUMENT = 0x3,
-    BNET_UNKNOWN_ERROR = 0x4,
-    BNET_NOT_ENABLED = 0x5
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_SUCCESS;
 
 typedef BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> CategoryArray;
 
@@ -213,10 +207,8 @@ extern const char DAT_142c4bb83[];
 
 namespace BSPlatform {
 
-enum class BNetResult : int {
-    Success = 0,
-    Failure = 1
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::Success;
 
 class BSAsyncRequestBase {
 public:
@@ -288,7 +280,7 @@ done:
 namespace f4m_1425c9b00 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -348,7 +340,8 @@ void FUN_1425c9b00(RequestOwner_1425c9b00* a_self, unsigned long long a_id, void
 // @f4 0x1425c9bd0
 namespace f4m_1425c9bd0 {
 namespace BSPlatform {
-    enum BNetResult { Success = 0 };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::Success;
 
     class BSAsyncRequestBase {
     public:

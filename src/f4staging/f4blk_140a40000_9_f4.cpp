@@ -4,15 +4,11 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a49090
 namespace f4m_140a49090 {
 // src: PC_PDB_2019 0x140a49090
-
-enum BSEventNotifyControl {
-    kBSEventNotifyContinue = 0,
-    kBSEventNotifyStop = 1
-};
 
 
 template <class T>

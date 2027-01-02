@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BGSPreviewTransform.h"
 #include "ExtraDataList.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14128db30
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -297,11 +298,9 @@ public:
     ModelEntry* pEntry;
 };
 
-enum ErrorCode
-{
-    kErrorCode_None = 0,
-    kErrorCode_Pending = 6
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kErrorCode_None;
+using ::BSResource::kErrorCode_Pending;
 }
 
 extern BSResource::ModelEntryDB* DAT_1458cd0a0;

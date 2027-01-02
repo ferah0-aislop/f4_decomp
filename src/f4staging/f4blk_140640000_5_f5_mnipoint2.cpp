@@ -12,6 +12,7 @@
 #include "NiNode.h"
 #include "NiColor.h"
 #include "NiColorA.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140645e20
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -146,10 +147,7 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0
-    };
+    using ::BSResource::ErrorCode;
 
     struct EntryBase
     {

@@ -1,7 +1,6 @@
 #include "f4_common.h"
+#include "DXGI_FORMAT.h"
 // src: PC_PDB_2019 0x141d3bc20 DirectX::SaveToTGAMemory (BSGraphics/Win32/DirectXTex/DirectXTexTGA.cpp)
-
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
 #pragma pack(push, 1)
 struct TGA_HEADER {

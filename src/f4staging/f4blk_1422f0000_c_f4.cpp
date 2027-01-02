@@ -6,6 +6,7 @@
 #include "Scaleform_Render_ImageUse.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1422fca40
 namespace f4m_1422fca40 {
@@ -46,7 +47,8 @@ public:
 
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 template<class T>
 class Size

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400881a0
 namespace f4m_1400881a0 {
@@ -137,10 +138,6 @@ private:
     uint32_t uiPrevious;
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_RagDollData = 0x14
-};
-
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (class name)
@@ -239,9 +236,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_LastFinishedSequence = 0x40
 };
 
 // src: PC_PDB_2019 (class name)
@@ -347,10 +341,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_Follower = 0x1d
 };
 
 // src: PC_PDB_2019 (class name)

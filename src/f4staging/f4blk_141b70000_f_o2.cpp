@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b7f030
 namespace f4m_141b7f030 {
@@ -282,11 +283,9 @@ namespace f4m_141b7f400 {
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0,
-        kNotExist = 1
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kNotExist;
 
     class Location
     {

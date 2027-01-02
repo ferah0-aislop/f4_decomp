@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a0e150
 namespace f4m_141a0e150 {
@@ -210,7 +211,8 @@ namespace f4m_141a0e340 {
 namespace hkbInternal {
 
 struct lua_State;
-enum HksObjectType { HKS_TYPE_STRUCT = 12 };
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TYPE_STRUCT;
 
 struct HksObject
 {

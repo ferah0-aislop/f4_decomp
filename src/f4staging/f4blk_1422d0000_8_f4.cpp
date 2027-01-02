@@ -9,6 +9,8 @@
 #include "Scaleform_Render_SampleMode.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1422d8400
 namespace f4m_1422d8400 {
@@ -831,36 +833,8 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-enum DICommandType
-{
-    DICommandType_Map,
-    DICommandType_Unmap,
-    DICommandType_CreateTexture,
-    DICommandType_Clear,
-    DICommandType_ApplyFilter,
-    DICommandType_Draw,
-    DICommandType_CopyChannel,
-    DICommandType_CopyPixels,
-    DICommandType_ColorTransform,
-    DICommandType_Compare,
-    DICommandType_FillRect,
-    DICommandType_FloodFill,
-    DICommandType_GetColorBoundsRect,
-    DICommandType_GetPixel32,
-    DICommandType_GetPixels,
-    DICommandType_Histogram,
-    DICommandType_HitTest,
-    DICommandType_Merge,
-    DICommandType_Noise,
-    DICommandType_PaletteMap,
-    DICommandType_PerlinNoise,
-    DICommandType_PixelDissolve,
-    DICommandType_SetPixel32,
-    DICommandType_SetPixels,
-    DICommandType_Scroll,
-    DICommandType_Threshold,
-    DICommandType_Count
-};
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::DICommandType_Draw;
 struct DICommand
 {
     enum RenderCaps
@@ -1364,10 +1338,8 @@ struct __declspec(align(16)) Cxform
     float M[2][4];
 };
 
-enum ImageFormat
-{
-    Image_None          = 0,
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 template <class T>
 class Size
@@ -2043,36 +2015,8 @@ private:
     Ptr<Fence>                  pFence;
 };
 
-enum DICommandType
-{
-    DICommandType_Map,
-    DICommandType_Unmap,
-    DICommandType_CreateTexture,
-    DICommandType_Clear,
-    DICommandType_ApplyFilter,
-    DICommandType_Draw,
-    DICommandType_CopyChannel,
-    DICommandType_CopyPixels,
-    DICommandType_ColorTransform,
-    DICommandType_Compare,
-    DICommandType_FillRect,
-    DICommandType_FloodFill,
-    DICommandType_GetColorBoundsRect,
-    DICommandType_GetPixel32,
-    DICommandType_GetPixels,
-    DICommandType_Histogram,
-    DICommandType_HitTest,
-    DICommandType_Merge,
-    DICommandType_Noise,
-    DICommandType_PaletteMap,
-    DICommandType_PerlinNoise,
-    DICommandType_PixelDissolve,
-    DICommandType_SetPixel32,
-    DICommandType_SetPixels,
-    DICommandType_Scroll,
-    DICommandType_Threshold,
-    DICommandType_Count
-};
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::DICommandType_Draw;
 struct DICommand
 {
     friend class DICommandSet;
@@ -2475,10 +2419,8 @@ struct __declspec(align(16)) Cxform
     float M[2][4];
 };
 
-enum ImageFormat
-{
-    Image_None          = 0,
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 template <class T>
 class Size
@@ -2947,36 +2889,8 @@ private:
     Ptr<Fence>                  pFence;
 };
 
-enum DICommandType
-{
-    DICommandType_Map,
-    DICommandType_Unmap,
-    DICommandType_CreateTexture,
-    DICommandType_Clear,
-    DICommandType_ApplyFilter,
-    DICommandType_Draw,
-    DICommandType_CopyChannel,
-    DICommandType_CopyPixels,
-    DICommandType_ColorTransform,
-    DICommandType_Compare,
-    DICommandType_FillRect,
-    DICommandType_FloodFill,
-    DICommandType_GetColorBoundsRect,
-    DICommandType_GetPixel32,
-    DICommandType_GetPixels,
-    DICommandType_Histogram,
-    DICommandType_HitTest,
-    DICommandType_Merge,
-    DICommandType_Noise,
-    DICommandType_PaletteMap,
-    DICommandType_PerlinNoise,
-    DICommandType_PixelDissolve,
-    DICommandType_SetPixel32,
-    DICommandType_SetPixels,
-    DICommandType_Scroll,
-    DICommandType_Threshold,
-    DICommandType_Count
-};
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::DICommandType_Draw;
 struct DICommand
 {
     friend class DICommandSet;

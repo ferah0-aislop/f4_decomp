@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b9030
 namespace f4m_1412b9030 {
@@ -313,12 +314,6 @@ void FUN_1412b95b0()
 // @f4 0x1412b9ca0
 namespace f4m_1412b9ca0 {
 class BSFixedString;
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_TYPE_UPDATE = 0,
-    UI_MESSAGE_TYPE_SHOW = 1
-};
 
 namespace InterfaceStrings
 {

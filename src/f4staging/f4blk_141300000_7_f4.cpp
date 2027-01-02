@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141307f50
 namespace f4m_141307f50 {
@@ -17,7 +18,6 @@ struct TESPerkEntryRunEvent {
   unsigned short usEntryID;
 };
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short DAT_142cbbbc0;
 extern BSFixedString DAT_145adcc28;

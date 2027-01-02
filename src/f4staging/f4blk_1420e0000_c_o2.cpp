@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420ec110
 #pragma push_macro("SF_INLINE")
@@ -256,7 +257,8 @@ struct File {
     ConstPool* pConstPool;   // 98
     const ConstPool& GetConstPool() const { return *pConstPool; }
 };
-namespace Code { enum OpCode { op_pushuint = 0x2e }; }
+namespace Code { using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_pushuint; }
 }
 struct VMAbcFile {
     uint64_t unk00;
@@ -933,10 +935,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_pushundefined = 0x21
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_pushundefined;
                 }
             }
 
@@ -1799,7 +1799,8 @@ public:
 };
 
 namespace Abc { namespace Code {
-enum OpCode { OP_setlocal0 = 212 };
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::OP_setlocal0;
 } }
 
 namespace TR { class State; }
@@ -1892,7 +1893,7 @@ namespace GFx {
 namespace AS3 {
 namespace Abc {
 namespace Code {
-enum OpCode { OpCodeDummy };
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
 }
 }
 

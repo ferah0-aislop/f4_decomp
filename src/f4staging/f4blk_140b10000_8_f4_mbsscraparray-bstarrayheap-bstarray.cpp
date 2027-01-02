@@ -23,6 +23,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSDestructibleObjectForm.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -250,14 +252,6 @@ namespace BSContainer
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (enumeration HUDColorTypes, the enumerators up to the one the code passes)
-enum HUDColorTypes
-{
-    NO_COLOR_MULTIPLIER = 0,
-    MENU_NO_COLOR_BACKGROUND = 1,
-    GAMEPLAY_HUD_COLOR = 2
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, operator!=)
 template <class T>
@@ -795,16 +789,6 @@ namespace Scaleform
         };
     }
 }
-
-// src: PDB 1.10.155 (enumeration UI_MESSAGE_TYPE, the enumerators the code passes)
-enum UI_MESSAGE_TYPE
-{
-    UIMT_UPDATE = 0,
-    UIMT_SHOW = 1,
-    UIMT_RESHOW = 2,
-    UIMT_HIDE = 3,
-    UIMT_FORCE_HIDE = 4
-};
 
 // src: PDB 1.10.155 (enumeration WARNING_TYPES, the enumerators up to the one the code passes)
 enum WARNING_TYPES

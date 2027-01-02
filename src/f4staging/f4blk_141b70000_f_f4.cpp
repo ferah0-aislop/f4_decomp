@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b7f0f0
 namespace f4m_141b7f0f0 {
@@ -16,11 +17,10 @@ public:
 };
 
 namespace BSResource {
-enum ErrorCode {
-    kErrorNone = 0,
-    kErrorNotExist = 1,
-    kErrorInvalidPath = 2
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kErrorNone;
+using ::BSResource::kErrorNotExist;
+using ::BSResource::kErrorInvalidPath;
 
 class Stream;
 class LocationTraverser;

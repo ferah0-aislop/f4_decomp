@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "NiPointer_NiTexture.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c961e0
 namespace f4m_141c961e0 {
@@ -241,7 +242,10 @@ struct DBTraits {
 
 namespace BSResource {
 struct ID;
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 template <class Traits> class EntryDB;
 
 template <class Value, class Args> class Entry;

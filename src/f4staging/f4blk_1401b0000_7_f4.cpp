@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401b79d0
 namespace f4m_1401b79d0 {
@@ -66,7 +67,8 @@ ScrapStringBuffer FUN_1401b4270();
 
 // src: PDB 1.10.155
 namespace BSResource {
-enum ErrorCode { Success };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 enum SeekMode { SM_SET };
 struct Info;
 struct Stream;
@@ -240,10 +242,8 @@ public:
 namespace BSResource
 {
 // src: PC_PDB_2019 (BSResource ErrorCode / SeekMode); only the values this function tests
-enum ErrorCode
-{
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 
 enum SeekMode
 {

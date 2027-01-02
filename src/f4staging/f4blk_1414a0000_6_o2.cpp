@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414a61c0
 namespace f4m_1414a61c0 {
@@ -593,7 +594,10 @@ namespace f4m_1414a6b80 {
 class BSAnimationDBData;
 
 namespace BSResource {
-enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 1, RC_PENDING = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_OK;
+using ::BSResource::RC_NOT_FOUND;
+using ::BSResource::RC_PENDING;
 
 const char* PrepareName(char* apBuffer, unsigned int auiSize, const char* apName, const char* apExtension);
 

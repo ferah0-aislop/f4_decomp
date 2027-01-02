@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_StatMovieData.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142130290
 namespace f4m_142130290 {
@@ -1218,13 +1219,9 @@ public:
 
 typedef Size<UInt32> ImageSize;
 
-enum ImageFormat
-{
-    Image_None = 0,
-    Image_R8G8B8A8 = 1,
-    Image_B8G8R8A8 = 2,
-    Image_R8G8B8 = 3
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_R8G8B8A8;
+using ::Scaleform::Render::Image_R8G8B8;
 
 class ImageSource
 {

@@ -9,6 +9,7 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008d460
 namespace f4m_14008d460 {
@@ -41,10 +42,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_DecalGroup = 0xa2
 };
 
 // src: PC_PDB_2019 (class name and destructor)

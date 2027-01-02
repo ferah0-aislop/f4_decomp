@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142303090
 namespace f4m_142303090 {
@@ -25,11 +26,9 @@ namespace Scaleform
 
     namespace Render
     {
-        enum ImageFormat
-        {
-            Image_R8G8B8A8 = 1,
-            Image_A8 = 9
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_R8G8B8A8;
+        using ::Scaleform::Render::Image_A8;
 
         class Palette;
 
@@ -143,11 +142,8 @@ namespace Scaleform
 {
 namespace Render
 {
-enum ImageFormat
-{
-    Image_None = 0,
-    Image_R8G8B8A8 = 1
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_R8G8B8A8;
 
 class Palette;
 typedef void (*CopyScanlineFunc)(uint8_t* pd, const uint8_t* ps, size_t size, Palette* psim, void* arg);
@@ -313,10 +309,7 @@ public:
 
 namespace Render
 {
-enum ImageFormat
-{
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 class Palette : public RefCountVImpl
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e2020
 #pragma push_macro("SF_INLINE")
@@ -549,10 +550,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 
@@ -1296,10 +1294,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_convert_u = 0x74
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_convert_u;
                 }
             }
 
@@ -1919,10 +1915,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_declocal = 0x94
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_declocal;
                 }
             }
 
@@ -2621,10 +2615,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_deleteproperty = 0x6a
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_deleteproperty;
                 }
             }
 
@@ -3578,10 +3570,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_dxns = 0x06
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_dxns;
                 }
 
                 class MethodInfo
@@ -4128,10 +4118,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_dxnslate = 0x07
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_dxnslate;
                 }
 
                 class MethodInfo

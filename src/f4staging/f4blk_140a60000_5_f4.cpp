@@ -5,14 +5,10 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a65800
 namespace f4m_140a65800 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

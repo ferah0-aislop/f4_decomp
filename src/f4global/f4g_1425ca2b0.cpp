@@ -6,6 +6,7 @@
 #include <functional>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // src: PDB 1.10.155 0x1425ca2b0 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -13,11 +14,6 @@
 
 namespace BSPlatform
 {
-// src: PDB 1.10.155 (enumeration BSPlatform::BNetResult: the enumerator the code compares against)
-enum BNetResult
-{
-    BNET_SUCCESS = 0
-};
 
 class BSCreationClubManager;
 class BSBethesdaPlatform;

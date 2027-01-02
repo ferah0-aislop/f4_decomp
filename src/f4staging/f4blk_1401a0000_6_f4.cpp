@@ -5,12 +5,10 @@
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401a6dc0
 namespace f4m_1401a6dc0 {
-enum EXTRA_DATA_TYPE
-{
-};
 
 class TESBoundObject;
 

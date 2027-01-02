@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425d0120
 namespace f4m_1425d0120 {
@@ -286,9 +287,7 @@ namespace bnet
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-	};
+	using ::BSPlatform::BNetResult;
 
 	// The request's async proxy, moved in by the SDK's move constructor (no symbol yet).
 	class AsyncProxyHolder

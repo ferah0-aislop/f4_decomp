@@ -21,6 +21,7 @@
 #include "NiRTTI.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403f5d70
 namespace f4m_1403f5d70 {
@@ -147,10 +148,6 @@ namespace BSContainer {
         FOR_EACH_CONTINUE = 1    // src: reasoned (0x1401afab0 goes on while the functor returns 1)
     };
 }
-
-enum EXTRA_DATA_TYPE {
-    EXTRA_ALIAS_INSTANCE_ARRAY = 0x88   // src: reasoned (the extra this function looks for: an aliased object)
-};
 
 
 

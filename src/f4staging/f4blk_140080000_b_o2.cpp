@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008b010
 namespace f4m_14008b010 {
@@ -53,10 +54,6 @@ class ExtraOwnership : public BSExtraData {
 public:
     TESForm* pOwner;
     unsigned int uiOwnerActorID;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_Ownership = 0x21
 };
 
 // src: PC_PDB_2019 (class and member names)

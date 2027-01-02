@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c84180
 namespace f4m_141c84180 {
@@ -52,12 +53,9 @@ public:
 namespace BSResource
 {
 	// src: PC_PDB_2019 (BSResource::ErrorCode)
-	enum ErrorCode
-	{
-		kNone = 0,
-		kNotExist = 1,
-		kAsyncPending = 6
-	};
+	using ::BSResource::ErrorCode;
+	using ::BSResource::kNotExist;
+	using ::BSResource::kAsyncPending;
 
 	// src: PC_PDB_2019 (BSResource::FileID / ID: hashed file name, extension and directory)
 	struct FileID

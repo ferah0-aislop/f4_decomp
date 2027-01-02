@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <new>
 #include <stdlib.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a2f280
 namespace f4m_141a2f280 {
@@ -667,22 +669,11 @@ namespace hkbInternal {
 struct hksInstruction;
 struct lua_State;
 
-enum HksObjectType
-{
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TTABLE;
+using ::hkbInternal::TUSERDATA;
+using ::hkbInternal::TSTRUCT;
 
 namespace hks {
 
@@ -695,28 +686,8 @@ class InternString;
 struct Metatable;
 struct HksGlobal;
 
-enum Metamethod
-{
-    M_MODE = 0,
-    M_INDEX = 1,
-    M_NEWINDEX = 2,
-    M_ADD = 3,
-    M_SUB = 4,
-    M_MUL = 5,
-    M_DIV = 6,
-    M_MOD = 7,
-    M_POW = 8,
-    M_CONCAT = 9,
-    M_LEN = 10,
-    M_UNM = 11,
-    M_LE = 12,
-    M_EQ = 13,
-    M_LT = 14,
-    M_GC = 15,
-    M_CALL = 16,
-    M_VIZ = 17,
-    M_SELF = 18
-};
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::M_CALL;
 
 enum StaticStringIndex
 {
@@ -1071,7 +1042,7 @@ namespace hkbInternal
 
 	namespace hks
 	{
-		enum Metamethod {};
+		using ::hkbInternal::hks::Metamethod;
 
 		HksObject getcomphandler(lua_State* s, const HksObject* bv, const HksObject* cv, Metamethod event);
 		HksObject getrelhandler(lua_State* s, const HksObject* bv, const HksObject* cv, Metamethod event, const char* op);
@@ -1115,10 +1086,7 @@ namespace hkbInternal
 
 	namespace hks
 	{
-		enum Metamethod
-		{
-			METAMETHOD_INVALID = 0
-		};
+		using ::hkbInternal::hks::Metamethod;
 	}
 
 	// src: reasoned

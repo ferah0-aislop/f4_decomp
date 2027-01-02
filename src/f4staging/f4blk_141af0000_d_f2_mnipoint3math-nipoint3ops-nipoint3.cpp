@@ -11,6 +11,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141afd890
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -208,13 +209,6 @@ namespace RiffFile
         unsigned int uiFlags;
     };
 }
-
-// src: PDB 1.10.155 (enumeration BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    Continue = 0,
-    Stop = 1
-};
 
 // src: PDB 1.10.155 (enumeration BSAudioDataSrcBase::SourceFlags)
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted

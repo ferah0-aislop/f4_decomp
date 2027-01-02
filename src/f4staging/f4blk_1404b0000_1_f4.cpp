@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "TESModel.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1404b1370
 namespace f4m_1404b1370 {
@@ -616,7 +617,7 @@ public:
 
 namespace BSResource
 {
-enum ErrorCode {};
+using ::BSResource::ErrorCode;
 }
 
 namespace BSModelDB

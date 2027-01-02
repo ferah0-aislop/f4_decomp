@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140087090
 namespace f4m_140087090 {
@@ -326,9 +327,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_ReferenceHandle = 0x1C
-};
 
 // src: PC_PDB_2019 (class names)
 template <int Bits, int Age>
@@ -462,9 +460,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_Package = 0x19
 };
 
 // src: PC_PDB_2019 (class name)

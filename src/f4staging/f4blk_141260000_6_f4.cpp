@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x141266150
 namespace f4m_141266150 {
@@ -155,10 +156,6 @@ namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
     const BSFixedString& QContainerMenu();
 }
-// The kinds of menu messages.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kHide = 3,
-};
 // The queue of menu messages.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
 public:

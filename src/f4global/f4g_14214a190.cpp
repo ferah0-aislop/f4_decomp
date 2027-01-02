@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x14214a190
 
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 struct D3D11_TEXTURE2D_DESC {
     uint32_t Width;
@@ -139,10 +140,6 @@ struct ImageSize {
 enum RenderBufferType {
     RBuffer_User = 2,
     RBuffer_DepthStencil = 5
-};
-
-enum ImageFormat {
-    Image_R8G8B8A8 = 1
 };
 
 class RenderBufferManager;

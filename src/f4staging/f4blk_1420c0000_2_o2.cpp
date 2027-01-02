@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420c2030
 namespace f4m_1420c2030 {
@@ -734,7 +735,7 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode {};
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
         }
     }
 
@@ -1003,7 +1004,7 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode {};
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
         }
     }
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1407de210
 namespace f4m_1407de210 {
@@ -23,10 +24,9 @@ class TESObjectCELL;
 
 namespace BSGraphics {
     // How a render target is bound.  src: PC_PDB_2019 BSGraphics::SetRenderTargetMode
-    enum SetRenderTargetMode {
-        SRTM_CLEAR = 0,
-        SRTM_RESTORE = 3
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_CLEAR;
+    using ::BSGraphics::SRTM_RESTORE;
 
     // The renderer.  src: f4decomp_symbols.json
     class Renderer {

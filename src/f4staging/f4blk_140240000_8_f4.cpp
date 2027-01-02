@@ -3,14 +3,10 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140248020
 namespace f4m_140248020 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -162,11 +158,6 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const TESDestructi
 
 // @f4 0x1402480d0
 namespace f4m_1402480d0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

@@ -4,6 +4,7 @@
 #include <atomic>
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1423020a0
 namespace f4m_1423020a0 {
@@ -686,9 +687,7 @@ namespace Render {
 
 class Palette;
 
-enum ImageFormat {
-	Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 namespace JPEG {
 	class Input;

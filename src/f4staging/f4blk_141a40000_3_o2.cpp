@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a43180
 namespace f4m_141a43180 {
@@ -146,10 +148,8 @@ namespace hkbInternal
             static InternString* getStringMemory(lua_State* s, unsigned __int64 length);
         };
 
-        enum AllocTypes
-        {
-            HKS_ALLOC_STRING = 0x1c
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_ALLOC_STRING;
 
         class MemoryManager
         {
@@ -311,11 +311,9 @@ uint32_t FUN_141a43820(uint32_t argument1)
 namespace f4m_141a43910 {
 namespace hkbInternal
 {
-    enum HksObjectType
-    {
-        HKS_TNIL = 0,
-        HKS_TNUMBER = 3
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::HKS_TNIL;
+    using ::hkbInternal::HKS_TNUMBER;
 
     // src: PC_PDB_2019 HksObject and HksObjectType, with the stack value layout.
     union HksValue
@@ -542,10 +540,8 @@ namespace hkbInternal
     struct lua_State;
 
     // src: Havok Script (object type tags)
-    enum HksObjectType
-    {
-        TNIL = 0
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNIL;
 
     struct HksObject
     {

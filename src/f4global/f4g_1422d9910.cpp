@@ -2,6 +2,7 @@
 // Note: volatile is copied from the library's own declaration: DIChangesRequired (Render/Render_Context.h:839).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_DICommandType.h"
 
 namespace Scaleform {
 
@@ -41,8 +42,6 @@ class DrawableImage;
 struct DICommandContext;
 struct DISourceImages;
 struct ImageData;
-
-enum DICommandType { };
 
 struct DICommand
 {

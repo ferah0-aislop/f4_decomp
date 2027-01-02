@@ -4,6 +4,7 @@
 #include "f4_common.h"
 
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425d3180
 // std::function<void (BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const&)>::function(function&&),
@@ -13,10 +14,6 @@
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        kBNetResultUnknown
-    };
 
     class BSCreation;
 }

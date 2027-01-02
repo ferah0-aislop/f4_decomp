@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a751d0
 namespace f4m_140a751d0 {
@@ -95,12 +96,6 @@ struct BSTValueEvent {
     explicit BSTValueEvent(const ValueType& value) { optionalValue = value; }
 
     BSTOptional<ValueType> optionalValue;
-};
-
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
 };
 
 template <class Event>

@@ -30,6 +30,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <DirectXMath.h>
+#include "UI_MESSAGE_TYPE.h"
 
 
 class __declspec(align(16)) NiPoint3AAlign : public NiPoint3
@@ -591,7 +592,6 @@ namespace InterfaceStrings
 {
     const BSFixedString& QVATSMenu();
 }
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 3 };
 class UIMessageQueue;
 extern "C" UIMessageQueue* DAT_1458d0ac8;
 

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <new>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b772f0
 namespace f4m_141b772f0 {
@@ -169,10 +170,8 @@ struct z_stream_s {
 
 namespace BSResource {
 
-enum ErrorCode {
-    kNone = 0,
-    kUnsupported = 8
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 
 class Stream {
 public:

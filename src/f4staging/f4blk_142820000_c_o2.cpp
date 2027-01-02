@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x14282c0c0
 namespace f4m_14282c0c0 {
@@ -78,7 +79,7 @@ namespace f4m_14282c200 {
 class NiTexture;
 
 namespace BSGraphics {
-enum TextureFilterMode { UnknownTextureFilterMode };
+using ::BSGraphics::TextureFilterMode;
 }
 
 // src: RTTI
@@ -382,9 +383,7 @@ NiTArray_NiTexture_14282c580* ConstructNiTObjectArray_NiPointer_NiTexture(NiTArr
 namespace f4m_14282c5e0 {
 namespace BSGraphics {
 // A texture filtering mode.  src: RTTI (template argument)
-enum TextureFilterMode {
-    TEXTURE_FILTER_MODE_NEAREST
-};
+using ::BSGraphics::TextureFilterMode;
 }
 
 void* FUN_141b3d6c0(size_t size);
@@ -677,7 +676,7 @@ void NiFree(void* memory) throw();
 class NiTexture;
 
 namespace BSGraphics {
-enum TextureFilterMode { UnknownTextureFilterMode };
+using ::BSGraphics::TextureFilterMode;
 }
 
 void FUN_14282cb60(NiPointer<NiTexture>* textures) throw();

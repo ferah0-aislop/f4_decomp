@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1420437b0
 namespace f4m_1420437b0 {
@@ -637,22 +638,6 @@ bool UI::IsMenuRegistered(const BSFixedString& aMenuName) throw()
 namespace f4m_142043f00 {
 class BSFixedString;
 class UIMessageQueue;
-
-// The kinds of message a menu can get.  src: modding community (CommonLibF4 UI_MESSAGE_TYPE)
-enum UI_MESSAGE_TYPE {
-    kUpdate,
-    kShow,
-    kReshow,
-    kHide,
-    kForceHide,
-    kScaleformEvent,
-    kUserEvent,
-    kInventoryUpdate,
-    kUserProfileChange,
-    kMUStatusChange,
-    kResumeCaching,
-    kUpdateController
-};
 
 extern UIMessageQueue* DAT_1458d0ac8;
 

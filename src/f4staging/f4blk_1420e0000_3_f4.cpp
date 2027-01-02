@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e3240
 #pragma push_macro("SF_INLINE")
@@ -547,10 +548,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_esc_xattr;
                 }
             }
 
@@ -1161,10 +1160,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xelem = 0x71
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_esc_xelem;
                 }
             }
 
@@ -1808,10 +1805,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_findproperty = 0x5e
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_findproperty;
                 }
             }
 
@@ -3079,10 +3074,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_findpropstrict = 0x5d
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_findpropstrict;
                 }
             }
 
@@ -3974,7 +3967,7 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_getglobalslot = 0x6e };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
         }
     }
 

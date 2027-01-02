@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
 void FUN_1400431d0(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
@@ -37,11 +38,6 @@ public:
 // The engine's resource stream, as much of it as the constructor touches.  src: PC_PDB_2019
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0,
-        kError = 1
-    };
 
     enum SeekMode
     {

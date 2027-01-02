@@ -19,6 +19,7 @@
 #include <DirectXMath.h>
 #include <xmmintrin.h>
 #include "TESBoundObject.h"
+#include "BSResource_ErrorCode.h"
 
 struct _RTL_CRITICAL_SECTION;
 typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
@@ -122,10 +123,6 @@ struct DBTraits;
 }
 
 namespace BSResource {
-enum ErrorCode {
-    E_NONE = 0,
-    E_NOT_EXIST = 1
-};
 struct EntryBase {
     unsigned int NameID[3];
     volatile unsigned int Ctrl;

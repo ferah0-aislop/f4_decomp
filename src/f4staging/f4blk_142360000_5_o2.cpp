@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1423656a0
 namespace f4m_1423656a0 {
@@ -85,10 +86,8 @@ namespace Render {
 class TreeNode;
 class TreeCacheNode;
 
-enum StateType
-{
-    State_MaskNode = 4
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_MaskNode;
 
 class State
 {

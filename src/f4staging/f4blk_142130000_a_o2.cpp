@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142130000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x14213a020
@@ -67,7 +68,8 @@ inline unsigned int Blocks(unsigned int v) { unsigned int b = (v + 3) >> 2; retu
 
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 struct ImageData
 {
@@ -303,13 +305,11 @@ namespace Scaleform { namespace Render
 
     typedef Size<UInt32> ImageSize;
 
-    enum ImageFormat
-    {
-        Image_None = 0,
-        Image_Y8_U2_V2 = 200,
-        Image_Y8_U2_V2_A8 = 201,
-        ImageFormat_Mask = 0xFFF
-    };
+    using ::Scaleform::Render::ImageFormat;
+    using ::Scaleform::Render::Image_None;
+    using ::Scaleform::Render::Image_Y8_U2_V2;
+    using ::Scaleform::Render::Image_Y8_U2_V2_A8;
+    using ::Scaleform::Render::ImageFormat_Mask;
 
     class ImageData
     {
@@ -342,13 +342,7 @@ namespace Scaleform
 namespace Render
 {
 
-enum ImageFormat
-{
-    ImageFormat_None = 0,
-    ImageFormat_Invalid = 0x31,
-    ImageFormat_A8R8G8B8 = 0x32,
-    ImageFormat_Count
-};
+using ::Scaleform::Render::ImageFormat;
 
 class ImageData
 {
@@ -906,13 +900,11 @@ namespace Scaleform
 
     namespace Render
     {
-        enum ImageFormat
-        {
-            Image_None = 0,
-            Image_Y8_U2_V2 = 200,
-            Image_Y8_U2_V2_A8 = 201,
-            ImageFormat_Mask = 0xfff
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
+        using ::Scaleform::Render::Image_Y8_U2_V2;
+        using ::Scaleform::Render::Image_Y8_U2_V2_A8;
+        using ::Scaleform::Render::ImageFormat_Mask;
 
         class Palette;
 
@@ -1057,7 +1049,8 @@ namespace f4m_14213a9f0 {
 namespace Scaleform {
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 template <class T>
 class Size
@@ -1384,9 +1377,7 @@ namespace f4m_14213acf0 {
 namespace Scaleform {
 namespace Render {
 
-enum ImageFormat {
-    ImageFormat_Unknown = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 struct ImagePlane {
     uint32_t unknown000;
@@ -1530,7 +1521,8 @@ Object2* FUN_14213adb0(Object* apArg1, Object2* apArg2)
 namespace f4m_14213add0 {
 namespace Scaleform { namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 // One plane of image pixels.
 struct ImagePlane {

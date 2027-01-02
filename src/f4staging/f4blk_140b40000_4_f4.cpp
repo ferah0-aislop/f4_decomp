@@ -4,11 +4,10 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b44460
 namespace f4m_140b44460 {
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_1 = 1, UI_MESSAGE_3 = 3 };
 
 class UIMessageQueue {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a50000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 
 // @f4 0x141a5b040
@@ -832,7 +833,7 @@ namespace f4m_141a5b4a0 {
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-enum AllocTypes { AllocTypes_Dummy = 0 };
+using ::hkbInternal::hks::AllocTypes;
 void* getMemoryNoHeader(lua_State* L, size_t size, AllocTypes type);
 
 // src: reasoned

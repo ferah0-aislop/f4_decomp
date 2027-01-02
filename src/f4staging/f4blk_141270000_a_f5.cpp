@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "NiAVObject.h"
 #include "IKeywordFormBase.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14127a3e0
 namespace f4m_14127a3e0 {
@@ -366,8 +367,6 @@ public:
     NiPoint3 bufferedCameraPos;
     float fHeading;
 };
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1 };
 
 class PowerArmorGeometry;
 class UIMessageQueue

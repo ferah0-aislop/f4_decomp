@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bb7160
 namespace f4m_140bb7160 {
@@ -199,7 +200,6 @@ public:
 };
 extern void FUN_140396340(class ImageSpaceModifierInstance *apInstance) throw();
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
-enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 struct ScopeMessageData {
   char messageData[0x28];
   int action;

@@ -8,6 +8,7 @@
 #include "NiNode.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140430510
 namespace f4m_140430510 {
@@ -303,7 +304,6 @@ public:
 };
 
 
-enum BSEventNotifyControl { BSEventNotifyControl_Continue };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

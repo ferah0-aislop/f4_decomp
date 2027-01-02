@@ -1,13 +1,13 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 template <class T, class Allocator>
 class BSTArray;
 
 namespace BSPlatform
 {
-    enum BNetResult { BNetResult_Dummy };
     class BSCreation;
 }
 

@@ -4,6 +4,7 @@
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x1421e2530
@@ -452,7 +453,8 @@ namespace Scaleform {
 namespace Render {
 
 class State;
-enum StateType { State_None, State_Internal, State_Scale9 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Scale9;
 
 class StateBag
 {

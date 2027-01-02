@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <vector>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142584210
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -141,7 +142,8 @@ public:
 };
 
 namespace BSPlatform {
-enum BNetResult { BNET_SUCCESS };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_SUCCESS;
 
 BNetResult GetBNetResult(bnet::BNetError e);
 

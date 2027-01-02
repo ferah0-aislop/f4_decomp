@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <memory>
+#include "BSPlatform_BNetResult.h"
 
 // @f4-second-body 0x140021bd0
 inline void operator delete[](void* apMemory)
@@ -28,7 +29,6 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform
 {
-    enum BNetResult : int {};
 
     class BSBethesdaPlatform
     {

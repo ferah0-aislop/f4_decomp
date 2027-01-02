@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b84050
 namespace f4m_140b84050 {
@@ -190,8 +191,6 @@ public:
 
 }
 }
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_TERMINAL = 12 };
 
 
 namespace InterfaceStrings

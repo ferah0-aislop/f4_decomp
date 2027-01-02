@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141340230
 namespace f4m_141340230 {
@@ -658,12 +659,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = eOldContext; }
 
     MEM_CONTEXT eOldContext;
-};
-
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE,
-    BSEVENT_STOP
 };
 
 template <class Event> class BSTEventSource;

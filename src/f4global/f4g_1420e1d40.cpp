@@ -3,6 +3,7 @@
 // Scaleform's SF_INLINE (Kernel/SF_Types.h) is __forceinline under MSVC
 #define SF_INLINE __forceinline
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // Scaleform::String::InitStruct vftable
 extern const void* const DAT_142eaf310[];
@@ -547,10 +548,6 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_convert_i = 0x73
-                    };
                 }
             }
 

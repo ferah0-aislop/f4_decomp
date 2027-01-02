@@ -8,6 +8,7 @@
 #include <float.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14129c0b0
 namespace f4m_14129c0b0 {
@@ -335,11 +336,6 @@ struct AutoMemContext
 enum LOCK_LEVEL
 {
     LOCK_LEVEL_INACCESSIBLE = 4
-};
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_SHOW = 1
 };
 
 class TESObjectREFR;

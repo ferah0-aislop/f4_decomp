@@ -5,6 +5,7 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a27690
 namespace f4m_140a27690 {
@@ -92,7 +93,6 @@ private:
 };
 
 template <class Event> class BSTEventSource;
-enum class BSEventNotifyControl { kContinue };
 
 template <class Event> class BSTEventSink {
 public:

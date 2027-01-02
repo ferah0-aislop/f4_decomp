@@ -14,6 +14,7 @@
 #include "NiAVObject.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140d32060
 namespace f4m_140d32060 {
@@ -766,11 +767,6 @@ namespace f4m_140d32b90 {
 
 
 
-
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_REFR_INTERACTION = 0xa9,
-};
 
 
 // src: PC_PDB_2019 (ExtraDataList: its list at 0x08, its lock at 0x20)

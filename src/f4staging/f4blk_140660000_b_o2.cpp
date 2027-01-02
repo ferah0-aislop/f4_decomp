@@ -15,6 +15,7 @@
 #include "BaseFormComponent.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14066b020
 namespace f4m_14066b020 {
@@ -549,10 +550,8 @@ namespace BSFaceGenDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
 
     struct EntryBase
     {
@@ -924,7 +923,10 @@ Owner_FUN_14066bc00::~Owner_FUN_14066bc00() throw()
 // @f4 0x14066bcb0
 namespace f4m_14066bcb0 {
 namespace BSResource {
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 struct ID {
   unsigned file, extension, directory;
   ID(const char *name) throw();

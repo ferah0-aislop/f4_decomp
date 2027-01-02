@@ -9,13 +9,10 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140cd31a0
 namespace f4m_140cd31a0 {
-enum BSEventNotifyControl : int
-{
-    BSEventNotifyControl_Continue = 0
-};
 
 struct TESLoadGameEvent
 {
@@ -108,13 +105,6 @@ struct MemoryContextScope
     MemoryContextScope(uint32_t context) : saved(DAT_146a8c9c0) { DAT_146a8c9c0 = context; }
     ~MemoryContextScope() { DAT_146a8c9c0 = saved; }
     uint32_t saved;
-};
-
-// src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
 };
 
 // src: PC_PDB_2019 (TESForm; only the form type is used here)

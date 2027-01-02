@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14213c0d0
 namespace f4m_14213c0d0 {
@@ -873,11 +874,8 @@ public:
 namespace Render
 {
 
-enum ImageFormat : uint32_t
-{
-    Image_None   = 0,
-    Image_R8G8B8A8 = 1,
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_R8G8B8A8;
 
 // Pointer that can be exchanged atomically.
 template<class T>

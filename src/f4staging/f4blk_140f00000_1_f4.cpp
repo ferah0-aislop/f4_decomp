@@ -12,6 +12,7 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140f01910
 namespace f4m_140f01910 {
@@ -167,12 +168,6 @@ template <class T>
 struct Unknown140f01a80WritePolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
 };
 
 template <class T>
@@ -409,13 +404,6 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
 namespace f4m_140f01b90 {
 class TESObjectCELL;
 class TESRegion;
-
-// src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1,
-};
 
 template <class Event>
 class BSTEventSource;

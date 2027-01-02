@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a2b190
 namespace f4m_141a2b190 {
@@ -175,11 +176,9 @@ struct hksInstruction
 
 namespace hks {
 
-enum Opcode
-{
-    OP_A = 1,
-    OP_B = 0x3d
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_A;
+using ::hkbInternal::hks::OP_B;
 
 template <class T, int N, int M>
 class HksDynamicVector
@@ -311,19 +310,16 @@ namespace hkbInternal
 {
 namespace hks
 {
-enum Opcode
-{
-	kOpcode_Test1 = 1,
-	kOpcode_Test4 = 4,
-	kOpcode_Test5 = 5,
-	kOpcode_Test14 = 14,
-	kOpcode_Test56 = 56,
-	kOpcode_Test57 = 57,
-	kOpcode_Test58 = 58,
-	kOpcode_Test59 = 59,
-	kOpcode_Test61 = 61,
-	kOpcode_Last = 0x3d
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::kOpcode_Test1;
+using ::hkbInternal::hks::kOpcode_Test4;
+using ::hkbInternal::hks::kOpcode_Test5;
+using ::hkbInternal::hks::kOpcode_Test14;
+using ::hkbInternal::hks::kOpcode_Test56;
+using ::hkbInternal::hks::kOpcode_Test57;
+using ::hkbInternal::hks::kOpcode_Test58;
+using ::hkbInternal::hks::kOpcode_Test59;
+using ::hkbInternal::hks::kOpcode_Test61;
 
 class CodeGenerator
 {
@@ -606,7 +602,8 @@ int CodeGenerator::FUN_141a2b820(int index)
 // @f4 0x141a2b880
 namespace f4m_141a2b880 {
 namespace hkbInternal { namespace hks {
-enum Opcode { OPCODE_LOADBOOL = 13 };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OPCODE_LOADBOOL;
 class CodeGenerator {
 protected:
     int emitCurrentLabel();

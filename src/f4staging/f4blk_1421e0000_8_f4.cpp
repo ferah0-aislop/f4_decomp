@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421e8330
 namespace f4m_1421e8330 {
@@ -35,7 +36,8 @@ class FilterState : public State {
 public:
     const FilterSet* GetFilters() const;
 };
-enum StateType { State_Filter = 3 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Filter;
 class TreeNode {
 public:
     const State* GetState(StateType type) const;

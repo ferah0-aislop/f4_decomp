@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include <utility>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c83410
 namespace f4m_141c83410 {
@@ -142,7 +143,9 @@ namespace BSResource {
     struct FileID { unsigned uiFile, uiExt; };
     struct ID : FileID { unsigned uiDir; };
     struct Info;
-    enum ErrorCode { kNone, kUnsupported = 8 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kUnsupported;
     class StreamBase {
     public:
         virtual ~StreamBase();

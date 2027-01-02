@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_DICommandType.h"
 
 // @f4 0x1422d97b0
 namespace f4m_1422d97b0 {
@@ -277,10 +278,7 @@ namespace Scaleform
         class DrawableImageContext;
         struct DICommandContext;
         struct DISourceImages;
-        enum DICommandType
-        {
-            DICommandType_Unknown = 0
-        };
+        using ::Scaleform::Render::DICommandType;
         class ImageData;
 
         // src: PDB 1.10.155 (class: the fields used here; the virtual slots up to Release)

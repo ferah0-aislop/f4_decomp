@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <vector>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425844a0
 namespace f4m_1425844a0 {
@@ -72,9 +73,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t {
-    BNET_RESULT_OK = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_OK;
 
 BNetResult GetBNetResult(bnet::BNetError error);
 
@@ -228,10 +228,8 @@ void* FUN_142584800(void* apArg1, int apArg2, void* apArg3, void* apArg4, Object
 namespace f4m_142584830 {
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSModsManager
 {
@@ -379,10 +377,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentArray;
@@ -421,10 +417,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentArray;
@@ -463,10 +457,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentArray;
@@ -505,10 +497,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentArray;
@@ -547,10 +537,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 class BSUserContent;
 typedef BSTArray<BSUserContent, BSTArrayHeapAllocator> ContentArray;
@@ -594,10 +582,8 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 typedef BSTArray<BSString, BSTArrayHeapAllocator> NameArray;
 
@@ -640,10 +626,8 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
 
-enum BNetResult
-{
-    kBNetResult_Success = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kBNetResult_Success;
 
 typedef BSTArray<BSString, BSTArrayHeapAllocator> NameArray;
 

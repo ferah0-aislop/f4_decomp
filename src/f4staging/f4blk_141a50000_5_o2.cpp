@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include <stdlib.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a55010
 namespace f4m_141a55010 {
@@ -15,10 +16,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -90,10 +89,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -165,10 +162,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 

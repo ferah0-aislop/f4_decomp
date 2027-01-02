@@ -5,6 +5,7 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 namespace hkbInternal {
     struct HksCompilerSettings;
@@ -124,7 +125,6 @@ namespace hkbInternal {
 namespace hkbInternal {
 }
 namespace hkbInternal { namespace hks {
-    enum AllocTypes {};   // enumerators are not in the PDB facts
 }}
 namespace hkbInternal { namespace hks {
     enum StructSlotType {};   // enumerators are not in the PDB facts

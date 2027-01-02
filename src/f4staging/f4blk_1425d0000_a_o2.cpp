@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425da080
 namespace f4m_1425da080 {
@@ -136,7 +137,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -329,7 +330,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -515,7 +516,8 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { kSuccess = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kSuccess;
 struct BSExternalServerStatusInfo {
     enum Status { kUnknown = 2 };
     Status creationClub;

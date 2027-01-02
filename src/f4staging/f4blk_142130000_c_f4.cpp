@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14213ca30
 namespace f4m_14213ca30 {
@@ -65,12 +66,11 @@ public:
       DAT_146577eb0->Free(this);
   }
 };
-enum ImageFormat {
-  Image_None = 0,
-  Image_YUV420 = 200,
-  Image_YUVA420 = 201,
-  Image_Convertible = 0x100000
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
+using ::Scaleform::Render::Image_YUV420;
+using ::Scaleform::Render::Image_YUVA420;
+using ::Scaleform::Render::Image_Convertible;
 enum ResizeImageType { Resize_None = 0 };
 template <class T> class Size {
 public:

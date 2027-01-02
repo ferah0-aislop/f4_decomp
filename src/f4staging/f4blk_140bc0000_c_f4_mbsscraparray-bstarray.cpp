@@ -9,6 +9,7 @@
 #include <new>
 #include <utility>
 #include "BSTArray_inst.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140bcc830
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,7 +30,7 @@ public:
   T *operator->() const { return get(); }
 };
 namespace BSResource {
-enum ErrorCode { kNone };
+using ::BSResource::ErrorCode;
 struct Info;
 class StreamBase {
 public:

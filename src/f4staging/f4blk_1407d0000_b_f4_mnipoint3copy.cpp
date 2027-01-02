@@ -13,6 +13,7 @@
 #include "TESWorldSpace.h"
 #include "NiColor.h"
 #include "NiColorA.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -122,7 +123,8 @@ public:
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace name)
 namespace BSResource {
     // src: PC_PDB_2019 (enum name)
-    enum ErrorCode { RC_OK = 0 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 }
 // The texture loader.  src: PC_PDB_2019 (namespace name)
 namespace BSTextureDB {

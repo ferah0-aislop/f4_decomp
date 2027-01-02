@@ -8,6 +8,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401a81b0
 namespace f4m_1401a81b0 {
@@ -104,11 +105,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 
 
-
-enum EXTRA_DATA_TYPE {
-    EXTRA_INSTANCE_DATA = 0x35,
-    EXTRA_MOD_RANK_DATA = 0xba
-};
 
 class BSExtraData {
 public:

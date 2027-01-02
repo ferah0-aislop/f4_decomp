@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1401dd040
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -340,7 +341,9 @@ struct RenderTargetProperties {
 };
 namespace BSGraphics {
 class Texture;
-enum SetRenderTargetMode { Mode0, Mode1, Mode2, Mode3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::Mode0;
+using ::BSGraphics::Mode3;
 enum Usage { DefaultUsage };
 class RenderTargetManager {
 public:

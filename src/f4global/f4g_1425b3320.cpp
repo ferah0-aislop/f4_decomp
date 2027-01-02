@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <cstddef>
+#include "BSPlatform_BNetResult.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -21,8 +22,6 @@ void __cdecl operator delete(void* p) throw();
 #include "f4_common.h"
 
 namespace BSPlatform {
-
-enum BNetResult { kBNetResult_OK = 0 };
 
 class BSBNetAccountInfo;
 class BSUserContent {

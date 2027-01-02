@@ -14,6 +14,9 @@
 #include "BSGraphics_RasterStateDepthBiasMode.h"
 #include "BSGraphics_RasterStateFillMode.h"
 #include "MEM_CONTEXT.h"
+#include "BSGraphics_RasterStateScissorMode.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // src: PC_PDB_2019 0x1400030d0 (the global allocation over the memory manager, with its parameter)
 inline void* operator new(unsigned __int64 aSize)
@@ -193,32 +196,6 @@ namespace BSGraphics
         ALPHA_BLEND_ALPHA_TO_COVERAGE_ENABLED = 1,
         ALPHA_BLEND_ALPHA_TO_COVERAGE_COUNT = 2,
         ALPHA_BLEND_ALPHA_TO_COVERAGE_DEFAULT = 0
-    };
-    enum RasterStateScissorMode
-    {
-        RASTER_STATE_SCISSOR_MODE_DISABLED = 0,
-        RASTER_STATE_SCISSOR_MODE_ENABLED = 1,
-        RASTER_STATE_SCISSOR_MODE_COUNT = 2,
-        RASTER_STATE_SCISSOR_MODE_DEFAULT = 0
-    };
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3,
-        TEXTURE_ADDRESS_MODE_COUNT = 4,
-        TEXTURE_ADDRESS_MODE_DEFAULT = 0
-    };
-    enum TextureFilterMode
-    {
-        TEXTURE_FILTER_MODE_NEAREST = 0,
-        TEXTURE_FILTER_MODE_BILERP = 1,
-        TEXTURE_FILTER_MODE_TRILERP = 2,
-        TEXTURE_FILTER_MODE_ANISO = 3,
-        TEXTURE_FILTER_MODE_COMP_BILERP = 4,
-        TEXTURE_FILTER_MODE_COUNT = 5,
-        TEXTURE_FILTER_MODE_DEFAULT = 3
     };
 
     // src: PDB 1.10.155 (struct RendererShadowState, size 0x910, the members used at their offsets)

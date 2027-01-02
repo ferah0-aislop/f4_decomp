@@ -5,6 +5,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ContainerMenuMode.h"
 
 // @f4 0x141264f40
 namespace f4m_141264f40 {
@@ -35,13 +36,6 @@ public:
 };
 // The player.  src: reasoned
 extern Actor* DAT_145aa4388;
-
-// How the container menu opens.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum ContainerMenuMode {
-    kLoot = 0,
-    kSteal = 1,
-    kPickpocket = 2,
-};
 
 // Sent when the container menu opens.  src: PC_PDB_2019 (struct name); layout src: reasoned
 struct OpenContainerMenuEventData {

@@ -6,6 +6,7 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d515e0
 namespace f4m_140d515e0 {
@@ -120,12 +121,6 @@ struct BSTValueEvent {
     BSTOptional<ValueType> optionalValue;
 };
 
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -181,7 +176,6 @@ struct PositionPlayerEvent
 };
 
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue };
 
 template <class T>
 class BSTEventSink

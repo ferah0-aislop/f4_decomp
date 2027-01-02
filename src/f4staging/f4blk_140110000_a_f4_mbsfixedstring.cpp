@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14011a850
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -84,18 +85,7 @@ class BSEventFlag;
 namespace BSResource
 {
     // src: PDB 1.10.155 (enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
 
     struct Info;
     enum SeekMode;

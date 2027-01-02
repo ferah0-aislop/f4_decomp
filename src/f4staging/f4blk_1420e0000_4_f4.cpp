@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_PickType.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e4020
 #pragma push_macro("SF_INLINE")
@@ -634,10 +635,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_getdescendants = 0x59
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_getdescendants;
                 }
             }
 
@@ -2760,7 +2759,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_getglobalslot = 0x6e };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_getglobalslot;
         }
     }
 

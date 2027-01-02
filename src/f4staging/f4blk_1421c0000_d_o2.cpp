@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421cd010
 namespace f4m_1421cd010 {
@@ -729,7 +730,8 @@ typedef Rect<float> RectF;
 
 class Cxform { public: float M[2][4]; Cxform& operator=(const Cxform& c) { const unsigned long long* s = (const unsigned long long*)(const void*)c.M; unsigned long long* d = (unsigned long long*)(void*)M; d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; return *this; } };
 
-enum StateType { State_None = 0, State_BlendMode = 1 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_BlendMode;
 enum BlendMode { Blend_None = 0 };
 
 class StateData { public: class Interface; };
@@ -1076,10 +1078,8 @@ public:
     T M[4][4];
 };
 
-enum StateType
-{
-    State_ProjectionMatrix3D = 6
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_ProjectionMatrix3D;
 
 class RefCountedData
 {
@@ -1281,10 +1281,8 @@ namespace f4m_1421cdfa0 {
 namespace Scaleform {
 namespace Render {
 
-enum StateType {
-    State_None = 0,
-    State_UserData = 7
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_UserData;
 
 class State {
 public:

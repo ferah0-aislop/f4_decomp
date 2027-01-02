@@ -4,6 +4,7 @@
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a540c0
 namespace f4m_141a540c0 {
@@ -197,10 +198,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -271,10 +270,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -346,10 +343,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -416,7 +411,7 @@ namespace f4m_141a54510 {
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-enum AllocTypes {};
+using ::hkbInternal::hks::AllocTypes;
 void* getMemoryNoHeader(lua_State* state, size_t size, AllocTypes type);
 namespace Preprocessor {
 struct Action { char data[48]; };
@@ -488,10 +483,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -563,10 +556,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -638,10 +629,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -713,10 +702,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -788,10 +775,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -863,10 +848,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -938,10 +921,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -1013,10 +994,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -1088,10 +1067,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -1161,9 +1138,8 @@ struct lua_State;
 
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_TYPE_CODEGEN = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_TYPE_CODEGEN;
 
 void* getMemoryNoHeader(hkbInternal::lua_State* state, size_t size, AllocTypes type);
 
@@ -1241,10 +1217,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 
@@ -1316,10 +1290,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum AllocTypes
-        {
-            HKS_MEMTYPE_DYNAMICVECTOR = 0x21
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_MEMTYPE_DYNAMICVECTOR;
 
         void* getMemoryNoHeader(lua_State* s, size_t size, AllocTypes type);
 

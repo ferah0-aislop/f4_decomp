@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiColor.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 
 // @f4 0x141297750
@@ -170,7 +171,8 @@ public:
   void Flush();
   void ResetState();
 };
-enum SetRenderTargetMode { Default = 0 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::Default;
 class RenderTargetManager {
 public:
   void SetCurrentRenderTarget(int, int, SetRenderTargetMode);

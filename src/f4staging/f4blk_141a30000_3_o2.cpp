@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a33220
 namespace f4m_141a33220 {
@@ -135,7 +136,7 @@ inline void *hksi_lua_touserdata(lua_State *L, int idx) {
   return 0;
 }
 namespace hks {
-enum AllocTypes {};
+using ::hkbInternal::hks::AllocTypes;
 extern void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
 class Serializer {
   lua_State *m_state;

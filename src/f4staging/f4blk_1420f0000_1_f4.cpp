@@ -5,6 +5,9 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <new>
+#include "BSEventNotifyControl.h"
+#include "BackgroundColorTypes.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x1420f1020
 namespace f4m_1420f1020 {
@@ -814,8 +817,6 @@ private:
     float height;
 };
 
-enum BSEventNotifyControl { kContinue, kStop };
-
 template <class Event>
 class BSTEventSink;
 
@@ -862,8 +863,6 @@ extern BSTGlobalEvent* DAT_1458cec18;
 extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* DAT_146577df0;
 extern unsigned char DAT_146577e00[];
 
-enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
 struct UIShaderColors {
     UIShaderColors()
@@ -982,8 +981,6 @@ private:
     float height;
 };
 
-enum BSEventNotifyControl { kContinue, kStop };
-
 template <class Event>
 class BSTEventSink;
 
@@ -1030,8 +1027,6 @@ extern BSTGlobalEvent* DAT_1458cec18;
 extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* DAT_146577df0;
 extern unsigned char DAT_146577e00[];
 
-enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
 struct UIShaderColors {
     UIShaderColors()
@@ -1150,8 +1145,6 @@ private:
     float height;
 };
 
-enum BSEventNotifyControl { kContinue, kStop };
-
 template <class Event>
 class BSTEventSink;
 
@@ -1198,8 +1191,6 @@ extern BSTGlobalEvent* DAT_1458cec18;
 extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* DAT_146577df0;
 extern unsigned char DAT_146577e00[];
 
-enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
 struct UIShaderColors {
     UIShaderColors()
@@ -1318,8 +1309,6 @@ private:
     float height;
 };
 
-enum BSEventNotifyControl { kContinue, kStop };
-
 template <class Event>
 class BSTEventSink;
 
@@ -1366,8 +1355,6 @@ extern BSTGlobalEvent* DAT_1458cec18;
 extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* DAT_146577df0;
 extern unsigned char DAT_146577e00[];
 
-enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
 
 struct UIShaderColors {
     UIShaderColors()

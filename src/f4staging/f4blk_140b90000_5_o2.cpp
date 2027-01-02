@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140b95210
 namespace f4m_140b95210 {
@@ -547,7 +548,6 @@ extern "C" void FUN_14210f6c0(void*, bool);
 extern "C" int atexit(void (*)());
 
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { kContinue = 0 };
 class MenuOpenCloseEvent { public: BSFixedString MenuName; bool bOpening; };
 template <class T> class BSTEventSource { public: char pad[88]; };
 class PipboyMenu {

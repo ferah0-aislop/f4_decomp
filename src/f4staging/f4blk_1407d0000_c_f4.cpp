@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1407dc130
 namespace f4m_1407dc130 {
@@ -247,7 +248,7 @@ namespace BSTextureDB {
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace name)
 namespace BSResource {
     // src: PC_PDB_2019 (enum name)
-    enum ErrorCode { RC_OK = 0 };
+    using ::BSResource::ErrorCode;
     // src: PC_PDB_2019 (class name)
     template <class Traits>
     class EntryDB;

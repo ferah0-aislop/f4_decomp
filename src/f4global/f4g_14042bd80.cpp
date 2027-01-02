@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
+#include "EXTRA_DATA_TYPE.h"
 
 class TESObjectREFR;
 class TESBoundObject : public TESForm {
@@ -29,8 +30,6 @@ public:
 };
 
 extern int DAT_1436e5538[];       // the biped object of each weapon equip index
-
-enum EXTRA_DATA_TYPE { kExtraFavorite = 0x49 };     // reasoned name
 
 // src: PC_PDB_2019 (layout)
 class BGSInventoryItem {

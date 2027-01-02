@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142140000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x1421426f0
@@ -121,7 +122,7 @@ public: virtual ~RefCountBase(); unsigned int RefCount;
 template<class T> class ListNode { public: T* pPrev;T* pNext; };
 namespace Render {
 template<class T> class Size { public:T Width,Height; };
-enum ImageFormat { Image_None=0 };
+using ::Scaleform::Render::ImageFormat;
 class ImageBase;
 class TextureManagerLocks;
 class MappedTextureBase;

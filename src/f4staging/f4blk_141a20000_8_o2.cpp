@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141a20000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Opcode.h"
 
 
 // @f4 0x141a280e0
@@ -529,7 +531,9 @@ namespace hkbInternal
 namespace hks
 {
 
-enum Opcode { OP_SETLIST = 0x40, OP_EXTRAARG = 0x4c };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_SETLIST;
+using ::hkbInternal::hks::OP_EXTRAARG;
 
 class CodeGenerator
 {
@@ -1054,10 +1058,7 @@ namespace hkbInternal
 
 struct lua_State;
 
-enum HksObjectType
-{
-	HKS_OBJECT_TYPE_NONE = 0
-};
+using ::hkbInternal::HksObjectType;
 
 namespace hks
 {
@@ -1118,23 +1119,9 @@ namespace hkbInternal
 
 struct lua_State;
 
-enum HksObjectType
-{
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNONE;
+using ::hkbInternal::TSTRUCT;
 
 namespace hks
 {

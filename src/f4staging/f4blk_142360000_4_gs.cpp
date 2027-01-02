@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142360000_4_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x1423642c0
@@ -352,10 +353,8 @@ namespace Scaleform
 {
     namespace Render
     {
-        enum StateType
-        {
-            State_BlendMode = 1
-        };
+        using ::Scaleform::Render::StateType;
+        using ::Scaleform::Render::State_BlendMode;
 
         enum TransformFlags
         {
@@ -697,7 +696,9 @@ public:
     }
 };
 
-enum StateType { State_BlendMode = 1, State_MaskNode = 4 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_BlendMode;
+using ::Scaleform::Render::State_MaskNode;
 
 enum MaskEffectState
 {

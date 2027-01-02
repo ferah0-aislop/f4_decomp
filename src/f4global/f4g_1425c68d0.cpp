@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 template <class T, int N>
 class DynamicMemoryManagementPol
@@ -45,9 +46,6 @@ public:
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
 
     enum BNetPlatform
     {

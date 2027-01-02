@@ -82,11 +82,6 @@ namespace BSResource
     }
     struct NameFoundEvent;
 
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
-
     // src: PDB 1.10.155 (members, IncRef, DecRef and their parameters; the destructor in slot 0): the reference
     // count sits in the upper bits of the flags (steps of 0x1000), lowered with a compare-exchange loop
     class StreamBase

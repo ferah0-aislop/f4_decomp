@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425ce000
 namespace f4m_1425ce000 {
@@ -1473,9 +1474,7 @@ void FUN_1425cede0(CallbackOwner* owner, const CallbackCapture* capture)
 namespace f4m_1425ceec0 {
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
+    using ::BSPlatform::BNetResult;
 
     class BSCreation;
 }

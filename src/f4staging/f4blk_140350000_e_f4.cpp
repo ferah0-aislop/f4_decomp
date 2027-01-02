@@ -14,6 +14,7 @@
 #include "TESWorldSpace.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035e120
 namespace f4m_14035e120 {
@@ -291,7 +292,8 @@ namespace BSResource {
 namespace Archive2 {
 struct ClearRegistryEvent;
 }
-enum ErrorCode { kNone = 0, kNotExist = 1 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNotExist;
 
 struct FileID {
   unsigned int uiFile;

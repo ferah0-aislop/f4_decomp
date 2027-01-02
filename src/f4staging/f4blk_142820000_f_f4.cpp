@@ -7,6 +7,7 @@
 #include <new>
 #include <string.h>
 #include "NiRefObject.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x14282f480
 namespace f4m_14282f480 {
@@ -28,7 +29,7 @@ public:
 };
 
 namespace BSGraphics {
-enum SetRenderTargetMode { SRTM_DEFAULT };
+using ::BSGraphics::SetRenderTargetMode;
 class RenderTargetManager
 {
 public:

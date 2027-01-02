@@ -7,6 +7,7 @@
 #include <chrono>
 #include <new>
 #include "BSTArray.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c7040
 #pragma push_macro("_VARIADIC_MAX")
@@ -140,7 +141,7 @@ class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase {
 public:
@@ -236,7 +237,9 @@ uint64_t BSCreationClubManager::GetVccsCatalogItemEntitlementListAsync(const cha
 // @f4 0x1425c7290
 namespace f4m_1425c7290 {
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_SUCCESS = 0, BNET_RESULT_INVALID_PARAMETER = 4 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_SUCCESS;
+using ::BSPlatform::BNET_RESULT_INVALID_PARAMETER;
 
 class BSCreation {
 public:

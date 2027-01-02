@@ -14,13 +14,10 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1409dd880
 namespace f4m_1409dd880 {
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
 
 enum SEX {
     kMale = 0,

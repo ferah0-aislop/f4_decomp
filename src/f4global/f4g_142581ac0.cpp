@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 extern void (*DAT_1465a34c0)(void *);
 
@@ -160,7 +161,6 @@ static __forceinline void assignProduct(bnet::EditString<128> &dest,
 }
 struct SearchCallback;
 namespace BSPlatform {
-enum BNetResult {};
 class BSUserContent;
 typedef std::function<void(
     BNetResult, uint64_t,

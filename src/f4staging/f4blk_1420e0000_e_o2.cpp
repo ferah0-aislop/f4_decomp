@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420ee050
 namespace f4m_1420ee050 {
@@ -156,7 +157,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_throw = 0x03 };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_throw;
         }
     }
 

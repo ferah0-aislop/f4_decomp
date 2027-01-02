@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140b832b0
 namespace f4m_140b832b0 {
@@ -125,11 +126,6 @@ void HolotapeMenu::HandleEvent(const ThumbstickEvent* event) {
 
 // @f4 0x140b83410
 namespace f4m_140b83410 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

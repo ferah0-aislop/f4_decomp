@@ -7,6 +7,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1412b8080
 namespace f4m_1412b8080 {
@@ -195,11 +196,6 @@ struct BlurEvent {
     };
 
     BlurEventType eEventType;
-};
-
-enum BSEventNotifyControl : int {
-    kBSEventNotifyControl_Continue = 0,
-    kBSEventNotifyControl_Stop = 1,
 };
 
 template <class T>
@@ -839,11 +835,6 @@ void BSTEventSinkBlurEventPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIn
 
 // @f4 0x1412b8df0
 namespace f4m_1412b8df0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

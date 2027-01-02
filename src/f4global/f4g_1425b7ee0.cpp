@@ -1,13 +1,10 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "MemoryManager.h"
+#include "BSPlatform_BNetResult.h"
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-		BNetResult_None = 0
-	};
 	class BSBNetAccountManager
 	{
 	public:

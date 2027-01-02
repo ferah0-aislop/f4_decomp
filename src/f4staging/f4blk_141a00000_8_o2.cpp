@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141a00000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 
 // @f4 0x141a080b0
@@ -146,7 +148,8 @@ struct lua_State;
 namespace hks {
 
 struct Metatable;
-enum Metamethod { MM_GC = 15 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::MM_GC;
 
 struct ChunkHeader { char pad[16]; };
 
@@ -804,10 +807,8 @@ enum
 };
 
 // src: reasoned name (metamethod index; 0 = __mode)
-enum Metamethod
-{
-    HKS_METAMETHOD_MODE = 0
-};
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::HKS_METAMETHOD_MODE;
 
 struct Metatable;
 class StructInst;
@@ -1257,25 +1258,9 @@ namespace f4m_141a08de0 {
 namespace hkbInternal
 {
 
-enum HksObjectType
-{
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12,
-    NUM_TYPE_OBJECTS = 14
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TSTRING;
 
 struct lua_State;
 

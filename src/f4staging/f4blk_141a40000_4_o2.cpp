@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a44300
 namespace f4m_141a44300 {
@@ -1198,10 +1199,8 @@ namespace hkbInternal
 
 	void hks_obj_settable(lua_State* s, const HksObject* table, const HksObject* key, const HksObject* value);
 
-	enum HksObjectType
-	{
-		TLIGHTUSERDATA = 2
-	};
+	using ::hkbInternal::HksObjectType;
+	using ::hkbInternal::TLIGHTUSERDATA;
 
 	namespace LuaPlus
 	{

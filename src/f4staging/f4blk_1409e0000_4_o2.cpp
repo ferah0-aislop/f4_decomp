@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include <type_traits>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1409e4060
 namespace f4m_1409e4060 {
@@ -468,11 +469,6 @@ uint32_t RequestState::FUN_1409e46e0(RequestSink* const& output)
 
 // @f4 0x1409e47c0
 namespace f4m_1409e47c0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -530,11 +526,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
 
 // @f4 0x1409e4800
 namespace f4m_1409e4800 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

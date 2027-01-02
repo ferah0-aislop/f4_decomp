@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <setjmp.h>
 #include <string.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142422410
 namespace f4m_142422410 {
@@ -59,13 +60,11 @@ public:
 
 namespace Render {
 
-enum ImageFormat {
-    Image_None = 0,
-    Image_R8G8B8A8 = 1,
-    Image_B8G8R8A8 = 2,
-    Image_R8G8B8 = 3,
-    Image_B8G8R8 = 4
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_R8G8B8A8;
+using ::Scaleform::Render::Image_B8G8R8A8;
+using ::Scaleform::Render::Image_R8G8B8;
+using ::Scaleform::Render::Image_B8G8R8;
 
 struct ImagePlane {
     uint32_t Width;

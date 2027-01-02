@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142860000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 
 // @f4 0x142868320
@@ -228,19 +230,9 @@ extern __declspec(thread) void* DAT_146a8cb20;
 
 namespace BSGraphics {
 
-enum TextureAddressMode {
-    TAM_WRAP = 0,
-    TAM_CLAMP = 1,
-    TAM_MIRROR = 2,
-    TAM_BORDER = 3
-};
+using ::BSGraphics::TextureAddressMode;
 
-enum TextureFilterMode {
-    TFM_POINT = 0,
-    TFM_BILINEAR = 1,
-    TFM_TRILINEAR = 2,
-    TFM_ANISOTROPIC = 3
-};
+using ::BSGraphics::TextureFilterMode;
 
 struct RendererShadowState {
     unsigned char pad0[0x10];

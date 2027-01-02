@@ -7,16 +7,7 @@
 
 #include <memory>
 #include <type_traits>
-
-// src: modding community
-enum UI_MESSAGE_TYPE
-{
-    UIMT_UPDATE = 0,
-    UIMT_SHOW = 1,
-    UIMT_RESHOW = 2,
-    UIMT_HIDE = 3,
-    UIMT_SCALEFORM_EVENT = 5
-};
+#include "UI_MESSAGE_TYPE.h"
 
 // src: modding community
 enum UI_MESSAGE_RESULTS

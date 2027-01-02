@@ -4,6 +4,7 @@
 #include <d3d11.h>
 #include <string.h>
 #include <type_traits>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142153120
 namespace f4m_142153120 {
@@ -249,7 +250,8 @@ static_assert(sizeof(RenderTarget) == 0x40, "RenderTarget layout");
 static_assert(sizeof(DepthStencilBuffer) == 0x30, "DepthStencilBuffer layout");
 
 // src: reasoned name for the default RGBA texture format.
-enum ImageFormat { Image_R8G8B8A8 = 1 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_R8G8B8A8;
 
 struct RenderBufferManager
 {

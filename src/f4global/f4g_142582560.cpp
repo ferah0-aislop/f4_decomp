@@ -1,5 +1,6 @@
 #include <cstdint>
 #include <cstddef>
+#include "BSPlatform_BNetResult.h"
 #define _VARIADIC_MAX 10
 
 extern "C" {
@@ -61,8 +62,6 @@ public:
 };
 
 namespace BSPlatform {
-
-enum BNetResult { kBNetResult_OK = 0 };
 
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> Fn_142582560;
 } // namespace BSPlatform

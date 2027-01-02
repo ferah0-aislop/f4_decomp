@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b780c0
 namespace f4m_141b780c0 {
@@ -396,7 +397,8 @@ template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveR
 class BSTSmartPointer;
 
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 class AsyncStream;
 
@@ -415,7 +417,8 @@ template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveR
 class BSTSmartPointer;
 
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 class ICacheDriveOp;
 
@@ -430,7 +433,8 @@ ErrorCode FUN_141b78520(const Stream*, BSTSmartPointer<ICacheDriveOp>&, const ch
 // @f4 0x141b78530
 namespace f4m_141b78530 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Info;
 class StreamBase;
 
@@ -518,7 +522,8 @@ uint32_t AsyncReaderStream::DoOpen()
 // @f4 0x141b785d0
 namespace f4m_141b785d0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // src: RTTI and the modding community resource stream interface.
@@ -532,7 +537,8 @@ ErrorCode DoPrefetchAll(const Stream*, uint32_t)
 // @f4 0x141b785e0
 namespace f4m_141b785e0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class AsyncStream;
 
 // src: RTTI and the modding community resource stream interface.
@@ -546,7 +552,8 @@ ErrorCode DoPrefetchAt(const AsyncStream*, uint64_t, uint64_t, uint32_t)
 // @f4 0x141b785f0
 namespace f4m_141b785f0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // src: RTTI and the modding community resource stream interface.
@@ -573,7 +580,8 @@ bool FUN_141b78600(BSResource::Stream* object)
 // @f4 0x141b78610
 namespace f4m_141b78610 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // src: RTTI and the modding community resource stream interface.
@@ -587,7 +595,8 @@ ErrorCode DoReadAt(const Stream*, void*, uint64_t, uint64_t, uint64_t&)
 // @f4 0x141b78620
 namespace f4m_141b78620 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // src: RTTI and the modding community resource stream interface.
@@ -711,7 +720,8 @@ namespace f4m_141b786a0 {
 class BSEventFlag;
 
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // DoStartTaggedPrioritizedRead is unsupported for this stream or location.
@@ -725,7 +735,8 @@ ErrorCode FUN_141b786a0(const Stream*, void*, uint64_t, uint64_t, uint32_t, vola
 // @f4 0x141b786b0
 namespace f4m_141b786b0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 namespace Archive2 {
 class AsyncReaderStream;
 
@@ -741,7 +752,8 @@ ErrorCode DoStartWrite(const AsyncReaderStream*, const void*, uint64_t, uint64_t
 // @f4 0x141b786c0
 namespace f4m_141b786c0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 namespace Archive2 {
 class AsyncReaderStream;
 
@@ -814,7 +826,8 @@ namespace f4m_141b78710 {
 class BSEventFlag;
 
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class Stream;
 
 // DoWaitTags is unsupported for this stream or location.
@@ -939,7 +952,9 @@ public:
 };
 
 namespace BSResource {
-enum ErrorCode { kNone = 0, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kUnsupported;
 class Info;
 class StreamBase {
 public:

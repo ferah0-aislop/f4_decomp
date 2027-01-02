@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1412a4190
 #pragma push_macro("SF_INLINE")
@@ -343,9 +344,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult {
-    BNET_OK = 0
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_OK;
 
 struct BSExternalServerStatusInfo {
     enum Status {
@@ -380,9 +380,8 @@ void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 
 // @f4 0x1412a47a0
 namespace f4m_1412a47a0 {
 namespace BSPlatform {
-    enum BNetResult {
-        kBNetSuccess = 0
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::kBNetSuccess;
 
     class BSBethesdaPlatform {
     public:
@@ -575,12 +574,10 @@ public:
 namespace BSPlatform
 {
     // src: PDB 1.10.155 (enum BNetResult: the enumerators the code uses)
-    enum BNetResult
-    {
-        BNET_SUCCESS = 0,
-        BNET_UNACCEPTED_LEGAL_DOCUMENT = 0x6e,
-        BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN = 0x78
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::BNET_SUCCESS;
+    using ::BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT;
+    using ::BSPlatform::BNET_BEAM_EMAIL_ADDRESS_ALREADY_TAKEN;
 
     // src: PDB 1.10.155 (class BSBethesdaPlatform)
     class BSBethesdaPlatform

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSGraphics_Format.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b3d7a0
 namespace f4m_140b3d7a0 {
@@ -63,12 +64,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name)
 enum UI_MESSAGE_RESULTS {

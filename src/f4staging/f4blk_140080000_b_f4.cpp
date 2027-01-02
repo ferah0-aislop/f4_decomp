@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008ba70
 namespace f4m_14008ba70 {
@@ -37,10 +38,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_RunOncePacks = 0x1b
 };
 
 // src: PC_PDB_2019 (class name)
@@ -166,11 +163,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_EnableStateParent = 0x36
 };
 
 

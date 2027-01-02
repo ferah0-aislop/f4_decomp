@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a0b300
 namespace f4m_141a0b300 {
@@ -390,7 +392,10 @@ struct HksObject
     HksValue v;
 };
 
-enum HksObjectType { TNIL = 0, TTABLE = 5, TSTRUCT = 12 };
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TTABLE;
+using ::hkbInternal::TSTRUCT;
 
 namespace hks
 {
@@ -1280,22 +1285,14 @@ namespace f4m_141a0bb80 {
 
 namespace hkbInternal
 {
-enum HksObjectType
-{
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TBOOLEAN;
+using ::hkbInternal::TLIGHTUSERDATA;
+using ::hkbInternal::TNUMBER;
+using ::hkbInternal::TSTRING;
+using ::hkbInternal::TTABLE;
+using ::hkbInternal::TSTRUCT;
 
 namespace hks
 {
@@ -1737,7 +1734,8 @@ namespace hks {
 struct HashTable;
 struct InternString;
 
-enum AllocTypes { ALLOC_CCLOSURE = 3 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_CCLOSURE;
 
 void* getMemoryNoSweep(lua_State* s, unsigned __int64 size, AllocTypes type);
 HashTable* GetCurrentCallingEvironment(lua_State* s);

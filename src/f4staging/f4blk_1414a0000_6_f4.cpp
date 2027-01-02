@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "havok_base.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414a60f0
 namespace f4m_1414a60f0 {
@@ -261,10 +262,9 @@ class BSAnimationDBData;
 
 namespace BSResource {
 
-enum ErrorCode {
-    kSuccess = 0,
-    kNotFound = 1
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kSuccess;
+using ::BSResource::kNotFound;
 
 struct ID {
     uint32_t uiFile;
@@ -392,12 +392,9 @@ namespace BShkbHkxDB
 namespace BSResource
 {
     // Result of a resource request. // src: PC_PDB_2019 (enum name); the values are reasoned from the callers.
-    enum ErrorCode
-    {
-        RC_OK = 0,
-        RC_INVALID_ID = 1,
-        RC_FAILED = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
+    using ::BSResource::RC_INVALID_ID;
 
     // A file name and extension, as two 32-bit keys. // src: PC_PDB_2019 (BSResource::FileID)
     struct FileID

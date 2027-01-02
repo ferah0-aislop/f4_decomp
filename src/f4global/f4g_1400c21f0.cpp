@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "NiObject.h"
 #include "NiUpdateData.h"
+#include "BSResource_ErrorCode.h"
 class NiTimeController;
 class NiExtraDataContainer;
 #include <math.h>
@@ -123,7 +124,6 @@ class BGSProjectile : public TESBoundObject,
                       public TESFullName,
                       public TESModel {};
 namespace BSResource {
-enum ErrorCode {};
 }
 namespace BSModelDB {
 struct DBTraits {

@@ -11,13 +11,15 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a07080
 namespace f4m_141a07080 {
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-enum AllocTypes {};
+using ::hkbInternal::hks::AllocTypes;
 class MemoryManager;
 class StringTable;
 }
@@ -186,10 +188,7 @@ namespace hkbInternal
         class StructInst;
         struct HashTable;
 
-        enum Metamethod
-        {
-            HKS_METAMETHOD_INDEX = 0
-        };
+        using ::hkbInternal::hks::Metamethod;
 
         HksObject HKS_METATABLE_GET(const lua_State* s, StructInst* mt, Metamethod m);
         HksObject HKS_METATABLE_GET(const lua_State* s, HashTable* mt, Metamethod m);
@@ -253,29 +252,7 @@ namespace hkbInternal
         struct cclosure;
         struct HksClosure;
 
-        enum Metamethod
-        {
-            M_MODE = 0,
-            M_INDEX = 1,
-            M_NEWINDEX = 2,
-            M_ADD = 3,
-            M_SUB = 4,
-            M_MUL = 5,
-            M_DIV = 6,
-            M_MOD = 7,
-            M_POW = 8,
-            M_CONCAT = 9,
-            M_LEN = 10,
-            M_UNM = 11,
-            M_LE = 12,
-            M_EQ = 13,
-            M_LT = 14,
-            M_GC = 15,
-            M_CALL = 0x10,
-            M_VIZ = 0x11,
-            M_SELF = 0x12,
-            N_METAMETHODS = 0x13
-        };
+        using ::hkbInternal::hks::Metamethod;
 
         class ChunkHeader
         {
@@ -617,7 +594,7 @@ namespace hkbInternal {
 	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
-	enum AllocTypes {};
+	using ::hkbInternal::hks::AllocTypes;
 }}
 namespace hkbInternal { namespace hks {
 	class CallStack
@@ -1104,9 +1081,8 @@ struct lua_State;
 
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_API_STACK = 0x0F
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_API_STACK;
 
 extern "C" void* FUN_141a1b3a0(lua_State* s, size_t size, AllocTypes type);
 extern "C" void FUN_141a064d0(void* self, void* ptr, size_t size, AllocTypes type);

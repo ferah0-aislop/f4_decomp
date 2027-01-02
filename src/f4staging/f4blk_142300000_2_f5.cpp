@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142302410
 #pragma push_macro("SF_ASSERT")
@@ -433,15 +434,11 @@ class Matrix2x4 : public Matrix2x4Data<T>
 typedef Matrix2x4<float> Matrix2F;
 class Texture;
 class ImageUpdateSync;
-enum ImageFormat
-{
-    Image_None          = 0,
-    Image_R8G8B8A8      = 1,
-    Image_B8G8R8A8      = 2,
-    Image_R8G8B8        = 3,
-    Image_B8G8R8        = 4,
-    Image_A8            = 9,
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
+using ::Scaleform::Render::Image_R8G8B8A8;
+using ::Scaleform::Render::Image_R8G8B8;
+using ::Scaleform::Render::Image_A8;
 class Image;
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {

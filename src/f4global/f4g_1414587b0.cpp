@@ -5,6 +5,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 
 class BSFixedString;
@@ -98,11 +99,6 @@ namespace BSScript
 
 template <class T>
 class BSTEventSource;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_kContinue = 0
-};
 
 template <class T>
 class BSTEventSink

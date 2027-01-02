@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "EXTRA_DATA_TYPE.h"
 
 
 // @f4 0x140086ec0
@@ -57,12 +58,6 @@ public:
 
     char unk08[0x10];   // 08 (BSExtraData fields)
     float fHealth;      // 18
-};
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kHealth = 0x25
 };
 
 // src: PC_PDB_2019 (ExtraDataList)

@@ -4,6 +4,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include "BSTArray.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425831d0
 #pragma push_macro("_VARIADIC_MAX")
@@ -39,7 +40,9 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNET_RESULT_OK = 0, BNET_RESULT_NOT_FOUND = 4 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_OK;
+using ::BSPlatform::BNET_RESULT_NOT_FOUND;
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
 
 class BSBNetLogger {
@@ -120,7 +123,7 @@ void BSModsManager::OnDownloadImage(unsigned __int64 aOperationId, bnet::UniqueP
 namespace f4m_142583310 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // The request object the game's network layer holds until its callback runs.
@@ -191,7 +194,7 @@ void FUN_142583310(RequestOwner_142583310* a_self, unsigned long long a_id, void
 namespace f4m_142583400 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // The request object the game's network layer holds until its callback runs.
@@ -262,7 +265,7 @@ void FUN_142583400(RequestOwner_142583400* a_self, unsigned long long a_id, void
 namespace f4m_1425834f0 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // The request object the game's network layer holds until its callback runs.
@@ -333,7 +336,8 @@ void FUN_1425834f0(RequestOwner_1425834f0* a_self, unsigned long long a_id, void
 namespace f4m_1425835e0 {
 namespace BSPlatform
 {
-    enum BNetResult { Success = 0 };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::Success;
 
     class BSAsyncRequestBase
     {
@@ -402,7 +406,7 @@ void FUN_1425835e0(RequestManager* manager, RequestId request, const RequestEven
 namespace f4m_1425836d0 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -463,7 +467,7 @@ void FUN_1425836d0(RequestOwner_1425836d0* a_self, unsigned long long a_id, void
 namespace f4m_1425837a0 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -621,7 +625,8 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { BNET_RESULT_OK = 0 };   // only success (0) is named here
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_OK;   // only success (0) is named here
 
 BNetResult GetBNetResult(bnet::BNetError aeError);
 

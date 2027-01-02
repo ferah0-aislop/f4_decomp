@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiTObjectArray.h"
 #include "NiColorA.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x14288b290
 namespace f4m_14288b290 {
@@ -236,9 +237,8 @@ public:
 };
 
 namespace BSGraphics {
-    enum SetRenderTargetMode {
-        SRTM_CLEAR = 0
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_CLEAR;
 
     class RenderTargetManager {
     public:

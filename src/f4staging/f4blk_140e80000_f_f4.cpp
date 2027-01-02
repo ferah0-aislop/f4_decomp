@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140e8f300
 namespace f4m_140e8f300 {
@@ -589,11 +590,6 @@ void InitCachedFormData()
 
 // @f4 0x140e8ff20
 namespace f4m_140e8ff20 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

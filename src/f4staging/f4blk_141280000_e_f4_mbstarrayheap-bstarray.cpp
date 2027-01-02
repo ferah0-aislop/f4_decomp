@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14128e190
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -57,18 +58,9 @@ extern BSResource::EntryDB<BSTextureDB::DBTraits>* DAT_1458d0800;
 namespace BSResource
 {
     // src: PDB 1.10.155 (enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_BUSY;
 
     // src: PDB 1.10.155 (base, members, the constructor and its parameter); a private stand-in until include/ has it
     struct FileID
@@ -527,18 +519,9 @@ extern BSResource::EntryDB<BSMaterialDB::DBTraits>* DAT_1458cf070;
 namespace BSResource
 {
     // src: PDB 1.10.155 (enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_BUSY;
 
     // src: PDB 1.10.155 (base, members, the constructor and its parameter); a private stand-in until include/ has it
     struct FileID

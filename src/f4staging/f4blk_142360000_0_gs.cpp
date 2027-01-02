@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142360000_0_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x142360430
@@ -62,10 +63,9 @@ private:
 
 extern const Matrix4x4<float> DAT_1465819b0;
 
-enum StateType {
-    State_ViewMatrix3D = 5,
-    State_ProjectionMatrix3D = 6
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_ViewMatrix3D;
+using ::Scaleform::Render::State_ProjectionMatrix3D;
 
 template <class Matrix>
 struct MatrixStateData {

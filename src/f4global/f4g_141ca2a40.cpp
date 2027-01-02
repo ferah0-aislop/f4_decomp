@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -81,20 +82,6 @@ public:
     }
 
     unsigned int uiCounter;
-};
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload

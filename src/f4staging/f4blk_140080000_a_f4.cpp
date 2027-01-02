@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008a260
 namespace f4m_14008a260 {
@@ -253,11 +254,6 @@ public:
 };
 
 class TESBoundObject;
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE; enumerator name reasoned)
-enum EXTRA_DATA_TYPE {
-    kExtraInstanceData = 0xBA
-};
 
 // One entry of an extra data list.  src: RTTI (BSExtraData)
 class BSExtraData {
@@ -517,12 +513,6 @@ struct MemoryContextScope
 
 
 class TESObjectREFR;
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kOriginalReference = 0x20
-};
 
 // src: PC_PDB_2019 (BSExtraData)
 class BSExtraData

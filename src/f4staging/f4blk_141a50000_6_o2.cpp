@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stddef.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a56000
 namespace f4m_141a56000 {
@@ -242,10 +243,8 @@ struct lua_State
     hks::ApiStack m_apistack;   // 0x48
 };
 
-enum HksObjectType
-{
-    HKS_OBJECT_TYPE_NUMBER = 3
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_OBJECT_TYPE_NUMBER;
 
 void lua_pushinteger(lua_State* s, int n)
 {
@@ -489,10 +488,8 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TTHREAD = 8
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TTHREAD;
 
     struct HksObject
     {

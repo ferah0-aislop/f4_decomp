@@ -11,6 +11,7 @@
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c45140
 namespace f4m_140c45140 {
@@ -455,11 +456,6 @@ bool PipboyStatusData::IsReadOnly() const
 
 // @f4 0x140c456e0
 namespace f4m_140c456e0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -674,11 +670,6 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const PlayerLifeStateChanged
 
 // @f4 0x140c457a0
 namespace f4m_140c457a0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -919,11 +910,6 @@ extern "C" int FUN_140c45850(Cls_140c45850* self, Key_140c45850* key)
 
 // @f4 0x140c458c0
 namespace f4m_140c458c0 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -1122,11 +1108,6 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
 
 // @f4 0x140c45950
 namespace f4m_140c45950 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

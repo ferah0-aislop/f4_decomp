@@ -18,6 +18,8 @@
 #include "NiRTTI.h"
 #include "D3D11_MAP.h"
 #include "NiColor.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 struct ID3D11Buffer;
 struct ID3D11DomainShader;
 struct ID3D11HullShader;
@@ -649,8 +651,6 @@ class BSDFPrePassShader : public BSShader {
 };
 namespace BSGraphics {
 enum ConstantGroupLevel { kGeometryConstants = 2 };
-enum TextureAddressMode { kPrePassTextureAddress = 3 };
-enum TextureFilterMode { kPointFilter = 0, kLinearFilter = 1 };
 
 class ConstantGroup {
 public:

@@ -23,6 +23,7 @@
 #include <intrin.h>
 #include <new>
 #include "TBO_InstanceData.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bd78c0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -216,7 +217,6 @@ public:
   void QueueShow1stPerson(bool abShow1stPerson);
 };
 
-enum UI_MESSAGE_TYPE { UI_MESSAGE_SHOW = 1, UI_MESSAGE_HIDE = 3 };
 class UIMessageQueue;
 extern UIMessageQueue* DAT_1458d0ac8;
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer> {

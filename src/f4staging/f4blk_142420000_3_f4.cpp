@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142423230
 namespace f4m_142423230 {
@@ -129,10 +130,8 @@ namespace Scaleform
             virtual ~ImageUpdateSync();
         };
 
-        enum ImageFormat
-        {
-            Image_None
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         template <class T>
         class Size
@@ -295,10 +294,8 @@ namespace Scaleform
             virtual ~ImageUpdateSync();
         };
 
-        enum ImageFormat
-        {
-            Image_None
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         template <class T>
         class Size

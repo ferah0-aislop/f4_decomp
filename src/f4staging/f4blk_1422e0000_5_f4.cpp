@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1422e5180
 namespace f4m_1422e5180 {
@@ -1215,9 +1216,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat {
-    Image_None,
-};
+using ::Scaleform::Render::ImageFormat;
 
 template <class T>
 class Size {

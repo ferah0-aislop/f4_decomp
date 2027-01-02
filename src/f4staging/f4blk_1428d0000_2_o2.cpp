@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 
 // @f4 0x1428d24c0
@@ -220,16 +221,8 @@ namespace f4m_1428d2b30 {
 namespace BSGraphics
 {
 // src: PDB 1.10.155 (enumerators)
-enum SetRenderTargetMode
-{
-    SRTM_CLEAR = 0,
-    SRTM_CLEAR_DEPTH = 1,
-    SRTM_CLEAR_STENCIL = 2,
-    SRTM_NO_CLEAR = 3,
-    SRTM_RESTORE = 3,
-    SRTM_FORCE_COPY_RESTORE = 4,
-    SRTM_INIT = 5
-};
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::SRTM_RESTORE;
 
 // src: PDB 1.10.155 (SetCurrentDepthStencilTarget with its parameters)
 class RenderTargetManager

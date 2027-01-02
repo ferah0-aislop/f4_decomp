@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b84690
 namespace f4m_141b84690 {
@@ -15,18 +16,11 @@ typedef _FILETIME FILETIME;
 
 namespace BSResource {
 
-enum ErrorCode : int
-{
-    EC_NONE = 0,
-    EC_NOT_EXIST = 1,
-    EC_INVALID_PATH = 2,
-    EC_FILE_ERROR = 3,
-    EC_INVALID_TYPE = 4,
-    EC_MEMORY_ERROR = 5,
-    EC_BUSY = 6,
-    EC_INVALID_PARAM = 7,
-    EC_UNSUPPORTED = 8
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_NONE;
+using ::BSResource::EC_NOT_EXIST;
+using ::BSResource::EC_INVALID_PATH;
+using ::BSResource::EC_FILE_ERROR;
 
 struct Info
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdio.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a3b040
 namespace f4m_141a3b040 {
@@ -1028,12 +1029,10 @@ namespace f4m_141a3bd40 {
 namespace hkbInternal
 {
 // src: PDB 1.10.155 (object types and layout)
-enum HksObjectType
-{
-    TNIL = 0,
-    TLIGHTUSERDATA = 2,
-    TUSERDATA = 7
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TLIGHTUSERDATA;
+using ::hkbInternal::TUSERDATA;
 
 namespace hks
 {

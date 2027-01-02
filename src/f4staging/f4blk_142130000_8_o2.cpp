@@ -7,6 +7,7 @@
 #include <string.h>
 #include "Scaleform_Render_ImageStorage.h"
 #include "Scaleform_Render_ImageTarget.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142138050
 namespace f4m_142138050 {
@@ -647,13 +648,11 @@ namespace Scaleform
 
     namespace Render
     {
-        enum ImageFormat
-        {
-            Image_None = 0,
-            Image_Y8_U2_V2 = 200,
-            Image_Y8_U2_V2_A8 = 201,
-            ImageFormat_Mask = 0xfff
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
+        using ::Scaleform::Render::Image_Y8_U2_V2;
+        using ::Scaleform::Render::Image_Y8_U2_V2_A8;
+        using ::Scaleform::Render::ImageFormat_Mask;
 
         class Palette
         {

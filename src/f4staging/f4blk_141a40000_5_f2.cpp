@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a45e20
 namespace f4m_141a45e20 {
@@ -123,7 +124,7 @@ namespace hkbInternal {
 	using ::hkbInternal::HksError;
 }
 namespace hkbInternal { namespace hks {
-	enum Metamethod {};
+	using ::hkbInternal::hks::Metamethod;
 }}
 namespace hkbInternal {
 	union HksValue

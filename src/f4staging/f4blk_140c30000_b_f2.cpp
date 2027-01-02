@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "ActorValueInfo.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c3beb0
 namespace f4m_140c3beb0 {
-enum BSEventNotifyControl { kContinue, kStop };
 
 template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {

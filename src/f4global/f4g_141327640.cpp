@@ -5,9 +5,9 @@
 #include <memory>
 #include <new>
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

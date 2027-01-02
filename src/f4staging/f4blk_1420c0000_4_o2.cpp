@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420c0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 
 // @f4 0x1420c4050
@@ -277,7 +278,7 @@ unsigned long Scaleform::File::ReadUInt32()
 namespace f4m_1420c4800 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-namespace Abc { namespace Code { enum OpCode { OpCodeDummy }; } }
+namespace Abc { namespace Code { using ::Scaleform::GFx::AS3::Abc::Code::OpCode; } }
 
 class Traits { public: char pad[0xc8]; };
 namespace InstanceTraits { class Traits : public AS3::Traits { public: char pad2[0x40]; }; }

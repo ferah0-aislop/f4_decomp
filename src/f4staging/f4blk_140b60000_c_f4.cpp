@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6c020
 #pragma push_macro("SF_INLINE")
@@ -250,9 +251,8 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kCreateQuickAccount = 14,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kCreateQuickAccount;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include <memory>
 #include <intrin.h>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140c011c0
 namespace f4m_140c011c0 {
@@ -127,11 +128,6 @@ class BGSKeyword;
 class BGSLocation;
 class BGSListForm;
 class TESObjectREFR;
-
-enum UI_MESSAGE_TYPE
-{
-	UI_MESSAGE_SHOW = 1,
-};
 
 template <class T, int N>
 class DynamicMemoryManagementPol

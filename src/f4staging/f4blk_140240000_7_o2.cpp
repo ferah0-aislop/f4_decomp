@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1402472c0
 namespace f4m_1402472c0 {
@@ -531,11 +532,6 @@ namespace f4m_140247f60 {
 // src: PC_PDB_2019 0x140247f60
 // Workshop::WorkshopReferenceEventSink::ProcessEvent: when shared workshop container refills are enabled and the
 // event reports the workshop keyword, the workshop reference is looked up and queued for the container refill.
-
-enum BSEventNotifyControl
-{
-    kContinue = 0
-};
 
 class BGSKeyword;
 

@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 template <class T, int N>
 class DynamicMemoryManagementPol
@@ -25,9 +26,6 @@ extern const char DAT_142c4bb83[];
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
 
     class BSCreation;
 

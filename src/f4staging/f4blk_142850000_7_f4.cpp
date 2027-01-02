@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 
 // @f4 0x142857110
@@ -22,7 +23,8 @@ private:
 };
 
 namespace BSGraphics {
-enum SetRenderTargetMode { kRestoreTarget = 3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::kRestoreTarget;
 
 class RenderTargetManager
 {

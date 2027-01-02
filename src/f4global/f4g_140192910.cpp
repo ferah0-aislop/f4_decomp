@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
+#include "BSResource_ErrorCode.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
@@ -90,11 +91,6 @@ namespace BSResource
         ID(const ID& arID, unsigned int auiDir) : FileID(arID.uiFile, arID.uiExt), uiDir(auiDir) {}
 
         unsigned int uiDir;    // 0x8
-    };
-
-    enum ErrorCode
-    {
-        EC_NONE = 0
     };
 
     struct EntryBase

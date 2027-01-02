@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e2210
 namespace f4m_1420e2210 {
@@ -1164,11 +1165,9 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_dup = 0x2a,
-                        op_dup_nrc = 0x69
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_dup;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_dup_nrc;
                 }
             }
 

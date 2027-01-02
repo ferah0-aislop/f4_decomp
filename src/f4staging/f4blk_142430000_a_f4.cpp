@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14243a1f0
 namespace f4m_14243a1f0 {
@@ -223,10 +224,8 @@ namespace Scaleform
 
         typedef Rect<SInt32> ImageRect;
 
-        enum ImageFormat
-        {
-            Image_None = 0
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         class Palette
         {

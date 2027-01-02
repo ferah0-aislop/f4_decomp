@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "NiColor.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141298030
 namespace f4m_141298030 {
@@ -201,7 +202,7 @@ class BGSModelMaterialSwap;
 struct NodeWrapper;
 
 namespace BSResource {
-    enum ErrorCode { ERR_NONE };
+    using ::BSResource::ErrorCode;
 }
 
 

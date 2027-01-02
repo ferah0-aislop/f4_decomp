@@ -10,6 +10,8 @@
 #include <math.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140832000
 namespace f4m_140832000 {
@@ -69,7 +71,7 @@ extern const char DAT_142d064e0[];
 
 
 namespace BSResource {
-    enum ErrorCode { E_ERROR_NONE = 0 };
+    using ::BSResource::ErrorCode;
     struct ID {
         ID(const char* apName) throw();
         unsigned int uiFile;
@@ -85,8 +87,6 @@ namespace BSResource {
     const char* PrepareName(char* apOut, unsigned int auiMaxLen, const char* apName, const char* apPrefix) throw();
     ErrorCode ReplicateAt(const BSFixedString& arName, const ID& arID, bool abReplace, Location* apLocation) throw();
 }
-
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 template <class T> class BSTEventSource {
 public:

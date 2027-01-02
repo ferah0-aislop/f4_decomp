@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d7f140
 namespace f4m_140d7f140 {
@@ -221,11 +222,6 @@ bool Actor::GetAnimationMoveDelta(NiPoint3 &aMoveDelta) {
 
 // @f4 0x140d7f520
 namespace f4m_140d7f520 {
-enum BSEventNotifyControl
-{
-    kNotifyContinue,
-    kNotifyStop
-};
 struct AnimationNotification;
 class NotificationReceiver
 {

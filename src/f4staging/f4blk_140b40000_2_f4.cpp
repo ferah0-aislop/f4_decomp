@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b42670
 namespace f4m_140b42670 {
@@ -387,12 +388,6 @@ public:
         Mode_Haircut = 2,
         Mode_BodyMod = 3
     };
-};
-
-// src: PDB 1.10.155 (enumeration UI_MESSAGE_TYPE, the enumerator the code sends)
-enum UI_MESSAGE_TYPE
-{
-    UIMT_SHOW = 1
 };
 
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)

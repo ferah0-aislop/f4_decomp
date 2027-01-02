@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x141c97ef0
@@ -17,10 +18,9 @@ class NiTexture;
 namespace BSTextureDB { struct DBTraits {}; }
 
 namespace BSResource {
-enum ErrorCode {
-    E_ERROR_NONE = 0,
-    E_ERROR_BUSY = 6
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::E_ERROR_NONE;
+using ::BSResource::E_ERROR_BUSY;
 struct EntryBase {
     uint64_t aHeader;
 };

@@ -8,6 +8,8 @@
 #include <intrin.h>
 #include <ctype.h>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b41e0
 namespace f4m_1412b41e0 {
@@ -331,12 +333,6 @@ struct BSTValueEvent {
     BSTOptional<ValueType> optionalValue;
 };
 
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -482,12 +478,6 @@ struct BSTValueEvent {
     BSTOptional<ValueType> optionalValue;
 };
 
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -586,7 +576,6 @@ inline void Lowercase(char* text, unsigned int capacity) {
     }
 }
 
-enum UI_MESSAGE_TYPE { kUpdate = 0 };
 enum UI_MESSAGE_RESULTS { kHandled = 0, kPassOn = 2 };
 
 class UIMessage {
@@ -644,15 +633,6 @@ namespace f4m_1412b4e20 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
 
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
-
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {
 public:
@@ -698,15 +678,6 @@ void TitleSequenceMenu::ShowTitleSequenceMenu()
 namespace f4m_1412b4e90 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
-
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {
@@ -754,15 +725,6 @@ namespace f4m_1412b4f60 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
 
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
-
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {
 public:
@@ -805,15 +767,6 @@ void ShowTitleSequenceMenu()
 namespace f4m_1412b4fd0 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
-
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {

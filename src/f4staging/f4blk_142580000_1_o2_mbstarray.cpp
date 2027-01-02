@@ -6,6 +6,7 @@
 #include <functional>
 #include <utility>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425811a0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -128,7 +129,7 @@ struct UgcPagedFilter_1425811a0 : public _detail::UgcFilterInfo {
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 
 struct BSSearchParams {

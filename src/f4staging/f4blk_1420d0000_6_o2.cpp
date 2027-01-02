@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <type_traits>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420d6030
 namespace f4m_1420d6030 {
@@ -783,29 +784,27 @@ namespace Abc
 namespace Code
 {
 // src: public AVM2 opcode values and reasoned names for the register specializations
-enum OpCode
-{
-    op_inclocal_i_optimized = 0x0a,
-    op_declocal_i_optimized = 0x0b,
-    op_inclocal_u_optimized = 0x37,
-    op_declocal_u_optimized = 0x38,
-    op_setlocal = 0x63,
-    op_convert_i = 0x73,
-    op_convert_u = 0x74,
-    op_convert_d = 0x75,
-    op_increment = 0x91,
-    op_inclocal = 0x92,
-    op_decrement = 0x93,
-    op_declocal = 0x94,
-    op_increment_i = 0xc0,
-    op_decrement_i = 0xc1,
-    op_inclocal_i = 0xc2,
-    op_declocal_i = 0xc3,
-    op_setlocal0 = 0xd4,
-    op_setlocal1 = 0xd5,
-    op_setlocal2 = 0xd6,
-    op_setlocal3 = 0xd7
-};
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_inclocal_i_optimized;
+using ::Scaleform::GFx::AS3::Abc::Code::op_declocal_i_optimized;
+using ::Scaleform::GFx::AS3::Abc::Code::op_inclocal_u_optimized;
+using ::Scaleform::GFx::AS3::Abc::Code::op_declocal_u_optimized;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setlocal;
+using ::Scaleform::GFx::AS3::Abc::Code::op_convert_i;
+using ::Scaleform::GFx::AS3::Abc::Code::op_convert_u;
+using ::Scaleform::GFx::AS3::Abc::Code::op_convert_d;
+using ::Scaleform::GFx::AS3::Abc::Code::op_increment;
+using ::Scaleform::GFx::AS3::Abc::Code::op_inclocal;
+using ::Scaleform::GFx::AS3::Abc::Code::op_decrement;
+using ::Scaleform::GFx::AS3::Abc::Code::op_declocal;
+using ::Scaleform::GFx::AS3::Abc::Code::op_increment_i;
+using ::Scaleform::GFx::AS3::Abc::Code::op_decrement_i;
+using ::Scaleform::GFx::AS3::Abc::Code::op_inclocal_i;
+using ::Scaleform::GFx::AS3::Abc::Code::op_declocal_i;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setlocal0;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setlocal1;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setlocal2;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setlocal3;
 }
 
 template <class T> int ReadU30(const T* code, UPInt& position);

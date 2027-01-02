@@ -2,12 +2,10 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
 
     class BSCreationClubManager;
 

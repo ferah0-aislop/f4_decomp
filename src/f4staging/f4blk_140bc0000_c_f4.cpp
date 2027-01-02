@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bcc050
 namespace f4m_140bcc050 {
@@ -333,7 +334,6 @@ public:
   void *data;
   TutorialEvent(const BSFixedString &n) : name(n), data(0) {}
 };
-enum UI_MESSAGE_TYPE { HideMenu = 3 };
 class UIMessageQueue {
 public:
   void AddMessage(const BSFixedString &, enum UI_MESSAGE_TYPE);

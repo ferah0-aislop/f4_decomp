@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1412c9190
 namespace f4m_1412c9190 {
@@ -466,8 +467,6 @@ struct BSAnimationGraphEvent;
 template <class Event> class BSTEventSource;
 
 namespace GameScript { namespace Internal { class CallbackList; } }
-
-enum BSEventNotifyControl { BSEventNotifyControl_Continue, BSEventNotifyControl_Stop };
 
 template <class Event>
 class BSTEventSink {

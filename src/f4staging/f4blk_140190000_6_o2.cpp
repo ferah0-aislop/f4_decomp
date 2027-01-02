@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140196000
 namespace f4m_140196000 {
@@ -1101,7 +1102,8 @@ namespace BSResource {
 class Location;
 class AsyncStream;
 class LocationTraverser;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 
 // src: RTTI and the modding community virtual interface.
 ErrorCode DoCreateAsyncStream(Location*, const char*, BSTSmartPointer<AsyncStream>&, Location*&, bool, LocationTraverser*)
@@ -1115,7 +1117,8 @@ ErrorCode DoCreateAsyncStream(Location*, const char*, BSTSmartPointer<AsyncStrea
 namespace f4m_140196dc0 {
 namespace BSResource {
 class Location;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 
 // src: RTTI and the modding community virtual interface.
 ErrorCode DoDelete(Location*, const char*)
@@ -1130,7 +1133,8 @@ namespace f4m_140196dd0 {
 namespace BSResource {
 class Location;
 class Info;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 
 // src: RTTI and the modding community virtual interface.
 ErrorCode DoGetInfo(Location*, const char*, Info&, Location*&)
@@ -1146,7 +1150,8 @@ namespace BSResource {
 class Location;
 class Info;
 class LocationTraverser;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 
 // src: RTTI and the modding community virtual interface.
 ErrorCode DoGetInfo(Location*, const char*, Info&, LocationTraverser*)

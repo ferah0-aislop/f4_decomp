@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1409c25f0
 namespace f4m_1409c25f0 {
@@ -99,9 +100,8 @@ inline MemoryManager& MemoryManager::Instance()
 namespace BSResource {
 
 // src: PC_PDB_2019 (BSResource::ErrorCode)
-enum ErrorCode {
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 
 // src: PC_PDB_2019 (BSResource::Location)
 class Location;

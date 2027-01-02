@@ -6,6 +6,7 @@
 #include "BSTEventSource.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b89290
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -52,7 +53,9 @@ extern const char DAT_142e13ef8[], DAT_142e13f48[];
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 namespace BSResource {
-enum ErrorCode { Success, CopyFailed = 3 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::CopyFailed;
 struct Info {
   _FILETIME modifyTime, createTime;
   ByteCount size;

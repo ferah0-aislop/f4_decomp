@@ -6,17 +6,11 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "TESObject.h"
+#include "BSEventNotifyControl.h"
 
 template <class T0> class BSTEventSource;
 
 class DoorTeleportData;
-
-// What an event sink tells its source after handling an event.
-enum BSEventNotifyControl
-{
-    BSEVENTNOTIFY_CONTINUE = 0,
-    BSEVENTNOTIFY_STOP = 1
-};
 
 // The form type of a door (the DOOR record).  src: modding community
 const unsigned char FORM_ID_DOOR = 32;

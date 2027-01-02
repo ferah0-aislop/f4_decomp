@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c8070
 namespace f4m_1425c8070 {
@@ -126,7 +127,7 @@ private:
 
 namespace BSPlatform {
 
-enum BNetResult : int32_t { kOk = 0 };
+using ::BSPlatform::BNetResult;
 typedef std::function<void(BNetResult, uint64_t)> DeleteCreationCompletion;
 
 class BSCreationClubManager;
@@ -317,13 +318,10 @@ public:
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-    kSuccess = 0,
-    kError = 2,
-    kDefault = 4,
-    kNotLoggedIn = 7
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kError;
+using ::BSPlatform::kDefault;
+using ::BSPlatform::kNotLoggedIn;
 
 class BSCreation
 {
@@ -518,11 +516,9 @@ const char* FUN_14259f540();   // BSPlatform::GetVirtualCurrencyId
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-    BNET_RESULT_OK = 0,
-    BNET_RESULT_WRONG_CURRENCY = 0x10d
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_RESULT_OK;
+using ::BSPlatform::BNET_RESULT_WRONG_CURRENCY;
 
 BNetResult GetBNetResult(bnet::BNetError aeErrorCode);
 
@@ -624,7 +620,7 @@ void BSCreationClubManager::OnGetCreation(unsigned __int64 aOperationId, bnet::U
 namespace f4m_1425c89c0 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -684,7 +680,7 @@ void FUN_1425c89c0(RequestOwner_1425c89c0* a_self, unsigned long long a_id, void
 // @f4 0x1425c8a90
 namespace f4m_1425c8a90 {
 namespace BSPlatform {
-enum BNetResult { BNET_OK = 0 };
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase {
 public:
@@ -759,7 +755,7 @@ void FUN_1425c8a90(Owner* self, uint64_t id, Pending** pending, void* a, void* b
 namespace f4m_1425c8b80 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -820,7 +816,7 @@ void FUN_1425c8b80(RequestOwner_1425c8b80* a_self, unsigned long long a_id, void
 namespace f4m_1425c8c50 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.

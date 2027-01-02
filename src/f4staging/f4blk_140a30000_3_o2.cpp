@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a331c0
 namespace f4m_140a331c0 {
@@ -902,11 +903,6 @@ void Unknown140a33b80::FUN_140a33b80(const UnknownEvent140a33b80* event)
 
 // @f4 0x140a33fb0
 namespace f4m_140a33fb0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -964,11 +960,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
 
 // @f4 0x140a33ff0
 namespace f4m_140a33ff0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

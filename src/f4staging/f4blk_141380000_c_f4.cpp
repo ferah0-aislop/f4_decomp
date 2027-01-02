@@ -9,6 +9,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "BSScript_ErrorLogger_Severity.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x14138c440
@@ -525,9 +526,8 @@ namespace BSModelDB {
 }
 
 namespace BSResource {
-    enum ErrorCode {
-        kErrorCode_None = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorCode_None;
 
     // src: PC_PDB_2019 (struct name; reasoned layout)
     struct EntryBase {

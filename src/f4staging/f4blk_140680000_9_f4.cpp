@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiUpdateData.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140689260
 namespace f4m_140689260 {
@@ -15,10 +16,8 @@ class BSFixedString;
 // src: PDB 1.10.155 (class, members, methods, virtual slots and parameter names of the stream stand-ins)
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
     enum SeekMode
     {
     };

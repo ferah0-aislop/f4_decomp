@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428d0420
 namespace f4m_1428d0420 {
@@ -62,8 +63,7 @@ public:
 };
 
 namespace BSGraphics {
-    enum TextureFilterMode {
-    };
+    using ::BSGraphics::TextureFilterMode;
 }
 
 // src: PC_PDB_2019 (class name)

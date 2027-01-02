@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140c86750
 namespace f4m_140c86750 {
@@ -968,9 +969,7 @@ public:
 };
 
 namespace BSResource {
-enum ErrorCode {
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
 struct EntryBase {};
 struct EntryDBBaseUtil {
     static bool ReleaseEntryAction(EntryBase* entry) throw();

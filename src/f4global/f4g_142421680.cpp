@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/Render/ImageFiles/PNG_ImageReader.cpp, PNGFileImageSource::CreateCompatibleImage
 // src: PC_PDB_2019 0x142421680
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 namespace Scaleform {
 
@@ -34,7 +35,6 @@ public:
 
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
 template<class T> class Size { public: T Width, Height; Size(const Size& s) : Width(s.Width), Height(s.Height) {} };
 typedef Size<UInt32> ImageSize;
 class ImageUpdateSync { public: virtual ~ImageUpdateSync(); };

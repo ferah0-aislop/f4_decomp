@@ -1,14 +1,11 @@
 // src/f4staging/f4blk_140080000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "EXTRA_DATA_TYPE.h"
 
 
 // @f4 0x1400824e0
 namespace f4m_1400824e0 {
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_DATA_TYPE_FIRST = 0
-};
 
 class ExtraDataList
 {

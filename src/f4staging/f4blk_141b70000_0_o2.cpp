@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b702e0
 namespace f4m_141b702e0 {
@@ -252,10 +253,9 @@ namespace f4m_141b70630 {
 // src: PC_PDB_2019 0x141b70630
 
 namespace BSResource {
-enum ErrorCode {
-    kNone = 0,
-    kUnsupported = 8
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kUnsupported;
 
 class Stream {
 public:
@@ -598,7 +598,9 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode { kNone = 0, kUnknown = 1, kFailed = 3 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kFailed;
 
 class Stream
 {

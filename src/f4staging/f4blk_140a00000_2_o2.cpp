@@ -5,6 +5,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a020f0
 namespace f4m_140a020f0 {
@@ -492,11 +493,6 @@ void FUN_140a02970(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, u
 
 // @f4 0x140a029a0
 namespace f4m_140a029a0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

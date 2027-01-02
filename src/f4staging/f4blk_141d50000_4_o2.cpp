@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <stdexcept>
 #include <xmmintrin.h>
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d54020
 namespace f4m_141d54020 {
@@ -309,15 +310,6 @@ namespace f4m_141d544f0 {
 
 typedef long HRESULT;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
-
 struct Image
 {
     size_t      width;
@@ -430,15 +422,6 @@ namespace f4m_141d54650 {
 // DirectXTexCompress.cpp: block-compresses an array of images.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 struct Image
 {
@@ -575,15 +558,6 @@ namespace f4m_141d548b0 {
 
 typedef long HRESULT;
 
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
-
 struct Image
 {
     size_t      width;
@@ -685,15 +659,6 @@ namespace f4m_141d549b0 {
 // DirectXTexCompress.cpp: decodes an array of block-compressed images.
 
 typedef long HRESULT;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 struct Image
 {
@@ -825,24 +790,6 @@ namespace f4m_141d54bb0 {
 
 typedef int32_t HRESULT;
 typedef __m128 XMVECTOR;
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_BC1_UNORM = 71,
-    DXGI_FORMAT_BC1_UNORM_SRGB = 72,
-    DXGI_FORMAT_BC2_UNORM = 74,
-    DXGI_FORMAT_BC2_UNORM_SRGB = 75,
-    DXGI_FORMAT_BC3_UNORM = 77,
-    DXGI_FORMAT_BC3_UNORM_SRGB = 78,
-    DXGI_FORMAT_BC4_UNORM = 80,
-    DXGI_FORMAT_BC4_SNORM = 81,
-    DXGI_FORMAT_BC5_UNORM = 83,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_UF16 = 95,
-    DXGI_FORMAT_BC6H_SF16 = 96,
-    DXGI_FORMAT_BC7_UNORM = 98,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 struct Image
 {

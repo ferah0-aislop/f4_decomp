@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "ContainerMenuMode.h"
 
 // @f4 0x1409ffbe0
 namespace f4m_1409ffbe0 {
@@ -163,7 +164,6 @@ class TESTopic;
 class TESPackage;
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
-enum ContainerMenuMode {};
 
 class AIProcess {
 public:

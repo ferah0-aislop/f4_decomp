@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008f050
 namespace f4m_14008f050 {
@@ -250,12 +251,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
-};
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kOpenCloseActivateRef = 0x68
 };
 
 // src: PC_PDB_2019 (BSExtraData)

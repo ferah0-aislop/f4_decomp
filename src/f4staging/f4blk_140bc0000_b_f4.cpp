@@ -11,6 +11,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140bcb060
 namespace f4m_140bcb060 {
@@ -41,13 +42,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-};
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {

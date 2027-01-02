@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b8d1c0
 namespace f4m_141b8d1c0 {
@@ -252,11 +253,9 @@ inline void* operator new(size_t, void* apPlacement) { return apPlacement; }
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        E_NONE = 0,
-        E_NOT_EXIST = 1
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::E_NONE;
+    using ::BSResource::E_NOT_EXIST;
 
     struct FileID
     {

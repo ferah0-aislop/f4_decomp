@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14125b230
 namespace f4m_14125b230 {
@@ -258,11 +259,6 @@ namespace Scaleform
     }
 }
 
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_HIDE = 3
-};
-
 // src: PC_PDB_2019 (UIMessageQueue)
 class UIMessageQueue
 {
@@ -316,11 +312,6 @@ void Console::Call(const Params& params)
 // @f4 0x14125bd40
 namespace f4m_14125bd40 {
 class BSFixedString;
-
-enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_SHOW = 1,
-    UI_MESSAGE_HIDE = 3,
-};
 
 class UI {
 public:

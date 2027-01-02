@@ -4,6 +4,7 @@
 #include <d3d11.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142145040
 namespace f4m_142145040 {
@@ -85,9 +86,7 @@ namespace Scaleform
         class Texture;
 
         // src: PDB 1.10.155 (enum type)
-        enum ImageFormat
-        {
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         typedef void (*ScanlineCopyFn)(unsigned char* dest, const unsigned char* source, unsigned __int64 size,
                                        Palette* palette, void* arg);
@@ -327,12 +326,9 @@ namespace Scaleform
 {
 namespace Render
 {
-    enum ImageFormat
-    {
-        Image_None = 0,
-        Image_R8G8B8A8 = 1,
-        Image_A8 = 9
-    };
+    using ::Scaleform::Render::ImageFormat;
+    using ::Scaleform::Render::Image_R8G8B8A8;
+    using ::Scaleform::Render::Image_A8;
 
     enum ResizeImageType
     {

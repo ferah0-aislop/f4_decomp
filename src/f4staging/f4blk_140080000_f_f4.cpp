@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSAutoWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008f260
 namespace f4m_14008f260 {
@@ -45,9 +46,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_ActivateRefChildren = 0x53
 };
 
 
@@ -175,11 +173,6 @@ private:
     uint32_t uiPrevious;
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_SceneData = 0x92
-};
-
 
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
@@ -291,9 +284,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_Poison = 0x3E
 };
 
 // src: PC_PDB_2019 (class name)

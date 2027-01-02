@@ -7,6 +7,7 @@
 #include <chrono>
 #include <new>
 #include <memory>
+#include "BSPlatform_BNetResult.h"
 
 inline void operator delete[](void* apMemory) {
   MemoryManager::Instance().Deallocate(apMemory, false);
@@ -130,8 +131,6 @@ public:
 };
 
 namespace BSPlatform {
-
-enum BNetResult { BNETRESULT_OK = 0 };
 
 class BSAsyncRequestBase {
 public:

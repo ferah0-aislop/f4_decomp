@@ -9,6 +9,7 @@
 #include <windows.h>
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141ca40a0
 namespace f4m_141ca40a0 {
@@ -231,20 +232,6 @@ public:
     }
 
     unsigned int uiCounter;
-};
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -478,20 +465,6 @@ public:
     }
 
     unsigned int uiCounter;
-};
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -975,20 +948,6 @@ public:
     unsigned int uiCounter;
 };
 
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
-
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
 // groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x40)
 class IOTask
@@ -1239,20 +1198,6 @@ public:
     }
 
     unsigned int uiCounter;
-};
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload
@@ -1825,20 +1770,6 @@ public:
     }
 
     unsigned int uiCounter;
-};
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
 };
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, virtual slots 1 to 9 (overload

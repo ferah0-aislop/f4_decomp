@@ -19,6 +19,7 @@
 #include "TESBoundObject.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "ContainerMenuMode.h"
 
 // @f4 0x1412652a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -928,20 +929,6 @@ private:
 
 protected:
     unsigned char unknown070[0x70];
-};
-
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum ContainerMenuMode
-{
-    LOOT = 0,
-    STEALING_FROM_CONTAINER = 1,
-    PICKPOCKET = 2,
-    TEAMMATE = 3,
-    POWER_ARMOR = 4,
-    JUNK_JET_RELOAD = 5,
-    WORKBENCH = 6,
-    SYRINGER_RELOAD = 7,
-    STEALING_FROM_POWER_ARMOR = 8
 };
 
 // src: PC_PDB_2019 0x140b0c2f0 (UpdateList_Helper); src: PDB 1.10.155 (class, bases, the destructor, QContainerRef, QContainerMenuMode, the virtual

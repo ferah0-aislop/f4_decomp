@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401b5780
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -16,7 +17,8 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
 
 namespace BSResource {
-enum class ErrorCode : unsigned { Success = 0 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 enum class SeekMode : unsigned;
 struct Info;
 class StreamBase {

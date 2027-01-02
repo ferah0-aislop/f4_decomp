@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14241fd80
 namespace f4m_14241fd80 {
@@ -27,11 +28,9 @@ extern MemoryHeap* DAT_146577eb0;           // Memory::pGlobalHeap
 
 namespace Render {
 
-enum ImageFormat
-{
-    Image_None      = 0,
-    Image_P8        = 100
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
+using ::Scaleform::Render::Image_P8;
 
 class Palette
 {

@@ -7,6 +7,7 @@
 #include <new>
 #include <cstdint>
 #include <stdint.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b5c010
 namespace f4m_140b5c010 {
@@ -170,9 +171,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
+    using ::BSPlatform::BNetResult;
 
     class BSCreation;
 }

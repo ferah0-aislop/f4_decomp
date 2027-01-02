@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c3c130
 namespace f4m_140c3c130 {
@@ -53,8 +54,6 @@ struct Event {
     TESObject* object;
 };
 }
-
-enum BSEventNotifyControl { kContinue, kStop };
 
 template <class Event> class BSTEventSource;
 

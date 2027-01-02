@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428cd090
 namespace f4m_1428cd090 {
@@ -598,23 +600,10 @@ namespace f4m_1428cdad0 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum TextureFilterMode
-    {
-        TEXTURE_FILTER_MODE_NEAREST,
-        TEXTURE_FILTER_MODE_BILERP,
-        TEXTURE_FILTER_MODE_TRILERP,
-        TEXTURE_FILTER_MODE_ANISO,
-        TEXTURE_FILTER_MODE_COMP_BILERP
-    };
+    using ::BSGraphics::TextureFilterMode;
 
     class Texture;
 
@@ -1931,8 +1920,8 @@ extern "C" char* DAT_1461ddc68;
 
 namespace BSGraphics {
 
-enum TextureFilterMode : int {};
-enum TextureAddressMode : int {};
+using ::BSGraphics::TextureFilterMode;
+using ::BSGraphics::TextureAddressMode;
 
 } // namespace BSGraphics
 

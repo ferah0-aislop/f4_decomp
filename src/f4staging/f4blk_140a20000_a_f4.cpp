@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a2a1a0
 namespace f4m_140a2a1a0 {
@@ -117,12 +118,6 @@ struct BSTValueEvent {
     BSTOptional<ValueType> optionalValue;
 };
 
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -169,8 +164,6 @@ void BSTValueEventSource<DirectionalHitIndicatorResultEvent>::ClearValue()
 namespace f4m_140a2a8b0 {
 void FUN_141b10fc0(BSTArrayBase* apThis);              // BSTArrayBase::~BSTArrayBase
 void FUN_141b11250(BSTArrayHeapAllocator* apThis);     // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
-
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
 
 struct HUDDirectionalHitIndicatorData {
 };

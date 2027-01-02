@@ -15,6 +15,7 @@
 #include "BaseExtraList.h"
 #include "HandleManager.h"
 #include "BSAutoReadLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140e0f050
 namespace f4m_140e0f050 {
@@ -477,11 +478,6 @@ struct UnknownBlock100 {
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-};
-
-// The extra data type TESObjectREFR::GetInteraction looks up.
-enum EXTRA_DATA_TYPE {
-    EXTRA_INTERACTION = 0xA9
 };
 
 class Actor : public TESObjectREFR {

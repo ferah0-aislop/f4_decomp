@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 
 inline void* operator new(size_t aSize)
@@ -21,12 +22,6 @@ inline void operator delete(void* apPtr)
 
 struct BINK;
 struct BINKTEXTURESET;
-
-enum BSEventNotifyControl
-{
-    Continue = 0,
-    Stop = 1
-};
 
 namespace BSAudioUtil
 {

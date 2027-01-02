@@ -6,6 +6,7 @@
 #include <string.h>
 #include "D3D11_MAP.h"
 #include "D3D11_USAGE.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // Direct3D 11 interfaces, declared locally with their vtable slot order.
 // Q14: methods this function does not call are VirtualSlotNN placeholders; IUnknown's QueryInterface is one of them.
@@ -202,8 +203,6 @@ public:
 };
 
 namespace Render {
-
-enum ImageFormat { Image_None = 0 };
 
 enum ImageUse
 {

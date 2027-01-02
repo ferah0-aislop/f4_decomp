@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a02100
 namespace f4m_141a02100 {
@@ -641,25 +642,9 @@ FUN_141a02c80::FUN_141a02c80()
 namespace f4m_141a02c90 {
 namespace hkbInternal {
 
-enum HksObjectType
-{
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12,
-    NUM_TYPE_OBJECTS = 14
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TLIGHTUSERDATA;
+using ::hkbInternal::TUSERDATA;
 
 struct lua_State;
 

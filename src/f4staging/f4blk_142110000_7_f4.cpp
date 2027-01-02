@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x142117910
 namespace f4m_142117910 {
@@ -176,10 +177,8 @@ namespace BSResource
 {
     class Info;
 
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorNone;
 
     class StreamBase
     {

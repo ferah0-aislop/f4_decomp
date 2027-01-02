@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTSingletonSDM.h"
 #include <intrin.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c83d00
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -23,7 +24,8 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode { kNone = 0 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
 
     struct FileID
     {

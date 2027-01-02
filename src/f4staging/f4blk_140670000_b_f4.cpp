@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14067b260
 namespace f4m_14067b260 {
@@ -349,9 +350,7 @@ public:
 
 namespace BSResource
 {
-	enum ErrorCode
-	{
-	};
+	using ::BSResource::ErrorCode;
 
 	template <class EntryT, class DB>
 	class RHandleType

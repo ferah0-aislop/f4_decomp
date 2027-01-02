@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142433214
 namespace f4m_142433214 {
@@ -1239,11 +1240,8 @@ namespace Scaleform
             virtual ~ImageUpdateSync();
         };
 
-        enum ImageFormat
-        {
-            Image_None,
-            Image_A8 = 9
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_A8;
 
         template <class T>
         class Size

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // src: PC_PDB_2019 0x140ae2ed0
 // Queues one HUD message. The message is built out of the HUD heap (the
@@ -14,11 +15,6 @@ extern __declspec(thread) unsigned int DAT_146a8c9c0;
 extern class UIMessageQueue* DAT_1458d0ac8;
 
 
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_TYPE_ZERO = 0
-};
 
 // The memory manager and its allocation entry point; the manager initialises
 // itself on the first allocation.

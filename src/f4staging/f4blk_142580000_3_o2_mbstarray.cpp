@@ -6,6 +6,7 @@
 #include <functional>
 #include <vector>
 #include <string.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142583a70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -141,7 +142,8 @@ public:
 };
 
 namespace BSPlatform {
-enum BNetResult { BNET_SUCCESS };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_SUCCESS;
 
 BNetResult GetBNetResult(bnet::BNetError e);
 
@@ -418,7 +420,8 @@ public:
 };
 
 namespace BSPlatform {
-enum BNetResult { BNET_SUCCESS };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_SUCCESS;
 
 BNetResult GetBNetResult(bnet::BNetError e);
 
@@ -679,9 +682,8 @@ namespace bnet {
 }
 
 namespace BSPlatform {
-    enum BNetResult {
-        BNetResult_Success = 0
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::BNetResult_Success;
 
     class BSUserContent {
     public:

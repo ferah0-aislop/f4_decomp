@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142421d40
 namespace f4m_142421d40 {
@@ -115,8 +116,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat {
-};
+using ::Scaleform::Render::ImageFormat;
 
 class Palette;
 class ImageData;

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401cf3f0
 namespace f4m_1401cf3f0 {
@@ -107,11 +108,9 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0,
-        kError = 1   // name is a guess: returned when the stream is not readable
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kError;
 
     class Location;
 

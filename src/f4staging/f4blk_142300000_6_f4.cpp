@@ -984,21 +984,6 @@ class ContextData_ImplMixin : public B
 };
 }}}
 namespace Scaleform { namespace Render {
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
-};
 class StateData
 {
 };

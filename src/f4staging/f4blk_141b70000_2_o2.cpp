@@ -9,6 +9,7 @@
 #include <type_traits>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b72000
 namespace f4m_141b72000 {
@@ -111,7 +112,8 @@ public:
 
 namespace BSResource
 {
-enum ErrorCode { RC_OK = 0 };
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_OK;
 
 struct Info
 {

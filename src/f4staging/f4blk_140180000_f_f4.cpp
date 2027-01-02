@@ -7,6 +7,8 @@
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
 #include "TESModel.h"
+#include "BSModelDB_ENUM_LOD_MULT.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x14018f8e0
@@ -27,10 +29,7 @@ public:
 
 namespace BSModelDB
 {
-    enum ENUM_LOD_MULT
-    {
-        LOD_MULT_FULL
-    };
+    using ::BSModelDB::ENUM_LOD_MULT;
 
     struct DBTraits
     {
@@ -50,16 +49,9 @@ namespace BSModelDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        ERROR_NONE = 0,
-        ERROR_NOT_FOUND = 1,
-        ERROR_INVALID = 2,
-        ERROR_MEMORY = 3,
-        ERROR_IO = 4,
-        ERROR_BAD_SIZE = 5,
-        ERROR_BUSY = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::ERROR_NONE;
+    using ::BSResource::ERROR_BUSY;
 
     struct FileID
     {

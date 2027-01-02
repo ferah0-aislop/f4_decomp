@@ -7,6 +7,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141349720
 namespace f4m_141349720 {
@@ -948,12 +949,6 @@ struct BSTScatterTableDefaultHashPolicy<BSTSmartPointer<T, BSTSmartPointerIntrus
     }
 };
 
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_kContinue = 0,
-    BSEventNotifyControl_kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -1030,9 +1025,6 @@ namespace f4m_141349d60 {
 // GameScript::QuestMgrInternal::WaitingOnQuestStageScripts, BSIntrusiveRefCounted, BSTHashMap / BSTHashMapBase /
 // BSTDefaultScatterTable / BSTScatterTable / BSTScatterTableBase / BSTScatterTableKernel / BSTScatterTableEntry /
 // BSTScatterTableDefaultKVStorage; shared headers BSSpinLock.h, MemoryManager.h
-
-// src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
-enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
 
 template <class T0> class BSTEventSource;
 

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1402eb200
 namespace f4m_1402eb200 {
@@ -426,9 +427,7 @@ struct ID {
     uint32_t ext;
 };
 
-enum ErrorCode {
-    kNone = 0
-};
+using ::BSResource::ErrorCode;
 }
 
 struct BSTSmartPointerGamebryoRefCount;

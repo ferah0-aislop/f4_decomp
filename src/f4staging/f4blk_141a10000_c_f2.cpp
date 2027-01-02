@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a1c3f0
 namespace f4m_141a1c3f0 {
@@ -21,14 +23,12 @@ namespace hks
 }
 
 // src: Reasoned names for the value stored under each object tag.
-enum HksObjectType
-{
-    HKS_TNIL = 0,
-    HKS_TBOOLEAN = 1,
-    HKS_TNUMBER = 3,
-    HKS_TSTRING = 4,
-    HKS_TYPE_MASK = 15
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TNIL;
+using ::hkbInternal::HKS_TBOOLEAN;
+using ::hkbInternal::HKS_TNUMBER;
+using ::hkbInternal::HKS_TSTRING;
+using ::hkbInternal::HKS_TYPE_MASK;
 
 // src: PC_PDB_2019 0x141a1c3f0
 union HksValue
@@ -156,25 +156,9 @@ namespace hkbInternal
 {
 struct lua_State;
 
-enum HksObjectType
-{
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12,
-    NUM_TYPE_OBJECTS = 14
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TNUMBER;
 
 // src: Reasoned names for the tagged value and its numeric payload.
 struct HksObject
@@ -208,46 +192,9 @@ namespace hks
 struct Metatable;
 
 // src: Reasoned names for the table storage allocation classes.
-enum AllocTypes
-{
-    Alloc_Table_Hdr = 0,
-    Alloc_Table_Hash = 1,
-    Alloc_Table_Array = 2,
-    Alloc_CClosure = 3,
-    Alloc_Closure = 4,
-    Alloc_IFunction_Hdr = 5,
-    Alloc_IFunction_Constants = 6,
-    Alloc_IFunction_Debug_LineInfo = 7,
-    Alloc_IFunction_Debug_LocalInfo = 8,
-    Alloc_IFunction_Debug_UpvalInfo = 9,
-    Alloc_IFunction_Instructions = 10,
-    Alloc_IFunction_Children = 11,
-    Alloc_ByteCodeReader_Data = 12,
-    Alloc_CharacterBuffer = 13,
-    Alloc_State = 14,
-    Alloc_State_APIStack = 15,
-    Alloc_State_CallStack = 0x10,
-    Alloc_State_Globals = 0x11,
-    Alloc_Upvalue = 0x12,
-    Alloc_Struct_Proto_List = 0x13,
-    Alloc_Struct_Instance = 0x14,
-    Alloc_Serialize_MemBuffer = 0x15,
-    Alloc_Serialize_StringReader = 0x16,
-    Alloc_GC_VisitStack = 0x17,
-    Alloc_GC_WeakStack = 0x18,
-    Alloc_GC_GreyStack = 0x19,
-    Alloc_GC_GreyStack_RemarkStack = 0x1a,
-    Alloc_UserData = 0x1b,
-    Alloc_String = 0x1c,
-    Alloc_String_Table = 0x1d,
-    Alloc_String_Pinner = 0x1e,
-    Alloc_Script_Profiler = 0x20,
-    Alloc_Dynamic_Buffer = 0x21,
-    Alloc_Bytecode_Optimizer = 0x22,
-    Alloc_Compiler_Preprocessor = 0x23,
-    Alloc_Compiler_Func_Object = 0x24,
-    Alloc_IFunction_DebugInfo = 0x25
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::Alloc_Table_Hash;
+using ::hkbInternal::hks::Alloc_Table_Array;
 
 // src: PDB 1.10.155 (members at their offsets, the size, 0x8)
 class GenericChunkHeader

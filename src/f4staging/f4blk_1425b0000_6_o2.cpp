@@ -4,6 +4,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include <utility>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425b62a0
 #pragma push_macro("_VARIADIC_MAX")
@@ -36,7 +37,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -282,7 +283,7 @@ extern "C" const char* FUN_1425df8e0(bnet::User*);
 
 namespace BSPlatform {
 
-enum BNetResult {};
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase {
 public:
@@ -451,10 +452,8 @@ namespace bnet
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        BNET_RESULT_OK = 0
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::BNET_RESULT_OK;
 
     BNetResult GetBNetResult(bnet::BNetError aeError);
 
@@ -588,10 +587,7 @@ public:
 namespace BSPlatform
 {
 // src: PC_PDB_2019 0x1425b6890
-enum BNetResult
-{
-    kBNetResultNone = 0
-};
+using ::BSPlatform::BNetResult;
 
 // src: PC_PDB_2019 0x1425b6890
 class BSBNetAccountManager
@@ -668,7 +664,7 @@ class HttpResponseInfo;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResultNone };
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase
 {
@@ -808,7 +804,7 @@ void FUN_1425b6a70(Manager* apThis, uint64_t aOperationId, void* aspResult, uint
 namespace f4m_1425b6b60 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.
@@ -869,10 +865,8 @@ void FUN_1425b6b60(RequestOwner_1425b6b60* a_self, unsigned long long a_id, void
 namespace f4m_1425b6c30 {
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        kSuccess = 0
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::kSuccess;
 
     // src: RTTI
     class BSAsyncRequestBase
@@ -937,7 +931,7 @@ void AsyncRequestOwner::FUN_1425b6c30(unsigned __int64 requestID, bool succeeded
 namespace f4m_1425b6d20 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 // A request object the game's network layer holds until its callback runs.

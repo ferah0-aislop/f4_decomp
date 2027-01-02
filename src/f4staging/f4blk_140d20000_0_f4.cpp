@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d20130
 namespace f4m_140d20130 {
@@ -547,10 +548,6 @@ void ChainExplosion::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
 
 // @f4 0x140d20990
 namespace f4m_140d20990 {
-enum BSEventNotifyControl {
-  BSEventNotifyControl_Continue = 0,
-  BSEventNotifyControl_Stop = 1
-};
 
 class NiRefObject {
 public:

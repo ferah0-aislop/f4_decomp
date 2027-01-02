@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a70360
 namespace f4m_140a70360 {
@@ -102,12 +103,6 @@ struct BSTValueEvent {
     explicit BSTValueEvent(const ValueType& value) { optionalValue = value; }
 
     BSTOptional<ValueType> optionalValue;
-};
-
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
 };
 
 template <class Event>
@@ -248,12 +243,6 @@ struct BSTValueEvent {
     explicit BSTValueEvent(ValueType& value) { optionalValue = value; }
 
     BSTOptional<ValueType> optionalValue;
-};
-
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
 };
 
 template <class Event>

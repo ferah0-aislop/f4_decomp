@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401d6480
 namespace f4m_1401d6480 {
@@ -393,7 +394,10 @@ namespace LipSynchAnimDB {
 struct DBTraits {};
 }
 namespace BSResource {
-enum ErrorCode { OK, NotFound, Pending = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::OK;
+using ::BSResource::NotFound;
+using ::BSResource::Pending;
 struct FileID {
     unsigned file, ext;
     FileID(unsigned, unsigned) throw();

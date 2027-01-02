@@ -13,6 +13,7 @@
 #include "BaseExtraList.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoReadLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400c60c0
 namespace f4m_1400c60c0 {
@@ -435,10 +436,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_StartingPosition = 0x0E,
-    kExtraData_ObjectBreakable = 0xC6
 };
 
 extern const BSFixedString DAT_1458d0708;  // the node name breakable objects need

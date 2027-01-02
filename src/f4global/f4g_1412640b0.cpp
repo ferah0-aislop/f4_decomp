@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "ContainerMenuMode.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, its parameter)
 inline void* operator new(size_t a_size)
@@ -66,11 +68,6 @@ public:
 };
 
 extern MessageMenuManager* DAT_1458d0ae8;      // the message menu manager's instance
-
-enum UI_MESSAGE_TYPE
-{
-    UIMT_HIDE = 3
-};
 
 class UIMessageQueue
 {
@@ -221,11 +218,6 @@ public:
     void* unk0C8;                   // 0x0C8
     void* unk0D0;                   // 0x0D0
     void* unk0D8;                   // 0x0D8
-};
-
-enum ContainerMenuMode
-{
-    WORKBENCH = 6
 };
 
 class ContainerMenuBase : public GameMenuBase

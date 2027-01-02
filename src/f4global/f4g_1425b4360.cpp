@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 extern unsigned DAT_1438cce00;
 extern unsigned char DAT_1438cc980[];
@@ -22,11 +23,6 @@ inline void operator delete(void* ptr)
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-    BNET_UNKNOWN_ERROR = 4,
-    BNETRESULT_FAILURE = 7
-};
 
 class BSBethesdaPlatform
 {

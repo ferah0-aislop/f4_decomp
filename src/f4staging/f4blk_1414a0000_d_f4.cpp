@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414ad1e0
 namespace f4m_1414ad1e0 {
@@ -28,11 +29,10 @@ struct DBTraits {
 
 namespace BSResource {
 
-enum ErrorCode : int {
-    kNone = 0,
-    kLoad = 1,
-    kStreamed = 6,
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kLoad;
+using ::BSResource::kStreamed;
 
 struct Entry {
     unsigned char gap[0xc];

@@ -7,6 +7,9 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a03010
 namespace f4m_141a03010 {
@@ -1070,10 +1073,8 @@ namespace hkbInternal
     {
         class InternString;
 
-        enum Metamethod
-        {
-            HKS_TM_CONCAT = 9
-        };
+        using ::hkbInternal::hks::Metamethod;
+        using ::hkbInternal::hks::HKS_TM_CONCAT;
 
         class StringTable
         {
@@ -1218,9 +1219,8 @@ struct HashTable {
 
 } // namespace hks
 
-enum HksObjectType {
-    TTABLE = 5
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TTABLE;
 
 union HksValue {
     hks::HashTable* table;
@@ -1434,7 +1434,6 @@ namespace hkbInternal {
 	using ::hkbInternal::HksError;
 }
 namespace hkbInternal {
-	enum HksObjectType {};
 }
 namespace hkbInternal { namespace hks {
 	enum GCResumePhase {};
@@ -1843,7 +1842,8 @@ extern char DAT_14383c008[];
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-    enum AllocTypes { ALLOC_TYPE_THREAD = 0xe };
+    using ::hkbInternal::hks::AllocTypes;
+    using ::hkbInternal::hks::ALLOC_TYPE_THREAD;
     typedef struct { int type; void* value; } HksObject;
     typedef struct { HksObject* top; HksObject* base; } ApiStack;
     struct HksState {

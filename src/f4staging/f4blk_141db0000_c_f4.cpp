@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSNonReentrantSpinLock.h"
 #include "BSTEventSource.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141dbc260
 namespace f4m_141dbc260 {
@@ -167,7 +168,6 @@ struct ThreadEvent {
   unsigned eType; // 0: a thread started, 1: a thread ended
 };
 } // namespace BSThreadEvent
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
 class HavokThreadMemorySink : public BSTEventSink<BSThreadEvent::ThreadEvent> {
 public:
   virtual BSEventNotifyControl ProcessEvent(const BSThreadEvent::ThreadEvent &aEvent,

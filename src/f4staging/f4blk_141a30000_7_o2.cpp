@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a37040
 namespace f4m_141a37040 {
@@ -553,25 +554,8 @@ pushResult:
 namespace f4m_141a37720 {
 namespace hkbInternal {
 
-enum HksObjectType
-{
-    TANY = 0xFFFFFFFE,
-    TNONE = 0xFFFFFFFF,
-    TNIL = 0x0,
-    TBOOLEAN = 0x1,
-    TLIGHTUSERDATA = 0x2,
-    TNUMBER = 0x3,
-    TSTRING = 0x4,
-    TTABLE = 0x5,
-    TFUNCTION = 0x6,
-    TUSERDATA = 0x7,
-    TTHREAD = 0x8,
-    TIFUNCTION = 0x9,
-    TCFUNCTION = 0xA,
-    TUI64 = 0xB,
-    TSTRUCT = 0xC,
-    NUM_TYPE_OBJECTS = 0xE
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
 
 struct lua_State;
 

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1400f90e0
 namespace f4m_1400f90e0 {
@@ -106,10 +107,8 @@ public:
 namespace BSResource
 {
     // src: PC_PDB_2019 (BSResource::ErrorCode)
-    enum ErrorCode : int
-    {
-        RC_OK = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 }
 
 // src: PC_PDB_2019 (BSTextureDB)

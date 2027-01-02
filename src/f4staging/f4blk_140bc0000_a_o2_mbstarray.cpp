@@ -6,6 +6,7 @@
 #include <new>
 #include <stdint.h>
 #include <stdlib.h>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bca870
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -92,7 +93,6 @@ class UI {
 public:
   bool GetMenuOpen(const BSFixedString &aMenuName) throw();
 };
-enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0, UI_MESSAGE_SHOW = 1, UI_MESSAGE_HIDE = 3 };
 class UIMessageQueue {
 public:
   void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType) throw();

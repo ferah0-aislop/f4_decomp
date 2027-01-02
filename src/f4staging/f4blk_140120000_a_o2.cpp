@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14012a230
 namespace f4m_14012a230 {
@@ -476,12 +477,6 @@ typedef BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, StreamPointer
 
 extern RegisteredPluginArchiveMap DAT_1436d5358;              // the registered plugin archives
 extern BSNonReentrantSpinLock DAT_1458d30a4;   // RegisteredPluginArchiveLock
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

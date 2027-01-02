@@ -416,9 +416,6 @@ FUN_1425d29c0::FUN_1425d29c0(FUN_1425d29c0& _Right)
 namespace f4m_1425d2b00 {
 
 namespace BSPlatform {
-enum BNetResult {
-    kBNetResult_Ok = 0
-};
 struct BSCreation;
 }
 

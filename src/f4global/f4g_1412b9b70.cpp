@@ -1,10 +1,10 @@
 #include "f4_common.h"
+#include "UI_MESSAGE_TYPE.h"
 typedef uint64_t vfunc_t(...);
 
 class BGSLocation;
 class BSFixedString;
 class MemoryManager;
-enum UI_MESSAGE_TYPE {};
 namespace InterfaceStrings { ::BSFixedString const & QLoadingMenu(); }
 void SendLoadingMenuMessage(::UI_MESSAGE_TYPE aeType, ::BSFixedString const & arAction, ::BGSLocation * apLocation, bool abInterior);
 class MemoryManager {

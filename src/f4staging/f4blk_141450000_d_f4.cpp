@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <functional>
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14145d2a0
 namespace f4m_14145d2a0 {
@@ -386,7 +387,6 @@ uint32_t BasicEventHandler_14145d7c0::ProcessEvent(const Event_14145d7c0& ev, vo
 // @f4 0x14145d920
 namespace f4m_14145d920 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -579,7 +579,6 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
 // @f4 0x14145db70
 namespace f4m_14145db70 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -767,7 +766,6 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
 // @f4 0x14145ddb0
 namespace f4m_14145ddb0 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:
@@ -955,7 +953,6 @@ BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
 // @f4 0x14145dff0
 namespace f4m_14145dff0 {
 typedef unsigned __int64 VMHandle;
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

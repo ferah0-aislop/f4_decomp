@@ -4,6 +4,7 @@
 #include <atomic>
 #include <stddef.h>
 #include <stdint.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a4a020
 namespace f4m_141a4a020 {
@@ -77,10 +78,8 @@ namespace hks
 {
 
 // The allocator type the script vectors are handed back with.
-enum AllocTypes
-{
-    ALLOC_TYPE_VECTOR_NODE = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_TYPE_VECTOR_NODE;
 
 class MemoryManager
 {
@@ -441,7 +440,8 @@ void FUN_141a4a630(int64_t *argument1)
 namespace f4m_141a4a6a0 {
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { kAllocCodeGen = 0x21 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::kAllocCodeGen;
 class MemoryManager {
 public:
     void release(void* p, size_t size, AllocTypes type);
@@ -489,7 +489,8 @@ FGSVector::~HksDynamicVector() {
 namespace f4m_141a4a710 {
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { kAllocCodeGen = 0x21 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::kAllocCodeGen;
 class MemoryManager {
 public:
     void release(void* p, size_t size, AllocTypes type);
@@ -538,7 +539,7 @@ namespace f4m_141a4a760 {
 // src: PC_PDB_2019 0x141a4a760
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { AT_Dummy };
+using ::hkbInternal::hks::AllocTypes;
 struct MemoryManager { void release(void* p, unsigned long long size, AllocTypes t); };
 }
 struct lua_State { char pad[0x10]; hks::MemoryManager* m_global; };
@@ -801,7 +802,8 @@ struct InternString : GenericChunkHeader {
   unsigned m_hash;
   char m_data[30];
 };
-enum AllocTypes { StringPinnerNode = 31 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::StringPinnerNode;
 class MemoryManager {
   void *(*m_allocator)(void *, void *, size_t, size_t);
   void *m_allocatorUd;

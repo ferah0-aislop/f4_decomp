@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401931c0
 namespace f4m_1401931c0 {
@@ -192,7 +193,9 @@ ResourceEntry *FUN_140193a50(Cache *cache, const ID &arID, const CursorInitializ
   return result;
 }
 
-enum ErrorCode { Success, NotExist, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::NotExist;
+using ::BSResource::Busy;
 struct EntryHandle {
   ResourceEntry *pEntry;
 };

@@ -10,6 +10,8 @@
 #include "BSFixedString.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
+#include "BS_TASK_STATE.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -40,8 +42,6 @@ public:
     T Value;   // 0x0
 };
 
-enum BS_TASK_STATE {};
-
 
 class IOTask {
 public:
@@ -69,7 +69,6 @@ public:
 namespace BSResource {
     class Location;
     struct DAP;
-    enum ErrorCode {};
     struct Info;
 
     // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)

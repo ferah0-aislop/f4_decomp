@@ -7,6 +7,7 @@
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140650190
 namespace f4m_140650190 {
@@ -590,9 +591,8 @@ namespace BSModelDB {
 }
 
 namespace BSResource {
-    enum ErrorCode {
-        kNone = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
 
     template <class Traits>
     class EntryDB;

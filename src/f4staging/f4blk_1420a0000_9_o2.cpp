@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 
 // @f4 0x1420a9140
@@ -208,10 +209,7 @@ namespace Abc
 namespace Code
 {
 
-enum OpCode
-{
-    OpCode_First
-};
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
 
 }  // namespace Code
 }  // namespace Abc
@@ -1048,7 +1046,8 @@ struct File {
   const Multiname* const_multiname;
 };
 namespace Code {
-enum OpCode { op_nop = 2 };
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_nop;
 }
 }
 struct VMAbcFile {

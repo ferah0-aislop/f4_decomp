@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "BSEventNotifyControl.h"
 
 bool operator==(const BSFixedStringCS &, const char *);
 bool operator!=(const BSFixedStringCS &, const char *);
@@ -129,7 +130,6 @@ struct ActorValueChangedEvent {
 namespace Workshop {
 struct WorkshopModeEvent;
 }
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

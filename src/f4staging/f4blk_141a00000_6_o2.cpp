@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a06020
 namespace f4m_141a06020 {
@@ -62,7 +63,7 @@ namespace f4m_141a060b0 {
 // src: PC_PDB_2019 0x141a060b0
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes { AT_None };
+using ::hkbInternal::hks::AllocTypes;
 struct ChunkHeader { unsigned long long m_bits; ChunkHeader* m_next; };
 struct ChunkList { ChunkHeader* m_first; ChunkHeader* m_last; };
 class MemoryManager {
@@ -462,7 +463,8 @@ struct InternString {
     unsigned __int64 m_sizeAndFlags;
 };
 
-enum AllocTypes { ALLOC_STRING = 0x1c };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_STRING;
 
 class MemoryManager {
 public:
@@ -799,10 +801,8 @@ namespace hkbInternal
 namespace hks
 {
 
-enum AllocTypes
-{
-    ALLOC_TYPE_29 = 0x1d
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_TYPE_29;
 
 class MemoryManager
 {
@@ -1250,7 +1250,7 @@ public:
     return true;
   }
 };
-enum AllocTypes { StringPinnerNode = 31 };
+using ::hkbInternal::hks::AllocTypes;
 class MemoryManager {
   void *(*m_allocator)(void *, void *, size_t, size_t);
   void *m_allocatorUd;

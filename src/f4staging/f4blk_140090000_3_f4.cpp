@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "BSPointerHandle.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140093100
 namespace f4m_140093100 {
@@ -60,9 +61,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_ReflectedRefs = 0x61
 };
 
 // src: PC_PDB_2019 (class name)
@@ -310,9 +308,6 @@ struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_Primitive = 0x67
-};
 
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
@@ -407,10 +402,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_PatrolRefData = 0x6b
 };
 
 class PatrolRefData;

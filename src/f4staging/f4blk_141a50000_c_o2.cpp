@@ -6,6 +6,8 @@
 #include <setjmp.h>
 #include <intrin.h>
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a5c000
 namespace f4m_141a5c000 {
@@ -685,7 +687,8 @@ struct lua_State;
 
 namespace hks {
 
-enum AllocTypes { ALLOC_RESUME_STACK = 0x17 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_RESUME_STACK;
 
 class MemoryManager
 {
@@ -832,7 +835,8 @@ namespace hkbInternal {
 
 namespace hks {
 
-enum AllocTypes { ALLOC_DYNAMIC_VECTOR = 0x21 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_DYNAMIC_VECTOR;
 
 class MemoryManager {
 public:
@@ -1546,9 +1550,7 @@ namespace f4m_141a5ccb0 {
 
 namespace hkbInternal
 {
-    enum HksObjectType
-    {
-    };
+    using ::hkbInternal::HksObjectType;
 
     namespace hks
     {

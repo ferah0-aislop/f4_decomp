@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cc51d0
 namespace f4m_141cc51d0 {
@@ -434,7 +435,8 @@ BSIStream::~BSIStream()
 namespace f4m_141cc5e60 {
 namespace BSResource {
 class Location;
-enum ErrorCode { kSuccess };
+using ::BSResource::ErrorCode;
+using ::BSResource::kSuccess;
 class StreamBase {
 public:
     virtual ~StreamBase();
@@ -526,7 +528,8 @@ extern "C" void FUN_141b41d70(void*, const void*);
 struct BSTSmartPointerIntrusiveRefCount{};
 template<class T,class Policy>class BSTSmartPointer {public:T* pPtr;__forceinline BSTSmartPointer(const BSTSmartPointer& other):pPtr(other.pPtr){if(other.pPtr)other.pPtr->IncRefCount();}__forceinline ~BSTSmartPointer(){if(pPtr)pPtr->DecRefCount();}};
 namespace BSResource {
-enum ErrorCode {EC_OK=0};enum SeekMode{SEEK_BEGIN};struct Info;class AsyncStream;class BSEventFlag;
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_OK;enum SeekMode{SEEK_BEGIN};struct Info;class AsyncStream;class BSEventFlag;
 // src: modding community CommonLibF4 virtual declarations
 class StreamBase {public:unsigned uiTotalSize,uiFlags;virtual ~StreamBase();virtual ErrorCode DoOpen()=0;virtual void DoClose()=0;virtual unsigned __int64 DoGetKey()const;virtual ErrorCode DoGetInfo(Info&);
  __forceinline void IncRefCount(){long old=uiFlags,before;do{before=old;old=_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags),before+0x1000,before);}while(old!=before);}

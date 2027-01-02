@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14082e300
 namespace f4m_14082e300 {
@@ -51,10 +52,8 @@ namespace BSModelDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        RC_OK = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 
     template <class T_DBTraits>
     class EntryDB;

@@ -18,6 +18,7 @@
 #include "TESFullName.h"
 #include "TESWorldSpace.h"
 #include "TESObjectCELL.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14076cc70
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -29,11 +30,6 @@ namespace f4m_14076cc70 {
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, uint64_t auiVal, unsigned int auiSize);
 }
-
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

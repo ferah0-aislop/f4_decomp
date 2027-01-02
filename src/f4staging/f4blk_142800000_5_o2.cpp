@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1428050a0
 namespace f4m_1428050a0 {
@@ -215,7 +216,7 @@ class ImageSpaceEffectParam;
 namespace BSGraphics {
 class RenderTargetManager;
 class Renderer;
-enum SetRenderTargetMode {};
+using ::BSGraphics::SetRenderTargetMode;
 }
 namespace BSGraphics {
 class RenderTargetManager {

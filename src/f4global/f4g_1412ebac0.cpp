@@ -7,6 +7,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -18,11 +19,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { DAT_146a8c9c0 = uiSaved; }
 
     uint32_t uiSaved;
-};
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_kContinue = 0
 };
 
 namespace BSContainer

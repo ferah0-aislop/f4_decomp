@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x142044260
 namespace f4m_142044260 {
@@ -22,8 +23,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-
-enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 protected:

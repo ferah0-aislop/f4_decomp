@@ -9,6 +9,7 @@
 #include "ActorValueInfo.h"
 #include "TESObjectCELL.h"
 #include "BSScript_ErrorLogger_Severity.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1413be6b0
 namespace f4m_1413be6b0 {
@@ -166,12 +167,6 @@ struct BGSActorCellEvent
     unsigned int uiActorID;
     unsigned int uiCellID;
     int eType;
-};
-
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
 };
 
 template <class Event> class BSTEventSink;
@@ -579,12 +574,6 @@ struct BGSActorCellEvent
     unsigned int uiActorID;
     unsigned int uiCellID;
     CELL_EVENT_TYPE eType;
-};
-
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
 };
 
 template <class Event> class BSTEventSink;

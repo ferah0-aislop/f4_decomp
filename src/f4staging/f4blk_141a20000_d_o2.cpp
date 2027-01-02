@@ -4,6 +4,7 @@
 #include <atomic>
 #include <string.h>
 #include <stddef.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a2d210
 namespace f4m_141a2d210 {
@@ -241,10 +242,8 @@ namespace hks {
 
 class InternString;
 
-enum AllocTypes
-{
-    Alloc_Dynamic_Buffer = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::Alloc_Dynamic_Buffer;
 
 class MemoryManager
 {
@@ -933,10 +932,8 @@ namespace hkbInternal
         struct HashTable;
         class UpValue;
 
-        enum AllocTypes
-        {
-            HKS_ALLOC_CLOSURE = 4
-        };
+        using ::hkbInternal::hks::AllocTypes;
+        using ::hkbInternal::hks::HKS_ALLOC_CLOSURE;
 
         void* getMemoryNoSweep(lua_State* L, unsigned __int64 size, AllocTypes type);
 

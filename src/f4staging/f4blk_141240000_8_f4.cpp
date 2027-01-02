@@ -11,6 +11,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiNode.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141248a50
 namespace f4m_141248a50 {
@@ -117,8 +118,6 @@ class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T> >, public Buf
 public:
     BSTSingletonSDM() { DAT_1458ceb28 = static_cast<T*>(this); }
 };
-
-enum BSEventNotifyControl { BSEventNotifyControl_Continue, BSEventNotifyControl_Stop };
 
 template <class Event> class BSTEventSource;
 

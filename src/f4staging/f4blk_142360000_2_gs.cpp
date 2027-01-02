@@ -5,6 +5,7 @@
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x142362320
@@ -235,7 +236,8 @@ enum TransformFlags {
     Transform_ParentHasFilter = 0x100
 };
 
-enum StateType { State_Filter = 3 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Filter;
 
 class StateBag {
 public:
@@ -959,21 +961,11 @@ namespace Scaleform { namespace Render {
     };
 }}
 namespace Scaleform { namespace Render {
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_BlendMode;
+using ::Scaleform::Render::State_Filter;
+using ::Scaleform::Render::State_ViewMatrix3D;
+using ::Scaleform::Render::State_ProjectionMatrix3D;
 class StateData
 {
 public:

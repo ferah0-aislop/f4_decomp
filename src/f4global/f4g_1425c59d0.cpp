@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 extern char DAT_1438cc980;
 extern unsigned DAT_1438cce00;
@@ -24,13 +25,6 @@ class BSStringT;
 namespace BSPlatform
 {
     class BSCreation;
-
-    enum BNetResult
-    {
-        RequestRejected = 2,
-        RequestIncomplete = 4,
-        LoginRequired = 7
-    };
 
     class BSBethesdaPlatform
     {

@@ -18,6 +18,8 @@
 #include "BSGraphics_DepthStencilDepthMode.h"
 #include "BSGraphics_RasterStateCullMode.h"
 #include "D3D11_MAP.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428c0780
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -248,8 +250,8 @@ struct CubeTargetProperties {
     int iAlias, i360Alias, i360Group, i360TileHeight;
 };
 namespace BSGraphics {
-enum class TextureAddressMode : int {};
-enum class TextureFilterMode : int {};
+using ::BSGraphics::TextureAddressMode;
+using ::BSGraphics::TextureFilterMode;
 struct RenderTargetManager {
     RenderTargetProperties color[100];
     DepthTargetProperties depth[12];

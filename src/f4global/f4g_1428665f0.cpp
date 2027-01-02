@@ -11,6 +11,8 @@
 #include "BSGraphics_AlphaBlendWriteMode.h"
 #include "BSGraphics_DepthStencilStencilMode.h"
 #include "BSGraphics_RasterStateCullMode.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // src: PDB 1.10.155
 struct NiColor
@@ -62,24 +64,6 @@ namespace BSGraphics
     struct ID3D11SamplerState;
     struct ID3D11VertexShader;
     struct ID3D11PixelShader;
-
-    // src: PDB 1.10.155
-    enum TextureAddressMode : int
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3,
-    };
-
-    // src: PDB 1.10.155
-    enum TextureFilterMode : int
-    {
-        TEXTURE_FILTER_MODE_NEAREST = 0,
-        TEXTURE_FILTER_MODE_BILERP = 1,
-        TEXTURE_FILTER_MODE_TRILERP = 2,
-        TEXTURE_FILTER_MODE_ANISO = 3,
-    };
 
     // src: PDB 1.10.155
     struct CommandBufferTexture

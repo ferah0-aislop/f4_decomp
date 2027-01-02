@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140be93b0
 namespace f4m_140be93b0 {
@@ -514,14 +515,6 @@ public:
 
 } // namespace GFx
 } // namespace Scaleform
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_UPDATE,
-    UI_MESSAGE_SHOW,
-    UI_MESSAGE_RESHOW,
-    UI_MESSAGE_HIDE
-};
 
 enum UI_MESSAGE_RESULTS
 {

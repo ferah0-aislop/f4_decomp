@@ -1,22 +1,12 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425b4490
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-		BNET_RESULT_OK = 0,
-		BNET_RESULT_FAILED = 1,
-		BNET_RESULT_ABORTED = 2,
-		BNET_RESULT_TIMED_OUT = 3,
-		BNET_RESULT_PENDING = 4,
-		BNET_RESULT_INVALID_ARGUMENT = 5,
-		BNET_RESULT_SERVICE_UNAVAILABLE = 6,
-		BNET_RESULT_NOT_LOGGED_IN = 7,
-	};
 
 	class BSBethesdaPlatform;
 

@@ -3,15 +3,16 @@
 #include "f4_common.h"
 #include <math.h>
 #include <cstdint>
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a4e0f0
 namespace f4m_141a4e0f0 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -101,9 +102,8 @@ namespace f4m_141a4e260 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -193,9 +193,8 @@ namespace f4m_141a4e3d0 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -285,9 +284,8 @@ namespace f4m_141a4e510 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -1027,7 +1025,7 @@ struct lua_State;
 namespace hks {
 struct InternString { char unk00[0x38]; };
 extern InternString DAT_14383b860[];
-enum Metamethod { MM0 };
+using ::hkbInternal::hks::Metamethod;
 struct StructSlot
 {
     InternString* m_name;

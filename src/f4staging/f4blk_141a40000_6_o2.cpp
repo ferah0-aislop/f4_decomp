@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a46100
 namespace f4m_141a46100 {
@@ -50,7 +51,8 @@ struct ApiStack
     HksObject* alloc_top;
     HksObject* bottom;
 };
-enum Metamethod { TM_POW = 8 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::TM_POW;
 int stringToNumber(const char* s, unsigned __int64 len, float& out);
 void callBinaryHandler(lua_State* s, const HksObject* a, const HksObject* b, Metamethod m, const char* op, const hksInstruction* PC);
 struct OpcodePow {};

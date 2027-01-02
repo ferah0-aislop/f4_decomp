@@ -3,6 +3,10 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x142c0c000
 #pragma push_macro("GET_OPCODE")
@@ -18,12 +22,17 @@ namespace hkbInternal {
 struct lua_State;
 struct HksObject;
 
-enum HksObjectType
-{
-    TANY = -2, TNONE = -1, TNIL = 0, TBOOLEAN = 1, TLIGHTUSERDATA = 2, TNUMBER = 3, TSTRING = 4, TTABLE = 5,
-    TFUNCTION = 6, TUSERDATA = 7, TTHREAD = 8, TIFUNCTION = 9, TCFUNCTION = 10, TUI64 = 11, TSTRUCT = 12,
-    NUM_TYPE_OBJECTS = 14
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TBOOLEAN;
+using ::hkbInternal::TLIGHTUSERDATA;
+using ::hkbInternal::TNUMBER;
+using ::hkbInternal::TSTRING;
+using ::hkbInternal::TTABLE;
+using ::hkbInternal::TUSERDATA;
+using ::hkbInternal::TIFUNCTION;
+using ::hkbInternal::TCFUNCTION;
+using ::hkbInternal::TSTRUCT;
 
 struct hksInstruction
 {
@@ -66,39 +75,107 @@ struct HksObject
 
 namespace hks {
 
-enum Opcode
-{
-    HKS_OPCODE_GETFIELD, HKS_OPCODE_TEST, HKS_OPCODE_CALL_I, HKS_OPCODE_CALL_C, HKS_OPCODE_EQ, HKS_OPCODE_EQ_BK,
-    HKS_OPCODE_GETGLOBAL, HKS_OPCODE_MOVE, HKS_OPCODE_SELF, HKS_OPCODE_RETURN, HKS_OPCODE_GETTABLE_S,
-    HKS_OPCODE_GETTABLE_N, HKS_OPCODE_GETTABLE, HKS_OPCODE_LOADBOOL, HKS_OPCODE_TFORLOOP, HKS_OPCODE_SETFIELD,
-    HKS_OPCODE_SETTABLE_S, HKS_OPCODE_SETTABLE_S_BK, HKS_OPCODE_SETTABLE_N, HKS_OPCODE_SETTABLE_N_BK,
-    HKS_OPCODE_SETTABLE, HKS_OPCODE_SETTABLE_BK, HKS_OPCODE_TAILCALL_I, HKS_OPCODE_TAILCALL_C, HKS_OPCODE_TAILCALL_M,
-    HKS_OPCODE_LOADK, HKS_OPCODE_LOADNIL, HKS_OPCODE_SETGLOBAL, HKS_OPCODE_JMP, HKS_OPCODE_CALL_M, HKS_OPCODE_CALL,
-    HKS_OPCODE_INTRINSIC_INDEX, HKS_OPCODE_INTRINSIC_NEWINDEX, HKS_OPCODE_INTRINSIC_SELF,
-    HKS_OPCODE_INTRINSIC_INDEX_LITERAL, HKS_OPCODE_INTRINSIC_NEWINDEX_LITERAL, HKS_OPCODE_INTRINSIC_SELF_LITERAL,
-    HKS_OPCODE_TAILCALL, HKS_OPCODE_GETUPVAL, HKS_OPCODE_SETUPVAL, HKS_OPCODE_ADD, HKS_OPCODE_ADD_BK, HKS_OPCODE_SUB,
-    HKS_OPCODE_SUB_BK, HKS_OPCODE_MUL, HKS_OPCODE_MUL_BK, HKS_OPCODE_DIV, HKS_OPCODE_DIV_BK, HKS_OPCODE_MOD,
-    HKS_OPCODE_MOD_BK, HKS_OPCODE_POW, HKS_OPCODE_POW_BK, HKS_OPCODE_NEWTABLE, HKS_OPCODE_UNM, HKS_OPCODE_NOT,
-    HKS_OPCODE_LEN, HKS_OPCODE_LT, HKS_OPCODE_LT_BK, HKS_OPCODE_LE, HKS_OPCODE_LE_BK, HKS_OPCODE_CONCAT,
-    HKS_OPCODE_TESTSET, HKS_OPCODE_FORPREP, HKS_OPCODE_FORLOOP, HKS_OPCODE_SETLIST, HKS_OPCODE_CLOSE,
-    HKS_OPCODE_CLOSURE, HKS_OPCODE_VARARG, HKS_OPCODE_TAILCALL_I_R1, HKS_OPCODE_CALL_I_R1, HKS_OPCODE_SETUPVAL_R1,
-    HKS_OPCODE_TEST_R1, HKS_OPCODE_NOT_R1, HKS_OPCODE_GETFIELD_R1, HKS_OPCODE_SETFIELD_R1, HKS_OPCODE_NEWSTRUCT,
-    HKS_OPCODE_DATA, HKS_OPCODE_SETSLOTN, HKS_OPCODE_SETSLOTI, HKS_OPCODE_SETSLOT, HKS_OPCODE_SETSLOTS,
-    HKS_OPCODE_SETSLOTMT, HKS_OPCODE_CHECKTYPE, HKS_OPCODE_CHECKTYPES, HKS_OPCODE_GETSLOT, HKS_OPCODE_GETSLOTMT,
-    HKS_OPCODE_SELFSLOT, HKS_OPCODE_SELFSLOTMT, HKS_OPCODE_GETFIELD_MM, HKS_OPCODE_CHECKTYPE_D, HKS_OPCODE_GETSLOT_D,
-    HKS_OPCODE_GETGLOBAL_MEM, HKS_OPCODE_MAX
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::HKS_OPCODE_GETFIELD;
+using ::hkbInternal::hks::HKS_OPCODE_TEST;
+using ::hkbInternal::hks::HKS_OPCODE_CALL_I;
+using ::hkbInternal::hks::HKS_OPCODE_CALL_C;
+using ::hkbInternal::hks::HKS_OPCODE_EQ;
+using ::hkbInternal::hks::HKS_OPCODE_EQ_BK;
+using ::hkbInternal::hks::HKS_OPCODE_GETGLOBAL;
+using ::hkbInternal::hks::HKS_OPCODE_MOVE;
+using ::hkbInternal::hks::HKS_OPCODE_SELF;
+using ::hkbInternal::hks::HKS_OPCODE_RETURN;
+using ::hkbInternal::hks::HKS_OPCODE_GETTABLE_S;
+using ::hkbInternal::hks::HKS_OPCODE_GETTABLE_N;
+using ::hkbInternal::hks::HKS_OPCODE_GETTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_LOADBOOL;
+using ::hkbInternal::hks::HKS_OPCODE_TFORLOOP;
+using ::hkbInternal::hks::HKS_OPCODE_SETFIELD;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_S;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_S_BK;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_N;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_N_BK;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE_BK;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL_I;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL_C;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL_M;
+using ::hkbInternal::hks::HKS_OPCODE_LOADK;
+using ::hkbInternal::hks::HKS_OPCODE_LOADNIL;
+using ::hkbInternal::hks::HKS_OPCODE_SETGLOBAL;
+using ::hkbInternal::hks::HKS_OPCODE_JMP;
+using ::hkbInternal::hks::HKS_OPCODE_CALL_M;
+using ::hkbInternal::hks::HKS_OPCODE_CALL;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL;
+using ::hkbInternal::hks::HKS_OPCODE_GETUPVAL;
+using ::hkbInternal::hks::HKS_OPCODE_SETUPVAL;
+using ::hkbInternal::hks::HKS_OPCODE_ADD;
+using ::hkbInternal::hks::HKS_OPCODE_ADD_BK;
+using ::hkbInternal::hks::HKS_OPCODE_SUB;
+using ::hkbInternal::hks::HKS_OPCODE_SUB_BK;
+using ::hkbInternal::hks::HKS_OPCODE_MUL;
+using ::hkbInternal::hks::HKS_OPCODE_MUL_BK;
+using ::hkbInternal::hks::HKS_OPCODE_DIV;
+using ::hkbInternal::hks::HKS_OPCODE_DIV_BK;
+using ::hkbInternal::hks::HKS_OPCODE_MOD;
+using ::hkbInternal::hks::HKS_OPCODE_MOD_BK;
+using ::hkbInternal::hks::HKS_OPCODE_POW;
+using ::hkbInternal::hks::HKS_OPCODE_POW_BK;
+using ::hkbInternal::hks::HKS_OPCODE_NEWTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_UNM;
+using ::hkbInternal::hks::HKS_OPCODE_NOT;
+using ::hkbInternal::hks::HKS_OPCODE_LEN;
+using ::hkbInternal::hks::HKS_OPCODE_LT;
+using ::hkbInternal::hks::HKS_OPCODE_LT_BK;
+using ::hkbInternal::hks::HKS_OPCODE_LE;
+using ::hkbInternal::hks::HKS_OPCODE_LE_BK;
+using ::hkbInternal::hks::HKS_OPCODE_CONCAT;
+using ::hkbInternal::hks::HKS_OPCODE_TESTSET;
+using ::hkbInternal::hks::HKS_OPCODE_FORPREP;
+using ::hkbInternal::hks::HKS_OPCODE_FORLOOP;
+using ::hkbInternal::hks::HKS_OPCODE_SETLIST;
+using ::hkbInternal::hks::HKS_OPCODE_CLOSE;
+using ::hkbInternal::hks::HKS_OPCODE_CLOSURE;
+using ::hkbInternal::hks::HKS_OPCODE_VARARG;
+using ::hkbInternal::hks::HKS_OPCODE_TAILCALL_I_R1;
+using ::hkbInternal::hks::HKS_OPCODE_CALL_I_R1;
+using ::hkbInternal::hks::HKS_OPCODE_SETUPVAL_R1;
+using ::hkbInternal::hks::HKS_OPCODE_TEST_R1;
+using ::hkbInternal::hks::HKS_OPCODE_NOT_R1;
+using ::hkbInternal::hks::HKS_OPCODE_GETFIELD_R1;
+using ::hkbInternal::hks::HKS_OPCODE_SETFIELD_R1;
+using ::hkbInternal::hks::HKS_OPCODE_NEWSTRUCT;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTN;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTI;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOT;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTS;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTMT;
+using ::hkbInternal::hks::HKS_OPCODE_CHECKTYPE;
+using ::hkbInternal::hks::HKS_OPCODE_CHECKTYPES;
+using ::hkbInternal::hks::HKS_OPCODE_GETSLOT;
+using ::hkbInternal::hks::HKS_OPCODE_GETSLOTMT;
+using ::hkbInternal::hks::HKS_OPCODE_SELFSLOT;
+using ::hkbInternal::hks::HKS_OPCODE_SELFSLOTMT;
+using ::hkbInternal::hks::HKS_OPCODE_GETFIELD_MM;
+using ::hkbInternal::hks::HKS_OPCODE_GETGLOBAL_MEM;
 
-enum Metamethod
-{
-    M_MODE, M_INDEX, M_NEWINDEX, M_ADD, M_SUB, M_MUL, M_DIV, M_MOD, M_POW, M_CONCAT, M_LEN, M_UNM, M_LE, M_EQ, M_LT,
-    M_GC, M_CALL, M_VIZ, M_SELF, N_METAMETHODS
-};
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::M_INDEX;
+using ::hkbInternal::hks::M_ADD;
+using ::hkbInternal::hks::M_SUB;
+using ::hkbInternal::hks::M_MUL;
+using ::hkbInternal::hks::M_DIV;
+using ::hkbInternal::hks::M_MOD;
+using ::hkbInternal::hks::M_POW;
+using ::hkbInternal::hks::M_LEN;
+using ::hkbInternal::hks::M_UNM;
+using ::hkbInternal::hks::M_LE;
+using ::hkbInternal::hks::M_EQ;
+using ::hkbInternal::hks::M_LT;
 
-enum AllocTypes
-{
-    Alloc_Upvalue = 0x12
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::Alloc_Upvalue;
 
 class GenericChunkHeader
 {

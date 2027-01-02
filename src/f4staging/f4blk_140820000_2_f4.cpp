@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140822510
 namespace f4m_140822510 {
@@ -93,7 +94,6 @@ struct BGSAnimSoundEvent
     BGSAnimSoundEvent(ObjectRefHandle owner, const BSAnimationGraphEvent& event)
         : uiHolderID(owner.iBits), Tag(event.TagC), Payload(event.PayloadC), hOwner(owner) {}
 };
-enum BSEventNotifyControl { kContinue };
 namespace BGSAnimSoundStateManager
 {
     bool IsAnimSoundTag(const BSFixedString&, unsigned int);

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a241a0
 namespace f4m_141a241a0 {
@@ -14,25 +16,10 @@ namespace hkbInternal
     struct lua_State;
     struct HksObject;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TBOOLEAN = 1,
-        TLIGHTUSERDATA = 2,
-        TNUMBER = 3,
-        TSTRING = 4,
-        TTABLE = 5,
-        TFUNCTION = 6,
-        TUSERDATA = 7,
-        TTHREAD = 8,
-        TIFUNCTION = 9,
-        TCFUNCTION = 10,
-        TUI64 = 11,
-        TSTRUCT = 12,
-        NUM_TYPE_OBJECTS = 14
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TIFUNCTION;
+    using ::hkbInternal::TCFUNCTION;
 
     namespace hks
     {
@@ -72,19 +59,10 @@ namespace hkbInternal
     {
 
         // src: PDB 1.10.155 (enumerators)
-        enum Opcode
-        {
-            HKS_OPCODE_GETFIELD = 0,
-            HKS_OPCODE_TEST = 1,
-            HKS_OPCODE_CALL_I = 2,
-            HKS_OPCODE_CALL_C = 3,
-            HKS_OPCODE_RETURN = 9,
-            HKS_OPCODE_TFORLOOP = 14,
-            HKS_OPCODE_JMP = 0x1c,
-            HKS_OPCODE_CALL = 0x1e,
-            HKS_OPCODE_FORPREP = 0x3e,
-            HKS_OPCODE_FORLOOP = 0x3f
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::HKS_OPCODE_CALL_I;
+        using ::hkbInternal::hks::HKS_OPCODE_CALL_C;
+        using ::hkbInternal::hks::HKS_OPCODE_CALL;
 
         // src: PDB 1.10.155 (members, the size, 0x20)
         template <typename T, int kCapacity>
@@ -282,24 +260,18 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TIFUNCTION = 9
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TIFUNCTION;
 
     namespace hks
     {
         class StructProto;
         struct Method;
 
-        enum Opcode
-        {
-            OP_CLOSURE = 66,
-            OP_DATA = 76
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::OP_CLOSURE;
+        using ::hkbInternal::hks::OP_DATA;
 
         // Chunked vector: blocks of N elements in a linked list of nodes; the node holding the end is cached.
         template <typename T, int N, int M>

@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a2a070
 namespace f4m_140a2a070 {
@@ -629,11 +630,6 @@ void Unknown140a2a590::FUN_140a2a590(const UnknownEvent140a2a590* event)
 
 // @f4 0x140a2a9c0
 namespace f4m_140a2a9c0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -689,11 +685,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
 
 // @f4 0x140a2aa00
 namespace f4m_140a2aa00 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -751,11 +742,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
 
 // @f4 0x140a2aa40
 namespace f4m_140a2aa40 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

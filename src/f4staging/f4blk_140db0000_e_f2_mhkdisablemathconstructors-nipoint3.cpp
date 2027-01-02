@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140dbe170
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -89,7 +90,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-enum BSEventNotifyControl { kContinue };
 template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:

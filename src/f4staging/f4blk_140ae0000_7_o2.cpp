@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x140ae7560
 namespace f4m_140ae7560 {
@@ -423,10 +424,8 @@ struct BSAutoLockWriteLockPolicy
 namespace BSGraphics
 {
     // Only the value this function passes is known; its name is a guess.
-    enum SetRenderTargetMode
-    {
-        SRT_MODE_3 = 3
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRT_MODE_3;
 
     class RenderTargetManager
     {

@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1401d7010
 namespace f4m_1401d7010 {
@@ -24,10 +25,9 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode {
-    kNone = 0,
-    kNotExist = 1
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kNotExist;
 
 struct FileID {
     uint32_t file;
@@ -296,9 +296,8 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode {
-    kNone = 0,
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
 
 struct FileID {
     uint32_t uiFile;

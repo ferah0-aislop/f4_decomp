@@ -8,6 +8,7 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1424230c0
 namespace f4m_1424230c0 {
@@ -90,10 +91,7 @@ public:
 
 namespace Render
 {
-enum ImageFormat
-{
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 class Palette;
 

@@ -9,6 +9,9 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a05080
 namespace f4m_141a05080 {
@@ -543,24 +546,10 @@ namespace hkbInternal
 namespace f4m_141a05350 {
 namespace hkbInternal {
 
-enum HksObjectType
-{
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TUSERDATA;
+using ::hkbInternal::TCFUNCTION;
 
 struct lua_State;
 struct HksObject;
@@ -1357,12 +1346,11 @@ namespace hks {
 struct HksClosure;
 class InternString;
 struct HashTable;
-enum AllocTypes {
-    MethodAllocation = 5,
-    InstructionAllocation = 10,
-    ChildAllocation = 11,
-    DebugAllocation = 37
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::MethodAllocation;
+using ::hkbInternal::hks::InstructionAllocation;
+using ::hkbInternal::hks::ChildAllocation;
+using ::hkbInternal::hks::DebugAllocation;
 void *getMemoryNoHeader(lua_State *, size_t, AllocTypes);
 void *getMemoryNoSweep(lua_State *, size_t, AllocTypes);
 class StringTable {
@@ -1421,7 +1409,10 @@ struct HksClosure : GCHeader {
     Method *m_method;
 };
 HksClosure *createHksClosure(lua_State *, Method *, HashTable *);
-enum Opcode { OpCall = 2, OpReturn = 9, OpClosure = 66 };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OpCall;
+using ::hkbInternal::hks::OpReturn;
+using ::hkbInternal::hks::OpClosure;
 
 inline unsigned mixBlock(unsigned a, unsigned &b, unsigned &c, const unsigned char *p) {
     const unsigned *w = reinterpret_cast<const unsigned *>(p);

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "BGSInventoryItem.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ae1380
 namespace f4m_140ae1380 {
@@ -181,15 +182,6 @@ namespace f4m_140ae1f10 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
 
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
-
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {
 public:
@@ -232,15 +224,6 @@ void ShowHUD()
 namespace f4m_140ae1f80 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
-
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
 
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {

@@ -9,6 +9,8 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1422db250
 namespace f4m_1422db250 {
@@ -51,7 +53,7 @@ class Texture;
 class ImageUpdateSync;
 class Palette;
 
-enum ImageFormat { Image_None };
+using ::Scaleform::Render::ImageFormat;
 template <class T>
 struct Size
 {
@@ -151,7 +153,7 @@ private:
     Ptr<Fence> pFence;
 };
 
-enum DICommandType { DICommandType_None };
+using ::Scaleform::Render::DICommandType;
 
 struct DICommand;
 struct DICommandVTable
@@ -993,36 +995,7 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-enum DICommandType
-{
-    DICommandType_Map,
-    DICommandType_Unmap,
-    DICommandType_CreateTexture,
-    DICommandType_Clear,
-    DICommandType_ApplyFilter,
-    DICommandType_Draw,
-    DICommandType_CopyChannel,
-    DICommandType_CopyPixels,
-    DICommandType_ColorTransform,
-    DICommandType_Compare,
-    DICommandType_FillRect,
-    DICommandType_FloodFill,
-    DICommandType_GetColorBoundsRect,
-    DICommandType_GetPixel32,
-    DICommandType_GetPixels,
-    DICommandType_Histogram,
-    DICommandType_HitTest,
-    DICommandType_Merge,
-    DICommandType_Noise,
-    DICommandType_PaletteMap,
-    DICommandType_PerlinNoise,
-    DICommandType_PixelDissolve,
-    DICommandType_SetPixel32,
-    DICommandType_SetPixels,
-    DICommandType_Scroll,
-    DICommandType_Threshold,
-    DICommandType_Count
-};
+using ::Scaleform::Render::DICommandType;
 struct DICommand
 {
     friend class DICommandSet;

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412ad040
 namespace f4m_1412ad040 {
@@ -380,11 +381,6 @@ void MessageBoxMenu_1412ade80::FUN_1412ade80(const Params_1412ade80& params) {
 
 // @f4 0x1412adee0
 namespace f4m_1412adee0 {
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {

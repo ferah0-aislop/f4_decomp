@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1403252b0
 namespace f4m_1403252b0 {
@@ -209,7 +210,7 @@ namespace BSModelDB
 
 namespace BSResource
 {
-    enum ErrorCode { kNone };
+    using ::BSResource::ErrorCode;
 }
 
 namespace BSModelDB

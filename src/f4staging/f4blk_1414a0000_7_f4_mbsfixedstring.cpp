@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "RequestAction.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414a73b0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -171,7 +172,10 @@ extern ResourceEntry DAT_1436cb10c;
 ResourceEntry **FUN_1414ae1e0(Cache *, const ID &, ResourceEntry *);
 ResourceEntry *FUN_1414abd50(Cache *, const ID &);
 void FUN_1414ad4e0(Cache *);
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 using SDirectory2::Cursor;
 } // namespace BSResource
 using namespace BSResource;

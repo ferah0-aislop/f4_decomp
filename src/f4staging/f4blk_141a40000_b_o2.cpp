@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a40000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObjectType.h"
 
 
 // @f4 0x141a4b010
@@ -88,7 +89,7 @@ namespace f4m_141a4b0d0 {
 namespace hkbInternal
 {
     struct lua_State;
-    enum HksObjectType { };
+    using ::hkbInternal::HksObjectType;
 
 namespace hks
 {

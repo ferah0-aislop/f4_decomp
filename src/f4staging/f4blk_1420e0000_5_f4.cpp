@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e50d0
 #pragma push_macro("SF_INLINE")
@@ -3154,10 +3155,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 
@@ -3814,10 +3812,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 
@@ -3980,7 +3975,8 @@ namespace AS3 {
 
     namespace Abc {
         namespace Code {
-            enum OpCode { op_hasnext2 = 0x32 };
+            using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+            using ::Scaleform::GFx::AS3::Abc::Code::op_hasnext2;
         }
     }
 

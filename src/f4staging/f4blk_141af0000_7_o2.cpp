@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141af7050
 namespace f4m_141af7050 {
@@ -950,9 +951,8 @@ public:
 };
 
 namespace BSResource {
-    enum ErrorCode {
-        RE_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RE_NONE;
 
     // src: PC_PDB_2019 (class and member names).  Reasoned fields: file name and extension hashes.
     struct FileID {
@@ -1048,7 +1048,8 @@ private:
 
 namespace BSResource {
 class Stream;
-enum ErrorCode { kSuccess = 0 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kSuccess;
 
 class FileID {
 public:

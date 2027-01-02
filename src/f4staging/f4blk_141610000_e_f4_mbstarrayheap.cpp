@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14161ede0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -223,10 +224,8 @@ namespace BSResource
         EntryType* pEntry;
     };
 
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorNone;
 
     struct EntryBase;
 

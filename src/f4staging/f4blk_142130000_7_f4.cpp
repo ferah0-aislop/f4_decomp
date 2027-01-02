@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142137900
 namespace f4m_142137900 {
@@ -136,10 +137,7 @@ namespace Scaleform
 
     namespace Render
     {
-        enum ImageFormat
-        {
-            Image_None = 0
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         template <class T>
         class Size

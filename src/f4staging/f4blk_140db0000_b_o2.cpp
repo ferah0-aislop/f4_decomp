@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140dbb280
 namespace f4m_140dbb280 {
@@ -654,12 +655,6 @@ class BSTransformDeltaEvent;
 // src: PC_PDB_2019 (class name)
 struct BGSInventoryListEvent {
     struct Event;
-};
-
-// src: PC_PDB_2019 (class name)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,  // src: reasoned name
-    BSEventNotifyControl_Stop       // src: reasoned name
 };
 
 template <class Event>

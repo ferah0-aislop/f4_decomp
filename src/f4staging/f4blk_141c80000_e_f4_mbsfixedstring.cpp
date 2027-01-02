@@ -7,6 +7,7 @@
 #include "BSTSmallArrayHeapAllocator_48.h"
 #include <intrin.h>
 #include <new>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c8e510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -34,7 +35,10 @@ struct BSSafeSleep {
 };
 
 namespace BSResource {
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 enum RequestAction { NoAction, Load };
 struct ID {
   unsigned uiFile, uiExt, uiDir;

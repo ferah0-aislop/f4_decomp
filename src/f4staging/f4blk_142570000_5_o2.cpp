@@ -6,6 +6,7 @@
 #include <functional>
 #include <utility>
 #include "BSTArray.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425750c0
 namespace f4m_1425750c0 {
@@ -41,9 +42,7 @@ namespace f4m_1425750f0 {
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
+    using ::BSPlatform::BNetResult;
 
     class BSCreation;
 
@@ -300,7 +299,7 @@ class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult {};
+using ::BSPlatform::BNetResult;
 
 class BSCreation;
 class BSSearchParams;
@@ -448,17 +447,7 @@ class BSTArray;
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-		BNET_RESULT_OK = 0,
-		BNET_RESULT_FAILED = 1,
-		BNET_RESULT_ABORTED = 2,
-		BNET_RESULT_TIMED_OUT = 3,
-		BNET_RESULT_PENDING = 4,
-		BNET_RESULT_INVALID_ARGUMENT = 5,
-		BNET_RESULT_SERVICE_UNAVAILABLE = 6,
-		BNET_RESULT_NOT_LOGGED_IN = 7,
-	};
+	using ::BSPlatform::BNetResult;
 
 	enum BSBNetEnvironment
 	{
@@ -571,7 +560,7 @@ template <class T, class Allocator> class BSTArray;
 
 namespace BSPlatform
 {
-	enum BNetResult {};
+	using ::BSPlatform::BNetResult;
 	class BSCreation;
 
 	typedef std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> CreationsCallback;

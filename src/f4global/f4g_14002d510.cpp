@@ -1,12 +1,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // The animation-data-setup event; only its name is needed here.
 // src: RTTI (EventSource<AnimationDataSetupEvent>)
 struct AnimationDataSetupEvent;
-
-// The event notification result.  src: RTTI (ProcessEvent's return type)
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 template <class Event> class BSTEventSource;
 

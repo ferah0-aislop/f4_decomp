@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140a07190
 namespace f4m_140a07190 {
@@ -21,12 +22,6 @@ enum EffectIconColor
     EFFECT_ICON_COLOR_POSITIVE = 1,
     EFFECT_ICON_COLOR_NEGATIVE = 2,
     EFFECT_ICON_COLOR_WARNING = 3
-};
-
-enum HUDColorTypes
-{
-    HUD_COLOR_TYPE_STANDARD = 2,
-    HUD_COLOR_TYPE_WARNING = 5
 };
 
 class BSGFxShaderFXTarget

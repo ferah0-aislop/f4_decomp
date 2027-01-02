@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <emmintrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a5f340
 namespace f4m_140a5f340 {
@@ -721,11 +722,6 @@ uint32_t FUN_140a5f860(PackedValueSourceFields<PlayerAmmoCountEvent>* source, co
 
 // @f4 0x140a5f9f0
 namespace f4m_140a5f9f0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -781,11 +777,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ColorUpdateEvent >::ProcessEven
 
 // @f4 0x140a5fa30
 namespace f4m_140a5fa30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -841,11 +832,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DoBeforeNewOrLoadCompletedEvent
 
 // @f4 0x140a5fa70
 namespace f4m_140a5fa70 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -901,11 +887,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QueueSurvivalBumpDownMessage >:
 
 // @f4 0x140a5fab0
 namespace f4m_140a5fab0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -961,11 +942,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RevertPlayerCharacterEvent >::P
 
 // @f4 0x140a5faf0
 namespace f4m_140a5faf0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1023,11 +999,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ConditionB
 
 // @f4 0x140a5fb30
 namespace f4m_140a5fb30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1085,11 +1056,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<FaderMenuD
 
 // @f4 0x140a5fb70
 namespace f4m_140a5fb70 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1147,11 +1113,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActi
 
 // @f4 0x140a5fbb0
 namespace f4m_140a5fbb0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1209,11 +1170,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAuto
 
 // @f4 0x140a5fbf0
 namespace f4m_140a5fbf0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1271,11 +1227,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<SaveLoadMe
 
 // @f4 0x140a5fc30
 namespace f4m_140a5fc30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1333,11 +1284,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSComman
 
 // @f4 0x140a5fc70
 namespace f4m_140a5fc70 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1395,11 +1341,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<VATSForced
 
 // @f4 0x140a5fcb0
 namespace f4m_140a5fcb0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1455,11 +1396,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ConditionBoyEvent >::ProcessEve
 
 // @f4 0x140a5fcf0
 namespace f4m_140a5fcf0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1515,11 +1451,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<FaderMenuDisplayState >::Proces
 
 // @f4 0x140a5fd30
 namespace f4m_140a5fd30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1575,11 +1506,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerActivatePickRefEvent >::P
 
 // @f4 0x140a5fd70
 namespace f4m_140a5fd70 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1635,11 +1561,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >::Proc
 
 // @f4 0x140a5fdb0
 namespace f4m_140a5fdb0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1695,11 +1616,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageStringEvent >::P
 
 // @f4 0x140a5fdf0
 namespace f4m_140a5fdf0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1755,11 +1671,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent >::Pro
 
 // @f4 0x140a5fe30
 namespace f4m_140a5fe30 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -1815,11 +1726,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<VATSCommandTargetEvent >::Proce
 
 // @f4 0x140a5fe70
 namespace f4m_140a5fe70 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

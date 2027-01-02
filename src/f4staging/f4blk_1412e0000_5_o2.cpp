@@ -533,11 +533,6 @@ namespace BSContainer
 class TESBoundObject;
 
 
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_DATA_TYPE_ALIAS_INSTANCE_ARRAY = 0x88,
-};
-
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
 class BGSInventoryItem
 {
@@ -853,11 +848,6 @@ namespace BSContainer
 
 class TESBoundObject;
 
-
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_DATA_TYPE_ALIAS_INSTANCE_ARRAY = 0x88,
-};
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes; a stack's count at 0x20)
 class BGSInventoryItem

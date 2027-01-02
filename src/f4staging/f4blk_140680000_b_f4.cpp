@@ -25,6 +25,7 @@
 #include "TESCondition.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
@@ -200,10 +201,8 @@ int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        RC_OK = 0   // src: reasoned
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 
     struct ID
     {

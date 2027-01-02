@@ -11,6 +11,7 @@
 #include <new>
 #include <utility>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14204f300
 namespace f4m_14204f300 {
@@ -170,8 +171,6 @@ namespace BSStringPool {
 }
 
 
-enum UI_MESSAGE_TYPE {};
-
 class UIMessage {
 protected:
     UIMessage();
@@ -240,8 +239,6 @@ namespace BSStringPool {
 }
 
 
-enum UI_MESSAGE_TYPE {};
-
 class UIMessage {
 protected:
     UIMessage();
@@ -308,8 +305,6 @@ namespace BSStringPool {
     class Entry;
 }
 
-
-enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 protected:
@@ -380,8 +375,6 @@ namespace BSStringPool {
 }
 
 
-enum UI_MESSAGE_TYPE {};
-
 class UIMessage {
 protected:
     UIMessage();
@@ -444,8 +437,6 @@ void BSUIMessageData::SendUIStringUIntMessage(const BSFixedString& arMenuName, U
 
 // @f4 0x14204fa20
 namespace f4m_14204fa20 {
-
-enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 public:
@@ -540,8 +531,6 @@ namespace BSStringPool {
 }
 
 
-enum UI_MESSAGE_TYPE {};
-
 class UIMessage {
 protected:
     UIMessage();
@@ -610,8 +599,6 @@ namespace BSStringPool {
 }
 
 
-enum UI_MESSAGE_TYPE {};
-
 class UIMessage {
 protected:
     UIMessage();
@@ -679,8 +666,6 @@ namespace GFx {
 class Event;
 }
 }
-
-enum UI_MESSAGE_TYPE { kScaleformEvent = 5 };
 
 extern "C" char DAT_1438cc980[];
 extern "C" unsigned int DAT_1438cce00;
@@ -766,7 +751,6 @@ void BSUIScaleformData::SendUIScaleformEvent(const BSFixedString& menu, Scalefor
 // @f4 0x14204fee0
 namespace f4m_14204fee0 {
 class BSFixedString;
-enum UI_MESSAGE_TYPE : int {};
 
 class UIMessage {
 public:

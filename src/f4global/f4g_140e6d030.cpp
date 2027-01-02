@@ -1,5 +1,6 @@
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 template <class T> class NiPointer {
 public:
   NiPointer() : m_pObject(0) {}
@@ -119,7 +120,6 @@ struct Event {
   unsigned perspective;
 };
 } // namespace FirstThirdPersonSwitch
-enum BSEventNotifyControl { kContinue };
 namespace {
 class HandlePlayerPerspectiveSwitchForEyeTracking {
 public:

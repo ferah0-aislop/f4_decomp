@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <memory>
 #include "BSTArray.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ba91f0
 namespace f4m_140ba91f0 {
@@ -268,11 +269,6 @@ protected:
 namespace InterfaceStrings {
 const BSFixedString& QPromptMenu();
 }
-
-enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_UPDATE = 0,
-    UI_MESSAGE_SHOW = 1
-};
 
 class BSIntrusiveRefCounted {
 public:

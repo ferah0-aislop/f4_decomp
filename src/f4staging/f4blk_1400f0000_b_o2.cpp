@@ -9,6 +9,7 @@
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
 #include "MODEL_COUNT_TYPE.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1400fb020
 namespace f4m_1400fb020 {
@@ -82,7 +83,6 @@ namespace f4m_1400fb180 {
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 
 struct BGSLocation;
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_UPDATE = 0, UI_MESSAGE_TYPE_SHOW = 1 };
 struct LoadingEvent { unsigned char flag; };
 
 extern bool DAT_1458d08b3;                       // TES::bLoadingMenuOpen

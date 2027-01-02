@@ -9,6 +9,8 @@
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b7a0c0
 namespace f4m_141b7a0c0 {
@@ -217,12 +219,6 @@ struct Unknown141b7a2b0WritePolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
-
 template <class T>
 class BSTEventSource;
 
@@ -257,9 +253,8 @@ class Stream;
 class AsyncStream;
 
 // The result of a resource operation; 0 is success.  src: PC_PDB_2019 (BSResource::ErrorCode)
-enum ErrorCode {
-    EC_NONE = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_NONE;
 
 // src: PC_PDB_2019 BSResource::FileID
 struct FileID {
@@ -407,7 +402,9 @@ public:T* p;
 class BSReadWriteLock {public: void LockForWrite(); void UnlockWrite(); unsigned int uiWriterThread,uiLock;};
 namespace BSResource
 {
- enum ErrorCode:unsigned int {kNone=0,kNotExist=1,kInvalidPath=2,kFileError=3,kInvalidType=4,kMemoryError=5,kBusy=6,kInvalidParam=7,kUnsupported=8};
+ using ::BSResource::ErrorCode;
+ using ::BSResource::kNone;
+ using ::BSResource::kUnsupported;
  class Info;
  class Location;
  class StreamBase

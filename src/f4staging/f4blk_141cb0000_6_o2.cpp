@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cb60b0
 namespace f4m_141cb60b0 {
@@ -636,7 +637,8 @@ int FUN_141cb6d00(const UnknownRecord* record)
 namespace f4m_141cb6d10 {
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 namespace BSResource {
-enum ErrorCode { Success = 0 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 }
 extern void *DAT_1458d0800;
 struct MemoryContext {

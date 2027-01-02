@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <DirectXMath.h>
 #include "BSGraphics_RasterStateFillMode.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x142850310
 namespace f4m_142850310 {
@@ -158,8 +159,7 @@ public:
 };
 
 namespace BSGraphics {
-    enum SetRenderTargetMode {
-    };
+    using ::BSGraphics::SetRenderTargetMode;
 
     // src: PC_PDB_2019 (class name)
     class RenderTargetManager {

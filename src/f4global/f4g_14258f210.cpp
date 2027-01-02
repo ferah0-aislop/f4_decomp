@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: REASONED 0x14258f210
 //
@@ -13,10 +14,6 @@
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-	BNetResult_None
-};
 
 class BSUserContent;
 }

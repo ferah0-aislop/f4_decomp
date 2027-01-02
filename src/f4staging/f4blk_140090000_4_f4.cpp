@@ -10,6 +10,7 @@
 #include <new>
 #include "NiRefObject.h"
 #include "NiNode.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400941b0
 namespace f4m_1400941b0 {
@@ -60,10 +61,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_PatrolRefInUseData = 0x84
 };
 
 // src: PC_PDB_2019 (class name)
@@ -208,12 +205,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_PATROL_REF_IN_USE_DATA = 0x84
-};
-
 class TESObjectREFR;
 
 // src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
@@ -350,9 +341,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-enum EXTRA_DATA_TYPE {
-    kExtraData_SeenData = 0x05
 };
 
 // src: PC_PDB_2019 (class name)

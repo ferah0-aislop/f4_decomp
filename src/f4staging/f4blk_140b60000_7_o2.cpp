@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b67a20
 namespace f4m_140b67a20 {
@@ -246,13 +248,13 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {};
+    using ::BSPlatform::BNetResult;
 }
 
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {};
+    using ::ModManager::ASYNC_REQUEST_TYPE;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14066c110
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -32,12 +33,10 @@ public:
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    EC_NONE = 0,
-    EC_NOT_FOUND = 1,
-    EC_BUSY = 6
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::EC_NONE;
+using ::BSResource::EC_NOT_FOUND;
+using ::BSResource::EC_BUSY;
 
 struct ID
 {

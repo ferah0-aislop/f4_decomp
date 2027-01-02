@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiNode.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14127a000
 namespace f4m_14127a000 {
@@ -783,11 +784,6 @@ public:
     void Release();
 };
 }
-
-// src: modding community
-enum BSEventNotifyControl {
-    kContinue
-};
 
 // src: PC_PDB_2019 0x14127aca0
 namespace ExitPowerArmor {

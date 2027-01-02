@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cb99e0
 namespace f4m_141cb99e0 {
@@ -63,11 +64,8 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        RE_NONE = 0,
-        RE_UNSUPPORTED = 8  // src: reasoned name (the code PrefetchAt returns for a stream flagged in bit 0)
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RE_UNSUPPORTED;
 
     // src: PDB 1.10.155 (BSResource::ID: file, extension and directory hashes)
     struct ID

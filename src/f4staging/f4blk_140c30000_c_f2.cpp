@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <math.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c3c330
 namespace f4m_140c3c330 {
-enum BSEventNotifyControl { kContinue, kStop };
 namespace HourPassed { struct Event; }
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink {

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b768f0
 namespace f4m_141b768f0 {
@@ -18,7 +19,9 @@ public:T* p;
 };
 namespace BSResource
 {
- enum ErrorCode:unsigned int {kNone=0,kNotExist=1,kInvalidPath=2,kFileError=3,kInvalidType=4,kMemoryError=5,kBusy=6,kInvalidParam=7,kUnsupported=8};
+ using ::BSResource::ErrorCode;
+ using ::BSResource::kNone;
+ using ::BSResource::kUnsupported;
  class Info;
  class Location;
  class StreamBase

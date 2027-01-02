@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140cf1130
 namespace f4m_140cf1130 {
@@ -63,7 +64,6 @@ public:
   bool operator!=(const BSFixedString &o) const { return pData != o.pData; }
 };
 
-enum BSEventNotifyControl { kContinue = 0, kStopSending = 1 };
 template <class T> class BSTEventSource;
 namespace SPECIALMenuEvent {
 struct NameChangedEvent {

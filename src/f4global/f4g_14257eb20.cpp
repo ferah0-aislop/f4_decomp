@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <memory>
+#include "BSPlatform_BNetResult.h"
 
 extern void *AllocateDefaultAlignedBytes(size_t);
 inline void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
@@ -73,7 +74,6 @@ class AsyncOperationProxy {
 
 struct DownloadCallback;
 namespace BSPlatform {
-enum BNetResult {};
 typedef std::function<void(BNetResult, uint64_t, const char *)> Completion;
 
 class BSAsyncRequestBase {

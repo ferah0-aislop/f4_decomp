@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141ca31c0
 namespace f4m_141ca31c0 {
@@ -49,12 +50,6 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
 typedef volatile long InterlockedWord;
 extern InterlockedWord DAT_145fff094;
-
-enum BS_TASK_STATE {
-    kTaskQueued = 1,
-    kTaskScheduling = 2,
-    kTaskCancelled = 6
-};
 
 class IOTask {
     friend class IOManager;
@@ -206,16 +201,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 enum BSTaskManagerWaitAction
 {
     BSTASKMANAGER_WAIT_ACTION_WAITING = 1
-};
-
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_NONE = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVED = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHING = 4,
-    BS_TASK_STATE_COMPLETED = 5
 };
 
 template <class T>

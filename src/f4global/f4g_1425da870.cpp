@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425da870
 
@@ -40,7 +41,6 @@ public:
 }
 
 namespace BSPlatform {
-enum class BNetResult : int { BNET_RESULT_OK = 0 };
 class BSCoreServicesManager;
 class BSBethesdaPlatform {};
 class BSAsyncRequestBase {

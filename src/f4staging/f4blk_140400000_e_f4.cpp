@@ -11,6 +11,7 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14040ecd0
 namespace f4m_14040ecd0 {
@@ -74,8 +75,6 @@ private:
 
 class TESObjectREFR;
 class NiAVObject;
-
-enum EXTRA_DATA_TYPE { EXTRA_DROPPED_ITEM = 0x90 };
 
 class ExtraDataList {
 public:

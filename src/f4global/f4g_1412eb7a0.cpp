@@ -8,6 +8,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -41,7 +42,6 @@ class IAliasFunctor {
 public:
   virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias) = 0;
 };
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 class TESHitEvent {
 public:

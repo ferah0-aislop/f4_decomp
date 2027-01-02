@@ -5,6 +5,7 @@
 #include <memory>
 #include <new>
 #include <utility>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1412806d0
 namespace f4m_1412806d0 {
@@ -54,7 +55,6 @@ struct ApplyColorUpdateEvent;
 class UserEventEnabledEvent;
 struct RequestHUDModesEvent;
 class HUDDataBase;
-enum BSEventNotifyControl { kContinue, kStop };
 
 template <class Event> class BSTEventSource;
 template <class Event> class BSTEventSink {

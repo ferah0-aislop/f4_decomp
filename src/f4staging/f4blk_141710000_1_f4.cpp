@@ -8,25 +8,12 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141711380
 namespace f4m_141711380 {
 // src: PC_PDB_2019 0x141711380 (function name, parameter and the iterator local)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset; template parameter and typedef names are ours)
-
-// src: PDB 1.10.155 (enumeration BS_TASK_STATE)
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_PENDING = 0,
-    BS_TASK_STATE_QUEUED = 1,
-    BS_TASK_STATE_MOVING = 2,
-    BS_TASK_STATE_RUNNING = 3,
-    BS_TASK_STATE_FINISHED = 4,
-    BS_TASK_STATE_COMPLETED = 5,
-    BS_TASK_STATE_CANCELED = 6,
-    BS_TASK_STATE_POST_PROCESSING = 7,
-    BS_TASK_STATE_FORCE_DWORD = 0x7fffffff
-};
 
 class hkbBehaviorGraph;
 class hkbStateMachine;

@@ -7,6 +7,7 @@
 #include <math.h>
 #include <new>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140a024a0
 namespace f4m_140a024a0 {
@@ -157,8 +158,7 @@ class NiNode;
 
 // The engine's resource loaders.  src: PC_PDB_2019 (namespace and class names)
 namespace BSResource {
-    enum ErrorCode {
-    };
+    using ::BSResource::ErrorCode;
     template <class Traits>
     class EntryDB;
     template <class Traits, class DB>

@@ -20,6 +20,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "ContainerMenuMode.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -812,20 +814,6 @@ protected:
     unsigned char unknown070[0x70];
 };
 
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum ContainerMenuMode
-{
-    LOOT = 0,
-    STEALING_FROM_CONTAINER = 1,
-    PICKPOCKET = 2,
-    TEAMMATE = 3,
-    POWER_ARMOR = 4,
-    JUNK_JET_RELOAD = 5,
-    WORKBENCH = 6,
-    SYRINGER_RELOAD = 7,
-    STEALING_FROM_POWER_ARMOR = 8
-};
-
 // src: PC_PDB_2019 0x140b0c2f0 (UpdateList_Helper); src: PDB 1.10.155 (class, bases, the nested class IValidFunc, the
 // destructor, QContainerRef, the virtual functions of the primary table in order, members; untouched ranges are gaps named by
 // their offset)
@@ -1072,10 +1060,6 @@ namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
     const BSFixedString& QContainerMenu();
 }
-// The kinds of menu messages.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kHide = 3,
-};
 // The queue of menu messages.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
 public:
@@ -1118,16 +1102,6 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 extern SettingT<GameSettingCollection> sTeammateOverencumbered;
 // The format "%s %s".  src: reasoned
 extern const char DAT_142c7cb48[];
-
-// The modes of the container menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum ContainerMenuMode {
-    kLoot = 0,
-    kSteal = 1,
-    kPickpocket = 2,
-    kTeammate = 3,
-    kPowerArmor = 4,
-    kStealingPowerArmor = 8,
-};
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {

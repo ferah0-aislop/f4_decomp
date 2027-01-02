@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400894f0
 namespace f4m_1400894f0 {
@@ -270,10 +271,6 @@ template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_Keywords = 0x0c
 };
 
 // src: PC_PDB_2019 (class name)
@@ -702,10 +699,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_TextDisplayData = 0x99
 };
 
 extern const char DAT_142c4bb83[];  // ""

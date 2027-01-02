@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "TESModel.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14029c1f0
 namespace f4m_14029c1f0 {
@@ -83,10 +84,7 @@ enum SEX
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
 }
 
 namespace BSModelDB

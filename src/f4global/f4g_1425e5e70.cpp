@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 extern const unsigned char DAT_14303b1d0[];
 extern const unsigned char DAT_14303b1e0[];
@@ -11,7 +12,6 @@ extern "C" void FUN_141b41ca0(void* aString);
 extern "C" __declspec(dllimport) __int64 _Xtime_get_ticks(void);
 
 namespace BSPlatform {
-enum BNetResult { eNone };
 }
 
 struct AsyncRequest;

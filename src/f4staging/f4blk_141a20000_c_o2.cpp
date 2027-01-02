@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstring>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a2c140
 namespace f4m_141a2c140 {
@@ -23,9 +24,8 @@ struct StringTable {
     InternString* internPinned(hkbInternal::lua_State* L, const char* str, size_t len);
 };
 
-enum AllocTypes {
-    ALLOC_STRIP_NAMES = 0x23
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_STRIP_NAMES;
 
 void* getMemoryNoHeader(hkbInternal::lua_State* L, size_t size, AllocTypes type);
 

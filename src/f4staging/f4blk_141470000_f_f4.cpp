@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14147fa60
 namespace f4m_14147fa60 {
@@ -56,13 +57,6 @@ struct TESWaitStartEvent
 };
 
 template <class Event> class BSTEventSource;
-
-// src: PC_PDB_2019
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 // src: PC_PDB_2019 (BSTEventSink<Event>)
 template <class Event>
@@ -273,13 +267,6 @@ struct TESWaitStopEvent
 };
 
 template <class Event> class BSTEventSource;
-
-// src: PC_PDB_2019
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 // src: PC_PDB_2019 (BSTEventSink<Event>)
 template <class Event>

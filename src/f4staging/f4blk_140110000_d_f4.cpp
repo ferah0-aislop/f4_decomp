@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "TESFile.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14011d180
 namespace f4m_14011d180 {
@@ -51,7 +53,6 @@ static inline bool IsArchiveRegistered(const BSFixedString &name) {
 }
 namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
 template <class Event> class BSTEventSource;
-enum BSEventNotifyControl { kContinue, kStop };
 class TESDataHandler {
 public:
     struct ArchiveRegistrationListener {
@@ -140,9 +141,8 @@ private:
 namespace BSResource {
 
 // src: PC_PDB_2019
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kSuccess;
 
 class Location;
 

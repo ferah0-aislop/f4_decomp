@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "NiObjectNET.h"
 #include "NiColor.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x142826350
 namespace f4m_142826350 {
@@ -75,18 +77,8 @@ namespace BSResource
     template <class TEntry, class TEntryDB> class RHandleType;
 
     // src: PDB 1.10.155 (enumeration and enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
 
     class Location;
 
@@ -381,15 +373,7 @@ public:
 namespace BSGraphics
 {
     // src: PDB 1.10.155 (enumeration and enumerators)
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3,
-        TEXTURE_ADDRESS_MODE_COUNT = 4,
-        TEXTURE_ADDRESS_MODE_DEFAULT = 0
-    };
+    using ::BSGraphics::TextureAddressMode;
 }
 
 class BSLightingShaderMaterialEnvmap;

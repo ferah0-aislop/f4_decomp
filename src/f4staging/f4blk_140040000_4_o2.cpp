@@ -17,6 +17,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "BSAutoWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140044040
 namespace f4m_140044040 {
@@ -666,12 +667,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 namespace f4m_140044cb0 {
 
 
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kInitActions = 0x16
-};
 
 
 

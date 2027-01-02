@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140dbd4a0
 namespace f4m_140dbd4a0 {
@@ -13,12 +14,6 @@ struct BSAnimationGraphEvent
     uint64_t uiHolderIDC;
     BSFixedString TagC;
     BSFixedString PayloadC;
-};
-
-enum BSEventNotifyControl
-{
-    BENC_CONTINUE = 0,
-    BENC_STOP = 1
 };
 
 template <class T> class BSTEventSource;

@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "BGSObjectInstance.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140e1d070
 namespace f4m_140e1d070 {
@@ -130,11 +131,6 @@ public:
     uint8_t  unk1b8[0xe];
     bool     unk1c6;              // +0x1c6
     bool     unk1c7;              // +0x1c7
-};
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_HIDE = 3
 };
 
 class UIMessageQueue

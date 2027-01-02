@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008d110
 namespace f4m_14008d110 {
@@ -426,10 +427,6 @@ struct ExtraArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class ExtraLocationRefType : public BSExtraData {
 public:
     ExtraArray<const BGSLocationRefType*> kTypes;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_LocationRefType = 0x8b
 };
 
 // src: PC_PDB_2019 (class and member names)

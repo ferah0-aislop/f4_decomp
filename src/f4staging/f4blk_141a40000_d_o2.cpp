@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a4d000
 namespace f4m_141a4d000 {
@@ -297,9 +298,8 @@ namespace f4m_141a4d710 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -389,9 +389,8 @@ namespace f4m_141a4d880 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -481,9 +480,8 @@ namespace f4m_141a4d9f0 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -573,9 +571,8 @@ namespace f4m_141a4db60 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -665,9 +662,8 @@ namespace f4m_141a4dcc0 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -757,9 +753,8 @@ namespace f4m_141a4de30 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);
@@ -849,9 +844,8 @@ namespace f4m_141a4df90 {
 namespace hkbInternal {
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_33 = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_33;
 
 struct MemoryManager {
     void release(void* ptr, size_t size, AllocTypes type);

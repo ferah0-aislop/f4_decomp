@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1427da0a0
 namespace f4m_1427da0a0 {
@@ -44,7 +45,7 @@ struct BSTriShape { void* vtable; };
 
 class ImageSpaceEffectParam { public: void* vtable; };
 
-namespace BSGraphics { enum TextureFilterMode : int { FILTER_POINT = 0 }; }
+namespace BSGraphics { using ::BSGraphics::TextureFilterMode; }
 
 class ImageSpaceTexture {
 public:

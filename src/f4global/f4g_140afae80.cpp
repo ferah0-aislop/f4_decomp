@@ -9,6 +9,7 @@
 #include <new>
 #include <stdlib.h>
 #include "NiPointer.h"
+#include "UI_MESSAGE_TYPE.h"
 
 extern unsigned DAT_145a66d78, DAT_145a66db8;
 extern BSFixedString DAT_145a66d70, DAT_145a66db0;
@@ -39,7 +40,6 @@ const BSFixedString& QRShoulder();
 }
 
 namespace InterfaceStrings { const BSFixedString& QBarterMenu(); }
-enum UI_MESSAGE_TYPE { UI_MESSAGE_HIDE = 3 };
 class UIMessageQueue {
 public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);

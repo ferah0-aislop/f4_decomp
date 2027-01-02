@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6c2c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -88,7 +89,8 @@ extern BSPlatform::BSBethesdaPlatform *DAT_145a679f0;
 extern void *AllocateDefaultAlignedBytes(size_t);
 namespace ModManager {
 using namespace BSPlatform;
-enum ASYNC_REQUEST_TYPE { CategorySearch = 15 };
+using ::ModManager::ASYNC_REQUEST_TYPE;
+using ::ModManager::CategorySearch;
 struct AsyncModRequest {
   virtual ~AsyncModRequest();
   unsigned __int64 requestId;

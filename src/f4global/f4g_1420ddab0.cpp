@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // Scaleform::String::InitStruct vftable
 extern const void* const DAT_142eaf310[];
@@ -716,10 +717,6 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
                 }
             }
 

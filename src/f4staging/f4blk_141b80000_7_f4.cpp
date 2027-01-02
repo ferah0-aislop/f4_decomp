@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x141b87280
@@ -158,13 +159,11 @@ BSSystemFile::ErrorCode ReadAt(const BSSystemFile* apFile, const ID& arID, void*
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    RESOURCE_NONE = 0,
-    RESOURCE_NOT_EXIST = 1,
-    RESOURCE_INVALID_PATH = 2,
-    RESOURCE_FILE_ERROR = 3
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RESOURCE_NONE;
+using ::BSResource::RESOURCE_NOT_EXIST;
+using ::BSResource::RESOURCE_INVALID_PATH;
+using ::BSResource::RESOURCE_FILE_ERROR;
 
 namespace
 {

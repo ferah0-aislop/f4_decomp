@@ -4,6 +4,7 @@
 #define _VARIADIC_MAX 10
 #include <functional>
 #include <utility>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142581720
 #pragma push_macro("_VARIADIC_MAX")
@@ -35,7 +36,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;

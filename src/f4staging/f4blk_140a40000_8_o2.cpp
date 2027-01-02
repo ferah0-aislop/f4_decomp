@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a48170
 namespace f4m_140a48170 {
@@ -392,10 +393,6 @@ HUDMessagesModel::HUDMessagesModel()
 
 // @f4 0x140a48f80
 namespace f4m_140a48f80 {
-enum BSEventNotifyControl
-{
-    kEventNotifyContinue = 0
-};
 
 struct TESBoundObject;
 

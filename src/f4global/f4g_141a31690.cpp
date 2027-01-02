@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "hkbInternal_hks_Metamethod.h"
 
 // src: PC_PDB_2019 and the related generic-key assignment function.
 namespace hkbInternal {
@@ -206,10 +207,6 @@ struct UserData : ChunkHeader {
     HashTable* m_env;
     Metatable* m_meta;
     char m_data[8];
-};
-
-enum Metamethod {
-    M_NEWINDEX = 2
 };
 
 enum Type {

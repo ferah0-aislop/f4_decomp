@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c52e0
 namespace f4m_1425c52e0 {
@@ -187,7 +188,7 @@ void FUN_142597100(void*);
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSCreation;
 typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> Fn_1425c4160;
 

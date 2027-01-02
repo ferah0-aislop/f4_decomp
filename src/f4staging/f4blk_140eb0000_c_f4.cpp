@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "TBO_InstanceData.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140ebc170
 namespace f4m_140ebc170 {
@@ -54,7 +55,6 @@ public:
     char remainingHitDataAndHandles[0x100-sizeof(HitData)];
     bool bUsesHitData;
 };
-enum BSEventNotifyControl { kContinue, kStop };
 template<class Event> class BSTEventSource;
 template<class Event> class BSTEventSink {
 public:
@@ -131,7 +131,6 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, B
 #pragma push_macro("REFR_SLOT")
 #pragma push_macro("REFR_SLOTS")
 namespace f4m_140ebc3f0 {
-enum BSEventNotifyControl { kContinue };
 enum DEFAULT_OBJECT { kActionSheathe = 0x39 };
 enum ACTOR_ACTION_TYPE { kMovementAction = 1 };
 

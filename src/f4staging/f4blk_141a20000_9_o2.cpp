@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_141a20000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Opcode.h"
 
 
 // @f4 0x141a291e0
@@ -62,7 +64,9 @@ int CodeGenerator::fixExpressionToAnyRegister(Object* exp)
 namespace f4m_141a29270 {
 namespace hkbInternal {
 struct lua_State;
-enum HksObjectType { HKS_TYPE_NONE = -1, HKS_TYPE_STRING = 4 };
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TYPE_NONE;
+using ::hkbInternal::HKS_TYPE_STRING;
 namespace hks {
 class InternString;
 class StructProto;
@@ -106,15 +110,14 @@ struct HksCompilerSettings {
 };
 namespace hks {
 // Numeric opcode names describe the emitted operation; their values follow the executable.
-enum Opcode {
-    OP_GETGLOBAL = 6,
-    OP_GETTABLE = 12,
-    OP_GETUPVAL = 38,
-    OP_DATA = 76,
-    OP_GETSLOT = 84,
-    OP_GETSLOTCHAIN = 85,
-    OP_GETGLOBAL_MEMO = 91
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_GETGLOBAL;
+using ::hkbInternal::hks::OP_GETTABLE;
+using ::hkbInternal::hks::OP_GETUPVAL;
+using ::hkbInternal::hks::OP_DATA;
+using ::hkbInternal::hks::OP_GETSLOT;
+using ::hkbInternal::hks::OP_GETSLOTCHAIN;
+using ::hkbInternal::hks::OP_GETGLOBAL_MEMO;
 enum StructSlotType { SLOT_DEFAULT };
 // src: PC_PDB_2019 hkbInternal::hks::StructSlot
 class StructSlot {
@@ -634,15 +637,9 @@ namespace f4m_141a29a40 {
 namespace hkbInternal
 {
     // src: PC_PDB_2019 (hkbInternal::HksObjectType)
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TBOOLEAN = 1,
-        TLIGHTUSERDATA = 2,
-        TNUMBER = 3
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TNUMBER;
 
 namespace hks
 {
@@ -736,12 +733,10 @@ namespace hks
 namespace f4m_141a29af0 {
 namespace hkbInternal
 {
-    enum HksObjectType
-    {
-        TNONE = -1,
-        TSTRING = 4,
-        TSTRUCT = 12
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TSTRING;
+    using ::hkbInternal::TSTRUCT;
 
     struct HksObject
     {
@@ -758,19 +753,17 @@ namespace hkbInternal
     {
         struct StructProto;
 
-        enum Opcode
-        {
-            OP_EQ = 4,
-            OP_ADD = 0x28,
-            OP_SUB = 0x2a,
-            OP_MUL = 0x2c,
-            OP_DIV = 0x2e,
-            OP_MOD = 0x30,
-            OP_POW = 0x32,
-            OP_LT = 0x38,
-            OP_LE = 0x3a,
-            OP_CONCAT = 0x3c
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::OP_EQ;
+        using ::hkbInternal::hks::OP_ADD;
+        using ::hkbInternal::hks::OP_SUB;
+        using ::hkbInternal::hks::OP_MUL;
+        using ::hkbInternal::hks::OP_DIV;
+        using ::hkbInternal::hks::OP_MOD;
+        using ::hkbInternal::hks::OP_POW;
+        using ::hkbInternal::hks::OP_LT;
+        using ::hkbInternal::hks::OP_LE;
+        using ::hkbInternal::hks::OP_CONCAT;
 
         template <typename T, int N>
         class HksStaticVector
@@ -984,7 +977,8 @@ namespace hkbInternal
 {
 	namespace hks
 	{
-		enum Opcode { OP_NOT = 0x36 };
+		using ::hkbInternal::hks::Opcode;
+		using ::hkbInternal::hks::OP_NOT;
 
 		class CodeGenerator
 		{
@@ -1069,10 +1063,7 @@ namespace hkbInternal
 namespace f4m_141a29ee0 {
 namespace hkbInternal { namespace hks {
 
-enum Opcode
-{
-    OP_DUMMY
-};
+using ::hkbInternal::hks::Opcode;
 
 class CodeGenerator
 {

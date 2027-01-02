@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141358130
 namespace f4m_141358130 {
@@ -37,10 +38,8 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        RC_OK = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 
     class Location;
 

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <d3d11.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142144020
 namespace f4m_142144020 {
@@ -10,7 +11,7 @@ bool FUN_1421442b0(DXGI_FORMAT format);   // true when the format can have gener
 namespace Scaleform {
 namespace Render {
 
-enum ImageFormat { ImageFormat_None = 0 };
+using ::Scaleform::Render::ImageFormat;
 
 template<class T> class Size
 {

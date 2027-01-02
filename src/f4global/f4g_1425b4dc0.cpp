@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
@@ -26,11 +27,6 @@ inline void* operator new(size_t auiSize) {
 }
 
 namespace BSPlatform {
-
-enum BNetResult {
-    kBNetResult_Error = 4,
-    kBNetResult_NotLoggedIn = 7
-};
 
 enum BNetPlatform {
     kBNetPlatform_None = 0

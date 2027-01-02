@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140aaa290
 namespace f4m_140aaa290 {
@@ -73,12 +74,6 @@ BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> >::~BSTArray
 // src: PC_PDB_2019 (BSTEventSink<T>)
 template <class T>
 class BSTEventSource;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class T>
 class BSTEventSink

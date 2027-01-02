@@ -7,11 +7,15 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1414a7010
 namespace f4m_1414a7010 {
 namespace BSResource {
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 struct ID {
   unsigned file, extension, directory;
 

@@ -108,11 +108,6 @@ namespace Scaleform
             virtual ~ImageUpdateSync();
         };
 
-        enum ImageFormat
-        {
-            Image_None
-        };
-
         template <class T>
         class Size
         {

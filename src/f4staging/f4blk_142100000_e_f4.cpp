@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14210e8e0
 namespace f4m_14210e8e0 {
@@ -383,7 +384,6 @@ private:
 };
 namespace InterfaceStrings { const BSFixedString& QCursorMenu(); }
 class UI { public: bool GetMenuOpen(const BSFixedString&); };
-enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 class UIMessageQueue { public: void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE); };
 class BSInputDeviceManager;
 bool FUN_141b2bf40(BSInputDeviceManager*); // BSInputDeviceManager::IsGamepadConnected

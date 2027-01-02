@@ -11,6 +11,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1407dcca0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -303,9 +304,7 @@ public:
 };
 
 namespace BSResource {
-    enum ErrorCode {
-        kNone = 0
-    };
+    using ::BSResource::ErrorCode;
 }
 
 enum ENUM_LOD_MULT {

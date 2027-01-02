@@ -10,6 +10,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1406c62d0
 namespace f4m_1406c62d0 {
@@ -872,7 +873,6 @@ struct ScopedMemoryContext {
 
 extern void FUN_140003110(void *apPtr) throw();
 
-enum BSEventNotifyControl { BSEVENT_CONTINUE, BSEVENT_STOP };
 template <class Event> class BSTEventSource;
 template <class Event> class BSTEventSink {
 public:
@@ -1036,13 +1036,6 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
     return spref;
 }
-
-// src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
-};
 
 // src: PC_PDB_2019 (TESFurnitureEvent; 0x18 bytes)
 struct TESFurnitureEvent

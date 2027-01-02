@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x142487220
 namespace f4m_142487220 {
@@ -80,11 +81,6 @@ struct BSMusicEvent {
     BSIMusicType* pMusicType;
     const MUSIC_MESSAGE_TYPE eMsgType;
     const char* pDebugMessage;
-};
-
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,
-    BSEventNotifyControl_Stop,
 };
 
 template <class T>

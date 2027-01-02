@@ -8,6 +8,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d68b30
 namespace f4m_140d68b30 {
@@ -121,13 +122,6 @@ namespace MiscStatManager
 {
     int Increment(const BSFixedString& arStatName, bool abShowNotification);    // src: PC_PDB_2019 0x1401e1320
 }
-
-// src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 // src: PC_PDB_2019 (ChestLooted::Event)
 namespace ChestLooted

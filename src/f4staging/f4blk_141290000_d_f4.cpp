@@ -7,6 +7,7 @@
 #include "TESBoundObject.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14129d3f0
 namespace f4m_14129d3f0 {
@@ -279,11 +280,6 @@ namespace BSRandom
 {
 uint32_t UnsignedInt(uint32_t auiMax);
 }
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_HIDE = 3
-};
 
 class UIMessageQueue
 {

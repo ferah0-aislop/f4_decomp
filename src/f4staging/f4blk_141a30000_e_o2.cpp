@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a3e020
 namespace f4m_141a3e020 {
@@ -760,7 +761,8 @@ namespace f4m_141a3ed90 {
 namespace hkbInternal {
 
 namespace hks {
-enum AllocTypes { HKS_MEMCAT_BUFFER = 21 };   // type name from the callee symbol; enumerator named here, value from the call
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::HKS_MEMCAT_BUFFER;   // type name from the callee symbol; enumerator named here, value from the call
 
 // The memory manager of a Lua runtime.
 class MemoryManager {

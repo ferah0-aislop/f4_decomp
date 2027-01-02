@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421ce100
 namespace f4m_1421ce100 {
@@ -24,12 +25,7 @@ namespace f4m_1421ce150 {
 namespace Scaleform {
 namespace Render {
 
-enum StateType {
-    StateType_Unknown = 0,
-    StateType_Blend,
-    StateType_Filter,
-    StateType_Transform
-};
+using ::Scaleform::Render::StateType;
 
 namespace StateData {
 
@@ -131,9 +127,7 @@ namespace f4m_1421ce1d0 {
 // src: PC_PDB_2019 0x1421ce1d0
 namespace Scaleform {
 namespace Render {
-enum StateType {
-    StateType_None = 0
-};
+using ::Scaleform::Render::StateType;
 } // namespace Render
 } // namespace Scaleform
 
@@ -148,10 +142,8 @@ namespace f4m_1421ce1e0 {
 namespace Scaleform {
 namespace Render {
 
-enum StateType {
-    StateType_Color = 1,
-    StateType_ViewMatrix3D = 5,
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::StateType_ViewMatrix3D;
 
 class ViewMatrix3DState {
 public:
@@ -203,14 +195,8 @@ public:
     T M[3][4];
 };
 
-enum StateType {
-    State_None,
-    State_1,
-    State_2,
-    State_3,
-    State_4,
-    State_ViewMatrix3D
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_ViewMatrix3D;
 
 // A matrix shared by count.
 class Matrix3FRef {
@@ -1150,10 +1136,8 @@ namespace Scaleform { namespace Render
 {
     typedef size_t UPInt;
 
-    enum StateType
-    {
-        State_BlendMode = 1
-    };
+    using ::Scaleform::Render::StateType;
+    using ::Scaleform::Render::State_BlendMode;
 
     class State;
 

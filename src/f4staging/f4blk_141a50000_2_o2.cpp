@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a50000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_HksObjectType.h"
 
 
 // @f4 0x141a52020
@@ -441,21 +442,8 @@ namespace hkbInternal
     struct HksGlobal;
     struct HksObject;
 
-    enum HksObjectType
-    {
-        HKS_TNIL = 0,
-        HKS_TBOOLEAN = 1,
-        HKS_TLIGHTUSERDATA = 2,
-        HKS_TNUMBER = 3,
-        HKS_TSTRING = 4,
-        HKS_TTABLE = 5,
-        HKS_TFUNCTION = 6,
-        HKS_TUSERDATA = 7,
-        HKS_TTHREAD = 8,
-        HKS_TPROTO = 9,
-        HKS_TUPVAL = 10,
-        HKS_TINTEGER = 11
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::HKS_TTABLE;
 
     enum
     {

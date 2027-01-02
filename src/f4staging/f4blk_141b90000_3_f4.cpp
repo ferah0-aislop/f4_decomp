@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b93840
 namespace f4m_141b93840 {
@@ -16,9 +17,8 @@ struct MemoryContextScope {
 };
 
 namespace BSResource {
-    enum ErrorCode {
-        RE_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RE_NONE;
 
     // A stream keeps its reference count in the upper 20 bits of its flags word.
     class Stream {
@@ -161,7 +161,7 @@ protected:
 };
 
 namespace BSResource {
-enum ErrorCode { kSuccess };
+using ::BSResource::ErrorCode;
 struct Info;
 class StreamBase {
 public:

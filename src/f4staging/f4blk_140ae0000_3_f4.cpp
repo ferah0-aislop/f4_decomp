@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ae3120
 namespace f4m_140ae3120 {
@@ -43,10 +44,6 @@ inline MemoryManager* MemoryManager::GetSingleton()
 namespace InterfaceStrings {
     const BSFixedString& QHUDMenu();
 }
-
-enum UI_MESSAGE_TYPE {
-    kUIMessage_0 = 0
-};
 
 class HUDData {
 public:

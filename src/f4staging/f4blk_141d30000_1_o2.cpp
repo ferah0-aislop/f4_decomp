@@ -5,6 +5,8 @@
 #include <new>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSGraphics_SetRenderTargetMode.h"
+#include "BSGraphics_TextureAddressMode.h"
 
 // @f4 0x141d312d0
 namespace f4m_141d312d0 {
@@ -432,25 +434,11 @@ namespace f4m_141d31780 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -732,25 +720,11 @@ namespace f4m_141d317d0 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -1088,9 +1062,7 @@ namespace f4m_141d318b0 {
 
 namespace BSGraphics {
 
-enum SetRenderTargetMode
-{
-};
+using ::BSGraphics::SetRenderTargetMode;
 
 // Renderer state as last set (layout reduced to what this needs).
 struct RendererShadowState
@@ -1166,25 +1138,11 @@ namespace f4m_141d31940 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -1473,25 +1431,11 @@ namespace f4m_141d319c0 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -1866,25 +1810,11 @@ namespace f4m_141d31a60 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -2251,25 +2181,11 @@ namespace f4m_141d31ac0 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -2687,25 +2603,11 @@ namespace f4m_141d31e50 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState
@@ -3083,25 +2985,11 @@ namespace f4m_141d31f00 {
 namespace BSGraphics
 {
     // src: modding community
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T
-    };
+    using ::BSGraphics::TextureAddressMode;
 
     // src: modding community
-    enum SetRenderTargetMode
-    {
-        SRTM_CLEAR,
-        SRTM_CLEAR_DEPTH,
-        SRTM_CLEAR_STENCIL,
-        SRTM_RESTORE,
-        SRTM_NO_CLEAR,
-        SRTM_FORCE_COPY_RESTORE,
-        SRTM_INIT
-    };
+    using ::BSGraphics::SetRenderTargetMode;
+    using ::BSGraphics::SRTM_RESTORE;
 
 // Cached per-context pipeline state; changed slots are marked in the modified-bit masks.
 struct RendererShadowState

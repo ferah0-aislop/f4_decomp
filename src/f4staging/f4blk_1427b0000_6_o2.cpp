@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1427b60e0
 namespace f4m_1427b60e0 {
@@ -411,12 +412,9 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kNone = 0,
-        kNotExist = 1,
-        kBusy = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNotExist;
+    using ::BSResource::kBusy;
 
     struct FileID;
 }
@@ -916,11 +914,8 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    E_NONE = 0,
-    E_NOT_EXIST = 1
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::E_NOT_EXIST;
 
 struct FileID
 {

@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -426,10 +427,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_ItemDropper = 0x38
 };
 
 

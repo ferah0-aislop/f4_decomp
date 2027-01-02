@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400900d0
 namespace f4m_1400900d0 {
@@ -177,10 +178,6 @@ struct BSAutoWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_EncounterZone = 0x70
-};
-
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
@@ -300,11 +297,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_Location = 0x89
 };
 
 
@@ -591,9 +583,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_MultiBound = 0x5E
-};
 
 
 
@@ -686,10 +675,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_OcclusionShape = 0x6d
 };
 
 
@@ -860,9 +845,6 @@ public:
 private:
     uint32_t uiPrevious;
 };
-enum EXTRA_DATA_TYPE {
-    kExtraData_Portal = 0x74
-};
 
 
 
@@ -1018,11 +1000,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_HeadingTarget = 0x45,
-    kExtraData_Room = 0x75
 };
 
 

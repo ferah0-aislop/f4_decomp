@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 extern const char DAT_142c4bb83[];
 extern const char DAT_14303b360[];
@@ -97,7 +98,6 @@ struct void_t {};
 } // namespace bnet_std
 struct UpdateCallback;
 namespace BSPlatform {
-enum BNetResult {};
 typedef std::function<void(BNetResult, uint64_t)> Completion;
 class BSCreation {
 public:

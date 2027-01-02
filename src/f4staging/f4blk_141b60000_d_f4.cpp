@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b6d200
 namespace f4m_141b6d200 {
@@ -137,7 +138,10 @@ struct Info;
 enum SeekMode { Set, Current, End };
 class Stream;
 typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
-enum ErrorCode { Success, NotExist, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotExist;
+using ::BSResource::Busy;
 
 class StreamBase {
 public:

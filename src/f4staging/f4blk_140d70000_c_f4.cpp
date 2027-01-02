@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d7cc70
 namespace f4m_140d7cc70 {
@@ -65,7 +66,6 @@ public:
 
 struct BSAnimationGraphEvent;
 template <class T> class BSTEventSource;
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
 
 template <class T>
 class BSTEventSink {

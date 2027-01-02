@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BackgroundColorTypes.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140a033f0
 #pragma push_macro("SF_INLINE")
@@ -168,17 +170,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-};
-// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum BackgroundColorTypes {
-    kBackgroundColor_Normal = 0,
-    kBackgroundColor_HUD = 1,
-};
 
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
 template <class T>

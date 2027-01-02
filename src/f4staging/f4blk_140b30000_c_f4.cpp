@@ -9,6 +9,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "CFilter.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140b3c330
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -27,7 +28,6 @@ class HUDModeType;
 class InputEvent;
 class TESNPC;
 class UIMessage;
-enum HUDColorTypes { HUDColorTypes_0 = 0 };
 struct ChargenCharacterUpdateEvent;
 
 namespace Scaleform {

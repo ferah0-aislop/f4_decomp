@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a0c060
 namespace f4m_141a0c060 {
@@ -59,7 +60,8 @@ StructSlot::StructSlot(InternString* name, unsigned short protoIndex, unsigned i
 
 // @f4 0x141a0c100
 namespace f4m_141a0c100 {
-namespace hkbInternal {struct lua_State;enum HksObjectType {TNIL=0};namespace hks {
+namespace hkbInternal {struct lua_State;using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;namespace hks {
 class InternString;
 extern "C" InternString DAT_14383bdd8;
 enum StructSlotType {SLOT_DEFAULT=3};
@@ -208,11 +210,7 @@ namespace f4m_141a0c270 {
 // src: PC_PDB_2019 0x141a0c270
 namespace hkbInternal
 {
-enum HksObjectType
-{
-    TYPE_NONE = 0,
-    TYPE_STRUCT = 1
-};
+using ::hkbInternal::HksObjectType;
 
 namespace hks
 {

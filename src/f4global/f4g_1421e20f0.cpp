@@ -3,6 +3,7 @@
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_StateType.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421e20f0
@@ -410,21 +411,6 @@ class Image : public ImageBase
 };
 }}
 namespace Scaleform { namespace Render {
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
-};
 class StateData
 {
 public:

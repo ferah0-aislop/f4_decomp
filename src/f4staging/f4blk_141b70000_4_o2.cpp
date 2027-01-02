@@ -6,6 +6,7 @@
 #include <atomic>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b740c0
 namespace f4m_141b740c0 {
@@ -752,9 +753,7 @@ namespace BSResource {
 
 class Stream;
 
-enum ErrorCode {
-    kErrorCode_None = 0,
-};
+using ::BSResource::ErrorCode;
 
 }
 

@@ -8,6 +8,7 @@
 #include <string.h>
 #include <memory>
 #include "BSTArray_inst.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412620c0
 namespace f4m_1412620c0 {
@@ -183,8 +184,6 @@ public:
   unsigned short sLen;
   unsigned short sMaxLen;
 };
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_UPDATE = 0 };
 
 class UIMessage {
 public:

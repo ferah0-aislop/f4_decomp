@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESFullName.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x1412b5160
 namespace f4m_1412b5160 {
@@ -266,11 +267,6 @@ public:
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {

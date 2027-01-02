@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c8a040
 namespace f4m_141c8a040 {
@@ -547,7 +548,9 @@ static inline void SwapScratch(MemoryManager::AutoScrapBuffer& scratch, MemoryMa
 
 // src: PC_PDB_2019 and modding community
 namespace BSResource {
-enum ErrorCode { kSuccess = 0, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kSuccess;
+using ::BSResource::kUnsupported;
 
 class Stream {
 public:

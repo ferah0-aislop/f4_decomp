@@ -3,13 +3,15 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 
 // @f4 0x142092ba0
 namespace f4m_142092ba0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-namespace Abc { namespace Code { enum OpCode { OP_pushundefined = 0x21 }; } }
+namespace Abc { namespace Code { using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::OP_pushundefined; } }
 
 class Value {
 public:
@@ -230,17 +232,15 @@ using ::Scaleform::GFx::AS3::Abc::MultinameKind;
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Abc/AS3_Abc_Code.h (opcodes used here)
 namespace Code {
-enum OpCode
-{
-    op_swap = 0x2b,
-    op_pop = 0x29,
-    op_callmethod = 0x43,
-    op_setsuper = 0x05,
-    op_initproperty = 0x68,
-    op_setabsslot = 0xb7,
-    op_initabsslot = 0xb8,
-    op_callsupermethod = 0xb9
-};
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::op_swap;
+using ::Scaleform::GFx::AS3::Abc::Code::op_pop;
+using ::Scaleform::GFx::AS3::Abc::Code::op_callmethod;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setsuper;
+using ::Scaleform::GFx::AS3::Abc::Code::op_initproperty;
+using ::Scaleform::GFx::AS3::Abc::Code::op_setabsslot;
+using ::Scaleform::GFx::AS3::Abc::Code::op_initabsslot;
+using ::Scaleform::GFx::AS3::Abc::Code::op_callsupermethod;
 }
 
 } // namespace Abc

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 namespace Scaleform {
 template <class T, int Stat> struct AllocatorDH;
@@ -33,7 +34,6 @@ namespace GFx {
 namespace AS3 {
 namespace Abc {
 namespace Code {
-enum OpCode { op_newarray = 0x56 };
 }
 }
 

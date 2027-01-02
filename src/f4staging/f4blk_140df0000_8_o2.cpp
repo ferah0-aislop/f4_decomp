@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "ActorValueInfo.h"
 #include "IKeywordFormBase.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140df8010
 namespace f4m_140df8010 {
@@ -250,11 +251,6 @@ public:
 };
 
 class BSFixedString;
-
-enum UI_MESSAGE_TYPE
-{
-    kUpdate
-};
 
 namespace InterfaceStrings
 {

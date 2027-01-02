@@ -14,6 +14,8 @@
 #include "BSPointerHandle.h"
 #include "BGSLocation.h"
 #include "TESForm.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
@@ -63,7 +65,6 @@ protected:
     unsigned uiUnknown68; // meaning unknown
 };
 
-enum HUDColorTypes { kMenuColor = 2 };
 class BSGFxShaderFXTarget {
 public:
     virtual ~BSGFxShaderFXTarget();
@@ -604,8 +605,6 @@ __forceinline BSScript::Variable ToVariable(BGSLocation* apLocation, BSScript::I
   FUN_140c01dd0(result, apLocation, apVM);
   return result;
 }
-
-enum UI_MESSAGE_TYPE { UIMSG_HIDE = 3 };
 
 class UIMessageQueue {
 public:

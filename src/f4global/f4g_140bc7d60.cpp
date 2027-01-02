@@ -9,6 +9,7 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <intrin.h>
 #include <new>
+#include "UI_MESSAGE_TYPE.h"
 
 class AIProcess;
 class BGSInventoryItem;
@@ -39,7 +40,6 @@ struct MemoryContextScope {
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum UI_MESSAGE_TYPE { kUpdate, kShow, kReshow, kHide };
 enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 
 class IUIMessageData {

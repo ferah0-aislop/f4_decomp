@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428d0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 
 // @f4 0x1428d8960
@@ -85,8 +86,7 @@ void FUN_1428cdac0(ImageSpaceTexture* texture, int aiMode);
 void FUN_1428cdab0(ImageSpaceTexture* texture, int aiMode);
 
 namespace BSGraphics {
-    enum TextureFilterMode {
-    };
+    using ::BSGraphics::TextureFilterMode;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -190,9 +190,8 @@ public:
 };
 
 namespace BSGraphics {
-    enum TextureFilterMode {
-        TEXTURE_FILTER_MODE_NEAREST = 0
-    };
+    using ::BSGraphics::TextureFilterMode;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST;
 
     // The renderer's cached pipeline state.  Reasoned layout.
     struct RendererShadowState {
@@ -366,8 +365,7 @@ public:
 };
 
 namespace BSGraphics {
-    enum TextureFilterMode {
-    };
+    using ::BSGraphics::TextureFilterMode;
 }
 
 // src: PC_PDB_2019 (class name)

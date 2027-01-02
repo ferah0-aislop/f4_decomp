@@ -6,6 +6,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "NiColor.h"
+#include "BackgroundColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -199,11 +201,6 @@ enum HUDColorTypes {
     kGameplayHUDColor = 2,
     kHUDColor3 = 3,
 };
-// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum BackgroundColorTypes {
-    kBackgroundColor_Normal = 0,
-    kBackgroundColor_HUD = 1,
-};
 
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
@@ -273,13 +270,6 @@ public:
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
 extern BSScaleformManager* DAT_1458de410;
 
-// What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
 // The queue of messages to the menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {
 public:
@@ -646,13 +636,6 @@ public:
 };
 
 enum UI_MESSAGE_RESULTS { kHandled = 0, kIgnore = 1, kPassOn = 2 };
-enum UI_MESSAGE_TYPE {
-  kUpdate = 0,
-  kShow = 1,
-  kHide = 3,
-  kScaleformEvent = 5,
-  kMessage = 6
-};
 
 struct UIMessageData {
   char pad00[0x20];

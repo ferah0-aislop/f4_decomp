@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b80270
 namespace f4m_141b80270 {
@@ -584,12 +585,8 @@ namespace f4m_141b80e20 {
 namespace BSResource
 {
     // src: PC_PDB_2019 (BSResource::ErrorCode)
-    enum ErrorCode
-    {
-        kNone = 0,
-        kNotExist = 1,
-        kInvalidPath = 2
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kInvalidPath;
 
     class Stream;
     class AsyncStream;
@@ -660,12 +657,8 @@ namespace f4m_141b80e70 {
 namespace BSResource
 {
     // src: PC_PDB_2019 (BSResource::ErrorCode)
-    enum ErrorCode
-    {
-        kNone = 0,
-        kNotExist = 1,
-        kInvalidPath = 2
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kInvalidPath;
 
     class Stream;
     class Location;

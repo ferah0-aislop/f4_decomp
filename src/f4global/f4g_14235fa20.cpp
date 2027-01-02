@@ -3,6 +3,7 @@
 #include <emmintrin.h>
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_StateType.h"
 
 extern unsigned int DAT_146591b80; // src: Render/Render_TreeCacheNode.cpp:29 (BuildPatternCount)
 
@@ -362,23 +363,6 @@ class StringLH : public String
 {
 public:
     StringLH();
-};
-
-// src: Render/Render_StateBag.h:35
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
 };
 
 class State;

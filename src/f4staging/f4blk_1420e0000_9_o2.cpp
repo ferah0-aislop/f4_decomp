@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420e91a0
 namespace f4m_1420e91a0 {
@@ -34,7 +35,8 @@ public:
 };
 
 namespace Abc { namespace Code {
-enum OpCode { OP_NewCatch = 90 };
+using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+using ::Scaleform::GFx::AS3::Abc::Code::OP_NewCatch;
 } }
 
 struct Level4;

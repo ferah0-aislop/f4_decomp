@@ -19,6 +19,7 @@
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSDestructibleObjectForm.h"
+#include "HUDColorTypes.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -212,14 +213,6 @@ namespace BSContainer
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (enumeration HUDColorTypes, the enumerators up to the one the code passes)
-enum HUDColorTypes
-{
-    NO_COLOR_MULTIPLIER = 0,
-    MENU_NO_COLOR_BACKGROUND = 1,
-    GAMEPLAY_HUD_COLOR = 2
-};
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the constructor, operator!=)
 template <class T>

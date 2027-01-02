@@ -106,9 +106,6 @@ Holder* FUN_1425ca430(Holder* dst, Holder* src, void* const* tail)
 namespace f4m_1425ca730 {
 
 namespace BSPlatform {
-enum BNetResult {
-    kBNetResult_Ok = 0
-};
 struct BSCreation;
 }
 
@@ -267,9 +264,6 @@ Outer *FUN_1425cac00(Outer *dst, Outer *src)
 namespace f4m_1425cace0 {
 
 namespace BSPlatform {
-enum BNetResult {
-    kBNetResult_Ok = 0
-};
 struct BSCreation;
 }
 

@@ -13,6 +13,7 @@
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
 #include "NiAVObject.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bef5e0
 namespace f4m_140bef5e0 {
@@ -208,15 +209,6 @@ public:
     unsigned int QLength() const;
     bool operator==(const BSFixedString& other) const { return data == other.data; }
     const char* data;
-};
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-    kMessage_ScaleformEvent = 5,
-    kMessage_UserEvent = 6,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -894,15 +886,6 @@ namespace f4m_140befd00 {
 // A pooled, case-insensitive game string.  class key unknown (no RTTI)
 class BSFixedString;
 
-// What a UI message asks a menu to do.  src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4
-};
-
 // The queue of messages for the menus.  class key unknown (no RTTI)
 class UIMessageQueue {
 public:
@@ -950,7 +933,6 @@ class BSFixedString;
 class IPromptMenuRequest;
 class MemoryManager;
 class UIMessageQueue;
-enum UI_MESSAGE_TYPE {};
 class WorkshopMenu;
 namespace nsPromptMenu { void ShowMenu(IPromptMenuRequest *); }
 namespace InterfaceStrings { BSFixedString const & QWorkshopMenu(); }

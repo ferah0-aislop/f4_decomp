@@ -8,6 +8,7 @@
 #include <new>
 #include <utility>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c6430
 namespace f4m_1425c6430 {
@@ -58,13 +59,11 @@ public:
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-    kSuccess = 0,
-    kError = 2,
-    kDefault = 4,
-    kNotInitialized = 6
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kSuccess;
+using ::BSPlatform::kError;
+using ::BSPlatform::kDefault;
+using ::BSPlatform::kNotInitialized;
 
 class BSBethesdaPlatform
 {
@@ -232,7 +231,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;

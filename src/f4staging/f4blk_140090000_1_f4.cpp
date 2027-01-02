@@ -17,6 +17,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x140091220
 namespace f4m_140091220 {
@@ -49,10 +50,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_OcclusionPlaneRefData = 0x72
 };
 
 class OcclusionPlaneLinkedRefData;
@@ -390,10 +387,6 @@ struct BSAutoWriteLockPolicy {
     static void Unlock(T& lock) { lock.UnlockWrite(); }
 };
 
-enum EXTRA_DATA_TYPE {
-    kExtraData_RoomRefData = 0x77
-};
-
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {
 public:
@@ -528,12 +521,6 @@ public:
     ROOM_REF_DATA* pData;   // 18
 };
 
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kRoomRefData = 0x77
-};
-
 // src: PC_PDB_2019 (ExtraDataList)
 class ExtraDataList
 {
@@ -596,10 +583,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_RoomRefData = 0x77
 };
 
 class TESImageSpace;
@@ -782,10 +765,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_RoomRefData = 0x77
 };
 
 class RoomRefData;

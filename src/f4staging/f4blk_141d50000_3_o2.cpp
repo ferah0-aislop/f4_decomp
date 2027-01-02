@@ -4,13 +4,12 @@
 #include <xmmintrin.h>
 #include "MemoryManager.h"
 #include <vector>
+#include "DXGI_FORMAT.h"
 
 // @f4 0x141d53100
 namespace f4m_141d53100 {
 // src: PC_PDB_2019 0x141d53100 DirectX::_Generate3DMipsBoxFilter (BSGraphics/Win32/DirectXTex/DirectXTexMipmaps.cpp)
 // src: DirectXTex jan2013 DirectXTexMipmaps.cpp, _Generate3DMipsBoxFilter (MIT licence, Copyright (c) Microsoft Corporation)
-
-enum DXGI_FORMAT { DXGI_FORMAT_UNKNOWN = 0 };
 
 extern const __m128 DAT_142e3b1e0;
 extern const __m128 DAT_142e3b1f0;

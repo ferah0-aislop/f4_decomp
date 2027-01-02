@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b81060
 namespace f4m_141b81060 {
@@ -817,10 +818,8 @@ uint64_t FUN_141b81c80(int64_t argument1,uint64_t argument2,uint64_t argument3,u
 namespace f4m_141b81cf0 {
 namespace BSResource {
 
-enum ErrorCode
-{
-    kErrorSuccess = 0,
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kErrorSuccess;
 
 struct Info;
 struct LocationTraverser;
@@ -916,7 +915,8 @@ namespace f4m_141b81e80 {
 namespace BSResource {
 namespace { class DevNull; }
 class LocationTraverser;
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNotExist;
 
 // src: RTTI and the modding community virtual interface.
 ErrorCode DoTraversePrefix(DevNull*, const char*, LocationTraverser&)

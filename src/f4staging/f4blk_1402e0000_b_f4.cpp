@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1402eb140
 namespace f4m_1402eb140 {
@@ -80,10 +81,7 @@ void NiRefObject::DeleteThis()
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    kErrorCode_None
-};
+using ::BSResource::ErrorCode;
 }
 
 namespace BSModelDB

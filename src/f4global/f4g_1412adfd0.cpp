@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSTArray_inst.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
@@ -274,12 +275,6 @@ struct GFxValue : public Scaleform::GFx::Value
 enum UI_DEPTH_PRIORITY
 {
     UDP_STANDARD = 6
-};
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_TYPE_SHOW = 1,
-    UI_MESSAGE_TYPE_HIDE = 3
 };
 
 // src: PC_PDB_2019 class MessageBoxData (size 0x68)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <string.h>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b54b80
 #pragma push_macro("SF_INLINE")
@@ -182,9 +183,8 @@ typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {
-        kResultPending = 0x145,
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::kResultPending;
 }
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -382,8 +382,7 @@ public:
 }  // namespace Scaleform
 
 namespace BSPlatform {
-enum BNetResult {
-};
+using ::BSPlatform::BNetResult;
 class BSCreation;
 }  // namespace BSPlatform
 

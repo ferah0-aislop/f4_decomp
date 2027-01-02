@@ -11,6 +11,9 @@
 #include "TESWorldSpace.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BackgroundColorTypes.h"
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140af9200
 namespace f4m_140af9200 {
@@ -384,19 +387,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-};
-
-// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum BackgroundColorTypes {
-    kBackgroundColor_Normal = 0,
-    kBackgroundColor_HUD = 1,
-};
-
 // A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
 class BSGFxShaderFXTarget {
 public:
@@ -655,9 +645,6 @@ BarterMenu::~BarterMenu() {
 
 // @f4 0x140af9e70
 namespace f4m_140af9e70 {
-enum UI_MESSAGE_TYPE {
-    kShow = 1
-};
 
 class UI {
 public:

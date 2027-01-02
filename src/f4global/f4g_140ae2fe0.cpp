@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // The engine's global operator new goes through its memory manager.
 inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
@@ -37,12 +38,6 @@ namespace InterfaceStrings
 {
 const BSFixedString& QHUDMenu();
 }
-
-// src: PC_PDB_2019 (enum UI_MESSAGE_TYPE); value 0 named by reason
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_UPDATE = 0
-};
 
 // src: PC_PDB_2019 (class HUDData, 0x50 bytes, base HUDDataBase); only what is used here is declared
 class HUDData

@@ -10,6 +10,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 class TESObjectCELL;
 class BipedAnim {
@@ -129,7 +130,6 @@ struct BGSActorEvent {
 struct BGSFootstepEvent : BGSActorEvent {
   BSFixedString Tag;
 };
-enum BSEventNotifyControl { kContinue };
 class BGSImpactManager {
 public:
   struct ImpactSoundData {

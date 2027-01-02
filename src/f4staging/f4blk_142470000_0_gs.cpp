@@ -5,6 +5,7 @@
 #include "Scaleform_Render_TessStyleFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x1424700a0
@@ -145,11 +146,8 @@ extern const Matrix2F DAT_1436d4300;
 extern const VertexFormat DAT_1438a2ee0;
 extern const VertexFormat DAT_1438a3020;
 
-enum ImageFormat
-{
-    Image_None = 0,
-    Image_A8 = 9
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_A8;
 
 class Image
 {

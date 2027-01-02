@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "HUDColorTypes.h"
 
 // @f4 0x140a81010
 namespace f4m_140a81010 {
@@ -635,16 +636,6 @@ public:
 
 }  // namespace GFx
 }  // namespace Scaleform
-
-// The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned
-enum HUDColorTypes {
-    HUDColorTypes_0,
-    HUDColorTypes_1,
-    HUDColorTypes_2,
-    HUDColorTypes_3,
-    HUDColorTypes_4,
-    HUDColorTypes_5
-};
 
 // A HUD movie clip whose color follows the HUD color setting.  src: RTTI
 class BSGFxShaderFXTarget {

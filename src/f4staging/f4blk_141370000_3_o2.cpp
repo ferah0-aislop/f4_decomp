@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "TESObjectREFR.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141373230
 namespace f4m_141373230 {
@@ -471,11 +472,6 @@ namespace f4m_141373740 {
 // src: PC_PDB_2019 0x141373740
 // GameVM::ProcessEvent: the reference that just received its scripts is turned into a script handle and handed to
 // the object bind policy.
-
-enum BSEventNotifyControl
-{
-    kContinue = 0
-};
 
 struct TESInitScriptEvent
 {

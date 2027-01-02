@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126a380
 namespace f4m_14126a380 {
@@ -664,14 +666,6 @@ public:
     const char* data;
 };
 
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
-
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
     kMessageResult_PassOn = 2,
@@ -733,10 +727,6 @@ public:
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
 extern ControlMap* DAT_1459da210;
 
-// The HUD's colour kinds.  src: PC_PDB_2019 (enum name)
-enum HUDColorTypes {
-    kHUDColor_Cursor = 2,   // src: reasoned
-};
 // The default alpha of a HUD filter.  src: reasoned
 extern const float DAT_142c48d60;
 

@@ -2,10 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bd3c90
 namespace f4m_140bd3c90 {
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 4 };
 
 class UI
 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c4bb20
 namespace f4m_140c4bb20 {
@@ -136,8 +137,6 @@ public:
     void UnlockDataGroup();
     unsigned char pad[0x90];
 };
-
-enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0, BSEventNotifyControl_Stop = 1 };
 
 template <class T> class BSTEventSource;
 

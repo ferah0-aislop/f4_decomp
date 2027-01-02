@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c96040
 namespace f4m_141c96040 {
@@ -13,12 +14,10 @@ class NiTexture;
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        RC_OK = 0,
-        RC_NOT_FOUND = 1,
-        RC_PENDING = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
+    using ::BSResource::RC_NOT_FOUND;
+    using ::BSResource::RC_PENDING;
 
     // The resource-name hash of a file (directory, name and extension).
     struct ID

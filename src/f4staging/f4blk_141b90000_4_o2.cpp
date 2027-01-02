@@ -9,15 +9,15 @@
 #include "NiPointer.h"
 #include "NiRTTI.h"
 #include "NiObject.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b94010
 namespace f4m_141b94010 {
 namespace BSResource {
 
-enum ErrorCode {
-    kNone = 0,
-    kWrongMode = 8                // a read on a stream opened for writing  (reasoned name)
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kWrongMode;
 
 // src: RTTI (class key); only what this function needs
 class StreamBase {
@@ -151,11 +151,9 @@ int Obj_141b940d0::FUN_141b940d0()
 namespace f4m_141b94170 {
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
+    using ::BSResource::EC_UNSUPPORTED;
 
     enum SeekMode
     {
@@ -280,7 +278,9 @@ struct SBTraits {};
 }
 
 namespace BSResource {
-enum ErrorCode { kNone, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kUnsupported;
 enum SeekMode { kSet, kCurrent };
 struct Info;
 class StreamBase {
@@ -390,11 +390,9 @@ struct BSTSmartPointerIntrusiveRefCount;
 namespace BSResource
 {
     // src: PC_PDB_2019 0x141b94510. The enumerators describe the returned status.
-    enum ErrorCode
-    {
-        kNone = 0,
-        kUnsupported = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kUnsupported;
 
     class Info;
 
@@ -546,7 +544,9 @@ namespace BSResourceNiBinaryStreamPrivate {
 struct SBTraits {};
 }
 namespace BSResource {
-enum ErrorCode { kNone, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kNone;
+using ::BSResource::kUnsupported;
 class Info;
 class StreamBase {
 public:

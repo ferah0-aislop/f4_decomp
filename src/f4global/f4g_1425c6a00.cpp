@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // This build imports the container iterator invalidation routine.
 extern void (*DAT_142c176f8)(void *);
@@ -95,7 +96,6 @@ extern bool &FUN_142596590(bnet::OptionalBool *);
 extern const char *FUN_14259f540();
 struct CreationCallback;
 namespace BSPlatform {
-enum BNetResult {};
 class BSCreation;
 typedef std::function<void(BNetResult, uint64_t,
                            const BSTArray<BSCreation, BSTArrayHeapAllocator> &)>

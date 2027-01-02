@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a91080
 namespace f4m_140a91080 {
@@ -122,11 +123,6 @@ bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent* event)
 
 // @f4 0x140a91570
 namespace f4m_140a91570 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;

@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -53,12 +54,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_POWER_LINKS = 0xd0
 };
 
 // src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Add, AddUninitialized and

@@ -5,6 +5,7 @@
 #include <new>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14041b680
 namespace f4m_14041b680 {
@@ -112,9 +113,6 @@ struct Unknown14041b710Array {
 
     Unknown14041b710Allocator allocator;
     BSTArrayBase base;
-};
-
-enum EXTRA_DATA_TYPE {
 };
 
 // An object and its stacks.  src: PC_PDB_2019 0x1401a5eb0

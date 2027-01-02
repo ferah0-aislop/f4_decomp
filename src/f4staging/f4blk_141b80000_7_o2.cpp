@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b87220
 namespace f4m_141b87220 {
@@ -151,7 +152,7 @@ private:
 };
 
 namespace BSResource {
-enum ErrorCode : int {};
+using ::BSResource::ErrorCode;
 
 namespace {
 struct LooseFileSBTraits {
@@ -313,15 +314,9 @@ public:
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    RESOURCE_NONE = 0,
-    RESOURCE_NOT_EXIST = 1,
-    RESOURCE_INVALID_PATH = 2,
-    RESOURCE_FILE_ERROR = 3,
-    RESOURCE_INVALID_TYPE = 4,
-    RESOURCE_MEMORY_ERROR = 5
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RESOURCE_NONE;
+using ::BSResource::RESOURCE_MEMORY_ERROR;
 
 namespace AsyncStream
 {
@@ -602,13 +597,11 @@ namespace f4m_141b87b90 {
 
 namespace BSResource {
 
-enum ErrorCode {
-    kError_None = 0,
-    kError_FileNotFound = 1,
-    kError_PathNotFound = 2,
-    kError_Generic = 3,
-    kError_Unknown = 4
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::kError_None;
+using ::BSResource::kError_FileNotFound;
+using ::BSResource::kError_PathNotFound;
+using ::BSResource::kError_Generic;
 
 namespace LooseFileDetail {
 class LooseFileAsyncBase;
@@ -732,11 +725,9 @@ struct ID
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    RESOURCE_NONE = 0,
-    RESOURCE_BUSY = 6
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RESOURCE_NONE;
+using ::BSResource::RESOURCE_BUSY;
 
 namespace AsyncStream
 {

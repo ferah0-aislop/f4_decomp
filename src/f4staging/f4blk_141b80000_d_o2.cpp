@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b8d3f0
 namespace f4m_141b8d3f0 {
@@ -46,7 +47,8 @@ template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveR
 class BSTSmartPointer;
 
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class MemoryFileLocation;
 class AsyncStream;
 class Location;
@@ -63,7 +65,8 @@ ErrorCode FUN_141b8d480(MemoryFileLocation*, const char*, BSTSmartPointer<AsyncS
 // @f4 0x141b8d490
 namespace f4m_141b8d490 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class MemoryFileLocation;
 class LocationTraverser;
 
@@ -78,7 +81,8 @@ ErrorCode FUN_141b8d490(MemoryFileLocation*, const char*, LocationTraverser&)
 // @f4 0x141b8d4a0
 namespace f4m_141b8d4a0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class MemoryFileLocation;
 class Info;
 class LocationTraverser;
@@ -94,7 +98,8 @@ ErrorCode FUN_141b8d4a0(MemoryFileLocation*, const char*, Info&, LocationTravers
 // @f4 0x141b8d4b0
 namespace f4m_141b8d4b0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class MemoryFileLocation;
 class Info;
 class Location;
@@ -110,7 +115,8 @@ ErrorCode FUN_141b8d4b0(MemoryFileLocation*, const char*, Info&, Location*&)
 // @f4 0x141b8d4c0
 namespace f4m_141b8d4c0 {
 namespace BSResource {
-enum class ErrorCode : uint32_t { kNotExist = 1, kUnsupported = 8 };
+using ::BSResource::ErrorCode;
+using ::BSResource::kUnsupported;
 class MemoryFileLocation;
 
 // DoDelete is unsupported for this stream or location.

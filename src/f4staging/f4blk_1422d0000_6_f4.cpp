@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x1422d6030
 namespace f4m_1422d6030 {
@@ -1449,10 +1450,7 @@ namespace Scaleform
             virtual void ImageUpdated();
         };
 
-        enum ImageFormat
-        {
-            Image_None
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         template <class T>
         class Size

@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141703050
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -141,7 +142,8 @@ struct ID {
   unsigned dir, file, extension;
   ID(const char *);
 };
-enum ErrorCode { Success = 0 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
 template <class Traits> class EntryDB;
 template <class Traits, class Database> struct EntryDBTraits { struct CArgs; };
 template <class T, class Args> class Entry : public EntryBase {};

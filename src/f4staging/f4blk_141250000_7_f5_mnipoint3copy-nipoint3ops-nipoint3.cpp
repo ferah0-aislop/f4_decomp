@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "NiObject.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -280,16 +281,6 @@ public:
 
 // ---------------------------------------------------------------------------------------------------------------
 // Interface
-
-enum UI_MESSAGE_TYPE {
-    kUpdate = 0,
-    kShow = 1,
-    kReshow = 2,
-    kHide = 3,
-    kForceHide = 4,
-    kScaleformEvent = 5,
-    kUserEvent = 6
-};
 
 enum UI_MESSAGE_RESULTS {
     kHandled = 0,

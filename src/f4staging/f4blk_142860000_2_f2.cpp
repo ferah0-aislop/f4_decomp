@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x142862870
 namespace f4m_142862870 {
@@ -116,22 +118,13 @@ public:
 
 namespace BSGraphics
 {
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3
-    };
+    using ::BSGraphics::TextureAddressMode;
+    using ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+    using ::BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T;
 
-    enum TextureFilterMode
-    {
-        TEXTURE_FILTER_MODE_NEAREST = 0,
-        TEXTURE_FILTER_MODE_BILERP = 1,
-        TEXTURE_FILTER_MODE_TRILERP = 2,
-        TEXTURE_FILTER_MODE_ANISO = 3,
-        TEXTURE_FILTER_MODE_COMP_BILERP = 4
-    };
+    using ::BSGraphics::TextureFilterMode;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_BILERP;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_ANISO;
 
     enum ConstantGroupLevel
     {

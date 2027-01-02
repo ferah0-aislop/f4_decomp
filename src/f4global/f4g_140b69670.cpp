@@ -3,6 +3,8 @@
 #include <functional>
 #include <new>
 #include <stdlib.h>
+#include "BSPlatform_BNetResult.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // src: PC_PDB_2019 0x140b69670 (function name, parameters and the local contentIdVal)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types)
@@ -145,11 +147,6 @@ namespace Scaleform
 
 namespace BSPlatform
 {
-    // src: PDB 1.10.155 (enum BSPlatform::BNetResult: the enumerator the code uses)
-    enum BNetResult
-    {
-        BNET_NONE = 0x145
-    };
 
     namespace BSUserContent
     {
@@ -208,11 +205,6 @@ namespace BSPlatform
 
 namespace ModManager
 {
-    // src: PDB 1.10.155 (enum ModManager::ASYNC_REQUEST_TYPE: the enumerator the code uses)
-    enum ASYNC_REQUEST_TYPE
-    {
-        ART_REPORT = 10
-    };
 
     // src: PC_PDB_2019 (struct ModManager::AsyncModRequest, its vtable 0x142d204a8); src: PDB 1.10.155 (its constructor,
     // virtual destructor and members)

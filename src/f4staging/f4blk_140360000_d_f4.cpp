@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "IO_TASK_PRIORITY.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14036d950
 namespace f4m_14036d950 {
@@ -316,9 +317,8 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode {
-    RC_NONE = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_NONE;
 
 class Stream {
 public:

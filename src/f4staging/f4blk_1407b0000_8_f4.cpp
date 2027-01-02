@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 
 // @f4 0x1407b8e10
@@ -21,7 +22,9 @@ namespace BGSBtrDB {
 }
 
 namespace BSResource {
-    enum ErrorCode { ERR_NONE = 0, ERR_PENDING = 6 };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::ERR_NONE;
+    using ::BSResource::ERR_PENDING;
 
     struct EntryBase;
 

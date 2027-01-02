@@ -9,6 +9,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -174,9 +175,8 @@ namespace BSStorageDefs {
 }
 
 namespace BSResource {
-    enum ErrorCode {
-        kNone = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
 
     enum SeekMode {
         kSeekSet = 0,

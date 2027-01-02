@@ -7,18 +7,13 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "IO_TASK_PRIORITY.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141713200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_141713200 {
 #define BSTARRAY_SPECIAL_MEMBERS   // the game's own BSTArrayBase and BSTArrayHeapAllocator constructors
 
-
-// src: PDB 1.10.155
-enum BS_TASK_STATE
-{
-    BS_TASK_STATE_NONE = 0
-};
 
 // src: PDB 1.10.155
 struct SubgraphIdentifier

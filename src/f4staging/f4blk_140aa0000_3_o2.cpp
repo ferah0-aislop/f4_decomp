@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140aa31e0
 namespace f4m_140aa31e0 {
@@ -883,11 +884,6 @@ uint32_t FUN_140aa3ef0(BSTValueEventSource<RolloverSuppressedEvent>* source, con
 
 // @f4 0x140aa3f90
 namespace f4m_140aa3f90 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -943,11 +939,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<OpenContainerMenuEventData >::P
 
 // @f4 0x140aa3fd0
 namespace f4m_140aa3fd0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

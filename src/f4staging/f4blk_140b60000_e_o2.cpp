@@ -6,6 +6,8 @@
 #include <new>
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6e190
 namespace f4m_140b6e190 {
@@ -655,7 +657,7 @@ public:
 
 namespace BSPlatform
 {
-    enum BNetResult { BNET_RESULT_OK };
+    using ::BSPlatform::BNetResult;
     class BSUserContent
     {
     public:
@@ -886,7 +888,7 @@ public:
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {};
+    using ::BSPlatform::BNetResult;
     // A mod's details from Bethesda.net.  src: PC_PDB_2019 (class name)
     class BSUserContent {
     public:
@@ -904,7 +906,7 @@ namespace BSPlatform {
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {};
+    using ::ModManager::ASYNC_REQUEST_TYPE;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
@@ -1127,7 +1129,7 @@ public:
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {};
+    using ::BSPlatform::BNetResult;
     // A mod's details from Bethesda.net.  src: PC_PDB_2019 (class name)
     class BSUserContent {
     public:
@@ -1145,7 +1147,7 @@ namespace BSPlatform {
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {};
+    using ::ModManager::ASYNC_REQUEST_TYPE;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

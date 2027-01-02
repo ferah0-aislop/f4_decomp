@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiAVObject.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1428c9000
 namespace f4m_1428c9000 {
@@ -643,7 +644,9 @@ public:
   static void RenderScene(NiCamera *, BSShaderAccumulator *, bool);
 };
 namespace BSGraphics {
-enum SetRenderTargetMode { Clear = 0, Restore = 3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::Clear;
+using ::BSGraphics::Restore;
 class Renderer {
 public:
   void SetClearColor(float, float, float, float);

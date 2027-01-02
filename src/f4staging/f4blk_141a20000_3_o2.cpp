@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a20000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_Opcode.h"
 
 
 // @f4 0x141a23000
@@ -1340,10 +1341,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum Opcode
-        {
-            OP_CLOSE = 65
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::OP_CLOSE;
 
         // Chunked vector: blocks of N elements in a linked list of nodes; the node holding the end is cached.
         template <typename T, int N, int M>

@@ -3,6 +3,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "ScrapHeap.h"
+#include "BSResource_ErrorCode.h"
 
 // src: zlib 1.2.7
 struct internal_state;
@@ -35,7 +36,6 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSResource
 {
     // src: PDB 1.10.155
-    enum ErrorCode { EC_NONE = 0, EC_FILE_ERROR = 3 };
     enum SeekMode : int;
     struct Info;
     class AsyncStream;

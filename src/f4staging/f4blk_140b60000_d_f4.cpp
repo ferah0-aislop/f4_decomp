@@ -5,6 +5,7 @@
 #include <string.h>
 #include <functional>
 #include "Setting.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6d030
 namespace f4m_140b6d030 {
@@ -165,10 +166,8 @@ void* AllocateDefaultAlignedBytes(size_t size) throw();
 
 namespace ModManager
 {
-    enum ASYNC_REQUEST_TYPE
-    {
-        ART_DOWNLOAD_IMAGE = 0x13,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::ART_DOWNLOAD_IMAGE;
 
     // src: PDB 1.10.155 (CreationClub::AsyncModRequest layout)
     class AsyncModRequest
@@ -454,9 +453,8 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); value src: reasoned
-    enum ASYNC_REQUEST_TYPE : unsigned int {
-        kDownloadDetailedImage = 20,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kDownloadDetailedImage;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
@@ -765,10 +763,9 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kLoadThumbnail = 0x13,
-        kLoadImage = 0x14,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kLoadThumbnail;
+    using ::ModManager::kLoadImage;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

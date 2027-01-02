@@ -2,6 +2,7 @@
 #include "MemoryManager.h"
 #include <memory>
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 extern char DAT_1438cc980[];                                  // MemoryManager::cbuffer (PC_PDB_2019 data name)
 extern unsigned int DAT_1438cce00;                            // MemoryManager::uiinitFence
@@ -25,10 +26,6 @@ public:
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        BNET_RESULT_OK
-    };
 
     class BSAsyncRequestBase
     {

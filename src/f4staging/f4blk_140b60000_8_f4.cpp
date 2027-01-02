@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <functional>
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b689c0
 namespace f4m_140b689c0 {
@@ -130,12 +131,10 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the four requests)
-    enum ASYNC_REQUEST_TYPE {
-        kSubscribe = 5,
-        kUnsubscribe = 6,
-        kFollow = 7,
-        kUnfollow = 8,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kSubscribe;
+    using ::ModManager::kUnsubscribe;
+    using ::ModManager::kFollow;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
@@ -308,12 +307,10 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the four requests)
-    enum ASYNC_REQUEST_TYPE {
-        kSubscribe = 5,
-        kUnsubscribe = 6,
-        kFollow = 7,
-        kUnfollow = 8,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kSubscribe;
+    using ::ModManager::kUnsubscribe;
+    using ::ModManager::kFollow;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {
@@ -486,12 +483,10 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned (the four requests)
-    enum ASYNC_REQUEST_TYPE {
-        kSubscribe = 5,
-        kUnsubscribe = 6,
-        kFollow = 7,
-        kUnfollow = 8,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kSubscribe;
+    using ::ModManager::kUnsubscribe;
+    using ::ModManager::kFollow;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned (the stores)
     struct AsyncModRequest {

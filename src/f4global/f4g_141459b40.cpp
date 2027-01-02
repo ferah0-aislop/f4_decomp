@@ -6,17 +6,12 @@
 #include <intrin.h>
 #include <new>
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 extern TESForm* DAT_145aa4388;
 extern const BSFixedString DAT_145adf388;
 extern const void* DAT_142db5378[];
-
-enum BSEventNotifyControl
-{
-    kContinue = 0,
-    kStop = 1
-};
 
 namespace PlayerDifficultySettingChanged
 {

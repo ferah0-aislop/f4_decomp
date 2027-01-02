@@ -7,6 +7,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <wctype.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b7c1f0
 namespace f4m_141b7c1f0 {
@@ -353,10 +354,9 @@ struct z_stream_s {
 namespace BSResource {
 
     // src: PC_PDB_2019 (enum), values from the modding community
-    enum ErrorCode {
-        kNone = 0,
-        kUnsupported = 8
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kUnsupported;
 
     // src: modding community (BSResource::StreamBase / Stream virtual table)
     class Stream {

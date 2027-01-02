@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdio.h>
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1412a2280
 namespace f4m_1412a2280 {
@@ -707,9 +708,7 @@ namespace Scaleform
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-	};
+	using ::BSPlatform::BNetResult;
 
 	class BSBethesdaPlatform  // src: RTTI
 	{

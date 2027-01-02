@@ -16,6 +16,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "NiPointer.h"
 #include "TESFullName.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140f03a20
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -131,12 +132,6 @@ public:
 
 struct PositionPlayerEvent;
 template <class TEvent> class BSTEventSource;
-
-enum BSEventNotifyControl
-{
-    kContinue = 0,
-    kStop = 1
-};
 
 // src: PC_PDB_2019 (ProcessLists, bases BSTEventSink<PositionPlayerEvent> and BSTSingletonSDM)
 class ProcessLists

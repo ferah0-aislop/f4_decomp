@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c1e050
 namespace f4m_140c1e050 {
@@ -920,8 +921,6 @@ class CharacterEvent;         // src: modding community
 class CursorMoveEvent;        // src: modding community
 class DeviceConnectEvent;    // src: modding community
 class KinectEvent;            // src: modding community
-
-enum BSEventNotifyControl { kContinue, kStop }; // src: reasoned from event dispatch
 
 template <class Event>
 class BSTEventSource; // src: PC_PDB_2019 0x140c21820

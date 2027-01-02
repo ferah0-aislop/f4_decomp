@@ -13,6 +13,8 @@
 #include <intrin.h>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
+#include "UI_MESSAGE_TYPE.h"
 
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;   // the thread's memory context
 
@@ -279,23 +281,12 @@ public:
     BSSpinLock lock;
 };
 
-enum BSEventNotifyControl
-{
-    kContinue = 0
-};
-
 template <class T>
 class BSTEventSink
 {
 public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const T& event, BSTEventSource<T>* eventSource);
-};
-
-enum UI_MESSAGE_TYPE
-{
-    UI_MESSAGE_SHOW = 1,   // src: reasoned
-    UI_MESSAGE_HIDE = 3    // src: reasoned
 };
 
 struct MenuModeChangeEvent;

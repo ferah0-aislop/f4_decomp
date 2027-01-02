@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <Windows.h>
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x141ca70e0
 namespace f4m_141ca70e0 {
@@ -565,8 +566,6 @@ inline long AtomicDecrement(volatile long* value)
     long count = _InterlockedDecrement(value);
     return count;
 }
-
-enum BS_TASK_STATE { BS_TASK_STATE_DUMMY };
 
 class IOTask
 {

@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a49330
 namespace f4m_141a49330 {
@@ -72,7 +73,8 @@ const char* luaL_checklstring(lua_State* L, int narg, unsigned __int64* len);
 
 namespace hks {
 
-enum AllocTypes { HKS_MEMCAT_STRING_READER = 22 };   // type name from the callee symbol; enumerator named here, value from the call
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::HKS_MEMCAT_STRING_READER;   // type name from the callee symbol; enumerator named here, value from the call
 
 void* getMemoryNoHeader(lua_State* L, unsigned __int64 size, AllocTypes type);
 
@@ -359,10 +361,8 @@ namespace hkbInternal
 namespace hks
 {
 
-enum AllocTypes // src: PC_PDB_2019 0x141a064d0
-{
-    AllocType_VectorBlock = 0x21 // src: reasoned from the allocation released here
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::AllocType_VectorBlock;
 
 class MemoryManager
 {
@@ -472,10 +472,8 @@ namespace hkbInternal {
 namespace hks {
 
 // Chunk types of the script heap.
-enum AllocTypes : __int32
-{
-    Alloc_Dynamic_Buffer = 0x21
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::Alloc_Dynamic_Buffer;
 
 // hkbInternal::hks::MemoryManager::release
 void FUN_141a064d0(void* memory, void* block, unsigned __int64 size, AllocTypes type);
@@ -700,7 +698,8 @@ void FUN_141a49ea0(Root_141a49ea0* root)
 namespace f4m_141a49f80 {
 
 namespace hkbInternal { namespace hks {
-enum AllocTypes { AllocType_21 = 0x21 };
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::AllocType_21;
 class MemoryManager { public: void release(void*, unsigned __int64, AllocTypes); };
 struct LoopState { unsigned char pad0[0x18]; };
 struct Block { unsigned char pad0[0x60]; LoopState* data; Block* next; unsigned char pad70[8]; };

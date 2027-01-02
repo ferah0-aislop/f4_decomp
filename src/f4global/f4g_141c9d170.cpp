@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSNonReentrantSpinLock.h"
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
@@ -18,7 +19,6 @@ public:
 namespace BSResource {
     class Location;
     struct DAP;
-    enum ErrorCode {};
     struct Info;
 
     // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)

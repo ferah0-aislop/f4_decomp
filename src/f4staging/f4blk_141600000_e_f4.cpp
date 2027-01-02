@@ -12,6 +12,8 @@
 #include "BSFixedString.h"
 #include "BSAutoReadLock.h"
 #include "BSAutoWriteLock.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14160e050
 namespace f4m_14160e050 {
@@ -48,10 +50,8 @@ namespace BSResource
         unsigned int uiDir;
     };
 
-    enum ErrorCode
-    {
-        kErrorNone = 0   // name is a guess
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kErrorNone;
 
     class StreamBase
     {
@@ -240,12 +240,6 @@ public:
 // BSTEventSource / global event plumbing (as in the sibling helper constructor 0x1416e8830).
 template <class T> class BSTEventSource;
 
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
-};
-
 template <class T>
 class __declspec(novtable) BSTEventSink
 {
@@ -396,12 +390,6 @@ AnimationClipDataSingleton::AnimationClipDataSingleton()
 
 // @f4 0x14160e690
 namespace f4m_14160e690 {
-
-enum BSEventNotifyControl
-{
-    kEventContinue = 0,
-    kEventStop = 1
-};
 
 struct AnimationDataSetupEvent;
 namespace BSCRC32 { void GenerateCRC(unsigned int&, uint64_t, unsigned int); }

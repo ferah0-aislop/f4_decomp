@@ -1,8 +1,8 @@
 #include "f4_common.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 namespace hkbInternal {
 namespace hks {
-enum AllocTypes {};
 class MemoryManager;
 }
 }

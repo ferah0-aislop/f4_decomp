@@ -11,6 +11,8 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a040b0
 namespace f4m_141a040b0 {
@@ -314,23 +316,9 @@ enum HksBytecodeStrippingLevel {
     HKS_STRIP_ALL = 2
 };
 
-enum HksObjectType {
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TIFUNCTION;
+using ::hkbInternal::TCFUNCTION;
 
 struct lua_State;
 
@@ -968,7 +956,7 @@ namespace hkbInternal {
 class HksStateSettings;
 struct lua_State;
 namespace hks {
-enum AllocTypes {};
+using ::hkbInternal::hks::AllocTypes;
 struct HashTable;
 class MemoryManager;
 class StaticStringCache;

@@ -7,13 +7,10 @@
 #include "BSPointerHandle.h"
 #include "ActorValueInfo.h"
 #include "TBO_InstanceData.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x1409d21b0
 namespace f4m_1409d21b0 {
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0
-};
 
 class BGSBodyPartData;
 

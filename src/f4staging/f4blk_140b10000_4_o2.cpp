@@ -9,6 +9,8 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include <memory>
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b14030
 namespace f4m_140b14030 {
@@ -1005,12 +1007,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-};
-
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {
     kMessageResult_Handled = 0,
@@ -1063,10 +1059,6 @@ void FUN_140ae1ff0(const HUDModeType& mode);
 // SendHUDMessage::PopHudMode  // src: modding community (Buffout 4 PDB) 0x140ae2030
 void FUN_140ae2030(const HUDModeType& mode);
 
-// The HUD's colour kinds.  src: PC_PDB_2019 (enum name)
-enum HUDColorTypes {
-    kHUDColor_Menu = 2,   // src: reasoned
-};
 // The default alpha of a HUD filter.  src: reasoned
 extern const float DAT_142c48d60;
 

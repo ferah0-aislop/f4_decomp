@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "NiColorA.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a510c0
 namespace f4m_140a510c0 {
@@ -161,11 +162,6 @@ void FUN_140a51200(Timer_140a51200* self)
 // @f4 0x140a512d0
 namespace f4m_140a512d0 {
 // src: PC_PDB_2019 0x140a512d0
-
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 class SaveLoadMessageTypeEvent {
 public:

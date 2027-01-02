@@ -7,6 +7,8 @@
 #include "BSTArray.h"
 #include <cmath>
 #include <memory>
+#include "HUDColorTypes.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126d030
 namespace f4m_14126d030 {
@@ -101,14 +103,6 @@ namespace Scaleform
         };
     }
 }
-
-enum HUDColorTypes
-{
-    HUDCT_NONE,
-    HUDCT_1,
-    HUDCT_2,
-    HUDCT_3
-};
 
 class BSGFxShaderFXTarget
 {
@@ -273,11 +267,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Hide = 3,
-};
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <string.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14233e060
 namespace f4m_14233e060 {
@@ -147,10 +148,7 @@ namespace Render
         RenderBufferType_DepthStencil = 5
     };
 
-    enum ImageFormat
-    {
-        ImageFormat_None = 0
-    };
+    using ::Scaleform::Render::ImageFormat;
 
     template <typename T>
     class Size

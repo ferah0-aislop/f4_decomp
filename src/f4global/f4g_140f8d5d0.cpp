@@ -20,6 +20,7 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
 
 class NiExtraData;
 class NiNode;
@@ -268,7 +269,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut != 0;
 }
 
-namespace BSResource { enum ErrorCode { RC_OK = 0 }; }
+namespace BSResource {  }
 namespace BSModelDB {
     namespace DBTraits {
         struct ArgsType {

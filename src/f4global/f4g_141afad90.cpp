@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSEventNotifyControl.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -192,13 +193,6 @@ namespace RiffFile
         unsigned int uiFlags;
     };
 }
-
-// src: PDB 1.10.155 (enumeration BSEventNotifyControl)
-enum BSEventNotifyControl
-{
-    Continue = 0,
-    Stop = 1
-};
 
 // src: PDB 1.10.155 (enumeration BSAudioDataSrcBase::SourceFlags)
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted

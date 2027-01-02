@@ -7,14 +7,10 @@
 #include <type_traits>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140ad0440
 namespace f4m_140ad0440 {
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
-};
 
 template <class T>
 class BSTEventSource;
@@ -195,12 +191,6 @@ struct BSTValueEvent {
     BSTOptional<ValueType> optionalValue;
 };
 
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
-
 template <class Event>
 class BSTEventSource;
 
@@ -313,12 +303,6 @@ struct BSTValueEvent {
     }
 
     BSTOptional<ValueType> optionalValue;
-};
-
-// What a sink tells the source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
 };
 
 template <class Event>

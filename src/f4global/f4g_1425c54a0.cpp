@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BSPlatform_BNetResult.h"
 
 extern char DAT_1438cc980;           // src: PC_PDB_2019 cbuffer
 extern unsigned DAT_1438cce00;      // src: PC_PDB_2019 uiinitFence
@@ -40,14 +41,6 @@ namespace BSPlatform
     // src: PC_PDB_2019
     class BSCreation;
     class BSSearchParams;
-
-    // src: reasoned names for the synchronous request results
-    enum BNetResult
-    {
-        RequestRejected = 2,
-        RequestIncomplete = 4,
-        LoginRequired = 7
-    };
 
     // src: RTTI
     class BSBethesdaPlatform

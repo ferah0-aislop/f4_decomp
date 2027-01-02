@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141af5810
 namespace f4m_141af5810 {
@@ -140,18 +141,7 @@ namespace BSResource
         unsigned int uiDir;
     };
 
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
+    using ::BSResource::ErrorCode;
 
     class StreamBase;
     class AsyncStream;
@@ -676,9 +666,8 @@ namespace BSContainer {
 }
 
 namespace BSResource {
-    enum ErrorCode {
-        RC_OK = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::RC_OK;
 
     enum SeekMode {
         SEEK_BEGIN = 0

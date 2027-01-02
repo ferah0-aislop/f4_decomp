@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142582250
 #pragma push_macro("_VARIADIC_MAX")
@@ -42,7 +43,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -266,7 +267,7 @@ template <class T, class Alloc> class BSTArray;
 
 namespace BSPlatform {
 
-enum BNetResult { kBNetResult_OK = 0 };
+using ::BSPlatform::BNetResult;
 class BSUserContent;
 class BSEntitlement;
 struct BSExternalServerStatusInfo;
@@ -496,7 +497,8 @@ public:
 extern const char DAT_142c4bb83[];
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNETRESULT_OK;
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -593,7 +595,10 @@ public:
 
 namespace BSPlatform {
 
-enum BNetResult { BNETRESULT_OK = 0, BNETRESULT_UGC_111 = 0x111, BNETRESULT_UGC_112 = 0x112 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNETRESULT_OK;
+using ::BSPlatform::BNETRESULT_UGC_111;
+using ::BSPlatform::BNETRESULT_UGC_112;
 
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
@@ -747,11 +752,9 @@ namespace bnet
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        BNET_RESULT_OK = 0,
-        BNET_RESULT_WRONG_CURRENCY = 0x10d   // guessed name
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::BNET_RESULT_OK;
+    using ::BSPlatform::BNET_RESULT_WRONG_CURRENCY;
 
     BNetResult GetBNetResult(bnet::BNetError aeError);
 
@@ -881,7 +884,7 @@ namespace BSPlatform
 namespace f4m_142582d50 {
 namespace BSPlatform
 {
-    enum BNetResult { kBNetResult_Success = 0 };
+    using ::BSPlatform::BNetResult;
 }
 
 struct BSAsyncRequestBase_142582d50
@@ -982,13 +985,11 @@ public:
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-    BNET_SUCCESS = 0,
-    BNET_UNKNOWN_ERROR = 4,
-    BNET_CANCELLED = 15,
-    BNET_CONTENT_BUFFER_ERROR = 0x119
-};
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNET_SUCCESS;
+using ::BSPlatform::BNET_UNKNOWN_ERROR;
+using ::BSPlatform::BNET_CANCELLED;
+using ::BSPlatform::BNET_CONTENT_BUFFER_ERROR;
 
 class BSBNetAccountManager;
 class BSModsManager;
@@ -1179,7 +1180,9 @@ public:
 };
 
 namespace BSPlatform {
-enum BNetResult { kSuccess = 0, kWriteFailed = 276 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::kSuccess;
+using ::BSPlatform::kWriteFailed;
 BNetResult GetBNetResult(bnet::BNetError);
 class BSBNetLogger {
 public:

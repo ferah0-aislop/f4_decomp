@@ -4,6 +4,7 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_DICommandType.h"
 
 //      this one function needs)
 // Note: volatile is copied from the library's own declaration: DIChangesRequired (Render/Render_Context.h:839).
@@ -564,36 +565,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-enum DICommandType
-{
-    DICommandType_Map,
-    DICommandType_Unmap,
-    DICommandType_CreateTexture,
-    DICommandType_Clear,
-    DICommandType_ApplyFilter,
-    DICommandType_Draw,
-    DICommandType_CopyChannel,
-    DICommandType_CopyPixels,
-    DICommandType_ColorTransform,
-    DICommandType_Compare,
-    DICommandType_FillRect,
-    DICommandType_FloodFill,
-    DICommandType_GetColorBoundsRect,
-    DICommandType_GetPixel32,
-    DICommandType_GetPixels,
-    DICommandType_Histogram,
-    DICommandType_HitTest,
-    DICommandType_Merge,
-    DICommandType_Noise,
-    DICommandType_PaletteMap,
-    DICommandType_PerlinNoise,
-    DICommandType_PixelDissolve,
-    DICommandType_SetPixel32,
-    DICommandType_SetPixels,
-    DICommandType_Scroll,
-    DICommandType_Threshold,
-    DICommandType_Count
-};
 struct DICommand
 {
     friend class DICommandSet;

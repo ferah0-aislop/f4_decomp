@@ -4,6 +4,7 @@
 #include <time.h>
 #include "hkPlanarPrelude.h"
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a3d030
 namespace f4m_141a3d030 {
@@ -288,11 +289,9 @@ namespace hkbInternal
 {
 
 // src: Reasoned layout from the script object tag and value.
-enum HksObjectType : uint32_t
-{
-    HKS_TNIL = 0,
-    HKS_TYPE_MASK = 0xf
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TNIL;
+using ::hkbInternal::HKS_TYPE_MASK;
 
 struct HksObject
 {

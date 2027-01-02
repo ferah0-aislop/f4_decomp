@@ -15,6 +15,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include "NiUpdateData.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14067f110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -259,10 +260,8 @@ template<class T0, template<class> class T1> class BSTSmartPointer;
 
 namespace BSResource
 {
-enum ErrorCode
-{
-    RC_OK = 0
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_OK;
 
 struct EntryBase;
 

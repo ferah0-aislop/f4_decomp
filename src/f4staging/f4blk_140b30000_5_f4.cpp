@@ -7,6 +7,9 @@
 #include "Setting.h"
 #include <memory>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
+#include "BackgroundColorTypes.h"
+#include "HUDColorTypes.h"
 
 // @f4 0x140b350c0
 namespace f4m_140b350c0 {
@@ -138,9 +141,6 @@ public:
 
 struct ApplyColorUpdateEvent;
 template <class Event> class BSTEventSource;
-enum BSEventNotifyControl {
-    kContinue = 0,
-};
 
 // A receiver of one event type.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -148,23 +148,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// The HUD colours.  src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-    kPlayerSetColor = 3,
-    kPowerArmorColorOnly = 4,
-    kWarningColor = 5,
-    kAltWarningColor = 6,
-    kCustomColor = 7,
-};
-
-enum BackgroundColorTypes {
-    kBackgroundColorDefault = 0,
-    kBackgroundColorStandard = 1,
 };
 
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
@@ -447,9 +430,6 @@ public:
 
 struct ApplyColorUpdateEvent;
 template <class Event> class BSTEventSource;
-enum BSEventNotifyControl {
-    kContinue = 0,
-};
 
 // A receiver of one event type.  src: PC_PDB_2019 (class name)
 template <class Event>
@@ -457,23 +437,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// The HUD colours.  src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-    kPlayerSetColor = 3,
-    kPowerArmorColorOnly = 4,
-    kWarningColor = 5,
-    kAltWarningColor = 6,
-    kCustomColor = 7,
-};
-
-enum BackgroundColorTypes {
-    kBackgroundColorDefault = 0,
-    kBackgroundColorStandard = 1,
 };
 
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)

@@ -7,6 +7,7 @@
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14009a080
 namespace f4m_14009a080 {
@@ -499,10 +500,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_MaterialSwap = 0xB9
 };
 
 // src: PC_PDB_2019 (class name)

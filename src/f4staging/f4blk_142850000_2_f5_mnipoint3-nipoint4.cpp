@@ -21,6 +21,8 @@
 #include "BSGraphics_DepthStencilExtraMode.h"
 #include "BSGraphics_RasterStateCullMode.h"
 #include "NiColor.h"
+#include "BSGraphics_SetRenderTargetMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428529b0
 #pragma push_macro("ClearComputeTexture")
@@ -323,9 +325,12 @@ public:
 
 namespace BSGraphics {
 class StructuredBuffer;
-enum SetRenderTargetMode { kClearTarget = 0, kKeepTarget = 3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::kClearTarget;
+using ::BSGraphics::kKeepTarget;
 enum ClearDepthStencilTarget { kClearStencil = 2 };
-enum TextureFilterMode { kPointFilter = 0 };
+using ::BSGraphics::TextureFilterMode;
+using ::BSGraphics::kPointFilter;
 using ::BSGraphics::AlphaBlendMode;
 using ::BSGraphics::kBlendOff;
 using ::BSGraphics::kBlendFocusedLighting;

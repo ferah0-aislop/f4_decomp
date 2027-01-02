@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1413c10a0
 namespace f4m_1413c10a0 {
@@ -1270,10 +1271,7 @@ class NiNode;
 namespace BSResource
 {
     // Result of a resource database request. // src: PC_PDB_2019 (BSResource::ErrorCode)
-    enum ErrorCode
-    {
-        RC_OK = 0
-    };
+    using ::BSResource::ErrorCode;
 
     // Common base of the entries a resource database hands out. // src: PC_PDB_2019
     struct EntryBase

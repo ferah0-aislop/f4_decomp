@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a2a1c0
 namespace f4m_141a2a1c0 {
@@ -9,10 +10,15 @@ namespace hkbInternal {
 namespace hks {
 
 // Opcode labels describe their observed arithmetic operations.
-enum Opcode {
-    Add = 0x28, Subtract = 0x2a, Multiply = 0x2c, Divide = 0x2e,
-    Modulo = 0x30, Power = 0x32, Negate = 0x35, Unsupported37 = 0x37
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::Add;
+using ::hkbInternal::hks::Subtract;
+using ::hkbInternal::hks::Multiply;
+using ::hkbInternal::hks::Divide;
+using ::hkbInternal::hks::Modulo;
+using ::hkbInternal::hks::Power;
+using ::hkbInternal::hks::Negate;
+using ::hkbInternal::hks::Unsupported37;
 
 class CodeGenerator {
 protected:

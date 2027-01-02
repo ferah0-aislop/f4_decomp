@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a3e060
 namespace f4m_140a3e060 {
@@ -163,12 +164,6 @@ class ClearHUDMessagesEvent;
 
 template <class Event>
 class BSTEventSource;
-
-// What a sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue,
-    BSEventNotifyControl_Stop
-};
 
 // Receives events of one type.  src: RTTI
 template <class Event>

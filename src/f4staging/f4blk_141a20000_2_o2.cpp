@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_HksObjectType.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a22000
 namespace f4m_141a22000 {
@@ -1006,13 +1009,10 @@ namespace hks {
 struct StructProto;
 struct lua_State;
 
-enum HksObjectType {
-    HKS_OBJECT_TYPE_NONE
-};
+using ::hkbInternal::hks::HksObjectType;
 
-enum Opcode {
-    HKS_OPCODE_FORPREP = 62
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::HKS_OPCODE_FORPREP;
 
 struct TypeInfo {
     HksObjectType m_type;
@@ -1138,7 +1138,9 @@ namespace hks
 {
 class StructProto;
 
-enum Opcode { OP_FOR_LOOP_GENERIC = 0x0e, OP_FOR_LOOP_NUMERIC = 0x3f };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_FOR_LOOP_GENERIC;
+using ::hkbInternal::hks::OP_FOR_LOOP_NUMERIC;
 
 class CodeGenerator
 {
@@ -1222,15 +1224,8 @@ namespace f4m_141a22ca0 {
 namespace hkbInternal
 {
     // src: PC_PDB_2019 (hkbInternal::HksObjectType)
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TBOOLEAN = 1,
-        TLIGHTUSERDATA = 2,
-        TNUMBER = 3
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNUMBER;
 
     namespace hks
     {

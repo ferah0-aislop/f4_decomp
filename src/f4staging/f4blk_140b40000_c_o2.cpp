@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSTArray_inst.h"
 #include <type_traits>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b4c350
 namespace f4m_140b4c350 {
@@ -86,10 +87,7 @@ extern void FUN_1420b9c80(void* apObjectInterface, void* apValue, void* apData) 
 namespace BSPlatform
 {
 // src: PDB 1.10.155
-enum BNetResult
-{
-    kBNetResult_None = 0
-};
+using ::BSPlatform::BNetResult;
 }
 
 namespace CreationClub

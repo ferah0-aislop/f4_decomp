@@ -32,6 +32,7 @@
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BGSInventoryItem.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -676,12 +677,6 @@ enum DETECTION_PRIORITY
     DETECTION_PRIORITY_HIGH = 4,
     DETECTION_PRIORITY_CRITICAL = 5,
     DETECTION_PRIORITY_COUNT = 6
-};
-
-// src: PDB 1.10.155 (enumeration EXTRA_DATA_TYPE, the enumerator this function tests)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_ACTOR_INTERACTION = 0xa9
 };
 
 // src: PDB 1.10.155 (enumeration ACTOR_LIFE_STATE with its enumerators)

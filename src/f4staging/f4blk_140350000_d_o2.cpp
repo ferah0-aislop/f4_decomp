@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035d080
 namespace f4m_14035d080 {
@@ -54,7 +55,7 @@ extern "C" IOManager* DAT_145fff088;   // IOManager singleton
 
 namespace BSResource
 {
-    enum ErrorCode { };
+    using ::BSResource::ErrorCode;
 
     template <class StorageType, class CArgs>
     class Entry
@@ -358,12 +359,10 @@ class TESObjectCELL;
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        ERROR_NONE      = 0,
-        ERROR_NOT_EXIST = 1,
-        ERROR_BUSY      = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::ERROR_NONE;
+    using ::BSResource::ERROR_NOT_EXIST;
+    using ::BSResource::ERROR_BUSY;
 
     struct FileID
     {

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include "TESFullName.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bba210
 namespace f4m_140bba210 {
@@ -311,7 +312,6 @@ namespace InterfaceStrings {
 const BSFixedString& QSPECIALMenu(); // src: PC_PDB_2019 0x14204c3f0
 }
 
-enum UI_MESSAGE_TYPE { kHide = 3 }; // src: modding community
 class UIMessageQueue // src: PC_PDB_2019 0x14204cb90
 {
 public:

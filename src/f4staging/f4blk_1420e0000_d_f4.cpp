@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420ed190
 #pragma push_macro("SF_INLINE")
@@ -816,10 +817,8 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_setslot = 0x6d
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
+                    using ::Scaleform::GFx::AS3::Abc::Code::op_setslot;
                 }
             }
 

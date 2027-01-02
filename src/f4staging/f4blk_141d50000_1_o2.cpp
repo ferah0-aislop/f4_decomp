@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "D3D11_COMPARISON_FUNC.h"
 #include "DirectX_TEX_DIMENSION.h"
+#include "DXGI_FORMAT.h"
 
 
 // @f4 0x141d510d0
@@ -269,31 +270,6 @@ namespace f4m_141d51410 {
 
 struct _GUID { uint32_t Data1; uint16_t Data2; uint16_t Data3; uint8_t Data4[8]; };
 typedef _GUID GUID;
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC1_UNORM = 71,
-    DXGI_FORMAT_BC1_UNORM_SRGB = 72,
-    DXGI_FORMAT_BC2_TYPELESS = 73,
-    DXGI_FORMAT_BC2_UNORM = 74,
-    DXGI_FORMAT_BC2_UNORM_SRGB = 75,
-    DXGI_FORMAT_BC3_TYPELESS = 76,
-    DXGI_FORMAT_BC3_UNORM = 77,
-    DXGI_FORMAT_BC3_UNORM_SRGB = 78,
-    DXGI_FORMAT_BC4_TYPELESS = 79,
-    DXGI_FORMAT_BC4_UNORM = 80,
-    DXGI_FORMAT_BC4_SNORM = 81,
-    DXGI_FORMAT_BC5_TYPELESS = 82,
-    DXGI_FORMAT_BC5_UNORM = 83,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC6H_UF16 = 95,
-    DXGI_FORMAT_BC6H_SF16 = 96,
-    DXGI_FORMAT_BC7_TYPELESS = 97,
-    DXGI_FORMAT_BC7_UNORM = 98,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99
-};
 
 extern const GUID DAT_142e39138;
 
@@ -492,12 +468,6 @@ namespace f4m_141d516b0 {
 // src: PC_PDB_2019 0x141d516b0 DirectX::GenerateMipMaps (BSGraphics/Win32/DirectXTex/DirectXTexMipmaps.cpp)
 // src: DirectXTex dec2012 DirectXTexMipmaps.cpp, GenerateMipMaps(srcImages, nimages, metadata, ...)
 //      (MIT licence, Copyright (c) Microsoft Corporation)
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_R32G32B32A32_FLOAT = 2
-};
 
 struct _GUID
 {
@@ -699,33 +669,6 @@ long GenerateMipMaps(const Image* srcImages, size_t nimages, const TexMetadata& 
 #pragma push_macro("HRESULT_FROM_WIN32_ERROR_NOT_SUPPORTED")
 namespace f4m_141d519e0 {
 // src: PC_PDB_2019 0x141d519e0, DirectXTex (DirectXTexMipmaps.cpp), DirectX::GenerateMipMaps3D
-
-enum DXGI_FORMAT
-{
-    DXGI_FORMAT_UNKNOWN = 0,
-    DXGI_FORMAT_BC1_TYPELESS = 70,
-    DXGI_FORMAT_BC1_UNORM = 71,
-    DXGI_FORMAT_BC1_UNORM_SRGB = 72,
-    DXGI_FORMAT_BC2_TYPELESS = 73,
-    DXGI_FORMAT_BC2_UNORM = 74,
-    DXGI_FORMAT_BC2_UNORM_SRGB = 75,
-    DXGI_FORMAT_BC3_TYPELESS = 76,
-    DXGI_FORMAT_BC3_UNORM = 77,
-    DXGI_FORMAT_BC3_UNORM_SRGB = 78,
-    DXGI_FORMAT_BC4_TYPELESS = 79,
-    DXGI_FORMAT_BC4_UNORM = 80,
-    DXGI_FORMAT_BC4_SNORM = 81,
-    DXGI_FORMAT_BC5_TYPELESS = 82,
-    DXGI_FORMAT_BC5_UNORM = 83,
-    DXGI_FORMAT_BC5_SNORM = 84,
-    DXGI_FORMAT_BC6H_TYPELESS = 94,
-    DXGI_FORMAT_BC6H_UF16 = 95,
-    DXGI_FORMAT_BC6H_SF16 = 96,
-    DXGI_FORMAT_BC7_TYPELESS = 97,
-    DXGI_FORMAT_BC7_UNORM = 98,
-    DXGI_FORMAT_BC7_UNORM_SRGB = 99,
-    DXGI_FORMAT_FORCE_UINT = 0xffffffff
-};
 
 #define E_FAIL ((long)0x80004005L)
 #define E_NOTIMPL ((long)0x80004001L)

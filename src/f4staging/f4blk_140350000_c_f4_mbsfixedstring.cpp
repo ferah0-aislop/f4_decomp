@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "RequestAction.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14035c540
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -35,7 +36,10 @@ struct BSSafeSleep {
 };
 
 namespace BSResource {
-enum ErrorCode { Success, NotFound, Busy = 6 };
+using ::BSResource::ErrorCode;
+using ::BSResource::Success;
+using ::BSResource::NotFound;
+using ::BSResource::Busy;
 struct ID {
   unsigned uiFile, uiExt, uiDir;
   ID(const char *name);

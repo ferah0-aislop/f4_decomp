@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425c9160
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -60,7 +61,8 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNETRESULT_OK;
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -218,7 +220,8 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNETRESULT_OK;
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {
@@ -383,7 +386,8 @@ public:
 }
 
 namespace BSPlatform {
-enum BNetResult { BNETRESULT_OK = 0 };
+using ::BSPlatform::BNetResult;
+using ::BSPlatform::BNETRESULT_OK;
 BNetResult GetBNetResult(bnet::BNetError aeError);
 
 class BSBNetLogger {

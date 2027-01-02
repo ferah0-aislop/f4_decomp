@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a1b000
 namespace f4m_141a1b000 {
@@ -759,10 +760,8 @@ namespace hkbInternal
         HksValue v;      // 0x08 value
     };
 
-    enum HksObjectType
-    {
-        HKS_OBJECT_STRING = 4
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::HKS_OBJECT_STRING;
 
     struct lua_State;
 

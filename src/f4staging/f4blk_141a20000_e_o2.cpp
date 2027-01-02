@@ -10,6 +10,8 @@
 #include <type_traits>
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_AllocTypes.h"
 
 // @f4 0x141a2e200
 namespace f4m_141a2e200 {
@@ -137,11 +139,10 @@ struct hksInstruction {
     unsigned int code;
 };
 
-enum HksObjectType {
-    TNIL = 0,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNIL;
+using ::hkbInternal::TIFUNCTION;
+using ::hkbInternal::TCFUNCTION;
 
 using ::hkbInternal::HksBytecodeSharingMode;
 using ::hkbInternal::HKS_BYTECODE_SHARING_OFF;
@@ -600,9 +601,8 @@ struct Upval {
     UpvalData data;
 };
 
-enum AllocTypes {
-    ALLOC_UPVALUE = 0x12
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_UPVALUE;
 
 struct BytecodeReader {
     int readBytecode(const char* data);
@@ -743,9 +743,8 @@ void hksi_lua_pushlstring(lua_State*, const char*, size_t); // src: PC_PDB_2019 
 
 namespace hks {
 
-enum AllocTypes {
-    ALLOC_COMPILER = 0x24 // src: reasoned from the compiler object allocation
-};
+using ::hkbInternal::hks::AllocTypes;
+using ::hkbInternal::hks::ALLOC_COMPILER;
 
 struct Method;
 class InternString;

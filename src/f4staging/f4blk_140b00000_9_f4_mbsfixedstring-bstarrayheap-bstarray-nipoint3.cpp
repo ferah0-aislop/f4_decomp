@@ -21,6 +21,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "BSPointerHandle.h"
+#include "BSEventNotifyControl.h"
+#include "BSResource_ErrorCode.h"
+#include "ContainerMenuMode.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b09860
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -66,9 +70,7 @@ class NiNode : public NiAVObject {
 };
 
 namespace BSResource {
-enum ErrorCode {
-    EC_NONE
-};
+using ::BSResource::ErrorCode;
 }
 
 enum ENUM_LOD_MULT {
@@ -188,23 +190,6 @@ enum BackgroundColorTypes {
 
 enum UI_DEPTH_PRIORITY {
     UIDP_INVENTORY = 7
-};
-
-enum UI_MESSAGE_TYPE {
-    UIMT_UPDATE,
-    UIMT_SHOW,
-    UIMT_RESHOW,
-    UIMT_HIDE,
-    UIMT_FORCE_HIDE,
-    UIMT_SCALEFORM_EVENT,
-    UIMT_USER_EVENT,
-    UIMT_INVENTORY_UPDATE,
-    UIMT_USER_PROFILE_CHANGE,
-    UIMT_MU_STATUS_CHANGE,
-    UIMT_RESUME_CACHING,
-    UIMT_UPDATE_CONTROLLER,
-    UIMT_CHATTER_EVENT,
-    UIMT_COUNT
 };
 
 class InputEvent;
@@ -422,11 +407,6 @@ public:
 struct InvInterfaceStateChangeEvent;
 class MenuOpenCloseEvent;
 
-enum BSEventNotifyControl {
-    BSEVENT_CONTINUE,
-    BSEVENT_STOP
-};
-
 template <class TSourceEvent>
 class BSTEventSource;
 
@@ -545,12 +525,6 @@ public:
     char cPad;
 };
 }
-
-enum ContainerMenuMode {
-    CMM_LOOT,
-    CMM_STEAL,
-    CMM_PICKPOCKET
-};
 
 class DisableHeavyItemsFunc {
 public:

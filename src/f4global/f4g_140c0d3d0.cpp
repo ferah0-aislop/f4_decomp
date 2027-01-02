@@ -3,6 +3,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "ENUM_FORM_ID.h"
+#include "BSEventNotifyControl.h"
 
 class TESObjectREFR;
 class ActorValueInfo;
@@ -16,12 +17,6 @@ namespace ActorEquipManagerEvent
 {
     struct Event;
 }
-
-enum BSEventNotifyControl
-{
-    kEvent_Notify_Continue = 0,
-    kEvent_Notify_Handled = 1
-};
 
 namespace ActorValueEvents
 {

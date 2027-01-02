@@ -4,6 +4,7 @@
 #include <new>
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x142063290
 namespace f4m_142063290 {
@@ -803,10 +804,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_dxnslate = 0x07
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
 
                 class MethodInfo

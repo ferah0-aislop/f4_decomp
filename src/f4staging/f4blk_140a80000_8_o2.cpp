@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a88000
 namespace f4m_140a88000 {
@@ -798,11 +799,6 @@ uint32_t FUN_140a88870(BSTValueEventSource<ObjectivesInWayOfXP>* source, const B
 
 // @f4 0x140a88910
 namespace f4m_140a88910 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -860,11 +856,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Objectives
 
 // @f4 0x140a88950
 namespace f4m_140a88950 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

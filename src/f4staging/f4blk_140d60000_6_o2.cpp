@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BGSKeyword.h"
+#include "BSEventNotifyControl.h"
 
 
 // @f4 0x140d66070
@@ -299,7 +300,6 @@ namespace BSContainer
 
 namespace ActorKill { struct Event; }
 template <class Event> class BSTEventSource;
-enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 template <class Event> class BSTEventSink
 {
 public:

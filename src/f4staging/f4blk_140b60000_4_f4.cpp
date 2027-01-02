@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <functional>
 #include "TESFile.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b64670
 namespace f4m_140b64670 {
@@ -596,7 +597,7 @@ public:
 
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
-    enum BNetResult {};
+    using ::BSPlatform::BNetResult;
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
     class BSBethesdaPlatform {

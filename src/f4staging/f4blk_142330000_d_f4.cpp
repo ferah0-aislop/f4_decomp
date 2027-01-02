@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_Render_RenderTargetStatus.h"
 #include "Scaleform_Render_RenderTargetUse.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14233d1b0
 namespace f4m_14233d1b0 {
@@ -36,7 +37,8 @@ public:
 };
 typedef Size<unsigned long> ImageSize;
 enum RenderBufferType { TemporaryDepth = 5, PermanentDepth = 6 };
-enum ImageFormat { NoFormat };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::NoFormat;
 class DepthStencilSurface : public RefCountVImpl {};
 // The nonvirtual release call binds to this copy of the implementation.
 extern void FUN_14210ec90(void* self);
@@ -264,7 +266,8 @@ public:
     const Rect<T>& operator = (const Rect<T> &r) { SetRect(r); return *this; }
 };
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 enum RenderBufferType { RBuffer_None, RBuffer_Default, RBuffer_User, RBuffer_Temporary };
 using ::Scaleform::Render::RenderTargetUse;
 using ::Scaleform::Render::RTUse_InUse;
@@ -607,10 +610,8 @@ namespace Scaleform
         {
         };
 
-        enum ImageFormat
-        {
-            Image_None
-        };
+        using ::Scaleform::Render::ImageFormat;
+        using ::Scaleform::Render::Image_None;
 
         class RenderBufferManager;
         class RenderTargetData;

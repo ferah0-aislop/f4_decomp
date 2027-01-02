@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <string.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a0c030
 namespace f4m_140a0c030 {
@@ -927,11 +928,6 @@ void Unknown140a0c860::FUN_140a0c860(const UnknownEvent140a0c860* event)
 
 // @f4 0x140a0cc00
 namespace f4m_140a0cc00 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

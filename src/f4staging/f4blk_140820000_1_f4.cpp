@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BS_TASK_STATE.h"
 
 // @f4 0x1408217b0
 namespace f4m_1408217b0 {
@@ -39,7 +40,6 @@ public:
     MEM_CONTEXT eOldContext;
 };
 
-enum BS_TASK_STATE {};
 class FixedLengthMemoryManagementPol;
 template<class T, int Capacity, class Policy> class BSStringT {
     T buffer[Capacity]; // fixed-capacity string storage

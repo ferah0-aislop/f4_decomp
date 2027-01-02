@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14002b010
 namespace f4m_14002b010 {
@@ -140,11 +141,6 @@ int RegisterAnimEventInfo(void* self)
 // @f4 0x14002b2f0
 namespace f4m_14002b2f0 {
 // src: PC_PDB_2019 0x14002b2f0
-
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
 
 struct AnimationDataCleanupEvent {};
 

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14211a0b0
 namespace f4m_14211a0b0 {
@@ -695,8 +696,6 @@ struct ScopedMemoryContext_14211aaa0
 };
 
 class BSFixedString;
-
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_SHOW = 1, UI_MESSAGE_TYPE_HIDE = 3 };
 
 class UIMessageQueue
 {

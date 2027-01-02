@@ -4,14 +4,10 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140aa4010
 namespace f4m_140aa4010 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -69,11 +65,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyAc
 
 // @f4 0x140aa4050
 namespace f4m_140aa4050 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -131,11 +122,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<RolloverSu
 
 // @f4 0x140aa4090
 namespace f4m_140aa4090 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -191,11 +177,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent >::Proc
 
 // @f4 0x140aa40d0
 namespace f4m_140aa40d0 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -251,11 +232,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<IsPipboyActiveEvent >::ProcessE
 
 // @f4 0x140aa4110
 namespace f4m_140aa4110 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;
@@ -311,11 +287,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpda
 
 // @f4 0x140aa4150
 namespace f4m_140aa4150 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

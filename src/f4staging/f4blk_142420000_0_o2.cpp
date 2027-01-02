@@ -6,6 +6,7 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142420100
 namespace f4m_142420100 {
@@ -986,10 +987,8 @@ public:
 namespace Render
 {
 
-enum ImageFormat
-{
-    Image_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::Image_None;
 
 class TextureManager;
 class ImageUpdateSync;

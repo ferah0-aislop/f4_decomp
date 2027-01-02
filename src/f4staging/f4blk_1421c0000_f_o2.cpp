@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "Scaleform_Render_FilterType.h"
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421cf000
 namespace f4m_1421cf000 {
@@ -1059,7 +1060,8 @@ class FilterState : public State {
 public:
   const FilterSet *GetFilters() const;
 };
-enum StateType { State_Filter = 3 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Filter;
 class StateBag {
 public:
   const State *GetState(StateType) const;

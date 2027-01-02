@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "ScrapHeap.h"
+#include "BSResource_ErrorCode.h"
 
 
 
@@ -92,7 +93,7 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
-namespace BSResource { enum ErrorCode { RC_OK = 0 }; }
+namespace BSResource {  }
 
 namespace BSModelDB
 {

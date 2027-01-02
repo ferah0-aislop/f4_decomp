@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "NiAVObject.h"
 #include "BSGeometry.h"
+#include "BSGraphics_SetRenderTargetMode.h"
 
 // @f4 0x1401e9080
 namespace f4m_1401e9080 {
@@ -67,7 +68,9 @@ struct TargetArray {
     BSTArrayBase base;
 };
 namespace BSGraphics {
-enum SetRenderTargetMode { SRM_Zero = 0, SRM_Three = 3, SRM_Fifteen = 15 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::SRM_Zero;
+using ::BSGraphics::SRM_Three;
 struct RenderTargetManager {
     void SetCurrentRenderTarget(int, int, SetRenderTargetMode);
     void AcquireDepthStencil(int);

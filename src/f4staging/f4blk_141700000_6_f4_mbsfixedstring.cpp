@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1417064b0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -92,9 +93,7 @@ class BSAnimationDBData;
 
 namespace BSResource
 {
-	enum ErrorCode
-	{
-	};
+	using ::BSResource::ErrorCode;
 
 	struct Stream;
 

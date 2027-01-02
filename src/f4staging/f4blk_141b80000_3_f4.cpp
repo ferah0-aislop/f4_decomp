@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b83860
 namespace f4m_141b83860 {
@@ -125,10 +126,9 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode {
-    RC_OK = 0,
-    RC_NOT_EXIST = 1
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_OK;
+using ::BSResource::RC_NOT_EXIST;
 
 class Stream {
 public:
@@ -240,11 +240,10 @@ public:
 
 namespace BSResource {
 
-enum ErrorCode {
-    RC_OK = 0,
-    RC_NOT_EXIST = 1,
-    RC_UNSUPPORTED = 8
-};
+using ::BSResource::ErrorCode;
+using ::BSResource::RC_OK;
+using ::BSResource::RC_NOT_EXIST;
+using ::BSResource::RC_UNSUPPORTED;
 
 class Stream {
 public:

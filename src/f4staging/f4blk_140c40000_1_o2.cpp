@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c410b0
 namespace f4m_140c410b0 {
@@ -21,11 +22,6 @@ typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-
-enum BSEventNotifyControl {
-    kContinue = 0,
-    kStop = 1
-};
 
 namespace BGSInventoryItemEvent {
     struct Event {

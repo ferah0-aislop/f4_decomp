@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSTSingletonImplicit.h"
 #include "RequestAction.h"
+#include "BSResource_ErrorCode.h"
 
 namespace BSResource {
 struct ID {
@@ -12,7 +13,6 @@ namespace SDirectory2 {
 class Cursor;
 }
 using SDirectory2::Cursor;
-enum ErrorCode { Success, NotFound, Busy = 6 };
 struct EntryBase;
 } // namespace BSResource
 using namespace BSResource;

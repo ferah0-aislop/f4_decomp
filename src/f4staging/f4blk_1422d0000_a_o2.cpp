@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422d0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_DICommandType.h"
 
 
 // @f4 0x1422da0d0
@@ -980,7 +981,8 @@ unsigned int FUN_1422da560()
 // @f4 0x1422da570
 namespace f4m_1422da570 {
 namespace Scaleform { namespace Render {
-enum DICommandType { CopyPixels = 7 };
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::CopyPixels;
 class DICommand_CopyPixels { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da570
 DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
@@ -1069,7 +1071,8 @@ DICommandType DICommand_GetPixels::GetType() const { return GetPixels; }
 // @f4 0x1422da5d0
 namespace f4m_1422da5d0 {
 namespace Scaleform { namespace Render {
-enum DICommandType { GetPixel32 = 13 };
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::GetPixel32;
 class DICommand_GetPixel32 { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da5d0
 DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
@@ -1137,7 +1140,8 @@ DICommandType FUN_1422da620()
 // @f4 0x1422da630
 namespace f4m_1422da630 {
 namespace Scaleform { namespace Render {
-enum DICommandType { PaletteMap = 19 };
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::PaletteMap;
 class DICommand_PaletteMap { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da630
 DICommandType DICommand_PaletteMap::GetType() const { return PaletteMap; }
@@ -1178,9 +1182,8 @@ namespace f4m_1422da650 {
 namespace Scaleform {
 namespace Render {
 
-enum DICommandType {
-    DICT_PixelDissolve = 0x15
-};
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::DICT_PixelDissolve;
 
 struct DICommand_PixelDissolve {
     virtual DICommandType GetType() const;
@@ -1223,7 +1226,8 @@ DICommandType DICommand_SetPixels::GetType() const
 // @f4 0x1422da670
 namespace f4m_1422da670 {
 namespace Scaleform { namespace Render {
-enum DICommandType { SetPixel32 = 22 };
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::SetPixel32;
 class DICommand_SetPixel32 { public: virtual DICommandType GetType() const; };
 // src: PC_PDB_2019 0x1422da670
 DICommandType DICommand_SetPixel32::GetType() const { return SetPixel32; }
@@ -1245,9 +1249,8 @@ namespace f4m_1422da690 {
 namespace Scaleform {
 namespace Render {
 
-enum DICommandType {
-    DICommandType_Threshold = 0x19
-};
+using ::Scaleform::Render::DICommandType;
+using ::Scaleform::Render::DICommandType_Threshold;
 
 class DICommand_Threshold {
 public:

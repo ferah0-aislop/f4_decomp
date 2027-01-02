@@ -19,11 +19,14 @@
 #include "BSGraphics_RasterStateCullMode.h"
 #include "D3D11_MAP.h"
 #include "NiColorA.h"
+#include "BSGraphics_SetRenderTargetMode.h"
+#include "BSGraphics_TextureAddressMode.h"
 
 // @f4 0x14281a010
 namespace f4m_14281a010 {
 namespace BSGraphics {
-enum SetRenderTargetMode { kRestoreTarget = 3 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::kRestoreTarget;
 using ::BSGraphics::AlphaBlendWriteMode;
 using ::BSGraphics::kDefaultColorWrites;
 using ::BSGraphics::RasterStateCullMode;
@@ -245,8 +248,10 @@ public:
   static bool RenderPassImmediately(BSRenderPass *, unsigned, bool) throw();
 };
 namespace BSGraphics {
-enum SetRenderTargetMode { kRestore = 3 };
-enum TextureAddressMode { kClamp = 0 };
+using ::BSGraphics::SetRenderTargetMode;
+using ::BSGraphics::kRestore;
+using ::BSGraphics::TextureAddressMode;
+using ::BSGraphics::kClamp;
 class RenderTargetManager {
 public:
   void SetCurrentRenderTarget(int, int, SetRenderTargetMode) throw();

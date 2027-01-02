@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a25130
 namespace f4m_141a25130 {
@@ -11,11 +12,8 @@ namespace hks
 {
 
 // src: PC_PDB_2019 (enum name)
-enum Opcode
-{
-    // src: reasoned name
-    OP_VARARG = 0x43
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_VARARG;
 
 // src: PC_PDB_2019 (class name)
 template <class T, int N, int M>

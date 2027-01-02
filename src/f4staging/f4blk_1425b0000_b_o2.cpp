@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x1425bb2e0
 namespace f4m_1425bb2e0 {
@@ -26,7 +27,7 @@ struct Member08_1425bb2e0 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+using ::BSPlatform::BNetResult;
 class BSEntitlement;
 class BSAsyncRequestBase {
 public:
@@ -99,7 +100,7 @@ struct Member08_1425bb380 {
 };
 
 namespace BSPlatform {
-enum BNetResult { kOk = 0 };
+using ::BSPlatform::BNetResult;
 class BSLegalDocument;
 class BSAsyncRequestBase {
 public:

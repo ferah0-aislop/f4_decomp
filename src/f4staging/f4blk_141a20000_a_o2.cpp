@@ -3,14 +3,24 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a2a040
 namespace f4m_141a2a040 {
 namespace hkbInternal {
 namespace hks {
 
-enum Opcode { OP_ADD = 0x28, OP_SUB = 0x2a, OP_MUL = 0x2c, OP_DIV = 0x2e, OP_MOD = 0x30, OP_POW = 0x32,
-              OP_UNM = 0x35, OP_LEN = 0x37, OP_CONCAT = 0x3c };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::OP_ADD;
+using ::hkbInternal::hks::OP_SUB;
+using ::hkbInternal::hks::OP_MUL;
+using ::hkbInternal::hks::OP_DIV;
+using ::hkbInternal::hks::OP_MOD;
+using ::hkbInternal::hks::OP_POW;
+using ::hkbInternal::hks::OP_UNM;
+using ::hkbInternal::hks::OP_LEN;
+using ::hkbInternal::hks::OP_CONCAT;
 
 class CodeGenerator {
 public:
@@ -120,7 +130,11 @@ struct StructSlot {
   char m_slotData[17];
   unsigned char m_slotPosIndex;
 };
-enum Opcode { SELF = 8, DATA = 76, SELFSLOT = 86, SELFSLOTCHAIN = 87 };
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::SELF;
+using ::hkbInternal::hks::DATA;
+using ::hkbInternal::hks::SELFSLOT;
+using ::hkbInternal::hks::SELFSLOTCHAIN;
 template <class T, int N, int G> class HksDynamicVector {
 public:
   T &operator[](unsigned) const;
@@ -363,21 +377,15 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
 
     namespace hks
     {
         class StructProto;
 
-        enum Opcode
-        {
-            OP_MOVE = 7
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::OP_MOVE;
 
         // Chunked vector: blocks of N elements in a linked list of nodes; the node holding the end is cached.
         template <typename T, int N, int M>
@@ -779,25 +787,10 @@ namespace hkbInternal
 struct lua_State;
 
 // src: PDB 1.10.155 (enumerator names and values of the stand-in enum)
-enum HksObjectType
-{
-    TANY = -2,
-    TNONE = -1,
-    TNIL = 0,
-    TBOOLEAN = 1,
-    TLIGHTUSERDATA = 2,
-    TNUMBER = 3,
-    TSTRING = 4,
-    TTABLE = 5,
-    TFUNCTION = 6,
-    TUSERDATA = 7,
-    TTHREAD = 8,
-    TIFUNCTION = 9,
-    TCFUNCTION = 10,
-    TUI64 = 11,
-    TSTRUCT = 12,
-    NUM_TYPE_OBJECTS = 14
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TNONE;
+using ::hkbInternal::TSTRING;
+using ::hkbInternal::TSTRUCT;
 
 namespace hks
 {
@@ -838,102 +831,16 @@ namespace hks
 {
 
 // src: PDB 1.10.155 (enumerator names and values of the stand-in enum)
-enum Opcode
-{
-    HKS_OPCODE_GETFIELD = 0,
-    HKS_OPCODE_TEST = 1,
-    HKS_OPCODE_CALL_I = 2,
-    HKS_OPCODE_CALL_C = 3,
-    HKS_OPCODE_EQ = 4,
-    HKS_OPCODE_EQ_BK = 5,
-    HKS_OPCODE_GETGLOBAL = 6,
-    HKS_OPCODE_MOVE = 7,
-    HKS_OPCODE_SELF = 8,
-    HKS_OPCODE_RETURN = 9,
-    HKS_OPCODE_GETTABLE_S = 10,
-    HKS_OPCODE_GETTABLE_N = 11,
-    HKS_OPCODE_GETTABLE = 12,
-    HKS_OPCODE_LOADBOOL = 13,
-    HKS_OPCODE_TFORLOOP = 14,
-    HKS_OPCODE_SETFIELD = 15,
-    HKS_OPCODE_SETTABLE_S = 0x10,
-    HKS_OPCODE_SETTABLE_S_BK = 0x11,
-    HKS_OPCODE_SETTABLE_N = 0x12,
-    HKS_OPCODE_SETTABLE_N_BK = 0x13,
-    HKS_OPCODE_SETTABLE = 0x14,
-    HKS_OPCODE_SETTABLE_BK = 0x15,
-    HKS_OPCODE_TAILCALL_I = 0x16,
-    HKS_OPCODE_TAILCALL_C = 0x17,
-    HKS_OPCODE_TAILCALL_M = 0x18,
-    HKS_OPCODE_LOADK = 0x19,
-    HKS_OPCODE_LOADNIL = 0x1a,
-    HKS_OPCODE_SETGLOBAL = 0x1b,
-    HKS_OPCODE_JMP = 0x1c,
-    HKS_OPCODE_CALL_M = 0x1d,
-    HKS_OPCODE_CALL = 0x1e,
-    HKS_OPCODE_INTRINSIC_INDEX = 0x1f,
-    HKS_OPCODE_INTRINSIC_NEWINDEX = 0x20,
-    HKS_OPCODE_INTRINSIC_SELF = 0x21,
-    HKS_OPCODE_INTRINSIC_INDEX_LITERAL = 0x22,
-    HKS_OPCODE_INTRINSIC_NEWINDEX_LITERAL = 0x23,
-    HKS_OPCODE_INTRINSIC_SELF_LITERAL = 0x24,
-    HKS_OPCODE_TAILCALL = 0x25,
-    HKS_OPCODE_GETUPVAL = 0x26,
-    HKS_OPCODE_SETUPVAL = 0x27,
-    HKS_OPCODE_ADD = 0x28,
-    HKS_OPCODE_ADD_BK = 0x29,
-    HKS_OPCODE_SUB = 0x2a,
-    HKS_OPCODE_SUB_BK = 0x2b,
-    HKS_OPCODE_MUL = 0x2c,
-    HKS_OPCODE_MUL_BK = 0x2d,
-    HKS_OPCODE_DIV = 0x2e,
-    HKS_OPCODE_DIV_BK = 0x2f,
-    HKS_OPCODE_MOD = 0x30,
-    HKS_OPCODE_MOD_BK = 0x31,
-    HKS_OPCODE_POW = 0x32,
-    HKS_OPCODE_POW_BK = 0x33,
-    HKS_OPCODE_NEWTABLE = 0x34,
-    HKS_OPCODE_UNM = 0x35,
-    HKS_OPCODE_NOT = 0x36,
-    HKS_OPCODE_LEN = 0x37,
-    HKS_OPCODE_LT = 0x38,
-    HKS_OPCODE_LT_BK = 0x39,
-    HKS_OPCODE_LE = 0x3a,
-    HKS_OPCODE_LE_BK = 0x3b,
-    HKS_OPCODE_CONCAT = 0x3c,
-    HKS_OPCODE_TESTSET = 0x3d,
-    HKS_OPCODE_FORPREP = 0x3e,
-    HKS_OPCODE_FORLOOP = 0x3f,
-    HKS_OPCODE_SETLIST = 0x40,
-    HKS_OPCODE_CLOSE = 0x41,
-    HKS_OPCODE_CLOSURE = 0x42,
-    HKS_OPCODE_VARARG = 0x43,
-    HKS_OPCODE_TAILCALL_I_R1 = 0x44,
-    HKS_OPCODE_CALL_I_R1 = 0x45,
-    HKS_OPCODE_SETUPVAL_R1 = 0x46,
-    HKS_OPCODE_TEST_R1 = 0x47,
-    HKS_OPCODE_NOT_R1 = 0x48,
-    HKS_OPCODE_GETFIELD_R1 = 0x49,
-    HKS_OPCODE_SETFIELD_R1 = 0x4a,
-    HKS_OPCODE_NEWSTRUCT = 0x4b,
-    HKS_OPCODE_DATA = 0x4c,
-    HKS_OPCODE_SETSLOTN = 0x4d,
-    HKS_OPCODE_SETSLOTI = 0x4e,
-    HKS_OPCODE_SETSLOT = 0x4f,
-    HKS_OPCODE_SETSLOTS = 0x50,
-    HKS_OPCODE_SETSLOTMT = 0x51,
-    HKS_OPCODE_CHECKTYPE = 0x52,
-    HKS_OPCODE_CHECKTYPES = 0x53,
-    HKS_OPCODE_GETSLOT = 0x54,
-    HKS_OPCODE_GETSLOTMT = 0x55,
-    HKS_OPCODE_SELFSLOT = 0x56,
-    HKS_OPCODE_SELFSLOTMT = 0x57,
-    HKS_OPCODE_GETFIELD_MM = 0x58,
-    HKS_OPCODE_CHECKTYPE_D = 0x59,
-    HKS_OPCODE_GETSLOT_D = 0x5a,
-    HKS_OPCODE_GETGLOBAL_MEM = 0x5b,
-    HKS_OPCODE_MAX = 0x5c
-};
+using ::hkbInternal::hks::Opcode;
+using ::hkbInternal::hks::HKS_OPCODE_SETTABLE;
+using ::hkbInternal::hks::HKS_OPCODE_SETGLOBAL;
+using ::hkbInternal::hks::HKS_OPCODE_SETUPVAL;
+using ::hkbInternal::hks::HKS_OPCODE_DATA;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTN;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTI;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOT;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTS;
+using ::hkbInternal::hks::HKS_OPCODE_SETSLOTMT;
 
 class InternString;
 

@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stddef.h>
+#include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_hks_Opcode.h"
 
 // @f4 0x141a27000
 namespace f4m_141a27000 {
@@ -9,7 +12,7 @@ namespace f4m_141a27000 {
 namespace hkbInternal {
 namespace hks {
 
-enum Opcode { OP_UNUSED };
+using ::hkbInternal::hks::Opcode;
 
 class CompilerStateInterface {
 public:
@@ -130,10 +133,8 @@ namespace hkbInternal
 
     namespace hks
     {
-        enum Opcode
-        {
-            OP_LOADNIL = 26
-        };
+        using ::hkbInternal::hks::Opcode;
+        using ::hkbInternal::hks::OP_LOADNIL;
 
         unsigned int SET_INSN_ARGB(unsigned int insn, unsigned int b);
 
@@ -318,23 +319,17 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TSTRING = 4,
-        TSTRUCT = 12
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TNIL;
+    using ::hkbInternal::TSTRUCT;
 
     namespace hks
     {
         class InternString;
 
-        enum Metamethod
-        {
-            HKS_METAMETHOD_INDEX = 1
-        };
+        using ::hkbInternal::hks::Metamethod;
+        using ::hkbInternal::hks::HKS_METAMETHOD_INDEX;
 
         class StructSlot
         {
@@ -913,25 +908,10 @@ extern const char* DAT_14383b5d0[];
 namespace hkbInternal
 {
     // src: PDB 1.10.155 (enumeration, the enumerators)
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TBOOLEAN = 1,
-        TLIGHTUSERDATA = 2,
-        TNUMBER = 3,
-        TSTRING = 4,
-        TTABLE = 5,
-        TFUNCTION = 6,
-        TUSERDATA = 7,
-        TTHREAD = 8,
-        TIFUNCTION = 9,
-        TCFUNCTION = 10,
-        TUI64 = 11,
-        TSTRUCT = 12,
-        NUM_TYPE_OBJECTS = 14
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TNIL;
+    using ::hkbInternal::TSTRUCT;
 
     struct lua_State;
 
@@ -1109,13 +1089,10 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TSTRUCT = 12
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TNIL;
+    using ::hkbInternal::TSTRUCT;
 
     namespace hks
     {
@@ -1363,7 +1340,10 @@ void FUN_141a27d10(uint64_t argument1,int64_t argument2,int64_t argument3)
 namespace f4m_141a27d60 {
 namespace hkbInternal {
 struct lua_State;
-enum HksObjectType { Unknown = -1, Nil = 0, Struct = 12 };
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::Unknown;
+using ::hkbInternal::Nil;
+using ::hkbInternal::Struct;
 namespace hks {
 class InternString;
 class StructSlot {
@@ -1380,7 +1360,8 @@ public:
     return HksObjectType(type);
   }
 };
-enum Metamethod { MetaNewIndex = 2 };
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::MetaNewIndex;
 class StructProto {
 public:
   size_t m_slotsSize;

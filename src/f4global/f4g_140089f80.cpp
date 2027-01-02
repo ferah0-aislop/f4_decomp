@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -11,12 +12,6 @@ inline void* operator new(unsigned __int64 aSize)
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_CELL_TRANSCOUNT = 0x7f
-};
 
 // src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
 class BSReadWriteLock

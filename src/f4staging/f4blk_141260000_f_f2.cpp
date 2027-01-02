@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141260000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "UI_MESSAGE_TYPE.h"
 
 
 // @f4 0x14126f930
@@ -51,7 +52,6 @@ const BSFixedString& QQuickkeyRight();
 namespace InterfaceStrings { const BSFixedString& QFavoritesMenu(); }
 namespace UIUtils { void PlayMenuSound(const char* sound); }
 
-enum UI_MESSAGE_TYPE { kShow = 1 };
 class BSUIMessageData {
 public:
     static void SendUIMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, unsigned data);

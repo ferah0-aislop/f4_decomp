@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <functional>
 #include <new>
+#include "BSPlatform_BNetResult.h"
 
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
@@ -21,9 +22,6 @@ public:
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-    };
 
 
     class BSCreationClubManager;

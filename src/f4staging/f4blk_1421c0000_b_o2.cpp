@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdarg.h>
 #include <intrin.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421cb140
 namespace f4m_1421cb140 {
@@ -878,7 +879,7 @@ namespace f4m_1421cb880 {
 namespace Scaleform {
 namespace Render {
 
-enum StateType : int {};
+using ::Scaleform::Render::StateType;
 
 class StateData {
 public:
@@ -1097,21 +1098,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enum StateType)
-        enum StateType
-        {
-            State_None = 0,
-            State_BlendMode = 1,
-            State_Scale9 = 2,
-            State_Filter = 3,
-            State_MaskNode = 4,
-            State_ViewMatrix3D = 5,
-            State_ProjectionMatrix3D = 6,
-            State_UserData = 7,
-            State_OrigScale9Parent = 8,
-            State_Internal_MaskOwner = 9,
-            State_OrigNodeBounds = 10,
-            State_Type_Count = 11
-        };
+        using ::Scaleform::Render::StateType;
+        using ::Scaleform::Render::State_Type_Count;
 
         class State;
 

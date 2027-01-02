@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c9cb80
 namespace f4m_140c9cb80 {
@@ -104,12 +105,6 @@ namespace TESAudio
 
 // TESObjectREFR_Events::UnregisterForLoadGame (not in the shared symbol map under its own name).
 void FUN_1404367a0(TESAudio::ScriptedMusicState* apListener);
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1,
-};
 
 template <class Event>
 class BSTEventSource;

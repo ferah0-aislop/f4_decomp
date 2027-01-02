@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142450000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_StateType.h"
 
 
 // @f4 0x142450310
@@ -135,9 +136,7 @@ namespace Scaleform
         class TreeCacheRoot;
 
         // src: PDB 1.10.155 (enum)
-        enum StateType
-        {
-        };
+        using ::Scaleform::Render::StateType;
 
         // src: PDB 1.10.155 (members)
         class StateData

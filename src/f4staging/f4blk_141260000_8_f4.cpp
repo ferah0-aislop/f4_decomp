@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "ContainerMenuMode.h"
 
 // @f4 0x141268950
 namespace f4m_141268950 {
@@ -190,7 +191,7 @@ public:
     int RequestDetectionLevel(Actor*, DETECTION_PRIORITY);
 };
 inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0; }
-extern Actor* DAT_145aa4388;enum ContainerMenuMode { CONTAINER_NORMAL=0 };
+extern Actor* DAT_145aa4388;
 class ContainerMenuBase {
 public:
     class IValidFunc {

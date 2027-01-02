@@ -22,6 +22,8 @@
 #include "NiAVObject.h"
 #include "NiUpdateData.h"
 #include "NiColor.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 static const float NI_PI = 3.1415927f;
 
@@ -293,18 +295,6 @@ namespace BSGraphics
     class HullShader;
     class DomainShader;
     class PixelShader;
-
-    enum TextureAddressMode : int
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_DEFAULT = 0,
-    };
-
-    enum TextureFilterMode : int
-    {
-        TEXTURE_FILTER_MODE_ANISO = 3,
-        TEXTURE_FILTER_MODE_DEFAULT = 3,
-    };
 
     struct DepthStencilTargetProperties
     {

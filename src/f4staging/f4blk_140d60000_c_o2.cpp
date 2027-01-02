@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <windows.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d6c000
 namespace f4m_140d6c000 {
@@ -52,11 +53,6 @@ void BSTEventSinkBSResource_CacheEventPtrArray::MoveItems(uint32_t destIndex, ui
 
 // @f4 0x140d6c070
 namespace f4m_140d6c070 {
-enum BSEventNotifyControl
-{
-	kContinue = 0,
-	kStop = 1
-};
 
 namespace BSResource
 {

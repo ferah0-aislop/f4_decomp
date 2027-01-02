@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x1400fd390
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -76,7 +77,7 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode {};
+    using ::BSResource::ErrorCode;
 
     class IEntryDB
     {

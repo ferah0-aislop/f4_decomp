@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x142365720
 namespace f4m_142365720 {
@@ -60,7 +61,8 @@ public:
     __declspec(align(16)) float M[2][4];
 };
 
-enum StateType { State_Filter = 3 };
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Filter;
 enum TransformFlags
 {
     TF_Matrix = 0x1,

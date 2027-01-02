@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSModelDB_ENUM_LOD_MULT.h"
+#include "BSResource_ErrorCode.h"
 
 // A filler virtual named by its slot number: the slots the function does not use, so the called slots sit at the game's positions.
 #define VSLOT(n) virtual void VirtualSlot##n();
@@ -334,10 +336,6 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
 }
 
 namespace BSTextureDB
@@ -354,10 +352,6 @@ public:
 
 namespace BSModelDB
 {
-    enum ENUM_LOD_MULT
-    {
-        LOD_MULT_NONE = 0
-    };
 
     // src: PDB 1.10.155 (the model database traits: the arguments type)
     struct DBTraits

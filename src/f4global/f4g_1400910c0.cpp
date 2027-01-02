@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "ExtraDataList.h"
 #include "MEM_CONTEXT.h"
+#include "EXTRA_DATA_TYPE.h"
 
 
 // Private stand-ins until include/ has the types.
@@ -38,12 +39,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (the enumerator this function uses, with its literal value)
-enum EXTRA_DATA_TYPE
-{
-    EXTRA_OCCLUSION_PLANE_REF_DATA = 0x72
 };
 
 class TESObjectREFR;

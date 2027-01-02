@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <functional>
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 class TESQuest;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned) throw();
@@ -109,7 +110,6 @@ struct StageMap {
 };
 } // namespace GameScript
 
-enum BSEventNotifyControl { kContinue, kStop };
 template <class E> class BSTEventSource;
 template <class E> class BSTEventSink {
 public:

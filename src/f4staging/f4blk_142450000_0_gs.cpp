@@ -5,6 +5,7 @@
 #include <math.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1424504e0
 namespace f4m_1424504e0 {
@@ -399,21 +400,7 @@ namespace Scaleform { namespace Render {
 class TreeCacheNode;
 }}
 namespace Scaleform { namespace Render {
-enum StateType
-{
-    State_None,
-    State_BlendMode,
-    State_Scale9,
-    State_Filter,
-    State_MaskNode,
-    State_ViewMatrix3D,
-    State_ProjectionMatrix3D,
-    State_UserData,
-    State_OrigScale9Parent,
-    State_Internal_MaskOwner,
-    State_OrigNodeBounds,
-    State_Type_Count
-};
+using ::Scaleform::Render::StateType;
 class StateData
 {
 };

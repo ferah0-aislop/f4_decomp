@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d19770
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -177,10 +178,6 @@ struct BGSCombatImpactEvent
     const HitData* hitData;
 };
 
-enum BSEventNotifyControl
-{
-    kContinue
-};
 // The event enters through the second base. Its virtual callback adjusts the receiver for sound playback.
 struct CombatImpactSink : BSTEventSink<BGSCombatImpactEvent>
 {

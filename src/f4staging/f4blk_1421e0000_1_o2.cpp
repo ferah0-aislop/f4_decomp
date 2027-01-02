@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "Setting.h"
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421e1050
 namespace f4m_1421e1050 {
@@ -963,10 +964,8 @@ namespace Render {
 
 // src: PC_PDB_2019 0x1421cb880
 class State;
-enum StateType
-{
-    State_Scale9 = 2 // src: reasoned from the inherited scale-nine flag
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Scale9;
 
 class StateBag
 {

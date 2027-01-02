@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421cf560
 #pragma push_macro("SF_NOVTABLE")
@@ -118,10 +119,8 @@ namespace Scaleform
 
     namespace Render
     {
-        enum StateType
-        {
-            State_UserData = 7
-        };
+        using ::Scaleform::Render::StateType;
+        using ::Scaleform::Render::State_UserData;
 
         class StateData
         {
@@ -381,10 +380,8 @@ namespace Scaleform
             class Interface;
         }
 
-        enum StateType
-        {
-            State_UserData = 7
-        };
+        using ::Scaleform::Render::StateType;
+        using ::Scaleform::Render::State_UserData;
 
         class State
         {

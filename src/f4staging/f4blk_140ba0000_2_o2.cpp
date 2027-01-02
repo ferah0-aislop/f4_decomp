@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140ba2170
 namespace f4m_140ba2170 {
@@ -500,11 +501,6 @@ void BSTEventSinkBinkMovieStoppedPlayingEventPtrArray::MoveItems(uint32_t destIn
 
 // @f4 0x140ba2860
 namespace f4m_140ba2860 {
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

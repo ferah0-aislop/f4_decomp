@@ -20,6 +20,7 @@
 #include "TESTexture.h"
 #include "NiColorA.h"
 #include "ScrapHeap.h"
+#include "BSResource_ErrorCode.h"
 
 
 
@@ -776,10 +777,6 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
 }
 
 namespace BSMaterialDB

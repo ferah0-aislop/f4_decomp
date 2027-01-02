@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <functional>
 #include "BSFixedString.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142590050
 namespace f4m_142590050 {
@@ -28,7 +29,7 @@ namespace bnet { enum BNetError { kNoError = 0 }; }
 
 namespace BSPlatform {
 
-enum BNetResult { kResultOk = 0 };
+using ::BSPlatform::BNetResult;
 
 class BSAsyncRequestBase
 {

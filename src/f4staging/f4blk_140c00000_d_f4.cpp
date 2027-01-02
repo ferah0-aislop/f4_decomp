@@ -10,17 +10,12 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c0d460
 namespace f4m_140c0d460 {
 // src: PC_PDB_2019 0x140c0d460
 // Game/Interface/PipboyInventoryData.cpp
-
-// What an event handler tells its source
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0   // src: reasoned (the answer this handler gives)
-};
 
 namespace BSCRC32
 {

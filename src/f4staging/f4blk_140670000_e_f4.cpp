@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x14067e8b0
 namespace f4m_14067e8b0 {
@@ -367,7 +368,8 @@ public:
     bool ApplyDynamicMorph(const BSFixedString& arMorphName, BSTriShape* apTriShape, float afAmount, bool abApplyToBase) const;
 };
 
-namespace BSResource { enum ErrorCode { kNone = 0 }; }
+namespace BSResource { using ::BSResource::ErrorCode;
+using ::BSResource::kNone; }
 
 namespace BSFaceGenDB {
     namespace TRI {

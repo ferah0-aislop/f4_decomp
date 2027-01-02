@@ -1,6 +1,7 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: REASONED 0x14258f1b0
 //
@@ -12,10 +13,6 @@
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-	BNetResult_None
-};
 }
 
 template std::function<void(BSPlatform::BNetResult, unsigned __int64)>::function(

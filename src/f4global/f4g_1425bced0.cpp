@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: REASONED 0x1425bced0
 //
@@ -12,10 +13,6 @@
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-	BNetResult_None
-};
 
 class BSEntitlement;
 }

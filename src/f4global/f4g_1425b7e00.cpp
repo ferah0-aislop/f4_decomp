@@ -2,15 +2,12 @@
 #include <functional>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "BSPlatform_BNetResult.h"
 
 template <class T, class A> class BSTArray;
 
 namespace BSPlatform
 {
-	enum BNetResult
-	{
-		BNetResult_None = 0
-	};
 	class BSLegalDocument { public: int x; };
 	class BSBNetAccountManager
 	{

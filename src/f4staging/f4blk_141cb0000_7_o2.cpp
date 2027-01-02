@@ -6,12 +6,13 @@
 #include "NiPointer_NiTexture.h"
 #include <atomic>
 #include <stdint.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141cb7100
 namespace f4m_141cb7100 {
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 namespace BSResource {
-enum ErrorCode { Success = 0 };
+using ::BSResource::ErrorCode;
 }
 struct MemoryContext {
   unsigned previous;

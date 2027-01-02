@@ -7,6 +7,7 @@
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
+#include "EXTRA_DATA_TYPE.h"
 
 // @f4 0x14008e630
 namespace f4m_14008e630 {
@@ -176,10 +177,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_ActivateRef = 0x52
 };
 
 // src: PC_PDB_2019 (class name)
@@ -398,10 +395,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-enum EXTRA_DATA_TYPE {
-    kExtraData_ActivateRef = 0x52
 };
 
 // src: PC_PDB_2019 (class name)

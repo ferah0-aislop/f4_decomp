@@ -9,6 +9,7 @@
 #include <new>
 #include <type_traits>
 #include "ScrapHeap.h"
+#include "BSEventNotifyControl.h"
 
 
 // The allocator the engine gives to std::function: it takes the storage from the calling thread's scrap heap.
@@ -199,12 +200,6 @@ struct BGSRadiationDamageEvent
 
 class TESHitEvent;
 struct TESMagicEffectApplyEvent;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue,
-    BSEventNotifyControl_Stop
-};
 
 template<>
 class BSTEventSink<BGSRadiationDamageEvent>

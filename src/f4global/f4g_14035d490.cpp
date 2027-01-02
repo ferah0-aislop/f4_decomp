@@ -10,6 +10,7 @@
 #include "TESWorldSpace.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSResource_ErrorCode.h"
 
 class QueuedFile {
   public:
@@ -54,7 +55,6 @@ class TESObjectCELL : public TESForm {
 };
 
 namespace BSResource {
-enum ErrorCode { Success, NotExist, Busy = 6, Unsupported = 8 };
 struct FileID {
     unsigned uiFile, uiExt;
     FileID(unsigned, unsigned);

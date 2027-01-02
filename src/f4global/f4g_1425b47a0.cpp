@@ -1,6 +1,7 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x1425b47a0 (BSPlatform/BSBNetAccountManager.cpp)
 
@@ -32,12 +33,6 @@ inline void* operator new(size_t aSize)
 
 namespace BSPlatform
 {
-    // src: PC_PDB_2019 (BSPlatform::BNetResult, reduced)
-    enum BNetResult
-    {
-        BNET_RESULT_PENDING = 4,
-        BNET_RESULT_NOT_LOGGED_IN = 7
-    };
 
     // src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform, reduced)
     class BSBethesdaPlatform

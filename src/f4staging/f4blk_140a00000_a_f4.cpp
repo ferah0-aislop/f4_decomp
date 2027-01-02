@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a0a2c0
 namespace f4m_140a0a2c0 {
@@ -139,11 +140,6 @@ void FUN_140a0a2c0(HUDActiveEffectsModel* model)
 
 // @f4 0x140a0a8a0
 namespace f4m_140a0a8a0 {
-// src: PC_PDB_2019 (class name)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
-};
 
 template <class Event>
 class BSTEventSource;

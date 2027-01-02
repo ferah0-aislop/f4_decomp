@@ -6,6 +6,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <new>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a25040
 namespace f4m_141a25040 {
@@ -984,23 +985,16 @@ namespace hkbInternal
 {
     struct lua_State;
 
-    enum HksObjectType
-    {
-        TANY = -2,
-        TNONE = -1,
-        TNIL = 0,
-        TSTRUCT = 12
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::TANY;
+    using ::hkbInternal::TNONE;
+    using ::hkbInternal::TNIL;
+    using ::hkbInternal::TSTRUCT;
 
     namespace hks
     {
         class StructProto;
         struct Method;
-
-        enum Opcode
-        {
-            OP_MOVE = 7
-        };
 
         // Chunked vector: blocks of N elements in a linked list of nodes; the node holding the end is cached.
         template <typename T, int N, int M>
@@ -1469,11 +1463,9 @@ namespace f4m_141a25d20 {
 
 namespace hkbInternal {
 
-enum HksObjectType
-{
-    HKS_TNONE = -1,
-    HKS_TSTRUCT = 12
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::HKS_TNONE;
+using ::hkbInternal::HKS_TSTRUCT;
 
 namespace hks {
 

@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "NiObjectNET.h"
 #include "NiRTTI.h"
+#include "BSResource_ErrorCode.h"
 
 // src: PC_PDB_2019 0x140645c50 (function name and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -290,19 +291,6 @@ public:
 
 namespace BSResource
 {
-    // src: PDB 1.10.155 (enumeration, the enumerators)
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_NOT_EXIST = 1,
-        EC_INVALID_PATH = 2,
-        EC_FILE_ERROR = 3,
-        EC_INVALID_TYPE = 4,
-        EC_MEMORY_ERROR = 5,
-        EC_BUSY = 6,
-        EC_INVALID_PARAM = 7,
-        EC_UNSUPPORTED = 8
-    };
 
     class Location;
 

@@ -5,14 +5,10 @@
 #include <string.h>
 #include <windows.h>
 #include <intrin.h>
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d0fb10
 namespace f4m_140d0fb10 {
-enum BSEventNotifyControl
-{
-    BSEVENT_CONTINUE = 0,
-    BSEVENT_STOP = 1
-};
 
 template <class T> class BSTEventSource;
 

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c9d210
 namespace f4m_141c9d210 {
@@ -129,12 +130,9 @@ namespace BSMaterialDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        kError_None = 0,
-        kError_NotExist = 1,
-        kError_Busy = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kError_None;
+    using ::BSResource::kError_Busy;
 
     struct FileID
     {

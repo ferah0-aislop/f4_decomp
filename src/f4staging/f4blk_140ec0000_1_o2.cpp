@@ -10,6 +10,7 @@
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
 #include "NiAVObject.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140ec1110
 namespace f4m_140ec1110 {
@@ -106,7 +107,6 @@ class PlayerCamera {
   friend class PlayerCharacter;
   bool QCameraEquals(unsigned) const throw();
 };
-enum UI_MESSAGE_TYPE { kUpdate, kShow };
 class BSUIMessageData {
 public:
   static void SendUIMessage(BSFixedString const &, UI_MESSAGE_TYPE,

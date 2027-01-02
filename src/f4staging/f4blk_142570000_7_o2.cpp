@@ -8,6 +8,7 @@
 #include <stdarg.h>
 #include "MemoryManager.h"
 #include <vector>
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x142577070
 namespace f4m_142577070 {
@@ -87,12 +88,10 @@ void FUN_1425b0830();
 namespace BSPlatform
 {
     // src: PC_PDB_2019 (BNetResult); the names of the values used here are reasoned
-    enum BNetResult
-    {
-        BNET_SUCCESS = 0,
-        BNET_INVALID_REQUEST = 2,
-        BNET_REQUEST_NOT_FOUND = 4
-    };
+    using ::BSPlatform::BNetResult;
+    using ::BSPlatform::BNET_SUCCESS;
+    using ::BSPlatform::BNET_INVALID_REQUEST;
+    using ::BSPlatform::BNET_REQUEST_NOT_FOUND;
 
     // src: RTTI (BSPlatform::BSAsyncRequestBase has a vtable); the request state at +8 is reasoned: only its address is
     // used here, and the status call reads +0x0 and +0x10 of it

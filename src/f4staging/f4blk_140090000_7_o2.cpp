@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "EXTRA_DATA_TYPE.h"
 
 
 // @f4 0x140097000
@@ -349,12 +350,6 @@ class ExtraIgnoredBySandbox : public BSExtraData
 {
 public:
     ExtraIgnoredBySandbox() throw();
-};
-
-// src: PC_PDB_2019 (EXTRA_DATA_TYPE)
-enum EXTRA_DATA_TYPE
-{
-    kIgnoredBySandbox = 0x7c
 };
 
 // src: PC_PDB_2019 (ExtraDataList)

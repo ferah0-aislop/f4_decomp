@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "NiPoint3.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140d19e10
 namespace f4m_140d19e10 {
@@ -10,9 +11,6 @@ namespace f4m_140d19e10 {
 // local historyItem; BGSImpactManager::CollisionSoundPlayedRecently, params arSearchItem, auiCurrentTime)
 // and PDB class layouts of BGSImpactManager, BGSCollisionSoundEvent, BGSImpactManager::CollisionSoundHistoryItem,
 // BSTList, BSTListNode, BSTListConstIterator, BSTListIterator, BSTSingletonSDM bases; shared headers Setting.h, NiPoint3.h
-
-// src: PC_PDB_2019 return type of the BSTEventSink<T>::ProcessEvent overrides (decorated W4BSEventNotifyControl)
-enum BSEventNotifyControl { kContinue, kStop };   // src: reasoned (0 = keep notifying)
 
 template <class T0> class BSTEventSource;
 

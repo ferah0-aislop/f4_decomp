@@ -1,6 +1,7 @@
 #include "BSFixedString.h"
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
+#include "BSResource_ErrorCode.h"
 namespace BSGraphics {
 class Texture;
 }
@@ -47,7 +48,6 @@ struct OwnedTexture : TexturePtr {
     }
 };
 namespace BSResource {
-enum ErrorCode {};
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);

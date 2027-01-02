@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140f4d090
 namespace f4m_140f4d090 {
@@ -191,7 +192,6 @@ void FUN_140f4d380(StaticAvoidNodeManager* self) {
 
 // @f4 0x140f4d3e0
 namespace f4m_140f4d3e0 {
-enum BSEventNotifyControl { kContinue, kStop };
 class TESObjectCELL;
 class BSNavmeshInfo;
 struct StaticAvoidNodeArray;

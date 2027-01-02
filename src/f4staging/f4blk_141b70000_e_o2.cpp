@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141b7e0d0
 namespace f4m_141b7e0d0 {
@@ -946,12 +947,10 @@ public:
 namespace BSResource
 {
     // src: modding community
-    enum ErrorCode
-    {
-        kNone = 0,
-        kNotExist = 1,
-        kInvalidPath = 2
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kNone;
+    using ::BSResource::kNotExist;
+    using ::BSResource::kInvalidPath;
 
     class AsyncStream;
     class LocationTraverser;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ImageFormat.h"
 
 
 // @f4 0x14225c4c0
@@ -257,10 +258,7 @@ namespace Scaleform
         class ThreadCommand;
 
         // src: PDB 1.10.155 (enum values)
-        enum ImageFormat
-        {
-            Image_None = 0
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         // src: PDB 1.10.155 (members, constructors)
         template <class Type>

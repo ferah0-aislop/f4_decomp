@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140afa980
 #pragma push_macro("SF_INLINE")
@@ -192,13 +193,6 @@ public:
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Hide = 3,
-    kMessage_InventoryUpdate = 7,
-};
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_RESULTS {

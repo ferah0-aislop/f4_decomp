@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x1420b6030
 #pragma push_macro("SF_INLINE")
@@ -575,10 +576,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 
@@ -1219,10 +1217,7 @@ namespace Scaleform
             {
                 namespace Code
                 {
-                    enum OpCode
-                    {
-                        op_esc_xattr = 0x72
-                    };
+                    using ::Scaleform::GFx::AS3::Abc::Code::OpCode;
                 }
             }
 

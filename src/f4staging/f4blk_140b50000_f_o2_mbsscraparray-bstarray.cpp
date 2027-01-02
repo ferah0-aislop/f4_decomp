@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESFile.h"
+#include "BSPlatform_BNetResult.h"
 
 // @f4 0x140b5f510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -163,7 +164,7 @@ extern BSTArray<BSString> DAT_145a67b80;
 extern BSTArray<BSFixedString> DAT_145a67b98;
 extern int WalkDirectoryEntries_140b76290(const char *, void *, bool);
 namespace BSPlatform {
-enum BNetResult { BNetSuccess };
+using ::BSPlatform::BNetResult;
 }
 class StartMenuBase {
 public:

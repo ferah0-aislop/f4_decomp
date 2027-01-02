@@ -4,6 +4,7 @@
 #include <string.h>
 #include <functional>
 #include "MemoryManager.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b55140
 namespace f4m_140b55140 {
@@ -353,11 +354,6 @@ void FUN_140b55740()
 namespace f4m_140b55800 {
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)
 class BSFixedString;
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name)
-enum UI_MESSAGE_TYPE {
-    kMessage_Hide = 3,
-};
 
 // The queue of messages to the game's menus.  src: PC_PDB_2019 (class name)
 class UIMessageQueue {

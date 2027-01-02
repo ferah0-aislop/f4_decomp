@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c8d010
 namespace f4m_141c8d010 {
@@ -663,12 +664,10 @@ namespace BSModelDB
 namespace BSResource
 {
     // src: PC_PDB_2019 type; reasoned names for values
-    enum ErrorCode
-    {
-        kSuccess = 0,
-        kNotExist = 1,
-        kBusy = 6
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::kSuccess;
+    using ::BSResource::kNotExist;
+    using ::BSResource::kBusy;
 
     // src: PC_PDB_2019 type; reasoned names for the hashed path components
     struct ID

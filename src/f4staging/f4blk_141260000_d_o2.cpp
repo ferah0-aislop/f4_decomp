@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "Setting.h"
 #include <memory>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126d0e0
 namespace f4m_14126d0e0 {
@@ -209,13 +210,6 @@ class BSFixedString {
 public:
     bool operator==(const BSFixedString& other) const { return data == other.data; }
     const char* data;
-};
-
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
 };
 
 // What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)

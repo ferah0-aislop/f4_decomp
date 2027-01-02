@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <functional>
 #include <memory>
+#include "BSPlatform_BNetResult.h"
 
 extern char DAT_1438cc980[];          // the memory manager's storage
 extern unsigned int DAT_1438cce00;    // its initialisation fence
@@ -62,9 +63,6 @@ public:
 
 namespace BSPlatform
 {
-enum BNetResult
-{
-};
 
 // src: PC_PDB_2019 (BSPlatform::BSAsyncRequestBase, reduced: its destructor is not inlined here)
 class BSAsyncRequestBase

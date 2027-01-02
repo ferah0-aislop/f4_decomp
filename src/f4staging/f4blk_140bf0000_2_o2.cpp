@@ -6,6 +6,7 @@
 #include "BSPointerHandle.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140bf2130
 namespace f4m_140bf2130 {
@@ -163,7 +164,6 @@ struct PickRefUpdateEvent {
     bool placementReferenceChanged;
 };
 
-enum BSEventNotifyControl { kContinue };
 template <class T> class BSTEventSource;
 template <class T> class BSTEventSink {
 public:

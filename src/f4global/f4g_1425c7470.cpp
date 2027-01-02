@@ -4,15 +4,12 @@
 #include <functional>
 #include <new>
 #include <typeinfo>
+#include "BSPlatform_BNetResult.h"
 
 // BSPlatform/BSCreationClubManager.cpp
 
 namespace BSPlatform
 {
-    enum BNetResult
-    {
-        kNetResult_Ok = 0
-    };
 
     class BSCreation
     {

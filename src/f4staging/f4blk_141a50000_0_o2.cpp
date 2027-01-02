@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
+#include "hkbInternal_hks_Metamethod.h"
 
 // @f4 0x141a50020
 namespace f4m_141a50020 {
@@ -543,9 +544,8 @@ namespace hks {
 
 struct Metatable {};
 
-enum Metamethod : int {
-    METAMETHOD_MODE = 0
-};
+using ::hkbInternal::hks::Metamethod;
+using ::hkbInternal::hks::METAMETHOD_MODE;
 
 struct HashTable {
     uint8_t reserved[0x10];
@@ -1141,9 +1141,7 @@ struct HksObject {
 
 namespace hks {
 
-enum Metamethod {
-    MM_INDEX = 1
-};
+using ::hkbInternal::hks::Metamethod;
 
 struct HashTable {
     uint8_t unk00[0x10];
@@ -1347,9 +1345,7 @@ struct HksObject {
 
 namespace hks {
 
-enum Metamethod {
-    MM_INDEX = 1
-};
+using ::hkbInternal::hks::Metamethod;
 
 struct HashTable {
     uint8_t unk00[0x10];

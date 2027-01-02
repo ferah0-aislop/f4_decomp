@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "hkbInternal_HksObjectType.h"
 
 // @f4 0x141a41160
 namespace f4m_141a41160 {
@@ -22,10 +23,8 @@ void FUN_141a41160(int* piStart, int* piEnd, int iLength) {
 namespace f4m_141a411a0 {
 namespace hkbInternal
 {
-    enum HksObjectType
-    {
-        HKS_TNUMBER = 3
-    };
+    using ::hkbInternal::HksObjectType;
+    using ::hkbInternal::HKS_TNUMBER;
 
     union HksValue
     {
@@ -581,9 +580,8 @@ const StructProto* findProto(lua_State* s, InternString* name);
 
 const char* luaL_checklstring(lua_State* s, int narg, unsigned __int64* len);
 
-enum HksObjectType {
-    TBOOLEAN = 1
-};
+using ::hkbInternal::HksObjectType;
+using ::hkbInternal::TBOOLEAN;
 
 union HksValue {
     hks::InternString* str;

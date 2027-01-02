@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140a356b0
 namespace f4m_140a356b0 {
@@ -167,11 +168,6 @@ public:
 class DisplayFatigueWarningEvent {
 public:
     bool display;
-};
-
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
 };
 
 template <class Event> class BSTEventSource;

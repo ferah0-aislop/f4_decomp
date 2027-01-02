@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bc94d0
 #pragma push_macro("SF_INLINE")
@@ -227,11 +228,6 @@ void TerminalMenu::SetHeaderText()
 // @f4 0x140bc9a10
 namespace f4m_140bc9a10 {
 // TerminalMenu::UpdateBackButtonText
-
-enum UI_MESSAGE_TYPE
-{
-    MESSAGE_TYPE_6 = 6
-};
 
 
 class BSUIMessageData

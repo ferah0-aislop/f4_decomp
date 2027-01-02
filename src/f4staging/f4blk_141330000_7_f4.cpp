@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x141337010
 namespace f4m_141337010 {
@@ -205,12 +206,6 @@ struct Unknown141337600ContextScope {
     ~Unknown141337600ContextScope() { DAT_146a8c9c0 = saved; }
 
     uint32_t saved;
-};
-
-// What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
-enum BSEventNotifyControl {
-    BSEventNotify_Continue = 0,
-    BSEventNotify_Stop = 1
 };
 
 template <class T>

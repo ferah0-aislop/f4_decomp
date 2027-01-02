@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x1428185f0
 namespace f4m_1428185f0 {
@@ -114,7 +115,8 @@ BSImagespaceShaderLensFlare::BSImagespaceShaderLensFlare()
 namespace f4m_1428189b0 {
 class BSTriShape;
 namespace BSGraphics {
-enum TextureFilterMode { TEXTURE_FILTER_MODE_NEAREST };
+using ::BSGraphics::TextureFilterMode;
+using ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST;
 }
 class ImageSpaceManager;
 class ImageSpaceEffectParam;

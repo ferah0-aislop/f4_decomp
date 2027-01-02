@@ -22,6 +22,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x140c24390
 namespace f4m_140c24390 {
@@ -71,12 +72,6 @@ namespace LocalMapCameraUpdate
 {
     struct Event;
 }
-
-// What an event sink answers the event source with
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0   // src: reasoned (the answer this handler gives)
-};
 
 // A reference handle.  The engine's handle copies itself, so one returned by value travels through a hidden pointer.
 // src: PC_PDB_2019 class layouts (the form of the kit's BSPointerHandle.h)

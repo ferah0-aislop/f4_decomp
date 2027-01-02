@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x14129dc00
 namespace f4m_14129dc00 {
@@ -520,11 +521,6 @@ float Float0To1();
 namespace InterfaceStrings {
 const BSFixedString& QLockpickingMenu();
 }
-
-// src: PC_PDB_2019 0x14204cb90
-enum UI_MESSAGE_TYPE {
-    kHide = 3
-};
 
 class UIMessageQueue {
 public:

@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140c1f010
 namespace f4m_140c1f010 {
@@ -638,8 +639,6 @@ class UI {
 public:
     bool GetMenuOpen(const BSFixedString&);
 };
-
-enum UI_MESSAGE_TYPE { kUpdate, kShow };
 
 class UIMessageQueue {
 public:

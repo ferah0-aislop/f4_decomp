@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 #define SF_NOVTABLE __declspec(novtable)
 
@@ -178,11 +179,6 @@ namespace Scaleform
             virtual void vf60();
             virtual void vf68();
             virtual void ImageUpdated();
-        };
-
-        enum ImageFormat
-        {
-            Image_None
         };
 
         template <class T>

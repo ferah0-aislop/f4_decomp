@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14213b320
 namespace f4m_14213b320 {
@@ -79,10 +80,7 @@ namespace Scaleform
 namespace Render
 {
 
-enum ImageFormat
-{
-    ImgFormat_None = 0
-};
+using ::Scaleform::Render::ImageFormat;
 
 class ImagePlane
 {
@@ -346,11 +344,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat {
-    Image_None = 0,
-    Image_Y8_U8_V8 = 0xc8,
-    Image_Y8_U8_V8_A8 = 0xc9
-};
+using ::Scaleform::Render::ImageFormat;
 
 class Palette;
 
@@ -642,10 +636,7 @@ namespace Scaleform { namespace Render
 {
     class Palette;
 
-    enum ImageFormat
-    {
-        Image_None = 0
-    };
+    using ::Scaleform::Render::ImageFormat;
 
     template<class C>
     class Ptr
@@ -1429,7 +1420,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat { Image_None = 0 };
+using ::Scaleform::Render::ImageFormat;
 
 struct ImageSize
 {

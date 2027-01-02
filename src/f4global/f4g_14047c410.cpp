@@ -10,12 +10,8 @@
 #include "BSPointerHandle.h"
 #include "BaseExtraList.h"
 #include "BSAutoReadLock.h"
+#include "EXTRA_DATA_TYPE.h"
 
-
-enum EXTRA_DATA_TYPE {
-    EXTRA_USED_MARKERS = 0x12,
-    EXTRA_RESERVED_MARKERS = 0x7e
-};
 
 
 class ExtraDataList : public BSIntrusiveRefCounted {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <math.h>
+#include "Scaleform_Render_StateType.h"
 
 // @f4 0x1421e5320
 namespace f4m_1421e5320 {
@@ -618,11 +619,8 @@ namespace f4m_1421e5940 {
 namespace Scaleform {
 namespace Render {
 
-enum StateType
-{
-    State_None,
-    State_Filter = 3
-};
+using ::Scaleform::Render::StateType;
+using ::Scaleform::Render::State_Filter;
 
 class State {};
 

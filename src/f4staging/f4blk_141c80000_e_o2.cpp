@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiPointer.h"
 #include "NiNode.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x141c8e0c0
 namespace f4m_141c8e0c0 {
@@ -67,10 +68,8 @@ namespace BSModelDB
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        EC_NONE = 0
-    };
+    using ::BSResource::ErrorCode;
+    using ::BSResource::EC_NONE;
 
     struct EntryBase
     {

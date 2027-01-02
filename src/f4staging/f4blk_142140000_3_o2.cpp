@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142143050
 namespace f4m_142143050 {
@@ -1093,7 +1094,7 @@ public:
 
 namespace Render {
 
-enum ImageFormat { Image_None };
+using ::Scaleform::Render::ImageFormat;
 
 template <class T>
 class Size
@@ -1222,10 +1223,8 @@ namespace Scaleform
 {
 namespace Render
 {
-enum ImageFormat
-{
-    imageFormatNone = 0
-};
+using ::Scaleform::Render::ImageFormat;
+using ::Scaleform::Render::imageFormatNone;
 
 struct TextureManager
 {
@@ -1258,10 +1257,7 @@ namespace Scaleform
 {
     namespace Render
     {
-        enum ImageFormat
-        {
-            kImageFormatNone = 0
-        };
+        using ::Scaleform::Render::ImageFormat;
 
         namespace D3D1x
         {
@@ -1573,7 +1569,7 @@ namespace Scaleform
 {
 namespace Render
 {
-    enum ImageFormat { Image_None = 0 };
+    using ::Scaleform::Render::ImageFormat;
 namespace D3D1x
 {
     class TextureManager

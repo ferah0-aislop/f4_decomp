@@ -23,6 +23,7 @@
 #include "NiObjectNET.h"
 #include "NiTObjectArray.h"
 #include "NiUpdateData.h"
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140d3ab00
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -93,7 +94,7 @@ public:
 };
 
 namespace BSResource {
-enum ErrorCode {};
+using ::BSResource::ErrorCode;
 }
 namespace BSModelDB {
 struct DBTraits {

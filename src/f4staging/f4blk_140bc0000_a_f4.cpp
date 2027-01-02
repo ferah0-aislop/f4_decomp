@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bca2c0
 namespace f4m_140bca2c0 {
@@ -639,10 +640,6 @@ unsigned char SetStoredPointerKindEight(void* stored, void* value);
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
 
-// What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kUserEvent = 6,
-};
 // The data of a UI message.  src: PC_PDB_2019 (class name)
 class BSUIMessageData {
 public:

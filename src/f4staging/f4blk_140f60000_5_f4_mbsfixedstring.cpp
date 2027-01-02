@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new.h>
 #include <string.h>
+#include "BSResource_ErrorCode.h"
 
 // @f4 0x140f65360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -138,10 +139,7 @@ public:
 
 namespace BSResource
 {
-    enum ErrorCode
-    {
-        ErrorCode_Success = 0
-    };
+    using ::BSResource::ErrorCode;
     class Location;
 
     class Stream

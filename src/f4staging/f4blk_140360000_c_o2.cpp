@@ -5,6 +5,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "BSReadWriteLock.h"
+#include "BSEventNotifyControl.h"
 
 // @f4 0x14036c040
 namespace f4m_14036c040 {
@@ -362,11 +363,6 @@ namespace BSResource {
         struct ClearRegistryEvent;
     }
 }
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0
-};
 
 namespace BGSCombinedCellGeometryDB {
     class CDX : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent>

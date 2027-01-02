@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
+#include "BSPlatform_BNetResult.h"
 
 // src: PC_PDB_2019 0x142585c20
 // std::function<void (BSPlatform::BNetResult, unsigned __int64, char const*)>'s constructor from the
@@ -26,7 +27,6 @@ inline void* operator new(size_t size)
 }
 
 namespace BSPlatform {
-enum BNetResult { kNetOk = 0 };
 
 class BSModsManager {
 public:

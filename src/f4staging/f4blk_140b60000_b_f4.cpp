@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "Setting.h"
+#include "ModManager_ASYNC_REQUEST_TYPE.h"
 
 // @f4 0x140b6b5c0
 #pragma push_macro("SF_INLINE")
@@ -613,9 +614,8 @@ extern uint64_t DAT_145b5b6d8;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum ASYNC_REQUEST_TYPE : unsigned int {
-        kGetLegalDocuments = 21,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kGetLegalDocuments;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
     struct AsyncModRequest {
@@ -747,9 +747,8 @@ extern BSPlatform::BSBethesdaPlatform* DAT_145a679f0;
 // The mod manager menu's functions.  src: PC_PDB_2019 (namespace name)
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
-    enum ASYNC_REQUEST_TYPE {
-        kAcceptLegalDocument = 0x16,
-    };
+    using ::ModManager::ASYNC_REQUEST_TYPE;
+    using ::ModManager::kAcceptLegalDocument;
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {

@@ -15,6 +15,8 @@
 #include "BSGraphics_DepthStencilDepthMode.h"
 #include "BSGraphics_DepthStencilStencilMode.h"
 #include "D3D11_MAP.h"
+#include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_TextureFilterMode.h"
 
 // @f4 0x14288d100
 #pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
@@ -186,23 +188,16 @@ public:
 namespace BSGraphics
 {
     // src: PDB 1.10.155 (type and members)
-    enum TextureAddressMode
-    {
-        TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T = 0,
-        TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T = 1,
-        TEXTURE_ADDRESS_MODE_WRAP_S_CLAMP_T = 2,
-        TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T = 3
-    };
+    using ::BSGraphics::TextureAddressMode;
+    using ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T;
+    using ::BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T;
 
     // src: PDB 1.10.155 (type and members)
-    enum TextureFilterMode
-    {
-        TEXTURE_FILTER_MODE_NEAREST = 0,
-        TEXTURE_FILTER_MODE_BILERP = 1,
-        TEXTURE_FILTER_MODE_TRILERP = 2,
-        TEXTURE_FILTER_MODE_ANISO = 3,
-        TEXTURE_FILTER_MODE_COMP_BILERP = 4
-    };
+    using ::BSGraphics::TextureFilterMode;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_NEAREST;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_BILERP;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_TRILERP;
+    using ::BSGraphics::TEXTURE_FILTER_MODE_ANISO;
 
     // src: PDB 1.10.155 (type and members)
     enum ConstantGroupLevel

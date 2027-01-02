@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiPointer.h"
+#include "BSResource_ErrorCode.h"
 
 class NiNode;
 class BGSStaticCollection;
@@ -38,12 +39,6 @@ namespace BSResource
         }
 
         unsigned int uiDir;
-    };
-
-    enum ErrorCode
-    {
-        EC_NONE = 0,
-        EC_UNSUPPORTED = 8
     };
 
     struct EntryBase;
