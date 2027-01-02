@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_ABSOLUTEINDEX_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1422a10d0
@@ -206,12 +208,7 @@ private:
     bool Result;
 };
 
-class AbsoluteIndex {
-public:
-    explicit AbsoluteIndex(SPInt ind) : Index(ind) {}
-
-    SPInt Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 extern "C" {
 void FUN_142065d50(Value* self, Object* v);
@@ -506,7 +503,7 @@ Scaleform::GFx::AS3::Instances::fl_utils::Proxy::ExecutePropertyUnsafe(
             callPropertyInd = GetMethodInd("callProperty");
         }
 
-        const Value funct = GetTraits().GetVT().GetValue(AbsoluteIndex(callPropertyInd));
+        const Value funct = GetTraits().GetVT().GetValue(AbsoluteIndex(static_cast<long long>(callPropertyInd)));
         Pickable<Instances::fl::Array> array = vm.MakeArray();
         array->Append(argc, argv);
 

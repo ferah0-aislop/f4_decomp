@@ -207,7 +207,7 @@ CheckResult Proxy::DeleteProperty(const Multiname &prop_name) {
     VM &vm = *pTraits->pVM;
     if (deletePropertyInd < 0)
       deletePropertyInd = GetMethodInd("deleteProperty");
-    Value funct = pTraits->GetVT().GetValue(deletePropertyInd), result, name;
+    Value funct = pTraits->GetVT().GetValue(AbsoluteIndex(static_cast<long long>(deletePropertyInd))), result, name;
     if (!MakeName(prop_name, name))
       return false;
     vm.Execute(funct, FUN_142065d50(this), result, 1, &name);

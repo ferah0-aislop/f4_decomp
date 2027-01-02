@@ -1,7 +1,7 @@
 // Scaleform::GFx::AS3::AbsoluteIndex.h: Scaleform::GFx::AS3::AbsoluteIndex
 // Written by FDecomp from 250 copies, the image and the units' names.
 // No remark: place and size are proven, or a slot's name; types and members' names are what
-// most copies write. "by copies": a proposal, to confirm once for all 16 lines;
+// most copies write. "by copies": a proposal, to confirm once for all 15 lines;
 // "open": nobody knows.
 // Opt-in, as a declared one changes how the class is passed: #define one of these before the first #include.
 // SCALEFORM_GFX_AS3_ABSOLUTEINDEX_CONSTRUCTOR_MEMBERS: 165 of 250 copies
@@ -27,7 +27,7 @@ public:
     AbsoluteIndex(GlobalSlotIndex ind);   // shown, 28 copies; no body: 25 of 28 only declare it; by copies
     AbsoluteIndex() : Index(-1) {}   // shown, 3 of 4 copies; by copies
     explicit AbsoluteIndex(unsigned long ind);   // shown, 3 copies; no body: the header has no member for Index; by copies
-    AbsoluteIndex(long i) : Index(i) {}   // shown, 1 of 1 copies; by copies
+    // left out: AbsoluteIndex(long i): in 1 copy, which cites nothing; none of those that cite the PDB has it
 #endif
 
     // By copies: how many write it so, of those that have it.
