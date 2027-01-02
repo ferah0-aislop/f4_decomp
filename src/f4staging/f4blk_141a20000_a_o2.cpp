@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
 
 // @f4 0x141a2a040
 namespace f4m_141a2a040 {
@@ -479,11 +480,7 @@ namespace hkbInternal
             T* m_top;
         };
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         struct BinOperatorEnum
         {

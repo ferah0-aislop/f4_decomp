@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "CombatRange.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141108670
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -316,10 +317,6 @@ template <class Goal, class Search> struct CombatPathRequestGeneric {
 };
 typedef CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>
     PathRequest;
-struct BGSWorldLocation {
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 struct CombatPathDestinationLocation {
   BGSWorldLocation Location;
   float fRadius;

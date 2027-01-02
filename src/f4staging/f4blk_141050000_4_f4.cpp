@@ -18,6 +18,7 @@
 #include "MagicItem.h"
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -1080,7 +1081,6 @@ public:
     NiPointer<Actor> spCachedTarget;
 };
 
-class CombatBehaviorThread;
 
 // Runs the behavior trees of one actor.  src: PC_PDB_2019 CombatBehaviorController (layout)
 class CombatBehaviorController {
@@ -1099,13 +1099,6 @@ public:
     uint32_t capacityAndFlag;
 };
 
-// The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack {
-public:
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 class CombatBehaviorTreeNode;
 
@@ -1126,28 +1119,6 @@ public:
     BSTArrayBase base;
 };
 
-// A thread running a combat behavior tree.  src: PC_PDB_2019 CombatBehaviorThread (layout)
-class CombatBehaviorThread {
-public:
-    // An object on the stack of a thread.  src: PC_PDB_2019 CombatBehaviorThread::ObjectPtr
-    class ObjectPtr {
-    public:
-        CombatBehaviorThread* pThread;
-        uint32_t uiStackIndex;
-    };
-
-    CombatBehaviorStack Stack;
-    Unknown141054f80FrameArray StackFrameArray;
-    uint32_t uiStackPosition;
-    ObjectPtr ContextPtr;
-    const CombatBehaviorTreeNode* pCurrentNode;
-    const CombatBehaviorTreeNode* pPreviousNode;
-    int32_t eStatus;
-    int32_t eState;
-    int32_t Flags;
-    uint32_t uiThreadID;
-    CombatBehaviorController* pController;
-};
 
 // The behavior thread of the current OS thread.
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;

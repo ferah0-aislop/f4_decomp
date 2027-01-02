@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb3310
 #pragma push_macro("g_vectorfConstants")
@@ -48,11 +49,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 struct MethodINVERT {};
 class hclMeshMeshDeformOperator : public hclOperator {

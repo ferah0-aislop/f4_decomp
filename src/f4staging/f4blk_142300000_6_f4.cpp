@@ -748,9 +748,6 @@ class HashLH
 }
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -1179,9 +1176,6 @@ class StackMemPool : AFP
 }
 namespace Scaleform {
 class FmtResource
-{
-};
-class Formatter : public FmtResource
 {
 };
 }

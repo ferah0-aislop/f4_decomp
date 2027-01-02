@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420a4460
 namespace f4m_1420a4460 {
@@ -944,22 +945,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

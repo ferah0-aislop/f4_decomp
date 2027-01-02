@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ACTOR_STANCE.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411c2150
 namespace f4m_1411c2150 {
@@ -771,10 +772,6 @@ public:
   };
 };
 
-struct CombatBehaviorStack {
-  char *pBuffer;
-  unsigned uiBufferSize, uiSize;
-};
 class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {
   struct StackFrame {

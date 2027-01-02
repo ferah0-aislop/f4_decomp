@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 
 // @f4 0x141a361a0
@@ -46,10 +47,7 @@ struct ChunkHeader
     unsigned __int64 m_header1;
 };
 
-struct GenericChunkHeader
-{
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 class InternString : public GenericChunkHeader
 {

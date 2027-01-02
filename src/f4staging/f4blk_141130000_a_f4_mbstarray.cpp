@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14113ac90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,12 +26,6 @@ class TESObjectWEAP;
 
 
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 kLocation;
-	void* pWorldSpace;
-};
 
 class TESObjectREFR : public TESForm
 {

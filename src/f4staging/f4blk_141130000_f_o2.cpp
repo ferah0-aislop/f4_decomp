@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "VisitAction.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x14113f150
 namespace f4m_14113f150 {
@@ -684,24 +685,6 @@ public:
     uint32_t size;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7fd0(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7c40(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7be0();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;

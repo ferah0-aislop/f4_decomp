@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141106320
 namespace f4m_141106320 {
@@ -1110,11 +1111,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrame {
   const void *node;

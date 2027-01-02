@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a38040
 namespace f4m_141a38040 {
@@ -801,10 +802,7 @@ struct HksObject
 
 namespace hks
 {
-struct GenericChunkHeader
-{
-    uintptr_t flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {

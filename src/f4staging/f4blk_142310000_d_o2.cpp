@@ -8,6 +8,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x14231d210
 namespace f4m_14231d210 {
@@ -18,22 +19,7 @@ using ::Scaleform::Render::ShapePathType;
 using ::Scaleform::Render::Shape_EndShape;
 using ::Scaleform::Render::Shape_NewPath;
 
-struct ShapePosInfo {
-    unsigned int Pos;           // 0x00
-    int StartX;                 // 0x04
-    int StartY;                 // 0x08
-    int LastX;                  // 0x0c
-    int LastY;                  // 0x10
-    unsigned int FillBase;      // 0x14
-    unsigned int StrokeBase;    // 0x18
-    unsigned int NumFillBits;   // 0x1c
-    unsigned int NumStrokeBits; // 0x20
-    unsigned int Fill0;         // 0x24
-    unsigned int Fill1;         // 0x28
-    unsigned int Stroke;        // 0x2c
-    float Sfactor;              // 0x30
-    bool Initialized;           // 0x34
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 } // namespace Render
 

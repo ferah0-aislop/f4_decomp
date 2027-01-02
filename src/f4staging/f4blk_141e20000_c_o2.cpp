@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141e2c540
 namespace f4m_141e2c540 {
@@ -80,12 +81,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {
@@ -443,12 +438,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_type;
-};
 
 class SimdVertexFrameUpdateInput
 {

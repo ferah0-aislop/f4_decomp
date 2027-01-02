@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb1c30
 namespace f4m_141eb1c30 {
@@ -68,12 +69,6 @@ public:
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositionsPrevious;  // 0x28
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;       // 0x10
-    unsigned int m_type;      // 0x18
-};
 
 class hclMoveParticlesOperator : public hclOperator
 {

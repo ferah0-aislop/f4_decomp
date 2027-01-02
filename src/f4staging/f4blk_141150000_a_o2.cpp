@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <float.h>
 #include "NiRefObject.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x14115a020
 namespace f4m_14115a020 {
@@ -263,13 +264,6 @@ struct CombatBehaviorPerchAttack {
 
 };
 
-struct CombatBehaviorThread {
-    char* stack;
-    unsigned capacity;
-    unsigned size;
-    unsigned char stackState[0x110];
-    unsigned frameOffset;
-};
 
 extern void FUN_141151da0(CombatBehaviorPerchAttack*);
 
@@ -292,11 +286,11 @@ template <>
 // src: PC_PDB_2019 0x14115a1d0
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::Exit(CombatBehaviorThread* apThread) const
 {
-    FUN_141151da0(reinterpret_cast<CombatBehaviorPerchAttack*>(apThread->stack + apThread->frameOffset));
+    FUN_141151da0(reinterpret_cast<CombatBehaviorPerchAttack*>(apThread->Stack.pBuffer + apThread->uiStackPosition));
     const unsigned size = sizeof(CombatBehaviorPerchAttack);
-    CombatBehaviorPerchAttack* frame = reinterpret_cast<CombatBehaviorPerchAttack*>(apThread->stack + (apThread->size - size));
+    CombatBehaviorPerchAttack* frame = reinterpret_cast<CombatBehaviorPerchAttack*>(apThread->Stack.pBuffer + (apThread->Stack.uiSize - size));
     frame->~CombatBehaviorPerchAttack();
-    apThread->size -= size;
+    apThread->Stack.uiSize -= size;
 }
 }   // namespace f4m_14115a1d0
 

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1422a25a0
@@ -320,18 +322,11 @@ uint8_t FUN_1422a2880(Container_1422a2880* container, uint32_t index)
 namespace f4m_1422a2bb0 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    unsigned char pad[0x18];
-    unsigned int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
-struct AbsoluteIndex
-{
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 struct Value
 {

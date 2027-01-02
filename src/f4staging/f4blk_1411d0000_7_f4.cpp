@@ -18,6 +18,8 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1411d72b0
 namespace f4m_1411d72b0 {
@@ -623,13 +625,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -774,21 +769,6 @@ public:
     uint32_t size;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7c40(uint32_t child);
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
-    uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
-    uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
-};
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
 // src: reasoned (the data size at +0x18)

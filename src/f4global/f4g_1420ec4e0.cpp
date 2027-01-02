@@ -1,10 +1,10 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 struct MemoryHeap;
 namespace GFx {
-struct ASStringNode;
 namespace AS3 {
 class VM;
 class Value;
@@ -58,20 +58,6 @@ struct ArrayDataDH
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    unsigned int RefCount;
-
-    void ReleaseNode() { FUN_1421aca00(this); }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
 
 struct ASString
 {

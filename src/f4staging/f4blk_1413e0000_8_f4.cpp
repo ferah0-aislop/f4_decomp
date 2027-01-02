@@ -12,6 +12,7 @@
 #include "BGSLocation.h"
 #include "GameScript_FormOrInventoryObj.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1413e8150
 namespace f4m_1413e8150 {
@@ -89,7 +90,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -362,7 +362,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {

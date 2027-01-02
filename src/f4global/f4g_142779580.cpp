@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRIPT_BYTECODE_ARGUMENT_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
@@ -7,6 +8,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSScript_ByteCode_Argument.h"
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
@@ -168,38 +170,6 @@ namespace BSScript
 
     namespace ByteCode
     {
-        class Argument
-        {
-        public:
-            enum Type
-            {
-                kNone = 0,
-                kIdentifier = 1,
-                kString = 2,
-                kInt = 3,
-                kFloat = 4,
-                kBool = 5,
-                kLocalVar = 6,
-                kMemberVar = 7,
-                kStackSelf = 8
-            };
-
-            Argument()
-            {
-                *reinterpret_cast<unsigned __int64*>(this) = 0;
-                memset(cValBuffer, 0, sizeof(cValBuffer));
-            }
-            ~Argument()
-            {
-                if (eType == kIdentifier || eType == kString || eType == kStackSelf)
-                    reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
-            }
-
-            static bool ReadBitStream(Argument& arArgument, BSBitReader& arReader, unsigned int auiLocalBits, unsigned int auiMemberBits);
-
-            Type eType;            // +0x00
-            char cValBuffer[8];    // +0x04
-        };
     }
 
     namespace Internal

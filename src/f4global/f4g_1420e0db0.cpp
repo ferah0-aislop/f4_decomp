@@ -4,6 +4,8 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -346,26 +348,6 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
 
 namespace AS3
 {
@@ -508,12 +490,6 @@ public:
     unsigned char unknown030[0x10];
 };
 
-// src: PDB 1.10.155 (class, member Index)
-class AbsoluteIndex
-{
-private:
-    __int64 Index;
-};
 
 // src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructors, the destructor, the kind
 // enumerators, TraceNullType, GetKind, SetTraceNullType, SetWith, the reference helpers, AddRef,

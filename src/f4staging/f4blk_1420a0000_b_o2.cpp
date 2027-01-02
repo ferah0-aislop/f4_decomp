@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1420ab110
@@ -331,11 +332,7 @@ public:
     unsigned char m_value[16];  // +0x10
 };
 
-// A method-table index: one 64-bit index by value.
-class AbsoluteIndex {
-public:
-    __int64 Index;   // +0x00
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 // A method table: the traits pointer, then the block of methods.
 class VTable {

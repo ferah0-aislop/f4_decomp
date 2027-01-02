@@ -245,7 +245,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -518,7 +517,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -791,7 +789,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1063,7 +1060,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1470,7 +1466,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1743,7 +1738,6 @@ class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -2015,7 +2009,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {

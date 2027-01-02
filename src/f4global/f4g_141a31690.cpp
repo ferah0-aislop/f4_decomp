@@ -1,5 +1,7 @@
 #include "f4_common.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
 
 // src: PC_PDB_2019 and the related generic-key assignment function.
 namespace hkbInternal {
@@ -32,9 +34,6 @@ struct HksObject {
 };
 
 namespace hks {
-struct GenericChunkHeader {
-    unsigned __int64 m_flags;
-};
 
 struct ChunkHeader : GenericChunkHeader {
     ChunkHeader* m_next;
@@ -57,20 +56,6 @@ struct CallStack {
     void growApiStack(::hkbInternal::lua_State*, int);
 };
 
-struct HksGcWeights {
-    int m_removeString;
-    int m_finalizeUserdataNoMM;
-    int m_finalizeUserdataGcMM;
-    int m_cleanCoroutine;
-    int m_removeWeak;
-    int m_markObject;
-    int m_traverseString;
-    int m_traverseUserdata;
-    int m_traverseCoroutine;
-    int m_traverseWeakTable;
-    int m_freeChunk;
-    int m_sweepTraverse;
-};
 
 struct ResumeStack {
     void* m_storage;

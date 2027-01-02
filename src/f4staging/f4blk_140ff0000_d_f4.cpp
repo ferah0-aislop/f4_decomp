@@ -13,6 +13,7 @@
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x140ffd4e0
 namespace f4m_140ffd4e0 {
@@ -22,13 +23,6 @@ class HandleManager;
 
 class TESWorldSpace;
 
-// A position and the worldspace it is in (returned by value).
-class BGSWorldLocation
-{
-public:
-	NiPoint3 Location;          // 00
-	TESWorldSpace* pWorldSpace; // 10
-};
 
 class TESObjectREFR : public TESForm
 {

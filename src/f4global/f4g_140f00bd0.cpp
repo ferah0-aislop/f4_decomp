@@ -4,12 +4,14 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BGSWORLDLOCATION_COPY_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSPointerHandle.h"
 #include "CFilter.h"
 #include "ACTOR_LIFE_STATE.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BGSWorldLocation.h"
 
 class TESObjectREFR;
 
@@ -105,15 +107,6 @@ public:
     unsigned int bInSyncAnim : 1;
 };
 
-// src: PDB 1.10.155 (the members at their offsets, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const BGSWorldLocation& aLocation) : Point(aLocation.Point), pSpace(aLocation.pSpace) {}
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155 (Clear, DestructItems of the scrap-allocated array; its destructor frees the buffer)
 template <class TElement, class TAllocator> class BSTArray;

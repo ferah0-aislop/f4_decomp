@@ -4,6 +4,8 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142176310
@@ -24,18 +26,7 @@ namespace Scaleform
 
 	namespace GFx
 	{
-		class ASStringNode
-		{
-		public:
-			void ReleaseNode();
-			void Release()
-			{
-				if (--RefCount == 0)
-					ReleaseNode();
-			}
-			uint8_t unk00[0x18];
-			int RefCount;  // 18
-		};
+		using ::Scaleform::GFx::ASStringNode;
 
 		class ASString
 		{
@@ -113,22 +104,17 @@ namespace Scaleform
 namespace f4m_142176470 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    char pad00[0x18];
-    int32_t refCount;                   // 0x18
-    void ReleaseNode() throw();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
 public:
-    ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
-    ASString(const ASString& other) throw() : pNode(other.pNode) { ++pNode->refCount; }
+    ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
+    ASString(const ASString& other) throw() : pNode(other.pNode) { ++pNode->RefCount; }
     ~ASString() throw()
     {
         ASStringNode* node = pNode;
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             node->ReleaseNode();
     }
     ASStringNode* pNode;
@@ -438,28 +424,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    void    AddRef()
-    {
-        RefCount++;
-    }
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNodeHolder(ASStringNode* pnode = 0): pNode(pnode) {}
@@ -695,9 +660,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:
@@ -1374,28 +1337,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    void    AddRef()
-    {
-        RefCount++;
-    }
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNodeHolder(ASStringNode* pnode = 0): pNode(pnode) {}
@@ -1596,9 +1538,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:

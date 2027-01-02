@@ -16,6 +16,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14084a910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -124,12 +126,6 @@ class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -420,13 +416,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple

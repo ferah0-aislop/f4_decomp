@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdarg.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420cd1f0
 namespace f4m_1420cd1f0 {
@@ -550,23 +551,7 @@ typedef ptrdiff_t SPInt;
 
 namespace GFx {
 
-struct ASStringNode {
-    char pad[0x18];
-    uint32_t RefCount;
-    uint32_t HashFlags;
-
-    void ReleaseNode();
-
-    void AddRef() {
-        RefCount++;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:

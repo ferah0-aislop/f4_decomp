@@ -9,6 +9,8 @@
 #include "TESBoundObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140c80250
 namespace f4m_140c80250 {
@@ -217,14 +219,7 @@ struct ReferenceEffectController {
         bool (*GetEffectPersists)(ReferenceEffectController*);
     } *methods;
 };
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-    struct ExtraResolutionData;
-};
 struct SoundFormBase { virtual ~SoundFormBase(); char formData[24]; };
-class BGSSoundDescriptorForm : public SoundFormBase, public BSISoundDescriptor {
-};
 class TESModel {
 public:
     struct Methods {

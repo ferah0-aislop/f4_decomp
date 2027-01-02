@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142183030
@@ -337,9 +338,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -659,16 +658,8 @@ namespace Scaleform {
 namespace GFx {
 
 // src: PC_PDB_2019 0x1421aca00; reference count layout inferred from its callers.
-class ASStringNode
-{
-public:
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    int RefCount;
 
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: reasoned name for the string handle owned by VM::Error.
 class ASString

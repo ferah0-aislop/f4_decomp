@@ -9,6 +9,7 @@
 #include "TESBoundObject.h"
 #include "BGSKeywordForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "TESContainer.h"
 
 // @f4 0x14033a020
 namespace f4m_14033a020 {
@@ -73,11 +74,6 @@ int FUN_14033a1f0(Target** slot)
 // @f4 0x14033a210
 namespace f4m_14033a210 {
 
-class TESContainer : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 
 class BGSModelMaterialSwap : public BaseFormComponent

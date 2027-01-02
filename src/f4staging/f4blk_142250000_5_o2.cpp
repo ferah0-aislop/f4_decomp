@@ -1,17 +1,14 @@
 // src/f4staging/f4blk_142250000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142255060
 namespace f4m_142255060 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    unsigned char reserved[0x18];
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

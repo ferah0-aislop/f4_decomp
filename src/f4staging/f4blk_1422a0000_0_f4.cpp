@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422a0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_ABSOLUTEINDEX_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1422a0340
@@ -148,11 +150,7 @@ public:
   }
 };
 extern Value FUN_142065d50(Object *);
-class AbsoluteIndex {
-public:
-  __int64 index;
-  AbsoluteIndex(long i) : index(i) {}
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class VTable {
 public:
   Value GetValue(AbsoluteIndex) const;

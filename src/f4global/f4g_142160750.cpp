@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x142160750 (function name, parameter names arr, start, end and less, local names stack and Threshold)
 // src: PDB 1.10.155 (class, struct, member, method names, layouts and template arguments of the stand-in types)
@@ -64,26 +65,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
 
         // src: PDB 1.10.155 (struct, member pNode, the constructors from a node and from another holder)
         struct ASStringNodeHolder

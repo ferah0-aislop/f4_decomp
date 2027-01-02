@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 
 
 // @f4 0x1420a9140
@@ -541,11 +542,7 @@ public:
     void Assign(const ASString& s);
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 struct DynAttrsEntry
 {

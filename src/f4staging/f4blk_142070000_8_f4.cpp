@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142078190
 namespace f4m_142078190 {
@@ -19,12 +20,7 @@ public:
   } *ops;
 };
 namespace GFx {
-struct ASStringNode {
-  const char *pData;
-  void *pManager, *pNext;
-  unsigned RefCount;
-  void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString {
 public:
   ASStringNode *pNode;
@@ -353,28 +349,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode, GetManager)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            ASStringManager* GetManager() const { return pManager; }
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString;
 

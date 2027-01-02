@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include <string.h>
 #include <stdlib.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423b1af0
 namespace f4m_1423b1af0 {
@@ -63,23 +64,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (member, AddRef, Release)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, constructor, destructor, ToCStr, the comparison with text)
         class ASString
@@ -384,23 +369,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members, AddRef, Release)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, constructor, destructor, the comparison with text)
         class ASString

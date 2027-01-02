@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a420e0
 namespace f4m_141a420e0 {
@@ -151,10 +152,7 @@ struct HksObject
 
 namespace hks
 {
-struct GenericChunkHeader
-{
-    uint64_t uiUnknown00;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {

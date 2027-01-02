@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x1420c31f0
 namespace f4m_1420c31f0 {
@@ -817,23 +819,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASConstString
         {
@@ -1451,17 +1437,7 @@ enum PathEdgeType
     Edge_EndPath = 0
 };
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;

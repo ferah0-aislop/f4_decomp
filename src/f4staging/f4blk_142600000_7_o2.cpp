@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142600000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BNET_ASYNCOPERATIONPROXY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <algorithm>
+#include "bnet_AsyncOperationProxy.h"
 
 // @f4 0x142607250
 namespace f4m_142607250 {
@@ -657,16 +659,7 @@ struct AsyncOperationObserver
     void* m_mutex;
 };
 
-// src: PDB 1.10.155
-class AsyncOperationProxy
-{
-public:
-    AsyncOperationObserver m_observer;
-    unsigned __int64 m_operationId;
-
-    // Non-trivial class: it is returned in the caller's buffer.
-    ~AsyncOperationProxy();
-};
+using ::bnet::AsyncOperationProxy;
 
 // src: PDB 1.10.155
 enum EventType

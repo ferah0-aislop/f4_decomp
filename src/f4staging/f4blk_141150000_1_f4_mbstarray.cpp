@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141151370
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -413,13 +414,6 @@ public:
 // placeholder name).  src: PC_PDB_2019 0x1458cee98
 extern ProcessLists* DAT_1458cee98;
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>

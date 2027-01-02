@@ -12,6 +12,8 @@
 #include "hkbInternal_hks_Metamethod.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
 
 // @f4 0x141a03010
 namespace f4m_141a03010 {
@@ -1337,7 +1339,7 @@ namespace hkbInternal { namespace hks {
 	class GarbageCollector;
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader;
+	using ::hkbInternal::hks::GenericChunkHeader;
 }}
 namespace hkbInternal { namespace hks {
 	struct HashTable;
@@ -1346,7 +1348,7 @@ namespace hkbInternal { namespace hks {
 	struct HksClosure;
 }}
 namespace hkbInternal { namespace hks {
-	struct HksGcWeights;
+	using ::hkbInternal::hks::HksGcWeights;
 }}
 namespace hkbInternal { namespace hks {
 	struct HksGlobal;
@@ -1470,11 +1472,6 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader
@@ -1537,21 +1534,6 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	struct HksGcWeights
-	{
-		int m_removeString;
-		int m_finalizeUserdataNoMM;
-		int m_finalizeUserdataGcMM;
-		int m_cleanCoroutine;
-		int m_removeWeak;
-		int m_markObject;
-		int m_traverseString;
-		int m_traverseUserdata;
-		int m_traverseCoroutine;
-		int m_traverseWeakTable;
-		int m_freeChunk;
-		int m_sweepTraverse;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class GarbageCollector

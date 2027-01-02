@@ -5,6 +5,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x14215baf0
@@ -468,22 +470,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
 struct ASStringNodeHolder
 {
     ASStringNode*  pNode;
@@ -676,9 +662,6 @@ namespace InstanceTraits
     class Traits;
 }
 class CheckResult
-{
-};
-struct ThunkInfo
 {
 };
 class Value
@@ -883,9 +866,6 @@ typedef ArrayLH<Instances::fl::GlobalObject*> TGlobalObjects;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class AbsoluteIndex
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 template <int Stat = Stat_Default_Mem>

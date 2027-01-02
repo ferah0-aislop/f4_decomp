@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423c8e20
 namespace f4m_1423c8e20 {
@@ -151,25 +152,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (members, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            const char* pData;
-            ASStringManager* pManager;
-            uint8_t unknown010[0x8];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         class ASStringNodeHolder

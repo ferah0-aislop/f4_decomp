@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include <new>
 #include <utility>
+#include "BGSWorldLocation.h"
 
 // @f4 0x140e64460
 namespace f4m_140e64460 {
@@ -18,14 +19,6 @@ namespace f4m_140e64460 {
 
 class Actor;
 
-class BGSWorldLocation
-{
-public:
-    float fX;
-    float fY;
-    float fZ;
-    void* pWorldSpace;
-};
 
 class AITimeStamp
 {

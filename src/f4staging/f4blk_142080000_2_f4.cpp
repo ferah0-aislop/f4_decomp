@@ -3,6 +3,7 @@
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142082630
@@ -647,13 +648,7 @@ namespace GFx
 {
 class DisplayObject;
 
-struct ASStringNode
-{
-    void ReleaseNode();
-
-    unsigned char pad00[0x18];
-    unsigned int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 extern void* DAT_142ee6020[];
 extern void* DAT_142ee5620[];
@@ -45,14 +46,6 @@ public:
 
 }}
 namespace GFx {
-struct ASStringNode {
-    void* pData;
-    void* pLower;
-    unsigned __int64 Size;
-    long RefCount;
-    void ReleaseNode() throw();
-    void Release() throw() { if (--RefCount == 0) ReleaseNode(); }
-};
 namespace AS3 {
 class VM {
 public:

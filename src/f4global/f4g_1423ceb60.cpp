@@ -1,32 +1,10 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform { namespace GFx {
 
 class ASStringManager;
 
-class ASStringNode
-{
-public:
-    const char* pData;
-    ASStringManager* pManager;
-    union
-    {
-        ASStringNode* pLower;
-        ASStringNode* pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-};
 
 class ASString
 {

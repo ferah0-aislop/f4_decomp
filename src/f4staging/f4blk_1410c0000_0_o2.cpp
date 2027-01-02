@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <stdint.h>
 #include "BGSSaveLoadFormHeader.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c0000
 namespace f4m_1410c0000 {
@@ -42,53 +43,6 @@ void FUN_1410c0000(Holder_14058ae00* obj, uint64_t val) {
 
 // @f4 0x1410c0090
 namespace f4m_1410c0090 {
-class CombatBehaviorThread {
-public:
-    unsigned __int64 unk0;
-    unsigned __int64 unk8;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    unsigned __int64 unk58;
-    unsigned __int64 unk60;
-    unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    unsigned __int64 unk80;
-    unsigned __int64 unk88;
-    unsigned __int64 unk90;
-    unsigned __int64 unk98;
-    unsigned __int64 unka0;
-    unsigned __int64 unka8;
-    unsigned __int64 unkb0;
-    unsigned __int64 unkb8;
-    unsigned __int64 unkc0;
-    unsigned __int64 unkc8;
-    unsigned __int64 unkd0;
-    unsigned __int64 unkd8;
-    unsigned __int64 unke0;
-    unsigned __int64 unke8;
-    unsigned __int64 unkf0;
-    unsigned __int64 unkf8;
-    unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned __int64 unk118;
-    unsigned __int64 unk120;
-    unsigned __int64 unk128;
-    unsigned __int64 unk130;
-    unsigned __int64 unk138;
-    unsigned __int64 unk140;
-    unsigned __int64 unk148;
-    unsigned int Flags;
-    unsigned int uiThreadID;
-};
 
 
 class CombatBehaviorController {

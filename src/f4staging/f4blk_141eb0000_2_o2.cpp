@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb20a0
 namespace f4m_141eb20a0 {
@@ -411,13 +412,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_operatorID;
-	hkUint32 m_type;
-};
 
 struct MethodIGNORE
 {
@@ -575,11 +569,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 struct MethodIGNORE {};
 class hclMeshMeshDeformOperator : public hclOperator {

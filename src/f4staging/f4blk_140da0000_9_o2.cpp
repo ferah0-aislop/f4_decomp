@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140da9580
 namespace f4m_140da9580 {
@@ -177,15 +179,7 @@ private:
 	unsigned char referenceTail[0x34];
 };
 
-class BSISoundDescriptor
-{
-public:
-	struct ExtraResolutionData;
-	virtual ~BSISoundDescriptor();
-};
 
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{};
 
 class BSSoundHandle
 {

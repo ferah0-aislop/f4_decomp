@@ -4,6 +4,8 @@
 #include <math.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421a3ec0
 namespace f4m_1421a3ec0 {
@@ -257,9 +259,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -331,9 +331,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:

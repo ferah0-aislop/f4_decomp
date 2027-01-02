@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142054090
 namespace f4m_142054090 {
@@ -471,22 +472,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (class, members RefCount, HashFlags, ReleaseNode)
-        class ASStringNode
-        {
-        public:
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            unsigned char unknown000[0x18];
-            int RefCount;
-            unsigned HashFlags;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode)
         class ASString
@@ -667,22 +653,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (class, members RefCount, HashFlags, ReleaseNode)
-        class ASStringNode
-        {
-        public:
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            unsigned char unknown000[0x18];
-            int RefCount;
-            unsigned HashFlags;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode)
         class ASString

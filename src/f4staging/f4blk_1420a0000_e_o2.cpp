@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1420ae0e0
@@ -514,7 +515,7 @@ public:
   }
   Value() {}
 };
-class AbsoluteIndex { public: __int64 Index; };
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class VTable { public: void* pTraits; Value* VTMethods_data; Value GetValue(AbsoluteIndex ind) const; };
 Value VTable::GetValue(AbsoluteIndex ind) const {
   Value* m = VTMethods_data + (U32)ind.Index;

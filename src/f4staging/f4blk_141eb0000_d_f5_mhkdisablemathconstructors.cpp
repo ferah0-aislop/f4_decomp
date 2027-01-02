@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141ebda30
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -188,10 +189,6 @@ public:
     __forceinline T* begin() { return m_data; }
 };
 
-class hclOperator : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_type;
-};
 class hclSimulateOperator : public hclOperator {
 public:
     unsigned m_simClothIndex, m_subSteps;

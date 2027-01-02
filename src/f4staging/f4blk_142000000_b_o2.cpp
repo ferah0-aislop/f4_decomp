@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkDebugDisplay.h"
 
 // @f4 0x14200b020
 namespace f4m_14200b020 {
@@ -33,12 +34,6 @@ namespace f4m_14200b060 {
 #define g_vectorfConstants DAT_143828450
 
 
-class hkDebugDisplay : public hkReferencedObject
-{
-public:
-    void displayLine(const hkVector4f& start, const hkVector4f& end, unsigned int color, int id, int tag);
-    void displayArrow(const hkVector4f& from, const hkVector4f& dir, unsigned int color, int id, int tag);
-};
 extern hkDebugDisplay* DAT_145b07bc8;   // hkSingleton<hkDebugDisplay>::s_instance
 extern int DAT_145b07bd0;               // debug display tag
 
@@ -77,10 +72,6 @@ namespace f4m_14200b1a0 {
 #define hkSse_floatThree DAT_142db9ea0
 #define hkSse_floatHalf DAT_142db9eb0
 
-class hkDebugDisplay {
-public:
-    void displayLine(const hkVector4f&, const hkVector4f&, unsigned, int, int);
-};
 extern hkDebugDisplay* DAT_145b07bc8;
 extern int DAT_145b07bd0;
 class BSLookAtModifierUtils {

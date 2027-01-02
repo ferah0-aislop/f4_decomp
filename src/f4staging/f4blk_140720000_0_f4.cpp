@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BGSPackageDataList.h"
 
 // @f4 0x1407201d0
 namespace f4m_1407201d0 {
@@ -40,11 +41,6 @@ public:
     bool GetFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
 };
 
-class BGSPackageDataList {
-public:
-    void Copy(const BGSPackageDataList& apSource) throw();
-    void* data[3];
-};
 
 class IProcedureTreeItem {
 public:

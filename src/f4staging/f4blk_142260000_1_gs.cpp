@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142260000_1_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142261010
@@ -24,14 +25,7 @@ public:
 } // namespace Render
 namespace GFx {
 class ASStringManager;
-class ASStringNode {
-public:
-  const char *pData;
-  ASStringManager *pManager;
-  ASStringNode *pLower;
-  unsigned long RefCount, HashFlags, Size;
-  void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString {
 public:
   ASStringNode *pNode;

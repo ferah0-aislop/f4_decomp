@@ -3,6 +3,9 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 
 
 // @f4 0x142193100
@@ -156,11 +159,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class GlobalSlotIndex
-{
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances {
 namespace fl {
@@ -219,11 +218,7 @@ public:
     VU value;                               // +0x10
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances
 {
@@ -440,11 +435,7 @@ public:
     unsigned char m_pad_0004[0x1c];         // +0x04
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 class Object
 {
@@ -530,11 +521,7 @@ namespace Scaleform
 
         namespace AS3
         {
-            class GlobalSlotIndex
-            {
-            public:
-                uint32_t unknown000;
-            };
+            using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
             class Value
             {
@@ -565,7 +552,7 @@ void FUN_1421935b0(
     Scaleform::GFx::AS3::Value& value,
     Scaleform::GFx::AS3::GlobalSlotIndex index)
 {
-    switch (index.unknown000)
+    switch (index.Index)
     {
     case 1:
         value.Assign(object->unknown038);
@@ -596,10 +583,7 @@ public:
     void SetNull();
 };
 
-class GlobalSlotIndex {
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances {
 namespace fl {
@@ -679,11 +663,7 @@ public:
     VU value;                               // +0x10
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances
 {
@@ -731,7 +711,7 @@ void Scaleform::GFx::AS3::Instances::fl::XML::GetNextPropertyValue(Scaleform::GF
 namespace f4m_1421936a0 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 class Object;
-class GlobalSlotIndex { public: unsigned Index; unsigned Get() const { return Index; } };
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 class Value {
 public:
     enum KindType { kUndefined, kBoolean, kInt, kUInt, kNumber, kString, kVTableInd, kInstanceTraits, kClassTraits, kFunction, kObject };
@@ -1627,9 +1607,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -1798,9 +1776,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:

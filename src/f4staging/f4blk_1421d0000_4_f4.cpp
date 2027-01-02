@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1421d0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_Render_Math2D_SegmentType.h"
 #include "Scaleform_Render_StrokeStyleFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x1421d47f0
@@ -262,11 +264,7 @@ class ArrayUnsafe :
 };
 }
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-    ShapePosInfo() ;
-    ShapePosInfo(unsigned pos) ;
-};
+using ::Scaleform::Render::ShapePosInfo;
 using ::Scaleform::Render::ShapePathType;
 enum PathEdgeType
 {

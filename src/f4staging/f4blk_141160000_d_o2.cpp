@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSSaveGameBuffer.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x14116d020
 namespace f4m_14116d020 {
@@ -285,12 +286,6 @@ public:
     uint32_t uiFlag;
 };
 
-class CombatBlackboard
-{
-public:
-    uint8_t pad00[0x48];
-    uint32_t uiFlags;
-};
 
 class CombatGroup
 {

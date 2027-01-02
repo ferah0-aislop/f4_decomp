@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142222000
@@ -1041,12 +1042,7 @@ public:
 
 namespace GFx {
 class ASStringManager;
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned RefCount, HashFlags, Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString {
     ASStringNode* pNode;
 public:

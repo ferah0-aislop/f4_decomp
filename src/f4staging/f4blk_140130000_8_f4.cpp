@@ -12,6 +12,7 @@
 #include "TESDescription.h"
 #include "BGSBipedObjectForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "TESContainer.h"
 
 // @f4 0x140138260
 namespace f4m_140138260 {
@@ -151,12 +152,6 @@ public:
     uint64_t uiUnknown60;   // meaning unknown
 };
 
-class TESContainer : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 class TESAIForm : public BaseFormComponent
 {

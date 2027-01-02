@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411f85f0
 namespace f4m_1411f85f0 {
@@ -185,13 +186,6 @@ struct LOADED_REF_DATA;
 class TESForm;
 class TESObjectCELL;
 
-// A world position and the cell or worldspace it belongs to (0x18 bytes).
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // 00
-    TESForm* pSpace;  // 10
-};
 
 // Path destination holding a world location and goal radius (0x20 bytes).
 class CombatPathDestinationLocation

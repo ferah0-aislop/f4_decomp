@@ -20,6 +20,8 @@
 #include "ContainerObject.h"
 #include "DEFAULT_OBJECT.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -249,14 +251,6 @@ public:
     unsigned char eState;
 };
 
-// src: PDB 1.10.155 (the sound descriptor interface, its nested resolution data)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual ~BSISoundDescriptor();
-};
 
 // src: PDB 1.10.155 (the output model interface)
 class BSISoundOutputModel
@@ -265,10 +259,6 @@ public:
     virtual ~BSISoundOutputModel();
 };
 
-// src: PDB 1.10.155 (bases)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 // src: PDB 1.10.155 (bases)
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel

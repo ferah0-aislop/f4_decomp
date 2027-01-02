@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420bb860
 namespace f4m_1420bb860 {
@@ -24,22 +25,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members, AddRef, Release)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, constructor, destructor)
         class ASString

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 
 // @f4 0x141a4b010
@@ -978,12 +979,7 @@ namespace hkbInternal
 {
 	namespace hks
 	{
-		// Header every chunk of the script heap starts with.
-		class GenericChunkHeader
-		{
-		public:
-			void* m_pChunk;      // +0x00
-		};
+		using ::hkbInternal::hks::GenericChunkHeader;
 
 		// An interned string: its length bits, a hash and the characters.
 		class InternString : public GenericChunkHeader

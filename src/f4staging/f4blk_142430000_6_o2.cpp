@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x142436670
@@ -59,24 +60,7 @@ namespace Scaleform
             Edge_MaxCoord = 5
         };
 
-        // src: PC_PDB_2019 (Scaleform::Render::ShapePosInfo)
-        struct ShapePosInfo
-        {
-            unsigned int Pos;            // 00
-            int StartX;                  // 04
-            int StartY;                  // 08
-            int LastX;                   // 0c
-            int LastY;                   // 10
-            unsigned int FillBase;       // 14
-            unsigned int StrokeBase;     // 18
-            unsigned int NumFillBits;    // 1c
-            unsigned int NumStrokeBits;  // 20
-            unsigned int Fill0;          // 24
-            unsigned int Fill1;          // 28
-            unsigned int Stroke;         // 2c
-            float Sfactor;               // 30
-            bool Initialized;            // 34
-        };
+        using ::Scaleform::Render::ShapePosInfo;
 
         // src: PC_PDB_2019 (Scaleform::Render::PathDataDecoder)
         template <class ContainerType>
@@ -197,17 +181,7 @@ namespace Render {
 
 using ::Scaleform::Render::ShapePathType;
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;

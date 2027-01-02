@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141e31d90
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -135,12 +136,6 @@ public:
     }
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    hkUint32 m_type;
-};
 static_assert(sizeof(hclOperator) == 32, "hclOperator size");
 
 class hclUpdateSomeVertexFramesOperator : public hclOperator

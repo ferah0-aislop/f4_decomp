@@ -5,6 +5,8 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "TESForm.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1407d3210
 namespace f4m_1407d3210 {
@@ -304,12 +306,6 @@ public:
     }
 };
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
 
 class BSISoundCategory
 {
@@ -356,10 +352,6 @@ namespace TESAudio
     void ClearReverbOverride();
 }
 
-// src: PC_PDB_2019 (BGSSoundDescriptorForm: its descriptor at 0x20)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 class TESFullNameStandIn
 {

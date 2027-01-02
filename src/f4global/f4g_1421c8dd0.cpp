@@ -1,5 +1,6 @@
 #include <intrin.h>
 #include <stddef.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 struct MemoryHeap {
@@ -81,13 +82,6 @@ public:
   virtual void AddProperty(const String &, const String &, int) = 0;
   virtual void PopObject() = 0;
   virtual void PopArray() = 0;
-};
-struct ASStringNode {
-  const char *pData;
-  void *pManager;
-  ASStringNode *pLower;
-  unsigned long RefCount;
-  void ReleaseNode();
 };
 class ASString {
   ASStringNode *pNode;

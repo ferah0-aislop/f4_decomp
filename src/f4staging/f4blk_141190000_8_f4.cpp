@@ -17,6 +17,8 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "CombatObjectBase.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141198420
 namespace f4m_141198420 {
@@ -381,13 +383,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -436,12 +431,6 @@ extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
 extern SettingT<GameSettingCollection> fCombatSearchCenterRadius;
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +0x00
-    TESForm* pSpace;  // +0x10
-};
 
 template <class T>
 class BSTSmartPointerIntrusiveRefCount
@@ -651,11 +640,6 @@ struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  void *pSpace;
 };
 class Actor;
 

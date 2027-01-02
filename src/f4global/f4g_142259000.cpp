@@ -3,6 +3,7 @@
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/Display/AS3_Obj_Display_BitmapData.cpp:474 (function body)
 
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 
@@ -14,18 +15,6 @@ namespace GFx {
 
 // src: Scaleform GFx 4.3.28 Src/GFx/GFx_ASString.h
 class ASStringManager;
-class ASStringNode
-{
-public:
-    const char*      pData;
-    ASStringManager* pManager;
-    ASStringNode*    pNextAlloc;
-    int              RefCount;
-    UInt32           HashFlags;
-    UInt32           Size;
-    void ReleaseNode();
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
 
 class ASString
 {

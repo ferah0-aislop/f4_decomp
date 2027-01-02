@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1422571a0
@@ -625,18 +626,9 @@ typedef int              SInt32;
 namespace GFx
 {
 
-struct ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 class ASStringManager;
 
-// One buffer of the interned string table: the node's own bookkeeping comes
-// first, its reference count sits at 0x18.
-struct ASStringNode
-{
-    char   Pad00[0x18];
-    SInt32 RefCount;        // 18
-
-    void ReleaseNode();
-};
 
 // The interned string table: hands out the node that holds a constant string's
 // bytes, and keeps a reference on it.

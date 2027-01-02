@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1423b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1423bd350
@@ -298,21 +300,7 @@ namespace Scaleform
 namespace GFx
 {
 
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int32_t RefCount;
-
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager
 {
@@ -406,10 +394,7 @@ public:
     bool HandleException;
 };
 
-struct ThunkInfo
-{
-    uint64_t data[6];
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 template <class A1, class A2>
 struct DefArgs2

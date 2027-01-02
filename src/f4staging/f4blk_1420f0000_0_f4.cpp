@@ -9,23 +9,13 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420f0040
 namespace f4m_1420f0040 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode {
-    const char* Data;
-    void* Manager;
-    void* Lowercase;
-    int RefCount;
-    unsigned Flags;
-    unsigned Size;
-
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -111,7 +101,7 @@ void Class::toString(ASString& result) {
     ASString* nameStorage = reinterpret_cast<ASString*>(storage.Bytes);
     const ASString& name = FieldAt<GetName>(*reinterpret_cast<void**>(traits), 0x20)(traits, nameStorage);
     {
-        const char* data = name.Node->Data;
+        const char* data = name.Node->pData;
         unsigned size = name.Node->Size;
         String prefix = String(DAT_142eafc08) + String(data, size);
         result = MakeString(prefix + DAT_142d38004);

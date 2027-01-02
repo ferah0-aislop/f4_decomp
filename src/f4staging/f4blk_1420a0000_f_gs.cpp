@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1420af350
 namespace f4m_1420af350 {
@@ -61,7 +62,7 @@ public:
     virtual ~RefCountBaseGC();
 };
 class GASRefCountBase : public RefCountBaseGC<328> {};
-class AbsoluteIndex { intptr_t index; };
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Slots {
     struct Pair;
     struct NameIndexTable;

@@ -5,16 +5,13 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiObject.h"
+#include "NiPosData.h"
 
 // @f4 0x141c22060
 namespace f4m_141c22060 {
 extern void* FUN_141b3d6c0(size_t size);
 extern void FUN_141b3d920(void* ptr);
 
-struct NiPosData {
-    uint8_t baseData[0x10];
-    uint32_t numKeys;
-};
 
 class NiPathInterpolator {
 public:
@@ -32,7 +29,7 @@ public:
 float NiPathInterpolator::GetTotalPathLength() const
 {
     if (m_fTotalLength < 0.0f) {
-        uint32_t numKeys = m_spPathData ? m_spPathData->numKeys : 0;
+        uint32_t numKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
         FUN_141b3d920(m_pfPartialLength);
         m_pfPartialLength = static_cast<float*>(FUN_141b3d6c0(static_cast<size_t>(numKeys) * sizeof(float)));
         m_pfPartialLength[0] = 0.0f;
@@ -358,12 +355,6 @@ struct KeyGroup
     uint8_t keySize;
 };
 
-// src: RTTI (NiPosData); its key group as nif.xml names it (Data)
-class NiPosData : public NiObject
-{
-public:
-    KeyGroup data;
-};
 
 // src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
 class NiFloatData : public NiObject

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142208670
@@ -189,24 +190,7 @@ class InteractiveObject;
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNode*  pNode;

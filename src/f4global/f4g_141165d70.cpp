@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include "NiPointer.h"
+#include "CombatBehaviorThread.h"
 
 class HandleManager;
 class BGSEquipSlot;
@@ -116,12 +117,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorThread
-{
-public:
-    unsigned char unk000[0x158];
-    CombatBehaviorController* pController;
-};
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 

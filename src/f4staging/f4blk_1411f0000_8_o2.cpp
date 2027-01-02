@@ -7,6 +7,7 @@
 #include <cstddef>
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411f84a0
 namespace f4m_1411f84a0 {
@@ -53,14 +54,7 @@ namespace f4m_1411f8520 {
 class TESForm;
 
 // A world position and the cell or world it belongs to: NiPoint3 at 0, the form at 0x10, 0x18 bytes.
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation() {}
 
-    NiPoint3 kLocation;
-    TESForm* pCellOrWorld;
-};
 
 class TESObjectREFR
 {
@@ -174,10 +168,10 @@ CombatPath* CombatPathUtilities::CreateRotatePath(
     const BGSWorldLocation* __restrict pWorldLocation = &apActor->GetWorldLocation();
     BGSWorldLocation* __restrict pLocation = &location.Location;
     location.fRadius = fRadius;
-    pLocation->kLocation.x = pWorldLocation->kLocation.x;
-    pLocation->kLocation.y = pWorldLocation->kLocation.y;
-    pLocation->kLocation.z = pWorldLocation->kLocation.z;
-    pLocation->pCellOrWorld = pWorldLocation->pCellOrWorld;
+    pLocation->Point.x = pWorldLocation->Point.x;
+    pLocation->Point.y = pWorldLocation->Point.y;
+    pLocation->Point.z = pWorldLocation->Point.z;
+    pLocation->pSpace = pWorldLocation->pSpace;
     CombatPath* path =
         CreateCombatPath<CombatPathRequestRotatePath>(apActor, location, aParameters.Flags | 0x400400);
     path->GetRequest()->Goal.SetPointToFace(arRotatePoint, DAT_145ada670 * DAT_14371c308);
@@ -192,12 +186,6 @@ class TESObjectREFR;
 class Actor;
 class TESForm;
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatPath;
 

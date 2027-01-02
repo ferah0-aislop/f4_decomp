@@ -6,6 +6,7 @@
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TBO_InstanceData.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410ae6b0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -28,12 +29,6 @@ public:
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
-class BGSWorldLocation {
-public:
-  float GetDistanceSquared(const BGSWorldLocation &arWorldLocation) const;
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 
 // Both member calls return a class through caller storage in the second argument.
 extern BGSWorldLocation *FUN_14040bcb0(const TESObjectREFR *self, BGSWorldLocation *result);

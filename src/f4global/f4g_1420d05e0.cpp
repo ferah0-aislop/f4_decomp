@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform
 {
@@ -121,23 +122,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            UInt32 RefCount;
-            UInt32 HashFlags;
-            UInt32 Size;
-
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-        };
 
         class ASStringManager
         {

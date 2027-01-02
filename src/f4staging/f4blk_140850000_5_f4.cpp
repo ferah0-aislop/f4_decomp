@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <float.h>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1408556c0
 namespace f4m_1408556c0 {
@@ -28,24 +29,6 @@ public:
     uint32_t size;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7fd0(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7c40(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7be0();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
@@ -155,21 +138,6 @@ public:
 // A buffer a saved game is read from.  src: RTTI
 class BGSLoadFormBuffer;
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7c40(uint32_t child);
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
-    uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
-    uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
-};
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
 // src: reasoned (the data size at +0x18)
@@ -262,24 +230,6 @@ public:
     uint32_t size;
 };
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7fd0(bool failed);
-    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7c40(uint32_t child);
-    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
-    void FUN_1410c7be0();
-
-    // The running node's object.  src: reasoned
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
-
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
-};
 
 // The behavior thread this game thread is running.  src: reasoned (thread-local)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;

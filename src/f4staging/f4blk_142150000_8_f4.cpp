@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142158000
 namespace f4m_142158000 {
@@ -101,14 +103,7 @@ namespace f4m_142158070 {
 namespace Scaleform { namespace GFx {
 
 class ASStringManager;
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned RefCount;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
     ASStringNode* pNode;
 public:
@@ -1096,24 +1091,7 @@ namespace GFx
 {
 class ASStringManager;
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    ASStringManager* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    unsigned HashFlags;
-    unsigned Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager
 {
@@ -1655,7 +1633,7 @@ namespace NumberUtil {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 class Value;
 

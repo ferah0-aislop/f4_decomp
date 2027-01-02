@@ -15,12 +15,8 @@
 #include "NiPointer.h"
 #include "BGSInventoryItem.h"
 #include "TBO_InstanceData.h"
+#include "BGSWorldLocation.h"
 
-class BGSWorldLocation
-{
-    NiPoint3 Position;
-    TESForm* pLocationForm;
-};
 
 
 inline void ReleaseInstance(TBO_InstanceData* apData)

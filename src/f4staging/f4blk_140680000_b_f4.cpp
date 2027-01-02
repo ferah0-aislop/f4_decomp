@@ -26,6 +26,7 @@
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
 #include "BSResource_ErrorCode.h"
+#include "TESContainer.h"
 
 // @f4 0x14068b3b0
 namespace f4m_14068b3b0 {
@@ -1074,11 +1075,6 @@ public:
     BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;
 };
 
-class TESContainer : public BaseFormComponent {
-public:
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
 
 class TESSpellList : public BaseFormComponent {
 public:

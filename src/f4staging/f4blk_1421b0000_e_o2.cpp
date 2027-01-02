@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x1421be0d0
 namespace f4m_1421be0d0 {
@@ -480,7 +481,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-struct ThunkInfo { char data[0x30]; };
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class VM { public: char pad00[0xa8]; bool HandleException; };
 
 class Value

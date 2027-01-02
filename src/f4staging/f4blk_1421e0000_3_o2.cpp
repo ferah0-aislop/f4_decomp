@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421e0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1421e3230
@@ -898,16 +899,8 @@ namespace Scaleform { namespace GFx {
 
     // The heap block behind a Scaleform string: the text and the number of
     // strings that still point at it.
-    class ASStringNode
-    {
-    public:
-        void*    pHeap;      // +0x00
-        char*    pData;      // +0x08
-        UPInt    Size;       // +0x10
-        unsigned RefCount;   // +0x18
 
-        void ReleaseNode() throw();
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     // A string: one reference to a shared node.
     class ASString

@@ -6,6 +6,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "TESContainer.h"
 template<class T, class U> struct BSTTuple;
 template<class T, class A> class BSTArray;
 
@@ -40,10 +41,6 @@ public:
 extern BGSKeyword* DAT_1458df790;
 extern ActorValueInfo* DAT_1458dfd58;
 
-class TESContainer {
-public:
-    static bool ContainerCanHoldForm(const TESForm*) throw();
-};
 
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned, unsigned) throw(); }
 

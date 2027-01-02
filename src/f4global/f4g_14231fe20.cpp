@@ -3,6 +3,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x14231fe20
@@ -248,9 +249,6 @@ namespace GFx {
 }
 }
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

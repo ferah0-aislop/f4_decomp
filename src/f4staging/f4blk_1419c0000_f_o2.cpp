@@ -477,14 +477,6 @@ public:
 
 };
 
-class hkDebugDisplay : public hkReferencedObject
-{
-public:
-    void displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-    void displayStar(const hkVector4f& position, float scale, hkColor::Argb color, int id, int tag);
-
-    hkArray<hkDebugDisplayHandler*, hkContainerHeapAllocator> m_debugDisplayHandlers;
-};
 
 // The three local axes of the frame as red, green and blue arrows of the given length.
 // src: PC_PDB_2019 0x1419cf930
@@ -635,15 +627,6 @@ public:
     void displayFrame(const hkTransformf& worldFromLocal, float size, int id, int tag);
 };
 
-class hkDebugDisplay : public hkReferencedObject
-{
-public:
-    void displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-    void displayStar(const hkVector4f& position, float scale, hkColor::Argb color, int id, int tag);
-
-
-    hkArray<hkDebugDisplayHandler*, hkContainerHeapAllocator> m_debugDisplayHandlers;
-};
 
 // src: PC_PDB_2019 0x1419cfa90
 void hkDebugDisplayHandler::displayFrame(const hkTransformf& worldFromLocal, float size, int id, int tag)

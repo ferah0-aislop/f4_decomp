@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141ebbde0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -95,13 +96,6 @@ public:
 	hkArray<hkMatrix4f, hkContainerHeapAllocator> m_inverseTransposes;   // 0x28
 };
 
-// src: PDB 1.10.155
-class hclOperator : public hkReferencedObject
-{
-public:
-	hkStringPtr m_name;             // 0x10
-	unsigned int m_type;            // 0x18
-};
 
 // src: PDB 1.10.155
 class hclMeshBoneDeformOperator : public hclOperator

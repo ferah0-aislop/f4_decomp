@@ -17,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411bb010
 namespace f4m_1411bb010 {
@@ -432,13 +433,6 @@ class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
-// Only the members this function needs.
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;          // guess
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class CombatBehaviorThread
 {
@@ -767,13 +761,6 @@ class CombatBehaviorTreeNode;
 class CombatController;
 class CombatBehaviorThread;
 
-// Only the members this function needs.
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;          // guess
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class CombatBehaviorThread
 {

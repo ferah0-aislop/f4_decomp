@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "XML_Error.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1421991c0
@@ -114,12 +115,7 @@ namespace GFx
 {
 namespace ASUtils { bool IsWhiteSpace(unsigned long code); }
 
-struct ASStringNode
-{
-    const char* pData;
-    unsigned char nodeState[24];
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString
 {
 public:
@@ -265,22 +261,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        class ASStringNode
-        {
-        public:
-            void ReleaseNode() throw();
-
-            void Release() throw()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-
-            const char* pData;
-            void* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

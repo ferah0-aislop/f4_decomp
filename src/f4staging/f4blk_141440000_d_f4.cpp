@@ -5,6 +5,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x14144d480
 namespace f4m_14144d480 {
@@ -276,21 +278,7 @@ public:
     NiPoint3 kLocation;
 };
 
-// src: PC_PDB_2019 (BSISoundDescriptor)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
 
-    virtual ~BSISoundDescriptor();
-};
-
-// src: PC_PDB_2019 (BGSSoundDescriptorForm)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-public:
-    void* pImpl;
-};
 
 // src: PC_PDB_2019 (BSSoundHandle)
 class BSSoundHandle

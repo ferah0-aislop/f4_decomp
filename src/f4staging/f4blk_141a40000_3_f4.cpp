@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a43840
 namespace f4m_141a43840 {
@@ -23,11 +24,7 @@ using ::hkbInternal::HksObject;
 namespace hks
 {
 
-// src: PDB 1.10.155
-struct GenericChunkHeader
-{
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 // src: PDB 1.10.155
 struct ChunkHeader : GenericChunkHeader
@@ -160,12 +157,7 @@ struct lua_State;
 
 namespace hks
 {
-// src: PC_PDB_2019 hkbInternal::hks::GenericChunkHeader
-class GenericChunkHeader
-{
-public:
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 // src: PC_PDB_2019 hkbInternal::hks::ChunkHeader
 class ChunkHeader : public GenericChunkHeader
@@ -358,12 +350,7 @@ struct lua_State;
 
 namespace hks
 {
-// src: PC_PDB_2019 hkbInternal::hks::GenericChunkHeader
-class GenericChunkHeader
-{
-public:
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 // src: PC_PDB_2019 hkbInternal::hks::ChunkHeader
 class ChunkHeader : public GenericChunkHeader

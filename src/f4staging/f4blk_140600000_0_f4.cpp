@@ -9,12 +9,12 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1406009e0
 namespace f4m_1406009e0 {
 class BGSVoiceType : public TESForm {};
 class BGSBodyPartData : public TESForm {};
-class BGSSoundDescriptorForm : public TESForm {};
 class BGSArtObject : public TESForm {};
 class BGSTextureSet : public TESForm {};
 class BGSMovementType : public TESForm {};

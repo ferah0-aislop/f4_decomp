@@ -5,6 +5,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140cc4250
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -25,14 +27,6 @@ public:
     BSPointerHandle(const BSPointerHandle& ahThat) : Handle(ahThat) {}
 };
 
-// src: PDB 1.10.155 (class BSISoundDescriptor: the descriptor interface and its nested resolution data)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual ~BSISoundDescriptor();
-};
 
 // src: PDB 1.10.155 (class BSISoundCategory: the category interface)
 class BSISoundCategory
@@ -48,12 +42,6 @@ public:
     virtual ~BSISoundOutputModel();
 };
 
-// src: PDB 1.10.155 (class BGSSoundDescriptorForm: the TESForm and descriptor bases, the member; the size, 0x30)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-public:
-    BGSSoundDescriptor* pImpl;  // 28
-};
 
 
 // src: PDB 1.10.155 (class BGSSoundCategory: the bases and the members; the size, 0x78)

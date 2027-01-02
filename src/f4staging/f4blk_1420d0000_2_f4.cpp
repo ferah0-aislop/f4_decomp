@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420d2340
@@ -498,26 +499,7 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: PDB 1.10.155 (struct, member pNode)
 struct ASStringNodeHolder
@@ -1531,26 +1513,7 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: PDB 1.10.155 (struct, member pNode)
 struct ASStringNodeHolder

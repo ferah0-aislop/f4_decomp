@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x1421d9050
 namespace f4m_1421d9050 {
@@ -61,17 +62,7 @@ enum PathEdgeType
     Edge_EndPath = 0
 };
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;
@@ -222,17 +213,7 @@ using ::Scaleform::Render::Shape_NewPath;
 using ::Scaleform::Render::Shape_NewLayer;
 using ::Scaleform::Render::Shape_EndShape;
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;

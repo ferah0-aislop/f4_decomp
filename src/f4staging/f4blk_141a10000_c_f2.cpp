@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a1c3f0
 namespace f4m_141a1c3f0 {
@@ -196,11 +197,7 @@ using ::hkbInternal::hks::AllocTypes;
 using ::hkbInternal::hks::Alloc_Table_Hash;
 using ::hkbInternal::hks::Alloc_Table_Array;
 
-// src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-class GenericChunkHeader
-{
-    uint64_t m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 // src: PDB 1.10.155 (base, members at their offsets, the size, 0x10)
 class ChunkHeader : public GenericChunkHeader

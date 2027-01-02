@@ -4,6 +4,7 @@
 #include <stdarg.h>
 #include <intrin.h>
 #include "Scaleform_Render_StateType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421cb140
 namespace f4m_1421cb140 {
@@ -186,25 +187,7 @@ namespace Scaleform { namespace GFx
 {
     class ASStringManager;
 
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     class ASConstString
     {

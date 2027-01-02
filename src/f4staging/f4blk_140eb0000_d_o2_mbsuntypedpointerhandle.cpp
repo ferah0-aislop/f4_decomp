@@ -20,6 +20,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140ebdd20
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -184,18 +186,7 @@ struct BGSAwakeSoundData
     State eState;
 };
 
-// src: PDB 1.10.155 (the sound descriptor interface, its nested resolution data)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
 
-// src: PDB 1.10.155 (bases)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 class BSAudioManager;
 BSAudioManager* FUN_141ac9a70() throw();

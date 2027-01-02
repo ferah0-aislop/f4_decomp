@@ -1,7 +1,9 @@
+#define BNET_ASYNCOPERATIONPROXY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 
 #include <windows.h>
 #include <vector>
+#include "bnet_AsyncOperationProxy.h"
 
 namespace bnet_std { struct void_t; }
 
@@ -120,14 +122,7 @@ struct LogContext;
 struct LogDetails;
 
 // src: PDB 1.10.155 (default constructor at 0x1425adae0)
-struct AsyncOperationProxy
-{
-    ~AsyncOperationProxy();
-    void* pUnknown00;       // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
-    void* pUnknown10;       // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-};
+
 
 }
 

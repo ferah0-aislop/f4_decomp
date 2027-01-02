@@ -14,6 +14,7 @@
 #include "BSAutoReadLock.h"
 #include "TBO_InstanceData.h"
 #include "ContainerObject.h"
+#include "TESContainer.h"
 
 class Actor;
 class SpellItem;
@@ -483,13 +484,6 @@ public:
 };
 
 
-// Stand-in: a container's object list.
-struct TESContainer
-{
-    uint64_t unk00;                     // 0x0
-    ContainerObject** pContainerObjects; // 0x8
-    uint32_t numContainerObjects;       // 0x10
-};
 
 
 class Actor : public TESObjectREFR
@@ -742,9 +736,9 @@ void CombatInventory::UpdateInventory()
         if (pContainer)
         {
             BGSInventoryItem& kScratch = BGSInventoryItem::GetScratchItem();
-            for (uint32_t i = 0; i < pContainer->numContainerObjects; ++i)
+            for (uint32_t i = 0; i < pContainer->uiNumContainerObjects; ++i)
             {
-                ContainerObject* pObject = pContainer->pContainerObjects[i];
+                ContainerObject* pObject = pContainer->pContainerObjectsA[i];
                 if (pObject)
                 {
                     uint32_t uiCount = pObject->uiCount;

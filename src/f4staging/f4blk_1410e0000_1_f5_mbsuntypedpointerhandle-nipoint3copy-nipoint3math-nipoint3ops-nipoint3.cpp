@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "CombatObjectBase.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410e1810
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -251,11 +252,6 @@ struct BehaviorFrame {
   const void *node;
   unsigned stackOffset;
   unsigned state;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrames {
   CombatBehaviorStack stack;

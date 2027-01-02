@@ -18,6 +18,8 @@
 #include "DIALOGUE_SUBTYPE.h"
 #include "DIALOGUE_TYPE.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x14033b860
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -424,13 +426,6 @@ public:
     REFR_LOCK* pLock;                   // 0x18
 };
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BSSoundHandle
 {
 public:

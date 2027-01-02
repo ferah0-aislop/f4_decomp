@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141ddc6e0
 namespace f4m_141ddc6e0 {
@@ -270,9 +271,6 @@ void Owner_141ddc850::FUN_141ddc850(Shared_141ddc850* item)
 
 // @f4 0x141ddc960
 namespace f4m_141ddc960 {
-class hclOperator:public hkReferencedObject {public:
- unsigned __int64 field10; int m_type; unsigned field1c;
-};
 class hclSimulateOperator:public hclOperator {public:unsigned m_simClothIndex;};
 class hclClothState {public:
  unsigned __int64 field00,field08,field10;
@@ -296,7 +294,7 @@ void hclClothInstance::getActiveSimClothIndices(unsigned stateIndex,hkArray<unsi
  if(state->m_numSimCloths<=0)return;
  for(int i=0;i<state->m_operatorIndices.getSize();++i){
   hclOperator* op=m_clothData->m_operators[state->m_operatorIndices[i]];
-  if(op->m_type==1)simClothIndices.pushBack(static_cast<hclSimulateOperator*>(op)->m_simClothIndex);
+  if(op->type==1)simClothIndices.pushBack(static_cast<hclSimulateOperator*>(op)->m_simClothIndex);
  }
 }
 }   // namespace f4m_141ddc960

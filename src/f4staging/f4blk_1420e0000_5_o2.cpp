@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420e51c0
@@ -33,21 +34,7 @@ public:
 
 namespace GFx
 {
-// src: PC_PDB_2019 0x1421aca00; reasoned field names
-struct ASStringNode
-{
-    const char* Data;
-    void* Manager;
-    ASStringNode* Lowercase;
-    unsigned RefCount;
-
-    __declspec(nothrow) void ReleaseNode() throw();
-    void Release() throw()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: reasoned name for ownership of a string node
 class ASString

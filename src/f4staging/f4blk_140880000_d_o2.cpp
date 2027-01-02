@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14088d010
 namespace f4m_14088d010 {
@@ -326,15 +327,6 @@ extern "C" void FUN_14088b260(void* apBlackboard);  // CombatStaticBlackboard<..
 extern "C" void FUN_14088ade0(void* apSink);        // CombatBehaviorEventSink<...>::CombatBehaviorEventSink()
 extern "C" void FUN_1402f7b50(void* apInstance, void* apForm, void* apInstanceData);  // BGSObjectInstance::BGSObjectInstance(TESForm*, TBO_InstanceData*)
 
-class CombatBehaviorStack
-{
-public:
-    void CheckBuffer(uint32_t auiSize);
-
-    void*    pData;       // 0x00
-    uint32_t uiCapacity;  // 0x08
-    uint32_t uiPosition;  // 0x0C
-};
 
 class CombatBehaviorThread
 {
@@ -381,12 +373,12 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::LoadGame
     uint32_t uiSize = (GetSingletonArray_14088d920()->uiDataSize + 3) & ~3u;
     uiSize = (uiSize + 0x30) & ~3u;
 
-    uint32_t uiNewPosition = uiSize + rStack.uiPosition;
+    uint32_t uiNewPosition = uiSize + rStack.uiSize;
     rStack.CheckBuffer(uiNewPosition);
-    uint32_t uiOffset = rStack.uiPosition;
-    rStack.uiPosition = uiNewPosition;
+    uint32_t uiOffset = rStack.uiSize;
+    rStack.uiSize = uiNewPosition;
 
-    char* pRecord = (char*)rStack.pData + uiOffset;
+    char* pRecord = (char*)rStack.pBuffer + uiOffset;
     if (pRecord)
     {
         // Build the context in place: its blackboard, the suppressive-fire sink,
@@ -398,15 +390,15 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGrenade>::LoadGame
         *(uint32_t*)(pRecord + 0x20) = 0xFFFFFFFF;
         *(float*)(pRecord + 0x28) = -3.402823466e+38F;
     }
-    ((CombatBehaviorContextGrenade*)((char*)rStack.pData + uiOffset))->LoadGame(apLoadGameBuffer);
+    ((CombatBehaviorContextGrenade*)((char*)rStack.pBuffer + uiOffset))->LoadGame(apLoadGameBuffer);
 
     // Save the thread's current context in the stack, then make this context current.
-    uint32_t uiNewPosition2 = rStack.uiPosition + 0x10;
+    uint32_t uiNewPosition2 = rStack.uiSize + 0x10;
     rStack.CheckBuffer(uiNewPosition2);
-    uint32_t* pStackPosition = &rStack.uiPosition;
+    uint32_t* pStackPosition = &rStack.uiSize;
     uint32_t uiSavedOffset = *pStackPosition;
     *pStackPosition = uiNewPosition2;
-    uint64_t* pSavedContext = (uint64_t*)((char*)rStack.pData + uiSavedOffset);
+    uint64_t* pSavedContext = (uint64_t*)((char*)rStack.pBuffer + uiSavedOffset);
     pSavedContext[0] = apThread->auiContext[0];
     pSavedContext[1] = apThread->auiContext[1];
 

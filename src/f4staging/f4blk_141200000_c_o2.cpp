@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14120c020
 namespace f4m_14120c020 {
@@ -196,12 +197,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {
@@ -1029,12 +1024,6 @@ CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationR
 
 // @f4 0x14120c5d0
 namespace f4m_14120c5d0 {
-// A point plus the cell it is expressed in.  // src: PDB 1.10.155
-struct BGSWorldLocation
-{
-    NiPoint3 Point;  // 0x00
-    void* pSpace;    // 0x10
-};
 
 // Where a path should end and how close is close enough.  // src: PDB 1.10.155
 struct __declspec(align(8)) CombatPathDestinationLocation
@@ -1266,12 +1255,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {
@@ -1734,12 +1717,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {
@@ -2232,12 +2209,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {
@@ -3085,12 +3056,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {

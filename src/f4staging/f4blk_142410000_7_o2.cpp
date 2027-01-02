@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1424173b0
 namespace f4m_1424173b0 {
@@ -1235,14 +1236,7 @@ public:
 }}}
 
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode();
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int RefCount;   // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ~ASString() {

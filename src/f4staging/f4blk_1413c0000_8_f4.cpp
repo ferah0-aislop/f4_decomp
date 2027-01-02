@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "ActorValueInfo.h"
 #include "GameScript_FormOrInventoryObj.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1413c80c0
 namespace f4m_1413c80c0 {
@@ -85,7 +86,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -356,7 +356,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -901,7 +900,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1173,7 +1171,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1445,7 +1442,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1718,7 +1714,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -1992,7 +1987,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {

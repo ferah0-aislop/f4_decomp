@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1408881d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -136,11 +137,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrame {
   const void *node;

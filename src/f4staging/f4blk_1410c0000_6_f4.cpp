@@ -12,6 +12,7 @@
 #include "NiRefObject.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410c6740
 namespace f4m_1410c6740 {
@@ -121,22 +122,6 @@ public:
     uint32_t capacityAndFlag;
 };
 
-// The stack of behavior objects of one behavior thread.  src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack {
-public:
-    // A position on the stack.  src: PC_PDB_2019 CombatBehaviorStack::ObjectPtr
-    class ObjectPtr {
-    public:
-        const CombatBehaviorStack* pStack;
-        uint32_t uiPosition;
-    };
-
-    void CheckBuffer(uint32_t auiSize);
-
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 class CombatBehaviorTreeNode;
 

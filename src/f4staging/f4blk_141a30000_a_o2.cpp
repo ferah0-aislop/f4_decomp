@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_HksGcWeights.h"
 
 
 // @f4 0x141a3a140
@@ -155,12 +156,7 @@ namespace hkbInternal
 
     namespace hks
     {
-        struct HksGcWeights
-        {
-            int32_t m_weights[12];   // 0x30 bytes
-
-            void initialize();
-        };
+        using ::hkbInternal::hks::HksGcWeights;
     }
 
     enum { LUA_TNIL = 0 };
@@ -262,9 +258,7 @@ struct lua_State {
     HksObject* top;
 };
 namespace hks {
-struct HksGcWeights {
-    int w[12];
-};
+using ::hkbInternal::hks::HksGcWeights;
 }
 void lua_createtable(lua_State* s, int narr, int nrec);
 const hks::HksGcWeights& hks_getgcweights(lua_State* s);

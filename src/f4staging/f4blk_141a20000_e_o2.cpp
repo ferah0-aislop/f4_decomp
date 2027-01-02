@@ -13,6 +13,7 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a2e200
 namespace f4m_141a2e200 {
@@ -1194,7 +1195,7 @@ namespace f4m_141a2edc0 {
 namespace hkbInternal {
 struct lua_State;
 namespace hks {
-struct GenericChunkHeader { unsigned long long m_flags; };
+using ::hkbInternal::hks::GenericChunkHeader;
 struct ChunkHeader : GenericChunkHeader { ChunkHeader *m_next; };
 class InternString : public GenericChunkHeader {
 public:

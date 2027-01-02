@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141e2f830
 namespace f4m_141e2f830 {
@@ -124,14 +125,6 @@ struct hkArray
 
 struct hclClothInstance;
 
-struct hclOperator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    char m_pad[24];
-};
 
 struct hclUpdateSomeVertexFramesOperator : hclOperator
 {

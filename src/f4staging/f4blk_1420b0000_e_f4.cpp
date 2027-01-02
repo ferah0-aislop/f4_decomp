@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420be180
 namespace f4m_1420be180 {
@@ -82,23 +83,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASConstString
         {
@@ -587,15 +572,11 @@ namespace Scaleform
 namespace f4m_1420bee50 {
 // src: PC_PDB_2019 0x1420bee50
 namespace Scaleform { namespace GFx {
-struct ASStringNode {
-    const char* text; void* manager; void* next; unsigned refs,hash,length;
-    void ReleaseNode();
-    void Release() { if (--refs == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString { public: ASStringNode* node; ASStringNode* SubstringNode(int,int) const; };
 class ASString : public ASConstString {
 public:
-    explicit ASString(ASStringNode* value) { node=value; ++value->refs; }
+    explicit ASString(ASStringNode* value) { node=value; ++value->RefCount; }
 
 };
 namespace AS3 {
@@ -612,9 +593,9 @@ class Multiname {
 void Multiname::PostProcessName(bool fromQName) {
     if ((nameValue.flags & 31) == 10 && !fromQName) {
         ScopedString name(nameValue.node);
-        if (name.node->length && name.node->text[0] == '@') {
+        if (name.node->Size && name.node->pData[0] == '@') {
             kind |= 8;
-            ASStringNode* substring = name.SubstringNode(1,name.node->length);
+            ASStringNode* substring = name.SubstringNode(1,name.node->Size);
             nameValue.Assign(ASString(substring));
             substring->Release();
         }

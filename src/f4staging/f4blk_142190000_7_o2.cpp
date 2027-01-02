@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421971e0
 namespace f4m_1421971e0 {
@@ -434,11 +435,7 @@ private:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    char nodeState[0x18];
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString
 {
@@ -841,16 +838,7 @@ Pickable<T> MakePickable(T* object)
 
 namespace GFx
 {
-// src: PC_PDB_2019, string node and handle; node layout inferred from its reference count
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    uint32_t RefCount;
-
-    void AddRef() { ++RefCount; }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {
@@ -1230,16 +1218,7 @@ Pickable<T> MakePickable(T* object)
 
 namespace GFx
 {
-// src: PC_PDB_2019, string node and handle; node layout inferred from its reference count
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    uint32_t RefCount;
-
-    void AddRef() { ++RefCount; }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {
@@ -1450,11 +1429,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-struct ASStringNode
-{
-    char pad00[0x18];
-    int  RefCount;              // +0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASStringManager
 {

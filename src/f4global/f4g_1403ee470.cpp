@@ -1,3 +1,5 @@
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 extern const char DAT_142c5fa3c[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -8,13 +10,11 @@ class Actor;
 class BGSSoundCategory;
 class BGSDefaultObjectManager;
 class BGSScene;
-class BGSSoundDescriptorForm;
 class BGSSoundOutput;
 class BSAudio;
 class BSAudioManager;
 class BSFixedStringCS;
 class BSISoundCategory;
-class BSISoundDescriptor;
 class BSISoundOutputModel;
 class BSReadWriteLock;
 class BSSoundHandle;
@@ -74,10 +74,6 @@ extern void FUN_1412b2f70(SubtitleManager *self, class TESObjectREFR *apSpeaker,
                           class TESTopicInfo *apTopicInfo,
                           bool aSpokenToPlayer);
 class BSFixedStringCS : public BSFixedString {};
-class BSISoundDescriptor {
-public:
-  virtual ~BSISoundDescriptor();
-};
 class BSISoundOutputModel {
 public:
   virtual ~BSISoundOutputModel();
@@ -86,7 +82,6 @@ class BSISoundCategory {
 public:
   virtual ~BSISoundCategory();
 };
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
   void *pAttenuation, *pSpeakerOutputArrays, *pEffectChain;

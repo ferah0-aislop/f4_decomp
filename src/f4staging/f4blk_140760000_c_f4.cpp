@@ -22,6 +22,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14076c3b0
 namespace f4m_14076c3b0 {
@@ -42,13 +43,6 @@ private:
 
 
 
-class BGSWorldLocation {
-public:
-    bool GetCellOrWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorldSpace) const;
-
-    NiPoint3 Point;  // 0x00
-    TESForm* pSpace; // 0x10
-};
 
 // Key of a pathing cell: an exterior is its worldspace's form ID and the cell key of the coordinate, an interior
 // cell is its own form ID (field names are descriptive).

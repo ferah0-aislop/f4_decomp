@@ -295,9 +295,6 @@ class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 };
 }}
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

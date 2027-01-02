@@ -7,6 +7,8 @@
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
 
 // @f4 0x141a0a040
 namespace f4m_141a0a040 {
@@ -204,10 +206,7 @@ using ::hkbInternal::hks::ALLOC_WEAK_STACK;
 using ::hkbInternal::hks::ALLOC_GREY_STACK;
 using ::hkbInternal::hks::ALLOC_REMARK_STACK;
 
-struct HksGcWeights
-{
-    unsigned int m_weight[12];  // 0x00
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 struct ResumeEntry
 {
@@ -525,10 +524,7 @@ struct HksObject
 
 namespace hks {
 
-struct GenericChunkHeader
-{
-    uint64_t m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 class GarbageCollector
 {
@@ -660,12 +656,7 @@ enum GC_Call_Type
 
 class MemoryManager;
 
-// One cost weight per garbage collection step.
-class HksGcWeights
-{
-public:
-    int m_weight[12];
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 // A stack of states visited by one collection phase.
 template <int N>
@@ -834,25 +825,7 @@ namespace hkbInternal
 
     namespace hks
     {
-        class HksGcWeights
-        {
-        public:
-            void initialize();
-            int calculateScale();
-
-            int unk00;
-            int unk04;
-            int unk08;
-            int unk0C;
-            int unk10;
-            int unk14;
-            int unk18;
-            int unk1C;
-            int unk20;
-            int unk24;
-            int unk28;
-            int unk2C;
-        };
+        using ::hkbInternal::hks::HksGcWeights;
 
         class GarbageCollector
         {
@@ -973,23 +946,7 @@ namespace hkbInternal
 {
 	namespace hks
 	{
-		struct HksGcWeights
-		{
-			int calculateScale();
-
-			int m_initialTimeMs;
-			int m_maxTimeMs;
-			int m_incrementalWorkUnits;
-			int m_workUnitsPerMs;
-			int m_maxWorkUnits;
-			int m_stepMultiplier;
-			int m_pauseMultiplier;
-			int m_stringWeight;
-			int m_userdataWeight;
-			int m_tableWeight;
-			int m_closureWeight;
-			int m_otherWeight;
-		};
+		using ::hkbInternal::hks::HksGcWeights;
 
 		class GarbageCollector
 		{
@@ -1041,10 +998,7 @@ using ::hkbInternal::HksObject;
 
 namespace hks
 {
-struct GenericChunkHeader
-{
-    uintptr_t flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {

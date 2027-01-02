@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142430000_9_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x142439430
 namespace f4m_142439430 {
@@ -69,18 +71,7 @@ void GlyphCacheStand::filterScanline(UByte* sl, unsigned w) const
 namespace f4m_1424395e0 {
 namespace Scaleform {
 namespace Render {
-struct ShapePosInfo {
-  unsigned Pos;
-  int StartX, StartY, LastX, LastY;
-  unsigned FillBase, StrokeBase, NumFillBits, NumStrokeBits, Fill0, Fill1,
-      Stroke;
-  float Sfactor;
-  bool Initialized;
-  explicit ShapePosInfo(unsigned pos)
-      : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0),
-        StrokeBase(0), NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0),
-        Stroke(0), Sfactor(1.0f), Initialized(false) {}
-};
+using ::Scaleform::Render::ShapePosInfo;
 class ShapeDataInterface {
 public:
   struct Operations {
@@ -179,18 +170,7 @@ void GlyphCache::getGlyphBounds(VectorGlyphShape *glyphShape,
 namespace f4m_142439e30 {
 namespace Scaleform {
 namespace Render {
-struct ShapePosInfo {
-  unsigned Pos;
-  int StartX, StartY, LastX, LastY;
-  unsigned FillBase, StrokeBase, NumFillBits, NumStrokeBits, Fill0, Fill1,
-      Stroke;
-  float Sfactor;
-  bool Initialized;
-  explicit ShapePosInfo(unsigned pos)
-      : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0),
-        StrokeBase(0), NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0),
-        Stroke(0), Sfactor(1.0f), Initialized(false) {}
-};
+using ::Scaleform::Render::ShapePosInfo;
 class ShapeDataInterface {
 public:
   struct Operations {

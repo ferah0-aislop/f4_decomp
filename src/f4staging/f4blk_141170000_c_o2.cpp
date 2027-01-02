@@ -6,6 +6,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14117c040
 namespace f4m_14117c040 {
@@ -330,13 +331,6 @@ namespace f4m_14117c310 {
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -347,7 +341,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)
@@ -376,9 +370,9 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>
     thread->GetObject<CombatBehaviorFindValidLocationLargeActor>()->FUN_14116f5d0();
     CombatBehaviorStack& stack = thread->stack;
     const uint32_t popped = (sizeof(CombatBehaviorFindValidLocationLargeActor::Context) + 3) & ~3u;
-    CombatBehaviorFindValidLocationLargeActor::Context* context = reinterpret_cast<CombatBehaviorFindValidLocationLargeActor::Context*>(stack.buffer + (stack.size - popped));
+    CombatBehaviorFindValidLocationLargeActor::Context* context = reinterpret_cast<CombatBehaviorFindValidLocationLargeActor::Context*>(stack.pBuffer + (stack.uiSize - popped));
     context->~Context();
-    stack.size -= popped;
+    stack.uiSize -= popped;
 }
 }   // namespace f4m_14117c310
 
@@ -388,13 +382,6 @@ namespace f4m_14117c350 {
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -405,7 +392,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)
@@ -434,9 +421,9 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>:
     thread->GetObject<CombatBehaviorFindValidLocationOnNavmesh>()->FUN_14116f8c0();
     CombatBehaviorStack& stack = thread->stack;
     const uint32_t popped = (sizeof(CombatBehaviorFindValidLocationOnNavmesh::Context) + 3) & ~3u;
-    CombatBehaviorFindValidLocationOnNavmesh::Context* context = reinterpret_cast<CombatBehaviorFindValidLocationOnNavmesh::Context*>(stack.buffer + (stack.size - popped));
+    CombatBehaviorFindValidLocationOnNavmesh::Context* context = reinterpret_cast<CombatBehaviorFindValidLocationOnNavmesh::Context*>(stack.pBuffer + (stack.uiSize - popped));
     context->~Context();
-    stack.size -= popped;
+    stack.uiSize -= popped;
 }
 }   // namespace f4m_14117c350
 

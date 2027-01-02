@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_VRFBase.h"
 #include "Scaleform_GFx_AS3_VSBase.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142080150
 namespace f4m_142080150 {
@@ -988,22 +989,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1136,10 +1122,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode {
-    char pad00[0x18];
-    unsigned int RefCount; // +0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 struct RefCountBaseGC {

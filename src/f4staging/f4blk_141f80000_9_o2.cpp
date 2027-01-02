@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141f891f0
 #pragma push_macro("g_vectorfConstants")
@@ -53,11 +54,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 struct MethodINVERT {};
 class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {

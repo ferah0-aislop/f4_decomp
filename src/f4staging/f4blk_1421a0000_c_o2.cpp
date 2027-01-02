@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421ac1a0
 namespace f4m_1421ac1a0 {
@@ -811,12 +812,7 @@ unsigned long DecodeNextChar_Advance0(const char** putf8Buffer) throw();
 }
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;          // 0x00
-    char pad08[0x18];
-    uint32_t Size;              // 0x20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringNodeHolder
 {
@@ -1714,10 +1710,7 @@ private:
 };
 
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x1c];
-    uint32_t HashFlags;
-};
+using ::Scaleform::GFx::ASStringNode;
 template <class C>
 class ASStringNodeHashFunc {
 public:

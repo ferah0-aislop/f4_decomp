@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142220000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142221690
@@ -708,12 +709,7 @@ namespace f4m_142221d60 {
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    uint8_t unknown000[0x18];
-    uint32_t refCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 }}
 
@@ -727,7 +723,7 @@ struct Object
 void FUN_142221d60(Object* object)
 {
     Scaleform::GFx::ASStringNode* node = object->Value;
-    if (--node->refCount == 0)
+    if (--node->RefCount == 0)
         node->ReleaseNode();
     object->NextInChain = -2;
 }

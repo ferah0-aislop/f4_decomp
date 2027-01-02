@@ -2,6 +2,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x142299a50 (function name, parameter names, the locals translateInfo, txtFmt, paraFmt, imageInfoArray, ptextFmt and pparaFmt)
 // src: PDB 1.10.155 (class, struct, member and layout names of the stand-in types; the gaps and virtual slots are named by offset)
@@ -513,20 +514,6 @@ public:
     unsigned short Flags;
 };
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    unsigned char gap0008[0x10];
-    unsigned int RefCount;
-};
 
 class ASConstString
 {

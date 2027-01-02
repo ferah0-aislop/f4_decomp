@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1409b8020
 namespace f4m_1409b8020 {
@@ -357,17 +358,6 @@ struct BlackboardMemberMap
     BSTScatterTable<BlackboardMemberTraits> m_table;    // 08
 };
 
-// src: PC_PDB_2019
-class CombatBehaviorStack
-{
-public:
-    // Address of the value stored at auiOffset.  src: reasoned name
-    void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
-
-    char* pBuffer;              // 00
-    uint32_t uiSize;            // 08
-    uint32_t uiCapacity;        // 0c
-};
 
 // src: PC_PDB_2019
 class CombatBlackboard

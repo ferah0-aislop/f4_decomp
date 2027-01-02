@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "BGSLoadFormBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14116c480
 namespace f4m_14116c480 {
@@ -83,14 +84,6 @@ public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

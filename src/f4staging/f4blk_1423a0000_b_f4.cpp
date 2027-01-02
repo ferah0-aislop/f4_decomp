@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423abac0
 namespace f4m_1423abac0 {
@@ -16,33 +17,9 @@ typedef unsigned __int64    UPInt;
 
 namespace GFx {
 
-struct ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 class ASStringManager;
 
-struct ASStringNode
-{
-	const char*         pData;   // 0x0
-	ASStringManager*    pManager;   // 0x8
-	union
-	{
-		ASStringNode*   pLower;
-		ASStringNode*   pNextAlloc;
-	};   // 0x10
-	UInt32              RefCount;   // 0x18
-	UInt32              HashFlags;   // 0x1c
-	unsigned            Size;   // 0x20
-
-	void AddRef()
-	{
-		RefCount++;
-	}
-	void Release()
-	{
-		if (--RefCount == 0)
-			ReleaseNode();
-	}
-	void ReleaseNode();
-};
 
 struct ASStringNodeHolder
 {

@@ -4,6 +4,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
+#define BGSWORLDLOCATION_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -18,6 +19,7 @@
 #include <math.h>
 #include <string.h>
 #include "CombatPathingGoalPolicy.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14118db80
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -476,13 +478,6 @@ public:
     AITimer Timer;
 };
 
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const NiPoint3& arPoint, TESForm* apSpace) : Point(arPoint), pSpace(apSpace) {}
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatPathDestination
 {

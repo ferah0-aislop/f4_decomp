@@ -15,6 +15,7 @@
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
 #include "BGSObjectInstance.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410cd0b0
 namespace f4m_1410cd0b0 {
@@ -545,13 +546,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple

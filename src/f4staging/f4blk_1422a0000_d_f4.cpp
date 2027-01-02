@@ -7,6 +7,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1422ad140
 namespace f4m_1422ad140 {
@@ -104,24 +106,7 @@ namespace GFx {
 
 class ASStringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    union {
-        ASStringNode* pLower;
-        ASStringNode* pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -147,7 +132,7 @@ class WeakProxy;
 struct TypeInfo;
 struct ThunkInfo;
 class GlobalSlotIndex;
-class AbsoluteIndex;
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Multiname;
 class PropRef;
 struct SlotInfo {
@@ -313,10 +298,6 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
 
 class Traits : public GASRefCountBase, public Slots {
 public:
@@ -692,24 +673,7 @@ namespace GFx {
 
 class ASStringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    union {
-        ASStringNode* pLower;
-        ASStringNode* pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -735,7 +699,7 @@ class WeakProxy;
 struct TypeInfo;
 struct ThunkInfo;
 class GlobalSlotIndex;
-class AbsoluteIndex;
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Multiname;
 class PropRef;
 struct SlotInfo {
@@ -901,10 +865,6 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
 
 class Traits : public GASRefCountBase, public Slots {
 public:
@@ -1234,19 +1194,7 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy>
 
 namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423d54e0
 namespace f4m_1423d54e0 {
@@ -15,27 +16,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (members, AddRef, Release, ReleaseNode): a shared string's node, freed when its count
-        // falls to zero
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            const char* pData;
-            ASStringManager* pManager;
-            uint8_t unknown010[0x8];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, constructor)
         class ASStringNodeHolder
@@ -429,25 +410,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (members, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            uint8_t unknown010[0x8];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, ToCStr, GetSize)
         class ASConstString

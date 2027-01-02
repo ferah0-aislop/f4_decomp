@@ -5,6 +5,7 @@
 #include <utility>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Metamethod.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a31060
 namespace f4m_141a31060 {
@@ -744,11 +745,7 @@ namespace hkbInternal
             StructSlot m_slots[1];
         };
 
-        // src: PC_PDB_2019 hkbInternal::hks::GenericChunkHeader
-        struct GenericChunkHeader
-        {
-            unsigned __int64 m_flags;
-        };
+        using ::hkbInternal::hks::GenericChunkHeader;
 
         // src: PC_PDB_2019 hkbInternal::hks::ChunkHeader
         struct ChunkHeader : public GenericChunkHeader

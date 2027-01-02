@@ -4,6 +4,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142185080
@@ -283,13 +284,7 @@ namespace Scaleform {
 
 namespace GFx {
 
-struct ASStringNode
-{
-    void ReleaseNode();
-
-    char pad00[0x18];
-    uint32_t RefCount;      // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1100,12 +1095,7 @@ unsigned long DecodeNextChar_Advance0(const char** putf8Buffer);
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    char pad08[0x18];
-    unsigned long Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {

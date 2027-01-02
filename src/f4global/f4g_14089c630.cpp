@@ -24,6 +24,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSWorldLocation.h"
 
 class BSFixedString;
 
@@ -206,13 +207,6 @@ public:
 
 class TESForm;
 
-// src: PC_PDB_2019 (BGSWorldLocation, 0x18 bytes)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // 0x0
-    TESForm* pSpace;   // 0x10
-};
 
 // src: PC_PDB_2019 (TESObjectREFR: the bases and the fields at their offsets, 0x110 bytes)
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_ByteCode_Argument.h"
 
 // @f4 0x142777530
 namespace f4m_142777530 {
@@ -26,18 +27,7 @@ class VirtualMachine;
 
 namespace ByteCode
 {
-class Argument
-{
-public:
-	enum Type
-	{
-		kLocalVar = 6,
-		kMemberVar = 7,
-	};
-
-	Type eType;             // +0x00
-	char cValBuffer[8];     // +0x04
-};
+using ::BSScript::ByteCode::Argument;
 }
 
 class TypeInfo
@@ -260,7 +250,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 		if (eSourceType != TypeInfo::NONE
 			|| (!aDestType.IsArray() && eDestType != TypeInfo::OBJECT && eDestType != TypeInfo::STRUCT))
 		{
-			if (aDestArgument.eType == ByteCode::Argument::kLocalVar)
+			if (aDestArgument.kType == ByteCode::Argument::kLocalVar)
 			{
 				IFunction* pFunc = 0;
 				unsigned int uivarIndex = 0;
@@ -275,7 +265,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 				if (_InterlockedDecrement(&pFunc->lRefCount) == 0)
 					pFunc->DeleteThis(1);
 			}
-			else if (aDestArgument.eType == ByteCode::Argument::kMemberVar)
+			else if (aDestArgument.kType == ByteCode::Argument::kMemberVar)
 			{
 				unsigned int uivarIndex = 0;
 				FUN_142788fd0(&aDestArgument, uivarIndex);
@@ -671,15 +661,7 @@ void FormatError(Stack* apStack, const char* apMessage, ErrorLogger::Severity ae
 
 namespace ByteCode {
 
-class Argument {
-public:
-    enum Type {
-        kInvalid = 0
-    };
-
-    Type kType;
-    char cValBuffer[8];
-};
+using ::BSScript::ByteCode::Argument;
 
 }  // namespace ByteCode
 

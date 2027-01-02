@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <algorithm>
 #include "MemoryManager.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x14278a040
 namespace f4m_14278a040 {
@@ -842,13 +843,8 @@ private:
 namespace Internal {
 
 // src: PC_PDB_2019 0x14278ae70
-class VDescTable {
-public:
-    struct Entry;
-    Entry* pEntries;
-    unsigned short usParamCount;
-    unsigned short usTotalEntries;
-};
+
+using ::BSScript::Internal::VDescTable;
 
 // src: PC_PDB_2019 0x1427943f0
 class StackIndexMap {

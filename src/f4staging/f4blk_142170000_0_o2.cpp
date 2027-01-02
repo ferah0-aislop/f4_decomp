@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 
 // @f4 0x142170180
@@ -394,9 +395,7 @@ public:
 private:
     bool Result;
 };
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:

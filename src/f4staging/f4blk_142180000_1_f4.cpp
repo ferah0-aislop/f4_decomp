@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421811b0
 namespace f4m_1421811b0 {
@@ -369,22 +370,7 @@ private:
 
 namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    uint32_t RefCount;
-    uint32_t Size;
-    uint32_t HashFlags;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

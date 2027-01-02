@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422a6170
 namespace f4m_1422a6170 {
@@ -220,17 +221,7 @@ namespace f4m_1422a6470 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode
-{
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }   // 0x1420c65c0 where not inlined
-
-    const char*      pData;      // guessed names: Scaleform ASStringNode
-    class ASStringManager* pManager;
-    ASStringNode*    pLower;
-    int              RefCount;   // at 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager
 {
@@ -402,18 +393,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    unsigned long m_pad[6];   // 24 bytes -> refcount at +0x18
-    unsigned long m_refcount;
-    void ReleaseNode();
-    void Release()
-    {
-        if (--m_refcount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {
@@ -701,7 +681,7 @@ void FUN_1422a67b0(Self_1422a67b0* self, void* unused, ContextContent_1422a67b0*
 // @f4 0x1422a6bc0
 namespace f4m_1422a6bc0 {
 namespace Scaleform { namespace GFx {
-class ASStringNode { public: void Release() { if (--RefCount == 0) ReleaseNode(); } void ReleaseNode(); uint8_t pad[0x18]; int RefCount; };
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ~ASString() { pNode->Release(); }
@@ -747,23 +727,7 @@ namespace f4m_1422a6d80 {
 // src: PC_PDB_2019 0x1422a6d80
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    void AddRef() { ++RefCount; }
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    const char* pData;        // +0x00
-    void* pManager;           // +0x08
-    ASStringNode* pNextAlloc; // +0x10
-    int RefCount;             // +0x18
-    unsigned int HashFlags;   // +0x1c
-    unsigned int Size;        // +0x20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

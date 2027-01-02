@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSInventoryList.h"
 #include "ContainerObject.h"
+#include "TESContainer.h"
 
 // @f4 0x14041f080
 namespace f4m_14041f080 {
@@ -1388,11 +1389,6 @@ public:
 
 BaseFormComponent* FUN_140154b60(TESForm* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 
-class TESContainer
-{
-public:
-    int GetObjectCount(const TESObject* apObject) const;
-};
 
 
 class TESObjectREFR

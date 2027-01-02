@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142230000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 
 // @f4 0x142234200
@@ -12,7 +13,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-struct ThunkInfo { char data[0x30]; };
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class VM { public: char pad00[0xa8]; bool HandleException; };
 struct TypeInfo { char pad[1]; };
 extern TypeInfo DAT_142ed8680;

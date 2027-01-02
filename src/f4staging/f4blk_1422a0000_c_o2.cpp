@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x1422ac040
 namespace f4m_1422ac040 {
@@ -662,7 +663,7 @@ public:
     void* extra;                // 0x18
 };
 
-struct ThunkInfo { char pad[0x30]; };
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 class BaseA { public: virtual ~BaseA(); };
 class BaseB { public: virtual ~BaseB(); };

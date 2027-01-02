@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include <math.h>
+#include "BGSWorldLocation.h"
 
 // @f4 0x140851440
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -69,12 +70,6 @@ public:
 class BGSKeyword;
 class NiAVObject;
 class bhkNPCollisionObject;
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  TESForm *pSpace;
-  float GetDistanceSquared(const BGSWorldLocation &) const throw();
-};
 struct ReferenceMethods {
   void *earlier[140];
   NiAVObject *(*Get3D)(TESObjectREFR *);

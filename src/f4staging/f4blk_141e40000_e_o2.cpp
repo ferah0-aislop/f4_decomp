@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141e4eaf0
 namespace f4m_141e4eaf0 {
@@ -24,14 +25,6 @@ public:
     char* m_capacityMinus16;
 };
 
-// src: reasoned (Havok Cloth operator base, 32 bytes)
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
@@ -286,14 +279,6 @@ public:
     char* m_capacityMinus16;
 };
 
-// src: reasoned (Havok Cloth operator base, 32 bytes)
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer

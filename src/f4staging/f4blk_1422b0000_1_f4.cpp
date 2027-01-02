@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422b0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1422b1ec0
@@ -22,11 +23,7 @@ struct ArrayDataDH : public ArrayDataBase<T, Alloc, Policy> {
     void Resize(size_t newSize);
 };
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -99,18 +96,7 @@ namespace Scaleform
 
 	namespace GFx
 	{
-		class ASStringNode
-		{
-		public:
-			void ReleaseNode();
-			void Release()
-			{
-				if (--RefCount == 0)
-					ReleaseNode();
-			}
-			uint8_t unk00[0x18];
-			int RefCount;  // 18
-		};
+		using ::Scaleform::GFx::ASStringNode;
 
 		class ASString
 		{

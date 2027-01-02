@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a0b080
 namespace f4m_141a0b080 {
@@ -199,7 +200,7 @@ namespace hkbInternal { namespace hks {
 	class GarbageCollector;
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader;
+	using ::hkbInternal::hks::GenericChunkHeader;
 }}
 namespace hkbInternal { namespace hks {
 	struct HashTable;
@@ -323,11 +324,6 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader

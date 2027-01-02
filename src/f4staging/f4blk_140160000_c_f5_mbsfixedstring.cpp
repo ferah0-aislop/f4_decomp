@@ -10,6 +10,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <math.h>
+#include "BSISoundDescriptor.h"
 
 // @f4 0x14016cc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -31,12 +32,6 @@ bool FUN_1404bf080(const BGSSoundDescriptorForm* pDescriptor);
 extern float DAT_142c5a81c;
 extern unsigned char DAT_1436d7fc0;
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
 
 class BSSoundHandle
 {

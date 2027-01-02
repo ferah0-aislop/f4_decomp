@@ -17,6 +17,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "TESContainer.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -217,16 +218,6 @@ class TESActorBaseData : public BaseFormComponent
     uint32_t factionFlags;
 };
 
-class TESContainer : public BaseFormComponent
-{
-public:
-    bool HasObject(TESObject* apObject) const; // src: PC_PDB_2019 0x14014eff0
-
-private:
-    struct ContainerObject;
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
 
 class TESSpellList : public BaseFormComponent
 {

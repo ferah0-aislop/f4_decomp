@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422cf3a0
 namespace f4m_1422cf3a0 {
@@ -38,16 +39,7 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, Stat>, Policy> > 
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    class ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-
-    void ReleaseNode();
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {
@@ -202,16 +194,7 @@ class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, Stat>, Policy> > 
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    class ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-
-    void ReleaseNode();
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {

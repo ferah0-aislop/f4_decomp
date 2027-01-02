@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include <new>
 #include "NiPointer.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x1409b6a50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -33,7 +34,6 @@ class CombatBehaviorResource;
 class CombatBehaviorThread;
 class CombatController;
 class CombatBehaviorController;
-class CombatBlackboard;
 class Actor;
 class TESObjectREFR;
 
@@ -83,14 +83,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;          // 0x00
-    uint8_t unknown00c[0x4];
-    TESForm* pSpace;         // 0x10
-};
 
 // src: PDB 1.10.155 (enumeration)
 namespace BSContainer
@@ -112,13 +104,6 @@ public:
     uint8_t unknown038[8];
 };
 
-// src: PDB 1.10.155 (class and its member; the size, 0x50)
-class CombatBlackboard
-{
-public:
-    uint8_t unknown000[0x48];
-    unsigned int uiFlags;    // 0x48
-};
 
 // src: PDB 1.10.155 (class, GetResource with its parameters; the size, 0x78)
 class CombatBehaviorController

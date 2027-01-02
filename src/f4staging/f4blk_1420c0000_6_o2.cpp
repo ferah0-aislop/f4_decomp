@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420c6020
 namespace f4m_1420c6020 {
@@ -1673,16 +1674,7 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members)
-struct ASStringNode
-{
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {
@@ -1745,17 +1737,6 @@ public:
     GASRefCountBase* pObject;
 };
 
-// src: PDB 1.10.155 (class, member Index, the constructor from a number, Get)
-class AbsoluteIndex
-{
-public:
-    explicit AbsoluteIndex(unsigned __int64 v) : Index(v) {}
-
-    unsigned __int64 Get() const { return Index; }
-
-private:
-    unsigned __int64 Index;
-};
 
 // src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructor, the destructor, the kind
 // enumerators, GetKind, the reference helpers, Release, ReleaseInternal, ReleaseWeakRef)

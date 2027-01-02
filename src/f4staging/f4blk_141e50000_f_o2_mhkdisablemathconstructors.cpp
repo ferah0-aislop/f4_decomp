@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141e5f790
 #pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
@@ -36,12 +37,6 @@ struct hclDualQuaternion
 
 enum hclOperatorType : int;
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr uiUnknown10; // meaning unknown
-    hclOperatorType uiUnknown18; // meaning unknown
-};
 
 class hclTransformSet : public hkReferencedObject
 {

@@ -32,6 +32,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "TESContainer.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -989,12 +990,6 @@ namespace InventoryUserUIUtils
     bool IsValidItem(const BGSInventoryItem& arItem, unsigned int auiStackID);
 }
 
-// src: PC_PDB_2019 0x14014f320 (IsGold); src: PDB 1.10.155 (class)
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 namespace PowerArmor
 {

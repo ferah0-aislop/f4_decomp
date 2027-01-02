@@ -152,11 +152,6 @@ namespace InventoryUserUIUtils
     bool IsValidItem(const BGSInventoryItem& arItem, uint32_t auiStackIndex);
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {

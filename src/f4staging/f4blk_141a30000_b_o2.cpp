@@ -6,6 +6,7 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a3b040
 namespace f4m_141a3b040 {
@@ -236,10 +237,7 @@ using ::hkbInternal::HksObject;
 
 namespace hks
 {
-struct GenericChunkHeader
-{
-    uintptr_t flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {
@@ -853,10 +851,7 @@ struct HksObject
 namespace hks
 {
 
-class GenericChunkHeader
-{
-    uint64_t m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 class ChunkHeader : public GenericChunkHeader
 {
@@ -1031,11 +1026,7 @@ struct HksGlobal;
 struct HashTable;
 struct Metatable;
 
-class GenericChunkHeader
-{
-public:
-    uint64_t m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 class ChunkHeader : public GenericChunkHeader
 {

@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkDebugDisplay.h"
 
 // @f4 0x142008080
 namespace f4m_142008080 {
@@ -297,12 +298,6 @@ namespace f4m_142008e50 {
 #define g_vectorfConstants DAT_143828450
 
 
-class hkDebugDisplay : public hkReferencedObject
-{
-public:
-    void displayLine(const hkVector4f& start, const hkVector4f& end, unsigned int color, int id, int tag);
-    void displayArrow(const hkVector4f& from, const hkVector4f& dir, unsigned int color, int id, int tag);
-};
 extern hkDebugDisplay* DAT_145b07bc8;   // hkSingleton<hkDebugDisplay>::s_instance
 extern int DAT_145b07bd0;               // debug display tag
 

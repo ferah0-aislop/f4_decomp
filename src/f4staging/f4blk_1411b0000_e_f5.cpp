@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "CombatRange.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411be920
 namespace f4m_1411be920 {
@@ -797,14 +798,6 @@ public:
     bool bFirstUpdate;                               // +0x188
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>

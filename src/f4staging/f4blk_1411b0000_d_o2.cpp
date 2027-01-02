@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411bd3b0
 namespace f4m_1411bd3b0 {
@@ -72,13 +73,6 @@ struct BSTTuple
 
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
 
 struct StackFrameArray
 {

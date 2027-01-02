@@ -6,6 +6,8 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1420e90b0
 #pragma push_macro("SF_INLINE")
@@ -238,23 +240,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -609,14 +595,7 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
             namespace ClassTraits
             {
@@ -980,23 +959,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1436,14 +1399,7 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
             namespace ClassTraits
             {
@@ -2356,7 +2312,7 @@ namespace Scaleform
             class Traits;
             class VM;
             class Multiname;
-            class AbsoluteIndex;
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
             class VMAbcFile;
             struct TypeInfo;
 
@@ -2686,17 +2642,6 @@ namespace Scaleform
                 VU value;
             };
 
-            // src: PDB 1.10.155 (class, member Index, the constructor, Get)
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(__int64 at) : Index(at) {}
-
-                unsigned long Get() const { return static_cast<unsigned long>(Index); }
-
-            protected:
-                __int64 Index;
-            };
 
             // src: PDB 1.10.155 (class, the attribute enumeration, the bit fields and members)
             class SlotInfo

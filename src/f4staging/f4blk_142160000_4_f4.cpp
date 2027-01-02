@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421640d0
 namespace f4m_1421640d0 {
@@ -965,20 +966,7 @@ public:
 
 namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

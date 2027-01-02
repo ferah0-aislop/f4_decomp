@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // Scaleform::GFx::AS3::Instances::fl::XMLList vftable (unnamed in the symbol map)
 extern const void* const DAT_142ec25a0[];
@@ -24,23 +25,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
 
         class ASString
         {

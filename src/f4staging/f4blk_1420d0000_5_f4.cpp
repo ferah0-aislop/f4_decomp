@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420d5960
 namespace f4m_1420d5960 {
@@ -130,15 +131,7 @@ protected:
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    union { ASStringNode* pLower; ASStringNode* pNextAlloc; };
-    UInt32 RefCount;
-    UInt32 HashFlags;
-    unsigned Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

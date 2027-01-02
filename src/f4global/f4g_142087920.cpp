@@ -2,6 +2,7 @@
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x142087920 (function name, parameter names, the locals buffer and v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -232,28 +233,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode, GetManager)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            ASStringManager* GetManager() const { return pManager; }
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
 
         class ASString;
 

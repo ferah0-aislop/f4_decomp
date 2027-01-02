@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_Abc_ValueKind.h"
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142090240
 namespace f4m_142090240 {
@@ -951,17 +952,6 @@ private:
     __int64 Index;
 };
 
-// src: PDB 1.10.155 (class, member Index, the constructor from an absolute index, Get)
-class GlobalSlotIndex
-{
-public:
-    explicit GlobalSlotIndex(AbsoluteIndex ind) : Index(ind.Get() + 1) {}
-
-    unsigned long Get() const { return Index; }
-
-private:
-    unsigned long Index;
-};
 
 // src: PDB 1.10.155 (class, the traits slot table, a gap)
 class Slots
@@ -2086,26 +2076,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode, the destructor)
         class ASString

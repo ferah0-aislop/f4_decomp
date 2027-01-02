@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkbInternal_HksObjectType.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a02100
 namespace f4m_141a02100 {
@@ -683,10 +684,7 @@ struct HksObject
 
 namespace hks {
 
-struct GenericChunkHeader
-{
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {

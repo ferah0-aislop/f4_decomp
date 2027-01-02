@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESFile.h"
+#include "BGSSoundDescriptorForm.h"
 
 
 // @f4 0x140320470
@@ -23,7 +24,6 @@ public:
     unsigned int pad1;
 };
 
-class BGSSoundDescriptorForm {};
 namespace BGSAudio {
 BGSSoundDescriptorForm* GetSoundDescriptor(unsigned int id);
 }

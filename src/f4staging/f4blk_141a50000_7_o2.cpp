@@ -1,144 +1,14 @@
 // src/f4staging/f4blk_141a50000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
 
 
 // @f4 0x141a57000
 namespace f4m_141a57000 {
 namespace hkbInternal { namespace hks {
 class CompilerStateInterface;
-class CompilerParseAcceptor
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v1a();
-    virtual void v1b();
-    virtual void v1c();
-    virtual void v1d();
-    virtual void v1e();
-    virtual void v1f();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v2a();
-    virtual void v2b();
-    virtual void v2c();
-    virtual void v2d();
-    virtual void v2e();
-    virtual void v2f();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v3a();
-    virtual void v3b();
-    virtual void v3c();
-    virtual void v3d();
-    virtual void v3e();
-    virtual void v3f();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void v46();
-    virtual void v47();
-    virtual void v48();
-    virtual void v49();
-    virtual void v4a();
-    virtual void v4b();
-    virtual void v4c();
-    virtual void v4d();
-    virtual void v4e();
-    virtual void v4f();
-    virtual void v50();
-    virtual void v51();
-    virtual void v52();
-    virtual void v53();
-    virtual void v54();
-    virtual void v55();
-    virtual void v56();
-    virtual void v57();
-    virtual void v58();
-    virtual void v59();
-    virtual void v5a();
-    virtual void v5b();
-    virtual void v5c();
-    virtual void v5d();
-    virtual void v5e();
-    virtual void v5f();
-    virtual void v60();
-    virtual void v61();
-    virtual void v62();
-    virtual void v63();
-    virtual void v64();
-    virtual void v65();
-    virtual void v66();
-    virtual void v67();
-    virtual void v68();
-    virtual void v69();
-    virtual void v6a();
-    virtual void v6b();
-    virtual void v6c();
-    virtual void v6d();
-    virtual void v6e();
-    virtual void v6f();
-    virtual void v70();
-    virtual void v71();
-    virtual void v72();
-    virtual void v73();
-    virtual void v74();
-    virtual void v75();
-    virtual void v76();
-    virtual void v77();
-    virtual void v78();
-    virtual void v79();
-    virtual void v7a();
-    virtual void v7b();
-    virtual void v7c();
-    virtual void v7d();
-    virtual void v7e();
-    virtual void onAssignmentBodyEnd(unsigned int arg1);
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 class Preprocessor : public CompilerParseAcceptor
 {
 public:
@@ -232,134 +102,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-        virtual void Slot009();
-        virtual void Slot010();
-        virtual void Slot011();
-        virtual void Slot012();
-        virtual void Slot013();
-        virtual void Slot014();
-        virtual void Slot015();
-        virtual void Slot016();
-        virtual void Slot017();
-        virtual void Slot018();
-        virtual void Slot019();
-        virtual void Slot020();
-        virtual void Slot021();
-        virtual void Slot022();
-        virtual void Slot023();
-        virtual void Slot024();
-        virtual void Slot025();
-        virtual void Slot026();
-        virtual void Slot027();
-        virtual void Slot028();
-        virtual void Slot029();
-        virtual void Slot030();
-        virtual void Slot031();
-        virtual void Slot032();
-        virtual void Slot033();
-        virtual void Slot034();
-        virtual void Slot035();
-        virtual void Slot036();
-        virtual void Slot037();
-        virtual void Slot038();
-        virtual void Slot039();
-        virtual void Slot040();
-        virtual void Slot041();
-        virtual void Slot042();
-        virtual void Slot043();
-        virtual void Slot044();
-        virtual void Slot045();
-        virtual void Slot046();
-        virtual void Slot047();
-        virtual void Slot048();
-        virtual void Slot049();
-        virtual void Slot050();
-        virtual void Slot051();
-        virtual void Slot052();
-        virtual void Slot053();
-        virtual void Slot054();
-        virtual void Slot055();
-        virtual void Slot056();
-        virtual void Slot057();
-        virtual void Slot058();
-        virtual void Slot059();
-        virtual void Slot060();
-        virtual void Slot061();
-        virtual void Slot062();
-        virtual void Slot063();
-        virtual void Slot064();
-        virtual void Slot065();
-        virtual void Slot066();
-        virtual void Slot067();
-        virtual void Slot068();
-        virtual void Slot069();
-        virtual void Slot070();
-        virtual void Slot071();
-        virtual void Slot072();
-        virtual void Slot073();
-        virtual void Slot074();
-        virtual void Slot075();
-        virtual void Slot076();
-        virtual void Slot077();
-        virtual void Slot078();
-        virtual void Slot079();
-        virtual void Slot080();
-        virtual void Slot081();
-        virtual void Slot082();
-        virtual void Slot083();
-        virtual void Slot084();
-        virtual void Slot085();
-        virtual void Slot086();
-        virtual void Slot087();
-        virtual void Slot088();
-        virtual void Slot089();
-        virtual void Slot090();
-        virtual void Slot091();
-        virtual void Slot092();
-        virtual void Slot093();
-        virtual void Slot094();
-        virtual void Slot095();
-        virtual void Slot096();
-        virtual void Slot097();
-        virtual void Slot098();
-        virtual void Slot099();
-        virtual void Slot100();
-        virtual void Slot101();
-        virtual void Slot102();
-        virtual void Slot103();
-        virtual void Slot104();
-        virtual void Slot105();
-        virtual void Slot106();
-        virtual void Slot107();
-        virtual void Slot108();
-        virtual void Slot109();
-        virtual void Slot110();
-        virtual void Slot111();
-        virtual void Slot112();
-        virtual void Slot113();
-        virtual void Slot114();
-        virtual void Slot115();
-        virtual void Slot116();
-        virtual void Slot117();
-        virtual void Slot118();
-        virtual void Slot119();
-        virtual void Slot120();
-        virtual void Slot121();
-        virtual void Slot122();
-            virtual void onAssignmentEnd(unsigned int arg1);
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -731,133 +474,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-        virtual void Slot009();
-        virtual void Slot010();
-        virtual void Slot011();
-        virtual void Slot012();
-        virtual void Slot013();
-        virtual void Slot014();
-        virtual void Slot015();
-        virtual void Slot016();
-        virtual void Slot017();
-        virtual void Slot018();
-        virtual void Slot019();
-        virtual void Slot020();
-        virtual void Slot021();
-        virtual void Slot022();
-        virtual void Slot023();
-        virtual void Slot024();
-        virtual void Slot025();
-        virtual void Slot026();
-        virtual void Slot027();
-        virtual void Slot028();
-        virtual void Slot029();
-        virtual void Slot030();
-        virtual void Slot031();
-        virtual void Slot032();
-        virtual void Slot033();
-        virtual void Slot034();
-        virtual void Slot035();
-        virtual void Slot036();
-        virtual void Slot037();
-        virtual void Slot038();
-        virtual void Slot039();
-        virtual void Slot040();
-        virtual void Slot041();
-        virtual void Slot042();
-        virtual void Slot043();
-        virtual void Slot044();
-        virtual void Slot045();
-        virtual void Slot046();
-        virtual void Slot047();
-        virtual void Slot048();
-        virtual void Slot049();
-        virtual void Slot050();
-        virtual void Slot051();
-        virtual void Slot052();
-        virtual void Slot053();
-        virtual void Slot054();
-        virtual void Slot055();
-        virtual void Slot056();
-        virtual void Slot057();
-        virtual void Slot058();
-        virtual void Slot059();
-        virtual void Slot060();
-        virtual void Slot061();
-        virtual void Slot062();
-        virtual void Slot063();
-        virtual void Slot064();
-        virtual void Slot065();
-        virtual void Slot066();
-        virtual void Slot067();
-        virtual void Slot068();
-        virtual void Slot069();
-        virtual void Slot070();
-        virtual void Slot071();
-        virtual void Slot072();
-        virtual void Slot073();
-        virtual void Slot074();
-        virtual void Slot075();
-        virtual void Slot076();
-        virtual void Slot077();
-        virtual void Slot078();
-        virtual void Slot079();
-        virtual void Slot080();
-        virtual void Slot081();
-        virtual void Slot082();
-        virtual void Slot083();
-        virtual void Slot084();
-        virtual void Slot085();
-        virtual void Slot086();
-        virtual void Slot087();
-        virtual void Slot088();
-        virtual void Slot089();
-        virtual void Slot090();
-        virtual void Slot091();
-        virtual void Slot092();
-        virtual void Slot093();
-        virtual void Slot094();
-        virtual void Slot095();
-        virtual void Slot096();
-        virtual void Slot097();
-        virtual void Slot098();
-        virtual void Slot099();
-        virtual void Slot100();
-        virtual void Slot101();
-        virtual void Slot102();
-        virtual void Slot103();
-        virtual void Slot104();
-        virtual void Slot105();
-        virtual void Slot106();
-        virtual void Slot107();
-        virtual void Slot108();
-        virtual void Slot109();
-        virtual void Slot110();
-        virtual void Slot111();
-        virtual void Slot112();
-        virtual void Slot113();
-        virtual void Slot114();
-        virtual void Slot115();
-        virtual void Slot116();
-        virtual void Slot117();
-        virtual void Slot118();
-        virtual void Slot119();
-        virtual void Slot120();
-        virtual void Slot121();
-            virtual void onAssignmentStart(unsigned int arg1);
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -2925,22 +2542,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-        virtual void Slot009();
-        virtual void Slot010();
-            virtual void onElseEnd();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -3001,21 +2603,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-        virtual void Slot009();
-            virtual void onElseStart();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -3076,20 +2664,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-            virtual void onElseifStart();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -3148,14 +2723,7 @@ class lua_State;
 class CompilerStateInterface;
 class InternString;
 
-class CompilerParseAcceptor
-{
-public:
-    virtual ~CompilerParseAcceptor();
-    virtual void onParseStart();
-    virtual void onParseEnd();
-    virtual void onEnterBlock(int arg1);
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 
 class Preprocessor : public CompilerParseAcceptor
 {
@@ -3923,114 +3491,7 @@ namespace hks {
 
 class CompilerStateInterface;
 
-class CompilerParseAcceptor
-{
-public:
-    virtual void Slot000() = 0;
-    virtual void Slot001() = 0;
-    virtual void Slot002() = 0;
-    virtual void Slot003() = 0;
-    virtual void Slot004() = 0;
-    virtual void Slot005() = 0;
-    virtual void Slot006() = 0;
-    virtual void Slot007() = 0;
-    virtual void Slot008() = 0;
-    virtual void Slot009() = 0;
-    virtual void Slot010() = 0;
-    virtual void Slot011() = 0;
-    virtual void Slot012() = 0;
-    virtual void Slot013() = 0;
-    virtual void Slot014() = 0;
-    virtual void Slot015() = 0;
-    virtual void Slot016() = 0;
-    virtual void Slot017() = 0;
-    virtual void Slot018() = 0;
-    virtual void Slot019() = 0;
-    virtual void Slot020() = 0;
-    virtual void Slot021() = 0;
-    virtual void Slot022() = 0;
-    virtual void Slot023() = 0;
-    virtual void Slot024() = 0;
-    virtual void Slot025() = 0;
-    virtual void Slot026() = 0;
-    virtual void Slot027() = 0;
-    virtual void Slot028() = 0;
-    virtual void Slot029() = 0;
-    virtual void Slot030() = 0;
-    virtual void Slot031() = 0;
-    virtual void Slot032() = 0;
-    virtual void Slot033() = 0;
-    virtual void Slot034() = 0;
-    virtual void Slot035() = 0;
-    virtual void Slot036() = 0;
-    virtual void Slot037() = 0;
-    virtual void Slot038() = 0;
-    virtual void Slot039() = 0;
-    virtual void Slot040() = 0;
-    virtual void Slot041() = 0;
-    virtual void Slot042() = 0;
-    virtual void Slot043() = 0;
-    virtual void Slot044() = 0;
-    virtual void Slot045() = 0;
-    virtual void Slot046() = 0;
-    virtual void Slot047() = 0;
-    virtual void Slot048() = 0;
-    virtual void Slot049() = 0;
-    virtual void Slot050() = 0;
-    virtual void Slot051() = 0;
-    virtual void Slot052() = 0;
-    virtual void Slot053() = 0;
-    virtual void Slot054() = 0;
-    virtual void Slot055() = 0;
-    virtual void Slot056() = 0;
-    virtual void Slot057() = 0;
-    virtual void Slot058() = 0;
-    virtual void Slot059() = 0;
-    virtual void Slot060() = 0;
-    virtual void Slot061() = 0;
-    virtual void Slot062() = 0;
-    virtual void Slot063() = 0;
-    virtual void Slot064() = 0;
-    virtual void Slot065() = 0;
-    virtual void Slot066() = 0;
-    virtual void Slot067() = 0;
-    virtual void Slot068() = 0;
-    virtual void Slot069() = 0;
-    virtual void Slot070() = 0;
-    virtual void Slot071() = 0;
-    virtual void Slot072() = 0;
-    virtual void Slot073() = 0;
-    virtual void Slot074() = 0;
-    virtual void Slot075() = 0;
-    virtual void Slot076() = 0;
-    virtual void Slot077() = 0;
-    virtual void Slot078() = 0;
-    virtual void Slot079() = 0;
-    virtual void Slot080() = 0;
-    virtual void Slot081() = 0;
-    virtual void Slot082() = 0;
-    virtual void Slot083() = 0;
-    virtual void Slot084() = 0;
-    virtual void Slot085() = 0;
-    virtual void Slot086() = 0;
-    virtual void Slot087() = 0;
-    virtual void Slot088() = 0;
-    virtual void Slot089() = 0;
-    virtual void Slot090() = 0;
-    virtual void Slot091() = 0;
-    virtual void Slot092() = 0;
-    virtual void Slot093() = 0;
-    virtual void Slot094() = 0;
-    virtual void Slot095() = 0;
-    virtual void Slot096() = 0;
-    virtual void Slot097() = 0;
-    virtual void Slot098() = 0;
-    virtual void Slot099() = 0;
-    virtual void Slot100() = 0;
-    virtual void Slot101() = 0;
-    virtual void Slot102() = 0;
-    virtual void onExpressionIntLiteral(uint64_t value, int tid) = 0;
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 
 // src: PC_PDB_2019 0x141a57cf0
 class Preprocessor : public CompilerParseAcceptor

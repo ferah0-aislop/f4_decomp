@@ -5,6 +5,7 @@
 #include "hkbInternal_HksError.h"
 #include "hkbInternal_hks_Opcode.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a2b190
 namespace f4m_141a2b190 {
@@ -1278,10 +1279,7 @@ struct HksObject
 namespace hks
 {
 
-class GenericChunkHeader
-{
-    uintptr_t flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 class ChunkHeader : public GenericChunkHeader
 {
     ChunkHeader* m_next;

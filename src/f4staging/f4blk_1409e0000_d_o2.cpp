@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <emmintrin.h>
 #include "TESForm.h"
+#include "TESContainer.h"
 
 // @f4 0x1409ed0d0
 namespace f4m_1409ed0d0 {
@@ -432,10 +433,6 @@ int RemoveBuildABotItem(const BuildABotRemoval* callback, TESForm* apObj)
 // @f4 0x1409eda90
 namespace f4m_1409eda90 {
 
-class TESContainer {
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
 
 class BSScrapArrayAllocator {
 public:

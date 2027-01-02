@@ -1,6 +1,7 @@
 #include "Scaleform_GFx_Value.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 class SysAllocPaged;
@@ -31,17 +32,6 @@ extern Scaleform::MemoryHeap *DAT_146577eb0;
 namespace Scaleform {
 namespace GFx {
 class ASStringManager;
-struct ASStringNode {
-    const char *pData;
-    ASStringManager *pManager;
-    ASStringNode *pNext;
-    unsigned RefCount, HashFlags, Size;
-    void ReleaseNode();
-    void Release() {
-        if (!--RefCount)
-            ReleaseNode();
-    }
-};
 class ASStringManager {
   public:
     char managerState[0x68];

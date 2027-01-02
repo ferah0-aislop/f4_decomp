@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422aa310
 namespace f4m_1422aa310 {
@@ -365,10 +366,7 @@ public:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    const char* pData;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {
@@ -821,19 +819,7 @@ class ArrayPagedCC
 
 namespace GFx {
 
-struct ASStringNode
-{
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-
-    const char*            pData;
-    class ASStringManager* pManager;
-    ASStringNode*          pLower;
-    unsigned int           RefCount;
-    unsigned int           HashFlags;
-    unsigned int           Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString;
 class ASStringManager
@@ -1160,11 +1146,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (member)
-        struct ASStringNode
-        {
-            const char* pData;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         struct ASStringNodeHolder
         {

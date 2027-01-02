@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420cb240
 namespace f4m_1420cb240 {
@@ -2038,23 +2039,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: Scaleform SDK (ASStringNode, reduced)
-        class ASStringNode
-        {
-        public:
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;          // 00
-            void* pManager;             // 08
-            ASStringNode* pNextAlloc;   // 10
-            unsigned int RefCount;      // 18
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: Scaleform SDK (ASString, reduced)
         class ASString

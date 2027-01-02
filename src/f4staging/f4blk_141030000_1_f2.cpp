@@ -7,14 +7,10 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSHandleRefObject.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141031060
 namespace f4m_141031060 {
-class BGSWorldLocation {
-public:
-  float pos[3];
-  void *world;
-};
 
 class TESObjectREFR {
 public:

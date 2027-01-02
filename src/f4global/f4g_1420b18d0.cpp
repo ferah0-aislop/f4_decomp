@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 // src: PC_PDB_2019 0x1420a4460 (function name, parameter names, the locals value and v)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -346,25 +347,6 @@ extern const char DAT_142eb3e40[];
 namespace GFx
 {
 class ASStringManager;
-// src: PDB 1.10.155 (struct)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
 class ASString;
 // src: PDB 1.10.155 (class)
 class ASStringManager

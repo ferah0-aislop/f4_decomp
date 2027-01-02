@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSLocation.h"
+#include "TESContainer.h"
 
 class HandleManager;
 class BGSKeyword;
@@ -39,11 +40,6 @@ public:
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > RefrSmartPointer;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
 
 
 namespace UIUtils { void PlayMenuSound(const char* apSound); }

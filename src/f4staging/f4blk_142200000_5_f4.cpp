@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142200000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142205f40
@@ -8,14 +9,7 @@ namespace f4m_142205f40 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 extern "C" void FUN_1421aca00(ASStringNode* pNode);
 extern "C" void FUN_1421acab0(ASStringNode* pNode);
@@ -33,9 +27,9 @@ public:
     }
 
     bool Compare_CaseInsensitive_Resolved(const ASString& str) const {
-        if (!pNode->pLower)
+        if (!pNode->pNextAlloc)
             FUN_1421acab0(pNode);
-        return str.pNode->pLower == pNode->pLower;
+        return str.pNode->pNextAlloc == pNode->pNextAlloc;
     }
 };
 
@@ -102,7 +96,7 @@ DisplayObject* DisplayList::GetDisplayObjectByName(const ASString& name, bool ca
             }
         }
     } else {
-        if (!name.pNode->pLower)
+        if (!name.pNode->pNextAlloc)
             FUN_1421acab0(name.pNode);
 
         if (pCachedChar && pCachedChar->FUN_1421e6210().Compare_CaseInsensitive_Resolved(name))

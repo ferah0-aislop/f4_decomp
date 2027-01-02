@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_double.h"
 
 
 // @f4 0x14225f1a0
@@ -494,11 +495,7 @@ public:
     void PushBack(long value);
 };
 
-class Vector_double
-{
-public:
-    void PushBack(double value);
-};
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_double;
 
 }}}}}
 

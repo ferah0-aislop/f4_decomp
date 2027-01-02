@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <cstdint>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422cc360
 namespace f4m_1422cc360 {
@@ -28,13 +29,7 @@ class ArrayDH : public ArrayDataDH<T, AllocatorDH<T, N>, Policy>
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode() throw();
-    char pad[0x18];
-    unsigned int RefCount;   // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

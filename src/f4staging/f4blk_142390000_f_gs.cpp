@@ -1,9 +1,11 @@
 // src/f4staging/f4blk_142390000_f_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x14239f720
@@ -113,20 +115,7 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-    ShapePosInfo(unsigned pos) : Pos(pos), StartX(0), StartY(0),
-        LastX(0), LastY(0),         FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
-        Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
-};
+using ::Scaleform::Render::ShapePosInfo;
 using ::Scaleform::Render::ShapePathType;
 using ::Scaleform::Render::Shape_NewLayer;
 using ::Scaleform::Render::Shape_EndShape;
@@ -254,25 +243,7 @@ public:
 namespace Render
 {
 
-// Reader position inside compact path data.
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-
-    ShapePosInfo() : Pos(0), StartX(0), StartY(0), LastX(0), LastY(0),
-        FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
-        Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
-    ShapePosInfo(unsigned pos) : Pos(pos), StartX(0), StartY(0),
-        LastX(0), LastY(0), FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
-        Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 // Path types returned by ShapeDataInterface::ReadPathInfo.
 using ::Scaleform::Render::ShapePathType;

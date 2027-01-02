@@ -7,6 +7,8 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESForm.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140c20b00
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -43,12 +45,6 @@ bool QActorInPowerArmor(const Actor &);
 namespace UIUtils {
 void PlayPipboySound(const char *);
 }
-class BSISoundDescriptor {
-  public:
-    struct ExtraResolutionData;
-    virtual ~BSISoundDescriptor();
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 namespace BGSAudio {
 BGSSoundDescriptorForm *GetSoundDescriptor(const char *);
 }

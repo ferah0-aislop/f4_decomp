@@ -14,6 +14,8 @@
 #include "BSPointerHandle.h"
 #include "MagicItem.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140c66130
 namespace f4m_140c66130 {
@@ -1019,22 +1021,10 @@ enum SoundID
 }
 
 class NiAVObject;
-class BGSSoundDescriptorForm;
 class EffectSetting;
 class MagicTarget;
 class TESObjectREFR;
 
-// The interface the audio manager starts a sound from. The per-playback data it
-// can carry along is nested in it.
-class BSISoundDescriptor
-{
-public:
-	struct ExtraResolutionData;
-
-	virtual void Reserved00();
-	virtual void Reserved01();
-	virtual void Reserved02();
-};
 
 // A running sound: the handle id plus its flags.
 class BSSoundHandle
@@ -1060,11 +1050,6 @@ public:
 BSAudioManager* FUN_141ac9a70();
 
 
-// A sound descriptor that is also a form: the descriptor interface sits after
-// the form header.
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 // The magic item's effect setting; its sound table is what PrepareSound reads.
 class EffectSetting

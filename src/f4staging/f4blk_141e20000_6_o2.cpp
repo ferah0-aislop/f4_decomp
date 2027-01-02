@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141e26140
 namespace f4m_141e26140 {
@@ -34,11 +35,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr uiUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclGatherAllVerticesOperator : public hclOperator
 {
@@ -109,11 +105,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr operatorName; // Inferred from construction with the operator name.
-    hkUint32 operatorKind; // Inferred from the CPU dispatcher.
-};
 
 class hclGatherAllVerticesOperator : public hclOperator
 {
@@ -180,11 +171,6 @@ public:
   hkMatrix4f m_worldFromMesh, m_meshFromWorld;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-protected:
-  hkStringPtr m_name;
-  hkEnum<hclOperatorType, unsigned> m_type;
-};
 class hclGatherAllVerticesOperator : public hclOperator {
 protected:
   hkArray<short> m_vertexInputFromVertexOutput;
@@ -515,12 +501,6 @@ public:
     hkMatrix4f m_meshFromWorld;
     unsigned int m_currentShadowIndex;
 };
-class hclOperator : public hkReferencedObject {
-public:
-    hkStringPtr m_name;
-    unsigned int m_type;
-    unsigned int m_userId;
-};
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
     struct VertexPair {
@@ -654,11 +634,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject {
-public:
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-};
 
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
@@ -748,11 +723,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr operatorName; // Inferred from construction with the operator name.
-    hkUint32 operatorKind; // Inferred from the CPU dispatcher.
-};
 
 class hclGatherSomeVerticesOperator : public hclOperator
 {
@@ -811,11 +781,6 @@ public:
   hkMatrix4f m_worldFromMesh, m_meshFromWorld;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-protected:
-  hkStringPtr m_name;
-  hkEnum<hclOperatorType, unsigned> m_type;
-};
 class hclGatherSomeVerticesOperator : public hclOperator {
 protected:
   struct VertexPair {

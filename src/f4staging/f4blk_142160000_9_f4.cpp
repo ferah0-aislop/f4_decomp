@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142160000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1421696c0
@@ -221,19 +222,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -371,19 +360,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -521,19 +498,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -671,19 +636,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -821,19 +774,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -964,7 +905,7 @@ UnboxArgV0<SPtr<Instances::fl::XMLList> >::~UnboxArgV0()
 // @f4 0x142169c10
 namespace f4m_142169c10 {
 namespace Scaleform { namespace GFx {
-class ASStringNode { public: void Release() { if (--RefCount == 0) ReleaseNode(); } void ReleaseNode(); uint64_t unk00; uint64_t unk08; uint64_t unk10; int RefCount; };
+using ::Scaleform::GFx::ASStringNode;
 class ASString { public: ~ASString() { pNode->Release(); } ASStringNode* pNode; };
 namespace AS3 {
 class VM {
@@ -1085,19 +1026,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

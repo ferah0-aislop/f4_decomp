@@ -3,6 +3,7 @@
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 
 
 // @f4 0x1422c9020
@@ -35,11 +36,7 @@ public:
     VU value;                               // +0x10
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances
 {
@@ -123,11 +120,7 @@ public:
     VU value;                               // +0x10
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances
 {

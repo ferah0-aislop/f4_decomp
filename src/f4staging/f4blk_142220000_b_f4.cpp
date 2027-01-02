@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14222b2b0
 namespace f4m_14222b2b0 {
@@ -12,22 +13,7 @@ extern "C" void FUN_1420c6890(void* self);
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -179,22 +165,7 @@ extern "C" void FUN_1420c6890(void* self);
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -343,22 +314,7 @@ extern "C" void FUN_1420c6890(void* self);
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -500,22 +456,7 @@ extern "C" void FUN_1420c6890(void* self);
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -656,22 +597,7 @@ extern "C" void FUN_1420c6890(void* self);
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:

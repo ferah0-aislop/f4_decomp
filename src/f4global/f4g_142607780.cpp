@@ -1,7 +1,9 @@
+#define BNET_ASYNCOPERATIONPROXY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 
 #include <windows.h>
 #include <vector>
+#include "bnet_AsyncOperationProxy.h"
 
 // The game's allocation hooks: the request objects of this unit are built in memory they hand out.
 extern void* (*DAT_1465a34b8)(size_t uiSize);
@@ -111,15 +113,6 @@ struct IHttpConnectionProvider
 };
 struct IJobCollection { virtual void UnknownVirtual00(); };
 
-// src: PDB 1.10.155 bnet::AsyncOperationProxy: the operation handle the request queue hands back
-struct AsyncOperationProxy
-{
-    ~AsyncOperationProxy();
-    void* pUnknown00;
-    uint64_t uiUnknown08;
-    void* pUnknown10;
-    uint64_t uiUnknown18;
-};
 
 class BaseHttpRequest
 {

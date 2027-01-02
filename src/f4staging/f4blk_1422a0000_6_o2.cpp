@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422a6050
 namespace f4m_1422a6050 {
@@ -636,22 +637,7 @@ struct ArrayLH_POD
 
 namespace GFx
 {
-// src: ASStringNode::ReleaseNode symbol and inferred reference count layout
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned int RefCount;
-
-    void ReleaseNode() throw();
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {
@@ -1104,16 +1090,7 @@ public:
 
 namespace GFx {
 
-class ASStringNode {
-public:
-    const char* pData;
-    char pad[0x10];
-    unsigned long RefCount;
-    char pad2[4];
-    unsigned long Size;
-    void ReleaseNode() throw();
-    void Release() throw() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -1365,16 +1342,7 @@ namespace f4m_1422a6cc0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode() throw();
-    const char* pData;       // 0x00
-    char pad08[0x10];
-    unsigned int RefCount;   // 0x18
-    char pad1c[4];
-    unsigned int Size;       // 0x20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

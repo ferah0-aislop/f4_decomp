@@ -2,12 +2,14 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINTER_WITHOUT_POINTER_COPY_ASSIGNMENTS
+#define COMBATBLACKBOARD_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x14089cc70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -59,7 +61,6 @@ public:
 };
 class CombatState { public: ~CombatState(); };
 class CombatInventory { public: ~CombatInventory(); };
-class CombatBlackboard { public: ~CombatBlackboard(); };
 class CombatBehaviorController { public: ~CombatBehaviorController(); };
 
 class CombatAimController {

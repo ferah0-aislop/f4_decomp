@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x14231c1f0
@@ -16,23 +17,7 @@ enum PathEdgeType {
     PathEdge_Cubic
 };
 
-// Where the decoder is in the shape's path stream, plus the scale and fill/stroke bits read so far.
-struct ShapePosInfo {
-    unsigned int Pos;          // 0x00  packed byte, bit and fill/stroke position
-    int StartX;                // 0x04
-    int StartY;                // 0x08
-    int LastX;                 // 0x0c
-    int LastY;                 // 0x10
-    unsigned int FillBase;     // 0x14
-    unsigned int StrokeBase;   // 0x18
-    unsigned int NumFillBits;  // 0x1c
-    unsigned int NumStrokeBits;// 0x20
-    unsigned int Fill0;        // 0x24
-    unsigned int Fill1;        // 0x28
-    unsigned int Stroke;       // 0x2c
-    float Sfactor;             // 0x30
-    bool Initialized;          // 0x34
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 // The shape data interface the path readers derive from.
 class ShapeDataInterface {
@@ -340,24 +325,7 @@ namespace Scaleform
         using ::Scaleform::Render::Shape_EndShape;
         using ::Scaleform::Render::Shape_NewLayer;
 
-        // src: PDB 1.10.155 (members)
-        struct ShapePosInfo
-        {
-            unsigned int Pos;
-            int StartX;
-            int StartY;
-            int LastX;
-            int LastY;
-            unsigned int FillBase;
-            unsigned int StrokeBase;
-            unsigned int NumFillBits;
-            unsigned int NumStrokeBits;
-            unsigned int Fill0;
-            unsigned int Fill1;
-            unsigned int Stroke;
-            float Sfactor;
-            bool Initialized;
-        };
+        using ::Scaleform::Render::ShapePosInfo;
     }
 
     namespace GFx

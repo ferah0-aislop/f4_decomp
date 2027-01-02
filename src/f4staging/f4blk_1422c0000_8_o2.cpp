@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1422c0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 
 
 // @f4 0x1422c8340
@@ -393,11 +395,7 @@ namespace GFx
 {
 namespace AS3
 {
-    class AbsoluteIndex
-    {
-    public:
-        __int64 Index;   // 0x00
-    };
+    using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
     class Value
     {
@@ -456,11 +454,7 @@ namespace GFx
 {
 namespace AS3
 {
-    class AbsoluteIndex
-    {
-    public:
-        __int64 Index;   // 0x00
-    };
+    using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
     class Value
     {
@@ -513,12 +507,7 @@ namespace Scaleform
 	{
 		namespace AS3
 		{
-			// An index as the script sees it.
-			class AbsoluteIndex
-			{
-			public:
-				__int64 Index;
-			};
+			using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 			// A script value.
 			class Value
@@ -588,12 +577,7 @@ namespace Scaleform
 	{
 		namespace AS3
 		{
-			// An index as the script sees it.
-			class AbsoluteIndex
-			{
-			public:
-				__int64 Index;
-			};
+			using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 			// A script value.
 			class Value
@@ -656,10 +640,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Value {
 public:
@@ -1714,11 +1695,7 @@ public:
     VU value;                               // +0x10
 };
 
-class GlobalSlotIndex
-{
-public:
-    unsigned int Index;                     // +0x00
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 namespace Instances
 {
@@ -1776,11 +1753,7 @@ void Scaleform::GFx::AS3::Instances::fl_vec::Vector_String::GetNextPropertyName(
 namespace f4m_1422c8f00 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class GlobalSlotIndex
-{
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 class Value
 {
@@ -1863,11 +1836,7 @@ void Vector_double::GetNextPropertyName(Value& name, GlobalSlotIndex ind) const
 namespace f4m_1422c8f90 {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class GlobalSlotIndex
-{
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 class Value
 {

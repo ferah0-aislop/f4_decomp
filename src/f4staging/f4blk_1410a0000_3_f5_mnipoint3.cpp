@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "DETECTION_PRIORITY.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410a3360
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -50,16 +51,6 @@ public:
 };
 
 
-// src: PC_PDB_2019 (BGSWorldLocation, 24 bytes)
-class BGSWorldLocation
-{
-public:
-    // src: PC_PDB_2019 0x140390ea0
-    float GetModifiedDistance(const BGSWorldLocation& arLocation, const NiPoint3& arAxisScale) const;
-
-    NiPoint3 Point;     // 00
-    TESForm* pSpace;    // 10
-};
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 class TESForm

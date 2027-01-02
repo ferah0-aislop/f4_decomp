@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421c80f0
 namespace f4m_1421c80f0 {
@@ -615,22 +616,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder

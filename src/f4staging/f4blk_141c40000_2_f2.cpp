@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "NiPointer.h"
+#include "NiPosData.h"
 
 // @f4 0x141c420e0
 namespace f4m_141c420e0 {
@@ -267,42 +268,6 @@ float NiPathController::PathLength(int iI0, int iI1, float fTime) const
 
 // @f4 0x141c42b80
 namespace f4m_141c42b80 {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiPosData {
-public:
-    virtual ~NiPosData();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual bool IsEqual(NiPosData* other);
-};
 
 // src: RTTI (.?AVNiPoint3Interpolator@@); fields from this function, names from the modding community (Gamebryo)
 class NiPoint3Interpolator {
@@ -449,10 +414,6 @@ namespace f4m_141c42fd0 {
 
 extern NiPoint3 DAT_14384aa60;   // the point that marks an interpolator's value as invalid
 
-// src: RTTI (NiPosData)
-class NiPosData : public NiObject
-{
-};
 
 // src: RTTI (NiPoint3Interpolator)
 class NiPoint3Interpolator : public NiObject

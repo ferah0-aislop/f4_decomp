@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "GameScript_FormOrInventoryObj.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1414513d0
 namespace f4m_1414513d0 {
@@ -122,11 +123,7 @@ public:
 };
 
 namespace Internal {
-struct VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* pEntries;
-    uint16_t usParamCount;
-    uint16_t usTotalEntries;
-};
+using ::BSScript::Internal::VDescTable;
 
 class VirtualMachine : public IVirtualMachine {
 public:

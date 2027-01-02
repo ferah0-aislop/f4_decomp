@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141026010
 namespace f4m_141026010 {
@@ -35,10 +36,6 @@ class DetectionLevels {
     int16_t levels[2];
 };
 
-class BGSWorldLocation {
-    NiPoint3 position;
-    TESForm* space;
-};
 class AITimeStamp { float time; };
 
 class CombatTarget : public CombatActor {

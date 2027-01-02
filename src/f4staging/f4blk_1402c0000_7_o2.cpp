@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BGSKeyword.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1402c7000
 namespace f4m_1402c7000 {
@@ -479,12 +480,6 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
 
 // @f4 0x1402c7ad0
 namespace f4m_1402c7ad0 {
-// src: RTTI
-class BGSSoundDescriptorForm : public TESForm
-{
-public:
-    virtual ~BGSSoundDescriptorForm();
-};
 
 // src: RTTI
 class TESTopic : public TESForm

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform
 {
@@ -18,22 +19,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
 
         class ASString
         {

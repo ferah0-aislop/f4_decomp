@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410d28f0
 namespace f4m_1410d28f0 {
@@ -230,13 +231,6 @@ struct BSTTuple
 
 class CombatBehaviorTreeNode;
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;        // name inferred
-    unsigned uiCapacity;  // name inferred
-    unsigned uiUsed;      // name inferred
-};
 
 class CombatBehaviorThread
 {

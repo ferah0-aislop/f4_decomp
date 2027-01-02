@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142172060
 namespace f4m_142172060 {
@@ -27,16 +28,7 @@ public:
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    class ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-
-    void ReleaseNode();
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -382,23 +374,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -968,23 +944,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1544,23 +1504,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1922,22 +1866,7 @@ namespace f4m_142172c70 {
 namespace Scaleform {
 namespace GFx {
 
-    class ASStringNode {
-    public:
-        void ReleaseNode();
-
-        void AddRef() { ++RefCount; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        const char* pData;
-        void* pManager;
-        ASStringNode* pNextAlloc;
-        uint32_t RefCount;
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     class ASString {
     public:
@@ -2040,12 +1969,7 @@ public:
     explicit Pickable(T *p) : pV(p) {}
 };
 namespace GFx {
-struct ASStringNode {
-    const char *pData;
-    void *pManager;
-    ASStringNode *pLower;
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASStringManager {
 public:
     ASStringNode *CreateConstStringNode(const char *, unsigned __int64, unsigned long);

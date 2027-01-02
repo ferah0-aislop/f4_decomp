@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x1420d8f00 (function name, parameter name, the local v)
 // src: PC_PDB_2019 0x1420a4460 (function name, parameter names, the locals value and v)
@@ -93,26 +94,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
 
         class ASString;
 

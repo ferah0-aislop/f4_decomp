@@ -17,6 +17,8 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x140847270
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -37,13 +39,6 @@ class CombatController;
 
 
 
-// shared/tesforms/world/bgsworldlocation.h
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -342,13 +337,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -599,13 +587,6 @@ class CombatController;
 
 
 
-// shared/tesforms/world/bgsworldlocation.h
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -904,13 +885,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple

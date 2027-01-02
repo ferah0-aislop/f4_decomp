@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1411d1060
 namespace f4m_1411d1060 {
@@ -60,13 +61,6 @@ struct CombatBehaviorChangeCoverPosition {
 
 };
 
-struct CombatBehaviorThread {
-    char* stack;
-    unsigned capacity;
-    unsigned size;
-    unsigned char stackState[0x110];
-    unsigned frameOffset;
-};
 
 extern void FUN_1411c08d0(CombatBehaviorChangeCoverPosition*);
 
@@ -89,11 +83,11 @@ template <>
 // src: PC_PDB_2019 0x1411d1070
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>::Exit(CombatBehaviorThread* apThread) const
 {
-    FUN_1411c08d0(reinterpret_cast<CombatBehaviorChangeCoverPosition*>(apThread->stack + apThread->frameOffset));
+    FUN_1411c08d0(reinterpret_cast<CombatBehaviorChangeCoverPosition*>(apThread->Stack.pBuffer + apThread->uiStackPosition));
     const unsigned size = sizeof(CombatBehaviorChangeCoverPosition);
-    CombatBehaviorChangeCoverPosition* frame = reinterpret_cast<CombatBehaviorChangeCoverPosition*>(apThread->stack + (apThread->size - size));
+    CombatBehaviorChangeCoverPosition* frame = reinterpret_cast<CombatBehaviorChangeCoverPosition*>(apThread->Stack.pBuffer + (apThread->Stack.uiSize - size));
     frame->~CombatBehaviorChangeCoverPosition();
-    apThread->size -= size;
+    apThread->Stack.uiSize -= size;
 }
 }   // namespace f4m_1411d1070
 

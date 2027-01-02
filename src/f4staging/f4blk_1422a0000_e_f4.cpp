@@ -7,6 +7,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1422ae280
 namespace f4m_1422ae280 {
@@ -321,21 +323,7 @@ namespace GFx {
 class ASStringManager;
 class StringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -407,7 +395,6 @@ namespace fl_vec {
 class Vector_int;
 class Vector_uint;
 class Vector_String;
-class Vector_double;
 class Vector_object;
 }
 }
@@ -609,10 +596,7 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Traits : public GASRefCountBase, public Slots {
 public:
@@ -808,16 +792,6 @@ public:
 namespace Instances {
 namespace fl_vec {
 
-class Vector_double : public fl::Object {
-public:
-    Vector_double(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee6020, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_double& other) { V.Append(other.V); }
-    void PushBack(double v);
-
-    VectorBase<double> V;
-};
 
 class Vector_object : public fl::Object {
 public:

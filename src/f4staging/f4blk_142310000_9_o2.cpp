@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x142319250
 namespace f4m_142319250 {
@@ -225,24 +226,7 @@ namespace Scaleform
 {
     namespace Render
     {
-        // src: PDB 1.10.155 (members)
-        struct ShapePosInfo
-        {
-            unsigned int Pos;
-            int StartX;
-            int StartY;
-            int LastX;
-            int LastY;
-            unsigned int FillBase;
-            unsigned int StrokeBase;
-            unsigned int NumFillBits;
-            unsigned int NumStrokeBits;
-            unsigned int Fill0;
-            unsigned int Fill1;
-            unsigned int Stroke;
-            float Sfactor;
-            bool Initialized;
-        };
+        using ::Scaleform::Render::ShapePosInfo;
     }
 
     namespace GFx

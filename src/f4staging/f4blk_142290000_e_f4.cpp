@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14229e8d0
 namespace f4m_14229e8d0 {
@@ -396,18 +397,7 @@ private:
 };
 
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    uint32_t HashFlags;
-    void ReleaseNode();
-    __forceinline void AddRef() { ++RefCount; }
-    __forceinline void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ASStringNode* pNode;
@@ -697,18 +687,7 @@ private:
 };
 
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    uint32_t HashFlags;
-    void ReleaseNode();
-    __forceinline void AddRef() { ++RefCount; }
-    __forceinline void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ASStringNode* pNode;

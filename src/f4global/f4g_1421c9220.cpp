@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 namespace Scaleform {
 
@@ -589,22 +591,7 @@ class ASStringManager;
 class SharedObjectVisitor;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:51-119,130-193,366-394 (ASStringNode, ASConstString, ASString; reduced to used members)
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
 
-    void AddRef() { RefCount++; }
-    void Release();
-    ASStringManager* GetManager() const { return pManager; }
-};
 
 struct ASStringNodeHolder
 {
@@ -755,16 +742,6 @@ private:
     T*   pObject;
 };
 
-// src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Index.h:36-47 (AbsoluteIndex)
-class AbsoluteIndex
-{
-public:
-    AbsoluteIndex() : Ind(0) {}
-    explicit AbsoluteIndex(SPInt ind) : Ind(ind) {}
-    SPInt Get() const { return Ind; }
-private:
-    SPInt Ind;
-};
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Traits.h:38,146-150,266-271 (Slots fields; Array/Hash members reduced to layout)
 class Slots

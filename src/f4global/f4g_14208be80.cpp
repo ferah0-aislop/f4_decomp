@@ -3,6 +3,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x14208be80 (function name, parameter names, local names, the traits, machine and element layouts)
 namespace Scaleform
@@ -457,22 +458,6 @@ namespace GFx
 {
 class ASStringManager;
 
-struct ASStringNode
-{
-  void AddRef() { ++RefCount; }
-  void Release()
-  {
-    if (--RefCount == 0)
-      ReleaseNode();
-  }
-  void ReleaseNode();
-  const char* pData;
-  ASStringManager* pManager;
-  ASStringNode* pLower;
-  UInt32 RefCount;
-  UInt32 HashFlags;
-  unsigned int Size;
-};
 
 struct ASStringNodeHolder
 {

@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411d50b0
 namespace f4m_1411d50b0 {
@@ -476,13 +477,6 @@ public:
     static void FUN_14108bbf0(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -493,7 +487,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)
@@ -563,13 +557,6 @@ public:
     static void FUN_14108bd10(BGSSaveGameBuffer* buffer, CombatSharedObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -580,7 +567,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)

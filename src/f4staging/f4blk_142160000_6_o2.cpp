@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include <cstring>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142166100
 namespace f4m_142166100 {
@@ -408,16 +410,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-// A native method: its thunk, result type, name and namespace.
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ResultType;
-    const char* Name;
-    const char* NamespaceName;
-    UPInt ArgInfo;
-    UPInt Reserved;
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 // A native data member: its name, namespace and its offset and kind.
 struct MemberInfo
@@ -1055,9 +1048,7 @@ namespace Scaleform {
 template<class T>class Ptr {public:T* pObject;Ptr():pObject(0){} };
 namespace GFx {
 class ASStringManager;
-struct ASStringNode {
-    const char* pData;ASStringManager* pManager;ASStringNode* pLower;unsigned long RefCount,HashFlags;unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASStringManager {public:ASStringNode* CreateConstStringNode(const char*,size_t,unsigned long);};
 class ASString {
 public:ASStringNode* pNode;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142150000_9_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142159190
@@ -583,20 +584,7 @@ typedef unsigned long UInt32;
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    SF_INLINE void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -850,20 +838,7 @@ typedef unsigned long UInt32;
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    SF_INLINE void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -991,12 +966,7 @@ namespace f4m_142159ba0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    char pad00[0x18];
-    unsigned int RefCount;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -1136,20 +1106,7 @@ typedef unsigned long UInt32;
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    SF_INLINE void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1281,20 +1238,7 @@ namespace f4m_142159de0 {
 
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    SF_INLINE void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1424,20 +1368,7 @@ namespace f4m_142159f10 {
 
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    SF_INLINE void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

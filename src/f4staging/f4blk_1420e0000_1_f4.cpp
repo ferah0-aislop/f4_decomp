@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420e1110
 #pragma push_macro("SF_INLINE")
@@ -213,23 +214,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -634,23 +619,7 @@ extern const Scaleform::GFx::AS3::TypeInfo DAT_142ebdb48;
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    UInt32 RefCount;
-    UInt32 HashFlags;
-    unsigned Size;
-
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1677,23 +1646,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -2160,14 +2113,6 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
 
             namespace ClassTraits
             {

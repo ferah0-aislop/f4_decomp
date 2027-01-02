@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1420885d0
 namespace f4m_1420885d0 {
@@ -184,11 +185,7 @@ namespace f4m_142088860 {
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class AbsoluteIndex
-{
-public:
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Value
 {

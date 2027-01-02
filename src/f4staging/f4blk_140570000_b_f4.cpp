@@ -16,6 +16,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "TESContainer.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -153,11 +154,6 @@ public:
     const BGSStoryEvent* pStartEventData;
 };
 
-class TESContainer : public BaseFormComponent {
-public:
-    void** pContainerObjects;
-    unsigned uiNumContainerObjects;
-};
 
 class BSExtraData {
 public:

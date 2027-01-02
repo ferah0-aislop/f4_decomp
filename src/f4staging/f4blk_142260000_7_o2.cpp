@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x142267000
 namespace f4m_142267000 {
@@ -282,23 +283,7 @@ public:
 
 namespace Render {
 
-struct ShapePosInfo
-{
-    unsigned int Pos;           // 0x00
-    int StartX;                 // 0x04
-    int StartY;                 // 0x08
-    int LastX;                  // 0x0c
-    int LastY;                  // 0x10
-    unsigned int FillBase;
-    unsigned int StrokeBase;
-    unsigned int NumFillBits;
-    unsigned int NumStrokeBits;
-    unsigned int Fill0;
-    unsigned int Fill1;
-    unsigned int Stroke;
-    float Sfactor;              // 0x30
-    bool Initialized;           // 0x34
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 template <class ContainerType>
 class PathDataEncoder
@@ -363,22 +348,7 @@ template <class T, int Stat, class Policy> class ArrayDH;
 namespace Render {
 enum PathEdgeType { Edge_EndPath, Edge_LineTo, Edge_QuadTo, Edge_CubicTo };
 
-struct ShapePosInfo {
-    unsigned int Pos;
-    int StartX;
-    int StartY;
-    int LastX;
-    int LastY;
-    unsigned int FillBase;
-    unsigned int StrokeBase;
-    unsigned int NumFillBits;
-    unsigned int NumStrokeBits;
-    unsigned int Fill0;
-    unsigned int Fill1;
-    unsigned int Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 template <class Container> class PathDataDecoder {
 public:
@@ -506,17 +476,7 @@ using ::Scaleform::Render::ShapePathType;
 using ::Scaleform::Render::Shape_NewPath;
 using ::Scaleform::Render::Shape_NewLayer;
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;

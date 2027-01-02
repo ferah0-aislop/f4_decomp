@@ -11,6 +11,9 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
+#include "hkbInternal_hks_GarbageCollector.h"
 
 // @f4 0x141a530b0
 namespace f4m_141a530b0 {
@@ -492,10 +495,7 @@ using ::hkbInternal::HksObject;
 
 namespace hks
 {
-struct GenericChunkHeader
-{
-    uintptr_t flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 struct ChunkHeader : GenericChunkHeader
 {
@@ -1241,10 +1241,10 @@ namespace hkbInternal { namespace hks {
 	class DebugInstance;
 }}
 namespace hkbInternal { namespace hks {
-	class GarbageCollector;
+	using ::hkbInternal::hks::GarbageCollector;
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader;
+	using ::hkbInternal::hks::GenericChunkHeader;
 }}
 namespace hkbInternal { namespace hks {
 	struct HashTable;
@@ -1253,7 +1253,7 @@ namespace hkbInternal { namespace hks {
 	struct HksClosure;
 }}
 namespace hkbInternal { namespace hks {
-	struct HksGcWeights;
+	using ::hkbInternal::hks::HksGcWeights;
 }}
 namespace hkbInternal { namespace hks {
 	struct HksGlobal;
@@ -1370,11 +1370,6 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader
@@ -1437,88 +1432,8 @@ namespace hkbInternal { namespace hks {
 	};
 }}
 namespace hkbInternal { namespace hks {
-	struct HksGcWeights
-	{
-		int m_removeString;
-		int m_finalizeUserdataNoMM;
-		int m_finalizeUserdataGcMM;
-		int m_cleanCoroutine;
-		int m_removeWeak;
-		int m_markObject;
-		int m_traverseString;
-		int m_traverseUserdata;
-		int m_traverseCoroutine;
-		int m_traverseWeakTable;
-		int m_freeChunk;
-		int m_sweepTraverse;
-	};
 }}
 namespace hkbInternal { namespace hks {
-	class GarbageCollector
-	{
-	public:
-		struct GreyStack;
-		struct RemarkStack;
-		struct ResumeStack;
-		struct WeakStack;
-		struct ResumeStack
-		{
-			hkbInternal::hks::ResumeData_Entry* m_storage;
-			int m_numEntries;
-			unsigned int m_numAllocated;
-		};
-		struct GreyStack
-		{
-			hkbInternal::HksObject* m_storage;
-			unsigned __int64 m_numEntries;
-			unsigned __int64 m_numAllocated;
-		};
-		struct RemarkStack
-		{
-			hkbInternal::hks::HashTable** m_storage;
-			unsigned __int64 m_numAllocated;
-			unsigned __int64 m_numEntries;
-		};
-		struct WeakStack
-		{
-			hkbInternal::hks::WeakStack_Entry* m_storage;
-			int m_numEntries;
-			unsigned int m_numAllocated;
-		};
-		int m_target;
-		int m_stepsLeft;
-		int m_stepLimit;
-		hkbInternal::hks::HksGcWeights m_costs;
-		int m_unit;
-		_SETJMP_FLOAT128 (*m_jumpPoint)[16];
-		hkbInternal::lua_State* m_mainState;
-		hkbInternal::lua_State* m_finalizerState;
-		hkbInternal::hks::MemoryManager* m_memory;
-		int m_phase;
-		hkbInternal::hks::GarbageCollector::ResumeStack m_resumeStack;
-		hkbInternal::hks::GarbageCollector::GreyStack m_greyStack;
-		hkbInternal::hks::GarbageCollector::RemarkStack m_remarkStack;
-		hkbInternal::hks::GarbageCollector::WeakStack m_weakStack;
-		int m_finalizing;
-		hkbInternal::HksObject m_safeTableValue;
-		hkbInternal::lua_State* m_startOfStateStackList;
-		hkbInternal::lua_State* m_endOfStateStackList;
-		hkbInternal::lua_State* m_currentState;
-		hkbInternal::HksObject m_safeValue;
-		void* m_compiler;
-		void* m_bytecodeReader;
-		void* m_bytecodeWriter;
-		int m_pauseMultiplier;
-		int m_stepMultiplier;
-		bool m_stopped;
-		void* m_gcPolicy;
-		unsigned __int64 m_pauseTriggerMemoryUsage;
-		int m_stepTriggerCountdown;
-		unsigned int m_stringTableIndex;
-		unsigned int m_stringTableSize;
-		hkbInternal::hks::UserData* m_lastBlackUD;
-		hkbInternal::hks::UserData* m_activeUD;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class MemoryManager

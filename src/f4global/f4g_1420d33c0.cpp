@@ -277,9 +277,6 @@ public:
 namespace Scaleform { namespace GFx {
 }}
 namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-};
 }}
 namespace Scaleform
 {

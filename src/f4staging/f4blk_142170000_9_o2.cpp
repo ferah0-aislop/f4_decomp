@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142170000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142179290
@@ -67,12 +68,7 @@ namespace f4m_142179310 {
 // "uninitialized" error. The error's message string is released when the error goes out of scope.
 void FUN_1421790e0(void *child, void *first, void *second) throw();
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode() throw();
-    char header[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -587,12 +583,7 @@ namespace f4m_1421799a0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode
-{
-    void ReleaseNode() throw();
-    char pad[0x18];
-    int RefCount;       // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -781,12 +772,7 @@ namespace f4m_142179d50 {
 // "uninitialized" error. The error's message string is released when the error goes out of scope.
 void FUN_142179b60(void *child, void *first, void *second) throw();
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode() throw();
-    char header[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -836,12 +822,7 @@ namespace f4m_142179eb0 {
 // "uninitialized" error. The error's message string is released when the error goes out of scope.
 void FUN_142179dc0(void *child, void *first, void *second) throw();
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode() throw();
-    char header[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:

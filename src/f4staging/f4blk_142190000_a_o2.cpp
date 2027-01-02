@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14219a040
 namespace f4m_14219a040 {
@@ -1828,9 +1830,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -2173,21 +2173,7 @@ namespace GFx {
 
 struct ASStringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode() throw();
-    void Release() throw() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -2230,14 +2216,7 @@ struct ClassInfo {
     char pad[0x40];
 };
 
-struct ThunkInfo {
-    void* Method;
-    void* ResultType;
-    const char* Name;
-    const char* NamespaceName;
-    unsigned __int64 ArgInfo1;
-    unsigned __int64 ArgInfo2;
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 namespace ClassTraits {
 class Traits;

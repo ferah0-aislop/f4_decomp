@@ -1,4 +1,6 @@
+#define BSSCRIPT_INTERNAL_VDESCTABLE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "BSScript_Internal_VDescTable.h"
 
 class BSFixedString {
 public:
@@ -16,12 +18,6 @@ public:
 };
 }
 namespace Internal {
-class VDescTable {
-public:
-    void* body[2];
-    VDescTable();
-    void Adopt(VDescTable& other);
-};
 }
 }
 class MemoryManager {

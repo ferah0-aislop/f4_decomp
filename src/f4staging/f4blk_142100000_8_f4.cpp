@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142108af0
 namespace f4m_142108af0 {
@@ -249,22 +250,7 @@ namespace Scaleform
             value = (value & (~(3U << bitShift))) | (unsigned)((state & 3) << bitShift);
         }
 
-        // src: PDB 1.10.155 (struct, the string node: the count at 0x18)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-
-            unsigned char unknown000[0x18];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, the holder of the string node)
         class ASStringNodeHolder

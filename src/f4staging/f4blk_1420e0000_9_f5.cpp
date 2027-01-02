@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_PickType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x1420e95a0
 namespace f4m_1420e95a0 {
@@ -414,13 +415,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.h:406 (BuiltinTraitsType;
 //      Traits_QName is 12 in this build as proved by retail listing +0x0197)

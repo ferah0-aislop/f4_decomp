@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <stddef.h>
 #include <string.h>
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1402cf000
 namespace f4m_1402cf000 {
@@ -875,14 +876,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A sound descriptor.  src: RTTI
-class BGSSoundDescriptorForm {
-public:
-    // BGSSoundDescriptorForm::GetMaxAudibleDistance  // src: modding community (Buffout 4 PDB)
-    float FUN_1404bf060();
-    // BGSSoundDescriptorForm::GetIsLoop  // src: modding community (Buffout 4 PDB)
-    bool FUN_1404bf080();
-};
 
 // A hash table: a set of sound descriptors.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
@@ -909,7 +902,7 @@ struct MaxAudibleDistanceFunctor {
     void operator()(BGSSoundDescriptorForm* sound)
     {
         if (sound) {
-            float distance = sound->FUN_1404bf060();
+            float distance = sound->GetMaxAudibleDistance();
             maxDistance = maxDistance > distance ? maxDistance : distance;
         }
     }
@@ -1374,13 +1367,6 @@ namespace BSContainer {
 
 class BGSSoundDescriptor;
 
-class BGSSoundDescriptorForm {
-public:
-    uint8_t pad00[40];
-    BGSSoundDescriptor* pImpl;
-
-    bool HasChildForm(BGSSoundDescriptorForm* apForm, uint32_t auiMaxDepth);
-};
 
 extern "C" bool FUN_1404bf0b0(BGSSoundDescriptorForm* self, BGSSoundDescriptorForm* apForm, uint32_t auiMaxDepth);
 

@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x14086a280
 namespace f4m_14086a280 {
@@ -733,11 +734,6 @@ StackLocation CombatBehaviorStack::FUN_14086a920(uint32_t size)
 
 // @f4 0x14086a9b0
 namespace f4m_14086a9b0 {
-class CombatBlackboard {
-public:
-  char sharedData[0x48];
-  unsigned flags;
-};
 class CombatController {
 public:
   char controllerState[0x58];
@@ -861,7 +857,7 @@ void CombatSharedPathT<CombatCoveredPath>::BeginPath() {
           partnerLock.Restore();
           actor = partnerLock.spActor.actor;
         }
-        actor->pCombatController->pCombatBlackboard->flags |= DAT_145a5c828;
+        actor->pCombatController->pCombatBlackboard->uiFlags |= DAT_145a5c828;
         CombatPath *old = spPartnerFollowPath;
         if (old) {
           spPartnerFollowPath = 0;

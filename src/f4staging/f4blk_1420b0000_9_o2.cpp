@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420b9090
 namespace f4m_1420b9090 {
@@ -1619,18 +1620,7 @@ public:
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    char pad[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 template <int Stat> class RefCountBaseGC

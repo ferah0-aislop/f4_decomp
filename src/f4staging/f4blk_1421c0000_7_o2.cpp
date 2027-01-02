@@ -5,6 +5,7 @@
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421c7170
 namespace f4m_1421c7170 {
@@ -669,11 +670,7 @@ namespace f4m_1421c76a0 {
 // src: PC_PDB_2019 0x1421c76a0
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    const char* pData;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1017,11 +1014,7 @@ private:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    char nodeState[0x18];
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString
 {

@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // Scaleform::String::InitStruct vftable
 extern const void* const DAT_142eaf310[];
@@ -226,23 +227,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
 
         class ASString
         {
@@ -680,14 +664,6 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
 
             namespace ClassTraits
             {

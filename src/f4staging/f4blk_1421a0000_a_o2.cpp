@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421aa060
 namespace f4m_1421aa060 {
@@ -1804,16 +1805,7 @@ public:
 
 namespace GFx {
 
-// src: Scaleform SDK (ASStringNode)
-struct ASStringNode
-{
-    const char* pData;          // 00
-    void* pManager;             // 08
-    ASStringNode* pNextAlloc;   // 10
-    unsigned long RefCount;     // 18
-    unsigned long HashFlags;    // 1C
-    unsigned int Size;          // 20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: Scaleform SDK (ASStringNodeHashFunc)
 template <class T>
@@ -2125,15 +2117,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         template <class C>
         class ASStringNodeHashFunc

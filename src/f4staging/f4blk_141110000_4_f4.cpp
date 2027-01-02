@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141114830
 namespace f4m_141114830 {
@@ -97,14 +98,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:

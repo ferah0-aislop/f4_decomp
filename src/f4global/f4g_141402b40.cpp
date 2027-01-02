@@ -6,6 +6,7 @@
 #include <new>
 #include <stdlib.h>
 #include "GameScript_FormOrInventoryObj.h"
+#include "TESContainer.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -125,11 +126,6 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
 
 template<class T0> class BSScrapArray;
 template<class T0> class BSTEventSink;

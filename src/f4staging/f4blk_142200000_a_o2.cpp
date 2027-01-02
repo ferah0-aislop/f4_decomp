@@ -6,6 +6,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_GFx_FocusMovedType.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14220a340
 namespace f4m_14220a340 {
@@ -974,11 +975,7 @@ class CharPosInfo;
 class DisplayObjectBase;
 class DisplayObject;
 
-struct ASStringNode
-{
-    char pad[0x20];
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

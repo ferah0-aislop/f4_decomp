@@ -4,6 +4,7 @@
 #include <math.h>
 #include <cmath>
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421a4340
 namespace f4m_1421a4340 {
@@ -651,18 +652,7 @@ namespace GFx {
 
 struct ASStringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

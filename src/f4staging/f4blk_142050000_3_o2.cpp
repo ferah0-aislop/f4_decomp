@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142053090
 namespace f4m_142053090 {
@@ -410,21 +411,7 @@ ResourceRequest** ResourceLoader::FUN_1420533f0(ResourceRequest** output, Resour
 namespace f4m_1420534d0 {
 namespace Scaleform { namespace GFx {
 
-// src: Scaleform SDK (ASStringNode: data, manager, next, ref count)
-struct ASStringNode
-{
-    const char* data;        // 00
-    void* manager;           // 08
-    ASStringNode* nextAlloc; // 10
-    uint32_t refCount;       // 18
-
-    void Release()
-    {
-        if (--refCount == 0)
-            FUN_1421aca00(this);
-    }
-    static void FUN_1421aca00(ASStringNode* node) throw();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: Scaleform SDK (ASString: a ref-counted handle to an ASStringNode)
 class ASString
@@ -968,14 +955,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        struct ASStringNode
-        {
-            const char* pData;
-            void* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned RefCount;
-            unsigned HashFlags;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

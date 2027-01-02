@@ -4,6 +4,7 @@
 #include <new>
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x142268020
 namespace f4m_142268020 {
@@ -195,14 +196,7 @@ namespace Scaleform
 
     namespace Render
     {
-        struct ShapePosInfo
-        {
-            uint8_t unknown000[0x4];
-            int StartX;
-            int StartY;
-            int LastX;
-            int LastY;
-        };
+        using ::Scaleform::Render::ShapePosInfo;
 
         using ::Scaleform::Render::ShapePathType;
 

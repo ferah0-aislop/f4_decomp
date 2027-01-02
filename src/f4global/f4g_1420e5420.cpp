@@ -1,18 +1,11 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    unsigned int RefCount;
-    __forceinline void AddRef() { ++RefCount; }
-};
 namespace AS3 {
 
 struct RefCountBaseGC

@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include <string.h>
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141186020
 namespace f4m_141186020 {
@@ -1240,17 +1241,6 @@ struct BlackboardMemberMap
     BSTScatterTable<BlackboardMemberTraits> m_table;    // 08
 };
 
-// src: PC_PDB_2019
-class CombatBehaviorStack
-{
-public:
-    // Address of the value stored at auiOffset.  src: reasoned name
-    void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
-
-    char* pBuffer;              // 00
-    uint32_t uiSize;            // 08
-    uint32_t uiCapacity;        // 0c
-};
 
 // src: PC_PDB_2019
 class CombatBlackboard

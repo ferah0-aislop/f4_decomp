@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "TESDescription.h"
 #include "BGSPickupPutdownSounds.h"
+#include "TESContainer.h"
 
 // @f4 0x1402121a0
 namespace f4m_1402121a0 {
@@ -228,11 +229,7 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSe
 }
 
 // src: PC_PDB_2019 0x14014f2a0
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
+
 
 // src: PC_PDB_2019 0x140243fc0
 template <unsigned int N>

@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BGSWorldLocation.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x1409b6530
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -21,7 +23,6 @@ class CombatBehaviorResource;
 class CombatBehaviorThread;
 class CombatController;
 class CombatBehaviorController;
-class CombatBlackboard;
 class Actor;
 class TESObjectREFR;
 
@@ -45,22 +46,7 @@ public:
     const TElement& GetLast() const { return (*this)[this->size - 1]; }
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;          // 0x00
-    uint8_t unknown00c[0x4];
-    TESForm* pSpace;         // 0x10
-};
 
-// src: PDB 1.10.155 (class; the size, 0x50)
-class CombatBlackboard
-{
-public:
-    uint8_t unknown000[0x48];
-    unsigned int uiFlags;    // 0x48
-};
 
 // src: PDB 1.10.155 (base, member; the size, 0x58)
 class CombatBehaviorResource : public NiRefObject

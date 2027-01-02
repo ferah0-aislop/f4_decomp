@@ -4,6 +4,7 @@
 // source: Havok/Behavior/ScriptRelease/hkbScriptInternal.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
 #include "hkPlanarPrelude.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 namespace hkbInternal {
 	struct HksCompilerSettings;
 }
@@ -41,7 +42,6 @@ namespace hkbInternal { namespace hks {
 	class GarbageCollector;
 }}
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader;
 }}
 namespace hkbInternal { namespace hks {
 	struct HashTable;
@@ -164,11 +164,6 @@ namespace hkbInternal {
 	};
 }
 namespace hkbInternal { namespace hks {
-	class GenericChunkHeader
-	{
-	public:
-		unsigned __int64 m_flags;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	class ChunkHeader : public hkbInternal::hks::GenericChunkHeader

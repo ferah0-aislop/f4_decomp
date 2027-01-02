@@ -10,6 +10,7 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "BaseExtraList.h"
+#include "TESContainer.h"
 
 class Actor;
 class ActorEquipManager;
@@ -194,7 +195,6 @@ extern void FUN_140097c20(const ExtraDataList* self, unsigned short& ausOutUniqu
 class TESBoundObject : public TESForm {};
 class TESActorBase : public TESBoundObject {};
 class TESNPC : public TESActorBase {};
-class TESContainer : public BaseFormComponent {};
 class TESBipedModelForm : public BaseFormComponent {};
 extern BaseFormComponent* FUN_140154b60(TESForm* self, unsigned int auiComponentType);   // TESForm::GetFormComponent
 extern void FUN_140154080(TESForm* self, bool abDisabled);   // TESForm::SetDisabled

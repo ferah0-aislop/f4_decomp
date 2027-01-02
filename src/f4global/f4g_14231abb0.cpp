@@ -539,9 +539,6 @@ class StateBag : private StateData
 };
 }}
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 struct ComplexFill : public RefCountBase<ComplexFill, StatRender_TreeCache_Mem>
 {
 };

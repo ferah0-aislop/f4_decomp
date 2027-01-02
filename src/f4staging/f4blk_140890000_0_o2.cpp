@@ -14,6 +14,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSObjectInstance.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1408902a0
 namespace f4m_1408902a0 {
@@ -743,13 +744,6 @@ struct BSTTuple
     B second;
 };
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     // 0x00
-    uint32_t uiBufferSize;      // 0x08
-    uint32_t uiSize;            // 0x0c
-};
 
 // BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
 struct StackFrameArray_140890c40

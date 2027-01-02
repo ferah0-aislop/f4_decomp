@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x140ffb070
 namespace f4m_140ffb070 {
@@ -489,10 +490,7 @@ bool CombatAreaShape::CheckLocation(const NiPoint3& arLocation, float afBufferRa
 namespace f4m_140ffb610 {
 // CombatAreaShape::CheckLocation  // src: PDB 1.10.155
 // Minimal declaration of the argument's layout; only the space pointer is read.
-struct BGSWorldLocation {
-    char m_pad0[0x10];
-    void* pSpace;  // +0x10
-};
+
 
 // CombatAreaShape  // src: RTTI
 struct CombatAreaShape {

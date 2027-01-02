@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BGSWORLDLOCATION_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "TESForm.h"
@@ -12,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14108e9c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -111,13 +113,6 @@ public:
     T* pObject;             // +08
 };
 
-// src: PDB 1.10.155 (class, bases, the size, 0x18)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 // src: PDB 1.10.155 (class, members, QTarget, QDistance and SetLocation with their parameters; the size, 0x28)
 class CombatUnreachableTarget

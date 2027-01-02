@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c5020
 namespace f4m_1410c5020 {
@@ -562,20 +563,6 @@ struct BSTTuple
 class CombatBehaviorController;
 
 
-// src: PC_PDB_2019 (CombatBehaviorThread, 408 bytes; only the child threads are used here)
-class CombatBehaviorThread
-{
-public:
-    bool CheckParent(const CombatBehaviorThread* apThread) const;
-    bool CheckRelated(const CombatBehaviorThread* apThread) const;
-    void Abort();
-
-    char cThreadData[0x148];
-    int eStatus;                                                                            // 0x148 STATUS
-    char cThreadData2[0x14];
-    CombatBehaviorThread* pParentThread;                                                    // 0x160
-    BSTArray<CombatBehaviorThread*, BSTSmallArrayHeapAllocator<4 * sizeof(CombatBehaviorThread*)> > ChildThreadArray;   // 0x168
-};
 
 // src: PC_PDB_2019 (CombatBehaviorResource, 88 bytes)
 class CombatBehaviorResource
@@ -1070,13 +1057,6 @@ struct BSTTuple
 
 class CombatBehaviorController;
 
-// src: PC_PDB_2019 (CombatBehaviorThread)
-class CombatBehaviorThread
-{
-public:
-    uint8_t pad00[0x154];
-    uint32_t uiThreadID;            // 154
-};
 
 // src: PC_PDB_2019 (CombatBehaviorResource)
 class CombatBehaviorResource : public NiRefObject

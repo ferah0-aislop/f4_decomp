@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_AS3_ConversionStatus.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420ee050
 namespace f4m_1420ee050 {
@@ -751,14 +752,7 @@ struct AllocatorLH {};
 
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -1750,22 +1744,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

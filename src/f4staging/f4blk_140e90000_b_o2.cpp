@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BGSEquipIndex.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "TESContainer.h"
 
 
 // @f4 0x140e9bde0
@@ -195,11 +196,6 @@ public:
     TESObjectARMO* GetSkin() const;
 };
 
-class TESContainer
-{
-public:
-    void FreeObjectList();
-};
 
 TESContainer* FUN_140154b60(TESForm* form, uint32_t componentType);
 

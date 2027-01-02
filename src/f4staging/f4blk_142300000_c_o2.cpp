@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x14230c040
 namespace f4m_14230c040 {
@@ -713,15 +714,7 @@ namespace Scaleform
 
     namespace Render
     {
-        // src: PC_PDB_2019 (ShapePosInfo, reduced)
-        struct ShapePosInfo
-        {
-            unsigned int Pos;   // 00
-            int StartX;         // 04
-            int StartY;         // 08
-            int LastX;          // 0C
-            int LastY;          // 10
-        };
+        using ::Scaleform::Render::ShapePosInfo;
 
         // src: PC_PDB_2019 (PathDataEncoder<Container>); the edge writers are shared with other encoders
         // (identical code folded), so they are called by address

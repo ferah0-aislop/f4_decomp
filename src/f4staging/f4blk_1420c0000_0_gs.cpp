@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420c0270
 namespace f4m_1420c0270 {
@@ -17,10 +18,7 @@ size_t SFsprintf(char* dest, size_t destSize, const char* format, ...);
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;      // 0x00
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

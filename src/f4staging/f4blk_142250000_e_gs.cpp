@@ -6,6 +6,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14225ea10
 namespace f4m_14225ea10 {
@@ -477,9 +478,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 }}
 namespace Scaleform
 {

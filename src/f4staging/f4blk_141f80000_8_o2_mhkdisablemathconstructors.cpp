@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141f880a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -406,11 +407,6 @@ class hclBuffer : public hkReferencedObject {
     hkMatrix4f m_worldFromMesh;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  public:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 
 class hclObjectSpaceDeformer {
   public:

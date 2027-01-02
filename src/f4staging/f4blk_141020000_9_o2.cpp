@@ -5,6 +5,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410291b0
 namespace f4m_1410291b0 {
@@ -134,12 +135,6 @@ namespace f4m_141029c70 {
 class Actor;
 class HandleManager;
 
-class BGSWorldLocation {
-public:
-    float Point[3];
-    void* pSpace;
-    float GetDistanceSquared(BGSWorldLocation const& other) const throw();
-};
 
 class TESObjectREFR {
 public:
@@ -322,12 +317,6 @@ extern float DAT_142c48d68;
 
 class NiPoint3 { public: float x, y, z, pad; };
 class TESForm;
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(const BGSWorldLocation& arOther) const;
-};
 
 class TESObjectREFR {
 public:

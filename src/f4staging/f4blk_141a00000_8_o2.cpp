@@ -4,6 +4,8 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Metamethod.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
 
 
 // @f4 0x141a080b0
@@ -55,13 +57,7 @@ struct lua_State
 
 namespace hks {
 
-struct HksGcWeights
-{
-    int w0;                         // 0x0c
-    char pad[0x18 - 4];
-    int w6;                         // 0x24
-    char pad2[0x30 - 0x18 - 4];
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 class GarbageCollector
 {
@@ -106,14 +102,14 @@ void GarbageCollector::processInternList()
         if (!e->IsFlagged() && !e->IsMarkedBit())
         {
             index = table.removeItem(L, index);
-            stepsLeft -= m_costs.w0;
+            stepsLeft -= m_costs.m_removeString;
         }
         else
         {
             e->m_flags &= ~1ULL;
             index++;
         }
-        stepsLeft -= m_costs.w6;
+        stepsLeft -= m_costs.m_traverseString;
         m_stringTableIndex = index;
         if (stepsLeft < m_target)
             yield(0);
@@ -165,13 +161,7 @@ struct ApiStack
 
 HksObject HKS_METATABLE_GET(const lua_State* s, Metatable* mt, Metamethod mm);
 
-struct HksGcWeights
-{
-    int w0;
-    int w1;
-    int w2;
-    char pad[48 - 12];
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 class GarbageCollector
 {
@@ -216,10 +206,10 @@ int hks::GarbageCollector::finalize(lua_State* s, UserData* ud)
             top[1] = self;
             s->m_apistack.m_top = top + 2;
             hksi_lua_call(s, 1, 0);
-            return m_costs.w2;
+            return m_costs.m_finalizeUserdataGcMM;
         }
     }
-    return m_costs.w1;
+    return m_costs.m_finalizeUserdataNoMM;
 }
 
 }
@@ -848,22 +838,7 @@ struct VisitData_Table
     ResumeData_Table m_data;
 };
 
-// src: PC_PDB_2019 (hkbInternal::hks::HksGcWeights)
-struct HksGcWeights
-{
-    int m_removeString;
-    int m_finalizeUserdataNoMM;
-    int m_finalizeUserdataGcMM;
-    int m_cleanCoroutine;
-    int m_removeWeak;
-    int m_markObject;
-    int m_traverseString;
-    int m_traverseUserdata;
-    int m_traverseCoroutine;
-    int m_traverseWeakTable;
-    int m_freeChunk;
-    int m_sweepTraverse;
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 HksObject HKS_METATABLE_GET(const lua_State* s, Metatable* meta, Metamethod method);
 
@@ -1286,12 +1261,7 @@ enum StructSlotType
     HKS_SLOT_PADDING = 3
 };
 
-// src: PDB 1.10.155 (class, member, the size, 0x8)
-class GenericChunkHeader
-{
-public:
-    unsigned __int64 m_flags;
-};
+using ::hkbInternal::hks::GenericChunkHeader;
 
 // src: PDB 1.10.155 (class, base, member, the size, 0x10)
 class ChunkHeader : public GenericChunkHeader
@@ -1466,16 +1436,7 @@ struct VisitData_Closure : public VisitData_Header
     int m_state;                    // 0x18
 };
 
-struct HksGcWeights
-{
-    int w0;
-    int w1;
-    int w2;
-    int w3;
-    int w4;
-    int w5;
-    char pad[48 - 24];
-};
+using ::hkbInternal::hks::HksGcWeights;
 
 class GarbageCollector
 {
@@ -1505,7 +1466,7 @@ void GarbageCollector::markClosure_extend(HksClosure* c, VisitData_Header* prev,
         visitData.m_type = 9;
         visitData.m_closure = c;
         visitData.m_state = -2;
-        int stepsLeft = m_stepsLeft - m_costs.w5;
+        int stepsLeft = m_stepsLeft - m_costs.m_markObject;
         if (stepsLeft < m_target)
             yield(&visitData);
         m_stepsLeft = stepsLeft;

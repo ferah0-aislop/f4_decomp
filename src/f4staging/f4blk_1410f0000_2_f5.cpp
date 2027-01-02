@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410f2020
 namespace f4m_1410f2020 {
@@ -657,13 +658,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;        // name inferred
-    unsigned uiCapacity;  // name inferred
-    unsigned uiUsed;      // name inferred
-};
 
 template <class T, class U>
 struct BSTTuple

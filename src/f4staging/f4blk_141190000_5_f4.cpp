@@ -5,6 +5,7 @@
 #include <new>
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411951a0
 namespace f4m_1411951a0 {
@@ -89,14 +90,6 @@ public:
     }
 };
 
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-
-    void CheckBuffer(uint32_t auiNewSize);
-};
 
 class CombatBehaviorThread {
 public:
@@ -150,7 +143,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextRangedMovement>::L
 
 // @f4 0x141195320
 namespace f4m_141195320 {
-struct CombatBehaviorStack;
 void FUN_14086c050(CombatBehaviorStack* stack, uint32_t size);
 
 // A timer with two thresholds that start unset.
@@ -167,12 +159,6 @@ struct BehaviorTimer {
     float second;
 };
 
-// The byte stack combat behavior nodes keep their state on.
-struct CombatBehaviorStack {
-    char* data;
-    uint32_t capacity;
-    uint32_t top;
-};
 
 inline uint32_t& FrameOffset(CombatBehaviorStack* stack) {
     return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(stack) + 0x120);
@@ -186,15 +172,15 @@ extern float DAT_142c5fdb0;
 
 // Pushes a fresh 16-byte timer onto the stack, then starts the current frame with context.
 void FUN_141195320(void* node, CombatBehaviorStack* stack, void* context) {
-    uint32_t newTop = stack->top + 0x10;
+    uint32_t newTop = stack->uiSize + 0x10;
     FUN_14086c050(stack, newTop);
-    uint32_t offset = stack->top;
-    stack->top = newTop;
-    void* memory = stack->data + offset;
+    uint32_t offset = stack->uiSize;
+    stack->uiSize = newTop;
+    void* memory = stack->pBuffer + offset;
     if (memory) {
         new (memory) BehaviorTimer(DAT_142c5fdb0);
     }
-    BehaviorFrame* frame = reinterpret_cast<BehaviorFrame*>(stack->data + FrameOffset(stack));
+    BehaviorFrame* frame = reinterpret_cast<BehaviorFrame*>(stack->pBuffer + FrameOffset(stack));
     FUN_1410c50e0(frame, context);
     FUN_140e8f110(reinterpret_cast<char*>(frame) + 8, context);
 }

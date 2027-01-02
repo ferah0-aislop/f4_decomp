@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420e80b0
 #pragma push_macro("SF_INLINE")
@@ -233,23 +234,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -518,14 +503,6 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
 
             namespace ClassTraits
             {
@@ -631,22 +608,7 @@ namespace f4m_1420e8160 {
 namespace Scaleform {
 namespace GFx {
 
-// src: Scaleform SDK (ASStringNode, reduced)
-class ASStringNode
-{
-public:
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-
-    const char* pData;          // 00
-    void* pManager;             // 08
-    ASStringNode* pNextAlloc;   // 10
-    unsigned int RefCount;      // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: Scaleform SDK (ASString, reduced)
 class ASString
@@ -793,14 +755,7 @@ extern Scaleform::MemoryHeap* DAT_146577eb0;
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -1161,23 +1116,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1469,14 +1408,6 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
 
             namespace ClassTraits
             {
@@ -1813,23 +1744,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -2121,14 +2036,6 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
 
             namespace ClassTraits
             {

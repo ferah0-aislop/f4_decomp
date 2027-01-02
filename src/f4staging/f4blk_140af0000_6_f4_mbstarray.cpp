@@ -159,11 +159,6 @@ namespace InventoryUserUIUtils
     }
 }
 
-class TESContainer
-{
-public:
-    static bool IsGold(const TESObject* apObject);
-};
 
 struct QuickContainerGroupedStack
 {

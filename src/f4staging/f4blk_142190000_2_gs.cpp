@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142192360
 namespace f4m_142192360 {
@@ -185,13 +186,7 @@ public:
 
 namespace GFx {
 
-// Scaleform::GFx::ASStringNode: the refcount sits at +0x18.
-class ASStringNode
-{
-public:
-    uint8_t unk00[0x18];
-    unsigned long RefCount;                    // +0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // Scaleform::GFx::ASString: one pointer to a refcounted string node.
 class ASString

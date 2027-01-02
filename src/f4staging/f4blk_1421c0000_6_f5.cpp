@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421c6310
 namespace f4m_1421c6310 {
@@ -322,26 +323,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    void    AddRef()
-    {
-        RefCount++;
-    }
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNodeHolder(ASStringNode* pnode = 0): pNode(pnode) {}

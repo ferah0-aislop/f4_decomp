@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14208a040
 namespace f4m_14208a040 {
@@ -14,14 +15,7 @@ namespace GFx {
 
 class ASStringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pNextAlloc;
-    UInt32 RefCount;
-
-    void AddRef() { RefCount++; }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager {
 public:
@@ -68,16 +62,12 @@ template ASString ASStringBuiltinManagerT<AS3::BuiltinType, 65>::CreateConstStri
 namespace f4m_14208a080 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    char pad00[0x18];
-    int refCount;                   // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
 public:
-    ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ASStringNode* pNode;
 };
 
@@ -830,12 +820,7 @@ namespace Scaleform {
     };
 
     namespace GFx {
-        // src: PC_PDB_2019 (class name).  Reasoned layout.
-        class ASStringNode {
-        public:
-            uint8_t pad00[0x18];
-            unsigned int RefCount;  // 18
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PC_PDB_2019 (class and member names, layout)
         class Value {

@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x141442af0
 namespace f4m_141442af0 {
@@ -90,11 +91,7 @@ public:
 class IVirtualMachine {};
 namespace Internal {
 class VirtualMachine : public IVirtualMachine {};
-class VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* entries;
-    unsigned short parameterCount;
-    unsigned short totalCount;
-};
+using ::BSScript::Internal::VDescTable;
 }
 namespace NF_util {
 // Member names inferred from construction and the function metadata accessors.

@@ -4,6 +4,7 @@
 // src: PC_PDB_2019 0x1422a5850
 #include <string.h>
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 typedef unsigned char    UByte;
@@ -145,18 +146,6 @@ public:
 namespace GFx {
 
 class ASStringManager;
-class ASStringNode
-{
-public:
-    const char*      pData;
-    ASStringManager* pManager;
-    ASStringNode*    pNextAlloc;
-    int              RefCount;
-    UInt32           HashFlags;
-    UInt32           Size;
-    void ReleaseNode();
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
 class ASStringManager
 {
 public:

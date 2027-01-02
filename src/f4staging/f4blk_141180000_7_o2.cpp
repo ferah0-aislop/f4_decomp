@@ -6,6 +6,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "CombatBehaviorStack.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1411871c0
 namespace f4m_1411871c0 {
@@ -948,19 +950,7 @@ namespace f4m_141187df0 {
 // A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
 
 
-// The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    char* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
-};
 
 // src: RTTI (class key)
 class CombatBehaviorMovementIdle {
@@ -997,9 +987,9 @@ public:
 template <>
 void CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>>::Exit(CombatBehaviorThread* thread)
 {
-    CombatBehaviorStack& stack = thread->stack;
-    reinterpret_cast<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>*>(stack.buffer + (stack.size - static_cast<uint32_t>(sizeof(CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>))))->~CombatBehaviorComposite();
-    stack.size -= sizeof(CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>);
+    CombatBehaviorStack& stack = thread->Stack;
+    reinterpret_cast<CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>*>(stack.pBuffer + (stack.uiSize - static_cast<uint32_t>(sizeof(CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>))))->~CombatBehaviorComposite();
+    stack.uiSize -= sizeof(CombatBehaviorComposite<CombatBehaviorMovementIdle, CombatBehaviorTrackTarget>);
 }
 }   // namespace f4m_141187df0
 

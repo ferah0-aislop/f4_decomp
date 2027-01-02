@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BGSEquipIndex.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14102b7f0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -132,11 +133,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return apOut.m_pObject != 0;
 }
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 bool FUN_140390d40(const BGSWorldLocation* location);
 bool FUN_140daf860(Actor* actor);

@@ -1,9 +1,10 @@
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
 #include "TESObjectREFR.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 class BSAudio;
 class BSAudioManager;
-class BSISoundDescriptor;
 class BSSoundHandle;
 class MemoryManager;
 class NiPoint3;
@@ -30,11 +31,6 @@ public:
   bool bAssumeSuccess;
   unsigned char eState;
 };
-class BSISoundDescriptor {
-public:
-  virtual ~BSISoundDescriptor();
-};
-struct BGSSoundDescriptorForm : TESForm, BSISoundDescriptor {};
 namespace TESSoundDefs {
 struct RepeaterData {
   float MinDelay, MaxDelay;

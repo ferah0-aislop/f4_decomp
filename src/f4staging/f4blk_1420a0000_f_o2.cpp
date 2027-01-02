@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <type_traits>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420af0d0
 namespace f4m_1420af0d0 {
@@ -96,15 +97,7 @@ CheckResult_1420af0d0* FUN_1420af0d0(CheckResult_1420af0d0* result, const Multin
 namespace f4m_1420af190 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

@@ -5,6 +5,8 @@
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420d9140
 namespace f4m_1420d9140 {
@@ -291,13 +293,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 template <int Stat> class RefCountCollector;
 
@@ -972,20 +968,7 @@ public:
 
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    char pad08[0x10];
-    unsigned int RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void AddRef() { ++RefCount; }
-    void Release() {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager {
 public:
@@ -2059,19 +2042,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members)
-        struct ASStringNode
-        {
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-
-            void AddRef() { ++RefCount; }
-            void Release();
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (struct, member pNode)
         struct ASStringNodeHolder

@@ -10,6 +10,8 @@
 #include <emmintrin.h>
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
+#include "CombatBehaviorStack.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x141195030
 namespace f4m_141195030 {
@@ -716,13 +718,6 @@ public:
     static void FUN_14108bbf0(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
 
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
@@ -733,7 +728,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return reinterpret_cast<T*>(stack.pBuffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)
@@ -969,12 +964,6 @@ struct CombatBehaviorCheckRangedTarget // src: PDB 1.10.155
     char _data; // incomplete type, at least 1 byte
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorThread
-{
-    char pad0[0x14C];
-    unsigned int stateFlag; // offset 0x14C
-};
 
 // The per-thread combat behavior thread pointer.  // src: PDB 1.10.155
 extern "C" __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
@@ -996,7 +985,7 @@ void __fastcall FUN_141195c10(CombatBehaviorComposite_Crouch_CheckRangedTarget* 
     {
         FUN_1410c7be0(DAT_146a8c8f0);
     }
-    if (DAT_146a8c8f0->stateFlag == 1)
+    if (DAT_146a8c8f0->eState == 1)
     {
         FUN_14118c450(&pComposite->CombatBehaviorCheckRangedTarget);
     }
@@ -1359,12 +1348,6 @@ public:
     CombatMovementRequest* pRequest;   // 00
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;   // 00
-    char unk08[0x10 - 0x08];
-};
 
 class CombatBehaviorThread
 {

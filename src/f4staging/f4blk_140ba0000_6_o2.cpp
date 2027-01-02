@@ -8,6 +8,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "ContainerObject.h"
+#include "TESContainer.h"
 
 // @f4 0x140ba6040
 namespace f4m_140ba6040 {
@@ -440,12 +441,6 @@ struct __declspec(align(8)) BaseFormComponent
     void* pVtbl; // offset 0
 };
 
-// src: PDB 1.10.155
-struct __declspec(align(8)) TESContainer : BaseFormComponent
-{
-    ContainerObject** pContainerObjectsA; // offset 8
-    unsigned int uiNumContainerObjects;   // offset 16
-};
 
 struct BGSInventoryItem_Stack // src: reasoned
 {
@@ -589,12 +584,6 @@ struct __declspec(align(8)) BaseFormComponent
     void* pVtbl; // offset 0
 };
 
-// src: PDB 1.10.155
-struct __declspec(align(8)) TESContainer : BaseFormComponent
-{
-    ContainerObject** pContainerObjectsA; // offset 8
-    unsigned int uiNumContainerObjects;   // offset 16
-};
 
 struct BGSInventoryItem_Stack // src: reasoned
 {

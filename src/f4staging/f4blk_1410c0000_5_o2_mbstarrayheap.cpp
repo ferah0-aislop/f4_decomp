@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include <new>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c5940
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14,14 +15,6 @@ namespace f4m_1410c5940 {
 
 class CombatBehaviorController;
 
-// src: PC_PDB_2019 0x1410c7d50, 0x1410c7e40, 0x1410c7ec0
-class CombatBehaviorThread
-{
-public:
-    bool CheckParent(const CombatBehaviorThread* apThread) const;
-    void Abort();
-    void Suspend();
-};
 
 template <class First, class Second>
 struct BSTTuple

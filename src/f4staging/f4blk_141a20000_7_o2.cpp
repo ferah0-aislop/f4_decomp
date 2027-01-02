@@ -5,6 +5,8 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Metamethod.h"
 #include "hkbInternal_hks_Opcode.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a27000
 namespace f4m_141a27000 {
@@ -165,11 +167,7 @@ namespace hkbInternal
             unsigned int m_capacity;
         };
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         struct BinOperatorEnum
         {
@@ -389,11 +387,7 @@ namespace hkbInternal
             T* m_top;
         };
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         struct BinOperatorEnum
         {
@@ -756,7 +750,7 @@ template<class T, int N, int G> class HksDynamicVector {
 public:
     T& operator[](unsigned) const;
 };
-class CompilerParseAcceptor { public: virtual ~CompilerParseAcceptor(); };
+using ::hkbInternal::hks::CompilerParseAcceptor;
 class BinOperatorEnum {};
 class UnOperatorEnum {};
 class CodeGenerator : public CompilerParseAcceptor, BinOperatorEnum, UnOperatorEnum {
@@ -925,12 +919,7 @@ namespace hkbInternal
         struct cclosure;
         class StructProto;
 
-        // src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-        class GenericChunkHeader
-        {
-        public:
-            unsigned __int64 m_flags;
-        };
+        using ::hkbInternal::hks::GenericChunkHeader;
 
         // src: PDB 1.10.155 (base, members at their offsets, the size, 0x38)
         class InternString : public GenericChunkHeader
@@ -968,12 +957,7 @@ namespace hkbInternal
 
     namespace hks
     {
-        // src: PDB 1.10.155 (base, the virtual destructor)
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         // src: PDB 1.10.155 (bases)
         struct BinOperatorEnum
@@ -1139,11 +1123,7 @@ namespace hkbInternal
             T* m_top;
         };
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         struct BinOperatorEnum
         {
@@ -1398,10 +1378,7 @@ public:
     }
   }
 };
-class CompilerParseAcceptor {
-public:
-  virtual ~CompilerParseAcceptor();
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 class BinOperatorEnum {};
 class UnOperatorEnum {};
 class CodeGenerator : public CompilerParseAcceptor,

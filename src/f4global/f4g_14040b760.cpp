@@ -12,6 +12,7 @@
 #include "BaseExtraList.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandleManager.h"
+#include "TESContainer.h"
 
 
 
@@ -120,7 +121,6 @@ class BGSInventoryList {
     unsigned hOwner;
     BSReadWriteLock RWLock;
 };
-class TESContainer : public BaseFormComponent {};
 class FindTextDataFunctor;
 struct ContainerVisitor {
     BGSInventoryItem &scratch;

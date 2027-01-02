@@ -14,6 +14,7 @@
 #include "Actor.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "CombatBehaviorStack.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -89,10 +90,6 @@ public:
     void *pHeap;
     char acLocal[256];
   };
-};
-struct CombatBehaviorStack {
-  char *pBuffer;
-  unsigned uiBufferSize, uiSize;
 };
 class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {

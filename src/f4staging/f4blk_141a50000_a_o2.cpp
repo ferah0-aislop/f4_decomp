@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a50000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
 
 
 // @f4 0x141a5a040
@@ -709,13 +710,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-            virtual void onParseEnd();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {
@@ -769,11 +764,7 @@ namespace hkbInternal
 namespace f4m_141a5a320 {
 namespace hkbInternal { namespace hks {
 class CompilerStateInterface;
-class CompilerParseAcceptor {
-public:
-    virtual ~CompilerParseAcceptor();
-    virtual void onParseStart();
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 class Preprocessor : public CompilerParseAcceptor {
 public:
     enum ActionType { ACTION_PARSE_START = 0 };
@@ -1059,83 +1050,7 @@ namespace hks {
 
 class CompilerStateInterface;
 
-class CompilerParseAcceptor {
-public:
-    virtual ~CompilerParseAcceptor();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void onPrefixSubExpressionStart();
-};
+using ::hkbInternal::hks::CompilerParseAcceptor;
 
 class Preprocessor : public CompilerParseAcceptor {
 public:
@@ -2583,82 +2498,7 @@ namespace hkbInternal
         class InternString;
         class CompilerStateInterface;
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        virtual void Slot001();
-        virtual void Slot002();
-        virtual void Slot003();
-        virtual void Slot004();
-        virtual void Slot005();
-        virtual void Slot006();
-        virtual void Slot007();
-        virtual void Slot008();
-        virtual void Slot009();
-        virtual void Slot010();
-        virtual void Slot011();
-        virtual void Slot012();
-        virtual void Slot013();
-        virtual void Slot014();
-        virtual void Slot015();
-        virtual void Slot016();
-        virtual void Slot017();
-        virtual void Slot018();
-        virtual void Slot019();
-        virtual void Slot020();
-        virtual void Slot021();
-        virtual void Slot022();
-        virtual void Slot023();
-        virtual void Slot024();
-        virtual void Slot025();
-        virtual void Slot026();
-        virtual void Slot027();
-        virtual void Slot028();
-        virtual void Slot029();
-        virtual void Slot030();
-        virtual void Slot031();
-        virtual void Slot032();
-        virtual void Slot033();
-        virtual void Slot034();
-        virtual void Slot035();
-        virtual void Slot036();
-        virtual void Slot037();
-        virtual void Slot038();
-        virtual void Slot039();
-        virtual void Slot040();
-        virtual void Slot041();
-        virtual void Slot042();
-        virtual void Slot043();
-        virtual void Slot044();
-        virtual void Slot045();
-        virtual void Slot046();
-        virtual void Slot047();
-        virtual void Slot048();
-        virtual void Slot049();
-        virtual void Slot050();
-        virtual void Slot051();
-        virtual void Slot052();
-        virtual void Slot053();
-        virtual void Slot054();
-        virtual void Slot055();
-        virtual void Slot056();
-        virtual void Slot057();
-        virtual void Slot058();
-        virtual void Slot059();
-        virtual void Slot060();
-        virtual void Slot061();
-        virtual void Slot062();
-        virtual void Slot063();
-        virtual void Slot064();
-        virtual void Slot065();
-        virtual void Slot066();
-        virtual void Slot067();
-        virtual void Slot068();
-        virtual void Slot069();
-        virtual void Slot070();
-            virtual void onReturnListEnd(unsigned int arg1);
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         class Preprocessor : public CompilerParseAcceptor
         {

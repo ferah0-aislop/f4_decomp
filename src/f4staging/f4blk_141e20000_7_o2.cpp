@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141e27230
 namespace f4m_141e27230 {
@@ -114,12 +115,6 @@ public:
     hkMatrix4f m_worldToBuffer;
 };
 
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    int m_type;
-};
 
 class hclCopyVerticesOperator : public hclOperator
 {
@@ -188,12 +183,6 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    unsigned int m_type;
-};
 
 class hclCopyVerticesOperator : public hclOperator
 {
@@ -309,13 +298,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-// src: reasoned from the operator base layout
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr m_name;
-    hkUint32 m_operatorID;
-    hkUint32 m_type;
-};
 
 // src: PC_PDB_2019 0x141e277f0
 class hclCopyVerticesOperator : public hclOperator
@@ -402,11 +384,6 @@ public:
     hkMatrix4f m_meshFromWorld;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr uiUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclCopyVerticesOperator : public hclOperator
 {

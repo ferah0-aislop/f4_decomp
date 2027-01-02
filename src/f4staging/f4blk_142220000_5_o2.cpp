@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142220000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142225050
@@ -215,25 +216,7 @@ namespace Scaleform { namespace GFx
 {
     class ASStringManager;
 
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     class ASConstString
     {
@@ -449,28 +432,23 @@ uint64_t* FUN_142225450(uint64_t* arg1, uint64_t arg2)
 namespace f4m_142225620 {
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    char pad00[0x18];
-    int32_t refCount;                   // 0x18
-    void ReleaseNode() throw();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
 public:
-    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->refCount; }
+    explicit ASString(ASStringNode* node) throw() : pNode(node) { ++pNode->RefCount; }
     ~ASString() throw()
     {
-        if (--pNode->refCount == 0)
+        if (--pNode->RefCount == 0)
             pNode->ReleaseNode();
     }
     ASString& operator=(const ASString& other) throw()
     {
         ASStringNode* node = other.pNode;
-        ++node->refCount;
+        ++node->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0)
+        if (--old->RefCount == 0)
             old->ReleaseNode();
         pNode = node;
         return *this;
@@ -593,16 +571,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members)
-        struct ASStringNode
-        {
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (struct, member pNode)
         struct ASStringNodeHolder

@@ -8,6 +8,7 @@
 #include <functional>
 #include "BSFixedString.h"
 #include "BSPlatform_BNetResult.h"
+#include "bnet_AsyncOperationProxy.h"
 
 // @f4 0x1425d0120
 namespace f4m_1425d0120 {
@@ -277,12 +278,7 @@ class BSTArray;
 
 namespace bnet
 {
-	class AsyncOperationProxy
-	{
-	public:
-		unsigned char m_observer[0x18];
-		unsigned __int64 m_operationId;
-	};
+	using ::bnet::AsyncOperationProxy;
 }
 
 namespace BSPlatform

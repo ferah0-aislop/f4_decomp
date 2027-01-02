@@ -13,6 +13,8 @@
 #include "BGSLocation.h"
 #include "GameScript_FormOrInventoryObj.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BGSSoundDescriptorForm.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1413f03a0
 namespace f4m_1413f03a0 {
@@ -236,7 +238,6 @@ class BGSImpactDataSet { public: enum { kTypeID = 0x68 }; };
 class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -306,11 +307,7 @@ public:
 };
 
 namespace Internal {
-struct VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* pEntries;
-    uint16_t usParamCount;
-    uint16_t usTotalEntries;
-};
+using ::BSScript::Internal::VDescTable;
 }
 
 class IFunction : public BSIntrusiveRefCounted {

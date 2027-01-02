@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "TESContainer.h"
 
 // @f4 0x1403160d0
 namespace f4m_1403160d0 {
@@ -321,15 +322,6 @@ public:
     virtual ~BaseFormComponent();
 };
 
-// src: PC_PDB_2019 (class TESContainer, 24 bytes)
-class TESContainer : public BaseFormComponent
-{
-public:
-    struct ContainerObject;
-
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
 
 class TESFurniture;
 

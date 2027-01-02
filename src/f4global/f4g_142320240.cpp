@@ -9,6 +9,7 @@
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 //      this one function needs)
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
@@ -769,9 +770,6 @@ class StateBag : private StateData
 };
 }}
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

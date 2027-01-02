@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "ATTACK_STATE_ENUM.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14089a000
 namespace f4m_14089a000 {
@@ -134,11 +135,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrame {
   const void *node;

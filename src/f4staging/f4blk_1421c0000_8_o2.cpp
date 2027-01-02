@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421c8070
 namespace f4m_1421c8070 {
@@ -397,7 +398,7 @@ template<class T> class AutoPtr {
 };
 
 namespace GFx {
-struct ASStringNode { const char* pData; };
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString {
 public:
     ASStringNode* pNode;

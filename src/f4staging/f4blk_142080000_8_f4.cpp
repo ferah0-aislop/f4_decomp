@@ -7,6 +7,8 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x142088350
 namespace f4m_142088350 {
@@ -1362,23 +1364,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1653,14 +1639,7 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
             namespace ClassTraits
             {
@@ -1755,12 +1734,7 @@ namespace Scaleform
 // @f4 0x1420888e0
 namespace f4m_1420888e0 {
 namespace Scaleform { namespace GFx {
-struct ASStringNode {
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-    void ReleaseNode();
-    uint64_t unk00, unk08, unk10;
-    int RefCount;   // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ~ASString() { pNode->Release(); }

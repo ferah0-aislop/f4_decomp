@@ -11,6 +11,8 @@
 #include "BSTArray_inst.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatBehaviorStack.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410c6090
 namespace f4m_1410c6090 {
@@ -66,7 +68,6 @@ struct BSTTuple
     T2 second;
 };
 
-class CombatBehaviorThread;
 
 // out of line in the game (symbol map)
 template <>
@@ -74,12 +75,6 @@ bool BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator>::SetSize(uint32_t co
 
 
 
-// src: PC_PDB_2019
-class CombatBehaviorThread
-{
-public:
-    void Resume();
-};
 
 // src: PC_PDB_2019
 class CombatBehaviorController
@@ -354,14 +349,6 @@ public:
 class CombatBehaviorTreeNode;
 class CombatBehaviorController;
 
-class CombatBehaviorStack
-{
-public:
-    // Names inferred from stack operations.
-    char* pBuffer;
-    unsigned uiCapacity;
-    unsigned uiUsed;
-};
 
 template <class T, class U> struct BSTTuple { T first; U second; };
 template <class T, unsigned N> class BSTSmallArray

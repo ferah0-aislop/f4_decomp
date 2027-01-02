@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142300000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x142304090
@@ -345,30 +347,7 @@ namespace Scaleform
         using ::Scaleform::Render::ShapePathType;
         using ::Scaleform::Render::Shape_NewPath;
 
-        // src: PDB 1.10.155 (members, constructor)
-        struct ShapePosInfo
-        {
-            ShapePosInfo(unsigned int position)
-                : Pos(position), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0), NumFillBits(0),
-                  NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false)
-            {
-            }
-
-            unsigned int Pos;
-            int StartX;
-            int StartY;
-            int LastX;
-            int LastY;
-            unsigned int FillBase;
-            unsigned int StrokeBase;
-            unsigned int NumFillBits;
-            unsigned int NumStrokeBits;
-            unsigned int Fill0;
-            unsigned int Fill1;
-            unsigned int Stroke;
-            float Sfactor;
-            bool Initialized;
-        };
+        using ::Scaleform::Render::ShapePosInfo;
 
         struct PathDataPackerTypes
         {
@@ -1189,30 +1168,7 @@ namespace Scaleform
         using ::Scaleform::Render::ShapePathType;
         using ::Scaleform::Render::Shape_NewPath;
 
-        // src: PDB 1.10.155 (members, constructor)
-        struct ShapePosInfo
-        {
-            ShapePosInfo(unsigned int position)
-                : Pos(position), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0), NumFillBits(0),
-                  NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false)
-            {
-            }
-
-            unsigned int Pos;
-            int StartX;
-            int StartY;
-            int LastX;
-            int LastY;
-            unsigned int FillBase;
-            unsigned int StrokeBase;
-            unsigned int NumFillBits;
-            unsigned int NumStrokeBits;
-            unsigned int Fill0;
-            unsigned int Fill1;
-            unsigned int Stroke;
-            float Sfactor;
-            bool Initialized;
-        };
+        using ::Scaleform::Render::ShapePosInfo;
 
         struct PathDataPackerTypes
         {

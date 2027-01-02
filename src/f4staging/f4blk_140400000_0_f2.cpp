@@ -5,6 +5,7 @@
 #include <functional>
 #include "TESForm.h"
 #include "ActorValueInfo.h"
+#include "TESContainer.h"
 
 // @f4 0x140400470
 namespace f4m_140400470 {
@@ -45,10 +46,6 @@ public:
     void* contained;
 };
 
-class TESContainer {
-public:
-    float GetContainerWeight() const;
-};
 
 struct CalcContainerWeight {
     void* vptr;

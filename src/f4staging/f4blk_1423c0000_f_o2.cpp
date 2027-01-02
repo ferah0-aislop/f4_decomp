@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include <math.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423cf090
 namespace f4m_1423cf090 {
@@ -164,15 +165,8 @@ namespace GFx
 class DisplayObject;
 
 // src: PC_PDB_2019 0x1421aca00
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned refCount;
 
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString
 {
@@ -181,7 +175,7 @@ struct ASString
     ~ASString()
     {
         ASStringNode* node = pNode;
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             node->ReleaseNode();
     }
 };
@@ -568,20 +562,7 @@ namespace f4m_1423cf720 {
 // src: PC_PDB_2019 0x1423cf720
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount; // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

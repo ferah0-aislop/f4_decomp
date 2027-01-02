@@ -1,6 +1,7 @@
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 
@@ -105,22 +106,6 @@ public:
 
 namespace GFx {
 
-// The shared data of a script string.
-class ASStringNode {
-public:
-    void Release()
-    {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    void* pManager;
-    void* pLower;
-    unsigned RefCount;
-};
 
 // A script string.
 class ASString {

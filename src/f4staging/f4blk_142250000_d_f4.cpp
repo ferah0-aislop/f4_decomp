@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_PlayState.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x14225d810
@@ -295,21 +296,7 @@ namespace Scaleform
         using ::Scaleform::GFx::PlayState;
         using ::Scaleform::GFx::State_Stopped;
 
-        // src: PDB 1.10.155 (members)
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member, destructor)
         class ASString

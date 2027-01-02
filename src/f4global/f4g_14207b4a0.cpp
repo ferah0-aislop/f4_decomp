@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GFx_ASStringNode.h"
 // src: PC_PDB_2019 0x14207b4a0 (function name, parameter names, the locals markedForRemove, ccinfo, resBindData and newPos)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -350,25 +351,6 @@ public:
 namespace GFx
 {
 class ASStringManager;
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
 // src: PDB 1.10.155 (class, members EmptyStringNode and NullStringNode, GetNullStringNode)
 class ASStringManager
 {

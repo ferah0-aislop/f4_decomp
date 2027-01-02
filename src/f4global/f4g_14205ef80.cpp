@@ -2,6 +2,8 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 extern bool DAT_143866608;
 
@@ -84,22 +86,6 @@ public:
 
 namespace GFx {
 
-struct ASStringNode {
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    UInt32 RefCount;
-    UInt32 HashFlags;
-    UInt32 Size;
-};
 
 class ASStringManager {
 public:
@@ -141,7 +127,6 @@ class VMAbcFile;
 struct TypeInfo;
 struct ClassInfo;
 struct MemberInfo;
-struct ThunkInfo;
 
 template <int Stat>
 class RefCountCollector;
@@ -469,14 +454,6 @@ struct MemberInfo {
     UInt32 Bits;
 };
 
-struct ThunkInfo {
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    uint64_t Bits;
-    const void* DefArgValue;
-};
 
 namespace Instances {
 namespace fl {

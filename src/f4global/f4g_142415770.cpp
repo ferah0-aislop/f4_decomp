@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x142415770 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types; the gaps are named by offset; the locals focusInfo and ke)
@@ -213,10 +214,7 @@ namespace Scaleform
     namespace GFx
     {
         // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            const char* pData;
-        };
+
 
         // src: PDB 1.10.155 (class, member pNode)
         class ASString

@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <windows.h>
+#include "hclOperator.h"
 
 // @f4 0x141e5f230
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -73,12 +74,6 @@ class hclTransformSet : public hkReferencedObject
 {
 public:
     hkArray<hkMatrix4f> m_transforms, m_inverseTransposes;
-};
-class hclOperator : public hkReferencedObject
-{
-public:
-    const char* m_name;
-    unsigned int m_type;
 };
 class hclSkinOperator : public hclOperator
 {

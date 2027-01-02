@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410283a0
 namespace f4m_1410283a0 {
@@ -258,12 +259,6 @@ namespace f4m_1410285e0 {
 struct Actor;
 struct TESForm;
 
-// src: PDB 1.10.155
-struct BGSWorldLocation
-{
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 // src: PDB 1.10.155
 struct CombatFlags
@@ -417,10 +412,6 @@ extern float DAT_142c4b1f4;
 class TESForm;
 class Actor;
 
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 
 

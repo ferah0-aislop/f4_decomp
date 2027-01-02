@@ -7,6 +7,8 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_DisplayTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Formatter.h"
+#include "Scaleform_GFx_ASStringNode.h"
 namespace Scaleform
 {
 template <size_t Cap, size_t Align, class Policy>
@@ -406,14 +408,6 @@ public:
 };
 class MsgFormat;
 // src: PDB 1.10.155 (class)
-class Formatter : public FmtResource
-{
-public:
-  Formatter(MsgFormat& f);
-private:
-  MsgFormat* pParentFmt; bool IsConverted;
-};
-// src: PDB 1.10.155 (class)
 class StrFormatter : public Formatter
 {
 public:
@@ -530,18 +524,6 @@ extern const char DAT_142eb38c0[];
 namespace GFx
 {
 class ASStringManager;
-// src: PDB 1.10.155 (struct)
-struct ASStringNode
-{
-  void AddRef() { ++RefCount; }
-  void Release()
-  {
-    if (--RefCount == 0) { ReleaseNode(); }
-  }
-  void ReleaseNode();
-  const char* pData; ASStringManager* pManager; ASStringNode* pLower; unsigned long RefCount; unsigned long HashFlags;
-  unsigned int Size;
-};
 class ASString;
 // src: PDB 1.10.155 (class)
 class ASStringManager

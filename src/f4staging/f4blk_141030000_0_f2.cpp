@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141030020
 namespace f4m_141030020 {
@@ -213,11 +214,6 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
 
 // @f4 0x141030c90
 namespace f4m_141030c90 {
-// src: PDB 1.10.155
-struct BGSWorldLocation {
-    NiPoint3 Point;     // 0x00
-    void* pSpace;       // 0x10
-};
 
 // src: PDB 1.10.155
 struct AITimeStamp {

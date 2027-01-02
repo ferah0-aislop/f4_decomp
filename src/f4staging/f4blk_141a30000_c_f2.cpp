@@ -8,6 +8,9 @@
 #include "hkbInternal_HksBytecodeEndianness.h"
 #include "hkbInternal_HksBytecodeSharingMode.h"
 #include "hkbInternal_HksError.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
+#include "hkbInternal_hks_HksGcWeights.h"
+#include "hkbInternal_hks_GarbageCollector.h"
 
 // @f4 0x141a3c680
 namespace f4m_141a3c680 {
@@ -94,10 +97,10 @@ namespace hkbInternal { namespace hks {
     class DebugInstance;
 }}
 namespace hkbInternal { namespace hks {
-    class GarbageCollector;
+    using ::hkbInternal::hks::GarbageCollector;
 }}
 namespace hkbInternal { namespace hks {
-    class GenericChunkHeader;
+    using ::hkbInternal::hks::GenericChunkHeader;
 }}
 namespace hkbInternal { namespace hks {
     struct HashTable;
@@ -106,7 +109,7 @@ namespace hkbInternal { namespace hks {
     struct HksClosure;
 }}
 namespace hkbInternal { namespace hks {
-    struct HksGcWeights;
+    using ::hkbInternal::hks::HksGcWeights;
 }}
 namespace hkbInternal { namespace hks {
     struct HksGlobal;
@@ -236,12 +239,6 @@ namespace hkbInternal { namespace hks {
     };
 }}
 namespace hkbInternal { namespace hks {
-    // Havok/script/vm/virtualmachine/memory/memorychunk.h:23  (size 0x8)
-    class GenericChunkHeader
-    {
-    public:
-        unsigned __int64 m_flags;   // 0x0
-    };
 }}
 namespace hkbInternal { namespace hks {
     // Havok/script/vm/virtualmachine/memory/memorychunk.h:93  (size 0x10)
@@ -309,94 +306,8 @@ namespace hkbInternal { namespace hks {
     };
 }}
 namespace hkbInternal { namespace hks {
-    // Havok/script/vm/virtualmachine/memory/garbagecollectorweights.h:50  (size 0x30)
-    struct HksGcWeights
-    {
-        int m_removeString;   // 0x0
-        int m_finalizeUserdataNoMM;   // 0x4
-        int m_finalizeUserdataGcMM;   // 0x8
-        int m_cleanCoroutine;   // 0xc
-        int m_removeWeak;   // 0x10
-        int m_markObject;   // 0x14
-        int m_traverseString;   // 0x18
-        int m_traverseUserdata;   // 0x1c
-        int m_traverseCoroutine;   // 0x20
-        int m_traverseWeakTable;   // 0x24
-        int m_freeChunk;   // 0x28
-        int m_sweepTraverse;   // 0x2c
-    };
 }}
 namespace hkbInternal { namespace hks {
-    // Havok/script/vm/virtualmachine/memory/garbagecollector.h:209  (size 0x150)
-    class GarbageCollector
-    {
-    public:
-        struct GreyStack;
-        struct RemarkStack;
-        struct ResumeStack;
-        struct WeakStack;
-        // Havok/script/vm/virtualmachine/memory/garbagecollector.h:230  (size 0x10)
-        struct ResumeStack
-        {
-            hkbInternal::hks::ResumeData_Entry* m_storage;   // 0x0
-            int m_numEntries;   // 0x8
-            unsigned int m_numAllocated;   // 0xc
-        };
-        // Havok/script/vm/virtualmachine/memory/garbagecollector.h:245  (size 0x18)
-        struct GreyStack
-        {
-            hkbInternal::HksObject* m_storage;   // 0x0
-            unsigned __int64 m_numEntries;   // 0x8
-            unsigned __int64 m_numAllocated;   // 0x10
-        };
-        // Havok/script/vm/virtualmachine/memory/garbagecollector.h:258  (size 0x18)
-        struct RemarkStack
-        {
-            hkbInternal::hks::HashTable** m_storage;   // 0x0
-            unsigned __int64 m_numAllocated;   // 0x8
-            unsigned __int64 m_numEntries;   // 0x10
-        };
-        // Havok/script/vm/virtualmachine/memory/garbagecollector.h:219  (size 0x10)
-        struct WeakStack
-        {
-            hkbInternal::hks::WeakStack_Entry* m_storage;   // 0x0
-            int m_numEntries;   // 0x8
-            unsigned int m_numAllocated;   // 0xc
-        };
-        int m_target;   // 0x0
-        int m_stepsLeft;   // 0x4
-        int m_stepLimit;   // 0x8
-        hkbInternal::hks::HksGcWeights m_costs;   // 0xc
-        int m_unit;   // 0x3c
-        _SETJMP_FLOAT128 (*m_jumpPoint)[16];   // 0x40
-        hkbInternal::lua_State* m_mainState;   // 0x48
-        hkbInternal::lua_State* m_finalizerState;   // 0x50
-        hkbInternal::hks::MemoryManager* m_memory;   // 0x58
-        int m_phase;   // 0x60
-        hkbInternal::hks::GarbageCollector::ResumeStack m_resumeStack;   // 0x68
-        hkbInternal::hks::GarbageCollector::GreyStack m_greyStack;   // 0x78
-        hkbInternal::hks::GarbageCollector::RemarkStack m_remarkStack;   // 0x90
-        hkbInternal::hks::GarbageCollector::WeakStack m_weakStack;   // 0xa8
-        int m_finalizing;   // 0xb8
-        hkbInternal::HksObject m_safeTableValue;   // 0xc0
-        hkbInternal::lua_State* m_startOfStateStackList;   // 0xd0
-        hkbInternal::lua_State* m_endOfStateStackList;   // 0xd8
-        hkbInternal::lua_State* m_currentState;   // 0xe0
-        hkbInternal::HksObject m_safeValue;   // 0xe8
-        void* m_compiler;   // 0xf8
-        void* m_bytecodeReader;   // 0x100
-        void* m_bytecodeWriter;   // 0x108
-        int m_pauseMultiplier;   // 0x110
-        int m_stepMultiplier;   // 0x114
-        bool m_stopped;   // 0x118
-        void* m_gcPolicy;   // 0x120; function pointer of unrecorded signature
-        unsigned __int64 m_pauseTriggerMemoryUsage;   // 0x128
-        int m_stepTriggerCountdown;   // 0x130
-        unsigned int m_stringTableIndex;   // 0x134
-        unsigned int m_stringTableSize;   // 0x138
-        hkbInternal::hks::UserData* m_lastBlackUD;   // 0x140
-        hkbInternal::hks::UserData* m_activeUD;   // 0x148
-    };
 }}
 namespace hkbInternal { namespace hks {
     // Havok/script/vm/virtualmachine/memory/memorymanager.h:24  (size 0x58)

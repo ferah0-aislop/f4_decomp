@@ -15,6 +15,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141150030
 namespace f4m_141150030 {
@@ -56,7 +58,6 @@ struct TESFileContainer
 };
 
 
-class BGSWorldLocation;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -276,13 +277,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -351,12 +345,6 @@ public:
     virtual void Start();
 };
 
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatPathUtilities
 {

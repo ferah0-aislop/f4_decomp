@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 class HandleManager;
 
@@ -228,13 +229,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pUnknown00;  // meaning unknown
-    unsigned uiUnknown08;  // meaning unknown
-    unsigned uiUnknown0C;  // meaning unknown
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -418,7 +412,7 @@ void CombatBehaviorBowAttack::Update()
         ? reinterpret_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.cUnknown08)
         : static_cast<const BSTTuple<const CombatBehaviorTreeNode*, unsigned>*>(rFrames.pUnknown08);
     CombatBehaviorContextBow* const pContext = reinterpret_cast<CombatBehaviorContextBow*>(
-        rContextPtr.pUnknown00->Stack.pUnknown00 + pFrames[rContextPtr.uiUnknown08].second);
+        rContextPtr.pUnknown00->Stack.pBuffer + pFrames[rContextPtr.uiUnknown08].second);
     const BGSEquipIndex kEquipIndex = pContext->EquipIndex;
     const ATTACK_STATE_ENUM eState = spattacker.pUnknown08->GetAttackState(kEquipIndex);
 

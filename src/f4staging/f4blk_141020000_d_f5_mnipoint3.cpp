@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <float.h>
+#include "BGSWorldLocation.h"
 
 // @f4 0x14102d5a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -48,14 +49,6 @@ struct BSAutoLockReadLockPolicy
     static void Unlock(T& arLock) { arLock.UnlockRead(); }
 };
 
-class BGSWorldLocation
-{
-public:
-    float GetModifiedDistanceSquared(const BGSWorldLocation& arOther, const NiPoint3& arMult) const;
-
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatSearchLocation
 {

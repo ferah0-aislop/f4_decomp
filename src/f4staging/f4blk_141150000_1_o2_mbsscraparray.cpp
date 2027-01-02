@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x141151750
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -261,14 +262,6 @@ public:
     bool bInactive;                                  // +0x18c
 };
 
-// src: PC_PDB_2019 CombatBehaviorStack
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>
 template <class T1, class T2>

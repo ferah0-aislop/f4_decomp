@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_142610000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BNET_ASYNCOPERATIONPROXY_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <memory>
@@ -8,6 +9,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <atomic>
+#include "bnet_AsyncOperationProxy.h"
 
 // @f4 0x142614000
 namespace f4m_142614000 {
@@ -156,13 +158,7 @@ namespace bnet
         void (*pDeleter)(Job*);
     };
 
-    class AsyncOperationProxy
-    {
-    public:
-        ~AsyncOperationProxy();
-
-        void* pData[4];
-    };
+    using ::bnet::AsyncOperationProxy;
 
     struct JobManager
     {

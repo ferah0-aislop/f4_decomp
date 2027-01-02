@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSFixedString.h"
+#include "BSScript_ByteCode_Argument.h"
 
 // @f4 0x142779240
 namespace f4m_142779240 {
@@ -56,11 +57,7 @@ public:
   Variable self;
 };
 namespace ByteCode {
-class Argument {
-public:
-  enum Type { Identifier = 1, Local = 6, Member = 7 };
-  Type kType;
-};
+using ::BSScript::ByteCode::Argument;
 } // namespace ByteCode
 namespace Internal {
 class CodeTasklet {

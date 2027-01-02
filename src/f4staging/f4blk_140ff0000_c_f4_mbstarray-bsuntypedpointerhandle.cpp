@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include <float.h>
 #include <new>
+#include "CombatBlackboard.h"
 
 // @f4 0x140ffca60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -28,18 +29,7 @@ struct BlackboardReadGuard {
       lock->UnlockRead();
   }
 };
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
-};
 
-class CombatBlackboard {
-public:
-  unsigned char Map[0x30];
-  CombatBehaviorStack Stack;
-  BSReadWriteLock Lock;
-};
 
 class CombatTarget;
 class CombatMember;

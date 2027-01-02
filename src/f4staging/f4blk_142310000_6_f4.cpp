@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_GFx_TagType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142316030
 #pragma push_macro("SF_MAX_UINT")
@@ -113,23 +114,7 @@ public:
 
 struct ASStringManager;
 
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    ASStringNode*       pLower;
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            FUN_1421aca00();
-    }
-    void FUN_1421aca00();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASStringNodeHolder
 {

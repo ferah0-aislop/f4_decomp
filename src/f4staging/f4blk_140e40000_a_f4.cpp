@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x140e4a020
 namespace f4m_140e4a020 {
@@ -429,11 +430,6 @@ public:
   }
 };
 
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  class TESForm *pSpace;
-};
 
 class TESForm {
 public:

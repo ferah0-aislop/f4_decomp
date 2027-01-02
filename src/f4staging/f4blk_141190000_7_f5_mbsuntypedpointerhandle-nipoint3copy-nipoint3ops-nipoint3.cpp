@@ -7,6 +7,7 @@
 #define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
 #define COMBATRANGE_CONSTRUCTOR_MEMBERS
+#define BGSWORLDLOCATION_CONSTRUCTOR_COPY_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiPointer.h"
@@ -19,6 +20,7 @@
 #include "BSFastNavmeshTriHandle.h"
 #include "CombatPathingGoalPolicy.h"
 #include "CombatRange.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -132,13 +134,6 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *DAT_146a8c8f0;
 
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  void *pSpace;
-  BGSWorldLocation() {}
-  BGSWorldLocation(const NiPoint3 &p, void *s) : Point(p), pSpace(s) {}
-};
 class CombatSearchLocation {
 public:
   BGSWorldLocation WorldLoc;

@@ -14,6 +14,7 @@
 #include <float.h>
 #include "BSPointerHandle.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411f8180
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -146,10 +147,6 @@ struct AITimer {
 class TESForm;
 class TESObjectREFR;
 class CombatPath;
-struct BGSWorldLocation {
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 class CombatPathDestinationLocation {
 public:
   BGSWorldLocation Destination;

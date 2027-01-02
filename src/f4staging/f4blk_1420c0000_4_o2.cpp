@@ -4,6 +4,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_Render_ShapePathType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x1420c4050
@@ -54,17 +55,7 @@ using ::Scaleform::Render::Shape_NewPath;
 using ::Scaleform::Render::Shape_NewLayer;
 using ::Scaleform::Render::Shape_EndShape;
 
-struct ShapePosInfo
-{
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 struct FillStyleType;
 struct StrokeStyleType;

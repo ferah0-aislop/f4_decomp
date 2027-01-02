@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/AS3_Obj_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x142199690
@@ -386,9 +387,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 struct ASStringNodeHolder
 {
 };

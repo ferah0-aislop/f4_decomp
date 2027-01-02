@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_1421d0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 
 // @f4 0x1421d6fb0
@@ -56,18 +58,7 @@ struct StrokeStyleType;
 struct StrokeGenerator;
 struct ToleranceParams;
 
-struct ShapePosInfo {
-    explicit ShapePosInfo(unsigned position)
-        : Pos(position), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0), NumFillBits(0),
-          NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false)
-    {}
-
-    unsigned Pos;
-    int StartX, StartY, LastX, LastY;
-    unsigned FillBase, StrokeBase, NumFillBits, NumStrokeBits, Fill0, Fill1, Stroke;
-    float Sfactor;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 using ::Scaleform::Render::ShapePathType;
 using ::Scaleform::Render::ShapeEnd;

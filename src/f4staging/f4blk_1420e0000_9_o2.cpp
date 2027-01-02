@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420e91a0
 namespace f4m_1420e91a0 {
@@ -248,12 +249,7 @@ public:
 
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    class ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 template<int Stat> class RefCountBaseGC {

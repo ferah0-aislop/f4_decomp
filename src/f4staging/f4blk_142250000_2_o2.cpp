@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142252250
 namespace f4m_142252250 {
@@ -117,10 +118,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        struct ASStringNode
-        {
-            const char* pData;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -870,11 +868,7 @@ private:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    char nodeState[0x18];
-    volatile int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager
 {

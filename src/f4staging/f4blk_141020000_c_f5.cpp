@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14102c0c0
 namespace f4m_14102c0c0 {
@@ -16,11 +17,6 @@ class Actor;
 class CombatBlackboard;
 class HandleManager;
 
-class BGSWorldLocation {
-public:
-    float position[3];
-    void* space;
-};
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

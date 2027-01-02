@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423b6300
 namespace f4m_1423b6300 {
@@ -189,13 +190,7 @@ public:
     C* pObject;
 };
 namespace GFx {
-struct ASStringNode {
-    const char* pData;   // 00
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t Size;       // 20
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     const char* ToCStr() const { return pNode->pData; }
@@ -313,10 +308,7 @@ namespace f4m_1423b6870 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

@@ -6,6 +6,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 namespace Scaleform {
 
@@ -106,21 +108,6 @@ namespace GFx {
 class ASStringManager;
 class StringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
 
 class ASConstString {
 public:
@@ -398,10 +385,6 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
 
 class Traits : public GASRefCountBase, public Slots {
 public:

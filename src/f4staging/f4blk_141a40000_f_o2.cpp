@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
 
 
 // @f4 0x141a4f0e0
@@ -10,7 +11,7 @@ namespace f4m_141a4f0e0 {
 namespace hkbInternal {
 class HksCompilerSettings { public: size_t getStripSize() const; };
 namespace hks {
-class CompilerParseAcceptor { public: uint64_t a; };
+using ::hkbInternal::hks::CompilerParseAcceptor;
 struct CompilerFuncArg { HksCompilerSettings* m_settings; };
 class CompilerFuncObject {
 public:

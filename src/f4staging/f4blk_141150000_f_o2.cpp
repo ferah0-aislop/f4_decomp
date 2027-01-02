@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14115f150
 namespace f4m_14115f150 {
@@ -750,12 +751,6 @@ namespace f4m_14115fb80 {
 // src: PDB 1.10.155
 struct CombatBehaviorThread;
 
-struct CombatBehaviorStack
-{
-    unsigned __int8* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 struct CombatBehaviorObjectPtr
 {
@@ -1152,13 +1147,6 @@ struct CombatBehaviorContextMagic
     NiPointer<CombatProjectileAimController> spAimController;  // 0x18
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;      // 0x00
-    unsigned int uiBufferSize;   // 0x08
-    unsigned int uiSize;         // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorObjectPtr

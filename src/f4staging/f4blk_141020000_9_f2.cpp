@@ -5,14 +5,11 @@
 #include "BSTArray.h"
 #include <math.h>
 #include <new>
+#include "BGSWorldLocation.h"
 
 // @f4 0x141029010
 namespace f4m_141029010 {
 struct TESForm;
-struct BGSWorldLocation {
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 struct DetectionLevels {
     short sVisualLevel;
     short sSoundLevel;

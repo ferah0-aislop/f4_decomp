@@ -2,19 +2,14 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1424152d0
 namespace f4m_1424152d0 {
 namespace Scaleform {
 namespace GFx {
-	class ASStringNode {
-	public:
-		char pad00[0x18];
-		int RefCount;          // 0x18
-		void ReleaseNode();
-		void Release() { if (--RefCount == 0) ReleaseNode(); }
-	};
+	using ::Scaleform::GFx::ASStringNode;
 
 	class ASString {
 	public:

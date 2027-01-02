@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420cb0a0
@@ -16,16 +17,7 @@ using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    uint32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0) {
-            FUN_1421aca00(this);
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -114,16 +106,7 @@ using ::Scaleform::ArrayDefaultPolicy;
 
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    uint32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0) {
-            FUN_1421aca00(this);
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

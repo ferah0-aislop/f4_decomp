@@ -5396,7 +5396,7 @@
 },
 {
 "address":"0x14144d480",
-"symbol":"?mem_Sound_Play@GameScript@f4m_14144d480@@YAIPEAVIVirtualMachine@BSScript@2@IPEAVBGSSoundDescriptorForm@2@PEAVTESObjectREFR@2@@Z",
+"symbol":"?mem_Sound_Play@GameScript@f4m_14144d480@@YAIPEAVIVirtualMachine@BSScript@2@IPEAVBGSSoundDescriptorForm@@PEAVTESObjectREFR@2@@Z",
 "size":406
 }
 ],
@@ -5415,10 +5415,10 @@
 "?FUN_1426fcb40@f4m_14144df30@@YA?AUScriptTypeInfo_14144df30@1@PEAX_N@Z":"0x1426fcb40",
 "?FUN_14270da50@ScriptNativeFunctionBase_14144df30@f4m_14144df30@@QEAAPEAU12@PEBD0_NI@Z":"0x14270da50",
 "?GetListenerDistance@BSAudioManager@f4m_14144d480@@QEBAMAEBVNiPoint3@@@Z":"0x141accf10",
-"?GetSoundHandle@BSAudioManager@f4m_14144d480@@QEAA_NAEAVBSSoundHandle@2@AEBVBSISoundDescriptor@2@MIPEAUExtraResolutionData@42@@Z":"0x141aca5d0",
+"?GetSoundHandle@BSAudioManager@f4m_14144d480@@QEAA_NAEAVBSSoundHandle@2@AEBVBSISoundDescriptor@@MIPEAUExtraResolutionData@4@@Z":"0x141aca5d0",
 "?Play@BSSoundHandle@f4m_14144d480@@QEAA_NXZ":"0x141ac8040",
 "?SetObjectToFollow@BSSoundHandle@f4m_14144d480@@QEAAXPEAVNiAVObject@2@@Z":"0x141ac8720",
-"?SoundDistanceTest@TESAudio@f4m_14144d480@@YA_NAEBVBGSSoundDescriptorForm@2@AEBVTESObjectREFR@2@PEBVNiPoint3@@@Z":"0x140c8cff0",
+"?SoundDistanceTest@TESAudio@f4m_14144d480@@YA_NAEBVBGSSoundDescriptorForm@@AEBVTESObjectREFR@2@PEBVNiPoint3@@@Z":"0x140c8cff0",
 "_tls_index":"0x1467347b4"
 }
 },

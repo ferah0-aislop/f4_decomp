@@ -5,6 +5,8 @@
 #include <new>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142180020
 namespace f4m_142180020 {
@@ -674,9 +676,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };
@@ -812,9 +812,7 @@ namespace InstanceTraits
 {
     class Traits;
 }
-struct ThunkInfo
-{
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 class Value
 {
 public:
@@ -2343,9 +2341,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
 };

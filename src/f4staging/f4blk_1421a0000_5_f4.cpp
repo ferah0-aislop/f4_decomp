@@ -4,22 +4,14 @@
 #include <string.h>
 #include <stddef.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421a5270
 namespace f4m_1421a5270 {
 // Minimal private layouts; the shared headers do not define Scaleform types yet.
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    void*       pManager;
-    void*       pLower;
-    unsigned    RefCount;
-    unsigned    Size;
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -109,11 +101,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (member)
-        struct ASStringNode
-        {
-            const char* pData;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         struct ASStringNodeHolder
         {
@@ -400,11 +388,7 @@ public:
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    const char* pData;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -497,20 +481,7 @@ namespace f4m_1421a56e0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -593,12 +564,7 @@ namespace f4m_1421a5ad0 {
 extern unsigned short DAT_142eb53a0[], DAT_142eb5a40[];
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode {
-  const char *pData;
-  void *pManager, *pLower;
-  unsigned RefCount, HashFlags, Size;
-  void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASConstString {
 public:
   ASStringNode *pNode;

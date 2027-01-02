@@ -13,6 +13,8 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140d6d020
 namespace f4m_140d6d020 {
@@ -969,19 +971,7 @@ public:
 
 bool FUN_141ac81f0(const BSSoundHandle* handle);
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
 
-    virtual ~BSISoundDescriptor();
-};
-
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-public:
-    void* pImpl;
-};
 
 class BSAudioManager
 {

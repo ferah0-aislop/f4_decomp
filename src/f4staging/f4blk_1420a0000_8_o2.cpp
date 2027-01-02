@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420a8000
 namespace f4m_1420a8000 {
@@ -626,12 +627,7 @@ namespace f4m_1420a8c40 {
 // src: PC_PDB_2019 0x1420a8c40
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    char pad[0x18];
-    int RefCount;
-    void AddRef() { ++RefCount; }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

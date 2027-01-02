@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141e356f0
 namespace f4m_141e356f0 {
@@ -50,11 +51,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_normals, m_tangents, m_biTangents;
 };
 enum hclOperatorType {};
-class hclOperator : public hkReferencedObject {
-  protected:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, unsigned> m_type;
-};
 class SimdVertexFrameUpdateInput {
   public:
     static __forceinline const hkVector4f &read(const hclVectorBuffer &buffer, unsigned vertex) {

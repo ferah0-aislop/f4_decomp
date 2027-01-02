@@ -11,6 +11,8 @@
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140e2c3e0
 namespace f4m_140e2c3e0 {
@@ -140,8 +142,6 @@ void AIProcess::SetEquippedItem(Actor* apActor, const BGSObjectInstance& arItem,
 
 // @f4 0x140e2ca00
 namespace f4m_140e2ca00 {
-class BSISoundDescriptor { public: struct ExtraResolutionData; virtual ~BSISoundDescriptor(); };
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class TESAmmo;
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); };

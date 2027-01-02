@@ -9,6 +9,7 @@
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "CombatRange.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410cdf70
 namespace f4m_1410cdf70 {
@@ -155,11 +156,6 @@ public:
   bool IsValid() const { return hRef.iBits != 0; }
 };
 
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  void *pSpace;
-};
 
 class TESAmmo : public TESForm {};
 class CombatInventory {

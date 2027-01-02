@@ -13,6 +13,7 @@
 #include "BGSLoadFormBuffer.h"
 #include "BGSObjectInstance.h"
 #include "ATTACK_STATE_ENUM.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1408874f0
 namespace f4m_1408874f0 {
@@ -509,13 +510,6 @@ struct CombatHandlePtr
     unsigned int handleBits;
 };
 
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // The small-array allocator of the stack frame array.  // src: PDB 1.10.155
 struct BSTSmallArrayHeapAllocatorCore

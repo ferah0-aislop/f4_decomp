@@ -3,6 +3,7 @@
 #include "Scaleform_GFx_FocusMovedType.h"
 #include "Scaleform_Render_BlendMode.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x1420899b0 (function name, the locals ccinfo and pos)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -484,26 +485,6 @@ namespace Scaleform
         class EventId;
         class DisplayObjectBase;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
 
         // src: PDB 1.10.155 (struct, member pNode)
         struct ASStringNodeHolder

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: Reasoned layout from the virtual heap operations.
 namespace Scaleform {
@@ -39,20 +40,6 @@ public:
 namespace GFx {
 class ASStringManager;
 
-// src: Reasoned from the string release operation.
-struct ASStringNode {
-    const char* Data;
-    ASStringManager* Manager;
-    ASStringNode* Next;
-    int RefCount;
-
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
 
 namespace AS3 {
 class VM;

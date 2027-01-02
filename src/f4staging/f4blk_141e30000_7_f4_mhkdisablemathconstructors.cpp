@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141e374c0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -72,11 +73,6 @@ public:
       this->clear();
     hkDeallocateStack(m_localMemory, m_initialCapacity);
   }
-};
-class hclOperator : public hkReferencedObject {
-public:
-    const char* m_name;
-    unsigned m_type;
 };
 class hclWorld;
 class DualQuaternionSkinning;

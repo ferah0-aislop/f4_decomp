@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x142072370 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, union, member, method, enumeration, enumerator and parameter names, layouts, base
@@ -210,26 +211,6 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            uint8_t unknown010[0x8];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
 
         // src: PDB 1.10.155 (member, ToCStr, GetSize)
         class ASConstString

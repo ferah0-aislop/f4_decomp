@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include <new>
 #include "NiPointer.h"
+#include "CombatBehaviorThread.h"
 
 // The engine's global allocation and deallocation, written inline over the memory manager.
 // src: PC_PDB_2019 0x1400030d0
@@ -184,15 +185,6 @@ public:
 	CombatController* pCombatController;
 };
 
-class CombatBehaviorThread
-{
-public:
-	void SetFailed(bool abFailed);
-	void Ascend();
-
-	uint8_t unknown000[0x158];
-	CombatBehaviorController* pController;
-};
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 

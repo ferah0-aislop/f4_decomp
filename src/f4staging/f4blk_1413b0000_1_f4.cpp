@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1413b1240
 namespace f4m_1413b1240 {
@@ -113,11 +114,7 @@ public:
 };
 
 namespace Internal {
-struct VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* pEntries;
-    uint16_t usParamCount;
-    uint16_t usTotalEntries;
-};
+using ::BSScript::Internal::VDescTable;
 }
 
 class IFunction : public BSIntrusiveRefCounted {

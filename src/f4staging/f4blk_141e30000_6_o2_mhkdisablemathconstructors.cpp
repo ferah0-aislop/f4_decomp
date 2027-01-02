@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141e36050
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -73,12 +74,6 @@ class hclBuffer : public hkReferencedObject
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-  public:
-    hkUint64 m_unk10;
-    hkUint64 m_unk18;
-};
 
 // reads a four-lane vertex vector of a buffer
 class SimdVertexFrameUpdateInput

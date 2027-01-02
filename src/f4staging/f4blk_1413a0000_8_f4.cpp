@@ -15,6 +15,7 @@
 #include "BSScript_ErrorLogger_Severity.h"
 #include "GameScript_FormOrInventoryObj.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1413a83f0
 namespace f4m_1413a83f0 {
@@ -412,7 +413,6 @@ class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {
@@ -689,7 +689,6 @@ class BGSEncounterZone { public: enum { kTypeID = 0x6A }; };
 class BGSLocation { public: enum { kTypeID = 0x6B }; };
 class BGSMessage { public: enum { kTypeID = 0x6C }; };
 class BGSOutfit { public: enum { kTypeID = 0x80 }; };
-class BGSSoundDescriptorForm { public: enum { kTypeID = 0x84 }; };
 class BGSInstanceNamingRules { public: enum { kTypeID = 0x93 }; };
 
 namespace BGSMod {

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // Scaleform::GFx::ASStringManager vftable
 extern const void* const DAT_142ec3d38[];
@@ -167,27 +168,6 @@ namespace Scaleform
         class ASStringManager;
         class LogState;
 
-        struct ASStringNode
-        {
-            enum
-            {
-                Flag_HashMask = 0xFFFFFF,
-                Flag_Builtin = 0x80000000,
-                Flag_ConstData = 0x40000000,
-                Flag_IsNull = 0x08000000
-            };
-
-            const char* pData;
-            ASStringManager* pManager;
-            union
-            {
-                ASStringNode* pLower;
-                ASStringNode* pNextAlloc;
-            };
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
 
         struct ASStringKey
         {

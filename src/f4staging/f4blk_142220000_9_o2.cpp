@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142220000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142229000
@@ -89,7 +90,7 @@ void Event::targetGet(SPtr<fl::Object>& result)
 namespace f4m_142229090 {
 // src: PC_PDB_2019 0x142229090
 namespace Scaleform { namespace GFx {
-struct ASStringNode { int pad[6]; int RefCount; void ReleaseNode(); };
+using ::Scaleform::GFx::ASStringNode;
 struct ASString { ASStringNode* pNode; };
 namespace AS3 { namespace Instances { namespace fl_events {
 struct Event { char b[96]; };
@@ -156,13 +157,7 @@ namespace f4m_142229110 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform { namespace GFx {
-struct ASStringNode
-{
-    uint8_t unknown000[0x18];
-    int32_t refCount;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 }}
 
 namespace Scaleform { namespace GFx {
@@ -189,9 +184,9 @@ struct URLRequest
 void FUN_142229110(Scaleform::GFx::AS3::Instances::fl_net::URLRequest* object, const Scaleform::GFx::AS3::Value& value, const Scaleform::GFx::ASString& source)
 {
     Scaleform::GFx::ASStringNode* node = source.node;
-    ++node->refCount;
+    ++node->RefCount;
     Scaleform::GFx::ASStringNode* previous = object->stringNode;
-    if (--previous->refCount == 0)
+    if (--previous->RefCount == 0)
         previous->ReleaseNode();
     object->stringNode = node;
 }
@@ -204,13 +199,7 @@ namespace f4m_142229140 {
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    uint8_t unknown000[0x18];
-    int32_t refCount;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString
 {
@@ -239,11 +228,11 @@ struct StatusEvent
 void FUN_142229140(Scaleform::GFx::AS3::Instances::fl_events::StatusEvent* object, const Scaleform::GFx::AS3::Value& result, const Scaleform::GFx::ASString& value)
 {
     Scaleform::GFx::ASStringNode* node = value.node;
-    ++node->refCount;
+    ++node->RefCount;
 
     Scaleform::GFx::ASStringNode* previous = object->Code.node;
-    --previous->refCount;
-    if (previous->refCount == 0)
+    --previous->RefCount;
+    if (previous->RefCount == 0)
         previous->ReleaseNode();
 
     object->Code.node = node;

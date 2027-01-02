@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include <stddef.h>
 #include "NoOpPreviousValueFunctor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140412d00
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -16,11 +17,7 @@ namespace f4m_140412d00 {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 (Shared/TESForms/World/TESObjectREFR.cpp)
-class BGSSoundDescriptorForm
-{
-public:
-    float GetMaxAudibleDistance() const;    // 0x1404bf060
-};
+
 
 class BSAudioManager
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421c0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1421c34c0
@@ -11,14 +12,7 @@ namespace Scaleform
 {
     namespace GFx
     {
-        class ASStringNode
-        {
-        public:
-            void ReleaseNode();
-
-            unsigned char m_reserved[0x18];
-            int m_refCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -26,7 +20,7 @@ namespace Scaleform
             ~ASString()
             {
                 ASStringNode* pNode = m_pNode;
-                if (--pNode->m_refCount == 0)
+                if (--pNode->RefCount == 0)
                     pNode->ReleaseNode();
             }
 
@@ -59,16 +53,7 @@ namespace f4m_1421c35e0 {
 
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    ASStringNode* pPrev;    // 0x00
-    ASStringNode* pNext;    // 0x08
-    char*         pData;    // 0x10
-    int           RefCount; // 0x18
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -108,14 +93,7 @@ template class DefArgs3<ASString const&, ASString const&, bool>;
 // @f4 0x1421c3660
 namespace f4m_1421c3660 {
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode();
-    void* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;   // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ~ASString() {
@@ -178,23 +156,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    unsigned HashFlags;
-    unsigned Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -369,19 +331,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -523,20 +473,7 @@ namespace f4m_1421c3dd0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-public:
-    unsigned char m_head[0x18];
-
-    int m_refCount;   // +0x18
-
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--m_refCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -590,21 +527,7 @@ namespace f4m_1421c3e40 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-public:
-    unsigned char m_head[0x18];
-
-    int m_refCount;   // +0x18
-
-    void ReleaseNode();
-
-    // Drops one reference; the node frees itself when the last one goes.
-    void Release()
-    {
-        if (--m_refCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // A reference-counted AS3 string.
 class ASString {
@@ -669,20 +592,7 @@ namespace f4m_1421c3ef0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-public:
-    unsigned char m_head[0x18];
-
-    int m_refCount;   // +0x18
-
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--m_refCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -745,20 +655,7 @@ namespace f4m_1421c3f60 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-public:
-    unsigned char m_head[0x18];
-
-    int m_refCount;   // +0x18
-
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--m_refCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

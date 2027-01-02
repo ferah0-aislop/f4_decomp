@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142209110
 namespace f4m_142209110 {
@@ -155,20 +156,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        class ASStringNode
-        {
-        public:
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-
-            const char* pData;
-            void* unk08[2];
-            unsigned RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

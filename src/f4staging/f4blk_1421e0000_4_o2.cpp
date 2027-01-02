@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <atomic>
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421e4000
 namespace f4m_1421e4000 {
@@ -129,14 +130,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int32_t RefCount;
-    uint32_t HashFlags;
-};
+using ::Scaleform::GFx::ASStringNode;
 }
 }
 

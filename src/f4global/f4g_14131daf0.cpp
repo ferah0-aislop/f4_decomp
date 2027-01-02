@@ -9,6 +9,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <intrin.h>
 #include "BSScript_IObjectHandlePolicy.h"
+#include "TESContainer.h"
 
 // The current thread's memory context id.
 extern __declspec(thread) int32_t DAT_146a8c9c0;
@@ -378,12 +379,6 @@ public:
     void SetInGameFormFlags(unsigned short ausFlags, bool abSet);
 };
 
-// src: PC_PDB_2019 (class name)
-class TESContainer
-{
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
 
 namespace BSScript {
 

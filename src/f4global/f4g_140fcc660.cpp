@@ -37,6 +37,7 @@
 #include "BSPointerHandleManager.h"
 #include "PLAYER_ACTION.h"
 #include "TESEnchantableForm.h"
+#include "BSISoundDescriptor.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -908,13 +909,6 @@ namespace BSRandom
     float Float0To1();
 }
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual ~BSISoundDescriptor();
-};
 
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {

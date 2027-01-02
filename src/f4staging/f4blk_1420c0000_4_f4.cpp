@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420c45c0
 namespace f4m_1420c45c0 {
@@ -339,13 +340,7 @@ struct MemoryHeap {
 };
 extern MemoryHeap *DAT_146577eb0;
 namespace GFx {
-struct ASStringNode {
-  const char *pData;
-  void *pManager;
-  ASStringNode *pNext;
-  unsigned RefCount;
-  void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class Traits;
 class Class;

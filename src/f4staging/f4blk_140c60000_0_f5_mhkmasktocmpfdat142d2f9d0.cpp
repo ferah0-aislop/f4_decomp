@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 extern "C" const __declspec(align(16)) int DAT_142d2f9d0[64];
 
 // @f4 0x140c60aa0
@@ -148,8 +150,6 @@ public:
     bhkCharacterController* GetCharController() const;
     bool IsFalling();
 };
-class BSISoundDescriptor { public: virtual ~BSISoundDescriptor(); };
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor { class BGSSoundDescriptor* pImpl; };
 namespace JetpackUtils {
     BGSSoundDescriptorForm* GetJetpackThrustSound();
 }

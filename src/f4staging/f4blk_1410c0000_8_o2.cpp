@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410c8050
 namespace f4m_1410c8050 {
@@ -403,14 +404,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread

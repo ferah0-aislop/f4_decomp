@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "TESContainer.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -46,7 +47,6 @@ public:
 struct InventoryArray : BSTArrayHeapAllocator, BSTArrayBase {};
 extern int FUN_14041d550(InventoryArray *, HasQuestObjectFunctor &) throw();
 class ExtraDataList;
-class TESContainer : public BaseFormComponent {};
 class TESBoundObject : public TESForm {};
 inline bool IsBoundForm(TESForm *form) throw() { return form->IsBoundObject(); }
 extern BaseFormComponent *FUN_140154b60(TESForm *, unsigned) throw();

@@ -6,6 +6,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "MagicItem.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x14048d330
 namespace f4m_14048d330 {
@@ -32,7 +33,6 @@ class TESImageSpace : public TESForm {};
 class BGSGodRays : public TESForm {};
 class BGSReferenceEffect : public TESForm {};
 class BGSLensFlare : public TESForm {};
-class BGSSoundDescriptorForm : public TESForm {};
 class BGSShaderParticleGeometryData : public TESForm {};
 extern TESForm *FUN_140152c90(unsigned);
 extern void FUN_140153d70(TESForm *, bool);

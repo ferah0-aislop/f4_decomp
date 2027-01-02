@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141f7f020
 namespace f4m_141f7f020 {
@@ -115,14 +116,6 @@ public:
     uint32_t m_currentShadowIndex;
 };
 
-class hclOperator
-{
-public:
-    void* m_vtable;
-    uint64_t m_unk08;
-    uint64_t m_unk10;
-    uint64_t m_unk18;
-};
 
 struct MethodAPPLY;
 struct MethodIGNORE;
@@ -428,13 +421,6 @@ public:
 	hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-	const char* m_name;
-	hkUint32 m_operatorID;
-	hkUint32 m_type;
-};
 
 struct MethodIGNORE
 {
@@ -603,11 +589,6 @@ class hclBuffer : public hkReferencedObject {
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
 };
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
-};
 struct MethodIGNORE {};
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {
     unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
@@ -706,11 +687,6 @@ class hclBuffer : public hkReferencedObject {
   public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-};
-class hclOperator : public hkReferencedObject {
-  public:
-    const char *m_name;
-    unsigned m_type;
 };
 struct MethodINVERT {};
 class hclBoneSpaceMeshMeshDeformOperator : public hclOperator {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420a0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420a0030
@@ -482,16 +483,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    const char* pData;
-    void* pManager;
-    void* pNextAlloc;
-    int RefCount;
-    unsigned HashFlags;
-    unsigned Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -667,15 +659,7 @@ namespace f4m_1420a02b0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    ASStringNode* pLower;
-    uint64_t unknown10;
-    uint32_t RefCount;
-    uint32_t HashFlags;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -1389,11 +1373,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        struct ASStringNode
-        {
-            uint8_t m_pad[0x18];
-            volatile int RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASStringManager
         {

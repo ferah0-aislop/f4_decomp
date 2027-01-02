@@ -1280,12 +1280,6 @@ struct CombatPathSearchGoalData {
     char data[0x50];
 };
 
-// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
-class CombatPathingGoalPolicyAvoidThreat {
-public:
-    void* owner;
-    void* threat;
-};
 
 // src: RTTI (CombatPathingGoalPolicyFindCover)
 class CombatPathingGoalPolicyFindCover {

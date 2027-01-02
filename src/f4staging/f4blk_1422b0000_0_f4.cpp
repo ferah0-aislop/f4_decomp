@@ -7,6 +7,8 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1422b06e0
 namespace f4m_1422b06e0 {
@@ -112,21 +114,7 @@ namespace GFx {
 class ASStringManager;
 class StringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -406,10 +394,7 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Traits : public GASRefCountBase, public Slots {
 public:
@@ -857,21 +842,7 @@ namespace GFx {
 class ASStringManager;
 class StringManager;
 
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned int HashFlags;
-    unsigned int Size;
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -1151,10 +1122,7 @@ public:
     unsigned char Data[48];
 };
 
-class AbsoluteIndex {
-public:
-    __int64 Index;
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Traits : public GASRefCountBase, public Slots {
 public:

@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141e34500
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -73,12 +74,6 @@ public:
     hkUint32 m_currentShadowIndex;
 };
 
-class hclOperator : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_type;
-};
 
 // Q14: Each input keeps a copy of the stream descriptor and reads four lanes into an output reference.
 class SimdVertexFrameUpdateInput

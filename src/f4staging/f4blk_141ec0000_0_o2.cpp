@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "ScrapHeap.h"
+#include "hclOperator.h"
 
 // @f4 0x141ec0000
 namespace f4m_141ec0000 {
@@ -570,10 +571,6 @@ struct hclRuntimeConversionInfo {
     hkUint8 m_numSlotsConverted, m_numElementsConverted;
 };
 
-class hclOperator : public hkReferencedObject {
-    hkStringPtr m_name;
-    unsigned m_type;
-};
 
 class hclInputConvertOperator : public hclOperator {
     unsigned m_userBufferIndex, m_shadowBufferIndex;

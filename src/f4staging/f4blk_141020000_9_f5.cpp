@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141029d90
 namespace f4m_141029d90 {
@@ -18,14 +19,6 @@ class HandleManager;
 
 
 
-class BGSWorldLocation {
-public:
-    float GetDistanceSquared(const BGSWorldLocation& location) const;
-
-private:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

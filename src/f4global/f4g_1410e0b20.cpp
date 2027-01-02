@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include <math.h>
+#include "CombatBehaviorStack.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 struct HandleEntry {
@@ -222,11 +223,6 @@ struct BehaviorFrame {
   const void *node;
   unsigned stackOffset;
   unsigned state;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrames {
   CombatBehaviorStack stack;

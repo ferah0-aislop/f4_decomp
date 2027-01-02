@@ -3,16 +3,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141eb1780
 namespace f4m_141eb1780 {
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 class hclBlendSomeVerticesOperator : public hclOperator
 {
@@ -274,11 +268,6 @@ public:
     hkArray<hkVector4f> m_particlePositionsPrevious;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr uiUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclMoveParticlesOperator : public hclOperator
 {

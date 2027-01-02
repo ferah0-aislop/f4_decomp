@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142401040
 namespace f4m_142401040 {
@@ -319,15 +320,7 @@ namespace f4m_142401400 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    unsigned char pad00[8];
-    ASStringNode* pLower;
-    unsigned char pad10[8];
-    long RefCount;
-    void ReleaseNode();
-    __forceinline void AddRef() { ++RefCount; }
-    __forceinline void Release() { if (--RefCount == 0) ReleaseNode(); }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString;
 
@@ -359,7 +352,7 @@ public:
     __forceinline ASString& operator=(AS3::Value const& v) {
         unsigned int kind = v.GetKind();
         if (((kind - 0xc <= 3) || kind == 0xa) && v.value.v[0] == 0) {
-            ASStringNode* pNew = (ASStringNode*)((char*)pNode->pLower + 0x68);
+            ASStringNode* pNew = (ASStringNode*)((char*)pNode->pManager + 0x68);
             pNew->AddRef();
             pNode->Release();
             pNode = pNew;
@@ -1178,11 +1171,7 @@ private:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    char nodeState[0x18];
-    volatile int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASStringNodeHolder
 {

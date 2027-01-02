@@ -1,16 +1,12 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 struct hclVectorBuffer {
   void *m_bufferStart;
   unsigned m_numElements;
   unsigned char m_stride;
   unsigned m_flags;
-};
-class hclOperator : public hkReferencedObject {
-public:
-  const char *m_name;
-  unsigned m_type;
 };
 class hclBlendSomeVerticesOperator : public hclOperator {
   struct BlendEntry {

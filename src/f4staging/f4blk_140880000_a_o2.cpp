@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "BSAutoWriteLock.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14088a0d0
 namespace f4m_14088a0d0 {
@@ -347,28 +348,6 @@ struct BlackboardMemberMap
     BSTScatterTable<BlackboardMemberTraits> m_table;    // 08
 };
 
-// src: PC_PDB_2019
-class CombatBehaviorStack
-{
-public:
-    void CheckBuffer(uint32_t auiSize);
-
-    // Address of the value stored at auiOffset.  src: reasoned name
-    void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
-    // Reserves auiSize bytes (rounded up to 4) on top of the stack.  src: reasoned name
-    uint32_t Allocate(uint32_t auiSize)
-    {
-        const uint32_t uinewSize = ((auiSize + 3) & ~3) + uiSize;
-        CheckBuffer(uinewSize);
-        const uint32_t uioffset = uiSize;
-        uiSize = uinewSize;
-        return uioffset;
-    }
-
-    char* pBuffer;              // 00
-    uint32_t uiCapacity;        // 08
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019
 class CombatBlackboard

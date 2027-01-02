@@ -1,6 +1,7 @@
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // Scaleform::GFx::AS3::IMEManager::DispatchEvent
 // src: PC_PDB_2019 0x14241a940
@@ -167,23 +168,7 @@ namespace GFx {
 class ASStringManager;
 
 // src: Scaleform GFx 4.3.28 Src\GFx\GFx_ASString.h:52
-struct ASStringNode
-{
-    const char*      pData;
-    ASStringManager* pManager;
-    ASStringNode*    pLower;
-    UInt32           RefCount;
-    UInt32           HashFlags;
-    unsigned         Size;
 
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
 
 // src: Scaleform GFx 4.3.28 Src\GFx\GFx_ASString.h (ASString)
 class ASString

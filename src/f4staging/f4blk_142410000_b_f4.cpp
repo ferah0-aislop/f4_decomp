@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x14241b370
@@ -18,18 +19,7 @@ template <class T> struct AutoPtr {
 };
 namespace GFx {
 class ASStringManager;
-struct ASStringNode {
-    const char *pData;
-    ASStringManager *pManager;
-    union {
-        ASStringNode *pLower;
-        ASStringNode *pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
   public:
     ASStringNode *pNode;

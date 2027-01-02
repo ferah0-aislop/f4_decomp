@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BGSLoadFormBuffer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410c7030
 namespace f4m_1410c7030 {
@@ -582,11 +583,6 @@ public:
     BSTArrayBase base;
 };
 
-class CombatBehaviorStack {
-public:
-    void* data;
-    uint8_t rest[8];
-};
 
 class FrameArray {
 public:
@@ -662,7 +658,7 @@ CombatBehaviorThread::~CombatBehaviorThread()
     }
     FUN_141b10fc0(&frames.base);
 
-    void* stack = Stack.data;
+    void* stack = Stack.pBuffer;
     if (DAT_1438cce00 != 2)
         MemoryManagerInit::Init(DAT_1438cc980, &DAT_1438cce00);
     reinterpret_cast<MemoryManager*>(DAT_1438cc980)->Deallocate(stack, false);
@@ -777,16 +773,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    // src: reasoned name (the stack's memory block)
-    char* pBuffer;              // 00
-    uint8_t pad08[0x0c - 0x08];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -963,13 +949,6 @@ public:
 };
 
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     
-    unsigned int uiBufferSize;  
-    unsigned int uiSize;        
-};
 
 class CombatBehaviorThread;
 
@@ -1443,14 +1422,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread
@@ -1641,14 +1612,6 @@ public:
 // the TLS slot that holds the behavior thread being loaded or run (real name unknown)
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-// src: PC_PDB_2019 (CombatBehaviorStack)
-class CombatBehaviorStack
-{
-public:
-    uint8_t pad00[0x0c];
-    // src: reasoned name (used size of the stack)
-    uint32_t uiSize;            // 0c
-};
 
 // src: PC_PDB_2019 (CombatBehaviorThread)
 class CombatBehaviorThread

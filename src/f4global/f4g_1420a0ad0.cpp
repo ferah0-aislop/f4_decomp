@@ -3,6 +3,8 @@
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_DisplayTraitsType.h"
+#include "Scaleform_Formatter.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform
 {
@@ -294,16 +296,6 @@ public:
 
 class MsgFormat;
 
-// src: PDB 1.10.155 (class, base, members pParentFmt and IsConverted, the constructor from a message format)
-class Formatter : public FmtResource
-{
-public:
-    Formatter(MsgFormat& f);
-
-private:
-    MsgFormat* pParentFmt;
-    bool IsConverted;
-};
 
 // src: PDB 1.10.155 (class, base, member Value, the constructors from a message format and a C string or string data)
 class StrFormatter : public Formatter
@@ -446,26 +438,6 @@ namespace GFx
 {
 class ASStringManager;
 
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode
-{
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-        {
-            ReleaseNode();
-        }
-    }
-    void ReleaseNode();
-
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
 
 class ASString;
 

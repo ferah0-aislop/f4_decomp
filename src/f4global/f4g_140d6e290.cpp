@@ -2,6 +2,8 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 class ExtraDataList;
 class TESObjectCELL;
@@ -29,11 +31,6 @@ public:
     const CreatureSounds* GetEffectiveCreatureSounds() const;
 };
 class Actor : public TESObjectREFR {};
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BSAudioManager {};
 class BSAudio : public BSAudioManager {};
 class BSSoundHandle {

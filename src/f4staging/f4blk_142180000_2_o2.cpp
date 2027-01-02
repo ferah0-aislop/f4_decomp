@@ -4,6 +4,8 @@
 #include <string.h>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x142182050
 namespace f4m_142182050 {
@@ -486,7 +488,7 @@ public:
     T* GetPtr() const { return pointer; }
 };
 
-class AbsoluteIndex { intptr_t index; };
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Slots {
     struct Pair;
     struct NameIndexTable;
@@ -805,11 +807,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: Scaleform (ASStringNode)
-        struct ASStringNode
-        {
-            const char* pData;      // 00
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: Scaleform (ASConstString)
         class ASConstString

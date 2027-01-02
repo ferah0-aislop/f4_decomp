@@ -4,6 +4,7 @@
 #include <string.h>
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a41160
 namespace f4m_141a41160 {
@@ -43,10 +44,7 @@ namespace hkbInternal
 
     namespace hks
     {
-        struct GenericChunkHeader
-        {
-            size_t m_flags;
-        };
+        using ::hkbInternal::hks::GenericChunkHeader;
 
         struct ChunkHeader : GenericChunkHeader
         {

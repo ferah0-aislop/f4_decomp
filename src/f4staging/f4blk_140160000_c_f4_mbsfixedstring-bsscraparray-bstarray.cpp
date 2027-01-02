@@ -22,6 +22,7 @@
 #include "NiAVObject.h"
 #include "MEM_CONTEXT.h"
 #include "BSEventNotifyControl.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x14016c210
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -35,7 +36,6 @@ namespace f4m_14016c210 {
 
 
 class TESObjectREFR;
-class BGSSoundDescriptorForm;
 class HandleManager;
 
 struct HandleEntry
@@ -248,11 +248,6 @@ public:
     unsigned char unknown030[0xe0];
 };
 
-class BGSSoundDescriptorForm {
-public:
-    unsigned char unknown000[0x14];
-    unsigned int unknown014;
-};
 
 class BSSoundHandle {
 public:
@@ -535,7 +530,7 @@ BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent& arEvtC)
                 if (FUN_1403f4d70(spownerRef.ptr))
                     PlayAnimSound(*spownerRef.ptr, arEvtC.soundName, nodeName, *node, *descriptor, spownerRef.ptr == DAT_1459d6fd0);
                 if (FUN_1404bf080(descriptor))
-                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->unknown014);
+                    spownerRef.ptr->AddAnimSound(arEvtC.soundName, nodeName, descriptor->iFormID);
                 DAT_1458d4428.Unlock();
             }
         }

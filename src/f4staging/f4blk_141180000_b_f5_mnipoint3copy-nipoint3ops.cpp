@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -279,14 +280,6 @@ public:
     CombatController* pCombatController;
 };
 
-// src: PDB 1.10.155 (class CombatBehaviorStack: the members)
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class TFirst, class TSecond>
 struct BSTTuple

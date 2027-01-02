@@ -8,6 +8,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420da0c0
 #pragma push_macro("GFX_MAX_MICE_SUPPORTED")
@@ -425,27 +426,8 @@ class MovieDefImpl : public MovieDef
 };
 
 // src: GFx/GFx_ASString.h:48
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union
-    {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    ASStringManager* GetManager() const { return pManager; }
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASStringNodeHolder
 {

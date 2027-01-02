@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSSaveGameBuffer.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411dd380
 namespace f4m_1411dd380 {
@@ -343,13 +344,6 @@ public:
     float fTarget;              // 04
 };
 
-// src: PC_PDB_2019 (BGSWorldLocation)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 kLocation;         // 00
-    TESForm* pWorldSpace;       // 10
-};
 
 // src: PC_PDB_2019 (CombatObject, the base of CombatPath)
 // src: reasoned name (its members are not needed here)

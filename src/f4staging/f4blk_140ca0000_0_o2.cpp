@@ -11,6 +11,8 @@
 #include <stdarg.h>
 #include "TESObjectREFR.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140ca0070
 namespace f4m_140ca0070 {
@@ -220,15 +222,7 @@ public:
 
 bool FUN_141ac8110(BSSoundHandle* handle); // src: PC_PDB_2019 BSSoundHandle::Stop
 
-// src: RTTI and the sound descriptor form's two virtual tables
-class BSISoundDescriptor {
-public:
-    struct ExtraResolutionData;
 
-    virtual ~BSISoundDescriptor();
-};
-
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 class BGSDefaultObjectManager;
 

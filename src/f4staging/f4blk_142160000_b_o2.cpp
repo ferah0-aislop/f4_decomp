@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14216b0e0
 namespace f4m_14216b0e0 {
@@ -1629,14 +1630,7 @@ namespace Scaleform
 {
 	namespace GFx
 	{
-		class ASStringNode
-		{
-		public:
-			char m_pad[0x18];
-			int m_uiRefCount;
-
-			void ReleaseNode() throw();
-		};
+		using ::Scaleform::GFx::ASStringNode;
 	}
 }
 
@@ -1684,7 +1678,7 @@ Scaleform::GFx::AS3::Instances::fl::XML::~XML()
 	}
 
 	Scaleform::GFx::ASStringNode* pNode = m_pNode;
-	if (--pNode->m_uiRefCount == 0)
+	if (--pNode->RefCount == 0)
 		pNode->ReleaseNode();
 
 	FUN_14206c290(this);
@@ -1792,14 +1786,7 @@ namespace Scaleform
 {
 	namespace GFx
 	{
-		class ASStringNode
-		{
-		public:
-			char m_pad[0x18];
-			int m_uiRefCount;
-
-			void ReleaseNode() throw();
-		};
+		using ::Scaleform::GFx::ASStringNode;
 	}
 }
 
@@ -1847,7 +1834,7 @@ Scaleform::GFx::AS3::Instances::fl::XMLComment::~XMLComment()
 	}
 
 	Scaleform::GFx::ASStringNode* pNode = m_pNode;
-	if (--pNode->m_uiRefCount == 0)
+	if (--pNode->RefCount == 0)
 		pNode->ReleaseNode();
 
 	FUN_14206c290(this);
@@ -2207,16 +2194,8 @@ namespace Scaleform { namespace GFx {
 
     // The heap block behind a Scaleform string: the text and the number of
     // strings that still point at it.
-    class ASStringNode
-    {
-    public:
-        void*  pHeap;      // +0x00
-        char*  pData;      // +0x08
-        UPInt  Size;       // +0x10
-        unsigned RefCount; // +0x18
 
-        void ReleaseNode();
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     // A string: one reference to a shared node.
     class ASString
@@ -2447,14 +2426,7 @@ namespace Scaleform
 {
 	namespace GFx
 	{
-		class ASStringNode
-		{
-		public:
-			char m_pad[0x18];
-			int m_uiRefCount;
-
-			void ReleaseNode() throw();
-		};
+		using ::Scaleform::GFx::ASStringNode;
 	}
 }
 
@@ -2502,7 +2474,7 @@ Scaleform::GFx::AS3::Instances::fl::XMLText::~XMLText()
 	}
 
 	Scaleform::GFx::ASStringNode* pNode = m_pNode;
-	if (--pNode->m_uiRefCount == 0)
+	if (--pNode->RefCount == 0)
 		pNode->ReleaseNode();
 
 	FUN_14206c290(this);

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x1423a3200
 namespace f4m_1423a3200 {
@@ -917,14 +918,7 @@ inline ASString ASStringManager::CreateEmptyString() {
 
 namespace AS3 {
 
-struct ThunkInfo {
-    void* Method;
-    const void** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    uint64_t Flags;
-    const void* DefArgValue;
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 class CheckResult {
 public:

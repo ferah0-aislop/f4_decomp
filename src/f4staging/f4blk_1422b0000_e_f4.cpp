@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422be2a0
 namespace f4m_1422be2a0 {
@@ -13,20 +14,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -117,20 +105,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -221,20 +196,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -325,20 +287,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    uint8_t unk00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -424,22 +373,7 @@ namespace f4m_1422be4e0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void ReleaseNode();
-
-    void AddRef() {
-        ++RefCount;
-    }
-
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString {
 public:
@@ -532,16 +466,7 @@ void Vector_double::AS3toString(ASString& result) {
 // @f4 0x1422be5a0
 namespace f4m_1422be5a0 {
 namespace Scaleform { namespace GFx {
-class ASStringNode {
-public:
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-    void ReleaseNode();
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    int RefCount;   // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ~ASString() { pNode->Release(); }
@@ -665,11 +590,7 @@ struct ArrayDH {
     ArrayDataDH<T, AllocatorDH<T, 2>, ArrayDefaultPolicy> Data;
 };
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -763,11 +684,7 @@ struct ArrayDH {
     ArrayDataDH<T, AllocatorDH<T, 2>, ArrayDefaultPolicy> Data;
 };
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -873,17 +790,13 @@ struct ArrayDH : ArrayDataBase<T, AllocatorDH<T, SI>, P> {
 
 namespace GFx {
 
-struct ASStringNode {
-    void ReleaseNode();
-    uint8_t pad[0x18];
-    uint32_t refCount;       // +0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString {
     ASStringNode* node;      // +0x00
     ~ASString() {
         ASStringNode* n = node;
-        if (--n->refCount == 0)
+        if (--n->RefCount == 0)
             n->ReleaseNode();
     }
 };
@@ -978,11 +891,7 @@ struct ArrayDH {
     ArrayDataDH<T, AllocatorDH<T, 2>, ArrayDefaultPolicy> Data;
 };
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:
@@ -1076,11 +985,7 @@ struct ArrayDH {
     ArrayDataDH<T, AllocatorDH<T, 2>, ArrayDefaultPolicy> Data;
 };
 namespace GFx {
-struct ASStringNode {
-    uint8_t unk00[0x18];
-    uint32_t RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 namespace AS3 {
 class VM {
 public:

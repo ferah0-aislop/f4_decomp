@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421a08f0
 namespace f4m_1421a08f0 {
@@ -273,27 +274,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            const char* pData;
-            ASStringManager* pManager;
-            union
-            {
-                ASStringNode* pLower;
-                ASStringNode* pNextAlloc;
-            };
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASStringManager
         {

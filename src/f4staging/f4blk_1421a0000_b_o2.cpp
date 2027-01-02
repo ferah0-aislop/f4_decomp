@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421ab070
 namespace f4m_1421ab070 {
@@ -294,14 +295,7 @@ namespace f4m_1421ab750 {
 // src: PC_PDB_2019 0x1421ab750
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode {
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASStringKey {
     const char* pStr;
@@ -591,18 +585,7 @@ namespace Scaleform { namespace GFx {
 
 class ASStringManager;
 
-// The block behind a string: its text, the manager that owns it, the node next
-// in the free list and the number of strings pointing at it.
-class ASStringNode
-{
-public:
-    const char*      pData;        // +0x00
-    ASStringManager* pManager;     // +0x08
-    ASStringNode*    pNextAlloc;   // +0x10 the next free node; the lowercase text otherwise
-    unsigned         RefCount;     // +0x18
-    unsigned         HashFlags;    // +0x1c
-    unsigned         Size;         // +0x20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // The counted base the engine's memory-side objects start from: a table of
 // virtual functions and a reference count.
@@ -1293,15 +1276,7 @@ namespace Scaleform { namespace GFx {
 
 class ASStringManager;
 
-struct ASStringNode
-{
-    const char* pData;              // 0x00
-    ASStringManager* pManager;      // 0x08
-    ASStringNode* pNextAlloc;       // 0x10
-    unsigned long RefCount;         // 0x18
-    unsigned long HashFlags;        // 0x1C
-    unsigned int Size;              // 0x20
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager
 {

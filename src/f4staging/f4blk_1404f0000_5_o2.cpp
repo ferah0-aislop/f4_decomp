@@ -5,6 +5,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPoint3.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x1404f5080
 namespace f4m_1404f5080 {
@@ -153,14 +155,7 @@ struct SCRIPT_PARAMETER;
 class Script;
 class ScriptLocals;
 
-// stand-in: BSISoundDescriptor
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
 
-// stand-in: BGSSoundDescriptorForm
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 // stand-in: BSSoundHandle
 struct BSSoundHandle {
@@ -221,14 +216,7 @@ public:
     uint8_t pad1b[0x20 - 0x1b];
 };
 
-// stand-in: BSISoundDescriptor
-class BSISoundDescriptor {
-public:
-    virtual ~BSISoundDescriptor();
-};
 
-// stand-in: BGSSoundDescriptorForm
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 
 // stand-in: TESObjectREFR (virtuals up to the 3D getter)
 class TESObjectREFR : public TESForm {

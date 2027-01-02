@@ -19,6 +19,8 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "IKeywordFormBase.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1123,18 +1125,7 @@ public:
     T* pObject;
 };
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
 
-    virtual ~BSISoundDescriptor();
-};
-
-// Only the sound descriptor base at +0x20 is modelled.
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 class BSAudioManager
 {

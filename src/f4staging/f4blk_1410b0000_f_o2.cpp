@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "CombatBehaviorThread.h"
 
 // @f4 0x1410bf000
 namespace f4m_1410bf000 {
@@ -748,18 +749,11 @@ void FUN_1410bf9c0(void* apArg1, Object* apArg2)
 // @f4 0x1410bfa50
 namespace f4m_1410bfa50 {
 class CombatBehaviorController;
-class CombatBehaviorThread;
 class MemoryManager;
 class CombatBehaviorController {
 public:
     void Abort();
     void RemoveThread(CombatBehaviorThread *);
-};
-class CombatBehaviorThread {
-public:
-    bool StartUpdate();
-    bool Update();
-    void Abort();
 };
 class MemoryManager {
     friend class CombatBehaviorController;

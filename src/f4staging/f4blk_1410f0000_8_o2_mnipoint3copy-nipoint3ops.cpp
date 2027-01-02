@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1410f8d50
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -300,13 +301,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 
 

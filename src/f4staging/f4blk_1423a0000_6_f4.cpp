@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x1423a6080
 namespace f4m_1423a6080 {
@@ -706,7 +707,7 @@ struct ASStringManager {
 
 namespace AS3 {
 
-struct ThunkInfo { uint64_t qUnused; };
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 class CheckResult {
 public:

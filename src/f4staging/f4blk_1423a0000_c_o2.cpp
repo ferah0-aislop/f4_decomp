@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423ac040
 namespace f4m_1423ac040 {
@@ -1140,12 +1141,7 @@ void FUN_1423aca20(SetBoolContext_1423aca20* ctx)
 namespace f4m_1423aca90 {
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode {
-    const char* text;
-    void* manager;
-    ASStringNode* lowerCase;
-    unsigned references;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 struct VM {
@@ -1184,7 +1180,7 @@ extern "C" void FUN_1421aca00(Scaleform::GFx::ASStringNode* node);
 Scaleform::GFx::AS3::UnboxedArguments::~UnboxedArguments()
 {
     ASStringNode* node = stringNode;
-    if (--node->references == 0)
+    if (--node->RefCount == 0)
         FUN_1421aca00(node);
 
     if (!vm->exceptionPending)

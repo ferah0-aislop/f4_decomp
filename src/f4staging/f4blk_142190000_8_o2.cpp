@@ -1377,9 +1377,6 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 struct ASStringNodeHolder
 {
 };

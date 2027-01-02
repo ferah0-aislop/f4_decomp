@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 extern char DAT_142f19fb8; // src: Render URLBuilder vftable, GFx/GFx_Loader.h:560
 
@@ -425,26 +426,7 @@ public:
 };
 
 // src: GFx/GFx_ASString.h:51
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union
-    {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    void AddRef() { RefCount++; } // src: GFx/GFx_ASString.h:76
-    void Release() // src: GFx/GFx_ASString.h:80
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode(); // src: GFx/GFx_ASString.h:87
-};
+
 
 // src: GFx/GFx_ASString.h:366
 class ASString

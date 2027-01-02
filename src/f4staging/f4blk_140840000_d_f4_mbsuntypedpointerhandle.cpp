@@ -13,6 +13,7 @@
 #include "NiPoint3A.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x14084dd90
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -237,14 +238,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 // src: PDB 1.10.155 (members)
 class CombatBehaviorTreeNode;
 
-// src: PDB 1.10.155 (members)
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;     // 00
-    unsigned int uiBufferSize;  // 08
-    unsigned int uiSize;        // 0c
-};
 
 class CombatBehaviorThread;
 

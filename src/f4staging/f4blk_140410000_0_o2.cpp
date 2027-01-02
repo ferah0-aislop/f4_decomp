@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
 #include "PACKAGE_OBJECT_TYPE.h"
+#include "BSISoundDescriptor.h"
 
 // @f4 0x140410140
 namespace f4m_140410140 {
@@ -768,13 +769,6 @@ public:
     NiPoint3 kWorldTranslate;
 };
 
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual void vf000();
-};
 
 class TESForm
 {

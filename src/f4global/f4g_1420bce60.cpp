@@ -19,6 +19,8 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 
@@ -86,28 +88,6 @@ namespace Scaleform { namespace GFx {
 
 class ASStringManager;
 
-// src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:51 (ASStringNode)
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-
-    ASStringManager* GetManager() const { return pManager; }
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
 
 struct ASStringNodeHolder
 {
@@ -279,13 +259,6 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-};
 
 template <int Stat> class RefCountCollector;
 

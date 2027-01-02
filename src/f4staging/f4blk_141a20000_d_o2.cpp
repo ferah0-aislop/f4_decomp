@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_GenericChunkHeader.h"
 
 // @f4 0x141a2d210
 namespace f4m_141a2d210 {
@@ -845,11 +846,7 @@ namespace hkbInternal
 {
 namespace hks
 {
-    class GenericChunkHeader
-    {
-    public:
-        unsigned __int64 m_header;
-    };
+    using ::hkbInternal::hks::GenericChunkHeader;
 
     class InternString : public GenericChunkHeader
     {

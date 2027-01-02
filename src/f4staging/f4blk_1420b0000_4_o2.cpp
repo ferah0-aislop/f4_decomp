@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1420b4000
@@ -1746,7 +1747,7 @@ public:
     T* GetPtr() const { return pointer; }
 };
 
-class AbsoluteIndex { intptr_t index; };
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 class Slots {
     struct Pair;
     struct NameIndexTable;

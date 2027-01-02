@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142260000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1422630a0
@@ -952,26 +953,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (struct, member pNode)
         struct ASStringNodeHolder
@@ -1994,17 +1976,7 @@ namespace f4m_142263c70 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    uint8_t pad00[0x18];
-    uint32_t RefCount;
-
-    void ReleaseNode() throw();
-    void Release() throw() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -2234,11 +2206,7 @@ namespace GFx
 
 class ASStringManager;
 
-struct ASStringNode
-{
-    unsigned char pad0[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 extern "C" ASStringNode* FUN_1421abe60(ASStringManager* manager, const char* text, uint64_t length, uint64_t flags);
 extern "C" void FUN_1421aca00(ASStringNode* node);

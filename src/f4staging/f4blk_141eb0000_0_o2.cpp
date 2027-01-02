@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb0060
 namespace f4m_141eb0060 {
@@ -114,11 +115,6 @@ struct hclVectorBuffer {
     bool isAligned() const { return (m_flags & 1) != 0; }
 };
 enum hclOperatorType : unsigned int;
-class hclOperator : public hkReferencedObject {
-  public:
-    hkStringPtr m_name;
-    hkEnum<hclOperatorType, hkUint32> m_type;
-};
 class hclBlendSomeVerticesOperator : public hclOperator {
     struct BlendEntry {
         hkUint16 m_vertexIndex;

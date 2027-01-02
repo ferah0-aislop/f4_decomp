@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkDebugDisplay.h"
 
 // @f4 0x14200c1e0
 namespace f4m_14200c1e0 {
@@ -290,11 +291,6 @@ void GetBoneTargetRotation(
 
 // @f4 0x14200c9f0
 namespace f4m_14200c9f0 {
-class hkDebugDisplay
-{
-public:
-    void displayLine(const hkVector4f& start, const hkVector4f& end, unsigned int color, int id, int tag);
-};
 
 struct BSLookAtModifierBoneData
 {

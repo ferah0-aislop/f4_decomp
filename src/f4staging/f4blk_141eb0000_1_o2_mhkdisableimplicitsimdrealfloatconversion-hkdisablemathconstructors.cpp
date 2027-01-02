@@ -4,6 +4,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb13f0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -14,13 +15,7 @@ namespace f4m_141eb13f0 {
 
 // Base of the cloth operators; only its size and the fields below matter here.
 // src: PC_PDB_2019 (layout)
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
+
 
 // Blends the vertices of buffer A with those of buffer B into buffer C.
 // src: PC_PDB_2019 (layout)

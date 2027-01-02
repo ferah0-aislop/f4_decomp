@@ -4,6 +4,7 @@
 #include "hkbInternal_HksObjectType.h"
 #include "hkbInternal_hks_Opcode.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_CompilerParseAcceptor.h"
 
 
 // @f4 0x141a291e0
@@ -448,11 +449,7 @@ namespace hkbInternal
     {
         unsigned int SET_INSN_ARGB(unsigned int insn, unsigned int b);
 
-        class CompilerParseAcceptor
-        {
-        public:
-            virtual ~CompilerParseAcceptor();
-        };
+        using ::hkbInternal::hks::CompilerParseAcceptor;
 
         struct BinOperatorEnum
         {

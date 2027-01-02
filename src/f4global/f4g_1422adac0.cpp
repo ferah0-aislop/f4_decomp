@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 extern void FUN_1420c6790(void *);
 extern void FUN_1420c6b30(void *);
 extern void FUN_1420c6890(void *);
@@ -11,10 +12,6 @@ extern void FUN_1421aca00(void *);
 extern char DAT_142ee5dd0[], DAT_142ee5648[];
 namespace Scaleform {
 namespace GFx {
-struct ASStringNode {
-  char state[24];
-  unsigned refs;
-};
 namespace AS3 {
 class VM {
 public:
@@ -27,7 +24,7 @@ public:
     Error(ErrorID, VM &);
     ~Error() {
       ASStringNode *node = message;
-      if (!--node->refs)
+      if (!--node->RefCount)
         FUN_1421aca00(node);
     }
   };

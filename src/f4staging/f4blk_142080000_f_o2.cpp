@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x14208f060
@@ -647,24 +648,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        class ASStringNode
-        {
-        public:
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-
-            void ReleaseNode();
-
-            const char*      pData;
-            ASStringManager* pManager;
-            ASStringNode*    pNextAlloc;
-            uint32_t         RefCount;
-            uint32_t         HashFlags;
-            uint32_t         Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASConstString
         {
@@ -851,22 +835,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1032,21 +1001,7 @@ namespace Scaleform
 {
     namespace GFx
     {
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            void* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned RefCount;
-            unsigned HashFlags;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {

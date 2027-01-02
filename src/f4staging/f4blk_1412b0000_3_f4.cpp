@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1412b3220
 namespace f4m_1412b3220 {
@@ -222,12 +223,6 @@ public:
 };
 extern BSReadWriteLock DAT_145adc4b8;
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(const BGSWorldLocation&) const;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:

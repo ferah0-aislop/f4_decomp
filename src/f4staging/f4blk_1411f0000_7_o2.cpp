@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1411f7060
 namespace f4m_1411f7060 {
@@ -875,17 +876,6 @@ template <class T1, class T2> struct BSTTuple {
   T2 second;
 };
 
-class BGSWorldLocation {
-public:
-  BGSWorldLocation() {}
-  BGSWorldLocation(const BGSWorldLocation &aRhs) : pSpace(aRhs.pSpace) {
-    Point.x = aRhs.Point.x;
-    Point.y = aRhs.Point.y;
-    Point.z = aRhs.Point.z;
-  }
-  NiPoint3 Point;
-  TESForm *pSpace;
-};
 
 template <class T, class Allocator> class BSTArray;
 extern void FUN_1411fcd60(void *self, const void *apRhs) throw();

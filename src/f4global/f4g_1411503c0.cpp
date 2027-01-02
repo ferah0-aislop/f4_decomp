@@ -21,6 +21,8 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorStack.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -97,7 +99,6 @@ public:
 };
 
 class Actor;
-class BGSWorldLocation;
 
 // The form's own interface: only the entry this behaviour calls is named, the ones before it keep
 // their slots.
@@ -475,16 +476,6 @@ public:
     void AddAvoidNode(const BSPathingAvoidNode& arNode);          // 0x1411da540
 };
 
-// src: PC_PDB_2019 BGSWorldLocation  (shared/tesforms/world/bgsworldlocation.h)
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const NiPoint3& arPoint, TESForm* apSpace) : Point(arPoint), pSpace(apSpace) { }
-
-    NiPoint3 Point;
-    unsigned int unk00c;
-    TESForm* pSpace;
-};
 
 // The element count and the inline block of a BSTSmallArray: the count's low 31 bits are the
 // capacity, the top bit says the block is the array's own storage.  src: RTTI (class key)
@@ -571,13 +562,6 @@ public:
     ActorHandle hActor;                                 // +0x10
 };
 
-class CombatBehaviorStack
-{
-public:
-    unsigned char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiSize;
-};
 
 // src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
 template <class T1, class T2>

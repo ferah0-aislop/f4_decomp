@@ -5,6 +5,7 @@
 #include "AITimeStamp.h"
 #include "BSReadWriteLock.h"
 #include "NiPointer.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1408479b0
 namespace f4m_1408479b0 {
@@ -60,11 +61,6 @@ struct ActorRef {
     }
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm *pSpace;
-};
 // GetWorldLocation returns a class through the buffer following the receiver.
 extern BGSWorldLocation *FUN_14040bcb0(const TESObjectREFR *, BGSWorldLocation *);
 class BGSKeyword;

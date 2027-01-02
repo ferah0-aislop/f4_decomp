@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420810c0
 namespace f4m_1420810c0 {
@@ -32,19 +33,7 @@ namespace GFx
 
 class ASStringManager;
 
-struct ASStringNode
-{
-    const char* pData;
-    ASStringManager* pManager;
-    union
-    {
-        ASStringNode* pLower;
-        ASStringNode* pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -162,19 +151,7 @@ namespace GFx
 
 class ASStringManager;
 
-struct ASStringNode
-{
-    const char* pData;
-    ASStringManager* pManager;
-    union
-    {
-        ASStringNode* pLower;
-        ASStringNode* pNextAlloc;
-    };
-    unsigned long RefCount;
-    unsigned long HashFlags;
-    unsigned int Size;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {

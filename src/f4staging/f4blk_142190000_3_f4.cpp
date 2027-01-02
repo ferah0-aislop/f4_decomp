@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142190000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_GlobalSlotIndex.h"
 
 
 // @f4 0x142193280
@@ -12,21 +14,7 @@ namespace Scaleform
 namespace GFx
 {
 
-struct ASStringNode
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint32_t RefCount;
-
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -59,11 +47,7 @@ public:
 namespace AS3
 {
 
-class GlobalSlotIndex
-{
-public:
-    unsigned long Index;
-};
+using ::Scaleform::GFx::AS3::GlobalSlotIndex;
 
 class Value
 {

@@ -16,6 +16,8 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "MEM_CONTEXT.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 template <int N>
 struct BSIntToType {};
 namespace BSCRC32
@@ -47,12 +49,6 @@ public:
     bool bAssumeSuccess;
     unsigned char eState;
 };
-class BSISoundDescriptor
-{
-public:
-    virtual ~BSISoundDescriptor();
-    struct ExtraResolutionData;
-};
 class BSAudioManager
 {
 public:
@@ -61,11 +57,6 @@ public:
 };
 BSAudioManager* FUN_141ac9a70();
 const NiPoint3& FUN_141acceb0(const BSAudioManager* apManager);
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-public:
-    void* pImpl;
-};
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {

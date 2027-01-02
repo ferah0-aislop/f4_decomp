@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // src: PC_PDB_2019 0x14205fb80 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, union, member, method and enumerator names, layouts, virtual slots, template
@@ -137,24 +138,6 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members, AddRef, Release)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-            uint8_t unknown01c[0xc];
-        };
 
         // src: PDB 1.10.155 (member, constructors, destructor, the assignment, AssignNode)
         class ASString

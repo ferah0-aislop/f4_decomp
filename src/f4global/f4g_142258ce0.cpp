@@ -1,13 +1,9 @@
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    char pad00[0x18];
-    unsigned int RefCount; // +0x18
-    void ReleaseNode();
-};
 
 class ASString {
 public:

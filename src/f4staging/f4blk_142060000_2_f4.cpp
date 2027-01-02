@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142062330
 namespace f4m_142062330 {
@@ -207,26 +208,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode, the destructor)
         class ASString
@@ -388,18 +370,6 @@ namespace Scaleform
                 bool Result;
             };
 
-            // src: PDB 1.10.155 (class, member Index, the constructor from a number, Get, IsValid)
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(__int64 v) : Index(v) {}
-
-                unsigned long Get() const { return static_cast<unsigned long>(Index); }
-                bool IsValid() const { return Index >= 0; }
-
-            private:
-                __int64 Index;
-            };
 
             // src: PDB 1.10.155 (class, members Flags, Bonus and value, the constructors, the destructor, the kind
             // enumerators, TraceNullType, GetKind, SetTraceNullType, SetWith, the reference helpers, AddRef,
@@ -951,22 +921,7 @@ extern MemoryHeap* DAT_146577eb0;
 
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    const char*   pData;      // 0x00
-    void*         pManager;   // 0x08
-    ASStringNode* pNextAlloc; // 0x10
-    unsigned int  RefCount;   // 0x18
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

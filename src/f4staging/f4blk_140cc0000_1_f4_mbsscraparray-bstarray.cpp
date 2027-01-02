@@ -8,6 +8,8 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140cc1e00
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -93,12 +95,6 @@ template <class T> struct RadioMap {
   }
 };
 
-class BSISoundDescriptor {
-public:
-  struct ExtraResolutionData;
-  void *vtable;
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BSSoundHandle {
 public:
   unsigned instance;

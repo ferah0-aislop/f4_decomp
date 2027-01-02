@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatBlackboard.h"
 
 // @f4 0x14108e230
 namespace f4m_14108e230 {
@@ -355,12 +356,6 @@ public:
     T* pObject;             // +08
 };
 
-class CombatBlackboard
-{
-public:
-    unsigned char pad00[0x48];
-    unsigned int uiFlags;
-};
 
 class CombatInventory
 {

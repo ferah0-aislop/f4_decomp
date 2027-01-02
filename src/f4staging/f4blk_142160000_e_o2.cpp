@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14216e030
 namespace f4m_14216e030 {
@@ -450,12 +451,7 @@ inline Allocator_14216e330& GetAllocator_14216e330() { return *DAT_146577eb0; }
 
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode
-{
-    char pad[0x18];
-    int RefCount;
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -2038,7 +2034,7 @@ private:
 class Namespace : public RefCountBaseGC<328> {};
 }}}
 namespace Scaleform { namespace GFx {
-class ASStringNode { public: void Release() { if (--RefCount == 0) ReleaseNode(); } void ReleaseNode(); uint8_t pad[0x18]; int RefCount; };
+using ::Scaleform::GFx::ASStringNode;
 class ASString { public: ~ASString() { pNode->Release(); } ASStringNode* pNode; };
 namespace AS3 { namespace Instances { namespace fl {
 class QName {

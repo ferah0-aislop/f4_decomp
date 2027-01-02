@@ -8,6 +8,7 @@
 #include <string.h>
 #include "TESObjectCELL.h"
 #include "TESFile.h"
+#include "TESContainer.h"
 
 // @f4 0x14011e240
 namespace f4m_14011e240 {
@@ -169,13 +170,6 @@ struct BSScrapArray {
     BSTArrayBase base;
 };
 
-class TESContainer {
-public:
-    uint8_t unk00[8];
-    void* data;
-    uint32_t count;
-    uint32_t unk14;
-};
 
 class TESNPC {
 public:

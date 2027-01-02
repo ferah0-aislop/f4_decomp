@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include <intrin.h>
 #include "TESObject.h"
+#include "TESContainer.h"
 
 // @f4 0x140417000
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -118,10 +119,6 @@ class TESLevItem : public TESBoundObject {
 public:
   char objectData[0x68 - sizeof(TESBoundObject)];
   TESLeveledList leveledList;
-};
-class TESContainer {
-public:
-  int GetObjectCount(const TESObject *) const throw();
 };
 class BGSInventoryList {
 public:

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1413f0240
 namespace f4m_1413f0240 {
@@ -109,11 +110,7 @@ public:
 };
 
 namespace Internal {
-struct VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* pEntries;
-    uint16_t usParamCount;
-    uint16_t usTotalEntries;
-};
+using ::BSScript::Internal::VDescTable;
 }
 
 class IFunction : public BSIntrusiveRefCounted {

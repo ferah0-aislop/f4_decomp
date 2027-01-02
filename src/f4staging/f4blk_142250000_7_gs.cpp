@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_FillType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142257230
@@ -100,13 +101,7 @@ public:
 }
 
 namespace GFx {
-class ASStringNode {
-public:
-    void ReleaseNode();
-
-    unsigned char StringState[0x18];
-    unsigned int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

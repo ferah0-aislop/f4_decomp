@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "Scaleform_LogConstants.h"
 #include "Scaleform_Render_ImageUse.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142416070
 namespace f4m_142416070 {
@@ -397,19 +398,7 @@ namespace Scaleform
 {
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    char pad00[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -610,22 +599,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members)
-        struct ASStringNode
-        {
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder
@@ -808,15 +782,7 @@ namespace Scaleform
 namespace GFx
 {
 
-struct ASStringNode
-{
-    void ReleaseNode();
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pLower;
-    uint32_t RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASConstString
 {
@@ -1320,22 +1286,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members, ReleaseNode, Release, operator==)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder
@@ -1919,22 +1870,8 @@ public:
 namespace GFx {
 
 // src: Scaleform GFx 4.3.28 Src/GFx/AS2/AS2_StringManager.h / GFx_ASString.h (ASStringNode, ASString)
-class ASStringNode
-{
-public:
-    const char* pData;
-    void*       pManager;
-    void*       pNextAlloc;
-    unsigned    RefCount;
 
-    void ReleaseNode();
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

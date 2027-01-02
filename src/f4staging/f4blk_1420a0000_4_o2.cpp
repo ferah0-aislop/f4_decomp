@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420a4110
 namespace f4m_1420a4110 {
@@ -239,14 +240,7 @@ namespace NumberUtil
 double POSITIVE_INFINITY(); // src: PC_PDB_2019 0x1421ae900
 }
 
-// src: reasoned partial layout of the string node
-struct ASStringNode
-{
-    const char* pData;
-    ASStringNode* pLowercase;
-    void* pManager;
-    unsigned long RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {

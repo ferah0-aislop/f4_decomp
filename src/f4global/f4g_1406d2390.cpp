@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "PACKAGE_OBJECT_TYPE.h"
 #include "PACK_TARG_TYPE.h"
+#include "TESContainer.h"
 
 class Actor;
 extern TESObjectREFR* DAT_1459d6fd0;
@@ -24,7 +25,6 @@ class ObjectListItem;
 class PackageTarget;
 class TESActorBase;
 class TESBoundObject;
-class TESContainer;
 class TESObjectCELL;
 class TESPackage;
 struct LOADED_REF_DATA;
@@ -306,9 +306,6 @@ public:
     virtual bool IsInFaction(const TESFaction* pFaction) const; // slot 266 (+0x850)
 };
 
-class TESContainer
-{
-};
 
 class IAIWorldLocation
 {

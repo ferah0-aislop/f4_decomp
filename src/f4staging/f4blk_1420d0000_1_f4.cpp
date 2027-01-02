@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420d1140
 namespace f4m_1420d1140 {
@@ -32,15 +33,7 @@ public:
 
 namespace GFx
 {
-struct ASStringNode
-{
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int32_t RefCount; // +0x18
-
-    void FUN_1421aca00(); // ASStringNode::ReleaseNode
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3
 {
@@ -214,7 +207,7 @@ public:
         {
             ASStringNode* node = Message;
             if (--node->RefCount == 0)
-                node->FUN_1421aca00();
+                node->ReleaseNode();
         }
     };
 
@@ -271,21 +264,7 @@ extern MemoryHeap* DAT_146577eb0;
 
 namespace GFx
 {
-class ASStringNode
-{
-public:
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode() throw();
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    uint32_t RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -689,23 +668,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASConstString
         {

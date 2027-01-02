@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // Q14: forced inline: the members marked __forceinline stand for the library's own inline macro. The number on a marked line is
 // the size of VM::ExecuteCode when that one marker is taken off (13460 bytes with it; 8124 without all 86).
@@ -105,17 +106,6 @@ class ASStringManager;
 // src: PDB 1.10.155 (NumberUtil::NaN, at this address; the shared map names it otherwise)
 double FUN_1421ae900();
 
-// src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-struct ASStringNode {
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) { ReleaseNode(); } }
-    void ReleaseNode();
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned long RefCount, HashFlags;
-    unsigned int Size;
-};
 
 // src: PDB 1.10.155 (class, members up to NullStringNode, GetNullStringNode)
 class ASStringManager {

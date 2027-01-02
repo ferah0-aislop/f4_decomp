@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x14102a0c0
 namespace f4m_14102a0c0 {
@@ -32,12 +33,6 @@ public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut) throw();
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-    float GetDistanceSquared(BGSWorldLocation const& arOther) const throw();
-};
 
 struct BSHandleRefObject {
     void** m_vtable;

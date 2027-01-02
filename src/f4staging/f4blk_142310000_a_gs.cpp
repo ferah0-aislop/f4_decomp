@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142310000_a_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_SHAPEPOSINFO_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "Scaleform_Render_ShapePathType.h"
+#include "Scaleform_Render_ShapePosInfo.h"
 
 // @f4 0x14231a1e0
 namespace f4m_14231a1e0 {
@@ -30,20 +32,7 @@ using ::Scaleform::Render::ShapePathType;
 using ::Scaleform::Render::Shape_EndShape;
 enum PathEdgeType : int;
 
-struct ShapePosInfo {
-    explicit ShapePosInfo(unsigned pos)
-        : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0),
-          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Scale(1.0f), Initialized(false) {}
-
-    unsigned Pos;
-    int StartX, StartY;
-    int LastX, LastY;
-    unsigned FillBase, StrokeBase;
-    unsigned NumFillBits, NumStrokeBits;
-    unsigned Fill0, Fill1, Stroke;
-    float Scale;
-    bool Initialized;
-};
+using ::Scaleform::Render::ShapePosInfo;
 
 class ShapeDataInterface {
 public:

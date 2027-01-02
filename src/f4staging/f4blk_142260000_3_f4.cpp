@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142260000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142263160
@@ -12,20 +13,7 @@ namespace f4m_142263160 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-public:
-    void ReleaseNode();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:
@@ -277,22 +265,12 @@ namespace f4m_142263f00 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 
 extern "C" ASStringNode* FUN_1421abe60(void* manager, const char* text, uint64_t length, uint64_t flags);
 extern "C" void FUN_1421aca00(ASStringNode* node);
 extern "C" const char DAT_142ed1af0[];
 
-struct ASStringNode
-{
-    inline void AddRef() { ++*(uint32_t*)((char*)this + 0x18); }
-    inline void Release()
-    {
-        uint32_t* count = (uint32_t*)((char*)this + 0x18);
-        if (--*count == 0)
-            FUN_1421aca00(this);
-    }
-};
 
 struct ASString
 {
@@ -390,17 +368,7 @@ public:
     short TabIndex;
 };
 
-struct ASStringNode {
-    char pad00[0x18];
-    unsigned int RefCount;
-
-    void AddRef() { ++RefCount; }
-    void Release() {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASStringManager {
 public:

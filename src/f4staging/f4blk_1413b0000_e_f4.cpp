@@ -10,6 +10,7 @@
 #include "TESObjectCELL.h"
 #include "BSScript_ErrorLogger_Severity.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_Internal_VDescTable.h"
 
 // @f4 0x1413be6b0
 namespace f4m_1413be6b0 {
@@ -976,11 +977,7 @@ public:
 };
 
 namespace Internal {
-struct VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* pEntries;
-    uint16_t usParamCount;
-    uint16_t usTotalEntries;
-};
+using ::BSScript::Internal::VDescTable;
 }
 
 class IFunction : public BSIntrusiveRefCounted {

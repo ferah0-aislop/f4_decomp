@@ -4,6 +4,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
 // @f4 0x141eb01a0
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -47,15 +48,6 @@ public:
     unsigned int m_currentShadowIndex;  // 0x100
 };
 
-// Base of the cloth operators.
-// src: PC_PDB_2019 (layout)
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // The game's Havok monitor stream, whose timer commands bracket the operator body: the write pointer may not reach the
 // last 16 bytes of the buffer, and a timer command is the command name, its start and its end time.

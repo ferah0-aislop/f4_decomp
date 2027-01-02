@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_8_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142258230
@@ -38,22 +39,7 @@ namespace GFx {
 
 class ASStringManager;
 
-// src: PC_PDB_2019 0x1421aca00
-struct ASStringNode {
-    const char* pData;
-    ASStringManager* pManager;
-    ASStringNode* pLower;
-    unsigned RefCount;
-
-    void ReleaseNode();
-
-    // src: PC_PDB_2019 0x1420c65c0
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: Reasoned string handle layout from the error message's reference release.
 class ASString {

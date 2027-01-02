@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421a74d0
 namespace f4m_1421a74d0 {
@@ -99,21 +100,7 @@ namespace Scaleform
             MovieImpl* pMovieImpl;
         };
 
-        // src: PDB 1.10.155 (members, ReleaseNode, Release)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder
@@ -472,21 +459,7 @@ namespace Scaleform
             MovieImpl* pMovieImpl;
         };
 
-        // src: PDB 1.10.155 (members, ReleaseNode, Release)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder
@@ -1091,28 +1064,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    void    AddRef()
-    {
-        RefCount++;
-    }
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNode*  pNode;

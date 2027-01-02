@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420ce730
@@ -411,19 +412,7 @@ namespace f4m_1420cebf0 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode {
-    char pad00[0x18];
-    unsigned int RefCount;
-
-    void AddRef() {
-        ++RefCount;
-    }
-    void Release() {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

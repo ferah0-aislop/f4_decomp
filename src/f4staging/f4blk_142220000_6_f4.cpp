@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1422260f0
 namespace f4m_1422260f0 {
@@ -2016,18 +2017,7 @@ inline UPInt SFstrlen(const char* str) { return strlen(str); }
 namespace GFx {
 
 class ASStringManager;
-struct ASStringNode
-{
-    const char*      pData;
-    ASStringManager* pManager;
-    ASStringNode*    pNextAlloc;
-    int              RefCount;
-    UInt32           HashFlags;
-    UInt32           Size;
-    void AddRef()  { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

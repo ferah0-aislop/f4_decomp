@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <math.h>
 #include "BSTArray_inst.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410334c0
 namespace f4m_1410334c0 {
@@ -16,11 +17,6 @@ public:
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 template <class K, class V>
 struct BSTTuple {

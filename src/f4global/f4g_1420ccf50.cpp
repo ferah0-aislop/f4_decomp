@@ -6,6 +6,8 @@
 // src: PC_PDB_2019 0x1420ccf50
 #include "f4_common.h"
 #include "Scaleform_PickType.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 void* operator new(size_t, void* p);
 inline void operator delete(void* p, void* p2);
@@ -222,26 +224,6 @@ namespace Scaleform { namespace GFx {
 
 class ASStringManager;
 
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    UInt32              HashFlags;
-    unsigned            Size;
-    ASStringManager* GetManager() const { return pManager; }
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
 
 struct ASStringNodeHolder
 {
@@ -385,17 +367,6 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    const TypeInfo* GetResultType() const
-    {
-        return ArgType[0];
-    }
-};
 
 } } } // namespace Scaleform::GFx::AS3 (reopened below)
 

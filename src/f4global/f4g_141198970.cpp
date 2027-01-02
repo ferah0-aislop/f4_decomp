@@ -1,9 +1,12 @@
+#define BGSWORLDLOCATION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <intrin.h>
 #include <float.h>
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "BGSWorldLocation.h"
+#include "CombatBehaviorThread.h"
 extern "C" float __cdecl fmodf(float, float) throw();
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -400,7 +403,6 @@ public:
     NiPointer<Actor> spCachedAttacker;
 };
 
-class CombatBehaviorThread;
 class CombatBehaviorController
 {
 public:
@@ -411,13 +413,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -435,31 +430,6 @@ public:
     T Flags;  // src: PC_PDB_2019 (CombatFlagsT<__int64>)
 };
 
-class CombatBehaviorThread
-{
-public:
-    struct ObjectPtr
-    {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
-    };
-    enum STATUS : int;
-    enum STATE : int;
-    CombatBehaviorStack Stack;
-    BSTSmallArray<BSTTuple<const class CombatBehaviorTreeNode*, unsigned>, 16> StackFrameArray;
-    unsigned uiStackPosition;
-    ObjectPtr ContextPtr;
-    const CombatBehaviorTreeNode* pCurrentNode;
-    const CombatBehaviorTreeNode* pPreviousNode;
-    STATUS eStatus;
-    STATE eState;
-    CombatFlagsT<int> Flags;
-    unsigned uiThreadID;
-    CombatBehaviorController* pController;
-
-    void SetFailed(bool abFailed) throw();
-    void Ascend() throw();
-};
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
@@ -557,14 +527,6 @@ public:
     }
 };
 
-class BGSWorldLocation
-{
-public:
-    BGSWorldLocation(const NiPoint3& arPosition, TESForm* apSpace) : Position(arPosition), pSpace(apSpace) {}
-
-    NiPoint3 Position;   // +00
-    TESForm* pSpace;     // +10
-};
 
 class DoorTeleportData
 {

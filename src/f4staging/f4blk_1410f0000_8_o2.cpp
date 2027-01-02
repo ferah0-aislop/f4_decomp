@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410f0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BGSWORLDLOCATION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "NiRefObject.h"
@@ -11,18 +12,13 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "CombatObjectBase.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410f8180
 namespace f4m_1410f8180 {
 class Actor;
 class TESForm;
 class CombatTargetLocation : public NiRefObject {};
-class BGSWorldLocation {
-public:
-    BGSWorldLocation(const BSPathingLocation&);
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 class CombatState {
 public:
     void ModifyUnreachableTargetDistance(Actor*, const BGSWorldLocation&, float, bool);

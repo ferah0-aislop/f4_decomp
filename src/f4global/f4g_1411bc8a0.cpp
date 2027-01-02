@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "Actor.h"
 #include "AITimer.h"
+#include "CombatBehaviorStack.h"
 
 template <class T> class NiPointer {
 public:
@@ -126,10 +127,6 @@ public:
     void *pHeap;
     char acLocal[256];
   };
-};
-struct CombatBehaviorStack {
-  char *pBuffer;
-  unsigned uiBufferSize, uiSize;
 };
 class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {

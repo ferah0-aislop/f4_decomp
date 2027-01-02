@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BGSKeyword.h"
 #include "BGSLoadGameBuffer.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140ca1170
 namespace f4m_140ca1170 {
@@ -560,10 +561,6 @@ class TESIdleForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
 
 // src: PC_PDB_2019
@@ -664,10 +661,6 @@ class TESIdleForm : public TESForm
 {
 };
 
-// src: PC_PDB_2019
-class BGSSoundDescriptorForm : public TESForm
-{
-};
 
 
 

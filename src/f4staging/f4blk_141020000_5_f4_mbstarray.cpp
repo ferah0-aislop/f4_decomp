@@ -18,6 +18,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141025910
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -109,11 +110,6 @@ public:
     T uiFlags;
 };
 
-class BGSWorldLocation {
-public:
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class CombatActor {
 public:

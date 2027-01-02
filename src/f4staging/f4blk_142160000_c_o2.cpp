@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x14216c040
@@ -338,14 +339,7 @@ void FUN_14216c440(int64_t argument1,int64_t argument2)
 namespace f4m_14216c470 {
 namespace Scaleform {
 namespace GFx {
-class ASStringNode {
-public:
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ReleaseNode(); }
-    void ReleaseNode();
-    uint64_t unk00, unk08, unk10;
-    unsigned RefCount;   // 18
-};
+using ::Scaleform::GFx::ASStringNode;
 class ASString {
 public:
     ASString(const ASString& src) : pNode(src.pNode) { pNode->AddRef(); }

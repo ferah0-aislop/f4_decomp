@@ -2,15 +2,8 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkPlanarPrelude.h"
+#include "hclOperator.h"
 
-// src: Cloth operator layout
-class hclOperator : public hkReferencedObject
-{
-protected:
-    hkStringPtr m_name;
-    unsigned int m_operatorID;
-    unsigned int m_type;
-};
 
 // src: PC_PDB_2019 layout
 class hclBlendSomeVerticesOperator : public hclOperator

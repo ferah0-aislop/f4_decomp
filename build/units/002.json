@@ -21230,7 +21230,7 @@
 "?FUN_1420c6890@@YAXPEAVValue@AS3@GFx@Scaleform@@@Z":"0x1420c6890",
 "?FUN_1420cbf50@@YAXPEAXPEBX_K@Z":"0x1420cbf50",
 "?FUN_1420d8400@@YAXPEAVVM@AS3@GFx@Scaleform@@AEBVError@1234@AEBUTypeInfo@234@@Z":"0x1420d8400",
-"?FUN_1421aca00@@YAXPEAUASStringNode@GFx@Scaleform@@@Z":"0x1421aca00",
+"?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ":"0x1421aca00",
 "DAT_142ebdf70":"0x142ebdf70",
 "DAT_146577eb0":"0x146577eb0",
 "atexit":"0x142936bcc"
@@ -21257,7 +21257,7 @@
 "?FUN_1420c6890@@YAXPEAVValue@AS3@GFx@Scaleform@@@Z":"0x1420c6890",
 "?FUN_1420cbf50@@YAXPEAXPEBX_K@Z":"0x1420cbf50",
 "?FUN_1420d8400@@YAXPEAVVM@AS3@GFx@Scaleform@@AEBVError@1234@AEBUTypeInfo@234@@Z":"0x1420d8400",
-"?FUN_1421aca00@@YAXPEAUASStringNode@GFx@Scaleform@@@Z":"0x1421aca00",
+"?ReleaseNode@ASStringNode@GFx@Scaleform@@QEAAXXZ":"0x1421aca00",
 "DAT_142ebdf70":"0x142ebdf70",
 "DAT_146577eb0":"0x146577eb0",
 "atexit":"0x142936bcc"
@@ -38968,7 +38968,7 @@
 "functions":[
 {
 "address":"0x142607780",
-"symbol":"?FUN_142607780@@YA?AUAsyncOperationProxy@bnet@@_K0UEventTime@EventLog@2@PEAD2AEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
+"symbol":"?FUN_142607780@@YA?AVAsyncOperationProxy@bnet@@_K0UEventTime@EventLog@2@PEAD2AEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z",
 "size":475
 }
 ],
@@ -38977,9 +38977,9 @@
 "?DAT_1465a34b8@@3P6APEAX_K@ZEA":"0x1465a34b8",
 "?DAT_1466a3978@bnet@@3PEAVNetwork@1@EA":"0x1466a3978",
 "?FUN_14259b740@@YA_KPEAD@Z":"0x14259b740",
-"?FUN_1425adae0@@YA?AUAsyncOperationProxy@bnet@@XZ":"0x1425adae0",
+"?FUN_1425adae0@@YA?AVAsyncOperationProxy@bnet@@XZ":"0x1425adae0",
 "?FUN_1425e0700@@YA?AV?$UniquePtr@VBaseHttpRequest@bnet@@@bnet@@PEAVBaseHttpRequest@2@@Z":"0x1425e0700",
-"?FUN_1425f5910@Network@bnet@@QEAA?AUAsyncOperationProxy@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@@Z":"0x1425f5910",
+"?FUN_1425f5910@Network@bnet@@QEAA?AVAsyncOperationProxy@2@$$QEAV?$UniquePtr@VBaseHttpRequest@bnet@@@2@@Z":"0x1425f5910",
 "?FUN_14264bc40@@YAPEAVProduct@bnet@@PEAVGlobalInfo@2@@Z":"0x14264bc40"
 }
 },
@@ -39015,14 +39015,14 @@
 "functions":[
 {
 "address":"0x14260da10",
-"symbol":"?CollectErrorData@bnet@@YA?AUAsyncOperationProxy@1@PEADAEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
+"symbol":"?CollectErrorData@bnet@@YA?AVAsyncOperationProxy@1@PEADAEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@1@@Z",
 "size":273
 }
 ],
 "symbols":{
 "?DAT_1466a3978@@3PEAVInternalBNet@bnet@@EA":"0x1466a3978",
-"?FUN_1425adae0@@YA?AUAsyncOperationProxy@bnet@@XZ":"0x1425adae0",
-"?FUN_14260e330@@YA?AUAsyncOperationProxy@bnet@@PEADAEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z":"0x14260e330"
+"?FUN_1425adae0@@YA?AVAsyncOperationProxy@bnet@@XZ":"0x1425adae0",
+"?FUN_14260e330@@YA?AVAsyncOperationProxy@bnet@@PEADAEAV?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@2@@Z":"0x14260e330"
 }
 },
 {

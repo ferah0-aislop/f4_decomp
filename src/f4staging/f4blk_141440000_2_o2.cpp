@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "GameScript_FormOrInventoryObj.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BSScript_Internal_VDescTable.h"
 
 
 // @f4 0x141442130
@@ -370,11 +371,7 @@ public:
 class IVirtualMachine {};
 namespace Internal {
 class VirtualMachine : public IVirtualMachine {};
-class VDescTable {
-    BSTTuple<BSFixedString, TypeInfo>* entries;
-    unsigned short parameterCount;
-    unsigned short totalCount;
-};
+using ::BSScript::Internal::VDescTable;
 }
 namespace NF_util {
 // Member names inferred from construction and the function metadata accessors.

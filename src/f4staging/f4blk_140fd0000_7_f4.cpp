@@ -11,6 +11,8 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 
 // @f4 0x140fd7470
 namespace f4m_140fd7470 {
@@ -111,19 +113,9 @@ public:
     uint64_t unk108;                        // 108
 };
 
-// src: RTTI (BSISoundDescriptor)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual ~BSISoundDescriptor();
-};
 
 // src: RTTI (BGSSoundDescriptorForm: TESForm at 0, BSISoundDescriptor at 20)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
+
 
 // src: RTTI (BGSProjectile: TESForm at 0 through its TESBoundObject base)
 // src: modding-community layout (the base sub-objects and the projectile data up to the countdown sound at 108;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSScript_ByteCode_Argument.h"
 
 // @f4 0x14278b1b0
 namespace f4m_14278b1b0 {
@@ -363,12 +364,7 @@ namespace f4m_14278bed0 {
 namespace BSScript {
 namespace ByteCode {
 
-// One instruction argument (12 bytes).
-struct Argument {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
+using ::BSScript::ByteCode::Argument;
 
 class PackedInstructionStream {
 public:

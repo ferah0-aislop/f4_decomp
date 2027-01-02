@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142077030
 namespace f4m_142077030 {
@@ -629,18 +630,7 @@ void FreeDefaultAlignedAllocation(void* p); // operator delete
 
 namespace Scaleform { namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode() throw();
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    char pad[0x18];
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

@@ -4,6 +4,7 @@
 #include <string.h>
 #include <math.h>
 #include <new>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1423cc080
 namespace f4m_1423cc080 {
@@ -273,12 +274,7 @@ extern "C" void FUN_142166f40(void* obj, void* traits) throw();
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode {
-    char pad[0x18];
-public:
-    unsigned int RefCount;
-    void ReleaseNode() throw();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString {
 public:

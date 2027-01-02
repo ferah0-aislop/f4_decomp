@@ -1,6 +1,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_Value.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 inline void* operator new(size_t, void* ptr) { return ptr; }
 inline void operator delete(void*, void*) {}
@@ -68,21 +69,6 @@ struct Array {
 
 namespace GFx {
 
-struct ASStringNode {
-    const char* pData;         // +0x00
-    void* pManager;            // +0x08
-    char pad10[0x08];
-    unsigned int RefCount;     // +0x18
-    unsigned int HashFlags;    // +0x1c
-    unsigned int Size;         // +0x20
-
-    void ReleaseNode();
-    void Release() {
-        if (--RefCount == 0) {
-            ReleaseNode();
-        }
-    }
-};
 
 namespace AS3 {
 

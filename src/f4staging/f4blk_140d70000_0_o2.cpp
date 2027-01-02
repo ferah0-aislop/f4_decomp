@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "BSISoundDescriptor.h"
 
 // @f4 0x140d701d0
 namespace f4m_140d701d0 {
@@ -950,10 +951,6 @@ char* FUN_140d70800(char* arg0, char* arg1)
 namespace f4m_140d709c0 {
 struct NiAVObject;
 
-struct BSISoundDescriptor
-{
-    void* vtable;
-};
 
 struct BGSSoundDescriptorForm
 {

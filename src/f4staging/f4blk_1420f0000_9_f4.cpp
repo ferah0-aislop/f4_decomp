@@ -6,6 +6,7 @@
 #include "Scaleform_Render_ContextImpl_SnapshotState.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1420f94e0
@@ -710,22 +711,7 @@ class HashUncachedLH
 }
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-    const char*         pData;
-    ASStringManager*    pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-    void    Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void    ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 struct ASStringNodeHolder
 {
     ASStringNode*  pNode;

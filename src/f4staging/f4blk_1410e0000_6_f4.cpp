@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "CombatPathingGoalPolicy.h"
+#include "CombatPathingGoalPolicyAvoidThreat.h"
 
 // @f4 0x1410e6000
 namespace f4m_1410e6000 {
@@ -76,11 +77,6 @@ public:
 };
 
 
-class CombatPathingGoalPolicyAvoidThreat : public CombatPathingGoalPolicy {
-public:
-    float fCurrentThreatScore;   // +08
-    float fActorHealth;          // +0C
-};
 
 class CombatPathingSearchPolicyStandard {
 public:

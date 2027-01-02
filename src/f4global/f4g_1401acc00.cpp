@@ -14,6 +14,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "ExtraDataList.h"
 #include "BSAutoWriteLock.h"
+#include "TESContainer.h"
 
 class TESForm;
 class TESBoundObject;
@@ -149,10 +150,6 @@ public:
     CRITICAL_SECTION* pSection;
 };
 
-class TESContainer {
-public:
-    static bool ContainerCanHoldForm(const TESForm* apForm);
-};
 
 // The change bits of a saved form.
 class BGSChangeFlags {

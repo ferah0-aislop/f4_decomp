@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142250100
 namespace f4m_142250100 {
@@ -616,26 +617,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (struct, member pNode)
         struct ASStringNodeHolder
@@ -1006,24 +988,7 @@ namespace f4m_142250d00 {
 namespace Scaleform {
 namespace GFx {
 
-// A shared string in the engine's string table.
-class ASStringNode
-{
-public:
-	void AddRef() { ++RefCount; }
-	void Release()
-	{
-		if (--RefCount == 0)
-			ReleaseNode();
-	}
-	void ReleaseNode();
-
-private:
-	char pad00[0x18];
-
-public:
-	int32_t RefCount;  // 0x18
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 
@@ -1218,23 +1183,7 @@ namespace f4m_142250dc0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    void ReleaseNode();
-
-    void AddRef() { ++RefCount; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    int RefCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -1522,24 +1471,7 @@ namespace Scaleform
             Resource* pResource;
         };
 
-        // src: PDB 1.10.155 (members, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void ReleaseNode();
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder

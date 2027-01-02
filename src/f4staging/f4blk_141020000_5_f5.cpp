@@ -9,6 +9,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141025c00
 namespace f4m_141025c00 {
@@ -69,13 +70,6 @@ class TESForm;
 
 
 
-// src: PC_PDB_2019 (class BGSWorldLocation, 24 bytes)
-class BGSWorldLocation
-{
-public:
-    NiPoint3 Point;   // +00
-    TESForm* pSpace;  // +10
-};
 
 extern SettingT<GameSettingCollection> fCombatGroupUpdateTime;
 extern SettingT<GameSettingCollection> fCombatMusicGroupThreatRatioTimer;

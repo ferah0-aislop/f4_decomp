@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "PROCESS_TYPE.h"
 #include "CombatRange.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x1411ba4e0
 namespace f4m_1411ba4e0 {
@@ -327,13 +328,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple

@@ -22,6 +22,8 @@
 #include "DIALOGUE_SUBTYPE.h"
 #include "RESET_3D_FLAGS.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -181,7 +183,6 @@ class TESPackage;
 class TESProgress;
 class TESRace;
 class TESWaterForm;
-class BSISoundDescriptor;
 
 
 class PlayerCharacter;
@@ -396,19 +397,7 @@ public:
     unsigned char eState;
 };
 
-// src: PC_PDB_2019 (BSISoundDescriptor)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
 
-    virtual ~BSISoundDescriptor();
-};
-
-// src: PC_PDB_2019 (BGSSoundDescriptorForm: a form and a sound descriptor at 0x20)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
 
 // src: PC_PDB_2019 (BSAudioManager)
 class BSAudioManager

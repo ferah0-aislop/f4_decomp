@@ -4,6 +4,7 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x142192110
 namespace f4m_142192110 {
@@ -228,13 +229,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members)
-        struct ASStringNode
-        {
-            const char* pData;
-            uint8_t unknown008[0x10];
-            unsigned long RefCount;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder

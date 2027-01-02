@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x140390a60
 namespace f4m_140390a60 {
@@ -57,11 +58,6 @@ float FUN_140390df0(PositionedPoint* a, PositionedPoint* b)
 
 // @f4 0x140390ea0
 namespace f4m_140390ea0 {
-struct BGSWorldLocation // src: PDB 1.10.155
-{
-    NiPoint3 Point;
-    void* pSpace;
-};
 
 extern const float DAT_142c48d68;
 

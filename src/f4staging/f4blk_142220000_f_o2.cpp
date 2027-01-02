@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <cstdint>
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
 
 // @f4 0x14222f0e0
 namespace f4m_14222f0e0 {
@@ -580,10 +581,7 @@ namespace AS3 {
 
 namespace Instances { namespace fl_display { class DisplayObject; } }
 
-struct ThunkInfo
-{
-    char data[0x30];
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 class VM
 {

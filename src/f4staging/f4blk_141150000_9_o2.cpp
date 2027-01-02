@@ -14,6 +14,8 @@
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
 #include "CombatObjectBase.h"
+#include "CombatBehaviorStack.h"
+#include "CombatBehaviorThread.h"
 
 // @f4 0x141159070
 namespace f4m_141159070 {
@@ -889,13 +891,6 @@ void BSTArray<f4m_141159830::BSPathingGoal, f4m_141159830::BSScrapArrayAllocator
 
 // @f4 0x141159880
 namespace f4m_141159880 {
-// src: PDB 1.10.155
-struct CombatBehaviorStack
-{
-    unsigned char* pBuffer;     // 0x00
-    unsigned int uiBufferSize;  // 0x08
-    unsigned int uiSize;        // 0x0c
-};
 
 // src: PDB 1.10.155
 struct CombatBehaviorThread
@@ -1475,20 +1470,7 @@ void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehav
 namespace f4m_141159d30 {
 extern int DAT_145ad9780;           // CombatBehaviorHover instance counter
 
-struct CombatBehaviorStack {
-    void CheckBuffer(unsigned int uiSize) throw();
 
-    char* pData;                // 0x00
-    uint32_t pad08;
-    uint32_t uiTop;             // 0x0c
-};
-
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack Stack;  // 0x00
-    char pad10[0x120 - 0x10];
-    uint32_t uiStackPosition;   // 0x120
-};
 
 struct CombatBehaviorCounted {
     CombatBehaviorCounted() throw() { ++DAT_145ad9780; }
@@ -1529,12 +1511,12 @@ public:
 template <>
 void CombatBehaviorTreeNodeObject<CombatBehaviorHover>::Enter(CombatBehaviorThread* apThread) const
 {
-    uint32_t top = apThread->Stack.uiTop + sizeof(CombatBehaviorHover);
+    uint32_t top = apThread->Stack.uiSize + sizeof(CombatBehaviorHover);
     apThread->Stack.CheckBuffer(top);
-    uint32_t offset = apThread->Stack.uiTop;
-    apThread->Stack.uiTop = top;
-    new (apThread->Stack.pData + offset) CombatBehaviorHover();
-    ((CombatBehaviorHover*)(apThread->Stack.pData + apThread->uiStackPosition))->Enter();
+    uint32_t offset = apThread->Stack.uiSize;
+    apThread->Stack.uiSize = top;
+    new (apThread->Stack.pBuffer + offset) CombatBehaviorHover();
+    ((CombatBehaviorHover*)(apThread->Stack.pBuffer + apThread->uiStackPosition))->Enter();
 }
 
 template class CombatBehaviorTreeNodeObject<CombatBehaviorHover>;

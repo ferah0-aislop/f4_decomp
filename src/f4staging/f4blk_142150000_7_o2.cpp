@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x1421573b0
@@ -154,11 +155,7 @@ namespace f4m_142157b20 {
 namespace Scaleform {
 namespace GFx {
 
-struct ASStringNode
-{
-    uint8_t pad00[0x18];
-    int32_t refCount;
-};
+using ::Scaleform::GFx::ASStringNode;
 
 struct ASString
 {
@@ -252,7 +249,7 @@ void FUN_142157b20(const ThunkInfo& ti, VM& vm, const Value& _this, Value& resul
         {
             Object* xmlObj = _this.object;
             str.pNode = vm.stringManager->builtins[0].pNode;
-            ++str.pNode->refCount;
+            ++str.pNode->RefCount;
             FUN_14217e740(xmlObj, &str);
             FUN_1420810c0(&result, str);
             node = str.pNode;
@@ -264,7 +261,7 @@ void FUN_142157b20(const ThunkInfo& ti, VM& vm, const Value& _this, Value& resul
             FUN_1420d8800(&vm, e);
             node = err.message.pNode;
         }
-        if (--node->refCount == 0)
+        if (--node->RefCount == 0)
             FUN_1421aca00(node);
     }
 }

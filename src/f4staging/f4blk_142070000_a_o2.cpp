@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x14207a010
 namespace f4m_14207a010 {
@@ -140,7 +141,7 @@ namespace f4m_14207a0f0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 class ASString;
 
 namespace AS3 {
@@ -164,17 +165,6 @@ void FUN_142056e20(void* pHashSet, void* pHeap,
 namespace Scaleform {
 namespace GFx {
 
-// src: PDB 1.10.155
-class ASStringNode
-{
-public:
-    char gap0[0x18];
-    int RefCount;               // 0x18
-    unsigned int HashFlags;     // 0x1c
-
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) FUN_1421aca00(this); }
-};
 
 // src: PDB 1.10.155
 class ASString
@@ -316,7 +306,7 @@ namespace f4m_14207a1c0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 class ASString;
 
 namespace AS3 {
@@ -339,17 +329,6 @@ void FUN_142057030(void* pHashSet, void* pHeap,
 namespace Scaleform {
 namespace GFx {
 
-// src: PDB 1.10.155
-class ASStringNode
-{
-public:
-    char gap0[0x18];
-    int RefCount;               // 0x18
-    unsigned int HashFlags;     // 0x1c
-
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) FUN_1421aca00(this); }
-};
 
 // src: PDB 1.10.155
 class ASString

@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1420d0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 
 // @f4 0x1420d32d0
@@ -139,7 +141,7 @@ namespace Scaleform {
 class RefCountVImpl { public: void Release() throw(); };
 namespace GFx {
 class Value;
-class ASStringNode { public: void ReleaseNode() throw(); int pad[6]; int RefCount; };
+using ::Scaleform::GFx::ASStringNode;
 class TextField { public: char pad[0xfc]; unsigned int Flags; bool SetTextValue(const char* text, bool html, bool flag) throw(); };
 namespace AS3 {
 template <int N> class RefCountBaseGC {
@@ -330,7 +332,7 @@ namespace Scaleform {
 class RefCountVImpl { public: void Release() throw(); };
 namespace GFx {
 class Value;
-class ASStringNode { public: void ReleaseNode() throw(); int pad[6]; int RefCount; };
+using ::Scaleform::GFx::ASStringNode;
 class TextField { public: void SetText(const wchar_t* text, bool html) throw(); };
 namespace AS3 {
 template <int N> class RefCountBaseGC {
@@ -511,25 +513,7 @@ namespace Scaleform { namespace GFx
 {
     class ASStringManager;
 
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
+    using ::Scaleform::GFx::ASStringNode;
 
     class ASConstString
     {
@@ -974,11 +958,7 @@ namespace f4m_1420d3d60 {
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class AbsoluteIndex
-{
-public:
-    __int64 Index;      // 0x00
-};
+using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
 class Value
 {

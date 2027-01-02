@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_ASStringNode.h"
+#include "Scaleform_GFx_AS3_AbsoluteIndex.h"
 
 // @f4 0x1420e7660
 namespace f4m_1420e7660 {
@@ -87,25 +89,7 @@ class ArrayDH
 
 namespace GFx {
 
-// src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:51 (ASStringNode)
-struct ASStringNode
-{
-    const char*         pData;
-    void*               pManager;
-    union {
-        ASStringNode*   pLower;
-        ASStringNode*   pNextAlloc;
-    };
-    UInt32              RefCount;
-
-    void AddRef() { RefCount++; }
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ASString.h:279 (ASString)
 class ASString
@@ -1244,23 +1228,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -1529,14 +1497,7 @@ namespace Scaleform
                 }
             }
 
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(UPInt ind) : Index(ind) {}
-                UPInt Get() const { return Index; }
-
-                UPInt Index;
-            };
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
             namespace ClassTraits
             {
@@ -1698,26 +1659,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode, the constructor from a node and from another string, the destructor)
         class ASString
@@ -2269,23 +2211,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         class ASString
         {
@@ -2662,26 +2588,7 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        // src: PDB 1.10.155 (struct, members, AddRef, Release, ReleaseNode)
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                {
-                    ReleaseNode();
-                }
-            }
-            void ReleaseNode();
-
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pLower;
-            unsigned long RefCount;
-            unsigned long HashFlags;
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (class, member pNode, the constructor from a node and from another string, the destructor)
         class ASString
@@ -2771,20 +2678,8 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (class, member Index, the constructor, operator<, Get, IsValid)
-            class AbsoluteIndex
-            {
-            public:
-                explicit AbsoluteIndex(__int64 ind) : Index(ind) {}
 
-                bool operator<(unsigned __int64 other)
-                {
-                    return Index < 0 ? true : static_cast<unsigned __int64>(Index) < other;
-                }
-                unsigned long Get() const { return static_cast<unsigned long>(Index); }
-
-            protected:
-                __int64 Index;
-            };
+            using ::Scaleform::GFx::AS3::AbsoluteIndex;
 
             // src: PDB 1.10.155 (class, the bit fields and members, GetSlotValueUnsafe)
             class SlotInfo

@@ -17,6 +17,7 @@
 #include "BGSObjectInstance.h"
 #include "TBO_InstanceData.h"
 #include "BGSEquipType.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410b8170
 namespace f4m_1410b8170 {
@@ -384,16 +385,6 @@ float FUN_1410b83e0(void* apAttacker, void* apTarget)
 namespace f4m_1410b8420 {
 class TESWorldSpace;
 
-class BGSWorldLocation
-{
-public:
-    float GetDistanceSquared(const BGSWorldLocation& akOther) const;
-
-    float fX;
-    float fY;
-    float fZ;
-    TESWorldSpace* pWorldSpace;
-};
 
 class TESObjectREFR : public TESForm
 {

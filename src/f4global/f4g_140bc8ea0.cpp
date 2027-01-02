@@ -5,6 +5,8 @@
 #include "BSPointerHandle.h"
 #include "Scaleform_GFx_Value.h"
 #include "BGSLocalizedString.h"
+#include "BSISoundDescriptor.h"
+#include "BGSSoundDescriptorForm.h"
 using Scaleform::GFx::Movie;
 using Scaleform::GFx::Value;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -32,12 +34,6 @@ public:
   operator bool() const { return m_pObject != 0; }
 };
 class BGSNote;
-class BSISoundDescriptor {
-public:
-  struct ExtraResolutionData;
-  virtual ~BSISoundDescriptor();
-};
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
 class BSSoundHandle;
 class NiAVObject;
 class PipboyManager;

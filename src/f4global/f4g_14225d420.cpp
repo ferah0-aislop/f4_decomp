@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // VectorUIntPixelProvider vftable (no symbol-map name)
 extern const void* const DAT_142edbaa8[];
@@ -9,23 +10,6 @@ namespace Scaleform
 
     namespace GFx
     {
-        struct ASStringNode
-        {
-            void ReleaseNode();
-
-            void* pData;
-            void* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned RefCount;
-            unsigned HashFlags;
-            unsigned Size;
-
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-        };
 
         class ASString
         {

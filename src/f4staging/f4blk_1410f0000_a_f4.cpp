@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x1410fa340
 namespace f4m_1410fa340 {
@@ -14,11 +15,6 @@ struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class BGSWorldLocation {
-public:
-  NiPoint3 Point;
-  void *pSpace;
 };
 class Actor;
 

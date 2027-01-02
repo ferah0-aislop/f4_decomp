@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hclOperator.h"
 
 // @f4 0x141ebc830
 namespace f4m_141ebc830 {
@@ -45,11 +46,6 @@ public:
     hclTriangleBuffer m_triangles;
 };
 
-class hclOperator : public hkReferencedObject
-{
-    hkStringPtr sUnknown10; // meaning unknown
-    hkUint32 uiUnknown18; // meaning unknown
-};
 
 class hclTransformSet : public hkReferencedObject
 {

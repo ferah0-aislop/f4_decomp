@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142250000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x14225c020
@@ -47,7 +48,7 @@ namespace f4m_14225c390 {
 // a virtual call on the view returns an interior pointer 0x48 bytes into it.
 namespace Scaleform { namespace GFx {
 
-struct ASStringNode;
+using ::Scaleform::GFx::ASStringNode;
 struct RefCountedObject;
 struct DisplayObjContainer;
 struct HostObject;
@@ -57,11 +58,6 @@ extern "C" void FUN_1420c6790(RefCountedObject* object);
 extern "C" void* FUN_14205fb80(void* error, int id, void* vm);
 extern "C" void FUN_1420d87c0(void* vm, const void* error);
 
-struct ASStringNode {
-    unsigned char reserved[0x18];
-    int refCount;
-    void ReleaseNode() { FUN_1421aca00(this); }
-};
 
 struct VMError {
     unsigned char reserved[8];
@@ -173,7 +169,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::getChil
         void* thrown = FUN_14205fb80(&error, 0x7d6, vm);
         FUN_1420d87c0(vm, thrown);
         ASStringNode* n = error.node;
-        if (--n->refCount == 0)
+        if (--n->RefCount == 0)
             n->ReleaseNode();
     } else {
         result = child;
@@ -226,13 +222,7 @@ public:
     DisplayList mDisplayList;
 };
 
-class ASStringNode {
-public:
-    uint8_t pad0[0x18];
-    uint32_t RefCount;
-
-    void ReleaseNode() throw();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 namespace AS3 {
 

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_AS3_ThunkInfo.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 
 // @f4 0x142191100
@@ -159,9 +161,7 @@ inline void releaseValue(Value* value)
     }
 }
 
-struct ThunkInfo {
-    unsigned char reserved[48];
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 struct VM {
     unsigned char reserved[0xa8];
@@ -279,9 +279,7 @@ inline void releaseValue(Value* value)
     }
 }
 
-struct ThunkInfo {
-    unsigned char reserved[48];
-};
+using ::Scaleform::GFx::AS3::ThunkInfo;
 
 struct VM {
     unsigned char reserved[0xa8];
@@ -852,13 +850,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PDB 1.10.155 (members)
-        struct ASStringNode
-        {
-            const char* pData;
-            uint8_t unknown008[0x18];
-            unsigned int Size;
-        };
+        using ::Scaleform::GFx::ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1421ca000
 namespace f4m_1421ca000 {
@@ -489,14 +490,7 @@ namespace f4m_1421ca9c0 {
 namespace Scaleform {
 namespace GFx {
 
-class ASStringNode
-{
-public:
-    uint8_t unknown000[0x18];
-    int32_t refCount;
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {
@@ -529,9 +523,9 @@ public:
 void FUN_1421ca9c0(Scaleform::GFx::AS3::Instances::fl_net::URLRequest* object, const Scaleform::GFx::AS3::Value& value, const Scaleform::GFx::ASString& text)
 {
     Scaleform::GFx::ASStringNode* replacement = text.node;
-    ++replacement->refCount;
+    ++replacement->RefCount;
     Scaleform::GFx::ASStringNode* previous = object->node;
-    if (--previous->refCount == 0)
+    if (--previous->RefCount == 0)
         previous->ReleaseNode();
     object->node = replacement;
 }

@@ -15,6 +15,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "BGSObjectInstance.h"
+#include "CombatBehaviorStack.h"
 
 // @f4 0x140887340
 namespace f4m_140887340 {
@@ -332,13 +333,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
-};
 
 template <class T, class U>
 struct BSTTuple
@@ -812,11 +806,6 @@ struct CombatController {
 struct CombatBehaviorController {
   char state[0x68];
   CombatController *pCombatController;
-};
-struct CombatBehaviorStack {
-  unsigned char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiSize;
 };
 struct BehaviorFrame {
   const void *node;

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "CombatObjectBase.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x141109620
 namespace f4m_141109620 {
@@ -149,12 +150,6 @@ struct ActorSmartPtr
 };
 
 
-class BGSWorldLocation
-{
-public:
-	NiPoint3 kLocation;
-	TESForm* pSpace;
-};
 
 class CombatInventory
 {
@@ -383,18 +378,18 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 		ActorSmartPtr<Actor> spattacker(DAT_146a8c8f0->pTree->pController->GetAttacker());
 		ActorSmartPtr<Actor> sptarget(DAT_146a8c8f0->pTree->pController->GetTarget());
 		BGSWorldLocation holdPositionWorldLoc = pArea->GetWorldLocation();
-		if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.kLocation) > DAT_142c4b7a8)
+		if (CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.Point) > DAT_142c4b7a8)
 		{
 			float fRange = Min(pController->pInventory->fMaxRange1b0, pController->pInventory->fRange1dc);
-			if (!(GetSquaredDistance(holdPositionWorldLoc.kLocation, sptarget.pPointer->GetPosition()) >= fRange * fRange)
-				&& DAT_145a5cd58->CheckLOF(spattacker.pPointer, holdPositionWorldLoc.kLocation))
+			if (!(GetSquaredDistance(holdPositionWorldLoc.Point, sptarget.pPointer->GetPosition()) >= fRange * fRange)
+				&& DAT_145a5cd58->CheckLOF(spattacker.pPointer, holdPositionWorldLoc.Point))
 			{
-				float fDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.kLocation));
+				float fDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, holdPositionWorldLoc.Point));
 				CombatThreatMap* pThreatMap = DAT_1458d3478;
 				BSPointerHandle<Actor> h(DAT_146a8c8f0->pTree->pController->hAttacker);
 				float fTime = fDistance / CombatPath::CalculateSpeed(spattacker.pPointer, CombatPath::SPEED_3);
-				if (!FUN_1410a90d0(pThreatMap, h, holdPositionWorldLoc.kLocation, spattacker.pPointer->GetRadius(), fTime)
-					&& pSearch->vf07(ActorStance(0, false, false), holdPositionWorldLoc.kLocation))
+				if (!FUN_1410a90d0(pThreatMap, h, holdPositionWorldLoc.Point, spattacker.pPointer->GetRadius(), fTime)
+					&& pSearch->vf07(ActorStance(0, false, false), holdPositionWorldLoc.Point))
 				{
 					spPath.FUN_140863fb0(CombatPathUtilities::CreatePath(spattacker.pPointer, holdPositionWorldLoc, DAT_142d79a04, CombatFlagsT<__int64>(3)));
 					spPath->vf07();

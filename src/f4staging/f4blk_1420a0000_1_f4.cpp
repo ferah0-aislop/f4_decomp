@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 #include "Scaleform_GFx_AS3_ValueStack.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_GFx_ASStringNode.h"
 
 // @f4 0x1420a18d0
 namespace f4m_1420a18d0 {
@@ -23,17 +24,7 @@ public:
 
 namespace GFx {
 
-struct ASStringNode
-{
-    const char* pData;                  // 0x00
-    void* pManager;                     // 0x08
-    ASStringNode* pLower;               // 0x10
-    uint32_t RefCount;                  // 0x18
-    uint32_t HashFlags;                 // 0x1c
-    uint32_t Size;                      // 0x20
-
-    void ReleaseNode();
-};
+using ::Scaleform::GFx::ASStringNode;
 
 class ASString
 {

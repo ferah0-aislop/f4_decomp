@@ -20,6 +20,7 @@
 #include "BGSBlockBashData.h"
 #include "BGSInstanceNamingRulesForm.h"
 #include "BGSPickupPutdownSounds.h"
+#include "TESContainer.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -1326,11 +1327,6 @@ public:
 };
 
 
-class TESContainer : public BaseFormComponent {
-public:
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
-};
 
 // Visitor and capture names below are guesses from their use.
 struct StackAddonVisitor {

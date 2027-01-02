@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "TBO_InstanceData.h"
+#include "BGSWorldLocation.h"
 
 // @f4 0x140f60040
 namespace f4m_140f60040 {
@@ -275,12 +276,6 @@ public:
     unsigned formFlags;
 };
 
-class BGSWorldLocation {
-public:
-    float GetDistanceSquared(const BGSWorldLocation& arWorldLocation) const throw();
-    NiPoint3 Point;
-    TESForm* pSpace;
-};
 
 class TESObjectREFR : public TESForm {
 public:
