@@ -11,6 +11,7 @@
 #include <float.h>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
+#include "MovementAgent.h"
 
 // @f4 0x142546120
 namespace f4m_142546120 {
@@ -634,10 +635,6 @@ namespace f4m_142546950 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142546950(void*, MovementAgent* product)

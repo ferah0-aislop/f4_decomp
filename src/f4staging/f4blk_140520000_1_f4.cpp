@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1405211f0
 namespace f4m_1405211f0 {
@@ -172,13 +173,7 @@ public:
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05(); virtual void V06();
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject);   // +0x38
-    };
+    using ::BSScript::IObjectHandlePolicy;
     class IVirtualMachine
     {
     public:

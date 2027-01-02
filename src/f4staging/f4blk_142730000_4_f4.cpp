@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x142734770
 namespace f4m_142734770 {
@@ -97,18 +98,7 @@ public:
     ObjectTypeInfo* pType;          // 0x08
 };
 
-// src: PC_PDB_2019 (BSScript::IObjectHandlePolicy: slot 1 HandleIsType, slot 6 EmptyHandle)
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 aHandle, unsigned int& auiType) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 aHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 aHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class ObjectBindPolicy
 {

@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSAutoReadLock.h"
+#include "MovementAgent.h"
 
 // @f4 0x140283b00
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -172,11 +173,6 @@ struct IdleSelectionData {
   unsigned eFromSpeed, eFromDirection, eToSpeed, eToDirection;
 };
 }
-struct MovementAgent {
-  virtual ~MovementAgent();
-  unsigned refCount;
-  IMovementState *pState;
-};
 struct IMovementHandlerAgent {
   virtual ~IMovementHandlerAgent();
   virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &arUpdateData);
@@ -229,17 +225,17 @@ private:
 void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
   BSAutoReadLock lock(Lock);
   Movement::MaxSpeeds maxSpeeds;
-  Virtuals(pState)->GetMaxSpeeds(pState, maxSpeeds);
+  Virtuals(pMovementState)->GetMaxSpeeds(pMovementState, maxSpeeds);
   AlignedPoint currentMaxRotationSpeed;
-  FUN_1424cb7b0(pState, maxSpeeds, currentMaxRotationSpeed);
+  FUN_1424cb7b0(pMovementState, maxSpeeds, currentMaxRotationSpeed);
   PlayerControlsMovementData previousFrameData;
   float angleThreshold = DAT_1436dec30 * DAT_1436dec88;
   float speedThreshold = maxSpeeds.Speeds[9] * DAT_1436deca0;
-  Virtuals(pState)->GetRotation(pState, previousFrameData.MovementRotation);
-  previousFrameData.fMovementSpeed = Virtuals(pState)->GetSpeed(pState);
-  Virtuals(pState)->GetRotationSpeed(pState, previousFrameData.RotationSpeed);
+  Virtuals(pMovementState)->GetRotation(pMovementState, previousFrameData.MovementRotation);
+  previousFrameData.fMovementSpeed = Virtuals(pMovementState)->GetSpeed(pMovementState);
+  Virtuals(pMovementState)->GetRotationSpeed(pMovementState, previousFrameData.RotationSpeed);
   AlignedPoint lastFrameOrientation_WS;
-  Virtuals(pState)->GetOrientation(pState, lastFrameOrientation_WS);
+  Virtuals(pMovementState)->GetOrientation(pMovementState, lastFrameOrientation_WS);
   bool playingIdle = CheckIdleState();
   PlayerControlsMovementData inputData(previousFrameData);
   inputData.fMovementSpeed = 0.0f;
@@ -250,7 +246,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
   IMovementPlayerControls *pControls = GetInterface<IMovementPlayerControls>(pRegisterInterface, DAT_1458e1b10);
   if (pControls) {
     PlayerControlsMovementData normalizedInput;
-    unsigned int id = Virtuals(pState)->GetId(pState);
+    unsigned int id = Virtuals(pMovementState)->GetId(pMovementState);
     pControls->GetInput(id, normalizedInput);
     if (normalizedInput.fMovementSpeed > 0.0f && previousFrameData.fMovementSpeed == 0.0f && !playingIdle &&
         pFilter && pFilter->DelayStart()) {
@@ -287,7 +283,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(MovementHandlerAgentUp
       }
     }
     speedVec = _mm_mul_ps(speedVec, _mm_set1_ps(speed));
-    if (speed > 0.0f && Virtuals(pState)->IsSprinting(pState))
+    if (speed > 0.0f && Virtuals(pMovementState)->IsSprinting(pMovementState))
       inputData.fMovementSpeed = maxSpeeds.Speeds[11];
     else
       inputData.fMovementSpeed = MovementUtils::ComputeCurrentSpeedForDirection(speedVec, maxSpeeds);

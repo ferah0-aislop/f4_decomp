@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1422b06e0
 namespace f4m_1422b06e0 {
@@ -500,15 +502,9 @@ protected:
 } // namespace fl
 } // namespace Instances
 
-class ValueStack {
-public:
-    unsigned char Data[32];
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class ValueRegisterFile {
-public:
-    unsigned char Data[40];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class VM : public NewOverrideBase<329> {
 public:
@@ -1254,15 +1250,9 @@ protected:
 } // namespace fl
 } // namespace Instances
 
-class ValueStack {
-public:
-    unsigned char Data[32];
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class ValueRegisterFile {
-public:
-    unsigned char Data[40];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class VM : public NewOverrideBase<329> {
 public:

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
@@ -144,16 +145,6 @@ public:
 
 namespace BSScript {
 
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiTypeID, unsigned __int64 ahHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& aruiTypeID) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 ahHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-};
 
 class IComplexType : public BSIntrusiveRefCounted
 {

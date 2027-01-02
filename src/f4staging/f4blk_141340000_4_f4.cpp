@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x141344010
 namespace f4m_141344010 {
@@ -325,17 +326,7 @@ namespace BSScript
         unsigned __int64 GetHandle() const;
     };
 
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& auiType) const;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const;
-        virtual unsigned __int64 EmptyHandle() const;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class IVirtualMachine
     {

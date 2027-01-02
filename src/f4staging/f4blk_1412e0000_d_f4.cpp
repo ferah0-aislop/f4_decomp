@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESForm.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412ed410
 namespace f4m_1412ed410 {
@@ -252,17 +253,7 @@ struct IHandleReaderWriter {
     virtual bool ReadHandle(const BSStorage& aStorage, uint64_t& aHandle) const;
 };
 
-// Makes object handles.
-class IObjectHandlePolicy {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual uint64_t EmptyHandle();
-};
+using ::BSScript::IObjectHandlePolicy;
 
 // The script virtual machine.
 class IVirtualMachine {

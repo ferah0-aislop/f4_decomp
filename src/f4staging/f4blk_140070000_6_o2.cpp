@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140070000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BGSPICKUPPUTDOWNSOUNDS_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -9,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BGSSaveGameBuffer.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140076000
 namespace f4m_140076000 {
@@ -799,15 +801,6 @@ public:
 
 static_assert(sizeof(IngredientFormLayout) == 0x150, "Ingredient sound component offset");
 
-// src: RTTI
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSPickupPutdownSounds();
-    virtual ~BGSPickupPutdownSounds();
-    class BGSSoundDescriptorForm* pickupSound;
-    class BGSSoundDescriptorForm* putdownSound;
-};
 
 // src: RTTI IngredientItem, slot 0
 class IngredientItem : public IngredientFormLayout, public BGSPickupPutdownSounds

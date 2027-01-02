@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x142739080
 namespace f4m_142739080 {
@@ -46,10 +47,7 @@ public:
 };
 
 namespace BSScript {
-struct IObjectHandlePolicy {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual unsigned __int64 EmptyHandle() const throw();
-};
+using ::BSScript::IObjectHandlePolicy;
 class ObjectTypeInfo {
 public:
     virtual ~ObjectTypeInfo() throw();

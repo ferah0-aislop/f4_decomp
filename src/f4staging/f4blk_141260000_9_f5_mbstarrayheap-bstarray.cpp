@@ -29,6 +29,9 @@
 #include "BIPED_OBJECT.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -478,11 +481,6 @@ class TESRaceForm : public BaseFormComponent
 
 
 
-// src: PDB 1.10.155 (class, base)
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (class, base)
 class TESBipedModelForm : public BaseFormComponent
@@ -501,11 +499,6 @@ private:
     uint8_t unknown008[0x8];
 };
 
-// src: PDB 1.10.155 (class, base)
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -518,11 +511,6 @@ private:
 };
 
 
-// src: PDB 1.10.155 (class, base)
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (class, base)
 class BGSModelMaterialSwap : public BaseFormComponent

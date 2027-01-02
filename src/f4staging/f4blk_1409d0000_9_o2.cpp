@@ -17,6 +17,9 @@
 #include "ContainerObject.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1409d9010
 namespace f4m_1409d9010 {
@@ -579,11 +582,6 @@ public:
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESBipedModelForm : public BaseFormComponent {
 public:
@@ -623,17 +621,8 @@ public:
 
 
 
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class IKeywordFormBase {
 public:
@@ -1213,11 +1202,6 @@ public:
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 class TESBipedModelForm : public BaseFormComponent {
 public:
@@ -1257,17 +1241,8 @@ public:
 
 
 
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    uint64_t uiUnknown08;  // meaning unknown
-};
 
 class IKeywordFormBase {
 public:

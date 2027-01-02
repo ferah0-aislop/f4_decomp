@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 
@@ -21,17 +22,6 @@ extern void FUN_1403f7960(TESObjectREFR *self, IAliasFunctor *apFunctor);
 extern char DAT_142d8ecb8[];
 
 namespace BSScript {
-struct IObjectHandlePolicy {
-public:
-  virtual ~IObjectHandlePolicy();
-  virtual void VFunc1();
-  virtual void VFunc2();
-  virtual void VFunc3();
-  virtual void VFunc4();
-  virtual void VFunc5();
-  virtual uint64_t GetInvalidHandle() const;
-  virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void *apObject) const;
-};
 } // namespace BSScript
 using BSScript::IObjectHandlePolicy;
 namespace BSContainer {

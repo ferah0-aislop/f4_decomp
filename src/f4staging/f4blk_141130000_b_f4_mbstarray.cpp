@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -12,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatRange.h"
 
 // @f4 0x14113b830
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -193,12 +195,6 @@ __forceinline CombatFlagsT<T> MakeFlags(T aFlags)
     return k;
 }
 
-class CombatRange {
-public:
-    CombatRange(float afMin, float afMax) : fMin(afMin), fMax(afMax) {}
-    float fMin;
-    float fMax;
-};
 
 class CombatCoverSearchData {
 public:

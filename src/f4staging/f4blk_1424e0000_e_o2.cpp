@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MovementAgent.h"
 
 // @f4 0x1424ee480
 namespace f4m_1424ee480 {
@@ -141,11 +142,6 @@ public:
     class Entry;
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    long refCount;
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -219,10 +215,10 @@ bool MovementControllerAI::GetMovementAgent(BSFixedString const& arAgentIdentifi
         MovementAgent* oldAgent = arRetAgent.pPtr;
         if (newAgent != oldAgent) {
             if (newAgent) {
-                _InterlockedIncrement(&newAgent->refCount);
+                _InterlockedIncrement(reinterpret_cast<long*>(&newAgent->uiRefCount));
             }
             arRetAgent.pPtr = newAgent;
-            if (oldAgent && _InterlockedDecrement(&oldAgent->refCount) == 0) {
+            if (oldAgent && _InterlockedDecrement(reinterpret_cast<long*>(&oldAgent->uiRefCount)) == 0) {
                 delete oldAgent;
             }
         }

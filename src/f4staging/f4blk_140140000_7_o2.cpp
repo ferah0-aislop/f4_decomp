@@ -14,6 +14,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140147050
 namespace f4m_140147050 {
@@ -475,14 +478,11 @@ class BGSIdleCollection {};
 class TESImageSpaceModifiableForm {};
 template<int Count> class TESImageSpaceModifiableCountForm {};
 class BGSMessageIcon {};
-class BGSPickupPutdownSounds {};
 class BGSSkinForm {};
-class BGSBlockBashData {};
 class BGSMenuDisplayObject {};
 class BGSAttackDataForm {};
 class BGSOverridePackCollection {};
 class BGSPerkRankArray {};
-class BGSInstanceNamingRulesForm {};
 class BGSPropertySheet {};
 
 extern void* FUN_140154b60(TESForm*, unsigned);

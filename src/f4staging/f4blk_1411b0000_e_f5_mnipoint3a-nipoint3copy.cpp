@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include <math.h>
@@ -10,6 +11,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "CombatRange.h"
 
 // @f4 0x1411be240
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -77,11 +79,6 @@ public:
   template <class T> T GetValue(const CombatBlackboardKey<T> &arKey) const;
 };
 
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-  CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-};
 template <class T> class CombatFlagsT {
 public:
   T Flags;

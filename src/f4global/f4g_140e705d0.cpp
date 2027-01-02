@@ -17,6 +17,7 @@
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
 #include "TESBoundObject.h"
+#include "BGSPickupPutdownSounds.h"
 
 // src: PC_PDB_2019 0x140e705d0
 
@@ -205,12 +206,6 @@ public:
     DestructibleObjectData* destructibleData;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
 
 

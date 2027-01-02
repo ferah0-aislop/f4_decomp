@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14273d1e0
 namespace f4m_14273d1e0 {
@@ -596,19 +597,8 @@ class Object;
 class ObjectTypeInfo;
 class ErrorLogger;
 class IMemoryPagePolicy;
-class IObjectHandlePolicy;
+using ::BSScript::IObjectHandlePolicy;
 
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy() throw();
-    virtual bool HandleIsType(unsigned int a_type, unsigned __int64 a_handle) const throw();
-    virtual bool GetHandleType(unsigned __int64 a_handle, unsigned int& a_type) const throw();
-    virtual bool IsHandleLoaded(unsigned __int64 a_handle) const throw();
-    virtual bool IsHandleObjectAvailable(unsigned __int64 a_handle) const throw();
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 a_handle) const throw();
-    virtual unsigned __int64 EmptyHandle() const throw();
-};
 
 class ObjectTypeInfo
 {

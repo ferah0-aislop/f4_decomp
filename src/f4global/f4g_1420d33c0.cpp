@@ -443,12 +443,6 @@ class FlashUI
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-};
-class VRFBase
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

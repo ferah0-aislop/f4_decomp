@@ -1264,9 +1264,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 class VRFBase
 {
 };
-class ValueRegisterFile : public VRFBase
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

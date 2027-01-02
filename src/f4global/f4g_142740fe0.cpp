@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 extern "C" float DAT_143845850;
 extern "C" __declspec(thread) int DAT_146a8c9c0;
@@ -57,15 +58,6 @@ public:
 
 namespace BSScript {
 
-struct IObjectHandlePolicy {
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int typeID, uint64_t handle) const = 0;
-    virtual bool GetHandleType(uint64_t handle, unsigned int& typeID) const = 0;
-    virtual bool IsHandleLoaded(uint64_t handle) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t handle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(uint64_t handle) const = 0;
-    virtual uint64_t EmptyHandle() const = 0;
-};
 
 class ObjectBindPolicy {
 public:

@@ -14,6 +14,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -27,6 +28,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatPathingGoalPolicy.h"
+#include "CombatRange.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -68,24 +70,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) { }
-
-    // The band cannot reach past a range the actor has no reason to cover at.
-    inline void LimitTo(float afMaxRange)
-    {
-        if (fMaxRange >= afMaxRange)
-            fMaxRange = afMaxRange;
-        if (fMinRange >= fMaxRange)
-            fMinRange = fMaxRange;
-    }
-
-    float fMinRange;
-    float fMaxRange;
-};
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>

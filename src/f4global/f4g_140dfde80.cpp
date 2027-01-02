@@ -19,6 +19,9 @@
 #include "TESDescription.h"
 #include "TESTexture.h"
 #include "TBO_InstanceData.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 class TESAmmo : public TESForm {
 public:
@@ -116,17 +119,7 @@ public:
     TESIcon Icon;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
 
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 class IKeywordFormBase {
 public:
@@ -142,10 +135,6 @@ public:
 
 
 class BGSInstanceNamingRules;
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
 
 class TESObjectWEAP
     : public TESBoundObject

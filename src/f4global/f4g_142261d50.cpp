@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 namespace Scaleform {
 
@@ -216,24 +218,7 @@ class FlashUI;
 class ASRefCountCollector;
 class XMLSupport;
 
-class ValueStack
-{
-    struct Page;
-    Value* Top;
-    Value* Base;
-    Page* CurrentPage;
-    Page* uiUnknown18; // meaning unknown
-};
 
-class ValueRegisterFile
-{
-    struct Page;
-    unsigned short Size;
-    Value* Registers;
-    unsigned uiUnknown10; // meaning unknown
-    Page* CurrentPage;
-    Page* uiUnknown20; // meaning unknown
-};
 
 class CallFrame
 {

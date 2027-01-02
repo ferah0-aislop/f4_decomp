@@ -10,6 +10,7 @@
 #include "BSTSingletonSDM.h"
 #include "NiPointer.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "CombatRange.h"
 
 // @f4 0x1411b3980
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -46,12 +47,6 @@ public:
     T Flags;
 };
 
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatCoverSearchData
 {

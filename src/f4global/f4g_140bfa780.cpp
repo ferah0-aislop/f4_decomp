@@ -2,6 +2,7 @@
 #include "TESForm.h"
 #include "Workshop_WorkshopMenuNode.h"
 #include "TESDescription.h"
+#include "BGSPickupPutdownSounds.h"
 
 class TESConditionItem;
 class ConstructibleItemArray;
@@ -9,13 +10,6 @@ class BGSSoundDescriptorForm;
 class BGSLocalizedString;
 class TESDataHandler;
 
-// src: RTTI and the recipe's inherited sound component.
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
 
 // src: PC_PDB_2019 0x140243fc0

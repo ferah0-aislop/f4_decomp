@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x14207c120
 namespace f4m_14207c120 {
@@ -501,12 +502,7 @@ public:
     uint64_t PageInfo;
 };
 
-class ValueRegisterFile {
-public:
-    void Reserve(uint16_t n);
-
-    uint64_t RegisterState[5];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class VMAbcFile {
 public:

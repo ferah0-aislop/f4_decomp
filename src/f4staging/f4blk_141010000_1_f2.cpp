@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "CombatRange.h"
 
 // @f4 0x141011200
 namespace f4m_141011200 {
@@ -23,9 +24,6 @@ struct NiPoint3 {
     return NiPoint3(x + p.x, y + p.y, z + p.z);
   }
   float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-};
-struct CombatRange {
-  float fMinRange, fMaxRange;
 };
 struct CombatCoverEdge {
   char hEdgeAndVertices[0x30];

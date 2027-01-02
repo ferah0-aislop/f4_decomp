@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiPointer.h"
 #include "TBO_InstanceData.h"
+#include "CombatRange.h"
 
 // @f4 0x1410b9320
 namespace f4m_1410b9320 {
@@ -403,11 +404,6 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
 };
 
-class CombatRange {
-public:
-    float minimum;
-    float maximum;
-};
 
 class CombatUtilities {
 public:
@@ -429,10 +425,10 @@ struct MeleeRangeFunctor {
     float operator()(const BGSObjectInstance& item) const {
         Actor* currentActor = actor;
         CombatRange range;
-        range.minimum = 0.0f;
-        range.maximum = 0.0f;
+        range.fMinRange = 0.0f;
+        range.fMaxRange = 0.0f;
         CombatUtilities::CalculateItemRanges(currentActor, item, range, 0);
-        return range.maximum;
+        return range.fMaxRange;
     }
 };
 

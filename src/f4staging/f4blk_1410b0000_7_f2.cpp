@@ -5,6 +5,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "CombatRange.h"
 
 // @f4 0x1410b7600
 namespace f4m_1410b7600 {
@@ -294,10 +295,6 @@ public:
   float gravity, speed;
   char collision[0xe8 - 0xcc];
   BGSExplosion *explosion;
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
 };
 class MagicItem {
 public:

@@ -8,6 +8,10 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x142186330
 namespace f4m_142186330 {
@@ -282,12 +286,7 @@ public:
     uint64_t Reserved1;
 };
 
-class ValueRegisterFile {
-public:
-    void Reserve(uint16_t n);
-
-    uint64_t RegData[5];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 struct ScopeStackType {
     UPInt GetSize() const { return Size; }
@@ -2606,43 +2605,10 @@ class FlashUI
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-public:
-    typedef Value ValueType;
-protected:
-    ValueType*  pCurrent;
-    ValueType*  pStack;
-};
-class ValueStack : public VSBase
-{
-public:
-    struct Page
-    {
-    };
-private:
-    Page*   pCurrentPage;
-    Page*   pReserved;
-};
-class VRFBase
-{
-public:
-    typedef Value ValueType;
-protected:
-    UInt16      ReservedNum;
-    ValueType*  pRF;
-};
-class ValueRegisterFile : public VRFBase
-{
-public:
-    struct Page
-    {
-    };
-private:
-    UInt16      MaxReservedPageSize;
-    Page*       pCurrentPage;
-    Page*       pReserved;
-};
+using ::Scaleform::GFx::AS3::VSBase;
+using ::Scaleform::GFx::AS3::ValueStack;
+using ::Scaleform::GFx::AS3::VRFBase;
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

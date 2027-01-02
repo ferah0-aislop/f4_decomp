@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1410b0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "BGSObjectInstance.h"
 #include "BSFastNavmeshTriHandle.h"
 #include "EDGE_EXTRA_INFO_TYPE.h"
+#include "CombatRange.h"
 
 // @f4 0x1410bc0c0
 namespace f4m_1410bc0c0 {
@@ -923,13 +925,6 @@ class Actor;
 class TESForm;
 
 
-class CombatRange {
-public:
-    CombatRange() : minRange(0.0f), maxRange(0.0f) {}
-
-    float minRange;            // +0x00
-    float maxRange;            // +0x04
-};
 
 class CombatUtilities {
 public:
@@ -1020,7 +1015,7 @@ uint32_t FUN_1410bcef0(EntryArray_1410bcef0& a_array, const Functor_1410bcef0& a
                 CombatRange range;
                 CombatUtilities::CalculateItemRanges(*actor, entry.item, range, 0);
                 float& best = *a_functor.best;
-                best = best > range.maxRange ? best : range.maxRange;
+                best = best > range.fMaxRange ? best : range.fMaxRange;
                 break;
             }
             default:

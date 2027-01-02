@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // src: PC_PDB_2019 0x142796430
 
@@ -138,12 +139,6 @@ namespace BSScript {
         BSFixedString name;
     };
 
-    class IObjectHandlePolicy {
-    public:
-        virtual void v0();
-        virtual void v1();
-        virtual bool GetHandleType(uint64_t handle, uint32_t& typeOut);
-    };
 
     namespace Internal {
         class VirtualMachine {

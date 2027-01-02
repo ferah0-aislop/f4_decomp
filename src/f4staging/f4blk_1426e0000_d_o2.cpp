@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <emmintrin.h>
 #include <type_traits>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426ed160
 namespace f4m_1426ed160 {
@@ -82,25 +83,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual void vf00();
-        virtual void vf01();
-        virtual void vf02();
-        virtual void vf03();
-        virtual void vf04();
-        virtual void vf05();
-        virtual void vf06();
-        virtual void vf07();
-        virtual void vf08();
-        virtual void vf09();
-        virtual void vf10();
-        virtual void vf11();
-        virtual void vf12();
-        virtual void vf13();
-        virtual void ReleaseHandle(uint64_t auiHandle);
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class Object
     {

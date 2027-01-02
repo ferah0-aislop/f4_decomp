@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "MovementAgent.h"
 
 // @f4 0x142542140
 namespace f4m_142542140 {
@@ -615,10 +616,6 @@ namespace f4m_142542640 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142542640(void*, MovementAgent* product)

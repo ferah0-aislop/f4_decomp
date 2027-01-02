@@ -40,6 +40,9 @@
 #include "BGSDestructibleObjectForm.h"
 #include "ATTACK_STATE_ENUM.h"
 #include "PROCESS_TYPE.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 class TESRace;
 
@@ -95,7 +98,6 @@ enum WEAPON_TYPE {};
 enum SOUND_LEVEL {};
 enum WEAPONHITBEHAVIOR {};
 class BGSAimModel;
-class BGSBlockBashData;
 class BGSImpactDataSet;
 class BGSMaterialSwap;
 class BGSSoundDescriptorForm;
@@ -119,26 +121,12 @@ class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;
 };
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-  BGSSoundDescriptorForm *pPickupSound;
-  BGSSoundDescriptorForm *pPutdownSound;
-};
 class BGSMaterialType;
-class BGSBlockBashData : public BaseFormComponent {
-public:
-  BGSImpactDataSet *pBlockBashImpactDataSet;
-  BGSMaterialType *pAltBlockMaterialType;
-};
 class BGSLocalizedStringDL {
 public:
   unsigned int uiID;
 };
 class BGSInstanceNamingRules;
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-  BGSInstanceNamingRules *pInstanceNamingRules;
-};
 class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
                       public TESIcon, public TESEnchantableForm, public BGSDestructibleObjectForm,
                       public BGSEquipType, public BGSPreloadable, public BGSMessageIcon,

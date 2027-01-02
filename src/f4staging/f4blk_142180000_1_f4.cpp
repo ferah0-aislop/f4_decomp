@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x1421811b0
 namespace f4m_1421811b0 {
@@ -597,12 +598,7 @@ public:
     uint64_t Reserved1;
 };
 
-class ValueRegisterFile {
-public:
-    void Reserve(uint16_t n);
-
-    uint64_t RegData[5];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 struct ScopeStackType {
     UPInt GetSize() const { return Size; }

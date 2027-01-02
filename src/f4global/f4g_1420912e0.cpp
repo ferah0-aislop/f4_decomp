@@ -8,6 +8,8 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 typedef __int64 ptrdiff_t;
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void* memcpy(void* dst, const void* src, size_t count);
@@ -966,35 +968,6 @@ protected:
 };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
-class VSBase {
-public:
-  typedef Value ValueType;
-protected:
-  ValueType* pCurrent;
-  ValueType* pStack;
-};
-class ValueStack : public VSBase {
-public:
-  struct Page { };
-private:
-  Page* pCurrentPage;
-  Page* pReserved;
-};
-class VRFBase {
-public:
-  typedef Value ValueType;
-protected:
-  UInt16 ReservedNum;
-  ValueType* pRF;
-};
-class ValueRegisterFile : public VRFBase {
-public:
-  struct Page { };
-private:
-  UInt16 MaxReservedPageSize;
-  Page* pCurrentPage;
-  Page* pReserved;
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 namespace ClassTraits {

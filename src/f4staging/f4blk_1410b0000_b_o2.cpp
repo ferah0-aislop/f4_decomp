@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1410b0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFASTNAVMESHTRIHANDLE_COPY_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSFastNavmeshTriHandle.h"
 #include "EDGE_EXTRA_INFO_TYPE.h"
+#include "CombatRange.h"
 
 // @f4 0x1410bb0b0
 namespace f4m_1410bb0b0 {
@@ -170,14 +172,6 @@ class BGSEquippedItem
 		BGSObjectInstance item;   // 00
 };
 
-class CombatRange
-{
-	public:
-		CombatRange() : fMinRange( 0.0f ), fMaxRange( 0.0f ) {}
-
-		float fMinRange;   // 0
-		float fMaxRange;   // 4
-};
 
 class CombatUtilities
 {

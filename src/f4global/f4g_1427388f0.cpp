@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSScript_IObjectHandlePolicy.h"
 
 extern "C"
 {
@@ -468,7 +469,6 @@ namespace BSScript
 {
     class ErrorLogger;
     struct IMemoryPagePolicy;
-    struct IObjectHandlePolicy;
     class ObjectBindPolicy;
     struct StatsEvent;
 
@@ -510,16 +510,6 @@ namespace BSScript
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spType;
     };
 
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual void vfn1() = 0;
-        virtual void vfn2() = 0;
-        virtual void vfn3() = 0;
-        virtual void vfn4() = 0;
-        virtual void vfn5() = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-    };
 }
 
 template <class TSmartPointer, int FlagCount>

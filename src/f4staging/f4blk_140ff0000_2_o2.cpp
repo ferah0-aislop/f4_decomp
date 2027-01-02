@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <float.h>
+#include "CombatRange.h"
 
 // @f4 0x140ff2030
 namespace f4m_140ff2030 {
@@ -26,17 +27,6 @@ struct NiPoint2
     float x, y;
 };
 
-struct CombatRange
-{
-    bool InRangeSquared(float distSq, float radius) const
-    {
-        float minDist = radius + fMin;
-        float maxDist = radius + fMax;
-        return distSq >= minDist * minDist && distSq <= maxDist * maxDist;
-    }
-    float fMin;     // 0xac
-    float fMax;     // 0xb0
-};
 
 struct ActorData
 {
@@ -104,8 +94,8 @@ bool CombatProjectileAimController::CheckRange()
     if (fTimeToUpdate < DAT_145ac7a08)
         UpdateAim();
     float radius = pActor->pData->fRadius;
-    float maxDist = radius + Range.fMax;
-    float minDist = radius + Range.fMin;
+    float maxDist = radius + Range.fMaxRange;
+    float minDist = radius + Range.fMinRange;
     float distSq = AnticipatedLocation.GetSquaredDistance(TargetLocation);
     return distSq >= minDist * minDist && !(distSq > maxDist * maxDist);
 }

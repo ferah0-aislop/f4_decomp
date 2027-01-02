@@ -25,6 +25,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 class TESAmmo;
 class BGSMaterialSwap;
@@ -96,20 +99,6 @@ class BGSPreloadable : public BaseFormComponent {
 class BGSMessageIcon : public BaseFormComponent {
 public:
     TESIcon Icon;   // 0x8
-};
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    BGSSoundDescriptorForm* pPickupSound;   // 0x8
-    BGSSoundDescriptorForm* pPutdownSound;   // 0x10
-};
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;   // 0x8
-    BGSMaterialType* pAltBlockMaterialType;   // 0x10
-};
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;   // 0x8
 };
 class TESImageSpaceModifiableForm : public BaseFormComponent {
 public:

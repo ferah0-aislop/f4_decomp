@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426e2070
 namespace f4m_1426e2070 {
@@ -150,17 +151,7 @@ namespace BSScript
         long iRefCount;   // 00
     };
 
-    // src: PC_PDB_2019 (BSScript::IObjectHandlePolicy, reduced)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();                                                         // 00
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const;        // 01
-        virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& arType) const;       // 02
-        virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const;                           // 03
-        virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const;                  // 04
-        virtual bool Unk_05(unsigned __int64 ahHandle);                                          // 05
-        virtual unsigned __int64 EmptyHandle() const;                                            // 06
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     // src: PC_PDB_2019 (BSScript::IVirtualMachine, reduced)
     class IVirtualMachine

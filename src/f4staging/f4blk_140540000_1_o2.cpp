@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x140541080
 namespace f4m_140541080 {
@@ -195,18 +196,7 @@ namespace BSScript
 class ObjectTypeInfo;
 class Variable;
 
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
-    virtual bool GetHandleType(uint64_t auiHandle, uint32_t& auiType) const;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
-    virtual bool IsHandleLoaded(uint64_t auiHandle) const;
-    virtual uint64_t EmptyHandle() const;
-    virtual uint64_t GetInvalidHandle() const;
-    virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IFunction
 {

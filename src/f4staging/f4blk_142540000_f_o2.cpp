@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "MovementAgent.h"
 
 // @f4 0x14254f0d0
 namespace f4m_14254f0d0 {
@@ -340,10 +341,6 @@ namespace f4m_14254f460 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_14254f460(void*, MovementAgent* product)

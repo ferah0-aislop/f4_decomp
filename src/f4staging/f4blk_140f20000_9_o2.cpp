@@ -4,28 +4,12 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x140f29870
 namespace f4m_140f29870 {
 // src: PC_PDB_2019 0x140f29870
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void FinishLoadGame();
-};
 
 template <size_t N>
 class BSTSmallArrayHeapAllocator {

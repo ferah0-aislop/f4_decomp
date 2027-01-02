@@ -8,6 +8,7 @@
 #include "OBJ_REFR.h"
 #include <intrin.h>
 #include "TESBoundObject.h"
+#include "CombatRange.h"
 
 // src: PDB 1.10.155 0x1410d2310 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -190,13 +191,6 @@ public:
     static float CalculateDistanceSquared(const TESObjectREFR* apRef1, const TESObjectREFR* apRef2);
 };
 
-// src: PDB 1.10.155 (members, the size, 0x8)
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 // src: PDB 1.10.155 (class, protected members)
 class CombatBehaviorFindObject

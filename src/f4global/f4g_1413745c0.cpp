@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 class GameVM;
 
@@ -48,17 +49,6 @@ public:
     virtual void DumpEventRelayInformationToLog(const char* apPrefix, uint64_t aObject, const BSFixedString& aScriptName) const;
 };
 
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t auiType, uint64_t aHandle) const;
-    virtual bool GetHandleType(uint64_t aHandle, uint32_t& auiType) const;
-    virtual bool IsHandleLoaded(uint64_t aHandle) const;
-    virtual bool IsHandleObjectAvailable(uint64_t aHandle) const;
-    virtual bool ShouldAttemptToCleanHandle(uint64_t aHandle) const;
-    virtual uint64_t EmptyHandle() const;
-};
 }
 
 namespace GameScript

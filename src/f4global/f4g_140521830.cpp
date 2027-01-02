@@ -6,6 +6,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "ScriptLocals.h"
 #include <functional>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // Only the reference is walked here.  // src: reasoned
 struct BGSRefAlias;
@@ -30,19 +31,6 @@ public:
 
 namespace BSScript
 {
-    // Turns an in-game object into the handle the VM uses.  // src: reasoned
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-    };
 
     // The script virtual machine; the slots this function calls are named.  // src: reasoned
     class IVirtualMachine : public BSIntrusiveRefCounted

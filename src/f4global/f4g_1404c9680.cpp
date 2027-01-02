@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 
 // The allocator behind BSTThreadScrapFunction: the thread's scrap heap.  // src: PDB 1.10.155
@@ -123,19 +124,6 @@ namespace BSScript
 {
     class Object;
 
-    // Turns an in-game object into the handle the VM uses.  // src: PDB 1.10.155
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-    };
 
     // The script virtual machine; only the slots this function calls are named.  // src: PDB 1.10.155
     class IVirtualMachine : public BSIntrusiveRefCounted

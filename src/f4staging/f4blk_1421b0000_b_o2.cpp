@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421b0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 
 // @f4 0x1421bb150
@@ -503,13 +504,8 @@ public:
 };
 
 // src: PC_PDB_2019 for the types, reasoned names for the storage fields.
-class ValueStack
-{
-    Value* pCurrent;
-    Value* pEnd;
-    Value* pPage;
-    void* pPages;
-};
+
+using ::Scaleform::GFx::AS3::ValueStack;
 
 class ValueRegisterFile
 {

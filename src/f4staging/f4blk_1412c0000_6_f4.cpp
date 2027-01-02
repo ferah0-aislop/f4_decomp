@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412c6340
 namespace f4m_1412c6340 {
@@ -701,17 +702,7 @@ namespace BSScript
 		void BindObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& arObject, unsigned __int64 auiHandle);
 	};
 
-	class IObjectHandlePolicy
-	{
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(uint32_t auiType, unsigned __int64 auiHandle) const;
-		virtual bool Vf10();
-		virtual bool Vf18();
-		virtual bool Vf20();
-		virtual bool Vf28();
-		virtual unsigned __int64 EmptyHandle() const;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 
 	class IVirtualMachine
 	{

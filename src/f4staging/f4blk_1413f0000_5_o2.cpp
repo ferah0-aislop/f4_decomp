@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413f5010
 namespace f4m_1413f5010 {
@@ -326,17 +327,7 @@ struct Variable {
     Object* object;
 };
 
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual void ReservedVirtual1();
-    virtual void ReservedVirtual2();
-    virtual void ReservedVirtual3();
-    virtual void ReservedVirtual4();
-    virtual void ReservedVirtual5();
-    virtual void ReservedVirtual6();
-    virtual uint64_t GetHandleForObject(uint32_t formType, const void* nativeObject);
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine {
 public:

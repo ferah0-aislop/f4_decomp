@@ -9,6 +9,8 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1420990c0
 namespace f4m_1420990c0 {
@@ -168,7 +170,7 @@ namespace Scaleform
             class VTable;
             struct TypeInfo;
 
-            class VSBase;
+            using ::Scaleform::GFx::AS3::VSBase;
             template <int Id>
             class RefCountCollector;
 
@@ -631,19 +633,8 @@ namespace Scaleform
                 Value This;
             };
 
-            // src: PDB 1.10.155 (class, members pCurrent and pStack)
-            class VSBase
-            {
-            protected:
-                Value* pCurrent;
-                Value* pStack;
-            };
 
-            // src: PDB 1.10.155 (class, base); the members after the base are one gap
-            class ValueStack : public VSBase
-            {
-                unsigned char unknown010[0x10];
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             // src: PDB 1.10.155 (class, base, members Flags and pVM, GetVM, IsDynamic); the members before Flags, between
             // them and after pVM are one gap each; the dynamic flag is 2 (a literal, the PDB lacks the enumerator)

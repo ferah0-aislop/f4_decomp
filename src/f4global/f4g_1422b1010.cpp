@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 namespace Scaleform {
 
@@ -493,15 +495,7 @@ protected:
 } // namespace fl
 } // namespace Instances
 
-class ValueStack {
-public:
-    unsigned char Data[32];
-};
 
-class ValueRegisterFile {
-public:
-    unsigned char Data[40];
-};
 
 class VM : public NewOverrideBase<329> {
 public:

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "GameScript_FormOrInventoryObj.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14143b010
 namespace f4m_14143b010 {
@@ -981,11 +982,7 @@ namespace BSScript {
 		bool bInstructionsValid;
 	};
 
-	class IObjectHandlePolicy {
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle) const;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 
 	class IVirtualMachine;
 

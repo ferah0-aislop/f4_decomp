@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "MovementAgent.h"
 
 // @f4 0x142554060
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
@@ -11,10 +12,6 @@ namespace f4m_142554060 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142554060(void*, MovementAgent* product)

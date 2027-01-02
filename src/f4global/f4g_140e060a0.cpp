@@ -24,6 +24,7 @@
 #include "CFilter.h"
 #include "NiColor.h"
 #include "TESModel.h"
+#include "BGSBlockBashData.h"
 
 // Q14: the game moves these point locals and temporaries with aligned 16-byte moves; the kit NiPoint3A declares no alignment
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -866,15 +867,6 @@ public:
     BSFixedString kMaterialName;   // 0x60
 };
 
-// src: PC_PDB_2019 (BGSBlockBashData: the impact data set at its offset)
-class BGSBlockBashData
-{
-public:
-    static const BGSBlockBashData* GetBlockBashDataForForm(TESForm* apForm, const TBO_InstanceData* apInstanceData);
-
-    uint64_t unk000;
-    BGSImpactDataSet* pImpactDataSet;   // 0x8
-};
 
 class BSTempEffectParticle
 {
@@ -1267,7 +1259,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           const BGSBlockBashData* pBlockBashData = BGSBlockBashData::GetBlockBashDataForForm(item.pObject, item.spInstanceData);
                           // Q14: the PDB does not list unarmed; the name is ours. An unnamed temporary does not match.
                           BGSObjectInstanceT<TESObjectWEAP> unarmed(GetVisualsRace()->GetUnarmedWeapon(), 0);
-                          pImpactDataSet = pBlockBashData ? pBlockBashData->pImpactDataSet : TESObjectWEAP::GetImpactDataSet(unarmed);
+                          pImpactDataSet = pBlockBashData ? pBlockBashData->pBlockBashImpactDataSet : TESObjectWEAP::GetImpactDataSet(unarmed);
                       }
                       else if (weapon.pObject)
                           pImpactDataSet = TESObjectWEAP::GetImpactDataSet(weapon);

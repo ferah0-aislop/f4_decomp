@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiObjectNET.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1414617b0
 namespace f4m_1414617b0 {
@@ -476,17 +477,7 @@ public:
     ObjectTypeInfo* typeInfo; // 08
 };
 
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
-    virtual bool Unk03();
-    virtual bool Unk04();
-    virtual bool Unk05();
-    virtual uint64_t EmptyHandle();
-    virtual uint64_t GetHandleForObject(uint32_t typeId, const void* object);
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IObjectBindPolicy;
 

@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSGraphics_SetRenderTargetMode.h"
 #include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_CubeMapRenderTargetProperties.h"
 
 // @f4 0x141d32090
 namespace f4m_141d32090 {
@@ -455,12 +456,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -836,12 +832,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -3215,12 +3206,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -3654,12 +3640,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -4419,12 +4400,7 @@ struct DepthStencilTargetProperties
     bool sampleable, htile, stencil, depth16;
 };
 
-struct CubeMapRenderTargetProperties
-{
-    unsigned width, height, format, samples;
-    bool sampleable;
-    int alias, alias360, group360, tileHeight360;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 // src: PC_PDB_2019 0x141d32d80
 class RenderTargetManager

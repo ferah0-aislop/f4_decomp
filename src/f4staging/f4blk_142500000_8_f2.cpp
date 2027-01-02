@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x142508810
 namespace f4m_142508810 {
@@ -87,14 +88,6 @@ private:
 };
 
 struct IMovementState;
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-
-protected:
-    unsigned int refCount;
-    const IMovementState* movementState;
-};
 
 struct IMovementPlannerAgent { virtual ~IMovementPlannerAgent(); };
 struct IMovementPathManagerAgent { virtual ~IMovementPathManagerAgent(); };

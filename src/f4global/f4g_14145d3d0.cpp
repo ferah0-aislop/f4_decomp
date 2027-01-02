@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 
 class BSFixedString;
@@ -478,18 +479,6 @@ public:
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-    };
 }
 
 namespace GameScript

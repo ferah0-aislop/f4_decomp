@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412ea010
 namespace f4m_1412ea010 {
@@ -610,23 +611,7 @@ class TESObjectREFR;
 
 namespace BSScript
 {
-    // src: PC_PDB_2019 (BSScript::IObjectHandlePolicy; slot names from GameScript::HandlePolicy's vtable)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();                                                         // 00
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const;        // 01
-        virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& arType) const;       // 02
-        virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const;                           // 03
-        virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const;                  // 04
-        virtual bool Unk_05(unsigned __int64 ahHandle);                                          // 05
-        virtual unsigned __int64 EmptyHandle() const;                                            // 06
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const;   // 07
-        virtual void Unk_08();                                                                   // 08
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 ahHandle) const;              // 09
-        virtual void Unk_0A();                                                                   // 0a
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 ahHandle) const;        // 0b
-        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 ahHandle) const; // 0c
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     // src: PC_PDB_2019 (BSScript::IVirtualMachine, reduced)
     class IVirtualMachine

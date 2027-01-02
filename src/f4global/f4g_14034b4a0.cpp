@@ -17,6 +17,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 
 
@@ -101,20 +104,6 @@ class BGSMessageIcon : public BaseFormComponent {
 public:
   TESIcon Icon;
   static void LoadMessageIcon(BGSMessageIcon *apIcon, TESFile *apFile);
-};
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-  BGSSoundDescriptorForm *pPickupSound;
-  BGSSoundDescriptorForm *pPutdownSound;
-};
-class BGSBlockBashData : public BaseFormComponent {
-public:
-  BGSImpactDataSet *pBlockBashImpactDataSet;
-  BGSMaterialType *pAltBlockMaterialType;
-};
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-  BGSInstanceNamingRules *pInstanceNamingRules;
 };
 class BGSAttachParentArray : public BaseFormComponent {
 public:

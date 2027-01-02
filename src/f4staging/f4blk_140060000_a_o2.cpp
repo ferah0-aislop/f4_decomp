@@ -13,6 +13,7 @@
 #include "MagicItem.h"
 #include "BGSEquipType.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14006a180
 namespace f4m_14006a180 {
@@ -138,11 +139,6 @@ public:
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 class BGSCraftingUseSound : public BaseFormComponent
 {

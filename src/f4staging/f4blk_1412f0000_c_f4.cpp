@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412fcbf0
 namespace f4m_1412fcbf0 {
@@ -69,17 +70,7 @@ public:
 namespace BSScript
 {
 	class Object;
-	class IObjectHandlePolicy
-	{
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const = 0;
-		virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& aruiType) const = 0;
-		virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-		virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-		virtual bool ShouldAttemptToCleanHandle(unsigned __int64 ahHandle) const = 0;
-		virtual unsigned __int64 EmptyHandle() const = 0;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 }
 
 template <class Key, class Value, class Storage>
@@ -369,17 +360,7 @@ public:
 namespace BSScript
 {
 	class Object;
-	class IObjectHandlePolicy
-	{
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const = 0;
-		virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& aruiType) const = 0;
-		virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-		virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-		virtual bool ShouldAttemptToCleanHandle(unsigned __int64 ahHandle) const = 0;
-		virtual unsigned __int64 EmptyHandle() const = 0;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 }
 
 template <class Key, class Value, class Storage>
@@ -669,17 +650,7 @@ public:
 namespace BSScript
 {
 	class Object;
-	class IObjectHandlePolicy
-	{
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const = 0;
-		virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& aruiType) const = 0;
-		virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-		virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-		virtual bool ShouldAttemptToCleanHandle(unsigned __int64 ahHandle) const = 0;
-		virtual unsigned __int64 EmptyHandle() const = 0;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 }
 
 template <class Key, class Value, class Storage>

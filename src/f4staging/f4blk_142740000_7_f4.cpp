@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x142747290
 namespace f4m_142747290 {
@@ -318,11 +319,7 @@ class IVMObjectBindInterface { public: virtual ~IVMObjectBindInterface(); };
 class IVMSaveLoadInterface { public: virtual ~IVMSaveLoadInterface(); };
 class IVMDebugInterface { public: virtual ~IVMDebugInterface(); };
 
-class IObjectHandlePolicy {
-public:
-    VSLOT(0) VSLOT(1) VSLOT(2) VSLOT(3) VSLOT(4) VSLOT(5)
-    virtual unsigned __int64 EmptyHandle() const;   // +0x30
-};
+using ::BSScript::IObjectHandlePolicy;
 
 template <class T> class BSTSmartPointer {
 public:

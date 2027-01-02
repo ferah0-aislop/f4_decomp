@@ -8,6 +8,7 @@
 #include "f4_common.h"
 #include "NiPoint3A.h"
 #include "IMovementState.h"
+#include "MovementAgent.h"
 
 // @f4 0x14254f960
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -73,12 +74,6 @@ struct MovementHandlerOutputDataSmallDelta {
 };
 struct MovementTweenerAgentOutputData {
     NiPoint3 translation, rotation;
-};
-class MovementAgent {
-  public:
-    virtual ~MovementAgent();
-    unsigned refCount;
-    IMovementState *pMovementState;
 };
 struct IMovementTweenerAgent {
     virtual void Update(const MovementHandlerOutputDataSmallDelta &,

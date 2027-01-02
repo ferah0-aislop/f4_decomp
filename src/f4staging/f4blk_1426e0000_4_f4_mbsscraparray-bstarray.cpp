@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426e40e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -37,15 +38,7 @@ public:
 // two used slots land at the game's vtable offsets (0x30 and 0x198).
 namespace BSScript {
 struct IHandleReaderWriter;
-struct IObjectHandlePolicy {
-  virtual ~IObjectHandlePolicy();
-  virtual void Slot1() = 0;
-  virtual void Slot2() = 0;
-  virtual void Slot3() = 0;
-  virtual void Slot4() = 0;
-  virtual void Slot5() = 0;
-  virtual unsigned __int64 EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 class IVirtualMachine {
 public:
   virtual ~IVirtualMachine();

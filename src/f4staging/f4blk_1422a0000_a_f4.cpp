@@ -6,6 +6,8 @@
 #include <string.h>
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1422aa310
 namespace f4m_1422aa310 {
@@ -1042,24 +1044,9 @@ public:
 };
 } }
 
-class ValueStack
-{
-    struct Page;
-    Value* Top;
-    Value* Base;
-    Page* CurrentPage;
-    Page* uiUnknown18; // meaning unknown
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class ValueRegisterFile
-{
-    struct Page;
-    unsigned short Size;
-    Value* Registers;
-    unsigned uiUnknown10; // meaning unknown
-    Page* CurrentPage;
-    Page* uiUnknown20; // meaning unknown
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class CallFrame
 {

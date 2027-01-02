@@ -24,6 +24,7 @@
 #include "NiPointer.h"
 #include "BSIntrusiveRefCounted.h"
 #include "TBO_InstanceData.h"
+#include "CombatRange.h"
 
 // src: PC_PDB_2019 0x1410ce5f0 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and parameter names and the layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -473,14 +474,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x60, the nested ObjectData and SearchData; the ObjectArray member is at the start)
-class CombatRange
-{
-public:
-    float Interpolate(float afFraction) const { return fMinRange + afFraction * (fMaxRange - fMinRange); }
 
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatBehaviorFindObject
 {

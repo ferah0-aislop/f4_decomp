@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1427962a0
 namespace f4m_1427962a0 {
@@ -154,26 +155,7 @@ public:
     void CastToString(char* buffer, uint32_t bufferSize, bool quoteStrings) const;
 };
 
-// src: modding community (vtable order: ConvertHandleToString is slot 15)
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown0A();
-    virtual void Unknown0B();
-    virtual void Unknown0C();
-    virtual void Unknown0D();
-    virtual void Unknown0E();
-    virtual void ConvertHandleToString(uint64_t handle, BSFixedString& name) const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 // src: modding community (vtable order: GetObjectHandlePolicy is slot 52); the earlier slots are not modelled yet
 class IVirtualMachine {

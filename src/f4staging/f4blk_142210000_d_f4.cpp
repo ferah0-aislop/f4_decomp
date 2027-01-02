@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_142210000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 
 // @f4 0x14221df10
@@ -332,21 +335,9 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
+            using ::Scaleform::GFx::AS3::VSBase;
 
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             class VRFBase
             {
@@ -355,16 +346,7 @@ namespace Scaleform
                 UPInt ReservedNum;
             };
 
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
+            using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
             class CallFrame
             {

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "CombatRange.h"
 
 // @f4 0x1410b98c0
 namespace f4m_1410b98c0 {
@@ -45,7 +46,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
         return EquippedIterator(!size ? 0 : static_cast<const EquippedItem*>(data) + size);
     }
 };
-class CombatRange { public: float fMinRange, fMaxRange;  };
 class CombatUtilities {
 public:
     static bool IsOffensiveItem(const BGSObjectInstance&) throw();

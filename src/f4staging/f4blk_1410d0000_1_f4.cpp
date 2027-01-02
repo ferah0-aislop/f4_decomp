@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1410d0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatRange.h"
 
 // @f4 0x1410d1ed0
 namespace f4m_1410d1ed0 {
@@ -124,11 +126,6 @@ public:
   NiPoint3 position;
   void *world;
   BGSWorldLocation() : world(0) {}
-};
-class CombatRange {
-public:
-  float min, max;
-  CombatRange() : min(0), max(0) {}
 };
 extern float FUN_140d864d0(Actor const *self);
 extern float FUN_1411dac00(class Actor *apActor, int aeSpeed);

@@ -5,6 +5,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -19,6 +20,7 @@
 #include "Setting.h"
 #include "TESObjectREFR.h"
 #include "MagicTarget.h"
+#include "CombatRange.h"
 
 // @f4 0x14118e490
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -176,16 +178,6 @@ public:
     T Flags;
 };
 
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-    // Q14: inline accessor, as in CombatBehaviorAcquireOptimalRange::Enter of the same file (0x14118db80): read
-    // through it, the maximum is taken before the other arguments, which is the order the game loads them in.
-    float QMaxRange() const { return fMaxRange; }
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatState
 {

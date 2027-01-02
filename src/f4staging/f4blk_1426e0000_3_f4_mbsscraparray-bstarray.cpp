@@ -10,6 +10,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426e3e90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -178,17 +179,7 @@ struct IHandleReaderWriter
     virtual uint16_t GetHandleVersion() const;
 };
 
-class IObjectHandlePolicy
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual uint64_t EmptyHandle() const;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine
 {

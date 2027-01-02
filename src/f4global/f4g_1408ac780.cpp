@@ -1,11 +1,13 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "AITimer.h"
 #include "Actor.h"
 #include "BSPathingLocation.h"
 #include <float.h>
 #include <new>
+#include "CombatRange.h"
 class CombatState {
 public:
     char UnreachableTargetArray[0x18];
@@ -178,7 +180,6 @@ public:
     T bits;
     CombatFlagsT(T flags) : bits(flags) {}
 };
-class CombatRange;
 class CombatCoverSearchData {
 public:
     ActorHandle hActor;
@@ -207,11 +208,6 @@ public:
     CombatCoverSearch *spCoverSearch;
     CombatCoverLocation *spCoverLocation;
     CombatCoverSearchResult(CombatCoverSearch *);
-};
-class CombatRange {
-public:
-    float fMinRange, fMaxRange;
-    CombatRange(float a, float b) : fMinRange(a), fMaxRange(b) {}
 };
 struct CombatCoveredPathParameters {
     float fromStart, fromGoal, heading;

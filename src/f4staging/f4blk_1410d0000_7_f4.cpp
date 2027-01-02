@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
+#include "CombatRange.h"
 
 // @f4 0x1410d74c0
 namespace f4m_1410d74c0 {
@@ -172,7 +173,6 @@ public:
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 extern const NiPoint3 DAT_145c08da0;
-struct CombatRange { float fMinRange, fMaxRange; };
 extern const CombatRange DAT_145a5cd90;
 
 class Actor {

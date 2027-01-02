@@ -21,6 +21,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "CombatRange.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -318,13 +319,6 @@ public:
     T iFlags;
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
 class NiPoint3

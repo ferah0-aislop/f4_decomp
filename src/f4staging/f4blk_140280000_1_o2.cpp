@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include <cstdint>
 #include "BSFixedString.h"
+#include "MovementAgent.h"
 
 // @f4 0x140281220
 namespace f4m_140281220 {
@@ -127,13 +128,6 @@ public:
 class IMovementState;
 class TESObjectREFR;
 
-// A part of a movement controller.  src: PC_PDB_2019 MovementAgent
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent();
-
-    const IMovementState* pMovementState;
-};
 
 // The interface of a movement handler.  src: RTTI (IMovementHandlerAgent)
 class IMovementHandlerAgent {

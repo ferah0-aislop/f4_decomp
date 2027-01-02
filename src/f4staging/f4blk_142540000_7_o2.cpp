@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142540000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MovementAgent.h"
 
 
 // @f4 0x142547010
@@ -409,10 +410,6 @@ namespace f4m_142547a10 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142547a10(void*, MovementAgent* product)
@@ -833,10 +830,6 @@ namespace f4m_142547f10 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142547f10(void*, MovementAgent* product)

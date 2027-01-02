@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413a90c0
 namespace f4m_1413a90c0 {
@@ -1050,17 +1051,7 @@ public:
     ObjectTypeInfo* typeInfo; // 08
 };
 
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
-    virtual bool IsHandleObjectAvailable(uint64_t handle);
-    virtual bool Unk03();
-    virtual bool Unk04();
-    virtual bool Unk05();
-    virtual uint64_t EmptyHandle();
-    virtual uint64_t GetHandleForObject(uint32_t typeId, const void* object);
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IObjectBindPolicy;
 

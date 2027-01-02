@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_AS3_VSBase.h"
 
 // @f4 0x1420ab130
 namespace f4m_1420ab130 {
@@ -660,21 +661,7 @@ namespace Scaleform
                 };
             }
 
-            // stand-in: the value stack keeps a pointer to its top value
-            class VSBase
-            {
-            public:
-                Value& Top() const { return *pCurrent; }
-                __forceinline void PopBack()
-                {
-                    Top().ReleaseIfRefCounted();
-                    --pCurrent;
-                }
-                // drops the top without releasing it (its reference was picked)
-                __forceinline void Drop() { --pCurrent; }
-
-                Value* pCurrent;
-            };
+            using ::Scaleform::GFx::AS3::VSBase;
 
             namespace Instances
             {

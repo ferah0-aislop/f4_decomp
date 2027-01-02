@@ -5,6 +5,8 @@
 #include <new>
 #include <xmmintrin.h>
 #include <string.h>
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
 
 // @f4 0x142080150
 namespace f4m_142080150 {
@@ -93,11 +95,7 @@ public:
     char data[0x20];
 };
 
-class VRFBase
-{
-public:
-    char pad00[0x10];
-};
+using ::Scaleform::GFx::AS3::VRFBase;
 
 class ValueRegisterFile : public VRFBase
 {
@@ -187,12 +185,7 @@ namespace Scaleform
                 void* value[2];
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pReserved;
-            };
+            using ::Scaleform::GFx::AS3::VSBase;
 
             class ValueStack : public VSBase
             {

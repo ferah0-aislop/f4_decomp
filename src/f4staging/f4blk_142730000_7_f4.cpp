@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MEM_CONTEXT.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x142737720
 namespace f4m_142737720 {
@@ -259,17 +260,7 @@ namespace BSScript
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spType;    // 08
     };
 
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) const = 0;
-        virtual void VirtualSlot02() = 0;
-        virtual void VirtualSlot03() = 0;
-        virtual void VirtualSlot04() = 0;
-        virtual void VirtualSlot05() = 0;
-        virtual uint64_t EmptyHandle() const = 0;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class IVirtualMachine
     {

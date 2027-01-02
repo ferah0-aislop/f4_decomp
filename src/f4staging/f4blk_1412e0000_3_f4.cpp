@@ -17,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412e37c0
 namespace f4m_1412e37c0 {
@@ -695,11 +696,7 @@ public:
 };
 
 namespace BSScript {
-// src: PC_PDB_2019 (BSScript::IObjectHandlePolicy)
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-};
+using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript {

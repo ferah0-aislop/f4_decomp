@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "MovementAgent.h"
 
 // @f4 0x142505860
 namespace f4m_142505860 {
@@ -99,14 +100,6 @@ public:
     T* ptr;
 };
 
-// src: PC_PDB_2019 (class name)
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 // src: PC_PDB_2019 (class name)
 class IMovementPlannerAgent {
@@ -441,13 +434,6 @@ public:
     uint8_t unknown098[0xa8];
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-
-    uint8_t unknown008[0x10];
-};
 
 struct IMovementPlannerAgent
 {
@@ -652,11 +638,6 @@ public:
     T* get() const { return pPtr; }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t pad08[2];
-};
 
 class IMovementPlannerAgent {
 public:

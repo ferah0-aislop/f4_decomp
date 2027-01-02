@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1427053e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -129,28 +130,7 @@ namespace BSScript
         } uData;   // 0x00
     };
 
-    // src: PDB 1.10.155 (struct IObjectHandlePolicy, the virtual destructor and the virtual slots in declaration order with their
-    // parameters; the size, 0x8)
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& aruiType) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
-        virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 auiHandle) const = 0;
-        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual void PersistHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ReleaseHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ConvertHandleToString(unsigned __int64 auiHandle, BSFixedString& arsString) const = 0;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     // src: PDB 1.10.155 (class Object, the bit fields and members at their offsets, the destructor, GetHandle, IncRef, DecRef, the static
     // operator delete and pHandlePolicy; the size, 0x30)

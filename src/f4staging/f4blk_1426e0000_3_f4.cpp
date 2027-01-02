@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426e3670
 namespace f4m_1426e3670 {
@@ -41,19 +42,7 @@ void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aValue, unsigned int aui
 }
 
 namespace BSScript {
-// src: PC_PDB_2019 (class name)
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t auiType, unsigned __int64 auiHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 auiHandle, uint32_t& auiType) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-    virtual unsigned __int64 GetHandleForObject(uint32_t auiType, const void* apObject) const = 0;
-    virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 // src: PC_PDB_2019 (class name); only the slots used here are named.
 class IVirtualMachine {
@@ -526,19 +515,7 @@ void GenerateCRC(unsigned int& auiCRC, unsigned __int64 aValue, unsigned int aui
 }
 
 namespace BSScript {
-// src: PC_PDB_2019 (class name)
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t auiType, unsigned __int64 auiHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 auiHandle, uint32_t& auiType) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-    virtual unsigned __int64 GetHandleForObject(uint32_t auiType, const void* apObject) const = 0;
-    virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 // src: PC_PDB_2019 (class name); only the slots used here are named.
 class IVirtualMachine {

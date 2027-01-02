@@ -11,6 +11,7 @@
 #include "AITimer.h"
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "CombatRange.h"
 
 // @f4 0x1411bd670
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -302,15 +303,6 @@ public:
     T Flags;
 };
 
-class CombatRange
-{
-public:
-    static const CombatRange ZERO;
-    static const CombatRange INFINITE_RANGE;
-
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatCoverSearchData
 {

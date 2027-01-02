@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "MovementAgent.h"
 
 // @f4 0x140f3a020
 namespace f4m_140f3a020 {
@@ -601,11 +602,6 @@ public:
     uint32_t refCount;  // 00
 };
 
-// src: RTTI (.?AVMovementAgent@@)
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent() {}
-};
 
 // src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
 // this creator made: deletes it through its virtual destructor.

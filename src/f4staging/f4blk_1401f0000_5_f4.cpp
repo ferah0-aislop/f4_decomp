@@ -15,6 +15,7 @@
 #include "HandleManager.h"
 #include "TESDescription.h"
 #include "WARNING_TYPES.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1401f53c0
 namespace f4m_1401f53c0 {
@@ -378,14 +379,6 @@ public:
 };
 
 class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds {
-public:
-    virtual ~BGSPickupPutdownSounds();
-
-private:
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
 
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {

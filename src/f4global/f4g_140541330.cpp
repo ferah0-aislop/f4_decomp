@@ -1,24 +1,13 @@
 #include "f4_common.h"
 #include "BSScript_IVirtualMachine.h"
 #include "ScriptLocals.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 class BGSBaseAlias;
 class TESForm;
 
 namespace BSScript
 {
-    // src: RTTI (0x143815448) and vtable layout (0x142d92298)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiTypeID, unsigned __int64 ahHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& aruiTypeID) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 ahHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiTypeID, const void* apObject) const = 0;
-    };
 
     // src: RTTI; slot 1 returns the Papyrus function name.
     class IFunction : public BSIntrusiveRefCounted

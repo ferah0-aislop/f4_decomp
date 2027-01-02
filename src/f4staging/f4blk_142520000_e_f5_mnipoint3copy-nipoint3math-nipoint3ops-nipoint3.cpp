@@ -13,6 +13,7 @@
 #include <utility>
 #include "BSPathingLocation.h"
 #include "IMovementState.h"
+#include "MovementAgent.h"
 
 // @f4 0x14252e6e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -155,11 +156,6 @@ struct MovementPathManagerAgentReturnData {
     float fFailureRadius;
 };
 
-struct MovementAgent {
-    virtual ~MovementAgent();
-    long uiRefCount;
-    IMovementState *pMovementState;
-};
 
 struct IMovementPathManagerAgent {
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &,

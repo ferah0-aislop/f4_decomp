@@ -16,6 +16,9 @@
 #include "BGSEquipType.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140bd5720
 namespace f4m_140bd5720 {
@@ -68,17 +71,7 @@ class BGSMessageIcon : public BaseFormComponent
     uint64_t uiUnknown10; // meaning unknown
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-    uint64_t uiUnknown10; // meaning unknown
-};
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
@@ -87,10 +80,6 @@ class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 };
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint64_t uiUnknown8; // meaning unknown
-};
 
 class TESObjectWEAP :
     public TESBoundObject,

@@ -7,6 +7,7 @@
 #include <DirectXMath.h>
 #include <intrin.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "MovementAgent.h"
 
 // @f4 0x142548030
 namespace f4m_142548030 {
@@ -469,10 +470,6 @@ namespace f4m_142548470 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142548470(void*, MovementAgent* product)
@@ -1072,10 +1069,6 @@ namespace f4m_142548ab0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142548ab0(void*, MovementAgent* product)
@@ -1546,10 +1539,6 @@ namespace f4m_142548fa0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142548fa0(void*, MovementAgent* product)

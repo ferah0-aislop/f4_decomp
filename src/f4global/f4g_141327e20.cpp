@@ -11,6 +11,7 @@
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // Sets the thread's memory context for the scope and restores it on exit.
 struct MemoryContextScope
@@ -311,18 +312,6 @@ namespace BSScript
         virtual ~IStackCallbackFunctor();
     };
 
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void vf01();
-        virtual void vf02();
-        virtual void vf03();
-        virtual void vf04();
-        virtual void vf05();
-        virtual unsigned __int64 EmptyHandle() const;
-        virtual unsigned __int64 GetHandleForObject(unsigned int aTypeID, const void* apObject) const;
-    };
 
     class IVirtualMachine : public BSIntrusiveRefCounted
     {

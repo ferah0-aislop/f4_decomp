@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x14206b430
 namespace f4m_14206b430 {
@@ -538,7 +539,7 @@ namespace AS3
 {
 
 class Value;
-class ValueRegisterFile;
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 class MemoryHeap;
 class VMAbcFile;
 class Traits;
@@ -584,11 +585,6 @@ public:
     void ReleaseReserved(Value* value);
 };
 
-class ValueRegisterFile
-{
-public:
-    void ReleaseReserved(unsigned short count);
-};
 
 class MethodBodyInfo
 {

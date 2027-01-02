@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14131f2f0
 namespace f4m_14131f2f0 {
@@ -153,26 +154,7 @@ namespace BSScript
         };
     }
 
-    class IObjectHandlePolicy
-    {
-    public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void ConvertHandleToString(unsigned __int64 aHandle, BSFixedString& arString) const;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class IVirtualMachine
     {

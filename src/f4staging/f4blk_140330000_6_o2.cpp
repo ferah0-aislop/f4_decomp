@@ -15,6 +15,7 @@
 #include "BGSKeywordForm.h"
 #include "TESTexture.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140336050
 namespace f4m_140336050 {
@@ -29,7 +30,6 @@ struct BGSMessageIcon;
 struct BGSMod__Template__Items;
 struct BGSModelMaterialSwap;
 struct BGSPerk;
-struct BGSPickupPutdownSounds;
 struct BGSSoundDescriptorForm;
 struct BGSTransform;
 struct BSResource__ID;
@@ -129,11 +129,6 @@ static_assert(offsetof(BGSModelMaterialSwap, NumMaterials) == 43, "NumMaterials 
 static_assert(offsetof(BGSModelMaterialSwap, cFlags) == 44, "cFlags offset");
 static_assert(offsetof(BGSModelMaterialSwap, pSwapForm) == 48, "pSwapForm offset");
 static_assert(offsetof(BGSModelMaterialSwap, fColorRemappingIndex) == 56, "fColorRemappingIndex offset");
-struct BGSPickupPutdownSounds {
-    uint8_t pad_0[8];
-    BGSSoundDescriptorForm *pPickupSound;
-    BGSSoundDescriptorForm *pPutdownSound;
-};
 static_assert(sizeof(BGSPickupPutdownSounds) == 24, "size of BGSPickupPutdownSounds");
 static_assert(offsetof(BGSPickupPutdownSounds, pPickupSound) == 8, "pPickupSound offset");
 static_assert(offsetof(BGSPickupPutdownSounds, pPutdownSound) == 16, "pPutdownSound offset");

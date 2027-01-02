@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "MovementAgent.h"
 
 // @f4 0x142b3f0c0
 namespace f4m_142b3f0c0 {
@@ -12,10 +13,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -86,10 +83,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -160,10 +153,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -234,10 +223,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;

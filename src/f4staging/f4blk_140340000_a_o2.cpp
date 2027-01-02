@@ -14,6 +14,9 @@
 #include "BGSMod_Template_Items.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14034a2c0
 namespace f4m_14034a2c0 {
@@ -247,25 +250,10 @@ public:
     uint64_t unk08, unk10;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
-
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
+
 
 // The first part of the class: up to the components this function returns.
 class TESObjectWEAP :

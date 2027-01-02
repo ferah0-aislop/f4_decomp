@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x142550140
 namespace f4m_142550140 {
@@ -727,10 +728,6 @@ namespace f4m_142550930 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142550930(void*, MovementAgent* product)

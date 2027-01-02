@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatRange.h"
 
 // @f4 0x14100a0f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -37,13 +38,6 @@ public:
     unsigned int uiIndex;
 };
 
-// src: PC_PDB_2019 (CombatRange)
-class CombatRange
-{
-public:
-    float fMin;
-    float fMax;
-};
 
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)

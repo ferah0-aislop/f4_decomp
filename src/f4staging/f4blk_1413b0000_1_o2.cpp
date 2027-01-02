@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413b1150
 namespace f4m_1413b1150 {
@@ -247,22 +248,7 @@ namespace BSScript {
 		unsigned __int64 uiValue;
 	};
 
-	class IObjectHandlePolicy {
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle) const;
-		virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle) const;   // slot 2? see below
-		virtual bool IsHandleLoaded(unsigned __int64 aHandle) const;
-		virtual void* Unused4();
-		virtual void* Unused5();
-		virtual void* Unused6();
-		virtual void* Unused7();
-		virtual void* Unused8();
-		virtual void* Unused9();
-		virtual void* Unused10();
-		virtual void* Unused11();
-		virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 aHandle) const;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 
 	class IVirtualMachine;
 

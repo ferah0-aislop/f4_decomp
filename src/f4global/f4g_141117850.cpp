@@ -265,14 +265,6 @@ public:
 	NiPointer<CombatPathController> spNextController;
 };
 
-class CombatRange
-{
-public:
-	CombatRange(float afMin, float afMax) : fMin(afMin), fMax(afMax) {}
-
-	float fMin;
-	float fMax;
-};
 
 class CombatApproachTargetPathController : public CombatPathController
 {

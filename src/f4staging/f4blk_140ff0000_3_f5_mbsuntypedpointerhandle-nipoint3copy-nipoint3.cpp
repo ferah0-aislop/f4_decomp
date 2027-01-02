@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "ACTOR_LOS_LOCATION.h"
+#include "CombatRange.h"
 
 // @f4 0x140ff3930
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -214,13 +215,6 @@ public:
     uint8_t unknown330[0x160];
 };
 
-// src: PDB 1.10.155 (class, members; the size, 0x8)
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 // src: PDB 1.10.155 (base, the nested enumeration FLAGS with its enumerators, members at their offsets, QFlag with its
 // parameter, SetFlag, GetAttacker, GetTarget; the size, 0x40)

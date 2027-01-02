@@ -2,6 +2,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "TESDescription.h"
+#include "BGSPickupPutdownSounds.h"
 template <class T> class NiPointer;
 #include "Workshop_WorkshopMenuNode.h"
 
@@ -9,12 +10,6 @@ class BGSComponent;
 class BGSSoundDescriptorForm;
 class HandleManager;
 
-// src: RTTI and the recipe's component layout
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 
 
 namespace BGSTypedFormValuePair

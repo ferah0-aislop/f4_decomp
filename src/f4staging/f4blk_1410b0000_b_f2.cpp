@@ -1,17 +1,13 @@
 // src/f4staging/f4blk_1410b0000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "CombatRange.h"
 
 
 // @f4 0x1410bb020
 namespace f4m_1410bb020 {
 typedef uint64_t code_t(...);
 
-struct CombatRange
-{
-    float minRange; // +0x0
-    float maxRange; // +0x4
-};
 
 struct LambdaClosure
 {
@@ -48,11 +44,6 @@ uint64_t LambdaClosure::FUN_1410bb020(uint64_t apArg2)
 namespace f4m_1410bb320 {
 typedef uint64_t code_t(...);
 
-struct CombatRange
-{
-    float minRange; // +0x0
-    float maxRange; // +0x4
-};
 
 struct LambdaClosure
 {

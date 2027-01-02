@@ -1063,9 +1063,6 @@ namespace Classes { namespace fl_gfx
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "CombatRange.h"
 
 // @f4 0x1410cdf70
 namespace f4m_1410cdf70 {
@@ -249,13 +250,6 @@ extern float DAT_143724aa0;
 extern float DAT_143724a70;
 extern float DAT_143724ae8;
 
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-  float Interpolate(float fraction) const {
-    return fMinRange + fraction * (fMaxRange - fMinRange);
-  }
-};
 class CombatBehaviorFindObject {
 public:
   class SearchData {

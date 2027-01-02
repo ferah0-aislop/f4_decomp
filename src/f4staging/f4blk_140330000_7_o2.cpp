@@ -13,6 +13,7 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140337140
 namespace f4m_140337140 {
@@ -128,11 +129,6 @@ public:
     uint64_t unk08, unk10;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 
 class BGSFeaturedItemMessage : public BaseFormComponent

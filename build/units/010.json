@@ -835,7 +835,7 @@
 "?DAT_14671e578@f4m_14143b550@@3PEAUHandlePolicy_14143b550@1@EA":"0x14671e578",
 "?DAT_14671e578@f4m_14143b610@@3_KA":"0x14671e578",
 "?DAT_14671e578@f4m_14143b780@@3PEAXEA":"0x14671e578",
-"?DAT_14671e578@f4m_14143bc00@@3PEAVIObjectHandlePolicy@BSScript@1@EA":"0x14671e578",
+"?DAT_14671e578@f4m_14143bc00@@3PEAUIObjectHandlePolicy@BSScript@@EA":"0x14671e578",
 "?FUN_1400431d0@f4m_14143b8f0@@YAPEAXPEAXHPEBDHH@Z":"0x1400431d0",
 "?FUN_1404de1a0@f4m_14143b190@@YAIPEBX@Z":"0x1404de1a0",
 "?FUN_1404de1a0@f4m_14143b250@@YAIPEBX@Z":"0x1404de1a0",
@@ -9194,7 +9194,7 @@
 },
 {
 "address":"0x141461c30",
-"symbol":"?BindScriptObjectToNative_141461c30@f4m_141461c30@@YAXPEAPEAVObject@BSScript@1@PEBXPEAVIObjectHandlePolicy@31@PEAVIVirtualMachine@31@@Z",
+"symbol":"?BindScriptObjectToNative_141461c30@f4m_141461c30@@YAXPEAPEAVObject@BSScript@1@PEBXPEAUIObjectHandlePolicy@3@PEAVIVirtualMachine@31@@Z",
 "size":202
 },
 {
@@ -14818,7 +14818,7 @@
 },
 {
 "address":"0x14147bbd0",
-"symbol":"?GetObjectA@DistanceEventData@Internal@GameScript@f4m_14147bbd0@@CA_N_KAEBUIObjectHandlePolicy@BSScript@4@AEAPEAVTESObjectREFR@4@@Z",
+"symbol":"?GetObjectA@DistanceEventData@Internal@GameScript@f4m_14147bbd0@@CA_N_KAEBUIObjectHandlePolicy@BSScript@@AEAPEAVTESObjectREFR@4@@Z",
 "size":208
 },
 {

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // src: PC_PDB_2019 0x14208be80 (function name, parameter names, local names, the traits, machine and element layouts)
 namespace Scaleform
@@ -1561,14 +1562,6 @@ class ClassClass : public Traits
 
 extern const TypeInfo DAT_142ebdf70;
 
-// Q14: the value containers of the machine, members named by offset where the debug information gives no name here
-struct ValueStack
-{
-  Value* pCurrent;
-  void* pCurrentPage;
-  void* pReservedPage;
-  MemoryHeap* pHeap;
-};
 
 struct ValueRegisterFile
 {

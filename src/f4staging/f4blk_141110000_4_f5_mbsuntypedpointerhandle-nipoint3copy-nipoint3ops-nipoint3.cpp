@@ -11,6 +11,7 @@
 #include "BSPathingLocation.h"
 #include "NiPointer.h"
 #include "Actor.h"
+#include "CombatRange.h"
 
 // @f4 0x141114140
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -320,10 +321,6 @@ protected:
     NiPoint3 target;
 };
 
-struct CombatRange {
-    float minimum;
-    float maximum;
-};
 
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicyLocation {
     NiPointer<CombatAimController> spAimController;
@@ -342,7 +339,7 @@ class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicy
     {
         const NiPoint3 delta = point - target;
         const float distance = delta.Dot(delta);
-        return distance >= Square(MaximumRange.minimum) && distance <= Square(MaximumRange.maximum);
+        return distance >= Square(MaximumRange.fMinRange) && distance <= Square(MaximumRange.fMaxRange);
     }
 
     // Q14: Build the firing position before the target lookup.

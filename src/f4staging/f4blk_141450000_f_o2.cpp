@@ -7,6 +7,7 @@
 #include <functional>
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14145f480
 namespace f4m_14145f480 {
@@ -772,18 +773,7 @@ public:
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript

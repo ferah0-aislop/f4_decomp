@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "CombatRange.h"
 
 // @f4 0x1410fa710
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -88,10 +89,6 @@ public:
   ActorHandle hAttacker, hTarget;
   char updateState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;
-};
-class CombatRange {
-public:
-  float min, max;
 };
 
 class CombatBehaviorController {
@@ -186,7 +183,7 @@ void CombatBehaviorBackoff::Enter() {
     CombatAIFormulas::CalcAdvanceRanges(attacker, target, advanceRanges);
     NiPoint3 pos = attacker->data.Location;
     NiPoint3 vec = pos - targetPos;
-    reach += advanceRanges.min;
+    reach += advanceRanges.fMinRange;
     float threshold = DAT_14371ea10 * reach;
     if (vec.x * vec.x + vec.y * vec.y + vec.z * vec.z < threshold * threshold) {
       reach -= vec.UnitizeGetLength();

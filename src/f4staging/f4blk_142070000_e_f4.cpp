@@ -9,6 +9,10 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_PickType.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x14207e100
 namespace f4m_14207e100 {
@@ -2493,35 +2497,10 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 class FlashUI { };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
-class VSBase {
-public:
-  typedef Value ValueType;
-protected:
-  ValueType*  pCurrent;
-  ValueType*  pStack;
-};
-class ValueStack : public VSBase {
-public:
-  struct Page { };
-private:
-  Page*   pCurrentPage;
-  Page*   pReserved;
-};
-class VRFBase {
-public:
-  typedef Value ValueType;
-protected:
-  UInt16      ReservedNum;
-  ValueType*  pRF;
-};
-class ValueRegisterFile : public VRFBase {
-public:
-  struct Page { };
-private:
-  UInt16      MaxAllocatedPageSize;
-  Page*       pCurrentPage;
-  Page*       pReserved;
-};
+using ::Scaleform::GFx::AS3::VSBase;
+using ::Scaleform::GFx::AS3::ValueStack;
+using ::Scaleform::GFx::AS3::VRFBase;
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
 template<class C, int SID = Stat_Default_Mem> class AbcMultinameHash { };

@@ -22,6 +22,9 @@
 #include "BGSKeywordForm.h"
 #include "TESDescription.h"
 #include "TESTexture.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14015c940
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -268,28 +271,11 @@ public:
     TESIcon Icon;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
-
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
+
 
 class TBO_InstanceData
 {

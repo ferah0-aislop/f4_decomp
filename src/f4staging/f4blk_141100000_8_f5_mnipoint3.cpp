@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141100000_8_f5_mnipoint3.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -10,6 +11,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatRange.h"
 
 // @f4 0x141108670
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -125,11 +127,6 @@ struct ActorRef {
 
 template <class T> inline T Min(T a, T b) { return (a < b) ? a : b; }
 
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-  CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {}
-};
 struct AITimer {
   float fStartTime, fTargetTime;
 };

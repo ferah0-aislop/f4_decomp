@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <xmmintrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x142503110
 namespace f4m_142503110 {
@@ -478,10 +479,6 @@ namespace f4m_1425035c0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_1425035c0(void*, MovementAgent* product)

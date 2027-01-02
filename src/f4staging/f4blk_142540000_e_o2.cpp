@@ -9,6 +9,7 @@
 #include "IMovementInterface.h"
 #include "BSFixedString.h"
 #include <DirectXMath.h>
+#include "MovementAgent.h"
 
 // @f4 0x14254e0c0
 namespace f4m_14254e0c0 {
@@ -522,10 +523,6 @@ namespace f4m_14254e6a0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_14254e6a0(void*, MovementAgent* product)

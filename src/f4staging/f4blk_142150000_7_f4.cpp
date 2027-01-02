@@ -585,9 +585,6 @@ namespace Scaleform { namespace GFx { namespace AS3
 class VSBase
 {
 };
-class ValueStack : public VSBase
-{
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

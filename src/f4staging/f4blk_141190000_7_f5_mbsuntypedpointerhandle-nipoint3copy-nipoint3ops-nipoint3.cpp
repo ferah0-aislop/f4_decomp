@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSFASTNAVMESHTRIHANDLE_CONSTRUCTOR_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "NiPointer.h"
@@ -17,6 +18,7 @@
 #include <math.h>
 #include "BSFastNavmeshTriHandle.h"
 #include "CombatPathingGoalPolicy.h"
+#include "CombatRange.h"
 
 // @f4 0x1411971c0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -148,11 +150,6 @@ public:
   unsigned uiFlags;
 };
 
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-  CombatRange(float a, float b) : fMinRange(a), fMaxRange(b) {}
-};
 template <class T> class CombatFlagsT {
 public:
   T flags;

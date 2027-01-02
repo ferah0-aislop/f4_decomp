@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "MovementAgent.h"
 
 // @f4 0x1424f1060
 namespace f4m_1424f1060 {
@@ -339,13 +340,6 @@ struct BSScrapArray
     char pad1c[4];
 };
 
-struct MovementAgent
-{
-    void* m_vtable;
-    volatile long m_refCount;
-    char pad[4];
-    void* pMovementState;
-};
 
 struct ActiveAgentSmartPtr
 {
@@ -354,14 +348,14 @@ struct ActiveAgentSmartPtr
     ActiveAgentSmartPtr(MovementAgent* p) throw() : m_p(p)
     {
         if (p)
-            _InterlockedIncrement(&p->m_refCount);
+            _InterlockedIncrement(reinterpret_cast<volatile long*>(&p->uiRefCount));
     }
     ~ActiveAgentSmartPtr() throw() {}
 };
 
 static inline void releaseAgent(MovementAgent* p) throw()
 {
-    if (p && _InterlockedDecrement(&p->m_refCount) == 0)
+    if (p && _InterlockedDecrement(reinterpret_cast<volatile long*>(&p->uiRefCount)) == 0)
         ((void (*)(MovementAgent*, int))(*(void***)p)[0])(p, 1);
 }
 

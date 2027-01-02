@@ -17,6 +17,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "PROCESS_TYPE.h"
+#include "CombatRange.h"
 
 // @f4 0x1411ba4e0
 namespace f4m_1411ba4e0 {
@@ -559,10 +560,6 @@ public:
   char cacheState[0x178 - 0x94];
   Actor *spCachedAttacker, *spCachedTarget;
   void ChangeProcessLevel(PROCESS_TYPE, PROCESS_TYPE);
-};
-class CombatRange {
-public:
-  float min, max;
 };
 class CombatTargetLocation;
 class CombatBehaviorController {

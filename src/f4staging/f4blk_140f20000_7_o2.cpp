@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "Actor.h"
+#include "MovementAgent.h"
 
 // @f4 0x140f27010
 namespace f4m_140f27010 {
@@ -492,10 +493,6 @@ extern InterfaceID DAT_146594918, DAT_146594690, DAT_145ad2ff8, DAT_145ad3000,
 struct MovementInterface {
   void *methods;
 };
-struct MovementAgent {
-  virtual ~MovementAgent();
-  long references;
-};
 struct LockGuard {
   BSSpinLock *held;
   LockGuard(BSSpinLock &lock) : held(&lock) { held->Lock(); }
@@ -513,7 +510,7 @@ static void clearAgents(AgentArray *agents) {
       size_t remaining = count;
       do {
         MovementAgent *agent = *item;
-        if (agent && !_InterlockedDecrement(&agent->references))
+        if (agent && !_InterlockedDecrement(reinterpret_cast<long*>(&agent->uiRefCount)))
           delete agent;
         ++item;
       } while (--remaining);

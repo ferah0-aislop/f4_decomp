@@ -3,6 +3,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray_inst.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0, template<class> class T1> class BSTSmartPointer;
@@ -10,23 +11,7 @@ template<class T0, template<class> class T1> class BSTSmartPointer;
 namespace BSScript
 {
 // How the script VM turns game objects into handles and back. Only the slot used here is named, after the override
-// in the shared symbol map (?GetObjectForHandle@HandlePolicy@GameScript@@UEBAPEAXI_K@Z, slot 0x60).
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const;   // 0x60
-};
+
 
 // The script VM (reference counted); only the slot used here is named (by use, as in the other script files).
 class IVirtualMachine

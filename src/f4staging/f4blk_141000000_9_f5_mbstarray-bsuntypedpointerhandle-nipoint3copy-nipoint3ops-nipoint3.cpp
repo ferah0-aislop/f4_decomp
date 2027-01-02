@@ -5,6 +5,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "AITimeStamp.h"
@@ -15,6 +16,7 @@
 #include <math.h>
 #include "BGSEquipIndex.h"
 #include "ACTOR_LOS_LOCATION.h"
+#include "CombatRange.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -191,11 +193,6 @@ public:
       Flags &= ~aFlag;
   }
 };
-class CombatRange {
-public:
-  float fMin, fMax;
-  CombatRange() : fMin(0.0f), fMax(0.0f) {}
-};
 inline float NiMax(float a, float b) { return a > b ? a : b; }
 inline float NiAbs(float a) { return fabsf(a); }
 extern const float DAT_142c48d68;
@@ -327,8 +324,8 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
                                                                       sptarget.actor);
   if (!apCombatController->pCombatState->bTargetVisible) {
     apCombatController->pCombatState->GetTargetLastSuspectedLocation(ThreatLocation);
-    OptimalRange.fMin = 0.0f;
-    MaximumRange.fMin = 0.0f;
+    OptimalRange.fMinRange = 0.0f;
+    MaximumRange.fMinRange = 0.0f;
   }
   if (Flags.IsSet(1)) {
     if (apCombatController->pAimControllerOwner) {

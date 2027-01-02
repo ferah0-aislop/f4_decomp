@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142060000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_GFX_AS3_VALUESTACK_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x14206e0b0
 namespace f4m_14206e0b0 {
@@ -461,11 +463,7 @@ public:
     ~CallFrame() throw();
     char state[0x88];
 };
-class ValueStack {
-public:
-    ~ValueStack() throw();
-    void *a, *b, *c, *d;
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 class ValueRegisterFile {
 public:
     ~ValueRegisterFile() throw();

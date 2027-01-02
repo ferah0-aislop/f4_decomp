@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "MovementAgent.h"
 
 
 // @f4 0x1424f9020
@@ -263,10 +264,6 @@ namespace f4m_1424f92d0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_1424f92d0(void*, MovementAgent* product)

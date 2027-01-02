@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSInventoryList.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412e2370
 namespace f4m_1412e2370 {
@@ -631,14 +632,7 @@ inline Actor* AsActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? stat
 
 namespace BSScript
 {
-// src: PC_PDB_2019 (BSScript::IObjectHandlePolicy)
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-    virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript

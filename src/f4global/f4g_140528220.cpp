@@ -11,6 +11,7 @@
 #include <memory>
 #include <type_traits>
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // src: PDB 1.10.155. Intrusive ownership calls the pointed-to object's reference-count operations.
 template<class T>
@@ -87,18 +88,6 @@ public:
 
 namespace BSScript
 {
-    // src: PDB 1.10.155. Handle policy slots through GetHandleForObject.
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int type, unsigned __int64 handle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 handle, unsigned int& type) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 handle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 handle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 handle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int type, const void* object) const = 0;
-    };
 
     // src: PC_PDB_2019 0x1426e3bc0
     class ObjectBindPolicy

@@ -21,6 +21,9 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "IKeywordFormBase.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1409d7010
 namespace f4m_1409d7010 {
@@ -967,12 +970,6 @@ public:
     DestructibleObjectData* pData;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
 
 class TESModel : public BaseFormComponent
 {
@@ -1033,12 +1030,6 @@ public:
     uint32_t uiArmorType;
 };
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -1061,11 +1052,6 @@ public:
 };
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
 
 class TESObjectARMO :
     public TESBoundObject,

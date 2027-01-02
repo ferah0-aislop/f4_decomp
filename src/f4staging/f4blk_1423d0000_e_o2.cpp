@@ -5,6 +5,9 @@
 #include <atomic>
 #include "Scaleform_Render_BlurFilterModeFlags.h"
 #include "Scaleform_Render_FilterType.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1423de1f0
 namespace f4m_1423de1f0 {
@@ -446,21 +449,9 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
+            using ::Scaleform::GFx::AS3::VSBase;
 
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             class VRFBase
             {
@@ -469,16 +460,7 @@ namespace Scaleform
                 UPInt ReservedNum;
             };
 
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
+            using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
             class CallFrame
             {

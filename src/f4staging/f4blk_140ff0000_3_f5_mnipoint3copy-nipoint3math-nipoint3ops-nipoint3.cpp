@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "ACTOR_LOS_LOCATION.h"
+#include "CombatRange.h"
 
 // @f4 0x140ff3d40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -122,10 +123,6 @@ public:
 };
 
 extern float DAT_145ac7a08;
-class CombatRange {
-public:
-    float fMin, fMax;
-};
 class CombatProjectileAimController : public CombatAimController {
 public:
     class BGSProjectile *pProjectile;

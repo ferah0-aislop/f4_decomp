@@ -16,6 +16,7 @@
 #include "BSTArray_inst.h"
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // src: PC_PDB_2019 0x1426e2b50 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -585,7 +586,6 @@ namespace BSScript
     class IHandleReaderWriter;
     class MergedBoundScript;
     class Object;
-    struct IObjectHandlePolicy;
 
     // src: PC_PDB_2019 0x1426ff320 (ClearProperties), 0x1426fec80 (Copy), 0x1426fee70 (MakeDiff), 0x1426ff040 (operator==);
     // src: PDB 1.10.155 (class, the base, the members, the destructor, the enumerators, Copy, MakeDiff, operator== and operator delete)
@@ -616,26 +616,6 @@ namespace BSScript
         unsigned int uiPropertyCount : 29;
     };
 
-    // src: PDB 1.10.155 (struct, the virtual functions with their parameters)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& auiType) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
-        virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 auiHandle) const = 0;
-        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual void PersistHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ReleaseHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ConvertHandleToString(unsigned __int64 auiHandle, BSFixedString& akString) const = 0;
-    };
 
     class IVMObjectBindInterface;
 

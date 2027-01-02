@@ -6,21 +6,12 @@
 #include "ScriptLocals.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 namespace BSScript
 {
 // src: PC_PDB_2019 0x142d92298 (??_7IObjectHandlePolicy@BSScript@@6B@)
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy() {}
-    virtual bool HandleIsType(unsigned int auiType, uint64_t auiHandle) const = 0;
-    virtual bool GetHandleType(uint64_t auiHandle, unsigned int& aruiType) const = 0;
-    virtual bool IsHandleLoaded(uint64_t auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
-    virtual void Unk28() = 0;
-    virtual uint64_t EmptyHandle() const = 0;
-    virtual uint64_t GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
-};
+
 }
 
 template <>

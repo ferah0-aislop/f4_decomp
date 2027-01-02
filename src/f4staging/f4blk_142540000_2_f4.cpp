@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "MovementAgent.h"
 
 // @f4 0x142542f70
 namespace f4m_142542f70 {
@@ -63,12 +64,6 @@ public:
     T* pPtr;
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    void* pUnknown08;
-    void* pUnknown10;
-};
 
 class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };

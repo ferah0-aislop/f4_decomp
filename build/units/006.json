@@ -1206,7 +1206,7 @@
 "symbols":{
 "??0CombatTargetPtr@f4m_14088e990@@QEAA@AEBVCombatTargetPtrProxy@1@@Z":"0x1408aab30",
 "?ChangeGunState@Actor@f4m_14088e990@@QEAA_NW4GUN_STATE@2@@Z":"0x140e05100",
-"?CheckAlternateTarget@CombatTacticalUtilities@f4m_14088e990@@SA_NAEAVActor@2@0AEAVTESObjectREFR@2@AEBVCombatRange@2@@Z":"0x1409b5e20",
+"?CheckAlternateTarget@CombatTacticalUtilities@f4m_14088e990@@SA_NAEAVActor@2@0AEAVTESObjectREFR@2@AEBVCombatRange@@@Z":"0x1409b5e20",
 "?DAT_14371e098@f4m_14088e990@@3MB":"0x14371e098",
 "?DAT_1437255b0@f4m_14088e990@@3MB":"0x1437255b0",
 "?DAT_1437255c8@f4m_14088e990@@3MB":"0x1437255c8",
@@ -1214,7 +1214,7 @@
 "?DAT_1438cce04@f4m_14088e990@@3V?$BSPointerHandle@VActor@f4m_14088e990@@V?$BSUntypedPointerHandle@$0BF@$04@@@1@B":"0x1438cce04",
 "?DAT_145ac7a08@f4m_14088e990@@3MA":"0x145ac7a08",
 "?FUN_140023870@f4m_14088e990@@YA_NAEBV?$BSPointerHandle@VActor@f4m_14088e990@@V?$BSUntypedPointerHandle@$0BF@$04@@@1@AEAV?$NiPointer@VActor@f4m_14088e990@@@1@@Z":"0x140023870",
-"?FindAlternateTarget@CombatTacticalUtilities@f4m_14088e990@@SAPEAVTESObjectREFR@2@AEAVActor@2@0AEBVCombatRange@2@@Z":"0x1409b5d90",
+"?FindAlternateTarget@CombatTacticalUtilities@f4m_14088e990@@SAPEAVTESObjectREFR@2@AEAVActor@2@0AEBVCombatRange@@@Z":"0x1409b5d90",
 "?GetDesiredGunState@CombatBehaviorContextGun@f4m_14088e990@@QEBA?AW4GUN_STATE@2@XZ":"0x14088f050",
 "?GetFullStance@Actor@f4m_14088e990@@QEBA?AVActorStance@2@XZ":"0x140db8e40",
 "?GetHandle@TESObjectREFR@f4m_14088e990@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@f4m_14088e990@@V?$BSUntypedPointerHandle@$0BF@$04@@@2@XZ":"0x140411410",
@@ -42299,7 +42299,7 @@
 "functions":[
 {
 "address":"0x1409b6040",
-"symbol":"?CalculateAlternateTargetDPS@CombatTacticalUtilities@f4m_1409b6040@@SAMAEAVActor@2@0AEAVTESObjectREFR@2@AEBVCombatRange@2@@Z",
+"symbol":"?CalculateAlternateTargetDPS@CombatTacticalUtilities@f4m_1409b6040@@SAMAEAVActor@2@0AEAVTESObjectREFR@2@AEBVCombatRange@@@Z",
 "size":1047
 }
 ],
@@ -45386,7 +45386,7 @@
 "?GetOrCreateStream@BSResource@f4m_1409c2bd0@@YA?AW4ErrorCode@1@PEBDAEAV?$BSTSmartPointer@VStream@BSResource@f4m_1409c2bd0@@UBSTSmartPointerIntrusiveRefCount@3@@2@_NPEAVLocation@12@@Z":"0x141b7d440",
 "?InitSDM@MovementAgentSaveLoadCompatibility@f4m_1409c2e90@@YAXXZ":"0x14252f780",
 "?QLength@BSFixedString@@QEBAIXZ":"0x141b42170",
-"?RegisterSaveType@MovementAgent@f4m_1409c2e90@@SAXEAEBVBSFixedString@@@Z":"0x1424e6dc0",
+"?RegisterSaveType@MovementAgent@@SAXEAEBVBSFixedString@@@Z":"0x1424e6dc0",
 "?UpdateInitState@MemoryManager@f4m_1409c2bd0@@KAXPEADPEAI@Z":"0x141b0f450",
 "_tls_index":"0x1467347b4",
 "atexit":"0x142936bcc"

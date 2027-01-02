@@ -38,13 +38,6 @@ public:
     unsigned int uiIndex;
 };
 
-// src: PC_PDB_2019 (CombatRange)
-class CombatRange
-{
-public:
-    float fMin;
-    float fMax;
-};
 
 
 // src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)

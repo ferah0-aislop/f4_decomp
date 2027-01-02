@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x14207a290
 namespace f4m_14207a290 {
@@ -463,11 +464,7 @@ namespace Scaleform
                 Value* pStack;
             };
 
-            // src: PDB 1.10.155 (class, base); the members after the base are one gap
-            class ValueStack : public VSBase
-            {
-                unsigned char unknown010[0x10];
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             // src: PDB 1.10.155 (constructor from the stack: takes the top value and drops it from the stack)
             inline Value::Value(VSBase& stack)

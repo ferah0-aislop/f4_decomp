@@ -14,6 +14,9 @@
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
 #include "BIPED_OBJECT.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -109,24 +112,10 @@ class BGSMessageIcon : public BaseFormComponent
     TESIcon messageIcon;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
-
-class BGSBlockBashData : public BaseFormComponent
-{
-    BGSImpactDataSet* blockBashImpactData;
-    BGSMaterialType* blockBashMaterial;
-};
 
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    BGSInstanceNamingRules* namingRules;
-};
+
 
 class TESAmmo : public TESBoundObject
 {

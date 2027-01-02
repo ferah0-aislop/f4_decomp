@@ -7,6 +7,7 @@
 #include <functional>
 #include <utility>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x141378650
 namespace f4m_141378650 {
@@ -171,26 +172,7 @@ public:
 
 namespace BSScript
 {
-	class IObjectHandlePolicy
-	{
-	public:
-		virtual ~IObjectHandlePolicy();
-		virtual void Unk08();
-		virtual void Unk10();
-		virtual void Unk18();
-		virtual void Unk20();
-		virtual void Unk28();
-		virtual void Unk30();
-		virtual void Unk38();
-		virtual void Unk40();
-		virtual void Unk48();
-		virtual void Unk50();
-		virtual void Unk58();
-		virtual void Unk60();
-		virtual void Unk68();
-		virtual void Unk70();
-		virtual void ConvertHandleToString(unsigned __int64 aHandle, BSFixedString& arString) const;
-	};
+	using ::BSScript::IObjectHandlePolicy;
 
 	class VirtualMachine
 	{

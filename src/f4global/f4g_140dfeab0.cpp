@@ -24,6 +24,9 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "BGSKeywordForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 class AIProcess;
 class Actor;
@@ -267,24 +270,10 @@ public:
     TESIcon Icon;
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
-
-class BGSBlockBashData : public BaseFormComponent {
-public:
-    BGSImpactDataSet* pBlockBashImpactDataSet;
-    BGSMaterialType* pAltBlockMaterialType;
-};
 
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-public:
-    BGSInstanceNamingRules* pInstanceNamingRules;
-};
+
 
 class TESObjectWEAP
     : public TESBoundObject

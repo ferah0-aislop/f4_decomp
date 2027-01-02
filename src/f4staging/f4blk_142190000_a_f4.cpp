@@ -5,6 +5,8 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x14219a2e0
 namespace f4m_14219a2e0 {
@@ -1302,27 +1304,8 @@ private:
     Page*   pCurrentPage;
     Page*   pReserved;
 };
-class VRFBase
-{
-public:
-    typedef Value ValueType;
-protected:
-    UInt16      ReservedNum;
-    ValueType*  pRF;
-};
-class ValueRegisterFile : public VRFBase
-{
-public:
-    struct Page
-    {
-    };
-public:
-    void Reserve(UInt16 n);
-private:
-    UInt16      MaxReservedPageSize;
-    Page*       pCurrentPage;
-    Page*       pReserved;
-};
+using ::Scaleform::GFx::AS3::VRFBase;
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

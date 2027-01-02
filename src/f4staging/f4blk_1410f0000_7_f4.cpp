@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "PROCESS_TYPE.h"
+#include "CombatRange.h"
 
 // @f4 0x1410f7450
 namespace f4m_1410f7450 {
@@ -120,10 +121,6 @@ public:
   Actor *spCachedAttacker, *spCachedTarget;
   void ChangeProcessLevel(PROCESS_TYPE, PROCESS_TYPE);
 };
-class CombatRange {
-public:
-  float min, max;
-};
 class CombatTargetLocation;
 class CombatBehaviorController {
 public:
@@ -170,7 +167,7 @@ bool CombatBehaviorContextCloseMovement::CheckOutOfRange() const {
   Actor *attacker = spattacker.actor, *target = sptarget.actor;
   CombatRange advanceRanges = {0, 0};
   FUN_14123c080(attacker, target, advanceRanges);
-  float range = state->melee ? advanceRanges.min +
+  float range = state->melee ? advanceRanges.fMinRange +
                                    CurrentController()->pCombatInventory->reach
                              : DAT_14371d018;
   if (spTargetLocation && !(FUN_1410b6a90(attacker, target) >= range * range) &&

@@ -5,6 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "MovementAgent.h"
 
 // @f4 0x142b3e200
 namespace f4m_142b3e200 {
@@ -13,10 +14,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -87,10 +84,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -161,10 +154,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -235,10 +224,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -309,10 +294,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -383,10 +364,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;
@@ -471,10 +448,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
 }
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
-};
 
 struct NoOpPreviousValueFunctor {
     uint8_t dummy;

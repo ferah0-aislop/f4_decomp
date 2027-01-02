@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x1425060d0
 namespace f4m_1425060d0 {
@@ -243,11 +244,6 @@ public:
     }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08, unk10;
-};
 class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 class IMovementQueryPathFollowing {
@@ -312,11 +308,6 @@ public:
     }
 };
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08, unk10;
-};
 class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
 class IMovementQueryPathFollowing {

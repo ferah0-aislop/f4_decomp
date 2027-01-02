@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412e31e0
 namespace f4m_1412e31e0 {
@@ -135,16 +136,7 @@ inline void CopyName_1412e31e0(char (&arDest)[N], const char* apSource) {
 }
 
 namespace BSScript {
-class IObjectHandlePolicy {
-public:
-    virtual void V00();
-    virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void V02(); virtual void V03(); virtual void V04(); virtual void V05();
-    virtual uint64_t EmptyHandle() const;
-    virtual void V07(); virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void* GetObjectForHandle(uint32_t auiType, uint64_t auiHandle) const;
-    virtual void V13(); virtual void V14();
-};
+using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript {

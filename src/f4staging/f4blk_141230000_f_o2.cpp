@@ -22,6 +22,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14123f090
 namespace f4m_14123f090 {
@@ -875,25 +878,8 @@ public:
     uint64_t uiUnknown10;  // meaning unknown
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;   // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-};
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown8;  // meaning unknown
-};
 
 // Projectile record data; only the flags word is named (name is a guess).
 class BGSProjectileData

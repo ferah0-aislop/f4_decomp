@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14274a340
 namespace f4m_14274a340 {
@@ -447,15 +448,7 @@ struct IHandleReaderWriter {
     virtual bool ReadHandle(const BSStorage& akStorage, uint64_t& aruiHandle) const = 0;
 };
 
-struct IObjectHandlePolicy {
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
-    virtual bool ShouldPersistHandle(uint64_t auiHandle) const = 0;
-    virtual void PersistHandle(uint64_t auiHandle) = 0;
-    virtual void UnpersistHandle(uint64_t auiHandle) = 0;
-    virtual uint64_t EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine {
 public:

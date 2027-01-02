@@ -2,6 +2,7 @@
 #include "TESObjectREFR.h"
 #include "OBJ_REFR.h"
 #include "ExtraDataList.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // Stand-ins for the types the shared headers do not carry yet.
 class TESBoundObject : public TESForm {};
@@ -19,23 +20,7 @@ public:
 namespace BSScript
 {
     // src: PC_PDB_2019 (vtable of GameScript::HandlePolicy at 0x142d924a8: slots 1..12)
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;   // slot 1
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& aruiType) const = 0;   // slot 2
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;   // slot 3
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;   // slot 4
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 aHandle) const = 0;   // slot 5
-        virtual unsigned __int64 EmptyHandle() const = 0;   // slot 6
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;   // slot 7
-        virtual bool HasParent(unsigned __int64 ahChildHandle) const = 0;   // slot 8
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 ahChildHandle) const = 0;   // slot 9
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 ahNewHandle) const = 0;   // slot 10
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 aSaveHandle) const = 0;   // slot 11
-        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;   // slot 12
-    };
+
 }
 
 namespace GameScript

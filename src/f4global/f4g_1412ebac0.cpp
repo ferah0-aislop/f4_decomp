@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // the per-thread memory context id
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -120,18 +121,6 @@ public:
 
 namespace BSScript
 {
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
-    };
 
     class IVirtualMachine
     {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "MovementAgent.h"
 
 // @f4 0x14252f020
 namespace f4m_14252f020 {
@@ -432,10 +433,6 @@ namespace f4m_14252f500 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_14252f500(void*, MovementAgent* product)

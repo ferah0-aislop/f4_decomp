@@ -7,6 +7,7 @@
 #include "AITimeStamp.h"
 #include "BSTArray_inst.h"
 #include "Setting.h"
+#include "CombatRange.h"
 
 // @f4 0x14100e430
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -51,10 +52,6 @@ public:
   short sIndex, sFlags;
   float fStart, fEnd;
   float fOffsetArray[2];
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
 };
 class CombatCoverSearchData {
 public:
@@ -263,10 +260,6 @@ public:
   short sFlags;
   float fStart, fEnd;
   float fOffsetArray[2];
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
 };
 class CombatCoverSearchData {
 public:

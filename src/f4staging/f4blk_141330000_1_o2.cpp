@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <functional>
 #include "TESForm.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413311d0
 namespace f4m_1413311d0 {
@@ -476,21 +477,7 @@ class BSTSmartPointer { T* ptr; };
 
 namespace BSScript {
 class Object;
-struct IObjectHandlePolicy {
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int, uint64_t) const = 0;
-    virtual bool GetHandleType(uint64_t, unsigned int&) const = 0;
-    virtual bool IsHandleLoaded(uint64_t) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(uint64_t) const = 0;
-    virtual uint64_t EmptyHandle() const = 0;
-    virtual uint64_t GetHandleForObject(unsigned int, const void*) const = 0;
-    virtual bool HasParent(uint64_t) const = 0;
-    virtual uint64_t GetParentHandle(uint64_t) const = 0;
-    virtual uint64_t GetHandleScriptsMovedFrom(uint64_t) const = 0;
-    virtual uint64_t GetSaveRemappedHandle(uint64_t) const = 0;
-    virtual void* GetObjectForHandle(unsigned int, uint64_t) const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript {

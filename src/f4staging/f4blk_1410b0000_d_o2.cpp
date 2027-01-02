@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1410b0000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BGSObjectInstance.h"
+#include "CombatRange.h"
 
 // @f4 0x1410bd040
 namespace f4m_1410bd040 {
@@ -125,14 +127,6 @@ public:
     EquippedItemData* equipData;
 };
 
-// src: reasoned name (minimum and maximum distances calculated together)
-class CombatRange {
-public:
-    float minRange;
-    float maxRange;
-
-    CombatRange() : minRange(0.0f), maxRange(0.0f) {}
-};
 
 // src: PC_PDB_2019 0x1410b8170
 // src: PC_PDB_2019 0x1410b7a30
@@ -182,7 +176,7 @@ struct AccurateAttackRangeVisitor {
             CombatRange range;
             CombatUtilities::CalculateItemRanges(&actor, item, range, nullptr);
 
-            float itemRange = range.maxRange;
+            float itemRange = range.fMaxRange;
             const TESForm* object = item.object;
             float accurateRange = object && object->formType == TESForm::Weapon &&
                     static_cast<const TESObjectWEAP*>(object)->IsRangedGun()
@@ -262,13 +256,6 @@ class Actor;
 class TESForm;
 
 
-class CombatRange {
-public:
-    CombatRange() : minRange(0.0f), maxRange(0.0f) {}
-
-    float minRange;            // +0x00
-    float maxRange;            // +0x04
-};
 
 class CombatUtilities {
 public:
@@ -351,7 +338,7 @@ uint32_t FUN_1410bd2e0(EntryArray_1410bd2e0& a_array, const Functor_1410bd2e0& a
                 CombatRange range;
                 CombatUtilities::CalculateItemRanges(*actor, entry.item, range, 0);
                 float& best = *a_functor.best;
-                best = best > range.maxRange ? best : range.maxRange;
+                best = best > range.fMaxRange ? best : range.fMaxRange;
             }
         }
     }
@@ -363,12 +350,6 @@ uint32_t FUN_1410bd2e0(EntryArray_1410bd2e0& a_array, const Functor_1410bd2e0& a
 namespace f4m_1410bd380 {
 class BGSObjectInstance;
 
-class CombatRange {
-public:
-    float minRange;
-    float maxRange;
-    CombatRange() : minRange(0.0f), maxRange(0.0f) {}
-};
 
 class CombatUtilities {
 public:
@@ -397,7 +378,7 @@ inline float GetItemMaxRange(Actor* apActor, const BGSObjectInstance& arItem)
 {
     CombatRange range;
     CombatUtilities::CalculateItemRanges(apActor, arItem, range, 0);
-    return range.maxRange;
+    return range.fMaxRange;
 }
 
 struct CalcRangeFunctor {
@@ -479,12 +460,6 @@ class Actor;
 class TESForm;
 class BGSObjectInstance;
 
-class CombatRange {
-public:
-    float minRange;
-    float maxRange;
-    CombatRange() : minRange(0), maxRange(0) {}
-};
 
 class CombatUtilities {
 public:
@@ -506,7 +481,7 @@ inline float GetItemMaxRange(Actor* apActor, const BGSObjectInstance& arItem)
 {
     CombatRange range;
     CombatUtilities::CalculateItemRanges(apActor, arItem, range, 0);
-    return range.maxRange;
+    return range.fMaxRange;
 }
 
 // Captures of the lambda in the combat utilities' range scan.
@@ -574,14 +549,6 @@ class Actor;
 class TESForm;
 
 
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatUtilities
 {

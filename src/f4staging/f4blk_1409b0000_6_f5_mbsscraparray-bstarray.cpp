@@ -13,6 +13,7 @@
 #include <float.h>
 #include <math.h>
 #include "TESBoundObject.h"
+#include "CombatRange.h"
 
 // @f4 0x1409b6040
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -71,12 +72,6 @@ public:
     float GetArmorRating() const;
 };
 
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 class BGSExplosionData
 {

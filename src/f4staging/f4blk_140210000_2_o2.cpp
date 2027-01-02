@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSTArray_inst.h"
 #include "TESDescription.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1402121a0
 namespace f4m_1402121a0 {
@@ -269,12 +270,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class layouts)
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    void* pPickupSound;
-    void* pPutdownSound;
-};
+
 
 
 struct BGSConstructibleObjectData

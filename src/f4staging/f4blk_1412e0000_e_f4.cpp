@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 
 // @f4 0x1412ee440
@@ -43,27 +44,7 @@ namespace BSScript
         void CastToString(char* apBuffer, uint32_t auiBufferSize, bool abQuoteStrings) const;
     };
 
-    // src: PC_PDB_2019 (BSScript::IObjectHandlePolicy, vtable slot 15)
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual void Slot00();
-        virtual void Slot01();
-        virtual void Slot02();
-        virtual void Slot03();
-        virtual void Slot04();
-        virtual void Slot05();
-        virtual void Slot06();
-        virtual void Slot07();
-        virtual void Slot08();
-        virtual void Slot09();
-        virtual void Slot10();
-        virtual void Slot11();
-        virtual void Slot12();
-        virtual void Slot13();
-        virtual void Slot14();
-        virtual void ConvertHandleToString(uint64_t aHandle, BSFixedString& arString) = 0;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 }
 
 // The VM, only the handle policy accessor (vtable slot 52) is used here.

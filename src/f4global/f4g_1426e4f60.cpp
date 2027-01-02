@@ -14,6 +14,7 @@
 #include "BSScript_TypeInfo.h"
 #include "MEM_CONTEXT.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // the thread-local current memory context
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
@@ -544,7 +545,6 @@ namespace BSScript
     class IFunction;
     class BoundScript;
     class IStackCallbackFunctor;
-    struct IObjectHandlePolicy;
     class ObjectBindPolicy;
     class ISavePatcherInterface;
     struct LogEvent;
@@ -654,19 +654,6 @@ namespace BSScript
         };
     }
 
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int, unsigned __int64) const = 0;
-        virtual bool GetHandleType(unsigned __int64, unsigned int&) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int, const void*) const = 0;
-        virtual bool HasParent(unsigned __int64) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64) const = 0;
-    };
 
     class IVMObjectBindInterface;
 

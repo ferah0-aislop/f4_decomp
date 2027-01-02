@@ -3,12 +3,12 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "AITimer.h"
+#include "CombatRange.h"
 
 class CombatSuppressiveFireRequest;
 class CombatCoverSearchResult;
 class CombatPtr;
 class CombatController;
-class CombatRange { public: float fMin, fMax; };
 
 class CombatCoverLocation {
 public:

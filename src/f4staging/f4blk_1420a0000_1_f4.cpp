@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1420a18d0
 namespace f4m_1420a18d0 {
@@ -401,24 +403,9 @@ class Value
     } value;
 };
 
-class ValueStack
-{
-    struct Page;
-    Value* Top;
-    Value* Base;
-    Page* CurrentPage;
-    Page* uiUnknown18; // meaning unknown
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class ValueRegisterFile
-{
-    struct Page;
-    unsigned short Size;
-    Value* Registers;
-    unsigned uiUnknown10; // meaning unknown
-    Page* CurrentPage;
-    Page* uiUnknown20; // meaning unknown
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class CallFrame
 {

@@ -9,6 +9,7 @@
 #include "NiObjectNET.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "MovementAgent.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
@@ -165,13 +166,6 @@ struct MovementTweenerAgentOutputData
     NiPoint3 DeltaRotation;
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
 
 struct IMovementTweenerAgent
 {

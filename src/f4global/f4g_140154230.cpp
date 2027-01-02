@@ -5,6 +5,7 @@
 #include "FORM.h"
 #include "TESFile.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
@@ -66,17 +67,6 @@ public:
 
 namespace BSScript
 {
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
-        virtual void v5();
-        virtual void v6();
-        virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject);
-    };
 
     struct IHandleReaderWriter
     {

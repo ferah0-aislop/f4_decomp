@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
 
 
 // @f4 0x142176310
@@ -974,13 +975,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 class VSBase
 {
 };
-class ValueStack : public VSBase
-{
-};
 class VRFBase
-{
-};
-class ValueRegisterFile : public VRFBase
 {
 };
 }}}
@@ -1871,12 +1866,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 class VSBase
 {
 };
-class ValueStack : public VSBase
-{
-};
-class VRFBase
-{
-};
+using ::Scaleform::GFx::AS3::VRFBase;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

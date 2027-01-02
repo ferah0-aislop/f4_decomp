@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <stdint.h>
+#include "MovementAgent.h"
 
 // @f4 0x142543040
 namespace f4m_142543040 {
@@ -442,10 +443,6 @@ namespace f4m_142543b10 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142543b10(void*, MovementAgent* product)

@@ -6,6 +6,7 @@
 #include "NiTransform.h"
 #include "IMovementState.h"
 #include "BSIntrusiveRefCounted.h"
+#include "MovementAgent.h"
 
 // @f4 0x14254d950
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -31,11 +32,6 @@ public:
     virtual void UnknownSlot1() = 0;
     virtual void UnknownSlot2() = 0;
     virtual ReferenceFrame *Query(const void *) = 0;
-};
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent();
-    const IMovementState *pMovementState;
 };
 struct MovementStateTransformOverride : IMovementState {
     virtual void DoGetLocation(NiPoint3 &) const = 0;

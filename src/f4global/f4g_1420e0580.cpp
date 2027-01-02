@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // src: Reasoned layout from the virtual heap operations.
 namespace Scaleform {
@@ -83,16 +84,7 @@ private:
 };
 
 // src: Reasoned from the operand stack and value register layouts.
-class ValueStack {
-public:
-    Value* Top;
 
-private:
-    struct Page;
-    Value* Reserved;
-    Page* CurrentPage;
-    Page* FreePages;
-};
 
 class ValueRegisterFile {
     struct Page;
@@ -108,10 +100,10 @@ class Value {
 public:
     explicit Value(ValueStack& stack)
     {
-        Flags = stack.Top->Flags;
-        Storage.Aux = stack.Top->Storage.Aux;
-        Storage.Data = stack.Top->Storage.Data;
-        --stack.Top;
+        Flags = stack.pCurrent->Flags;
+        Storage.Aux = stack.pCurrent->Storage.Aux;
+        Storage.Data = stack.pCurrent->Storage.Data;
+        --stack.pCurrent;
     }
 
     unsigned GetFlags() const { return Flags; }

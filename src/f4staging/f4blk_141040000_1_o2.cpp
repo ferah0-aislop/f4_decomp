@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define BSTARRAY_ITERATORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -20,6 +21,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "MagicItem.h"
+#include "CombatRange.h"
 
 // @f4 0x1410413c0
 namespace f4m_1410413c0 {
@@ -695,14 +697,6 @@ public:
     Actor* cachedAttacker;
 };
 
-class CombatRange
-{
-public:
-    CombatRange() : minRange(0.0f), maxRange(0.0f) {}
-
-    float minRange;
-    float maxRange;
-};
 
 class CombatUtilities
 {
@@ -797,7 +791,7 @@ bool CombatInventory::AddRangedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& a
             CombatInventoryItem* item = nullptr;
             CombatRange range;
             CombatUtilities::CalculateItemRanges(attacker, arWeapon, range, apAmmo);
-            float score = CombatInventoryItemRanged::CalculateScore(pCombatController, arWeapon, apAmmo, range.maxRange);
+            float score = CombatInventoryItemRanged::CalculateScore(pCombatController, arWeapon, apAmmo, range.fMaxRange);
             COMBAT_WEAPON_TYPE weaponType = arWeapon.GetObject()->GetCombatWeaponType(
                 reinterpret_cast<const TESObjectWEAP::InstanceData*>(arWeapon.spInstanceData));
 

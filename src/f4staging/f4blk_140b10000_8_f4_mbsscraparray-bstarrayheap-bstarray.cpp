@@ -27,6 +27,7 @@
 #include "UI_MESSAGE_TYPE.h"
 #include "UI_MESSAGE_RESULTS.h"
 #include "WARNING_TYPES.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -362,8 +363,6 @@ class TESValueForm : public BaseFormComponent { public: uint64_t unk008; };
 class TESWeightForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class BGSMessageIcon : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSPickupPutdownSounds : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; };
 // src: PDB 1.10.155 (class, base, size)
 class TESDescription : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; };
 

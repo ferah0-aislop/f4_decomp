@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x1420e3240
 #pragma push_macro("SF_INLINE")
@@ -3741,15 +3742,7 @@ class ValueStack : public VSBase
     void*   pReserved;
 };
 
-// src: Scaleform GFx 4.3.28 GFx/AS3/AS3_ValueStack.h:265, :324 (VRFBase, ValueRegisterFile; layout only)
-class ValueRegisterFile
-{
-    UInt16  ReservedNum;
-    Value*  pRF;
-    UInt16  MaxReservedPageSize;
-    void*   pCurrentPage;
-    void*   pReserved;
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 class VM;
 

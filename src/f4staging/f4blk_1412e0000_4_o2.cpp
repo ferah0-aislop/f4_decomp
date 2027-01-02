@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <memory>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412e4290
 namespace f4m_1412e4290 {
@@ -70,10 +71,8 @@ private:
 
 namespace BSScript {
 // src: PC_PDB_2019, base of GameScript::HandlePolicy
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-};
+
+using ::BSScript::IObjectHandlePolicy;
 }
 
 namespace GameScript {
@@ -329,16 +328,7 @@ inline bool ReadValue(const BSStorage& aStorage, T& arValue)
 }
 
 namespace BSScript {
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int aType, uint64_t aHandle) const;
-    virtual bool GetHandleType(uint64_t aHandle, unsigned int& arType) const;
-    virtual bool IsHandleLoaded(uint64_t aHandle) const;
-    virtual bool IsHandleObjectAvailable(uint64_t aHandle) const;
-    virtual bool ShouldAttemptToCleanHandle(uint64_t aHandle) const;
-    virtual uint64_t EmptyHandle() const;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IHandleReaderWriter {
 public:

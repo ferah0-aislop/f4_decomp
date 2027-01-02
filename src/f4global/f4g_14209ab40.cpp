@@ -4,6 +4,8 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x14209ab40 (SF_AS3_NAME_IN_SLOTINFO off in SlotInfo, AS3_Slot.h:26)
@@ -1369,43 +1371,6 @@ class FlashUI
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-public:
-    typedef Value ValueType;
-protected:
-    ValueType*  pCurrent;
-    ValueType*  pStack;
-};
-class ValueStack : public VSBase
-{
-public:
-    struct Page
-    {
-    };
-private:
-    Page*   pCurrentPage;
-    Page*   pReserved;
-};
-class VRFBase
-{
-public:
-    typedef Value ValueType;
-protected:
-    UInt16      ReservedNum;
-    ValueType*  pRF;
-};
-class ValueRegisterFile : public VRFBase
-{
-public:
-    struct Page
-    {
-    };
-private:
-    UInt16      MaxReservedPageSize;
-    Page*       pCurrentPage;
-    Page*       pReserved;
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

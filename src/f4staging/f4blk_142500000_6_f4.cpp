@@ -8,6 +8,7 @@
 #include "IMovementInterface.h"
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "MovementAgent.h"
 
 // @f4 0x142506540
 namespace f4m_142506540 {
@@ -61,14 +62,6 @@ public:
     BSTArrayBase CurrentPathingNodesBase;
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 struct IMovementPlannerAgent : public IMovementInterface
 {

@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "MovementAgent.h"
 
 // @f4 0x14254b210
 namespace f4m_14254b210 {
@@ -289,14 +290,6 @@ public:
 extern "C" bool DAT_1438ab6d8;
 extern "C" MovementAvoidBoxManager* DAT_145a6bda8;
 
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-
-private:
-    unsigned int agentFlags;
-    const void* movementState;
-};
 
 struct IMovementPathManagerAgent {
     virtual ~IMovementPathManagerAgent();

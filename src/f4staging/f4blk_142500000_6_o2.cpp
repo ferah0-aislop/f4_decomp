@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "MovementAgent.h"
 
 // @f4 0x142506460
 namespace f4m_142506460 {
@@ -241,12 +242,6 @@ public:
     T* pObject;
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    char pad08[0x10];
-};
 
 class IMovementPlannerAgent { public: virtual ~IMovementPlannerAgent(); };
 class IMovementPathManagerAgent { public: virtual ~IMovementPathManagerAgent(); };
@@ -368,13 +363,6 @@ public:
     }
 };
 
-class MovementAgent
-{
-public:
-    virtual ~MovementAgent();
-    uint64_t unk08;
-    uint64_t unk10;
-};
 
 class IMovementPlannerAgent
 {

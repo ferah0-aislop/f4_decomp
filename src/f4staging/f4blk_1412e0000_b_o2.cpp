@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412eb000
 namespace f4m_1412eb000 {
@@ -144,16 +145,7 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 
 namespace BSScript {
-class IObjectHandlePolicy {
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 ahHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 ahHandle, unsigned int& auiType) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 ahHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 ahHandle) const = 0;
-    virtual bool VirtualSlot05(unsigned __int64 ahHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine {
 public:
@@ -620,16 +612,7 @@ private:
 
 namespace BSScript
 {
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int typeID, uint64_t handle) const = 0;
-    virtual bool GetHandleType(uint64_t handle, unsigned int& typeID) const = 0;
-    virtual bool IsHandleLoaded(uint64_t handle) const = 0;
-    virtual bool IsHandleObjectAvailable(uint64_t handle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(uint64_t handle) const = 0;
-    virtual uint64_t EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine
 {

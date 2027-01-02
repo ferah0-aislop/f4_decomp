@@ -7,6 +7,7 @@
 #include "NiTransform.h"
 #include "IMovementInterface.h"
 #include <DirectXMath.h>
+#include "MovementAgent.h"
 
 // @f4 0x14254d020
 namespace f4m_14254d020 {
@@ -100,10 +101,6 @@ namespace f4m_14254d110 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_14254d110(void*, MovementAgent* product)

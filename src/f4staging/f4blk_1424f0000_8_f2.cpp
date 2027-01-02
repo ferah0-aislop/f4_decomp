@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1424f0000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MovementAgent.h"
 
 
 // @f4 0x1424f8a40
@@ -60,11 +61,6 @@ struct NiPoint3
 extern const NiPoint3 DAT_145c08da0;
 extern float DAT_146594780;
 
-struct MovementAgent {
-    virtual ~MovementAgent();
-    unsigned refCount;
-    void* movementController;
-};
 struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
 struct IMovementSetCorrectionData { virtual ~IMovementSetCorrectionData(); };
 struct IMovementQueryTweenerState { virtual ~IMovementQueryTweenerState(); };

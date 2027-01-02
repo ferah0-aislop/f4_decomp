@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatRange.h"
 
 // @f4 0x14088e990
 namespace f4m_14088e990 {
@@ -222,13 +223,6 @@ public:
     float fTimeStamp;
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    float fMinRange;                                            // +0x000
-    float fMaxRange;                                            // +0x004
-};
 
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>

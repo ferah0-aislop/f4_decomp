@@ -6,6 +6,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
@@ -20,6 +21,7 @@
 #include <float.h>
 #include <new.h>
 #include "NiPointer.h"
+#include "CombatRange.h"
 
 // @f4 0x14118cd50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -201,13 +203,6 @@ public:
     bool GetTargetLastSuspectedLocation(NiPoint3& aLocation) const;
 };
 
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatAIFormulas
 {

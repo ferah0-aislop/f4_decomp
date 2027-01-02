@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14147b100
 #pragma push_macro("VSLOT")
@@ -630,21 +631,7 @@ class BGSRefAlias : public BGSBaseAlias {
 };
 
 namespace BSScript {
-struct IObjectHandlePolicy {
-    virtual ~IObjectHandlePolicy();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 ahObj) const;
-};
+using ::BSScript::IObjectHandlePolicy;
 }
 
 inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjectREFR>& arHandle) {

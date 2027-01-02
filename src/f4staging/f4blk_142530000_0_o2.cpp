@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstdint>
+#include "MovementAgent.h"
 
 // @f4 0x142530030
 namespace f4m_142530030 {
@@ -576,10 +577,6 @@ namespace f4m_142530660 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142530660(void*, MovementAgent* product)
@@ -596,10 +593,6 @@ namespace f4m_142530680 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_142530680(void*, MovementAgent* product)
@@ -616,10 +609,6 @@ namespace f4m_1425306a0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_1425306a0(void*, MovementAgent* product)

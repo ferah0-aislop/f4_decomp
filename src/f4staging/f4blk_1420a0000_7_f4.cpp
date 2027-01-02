@@ -865,14 +865,6 @@ class Instance : public AS3::Object
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-};
-class VRFBase
-{
-public:
-    typedef Value ValueType;
-};
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

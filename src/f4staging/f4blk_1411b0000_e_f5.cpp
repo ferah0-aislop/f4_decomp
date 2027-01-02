@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -11,17 +12,13 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "CombatRange.h"
 
 // @f4 0x1411be920
 namespace f4m_1411be920 {
 struct NiPoint3 {
   float x, y, z;
   NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
-  CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
 };
 
 template <class T> class NiPointer {

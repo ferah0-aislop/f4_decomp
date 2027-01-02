@@ -15,6 +15,7 @@
 #include "TESObject.h"
 #include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
+#include "BGSPickupPutdownSounds.h"
 
 class Actor;
 class BGSSoundDescriptorForm;
@@ -383,10 +384,6 @@ public:
 
 class TESLevItem : public TESBoundObject, public TESLeveledList {};
 
-class BGSPickupPutdownSounds {
-public:
-    static BGSSoundDescriptorForm* GetPickupSound(TESForm* apForm, bool abPutdown);
-};
 
 namespace UIUtils {
 void PlayMenuSound(const BGSSoundDescriptorForm* apSound, bool abCheckSuppression);

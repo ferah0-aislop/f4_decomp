@@ -1816,14 +1816,6 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-public:
-    typedef Value ValueType;
-};
-class VRFBase
-{
-};
 }}}
 namespace Scaleform {
 struct MemPoolImmediateFree

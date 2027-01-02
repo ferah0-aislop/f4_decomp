@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14135c100
 namespace f4m_14135c100 {
@@ -34,29 +35,7 @@ extern BSFixedString DAT_145add160;
 
 namespace BSScript
 {
-// How the script VM turns game objects into handles and back. Only the two slots used here are named, after the
-// overrides in the shared symbol map:
-//   ?GetHandleForObject@HandlePolicy@GameScript@@UEBA_KIPEBX@Z
-//   ?ConvertHandleToString@HandlePolicy@GameScript@@UEBAX_KAEAVBSFixedString@@@Z
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const;   // 0x38
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void ConvertHandleToString(unsigned __int64 aHandle, BSFixedString& arString) const;   // 0x78
-};
+using ::BSScript::IObjectHandlePolicy;
 
 // The script VM; only the slot used here is named (by use: it returns the policy the two calls above go to).
 class IVirtualMachine
@@ -184,29 +163,7 @@ namespace BSScript
     class IStackCallbackFunctor;
     class ErrorLogger;
 
-    // Slot order from the modding community's published layout of the 1.10.163 interface; the names
-    // GetHandleForObject and ConvertHandleToString and their signatures are confirmed by
-    // GameScript::HandlePolicy's overrides (PC_PDB_2019 0x1412e2370, 0x1412e31e0).
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiTypeID, unsigned __int64 aHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 aHandle, unsigned int& auiTypeID) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 aHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 aHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 aHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiTypeID, const void* apObject) const = 0;  // +0x38
-        virtual bool HasParent(unsigned __int64 aChildHandle) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 aChildHandle) const = 0;
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 aNewHandle) const = 0;
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 aSaveHandle) const = 0;
-        virtual void* GetObjectForHandle(unsigned int auiTypeID, unsigned __int64 aHandle) const = 0;
-        virtual void PersistHandle(unsigned __int64 aHandle) = 0;
-        virtual void ReleaseHandle(unsigned __int64 aHandle) = 0;
-        virtual void ConvertHandleToString(unsigned __int64 aHandle, BSFixedString& arString) const = 0;  // +0x78
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     // Slot order from the modding community's published layout of the 1.10.163 interface. Smart-pointer
     // and functor parameters are written as plain pointers; only the slot positions matter here.

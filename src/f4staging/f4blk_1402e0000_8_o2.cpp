@@ -9,6 +9,7 @@
 #include <string.h>
 #include "TESDescription.h"
 #include "TESCondition.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1402e8020
 namespace f4m_1402e8020 {
@@ -361,11 +362,6 @@ namespace BSContainer {
     };
 }
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-public:
-    BGSSoundDescriptorForm* pPickupSound;
-    BGSSoundDescriptorForm* pPutdownSound;
-};
 
 class BGSLocalizedStringDL {
 public:

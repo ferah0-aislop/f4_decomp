@@ -10,6 +10,7 @@
 #include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "MovementAgent.h"
 
 // @f4 0x140282020
 namespace f4m_140282020 {
@@ -179,10 +180,6 @@ namespace f4m_1402822b0 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_1402822b0(void*, MovementAgent* product)
@@ -1030,13 +1027,6 @@ public:
 class IMovementState;
 class TESObjectREFR;
 
-// A part of a movement controller.  src: PC_PDB_2019 MovementAgent
-class MovementAgent : public BSIntrusiveRefCounted {
-public:
-    virtual ~MovementAgent();
-
-    const IMovementState* pMovementState;
-};
 
 // The interface of a movement handler.  src: RTTI (IMovementHandlerAgent)
 class IMovementHandlerAgent {

@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "MovementAgent.h"
 
 // @f4 0x140f3d7e0
 namespace f4m_140f3d7e0 {
@@ -209,12 +210,7 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 // The movement planner classes.
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    unsigned int uiUnknown08;       // meaning unknown
-    IMovementState* pMovementState; // inferred from the default movement state
-};
+
 
 class IMovementPlannerAgent {
 public:

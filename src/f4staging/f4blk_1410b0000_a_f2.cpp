@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "CombatRange.h"
 
 // @f4 0x1410ba390
 namespace f4m_1410ba390 {
@@ -60,10 +61,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
     return EquippedIterator(
         !size ? 0 : static_cast<const EquippedItem *>(data) + size);
   }
-};
-class CombatRange {
-public:
-  float fMinRange, fMaxRange;
 };
 class CombatUtilities {
 public:
@@ -193,7 +190,6 @@ struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
         return EquippedIterator(!size ? 0 : static_cast<const EquippedItem*>(data) + size);
     }
 };
-class CombatRange { public: float fMinRange, fMaxRange;  };
 class CombatUtilities {
 public:
     static void CalculateItemRanges(Actor*,const BGSObjectInstance&,CombatRange&,TESForm*) throw();

@@ -13,6 +13,7 @@
 #include "HandleManager.h"
 #include "BGSObjectInstance.h"
 #include "IKeywordFormBase.h"
+#include "CombatRange.h"
 
 // @f4 0x14104e660
 namespace f4m_14104e660 {
@@ -101,12 +102,6 @@ public:
     bool GetFlag21() const { return GetInstanceData() ? (bool)GetInstanceData()->kFlags.bFlag21 : (bool)GetObject()->weaponData.kFlags.bFlag21; }
 };
 
-class CombatRange
-{
-public:
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatInventoryItemComposite
 {

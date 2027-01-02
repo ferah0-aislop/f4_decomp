@@ -15,17 +15,12 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BSAutoReadLock.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 class BGSKeyword;
 class TESContainer;
 
 namespace BSScript {
-    struct IObjectHandlePolicy {
-        virtual ~IObjectHandlePolicy();
-        virtual void unk08(); virtual void unk10(); virtual void unk18();
-        virtual void unk20(); virtual void unk28(); virtual void unk30();
-        virtual uint64_t GetHandleForObject(uint32_t auiTypeID, const void* apObject) = 0;
-    };
 
     class MergedBoundScript {
     public:

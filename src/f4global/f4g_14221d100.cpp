@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 namespace Scaleform
 {
@@ -370,21 +371,7 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
 
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
 
             class VRFBase
             {

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
+#include "MovementAgent.h"
 
 // @f4 0x1409c25f0
 namespace f4m_1409c25f0 {
@@ -239,10 +240,6 @@ namespace f4m_1409c2e90 {
 // src: PC_PDB_2019 0x141b41d40
 
 
-class MovementAgent {
-public:
-    static void RegisterSaveType(unsigned char type, const BSFixedString& name);
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);

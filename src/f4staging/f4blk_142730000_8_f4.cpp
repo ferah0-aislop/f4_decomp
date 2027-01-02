@@ -10,6 +10,7 @@
 #include "Setting.h"
 #include "BSTArray_inst.h"
 #include "MEM_CONTEXT.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1427381f0
 namespace f4m_1427381f0 {
@@ -778,17 +779,7 @@ namespace BSScript
 {
     namespace Internal { class VirtualMachine; }
 
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& arType) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class Object
     {

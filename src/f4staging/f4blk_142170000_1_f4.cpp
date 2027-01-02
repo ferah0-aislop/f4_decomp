@@ -7,6 +7,8 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x1421712a0
 namespace f4m_1421712a0 {
@@ -1069,9 +1071,7 @@ namespace Scaleform { namespace GFx { namespace AS3
 class VRFBase
 {
 };
-class ValueRegisterFile : public VRFBase
-{
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -1751,21 +1751,7 @@ namespace Scaleform
                 };
             }
 
-            // stand-in: the value stack keeps a pointer to its top value
-            class VSBase
-            {
-            public:
-                Value& Top() const { return *pCurrent; }
-                __forceinline void PopBack()
-                {
-                    Top().ReleaseIfRefCounted();
-                    --pCurrent;
-                }
-                // drops the top without releasing it (its reference was picked)
-                __forceinline void Drop() { --pCurrent; }
-
-                Value* pCurrent;
-            };
+            using ::Scaleform::GFx::AS3::VSBase;
 
             namespace Instances
             {

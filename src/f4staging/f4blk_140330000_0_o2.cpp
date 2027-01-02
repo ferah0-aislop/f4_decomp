@@ -16,6 +16,9 @@
 #include "BGSMod_Template_Items.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x140330020
 namespace f4m_140330020 {
@@ -871,11 +874,6 @@ public:
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 class TESBipedModelForm : public BaseFormComponent
 {
@@ -888,19 +886,9 @@ public:
 
 
 
-class BGSBlockBashData : public BaseFormComponent
-{
-public:
-    uint64_t unk08, unk10;
-};
 
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-public:
-    uint64_t unk08;
-};
 
 // The first part of the class: up to the components this function returns.
 class TESObjectARMO :

@@ -15,6 +15,7 @@
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "NiColor.h"
 #include "TESModel.h"
+#include "BGSBlockBashData.h"
 
 // The part of DirectXMath this function uses.
 namespace DirectX
@@ -674,15 +675,6 @@ public:
     static BGSMaterialType* GetMaterialFromID(unsigned int auiID);
 };
 
-// src: PC_PDB_2019 (BGSBlockBashData: the impact data set at its offset)
-class BGSBlockBashData
-{
-public:
-    static const BGSBlockBashData* GetBlockBashDataForForm(TESForm* apForm, const TBO_InstanceData* apInstanceData);
-
-    uint64_t unk000;
-    BGSImpactDataSet* pImpactDataSet;   // 0x8
-};
 
 // src: PC_PDB_2019 (DecalData: the sizes, the parallax values, the flags and the colour)
 struct DecalData
@@ -1211,7 +1203,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
         if ((pWeapon->weaponData.cType == 7 || pWeapon->weaponData.cType == 9) && !arHitData.pAmmo)
         {
             const BGSBlockBashData* pBash = BGSBlockBashData::GetBlockBashDataForForm(weapon.pObject, weapon.spInstanceData);
-            BGSImpactDataSet* pBashSet = pBash ? pBash->pImpactDataSet : 0;
+            BGSImpactDataSet* pBashSet = pBash ? pBash->pBlockBashImpactDataSet : 0;
             pImpactDataSet = pBashSet;
         }
         else

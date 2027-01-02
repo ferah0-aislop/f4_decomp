@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSGraphics_SetRenderTargetMode.h"
 #include "BSGraphics_TextureAddressMode.h"
+#include "BSGraphics_CubeMapRenderTargetProperties.h"
 
 // @f4 0x141d312d0
 namespace f4m_141d312d0 {
@@ -622,12 +623,7 @@ extern RenderThreadContext* DAT_1461ddc68;
 
 namespace BSGraphics
 {
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -908,12 +904,7 @@ extern RenderThreadContext* DAT_1461ddc68;
 
 namespace BSGraphics
 {
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -1326,12 +1317,7 @@ extern RenderThreadContext* DAT_1461ddc68;
 
 namespace BSGraphics
 {
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -1702,12 +1688,7 @@ public:
     void UpdateViewPort(RendererShadowState& state, uint32_t width, uint32_t height, bool forceRenderTargetDimensions);
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -2081,12 +2062,7 @@ public:
     void UpdateViewPort(RendererShadowState& state, uint32_t width, uint32_t height, bool forceRenderTargetDimensions);
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -2452,12 +2428,7 @@ public:
     void UpdateViewPort(RendererShadowState& state, uint32_t width, uint32_t height, bool forceRenderTargetDimensions);
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -2892,12 +2863,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {
@@ -3291,12 +3257,7 @@ public:
     }
 };
 
-struct CubeMapRenderTargetProperties
-{
-    uint32_t width;     // 00
-    uint32_t height;    // 04
-    uint32_t unk008, unk00C, unk010, unk014, unk018, unk01C, unk020;
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager
 {

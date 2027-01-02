@@ -8,6 +8,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14131c310
 namespace f4m_14131c310 {
@@ -443,22 +444,7 @@ public:
     BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> spParentScript;
 };
 
-class IObjectHandlePolicy {
-public:
-    virtual void Unk00();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle);
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle);
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine {
 public:

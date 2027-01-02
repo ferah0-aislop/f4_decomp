@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142060000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 
 // @f4 0x1420630e0
@@ -163,14 +164,7 @@ namespace Scaleform
                 unsigned char unknown010[0x10];
             };
 
-            // src: PDB 1.10.155 (class, the reserve call); the members are one gap
-            class ValueRegisterFile
-            {
-            public:
-                void Reserve(unsigned short num);
-
-                unsigned char unknown000[0x28];
-            };
+            using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
             // src: PDB 1.10.155 (class, members OpStack, Registers, ScopeStack and DefXMLNamespace, GetRegisters,
             // GetScopeStack, GetDefXMLNamespace, SetDefXMLNamespace and the nested ResourceGuard); the members between are gaps

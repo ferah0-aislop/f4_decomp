@@ -27997,7 +27997,7 @@
 },
 {
 "address":"0x140f38bd0",
-"symbol":"?Destroy@f4m_140f38bd0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentDirectControl@f4m_140f38bd0@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f38bd0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentDirectControl@f4m_140f38bd0@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -28313,7 +28313,7 @@
 },
 {
 "address":"0x140f394e0",
-"symbol":"?Destroy@f4m_140f394e0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentPlayerControlsActionTrigger@f4m_140f394e0@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f394e0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentPlayerControlsActionTrigger@f4m_140f394e0@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -28613,7 +28613,7 @@
 },
 {
 "address":"0x140f3a6e0",
-"symbol":"?Destroy@f4m_140f3a6e0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentSprintActionTrigger@f4m_140f3a6e0@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f3a6e0@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentSprintActionTrigger@f4m_140f3a6e0@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -29040,7 +29040,7 @@
 "functions":[
 {
 "address":"0x140f3b120",
-"symbol":"?Destroy@f4m_140f3b120@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@f4m_140f3b120@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f3b120@@YAXPEAU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@f4m_140f3b120@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -29513,7 +29513,7 @@
 },
 {
 "address":"0x140f3c990",
-"symbol":"?Destroy@f4m_140f3c990@@YAXPEAU?$BSTDerivedCreator@VMovementPlannerAgentDirectControl@f4m_140f3c990@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f3c990@@YAXPEAU?$BSTDerivedCreator@VMovementPlannerAgentDirectControl@f4m_140f3c990@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -29965,7 +29965,7 @@
 },
 {
 "address":"0x140f3ed20",
-"symbol":"?Destroy@f4m_140f3ed20@@YAXPEAU?$BSTDerivedCreator@VMovementPlannerAgentWarp@f4m_140f3ed20@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f3ed20@@YAXPEAU?$BSTDerivedCreator@VMovementPlannerAgentWarp@f4m_140f3ed20@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -30253,7 +30253,7 @@
 },
 {
 "address":"0x140f3fa00",
-"symbol":"?Destroy@f4m_140f3fa00@@YAXPEAU?$BSTDerivedCreator@VMovementTweenerAgentNodeFollower@f4m_140f3fa00@@VMovementAgent@2@@1@PEAVMovementAgent@1@@Z",
+"symbol":"?Destroy@f4m_140f3fa00@@YAXPEAU?$BSTDerivedCreator@VMovementTweenerAgentNodeFollower@f4m_140f3fa00@@VMovementAgent@@@1@PEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -76034,7 +76034,7 @@
 "functions":[
 {
 "address":"0x1410090e0",
-"symbol":"??0CombatCoverSearchData@f4m_1410090e0@@QEAA@PEAVCombatController@1@V?$CombatFlagsT@H@1@AEBVCombatRange@1@2@Z",
+"symbol":"??0CombatCoverSearchData@f4m_1410090e0@@QEAA@PEAVCombatController@1@V?$CombatFlagsT@H@1@AEBVCombatRange@@2@Z",
 "size":2412
 }
 ],
@@ -77249,7 +77249,7 @@
 "functions":[
 {
 "address":"0x141011200",
-"symbol":"?CheckCoverLocation@CombatCoverActorUtilities@f4m_141011200@@YA_NPEBVActor@2@PEBUCombatCoverLocation@2@AEBUCombatRange@2@@Z",
+"symbol":"?CheckCoverLocation@CombatCoverActorUtilities@f4m_141011200@@YA_NPEBVActor@2@PEBUCombatCoverLocation@2@AEBVCombatRange@@@Z",
 "size":726
 }
 ],
@@ -88219,9 +88219,9 @@
 "??$ArrayQuickSortRecursive@V?$NiPointer@VCombatInventoryItem@f4m_1410413c0@@@@P6AHAEBV1@0@ZVBSTArrayHeapAllocator@@@f4m_1410413c0@@YAXAEAV?$BSTArray@V?$NiPointer@VCombatInventoryItem@f4m_1410413c0@@@@VBSTArrayHeapAllocator@@@0@AEBQ6AHAEBV?$NiPointer@VCombatInventoryItem@f4m_1410413c0@@@@1@ZII@Z":"0x141046c50",
 "??0BGSObjectInstance@f4m_141041760@@QEAA@PEAVTESForm@1@PEAVTBO_InstanceData@@@Z":"0x1402f7b50",
 "??0BGSObjectInstance@f4m_141041a90@@QEAA@PEAVTESForm@1@PEAVTBO_InstanceData@1@@Z":"0x1402f7b50",
-"??0CombatInventoryItemGrenade@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@1@@Z":"0x14104f000",
-"??0CombatInventoryItemRanged@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@1@@Z":"0x14104e660",
-"??0CombatInventoryItemThrown@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@1@@Z":"0x14104edf0",
+"??0CombatInventoryItemGrenade@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@@@Z":"0x14104f000",
+"??0CombatInventoryItemRanged@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@@@Z":"0x14104e660",
+"??0CombatInventoryItemThrown@f4m_141041e40@@QEAA@AEBVBGSObjectInstance@@PEAVTESForm@@MAEBVCombatRange@@@Z":"0x14104edf0",
 "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@":"0x142c4a948",
 "?Add@?$BSTArray@VBGSObjectInstance@f4m_141041b40@@VBSTArrayHeapAllocator@@@@QEAAIAEBVBGSObjectInstance@f4m_141041b40@@@Z":"0x1401c80e0",
 "?AddArmor@CombatInventory@f4m_141041760@@IEAA_NAEBV?$BGSObjectInstanceT@VTESObjectARMO@f4m_141041760@@@2@@Z":"0x141042080",
@@ -88240,7 +88240,7 @@
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?AllocateDefaultAlignedBytes@f4m_141041e40@@YAPEAX_K@Z":"0x1400030d0",
-"?CalculateItemRanges@CombatUtilities@f4m_141041e40@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_141041e40@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?CalculateScore@CombatInventoryItemRanged@f4m_141041e40@@SAMPEAVCombatController@2@AEBV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_141041e40@@@2@PEAVTESAmmo@2@M@Z":"0x14104e970",
 "?CanUseWeapon@Actor@f4m_141041e40@@QEBA_NAEBV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_141041e40@@@2@_N@Z":"0x140d8eb70",
 "?CheckSlot@CombatInventory@f4m_141041e40@@QEBA_NPEBVBGSEquipSlot@2@@Z":"0x14103f950",
@@ -88308,7 +88308,7 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?CalculateCost@CombatMagicItemData@f4m_1410427d0@@QEBAMXZ":"0x141054010",
 "?CalculateItemMaxRange@CombatUtilities@f4m_141042230@@SAMPEAVActor@@AEBVBGSObjectInstance@2@PEAVTESForm@@@Z":"0x1410b7eb0",
-"?CalculateItemRanges@CombatUtilities@f4m_1410427d0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410427d0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?CalculateScore@CombatInventoryItemTorch@f4m_141042230@@SAMPEAVCombatController@2@PEAVTESObjectLIGH@2@@Z":"0x14104fb20",
 "?CalculateScoreMult@CombatInventoryItemMagic@f4m_1410427d0@@SAMPEAVCombatController@2@PEAVMagicItem@@W4TYPE@CombatInventoryItem@2@M@Z":"0x1410504a0",
 "?CanUseWeapon@Actor@f4m_1410425e0@@QEBA_NAEBV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_1410425e0@@@2@_N@Z":"0x140d8eb70",
@@ -90568,7 +90568,7 @@
 },
 {
 "address":"0x14104e660",
-"symbol":"??0CombatInventoryItemRanged@f4m_14104e660@@QEAA@AEBVBGSObjectInstance@1@PEAVTESForm@@MAEBVCombatRange@1@@Z",
+"symbol":"??0CombatInventoryItemRanged@f4m_14104e660@@QEAA@AEBVBGSObjectInstance@1@PEAVTESForm@@MAEBVCombatRange@@@Z",
 "size":313
 },
 {
@@ -121471,7 +121471,7 @@
 },
 {
 "address":"0x1410b7a30",
-"symbol":"?CalculateItemRanges@CombatUtilities@f4m_1410b7a30@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@2@@Z",
+"symbol":"?CalculateItemRanges@CombatUtilities@f4m_1410b7a30@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@2@@Z",
 "size":1140
 }
 ],
@@ -121484,7 +121484,7 @@
 "?DAT_14371cda8@f4m_1410b7a30@@3MA":"0x14371cda8",
 "?DAT_14371ea70@f4m_1410b7a30@@3MA":"0x14371ea70",
 "?DAT_14371ea88@f4m_1410b7a30@@3MA":"0x14371ea88",
-"?DAT_145a5cd90@f4m_1410b7a30@@3VCombatRange@1@B":"0x145a5cd90",
+"?DAT_145a5cd90@f4m_1410b7a30@@3VCombatRange@@B":"0x145a5cd90",
 "?FUN_140078040@f4m_1410b7a30@@YAPEAVEffectSetting@1@PEAVMagicItem@1@@Z":"0x140078040",
 "?FUN_14034c870@f4m_1410b7a30@@YAPEAVBGSProjectile@1@PEBVTESObjectWEAP@1@PEBVTESAmmo@1@PEBUInstanceData@31@@Z":"0x14034c870",
 "?FUN_1403f8540@f4m_1410b7a30@@YAMPEBVActor@1@@Z":"0x1403f8540",
@@ -121924,7 +121924,7 @@
 }
 ],
 "symbols":{
-"?CalculateItemRanges@CombatUtilities@f4m_1410b98c0@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410b98c0@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?FUN_140dffd80@CombatActor@f4m_1410b98c0@@QEBA?AV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_1410b98c0@@@2@XZ":"0x140dffd80",
 "?FUN_140e7ace0@f4m_1410b98c0@@YAPEAUBSSpinLock@@PEBVAIProcess@@@Z":"0x140e7ace0",
 "?FUN_140e7ad00@f4m_1410b98c0@@YAPEBUEquippedArray@1@PEBVAIProcess@@@Z":"0x140e7ad00",
@@ -121990,7 +121990,7 @@
 "?ApplyActorRotation@ActorUtils@f4m_1410b9320@@YAXAEBVNiPoint3@2@AEAV32@@Z":"0x140ca67a0",
 "?ApplyActorRotationInverse@ActorUtils@f4m_1410b9320@@YAXAEBVNiPoint3@2@AEAV32@@Z":"0x140ca6870",
 "?CalculateItemAccurateRange@CombatUtilities@f4m_1410b9b60@@SAMAEAVActor@2@PEAVTESObjectREFR@2@AEBVBGSObjectInstance@2@PEAVTESForm@2@@Z":"0x1410b7ee0",
-"?CalculateItemRanges@CombatUtilities@f4m_1410b9df0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410b9df0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?DAT_145ad87c4@f4m_1410b9320@@3MB":"0x145ad87c4",
 "?DAT_145c08da0@f4m_1410b9320@@3VNiPoint3@1@B":"0x145c08da0",
 "?DAT_1465948e0@f4m_1410b9320@@3VBSFixedString@@B":"0x1465948e0",
@@ -122096,8 +122096,8 @@
 }
 ],
 "symbols":{
-"?CalculateItemRanges@CombatUtilities@f4m_1410ba390@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
-"?CalculateItemRanges@CombatUtilities@f4m_1410ba720@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410ba390@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410ba720@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?FUN_140dffd80@CombatActor@f4m_1410ba390@@QEBA?AV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_1410ba390@@@2@XZ":"0x140dffd80",
 "?FUN_140dffd80@CombatActor@f4m_1410ba720@@QEBA?AV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_1410ba720@@@2@XZ":"0x140dffd80",
 "?FUN_140e7ace0@f4m_1410ba390@@YAPEAUBSSpinLock@@PEBVAIProcess@@@Z":"0x140e7ace0",
@@ -122133,7 +122133,7 @@
 }
 ],
 "symbols":{
-"?CalculateItemRanges@CombatUtilities@f4m_1410ba080@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410ba080@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?FUN_140e7ace0@AIProcess@f4m_1410ba080@@QEAAPEAUBSSpinLock@@XZ":"0x140e7ace0",
 "?FUN_140e7ad00@AIProcess@f4m_1410ba080@@QEAAPEAV?$BSTArray@VEquippedItem@f4m_1410ba080@@VBSTArrayHeapAllocator@@@2@XZ":"0x140e7ad00",
 "?FUN_1410bd2e0@?$BSTArray@VEquippedItem@f4m_1410ba080@@VBSTArrayHeapAllocator@@@f4m_1410ba080@@QEAAXAEBUEquippedRangeVisitor@2@@Z":"0x1410bd2e0",
@@ -122307,8 +122307,8 @@
 }
 ],
 "symbols":{
-"?FUN_1410b7a30@f4m_1410bb020@@YAX_K0PEAUCombatRange@1@PEAX@Z":"0x1410b7a30",
-"?FUN_1410b7a30@f4m_1410bb320@@YAX_K0PEAUCombatRange@1@PEAX@Z":"0x1410b7a30",
+"?FUN_1410b7a30@f4m_1410bb020@@YAX_K0PEAVCombatRange@@PEAX@Z":"0x1410b7a30",
+"?FUN_1410b7a30@f4m_1410bb320@@YAX_K0PEAVCombatRange@@PEAX@Z":"0x1410b7a30",
 "?FUN_1410ba610@f4m_1410bb320@@YA_K_K@Z":"0x1410ba610",
 "FUN_1410b8170":"0x1410b8170"
 }
@@ -122391,7 +122391,7 @@
 "?Add@?$BSTArray@UBSFastNavmeshEdgeHandle@f4m_1410bb790@@VBSScrapArrayAllocator@2@@@QEAAIAEBUBSFastNavmeshEdgeHandle@f4m_1410bb790@@@Z":"0x140783b90",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?CalculateItemAccurateRange@CombatUtilities@f4m_1410bb0b0@@SAMAEAVActor@2@PEAVTESObjectREFR@2@AEBVBGSObjectInstance@2@PEAVTESForm@2@@Z":"0x1410b7ee0",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bb250@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bb250@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
 "?DAT_14302e784@f4m_1410bb800@@3MB":"0x14302e784",
 "?DAT_14302e784@f4m_1410bbc60@@3MB":"0x14302e784",
 "?FUN_1400115b0@f4m_1410bb3d0@@YAXPEAXPEAPEAUForm_1410bb3d0@1@@Z":"0x1400115b0",
@@ -122536,7 +122536,7 @@
 "??$Cast@VFindMatchingEdgeFunctorUseHandles@f4m_1410bc660@@$$CBUCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@2@@BSNavmeshRaycast@f4m_1410bc660@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@1@AEBUCheckNavmeshLineOfSightFilter@CombatNavmeshUtilities@1@AEAUBSFastNavmeshEdgeLocation@1@@Z":"0x1410bb800",
 "??$Cast@VFindMatchingEdgeFunctorUseHandles@f4m_1410bc810@@$$CBUCheckPathingLineOfSightFilter@CombatNavmeshUtilities@2@@BSNavmeshRaycast@f4m_1410bc810@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@1@AEBUCheckPathingLineOfSightFilter@CombatNavmeshUtilities@1@AEAUBSFastNavmeshEdgeLocation@1@@Z":"0x1410bbc60",
 "??$Cast@VFindMatchingEdgeFunctorUseHandles@f4m_1410bc9c0@@$$CBVCheckStraightPathLineOfSightFilter@CombatNavmeshUtilities@2@@BSNavmeshRaycast@f4m_1410bc9c0@@QEAA_NAEAVFindMatchingEdgeFunctorUseHandles@1@AEBVCheckStraightPathLineOfSightFilter@CombatNavmeshUtilities@1@AEAUBSFastNavmeshEdgeLocation@1@@Z":"0x1410bc0c0",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bcef0@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@2@PEAVTESForm@2@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bcef0@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@@PEAVTESForm@2@@Z":"0x1410b7a30",
 "?ComputeTriangleZForLocation@BSNavmesh@f4m_1410bc660@@QEBA_NGAEBVNiPoint3@2@AEAM@Z":"0x1424b3360",
 "?ComputeTriangleZForLocation@BSNavmesh@f4m_1410bc810@@QEBA_NGAEBVNiPoint3@2@AEAM@Z":"0x1424b3360",
 "?ComputeTriangleZForLocation@BSNavmesh@f4m_1410bc9c0@@QEBA_NGAEBVNiPoint3@2@AEAM@Z":"0x1424b3360",
@@ -122751,11 +122751,11 @@
 "symbols":{
 "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@":"0x142c49db8",
 "?CalcRangedGunAccurateRange@CombatAIFormulas@f4m_1410bd150@@SAMAEAVActor@2@PEAVTESObjectREFR@2@AEBV?$BGSObjectInstanceT@VTESObjectWEAP@f4m_1410bd150@@@2@@Z":"0x1412403e0",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bd150@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@2@@Z":"0x1410b7a30",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bd2e0@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@2@PEAVTESForm@2@@Z":"0x1410b7a30",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bd380@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@@@Z":"0x1410b7a30",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bd4a0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@2@PEAVTESForm@2@@Z":"0x1410b7a30",
-"?CalculateItemRanges@CombatUtilities@f4m_1410bd540@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@2@PEAVTESForm@2@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bd150@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@2@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bd2e0@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@@PEAVTESForm@2@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bd380@@SAXPEAVActor@@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bd4a0@@SAXPEAVActor@2@AEBVBGSObjectInstance@2@AEAVCombatRange@@PEAVTESForm@2@@Z":"0x1410b7a30",
+"?CalculateItemRanges@CombatUtilities@f4m_1410bd540@@SAXPEAVActor@2@AEBVBGSObjectInstance@@AEAVCombatRange@@PEAVTESForm@2@@Z":"0x1410b7a30",
 "?DAT_142c48d68@f4m_1410bd150@@3MB":"0x142c48d68",
 "?DAT_142c48d68@f4m_1410bd540@@3MA":"0x142c48d68",
 "?FUN_1400244d0@f4m_1410bdb20@@YAXPEAUBSSpinLock@@I@Z":"0x1400244d0",
@@ -127230,7 +127230,7 @@
 "?FUN_14103f730@f4m_1410d1ed0@@YAMPEBVCombatInventory@1@H@Z":"0x14103f730",
 "?FUN_14108e920@f4m_1410d1ed0@@YAMPEBVCombatState@1@PEAVActor@1@@Z":"0x14108e920",
 "?FUN_1411dac00@f4m_1410d1ed0@@YAMPEAVActor@1@H@Z":"0x1411dac00",
-"?FUN_14123eee0@f4m_1410d1ed0@@YAXPEAVActor@1@0AEAVCombatRange@1@@Z":"0x14123eee0",
+"?FUN_14123eee0@f4m_1410d1ed0@@YAXPEAVActor@1@0AEAVCombatRange@@@Z":"0x14123eee0",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_1410d1ed0@@VHandleManager@2@@f4m_1410d1ed0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_1410d1ed0@@V?$BSUntypedPointerHandle@$0BF@$04@@@2@AEAV?$NiPointer@VActor@f4m_1410d1ed0@@@2@@Z":"0x140023870",
 "?GetWorldLocation@TESObjectREFR@f4m_1410d1ed0@@QEBA?AVBGSWorldLocation@2@XZ":"0x14040bcb0"
 }
@@ -128652,7 +128652,7 @@
 "?CheckBuffer@CombatBehaviorStack@f4m_1410d7a90@@QEAAXI@Z":"0x14086c050",
 "?DAT_1438cc980@f4m_1410d76a0@@3PADA":"0x1438cc980",
 "?DAT_1438cce00@f4m_1410d76a0@@3IA":"0x1438cce00",
-"?DAT_145a5cd90@f4m_1410d76a0@@3UCombatRange@1@B":"0x145a5cd90",
+"?DAT_145a5cd90@f4m_1410d76a0@@3VCombatRange@@B":"0x145a5cd90",
 "?DAT_145c08da0@f4m_1410d74c0@@3VNiPoint3@1@B":"0x145c08da0",
 "?DAT_145c08da0@f4m_1410d75b0@@3VNiPoint3@1@B":"0x145c08da0",
 "?DAT_145c08da0@f4m_1410d76a0@@3VNiPoint3@1@B":"0x145c08da0",
@@ -137298,7 +137298,7 @@
 "?FUN_1410b6950@f4m_1410f7450@@YAMPEAVActor@1@0M@Z":"0x1410b6950",
 "?FUN_1410b6a90@f4m_1410f7450@@YAMPEBVTESObjectREFR@1@0@Z":"0x1410b6a90",
 "?FUN_1410b6b10@f4m_1410f7450@@YAMPEBVTESObjectREFR@1@AEBVNiPoint3@@@Z":"0x1410b6b10",
-"?FUN_14123c080@f4m_1410f7450@@YAXPEAVActor@1@0AEAVCombatRange@1@@Z":"0x14123c080",
+"?FUN_14123c080@f4m_1410f7450@@YAXPEAVActor@1@0AEAVCombatRange@@@Z":"0x14123c080",
 "?GetMoving@Actor@f4m_1410f7830@@QEBA_NXZ":"0x140db86e0",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_1410f7450@@VHandleManager@2@@f4m_1410f7450@@SA_NAEBV?$BSPointerHandle@VActor@f4m_1410f7450@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@f4m_1410f7450@@@2@@Z":"0x140023870",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_1410f76e0@@VHandleManager@2@@f4m_1410f76e0@@SA_NAEBV?$BSPointerHandle@VActor@f4m_1410f76e0@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@f4m_1410f76e0@@@@@Z":"0x140023870",
@@ -137519,7 +137519,7 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Ascend@CombatBehaviorThread@f4m_1410f8580@@QEAAXXZ":"0x1410c7be0",
 "?Ascend@CombatBehaviorThread@f4m_1410f8750@@QEAAXXZ":"0x1410c7be0",
-"?CalcAdvanceRanges@CombatAIFormulas@f4m_1410f8750@@SAXPEAVActor@2@0AEAVCombatRange@2@@Z":"0x14123c080",
+"?CalcAdvanceRanges@CombatAIFormulas@f4m_1410f8750@@SAXPEAVActor@2@0AEAVCombatRange@@@Z":"0x14123c080",
 "?CalculateDistanceSquared@CombatUtilities@f4m_1410f8750@@SAMPEBVTESObjectREFR@2@0@Z":"0x1410b6a90",
 "?CreatePath@CombatPathUtilities@f4m_1410f8750@@SAPEAVCombatPath@2@PEAVActor@2@0MV?$CombatFlagsT@_J@2@@Z":"0x1411f7b60",
 "?DAT_142c4b1a0@f4m_1410f8750@@3MB":"0x142c4b1a0",
@@ -137955,7 +137955,7 @@
 ],
 "symbols":{
 "?Ascend@CombatBehaviorThread@f4m_1410fa710@@QEAAXXZ":"0x1410c7be0",
-"?CalcAdvanceRanges@CombatAIFormulas@f4m_1410fa710@@SAXPEAVActor@@0AEAVCombatRange@2@@Z":"0x14123c080",
+"?CalcAdvanceRanges@CombatAIFormulas@f4m_1410fa710@@SAXPEAVActor@@0AEAVCombatRange@@@Z":"0x14123c080",
 "?CalculateSpeed@CombatPath@f4m_1410fa710@@SAMPEAVActor@@W4SPEED@12@W4DIRECTION@12@@Z":"0x1411dac30",
 "?CheckStraightPath@CombatController@f4m_1410fa710@@QEBA_NAEAVNiPoint3@@MMV?$CombatFlagsT@H@2@@Z":"0x1408a1450",
 "?CreateStraightPath@CombatPathUtilities@f4m_1410fa710@@SAPEAVCombatPath@2@PEAVActor@@AEBVNiPoint3@@MV?$CombatFlagsT@_J@2@@Z":"0x1411f84a0",
@@ -153758,7 +153758,7 @@
 "??$CreateGenericPath@VCombatPathingGoalPolicyFindCover@f4m_14113b830@@@CombatPathUtilities@f4m_14113b830@@SAPEAVCombatPath@1@PEAVActor@1@AEBVCombatPathingGoalPolicyFindCover@1@V?$CombatFlagsT@_J@1@@Z":"0x141140c60",
 "??0BSTArrayBase@@QEAA@XZ":"0x141b10d00",
 "??0CombatCoverSearch@f4m_14113b830@@QEAA@AEBVCombatCoverSearchData@1@@Z":"0x14100aa20",
-"??0CombatCoverSearchData@f4m_14113b830@@QEAA@PEAVCombatController@1@V?$CombatFlagsT@H@1@AEBVCombatRange@1@2@Z":"0x1410090e0",
+"??0CombatCoverSearchData@f4m_14113b830@@QEAA@PEAVCombatController@1@V?$CombatFlagsT@H@1@AEBVCombatRange@@2@Z":"0x1410090e0",
 "??0CombatCoverSearchResult@f4m_14113b830@@QEAA@PEAVCombatCoverSearch@1@@Z":"0x14100b510",
 "??1CombatCoverSearchData@f4m_14113b830@@QEAA@XZ":"0x141009a60",
 "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0BEA@@f4m_14113b830@@@@6B@":"0x142d0ef30",

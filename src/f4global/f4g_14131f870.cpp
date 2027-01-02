@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <new>
 #include <utility>
+#include "BSScript_IObjectHandlePolicy.h"
 
 extern "C" void FUN_14270a120(void*);
 extern "C" void FUN_14270a140(void*);
@@ -348,7 +349,6 @@ namespace BSScript
     class IFunction;
     class BoundScript;
     class IStackCallbackFunctor;
-    struct IObjectHandlePolicy;
     class ObjectBindPolicy;
     class ISavePatcherInterface;
     struct LogEvent;
@@ -545,26 +545,6 @@ namespace BSScript
         void BindObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& apObject, unsigned __int64 aHandle);
     };
 
-    // src: PDB 1.10.155 (the destructor, virtual slots 1 to 15, the size, 0x8)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int, unsigned __int64) const = 0;
-        virtual bool GetHandleType(unsigned __int64, unsigned int&) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int, const void*) const = 0;
-        virtual bool HasParent(unsigned __int64) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64) const = 0;
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64) const = 0;
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64) const = 0;
-        virtual void* GetObjectForHandle(unsigned int, unsigned __int64) const = 0;
-        virtual void PersistHandle(unsigned __int64) = 0;
-        virtual void ReleaseHandle(unsigned __int64) = 0;
-        virtual void ConvertHandleToString(unsigned __int64, BSFixedString&) const = 0;
-    };
 
     namespace Internal
     {

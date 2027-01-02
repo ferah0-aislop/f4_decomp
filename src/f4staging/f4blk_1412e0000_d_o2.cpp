@@ -6,6 +6,7 @@
 #include <memory>
 #include "TESForm.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412ed080
 namespace f4m_1412ed080 {
@@ -342,7 +343,7 @@ namespace f4m_1412ed870 {
 
 class TESObjectREFR;
 class EffectSetting;
-namespace BSScript { struct IObjectHandlePolicy { virtual ~IObjectHandlePolicy(); }; }
+namespace BSScript { using ::BSScript::IObjectHandlePolicy; }
 
 struct ListLambda_1412ed870
 {

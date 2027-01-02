@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "MEM_CONTEXT.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 class BSFixedString
 {
@@ -163,18 +164,6 @@ struct EventCallbackAdapter : public BSScript::IStackCallbackFunctor
 
 namespace BSScript
 {
-class IObjectHandlePolicy
-{
-public:
-    virtual void policySlot0();
-    virtual void policySlot1();
-    virtual void policySlot2();
-    virtual void policySlot3();
-    virtual void policySlot4();
-    virtual void policySlot5();
-    virtual void policySlot6();
-    virtual unsigned long long GetHandleForObject(unsigned int formType, TESForm* form);
-};
 
 class IVirtualMachine
 {

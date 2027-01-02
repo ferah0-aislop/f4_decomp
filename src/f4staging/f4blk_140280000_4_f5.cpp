@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "MovementAgent.h"
 
 // @f4 0x140284dc0
 namespace f4m_140284dc0 {
@@ -50,12 +51,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 struct IMovementState;
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    unsigned int uiUnknown08; // meaning unknown
-    IMovementState* pMovementState; // inferred from constructor
-};
 
 struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
 class MovementHandlerAgent : public MovementAgent, public IMovementHandlerAgent {};

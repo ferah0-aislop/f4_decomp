@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x14135d050
 namespace f4m_14135d050 {
@@ -27,25 +28,7 @@ public:
 
 namespace BSScript
 {
-struct IObjectHandlePolicy
-{
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int type, uint64_t handle) const;
-    virtual bool GetHandleType(uint64_t handle, unsigned int& type) const;
-    virtual bool IsHandleLoaded(uint64_t handle) const;
-    virtual bool IsHandleObjectAvailable(uint64_t handle) const;
-    virtual void Unk28();
-    virtual uint64_t EmptyHandle() const;
-    virtual uint64_t GetHandleForObject(unsigned int type, const void* object) const;
-    virtual bool HasParent(uint64_t handle) const;
-    virtual uint64_t GetParentHandle(uint64_t handle) const;
-    virtual uint64_t GetSaveRemappedHandle(uint64_t handle) const;
-    virtual void Unk58();
-    virtual void* GetObjectForHandle(unsigned int type, uint64_t handle) const;
-    virtual void PersistHandle(uint64_t handle);
-    virtual void ReleaseHandle(uint64_t handle);
-    virtual void ConvertHandleToString(uint64_t handle, BSFixedString& text) const;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class IVirtualMachine
 {

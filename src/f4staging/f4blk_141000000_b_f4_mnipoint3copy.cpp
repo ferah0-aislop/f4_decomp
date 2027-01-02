@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ACTOR_STANCE.h"
+#include "CombatRange.h"
 
 // @f4 0x14100b7f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -98,13 +99,6 @@ public:
     float fLOSOffsetArray[2];
 };
 
-// src: PC_PDB_2019 (CombatRange)
-class CombatRange
-{
-public:
-    float fMin;
-    float fMax;
-};
 
 // src: PC_PDB_2019 (CombatCoverSearchData, 120 bytes; the members used here)
 class CombatCoverSearchData

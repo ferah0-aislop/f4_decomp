@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "NiPoint3.h"
+#include "CombatRange.h"
 
 // @f4 0x141110580
 namespace f4m_141110580 {
@@ -467,11 +468,6 @@ struct CombatNavmeshSearchNode : BSFastNavmeshTriLocation  // src: PDB 1.10.155
     CombatFlagsT Flags;        // +0x27
 };
 
-struct CombatRange  // src: PDB 1.10.155
-{
-    float fMinRange;
-    float fMaxRange;
-};
 
 struct CombatPathingSearchArea;  // src: PDB 1.10.155
 

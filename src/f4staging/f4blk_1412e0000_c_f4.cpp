@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1412ec5b0
 namespace f4m_1412ec5b0 {
@@ -136,20 +137,7 @@ public:
 
 namespace BSScript
 {
-    // src: PC_PDB_2019 (BSScript::IObjectHandlePolicy)
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(uint32_t auiType, uint64_t ahHandle) const;
-        virtual bool GetHandleType(uint64_t ahHandle, uint32_t& aeType) const;           // 02
-        virtual bool IsHandleObjectAvailable(uint64_t ahHandle) const;
-        virtual bool ShouldAttemptToCleanHandle(uint64_t ahHandle) const;
-        virtual void Virtual05() const;
-        virtual uint64_t EmptyHandle() const;                                           // 06
-        virtual void Virtual07() const; virtual void Virtual08() const; virtual void Virtual09() const;
-        virtual void Virtual0A() const; virtual void Virtual0B() const;
-        virtual void* GetObjectForHandle(uint32_t auiType, uint64_t ahHandle) const;    // 0c
-    };
+    using ::BSScript::IObjectHandlePolicy;
 }
 
 // GameScript::`anonymous namespace'::FormPassesFilter(const TESForm*, const TESForm*) (its anonymous-namespace name

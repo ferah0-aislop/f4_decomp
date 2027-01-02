@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "TESDescription.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1401f4010
 namespace f4m_1401f4010 {
@@ -950,12 +951,6 @@ private:
     void* head;
 };
 class BGSSoundDescriptorForm;
-class BGSPickupPutdownSounds {
-protected:
-    virtual ~BGSPickupPutdownSounds();
-    BGSSoundDescriptorForm* pickupSound;
-    BGSSoundDescriptorForm* putdownSound;
-};
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription {
 public:
     void* pRequiredItemA;

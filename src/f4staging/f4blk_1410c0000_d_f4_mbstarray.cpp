@@ -15,6 +15,7 @@
 #include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "CombatRange.h"
 
 // @f4 0x1410cdce0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -183,10 +184,6 @@ class BGSWorldLocation {
 public:
     NiPoint3 Point;
     TESForm* pSpace;
-};
-class CombatRange {
-public:
-    float fMinRange, fMaxRange;
 };
 class CombatController;
 class CombatBehaviorFindObject {

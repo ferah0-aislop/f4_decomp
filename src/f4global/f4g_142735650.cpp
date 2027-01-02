@@ -1,5 +1,6 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
@@ -60,11 +61,6 @@ public:
                         FunctionPtr &apFunc, bool abCheckValid) const;
 };
 class IMemoryPagePolicy;
-struct IObjectHandlePolicy {
-  virtual ~IObjectHandlePolicy();
-  virtual bool HandleIsType(unsigned type, unsigned __int64 handle) const = 0;
-  virtual bool GetHandleType(unsigned __int64 handle, unsigned &type) const = 0;
-};
 
 extern const BSFixedString DAT_14671e9f8;
 extern const BSFixedString DAT_14671ea18;

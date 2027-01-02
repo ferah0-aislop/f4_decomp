@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -19,6 +20,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "COMBAT_PATH_STATE.h"
+#include "CombatRange.h"
 
 // @f4 0x14118c030
 namespace f4m_14118c030 {
@@ -975,15 +977,6 @@ struct NiPoint2
     float y;
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) { }
-
-    float fMinRange;
-    float fMaxRange;
-};
 
 float AngleBetween2D(const NiPoint2& arActor, const NiPoint2& arDestination, const NiPoint2& arTarget);   // 0x1410b8640
 

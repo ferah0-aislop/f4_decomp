@@ -27,6 +27,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14088f6e0
 namespace f4m_14088f6e0 {
@@ -313,18 +316,7 @@ public:
 class TESIcon : public BaseFormComponent { BSFixedString textureName; };
 class BGSPreloadable : public BaseFormComponent {};
 class BGSMessageIcon : public BaseFormComponent { TESIcon icon; };
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    class BGSSoundDescriptorForm* pickup;
-    class BGSSoundDescriptorForm* putdown;
-};
-class BGSBlockBashData : public BaseFormComponent
-{
-    class BGSImpactDataSet* impactDataSet;
-    class BGSMaterialType* material;
-};
 class BGSLocalizedStringDL { uint32_t stringID; };
-class BGSInstanceNamingRulesForm : public BaseFormComponent { class BGSInstanceNamingRules* rules; };
 
 class TESAmmo;
 class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,

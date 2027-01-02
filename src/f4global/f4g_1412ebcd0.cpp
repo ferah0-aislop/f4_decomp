@@ -10,6 +10,7 @@
 #include <type_traits>
 #include "ScrapHeap.h"
 #include "BSEventNotifyControl.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 
 // The allocator the engine gives to std::function: it takes the storage from the calling thread's scrap heap.
@@ -213,17 +214,6 @@ namespace BSScript
 {
     class Object;
 
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int, uint64_t) const;
-        virtual bool GetHandleType(uint64_t, unsigned int&) const;
-        virtual bool IsHandleLoaded(uint64_t) const;
-        virtual bool IsHandleObjectAvailable(uint64_t) const;
-        virtual bool ShouldAttemptToCleanHandle(uint64_t) const;
-        virtual uint64_t EmptyHandle() const;
-        virtual uint64_t GetHandleForObject(unsigned int, const void*) const;
-    };
 }
 
 class BGSRefAlias;

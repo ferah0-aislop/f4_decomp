@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <new>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1426e3080
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -457,18 +458,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 namespace BSScript
 {
-    struct IObjectHandlePolicy
-    {
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& auiType) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
-        virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-    };
+    using ::BSScript::IObjectHandlePolicy;
 
     class IVirtualMachine
     {

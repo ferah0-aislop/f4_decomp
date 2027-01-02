@@ -23,6 +23,9 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14065f340
 namespace f4m_14065f340 {
@@ -76,15 +79,7 @@ class BGSMessageIcon : public BaseFormComponent {
     TESIcon uiUnknown08; // meaning unknown
 };
 
-class BGSPickupPutdownSounds : public BaseFormComponent {
-    BGSSoundDescriptorForm* uiUnknown08; // meaning unknown
-    BGSSoundDescriptorForm* uiUnknown10; // meaning unknown
-};
 
-class BGSBlockBashData : public BaseFormComponent {
-    BGSImpactDataSet* uiUnknown08; // meaning unknown
-    void* uiUnknown10; // meaning unknown
-};
 
 
 class BGSLocalizedStringDL {
@@ -92,9 +87,6 @@ class BGSLocalizedStringDL {
 };
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent {
-    void* uiUnknown08; // meaning unknown
-};
 
 extern const float DAT_142c7f024;
 extern const float DAT_142c7f028;

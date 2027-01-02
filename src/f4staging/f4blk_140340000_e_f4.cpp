@@ -8,6 +8,9 @@
 #include "BGSEquipType.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x14034e150
 namespace f4m_14034e150 {
@@ -68,21 +71,6 @@ class BGSMessageIcon {
 public:
     virtual ~BGSMessageIcon();
     uint8_t pad_008[0x18 - 0x8];
-};
-class BGSPickupPutdownSounds {
-public:
-    virtual ~BGSPickupPutdownSounds();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class BGSBlockBashData {
-public:
-    virtual ~BGSBlockBashData();
-    uint8_t pad_008[0x18 - 0x8];
-};
-class BGSInstanceNamingRulesForm {
-public:
-    virtual ~BGSInstanceNamingRulesForm();
-    uint8_t pad_008[0x10 - 0x8];
 };
 
 // src: PC_PDB_2019 class TESObjectWEAP (size 0x300)

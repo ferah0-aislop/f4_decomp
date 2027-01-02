@@ -23,6 +23,7 @@
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BGSPickupPutdownSounds.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -664,12 +665,6 @@ protected:
     uint8_t unknown079[0x7];
 };
 
-// src: PC_PDB_2019 0x140147050; src: PDB 1.10.155 (class)
-class BGSPickupPutdownSounds
-{
-public:
-    static BGSSoundDescriptorForm* GetPutdownSound(TESForm* apForm, bool abReturnDefaultIfNone);
-};
 
 namespace UIUtils
 {

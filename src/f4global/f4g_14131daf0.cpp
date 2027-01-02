@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include <intrin.h>
+#include "BSScript_IObjectHandlePolicy.h"
 
 // The current thread's memory context id.
 extern __declspec(thread) int32_t DAT_146a8c9c0;
@@ -415,24 +416,6 @@ public:
 
 class IVirtualMachine;
 
-// The form the virtual machine returns for a bound C object (stand-in: only the two slots used here are modelled).
-struct IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 aHandle) const;
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 aHandle) const;
-};
 
 // src: PC_PDB_2019 (class name); only the slots used here are named.
 class IVMObjectBindInterface

@@ -7,6 +7,7 @@
 #include <new>
 #include <memory>
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x142730b50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -270,18 +271,7 @@ public:
     virtual ~IVMDebugInterface();
 };
 
-// src: modding community (virtual function names and order)
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-    virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& auiType) const = 0;
-    virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-    virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-    virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-    virtual unsigned __int64 EmptyHandle() const = 0;
-};
+using ::BSScript::IObjectHandlePolicy;
 
 class ObjectBindPolicy
 {

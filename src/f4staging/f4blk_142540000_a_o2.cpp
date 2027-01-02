@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3A.h"
 #include <new>
+#include "MovementAgent.h"
 
 // @f4 0x14254a1e0
 namespace f4m_14254a1e0 {
@@ -881,10 +882,6 @@ namespace f4m_14254ad40 {
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
 #define MovementAgent_DESTRUCTOR_DECLARED
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-};
 #endif
 
 void FUN_14254ad40(void*, MovementAgent* product)

@@ -1341,13 +1341,7 @@ namespace InstanceTraits { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-};
 class VRFBase
-{
-};
-class ValueRegisterFile : public VRFBase
 {
 };
 }}}

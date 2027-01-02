@@ -9,6 +9,10 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x1422a3200
 namespace f4m_1422a3200 {
@@ -833,35 +837,13 @@ class ASRefCountCollector;
 class VMAppDomain;
 namespace Instances { namespace fl { class GlobalObject; } }
 
-class VSBase
-{
-protected:
-    Value* pCurrent;
-    Value* pStack;
-};
+using ::Scaleform::GFx::AS3::VSBase;
 
-class ValueStack : public VSBase
-{
-    struct Page;
-    Page* pCurrentPage;
-    Page* pReserved;
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class VRFBase
-{
-protected:
-    UInt16 ReservedNum;
-    Value* pRF;
-};
+using ::Scaleform::GFx::AS3::VRFBase;
 
-class ValueRegisterFile : public VRFBase
-{
-    struct Page;
-    UInt16 MaxReservedPageSize;
-    UInt16 MaxAllocatedPageSize;
-    Page* pCurrentPage;
-    Page* pReserved;
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 typedef ValueStack OpStackType;
 typedef ValueRegisterFile RegistersType;
@@ -1819,35 +1801,13 @@ class ASRefCountCollector;
 class VMAppDomain;
 namespace Instances { namespace fl { class GlobalObject; } }
 
-class VSBase
-{
-protected:
-    Value* pCurrent;
-    Value* pStack;
-};
+using ::Scaleform::GFx::AS3::VSBase;
 
-class ValueStack : public VSBase
-{
-    struct Page;
-    Page* pCurrentPage;
-    Page* pReserved;
-};
+using ::Scaleform::GFx::AS3::ValueStack;
 
-class VRFBase
-{
-protected:
-    UInt16 ReservedNum;
-    Value* pRF;
-};
+using ::Scaleform::GFx::AS3::VRFBase;
 
-class ValueRegisterFile : public VRFBase
-{
-    struct Page;
-    UInt16 MaxReservedPageSize;
-    UInt16 MaxAllocatedPageSize;
-    Page* pCurrentPage;
-    Page* pReserved;
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 typedef ValueStack OpStackType;
 typedef ValueRegisterFile RegistersType;
@@ -3116,9 +3076,7 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VRFBase
-{
-};
+using ::Scaleform::GFx::AS3::VRFBase;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

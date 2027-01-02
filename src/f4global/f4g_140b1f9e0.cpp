@@ -21,6 +21,7 @@
 #include "BGSDestructibleObjectForm.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BGSPickupPutdownSounds.h"
 
 // src: PC_PDB_2019 0x140b1f9e0 (function name, parameter and the locals gfxMenuBase and itemLoc)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -303,8 +304,6 @@ class TESValueForm : public BaseFormComponent { public: uint8_t unknown008[0x8];
 class TESWeightForm : public BaseFormComponent { public: uint8_t unknown008[0x8]; };
 // src: PDB 1.10.155 (class, base, size)
 class BGSMessageIcon : public BaseFormComponent { public: uint8_t unknown008[0x10]; };
-// src: PDB 1.10.155 (class, base, size)
-class BGSPickupPutdownSounds : public BaseFormComponent { public: uint8_t unknown008[0x10]; };
 // src: PDB 1.10.155 (class, base, size)
 class TESDescription : public BaseFormComponent { public: uint8_t unknown008[0x30]; };
 

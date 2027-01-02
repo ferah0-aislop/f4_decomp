@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSGraphics_Format.h"
+#include "BSGraphics_CubeMapRenderTargetProperties.h"
 
 // @f4 0x141d30e90
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -65,10 +66,7 @@ struct DepthStencilTargetProperties
     char cData[0x18];
 };
 
-struct CubeMapRenderTargetProperties
-{
-    char cData[0x24];
-};
+using ::BSGraphics::CubeMapRenderTargetProperties;
 
 class RenderTargetManager;
 

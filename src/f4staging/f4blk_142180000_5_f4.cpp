@@ -6,6 +6,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_AS3_Boolean3.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
 
 // @f4 0x1421851e0
 namespace f4m_1421851e0 {
@@ -883,17 +884,10 @@ namespace Instances { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class VSBase
-{
-public:
-    typedef Value ValueType;
-};
 class VRFBase
 {
 };
-class ValueRegisterFile : public VRFBase
-{
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
@@ -1566,12 +1560,7 @@ public:
     uint64_t Reserved1;
 };
 
-class ValueRegisterFile {
-public:
-    void Reserve(uint16_t n);
-
-    uint64_t RegData[5];
-};
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 
 struct ScopeStackType {
     UPInt GetSize() const { return Size; }

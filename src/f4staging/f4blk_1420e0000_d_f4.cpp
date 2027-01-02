@@ -6,6 +6,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
 
 // @f4 0x1420ed190
 #pragma push_macro("SF_INLINE")
@@ -1757,28 +1758,8 @@ private:
     unsigned char unknown010[0x10];
 };
 
-// src: PDB 1.10.155 (class, members ReservedNum and pRF, operator[])
-class VRFBase
-{
-public:
-    const Value& operator[](unsigned __int64 at) const { return pRF[at]; }
-    Value& operator[](unsigned __int64 at) { return pRF[at]; }
+using ::Scaleform::GFx::AS3::VRFBase;
 
-protected:
-    unsigned short ReservedNum;
-    Value* pRF;
-};
-
-// src: PDB 1.10.155 (class, base, Reserve, ReleaseReserved); the members after the base are one gap
-class ValueRegisterFile : public VRFBase
-{
-public:
-    void Reserve(unsigned short);
-    void ReleaseReserved(unsigned short);
-
-private:
-    unsigned char unknown010[0x18];
-};
 
 // src: PDB 1.10.155 (the constructor from a value stack)
 // the top value of the stack moves into the new value, and the stack drops it (the library defines it in its

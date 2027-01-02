@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -20,6 +21,7 @@
 #include <DirectXMath.h>
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "CombatRange.h"
 
 // @f4 0x1411bfb20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -237,24 +239,6 @@ public:
     T Flags;
 };
 
-// src: PC_PDB_2019 CombatRange  (game/ai/combat/combatdefs.h)
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) { }
-
-    // The band cannot reach past a range the actor has no reason to cover at.
-    void LimitTo(float afMaxRange)
-    {
-        if (fMaxRange >= afMaxRange)
-            fMaxRange = afMaxRange;
-        if (fMinRange >= fMaxRange)
-            fMinRange = fMaxRange;
-    }
-
-    float fMinRange;
-    float fMaxRange;
-};
 
 class BGSSaveGameBuffer;
 class BGSLoadGameBuffer;

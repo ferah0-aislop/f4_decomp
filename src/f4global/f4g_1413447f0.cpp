@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 namespace BSStringPool {
     class Entry;
@@ -118,24 +119,6 @@ namespace BSScript {
         uint64_t uiValue;
     };
 
-    struct IObjectHandlePolicy {
-        virtual ~IObjectHandlePolicy() {}
-        virtual void Slot1() = 0;
-        virtual void Slot2() = 0;
-        virtual void Slot3() = 0;
-        virtual void Slot4() = 0;
-        virtual void Slot5() = 0;
-        virtual void Slot6() = 0;
-        virtual void Slot7() = 0;
-        virtual void Slot8() = 0;
-        virtual void Slot9() = 0;
-        virtual void Slot10() = 0;
-        virtual void Slot11() = 0;
-        virtual void Slot12() = 0;
-        virtual void Slot13() = 0;
-        virtual void Slot14() = 0;
-        virtual void ConvertHandleToString(uint64_t auiHandle, BSFixedString& arOutString) const = 0;
-    };
 
     class IVirtualMachine {
     public:

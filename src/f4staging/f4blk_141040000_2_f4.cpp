@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141040000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -17,6 +18,7 @@
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MagicSystem_CastingSource.h"
+#include "CombatRange.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -1187,14 +1189,6 @@ namespace MagicUtilities
     const ActorValueInfo* GetAssociatedResource(const MagicItem* apMagicItem, MagicSystem::CastingSource aeSource);  // parameter names are guesses
 }
 
-class CombatRange
-{
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-
-    float fMinRange;  // +00
-    float fMaxRange;  // +04
-};
 
 class CombatUtilities
 {

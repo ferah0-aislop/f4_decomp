@@ -7,6 +7,10 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_GFx_FocusMovedType.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_GFx_AS3_VRFBase.h"
+#include "Scaleform_GFx_AS3_VSBase.h"
+#include "Scaleform_GFx_AS3_ValueRegisterFile.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x142097590
 namespace f4m_142097590 {
@@ -1532,35 +1536,10 @@ public:
 protected:
  StateType State;
 };
-class VSBase{
-public:
- typedef Value ValueType;
-protected:
- ValueType*pCurrent;
- ValueType*pStack;
-};
-class ValueStack:public VSBase{
-public:
- struct Page{};
-private:
- Page*pCurrentPage;
- Page*pReserved;
-};
-class VRFBase{
-public:
- typedef Value ValueType;
-protected:
- UInt16 ReservedNum;
- ValueType*pRF;
-};
-class ValueRegisterFile:public VRFBase{
-public:
- struct Page{};
-private:
- UInt16 MaxReservedPageSize;
- Page*pCurrentPage;
- Page*pReserved;
-};
+using ::Scaleform::GFx::AS3::VSBase;
+using ::Scaleform::GFx::AS3::ValueStack;
+using ::Scaleform::GFx::AS3::VRFBase;
+using ::Scaleform::GFx::AS3::ValueRegisterFile;
 class VMFile:public GASRefCountBase{};
 class VMAbcFile:public VMFile{};
 typedef ValueRegisterFile RegistersType;

@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -18,6 +19,7 @@
 #include <float.h>
 #include "AITimer.h"
 #include "CombatObjectBase.h"
+#include "CombatRange.h"
 
 // @f4 0x141197870
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -163,13 +165,6 @@ public:
     T Flags;
 };
 
-class CombatRange
-{
-public:
-    CombatRange(float afMinRange, float afMaxRange) : fMinRange(afMinRange), fMaxRange(afMaxRange) {}
-    float fMinRange;
-    float fMaxRange;
-};
 
 class BGSWorldLocation
 {

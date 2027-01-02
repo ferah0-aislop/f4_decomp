@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_ValueStack.h"
 
 // @f4 0x14209b410
 namespace f4m_14209b410 {
@@ -809,11 +810,7 @@ namespace Scaleform
                 vs.Pop();
             }
 
-            // src: PDB 1.10.155 (class, base); the members after the base are one gap
-            class ValueStack : public VSBase
-            {
-                unsigned char unknown010[0x10];
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             // src: PDB 1.10.155 (class, members OpStack and PublicNamespace, GetValueTraits, the ErrorID enumeration and
             // the nested class Error with ID, Message and its constructor, ThrowTypeError, ThrowErrorInternal)
@@ -3615,11 +3612,7 @@ namespace Scaleform
                 vs.Pop();
             }
 
-            // src: PDB 1.10.155 (class, base); the members after the base are one gap
-            class ValueStack : public VSBase
-            {
-                unsigned char unknown010[0x10];
-            };
+            using ::Scaleform::GFx::AS3::ValueStack;
 
             // src: PDB 1.10.155 (class, members OpStack and PublicNamespace, GetValueTraits, the ErrorID enumeration and
             // the nested class Error with ID, Message and its constructor, ThrowTypeError, ThrowErrorInternal)

@@ -15,6 +15,9 @@
 #include "BGSEquipType.h"
 #include "TESEnchantableForm.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BGSBlockBashData.h"
+#include "BGSInstanceNamingRulesForm.h"
+#include "BGSPickupPutdownSounds.h"
 
 // @f4 0x1409db000
 namespace f4m_1409db000 {
@@ -677,10 +680,6 @@ class TESRaceForm : public BaseFormComponent
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 class TESBipedModelForm : public BaseFormComponent
 {
@@ -689,10 +688,6 @@ class TESBipedModelForm : public BaseFormComponent
 
 
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -705,10 +700,6 @@ private:
 };
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the nested addon type, ModelArray, GetModelArray); a private stand-in until include/ has it
 class TESObjectARMO : public TESBoundObject,
@@ -945,10 +936,6 @@ class TESRaceForm : public BaseFormComponent
 
 
 
-class BGSPickupPutdownSounds : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 class TESBipedModelForm : public BaseFormComponent
 {
@@ -957,10 +944,6 @@ class TESBipedModelForm : public BaseFormComponent
 
 
 
-class BGSBlockBashData : public BaseFormComponent
-{
-    uint8_t unknown008[0x10];
-};
 
 // src: PDB 1.10.155 (bases, HasKeyword); a private stand-in until include/ has it
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
@@ -973,10 +956,6 @@ private:
 };
 
 
-class BGSInstanceNamingRulesForm : public BaseFormComponent
-{
-    uint8_t unknown008[0x8];
-};
 
 // src: PDB 1.10.155 (bases, the nested addon type, ModelArray, GetModelArray); a private stand-in until include/ has it
 class TESObjectARMO : public TESBoundObject,

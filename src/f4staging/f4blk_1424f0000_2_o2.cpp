@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "MovementAgent.h"
 
 // @f4 0x1424f2030
 namespace f4m_1424f2030 {
@@ -1143,11 +1144,6 @@ void FUN_1424f2e20(void* self, uint32_t index, uint32_t count)
 
 // @f4 0x1424f2e80
 namespace f4m_1424f2e80 {
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    long refCount;
-};
 
 class MovementControllerAI {
 public:
@@ -1157,7 +1153,7 @@ public:
         ~ActiveAgentSmartPtr() {
             taggedAgent &= ~uintptr_t(1);
             MovementAgent* agent = reinterpret_cast<MovementAgent*>(taggedAgent);
-            if (agent && _InterlockedDecrement(&agent->refCount) == 0)
+            if (agent && _InterlockedDecrement(reinterpret_cast<long*>(&agent->uiRefCount)) == 0)
                 delete agent;
         }
     };

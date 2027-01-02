@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSScript_IObjectHandlePolicy.h"
 
 // @f4 0x1413d8000
 namespace f4m_1413d8000 {
@@ -67,18 +68,7 @@ public:
     void CastToString(char* apBuffer, unsigned int auiBufferSize, bool abIncludeHandle) const;
 };
 
-// src: PC_PDB_2019 (BSScript::IObjectHandlePolicy)
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual unsigned __int64 EmptyHandle() const;
-};
+using ::BSScript::IObjectHandlePolicy;
 } // namespace BSScript
 
 namespace BSScript
@@ -1257,18 +1247,7 @@ public:
     void CastToString(char* apBuffer, unsigned int auiBufferSize, bool abIncludeHandle) const;
 };
 
-// src: PC_PDB_2019 (BSScript::IObjectHandlePolicy)
-class IObjectHandlePolicy
-{
-public:
-    virtual ~IObjectHandlePolicy();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Slot20();
-    virtual void Slot28();
-    virtual unsigned __int64 EmptyHandle() const;
-};
+using ::BSScript::IObjectHandlePolicy;
 } // namespace BSScript
 
 namespace BSScript

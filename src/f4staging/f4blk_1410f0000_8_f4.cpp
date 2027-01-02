@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #define COMBATPATHINGGOALPOLICY_CONSTRUCTOR_MEMBERS
+#define COMBATRANGE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -17,6 +18,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatPathingGoalPolicy.h"
+#include "CombatRange.h"
 
 // @f4 0x1410f8580
 namespace f4m_1410f8580 {
@@ -524,12 +526,6 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* DAT_146a8c8f0;
 
-class CombatRange {
-public:
-    CombatRange() : fMinRange(0.0f), fMaxRange(0.0f) {}
-    float fMinRange;
-    float fMaxRange;
-};
 
 class CombatAIFormulas {
 public:

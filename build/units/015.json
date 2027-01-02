@@ -28583,7 +28583,7 @@
 },
 {
 "address":"0x1424ee660",
-"symbol":"?GetMovementAgent@MovementControllerAI@f4m_1424ee660@@QEBA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VMovementAgent@f4m_1424ee660@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z",
+"symbol":"?GetMovementAgent@MovementControllerAI@f4m_1424ee660@@QEBA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VMovementAgent@@UBSTSmartPointerIntrusiveRefCount@f4m_1424ee660@@@2@@Z",
 "size":219
 }
 ],
@@ -29210,7 +29210,7 @@
 },
 {
 "address":"0x1424f1730",
-"symbol":"??RAddAgentToArbiters@f4m_1424f1730@@QEAA?AW4ForEachResult@BSContainer@1@PEAUMovementAgent@1@@Z",
+"symbol":"??RAddAgentToArbiters@f4m_1424f1730@@QEAA?AW4ForEachResult@BSContainer@1@PEAVMovementAgent@@@Z",
 "size":183
 }
 ],
@@ -30954,7 +30954,7 @@
 },
 {
 "address":"0x1424f92d0",
-"symbol":"?FUN_1424f92d0@f4m_1424f92d0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_1424f92d0@f4m_1424f92d0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -33547,7 +33547,7 @@
 "functions":[
 {
 "address":"0x1425035c0",
-"symbol":"?FUN_1425035c0@f4m_1425035c0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_1425035c0@f4m_1425035c0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -35561,7 +35561,7 @@
 "functions":[
 {
 "address":"0x14250c0b0",
-"symbol":"?FUN_14250c0b0@f4m_14250c0b0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14250c0b0@f4m_14250c0b0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -41637,7 +41637,7 @@
 },
 {
 "address":"0x14252f500",
-"symbol":"?FUN_14252f500@f4m_14252f500@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14252f500@f4m_14252f500@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -42042,17 +42042,17 @@
 "functions":[
 {
 "address":"0x142530660",
-"symbol":"?FUN_142530660@f4m_142530660@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142530660@f4m_142530660@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
 "address":"0x142530680",
-"symbol":"?FUN_142530680@f4m_142530680@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142530680@f4m_142530680@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
 "address":"0x1425306a0",
-"symbol":"?FUN_1425306a0@f4m_1425306a0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_1425306a0@f4m_1425306a0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -46139,7 +46139,7 @@
 },
 {
 "address":"0x14253fb70",
-"symbol":"?FUN_14253fb70@f4m_14253fb70@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14253fb70@f4m_14253fb70@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -46860,7 +46860,7 @@
 },
 {
 "address":"0x142542640",
-"symbol":"?FUN_142542640@f4m_142542640@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142542640@f4m_142542640@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -47331,7 +47331,7 @@
 "functions":[
 {
 "address":"0x142543b10",
-"symbol":"?FUN_142543b10@f4m_142543b10@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142543b10@f4m_142543b10@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -47914,7 +47914,7 @@
 },
 {
 "address":"0x142546950",
-"symbol":"?FUN_142546950@f4m_142546950@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142546950@f4m_142546950@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -48285,12 +48285,12 @@
 "functions":[
 {
 "address":"0x142547a10",
-"symbol":"?FUN_142547a10@f4m_142547a10@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142547a10@f4m_142547a10@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
 "address":"0x142547f10",
-"symbol":"?FUN_142547f10@f4m_142547f10@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142547f10@f4m_142547f10@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -48597,17 +48597,17 @@
 },
 {
 "address":"0x142548470",
-"symbol":"?FUN_142548470@f4m_142548470@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142548470@f4m_142548470@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
 "address":"0x142548ab0",
-"symbol":"?FUN_142548ab0@f4m_142548ab0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142548ab0@f4m_142548ab0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
 "address":"0x142548fa0",
-"symbol":"?FUN_142548fa0@f4m_142548fa0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142548fa0@f4m_142548fa0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -49335,7 +49335,7 @@
 },
 {
 "address":"0x14254ad40",
-"symbol":"?FUN_14254ad40@f4m_14254ad40@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14254ad40@f4m_14254ad40@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -50085,7 +50085,7 @@
 "functions":[
 {
 "address":"0x14254d110",
-"symbol":"?FUN_14254d110@f4m_14254d110@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14254d110@f4m_14254d110@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -50337,7 +50337,7 @@
 "functions":[
 {
 "address":"0x14254e6a0",
-"symbol":"?FUN_14254e6a0@f4m_14254e6a0@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14254e6a0@f4m_14254e6a0@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -50646,7 +50646,7 @@
 "functions":[
 {
 "address":"0x14254f460",
-"symbol":"?FUN_14254f460@f4m_14254f460@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_14254f460@f4m_14254f460@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -50842,7 +50842,7 @@
 "functions":[
 {
 "address":"0x142550930",
-"symbol":"?FUN_142550930@f4m_142550930@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142550930@f4m_142550930@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -51176,7 +51176,7 @@
 },
 {
 "address":"0x142551280",
-"symbol":"?FUN_142551280@f4m_142551280@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142551280@f4m_142551280@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -51642,7 +51642,7 @@
 },
 {
 "address":"0x142554060",
-"symbol":"?FUN_142554060@f4m_142554060@@YAXPEAXPEAVMovementAgent@1@@Z",
+"symbol":"?FUN_142554060@f4m_142554060@@YAXPEAXPEAVMovementAgent@@@Z",
 "size":24
 },
 {
@@ -145886,7 +145886,7 @@
 "?DAT_1458d4170@f4m_1426ed460@@3VBSFixedString@1@A":"0x1458d4170",
 "?DAT_1458d4178@f4m_1426ed460@@3IA":"0x1458d4178",
 "?DAT_14671e578@f4m_1426ed160@@3PEAVManager_1426ed160@1@EA":"0x14671e578",
-"?DAT_14671e578@f4m_1426ed210@@3PEAVIObjectHandlePolicy@BSScript@1@EA":"0x14671e578",
+"?DAT_14671e578@f4m_1426ed210@@3PEAUIObjectHandlePolicy@BSScript@@EA":"0x14671e578",
 "?DAT_14671e578@f4m_1426eda00@@3PEAUSharedValueManager@1@EA":"0x14671e578",
 "?DAT_14671e578@f4m_1426edb30@@3PEAXEA":"0x14671e578",
 "?FUN_1400431d0@f4m_1426edb30@@YAHPEAD_KPEBDZZ":"0x1400431d0",
@@ -149566,7 +149566,7 @@
 "?BSsprintf@f4m_1427053e0@@YAHPEAD_KPEBDZZ":"0x1400431d0",
 "?CastToString@Variable@BSScript@f4m_1427053e0@@QEBAXPEADI_N1@Z":"0x1426f03e0",
 "?Cleanup@Variable@BSScript@f4m_1427053e0@@AEAAXXZ":"0x1426f0960",
-"?DAT_14671e578@f4m_1427053e0@@3PEAVIObjectHandlePolicy@BSScript@1@EA":"0x14671e578",
+"?DAT_14671e578@f4m_1427053e0@@3PEAUIObjectHandlePolicy@BSScript@@EA":"0x14671e578",
 "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ":"0x141b114b0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DecRef@Object@BSScript@f4m_1427053e0@@QEAAIXZ":"0x1426ed210",
@@ -158573,7 +158573,7 @@
 "functions":[
 {
 "address":"0x142730b50",
-"symbol":"??0VirtualMachine@Internal@BSScript@f4m_142730b50@@QEAA@AEAVErrorLogger@23@AEAVIMemoryPagePolicy@23@AEAVIObjectHandlePolicy@23@AEAVObjectBindPolicy@23@AEAVIClientVM@23@AEAVIStackCallbackSaveInterface@23@PEAVIProfilePolicy@23@AEAVISavePatcherInterface@23@@Z",
+"symbol":"??0VirtualMachine@Internal@BSScript@f4m_142730b50@@QEAA@AEAVErrorLogger@23@AEAVIMemoryPagePolicy@23@AEAUIObjectHandlePolicy@2@AEAVObjectBindPolicy@23@AEAVIClientVM@23@AEAVIStackCallbackSaveInterface@23@PEAVIProfilePolicy@23@AEAVISavePatcherInterface@23@@Z",
 "size":1694
 }
 ],
@@ -159488,7 +159488,7 @@
 }
 ],
 "symbols":{
-"??0Object@BSScript@f4m_142739080@@AEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@f4m_142739080@@UBSTSmartPointerIntrusiveRefCount@3@@2@AEAUIObjectHandlePolicy@12@I@Z":"0x1426ed320",
+"??0Object@BSScript@f4m_142739080@@AEAA@AEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@f4m_142739080@@UBSTSmartPointerIntrusiveRefCount@3@@2@AEAUIObjectHandlePolicy@1@I@Z":"0x1426ed320",
 "??1Object@BSScript@f4m_142739080@@QEAA@XZ":"0x1426ebfa0",
 "??4?$BSTSmartPointer@VObject@BSScript@f4m_142739080@@UBSTSmartPointerIntrusiveRefCount@3@@f4m_142739080@@QEAAAEBV01@PEAVObject@BSScript@1@@Z":"0x141334e10",
 "?Allocate@MemoryManager@f4m_142739080@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
