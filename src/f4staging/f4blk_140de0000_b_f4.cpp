@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140debcb0
 namespace f4m_140debcb0 {
@@ -107,10 +108,6 @@ class hkTaskQueue;
 class bhkIWorldStepListener;
 class hkbnpPhysicsInterface;
 
-class BSReadWriteLock {
-    hkUint32 writerThread;
-    hkUint32 lockState;
-};
 
 class bhkWorld : public NiObject {
 public:

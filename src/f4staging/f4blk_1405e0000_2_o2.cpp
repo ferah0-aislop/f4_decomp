@@ -8,6 +8,7 @@
 #include "TESFullName.h"
 #include "BSPointerHandle.h"
 #include "BGSBaseAlias.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405e2ab0
 namespace f4m_1405e2ab0 {
@@ -245,10 +246,6 @@ struct BSTHashMap {
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;
 
-class BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 struct QUEST_DATA {
     uint16_t flags;

@@ -427,11 +427,6 @@ public:
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock DAT_1465774b0;   // MenuStackRWLock
 extern BSSpinLock DAT_1465774c0;        // GFxStateChangeLock
@@ -533,14 +528,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoReadLock {
 public:

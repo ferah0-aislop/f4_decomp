@@ -9,6 +9,7 @@
 #include "BGSInventoryItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x140b1b950 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -181,16 +182,6 @@ template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 
 
-// src: PDB 1.10.155 (members, the read lock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the two static lock calls)
 template <class T>

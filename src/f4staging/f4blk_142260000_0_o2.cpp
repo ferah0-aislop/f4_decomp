@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_double.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_int.h"
 
 
 // @f4 0x142260070
@@ -788,11 +789,7 @@ namespace f4m_1422609c0 {
 
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec {
 
-class Vector_int
-{
-public:
-    void PushBack(long value);
-};
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_int;
 
 using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_double;
 

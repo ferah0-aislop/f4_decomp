@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1407571c0
 namespace f4m_1407571c0 {
@@ -21,10 +22,6 @@ struct TESObjectREFR {
     bool IsDeleted() const { return (flags >> 5) & 1; }
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 struct RefArray {
     void* data;
@@ -65,11 +62,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -238,11 +230,6 @@ public:
 };
 class bhkNPCollisionObject;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }
@@ -389,10 +376,6 @@ void FUN_1407578d0(UnkObject* self) {
 
 // @f4 0x1407578e0
 namespace f4m_1407578e0 {
-class BSReadWriteLock {
-public:
-  unsigned owner, count;
-};
 extern BSReadWriteLock DAT_145a06010;
 extern void FUN_141b109b0(BSReadWriteLock *) throw();
 extern void FUN_141b10c00(BSReadWriteLock *) throw();

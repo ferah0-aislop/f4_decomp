@@ -38,6 +38,7 @@
 #include "DIALOGUE_SUBTYPE.h"
 #include "PTYPE.h"
 #include "PackageNS_CRIME_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -557,16 +558,6 @@ class BSFadeNode : public NiAVObject
 };
 
 
-// src: PDB 1.10.155 (class BSReadWriteLock, LockForRead and UnlockRead, members, the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (class BaseExtraList, HasExtra with its parameter, the size, 0x18)
 class BaseExtraList

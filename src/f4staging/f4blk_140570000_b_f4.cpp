@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESContainer.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14057b100
 namespace f4m_14057b100 {
@@ -79,15 +80,6 @@ public:
 
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned owningThread;
-    unsigned lockState;
-};
 
 class ExtraDataList {
 public:
@@ -378,12 +370,6 @@ class SpellItem;
 class BGSMessage;
 class TESBoundObject;
 class BGSRefAlias;
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned state[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *pLock;
   explicit BSReadLockGuard(BSReadWriteLock *lock) : pLock(lock) {

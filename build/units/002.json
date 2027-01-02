@@ -40248,7 +40248,7 @@
 }
 ],
 "symbols":{
-"?Cleanup@Variable@BSScript@@AEAAXXZ":"0x1426f0960",
+"?Cleanup@Variable@BSScript@@QEAAXXZ":"0x1426f0960",
 "?FUN_1426fcb40@@YA_KPEAE0_N@Z":"0x1426fcb40",
 "?IncRef@Object@BSScript@@QEAAXXZ":"0x1426ed160",
 "_tls_index":"0x1467347b4"

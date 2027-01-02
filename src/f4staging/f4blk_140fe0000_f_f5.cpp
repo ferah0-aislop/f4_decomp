@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x140fef2d0
 namespace f4m_140fef2d0 {
@@ -209,13 +210,6 @@ public:
     float fStartTime, fDuration;  // names inferred
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 

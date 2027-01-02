@@ -6,22 +6,14 @@
 #include <string.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140680a20
 namespace f4m_140680a20 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140680a20
 {
-    explicit BSAutoWriteLock_140680a20(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140680a20(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140680a20() throw()
     {
         if (lock)

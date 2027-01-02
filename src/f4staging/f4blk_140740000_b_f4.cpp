@@ -3,18 +3,10 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074bf80
 namespace f4m_14074bf80 {
-// src: PC_PDB_2019 (class name; the lock calls are bound in the shared symbol map)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
-};
 
 // Holds a read lock for a scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {

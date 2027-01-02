@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140d60000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_EMPTY_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
 #include "PROCESS_TYPE.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 
 // @f4 0x140d6fa70
@@ -19,24 +22,7 @@ class MagicItem;
 
 extern uint32_t DAT_1438cce04;
 
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
 
-	volatile int32_t iWriterThread;
-	volatile int32_t iLockCount;
-};
-
-class BSAutoWriteLock
-{
-public:
-	BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-	~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-	BSReadWriteLock* pLock;
-};
 
 
 class ExtraDataList

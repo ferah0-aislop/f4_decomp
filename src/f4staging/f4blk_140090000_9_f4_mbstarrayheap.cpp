@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400992c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -20,16 +21,6 @@ namespace f4m_1400992c0 {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -122,16 +113,6 @@ namespace f4m_140099510 {
 
 // Private stand-ins until include/ has the types.
 
-// src: PDB 1.10.155 (members, the write-lock methods, their parameters; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>

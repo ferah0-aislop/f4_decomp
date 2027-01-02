@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x1423970d0
 namespace f4m_1423970d0 {
@@ -134,12 +135,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, GetNumPaths, GetPath, GetVertex)
         class VertexPath : public TessBase
@@ -331,11 +327,7 @@ struct PathBasic
 {
     unsigned Start, Count;
 };
-class TessBase
-{
-public:
-    virtual ~TessBase() ;
-};
+using ::Scaleform::Render::TessBase;
 class VertexPath : public TessBase
 {
 public:

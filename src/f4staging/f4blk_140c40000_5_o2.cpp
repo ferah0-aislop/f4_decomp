@@ -14,6 +14,7 @@
 #include "BSEventNotifyControl.h"
 #include "ACTOR_LIFE_STATE.h"
 #include "BIPED_OBJECT.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c45140
 namespace f4m_140c45140 {
@@ -1570,15 +1571,6 @@ void PipboyStatusData::UpdateMenuOpened()
 
 // @f4 0x140c45c30
 namespace f4m_140c45c30 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

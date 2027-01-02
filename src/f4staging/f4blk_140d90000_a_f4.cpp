@@ -11,6 +11,7 @@
 #include "BGSLocation.h"
 #include "PROCESS_TYPE.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d9a9f0
 namespace f4m_140d9a9f0 {
@@ -180,13 +181,6 @@ template <class T> struct BSTSingletonImplicit {
   static T &QInstance();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }

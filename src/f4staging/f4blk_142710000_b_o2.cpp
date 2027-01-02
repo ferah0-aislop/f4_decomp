@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14271b030
 namespace f4m_14271b030 {
@@ -525,10 +526,7 @@ public:
     BSTArrayBase variables;
 };
 
-struct Variable {
-    uint64_t type;
-    uint64_t value;
-};
+using ::BSScript::Variable;
 
 // src: modding community
 class Struct {

@@ -19,6 +19,7 @@
 #include "ActorValueInfo.h"
 #include "TBO_InstanceData.h"
 #include "PROCESS_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -424,12 +425,6 @@ namespace GameScript
 namespace f4m_14140d9c0 {
 // src: PC_PDB_2019 0x14140d9c0
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    long unk00;
-    long unk04;
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {

@@ -9,6 +9,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140687040
 namespace f4m_140687040 {
@@ -1111,15 +1112,6 @@ class NiExtraData : public NiObject {};
 class BSFaceGenAnimationData : public NiExtraData {};
 extern "C" const NiRTTI DAT_1459de7c0; // BSFaceGenAnimationData RTTI.
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

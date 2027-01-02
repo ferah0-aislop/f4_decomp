@@ -43,19 +43,10 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return DAT_1438cc980;
 }
 
-class BSReadWriteLock
-{
-public:
-	void FUN_141b109b0() throw();  // lock for writing
-	void UnlockWrite() throw();
-
-	uint32_t writerThread;  // 00
-	uint32_t lockCount;     // 04
-};
 
 struct BSWriteLockGuard
 {
-	explicit BSWriteLockGuard(BSReadWriteLock* a_lock) : lock(a_lock) { lock->FUN_141b109b0(); }
+	explicit BSWriteLockGuard(BSReadWriteLock* a_lock) : lock(a_lock) { lock->LockForWrite(); }
 	~BSWriteLockGuard()
 	{
 		if (lock)

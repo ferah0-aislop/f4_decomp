@@ -1136,11 +1136,6 @@ struct BSTSmartPointer
     T* pPtr;
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 struct LockHolder { BSReadWriteLock* p; };
 
@@ -1339,14 +1334,6 @@ void FUN_142542c60(MovementAgentPathFollowerVirtual*)
 
 // @f4 0x142542c70
 namespace f4m_142542c70 {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_142542c70
 {

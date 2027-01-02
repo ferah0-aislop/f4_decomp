@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141ad2990
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -353,12 +354,6 @@ namespace f4m_141ad2fa0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_145b0d480;
 

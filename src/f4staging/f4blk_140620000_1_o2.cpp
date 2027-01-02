@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140620000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
 #include "BGSLocalizedString.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140621210
 namespace f4m_140621210 {
@@ -18,20 +21,7 @@ extern void FUN_141b11250(BSTArrayHeapAllocator* self) throw();
 extern char DAT_1438cc980[];
 extern unsigned int DAT_1438cce00;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() throw() { if (pLock) pLock->UnlockWrite(); }
-    BSReadWriteLock* pLock;
-};
 
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -268,16 +258,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 class TESTopicInfo;
 
@@ -504,14 +484,6 @@ public:
     const char* data;
 };
 
-class BSReadWriteLock
-{
-public:
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-    volatile unsigned int uiWriterThread;
-    volatile long iLock;
-};
 
 void FUN_141b10830(unsigned int& crc, unsigned __int64 key, unsigned int seed);
 
@@ -572,7 +544,7 @@ public:
 // src: PC_PDB_2019 0x140621620
 const char* TESTopicInfo::GetOverrideFilename() const
 {
-    DAT_1459db510.FUN_141b10930();
+    DAT_1459db510.LockForRead();
     const char* filename = 0;
     BSFixedString str;
     str.FUN_141b41ca0();
@@ -582,7 +554,7 @@ const char* TESTopicInfo::GetOverrideFilename() const
             filename = str.FUN_141b41fe0();
     }
     str.FUN_141b41e60();
-    DAT_1459db510.FUN_141b10bf0();
+    DAT_1459db510.UnlockRead();
     return filename;
 }
 }   // namespace f4m_140621620
@@ -652,16 +624,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 
 
@@ -881,16 +843,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // src: PC_PDB_2019
 enum CHARISMA_CHALLENGE_DIFFICULTY
@@ -1138,16 +1090,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // src: PC_PDB_2019
 enum CHARISMA_CHALLENGE_DIFFICULTY

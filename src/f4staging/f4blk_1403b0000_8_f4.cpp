@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403b8330
 namespace f4m_1403b8330 {
@@ -338,15 +339,6 @@ public:
 };
 
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
 template <class T>

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140754de0
 namespace f4m_140754de0 {
@@ -47,13 +48,6 @@ public:
     void SetAltered(bool abAltered);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {

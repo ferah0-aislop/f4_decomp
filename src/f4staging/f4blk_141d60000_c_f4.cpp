@@ -15,12 +15,6 @@ namespace f4m_141d6c590 {
 
 class hclClothInstance;
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

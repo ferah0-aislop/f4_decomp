@@ -549,9 +549,6 @@ class Font : public RefCountBase<Font, StatRender_Font_Mem>
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class MeshKeySet;

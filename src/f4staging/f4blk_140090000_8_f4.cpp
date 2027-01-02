@@ -49,17 +49,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {

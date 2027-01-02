@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400894f0
 namespace f4m_1400894f0 {
@@ -73,13 +74,6 @@ public:
     uint32_t count;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    BSSpinLock lock;
-};
 
 template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {
@@ -165,13 +159,6 @@ public:
     BSTArrayBase base;           // +0x28
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -255,17 +242,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {
@@ -364,15 +340,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140089b00
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-private:
-    uint32_t writerThread; // src: reasoned name
-    uint32_t lockCount; // src: reasoned name
-};
 
 // src: PC_PDB_2019 (write-lock policy symbols)
 template <class T>
@@ -467,15 +435,6 @@ void ExtraDataList::RemoveKeywordOverride(const BGSKeyword& arKeyword) {
 
 // @f4 0x140089bc0
 namespace f4m_140089bc0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -567,16 +526,6 @@ bool ExtraDataList::GetKeywordOverride(const BGSKeyword& arKeyword, bool& arKeyw
 namespace f4m_140089c70 {
 class BGSKeyword;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>

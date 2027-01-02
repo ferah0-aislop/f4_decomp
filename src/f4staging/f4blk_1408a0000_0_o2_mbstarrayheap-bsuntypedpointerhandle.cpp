@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a0320
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -69,20 +70,6 @@ public:
     AITimer UpdateTimer;                   // 0x38
 };
 
-// src: PC_PDB_2019 (CombatEventSource, size 0x40; untouched leading range named by offset)
-class CombatEventSource
-{
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    BSSpinLock Lock;                  // 0x30
-    unsigned int uiRegisteredEvents;  // 0x38
-    unsigned int uiModifiedCount;     // 0x3C
-};
 
 // src: PC_PDB_2019 (CombatController; fields up through AimControllerArray at their PDB offsets)
 class CombatController : public CombatEventSource

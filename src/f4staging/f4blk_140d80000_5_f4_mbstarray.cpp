@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d85b20
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -135,15 +136,6 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiOwningThread;   // name is a guess
-    long iLockCount;           // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

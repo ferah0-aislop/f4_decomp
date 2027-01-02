@@ -535,15 +535,6 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 
 // @f4 0x1424a8170
 namespace f4m_1424a8170 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

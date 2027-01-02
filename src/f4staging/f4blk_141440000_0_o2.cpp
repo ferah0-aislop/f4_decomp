@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "GameScript_FormOrInventoryObj.h"
+#include "BSScript_Variable.h"
 
 
 // @f4 0x141440070
@@ -279,18 +280,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -591,18 +581,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -672,18 +651,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -1306,18 +1274,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:

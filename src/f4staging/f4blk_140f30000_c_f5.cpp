@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <math.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f3c3a0
 namespace f4m_140f3c3a0 {
@@ -22,12 +23,6 @@ struct IMovementState {
     bool CanMoveBackwards() const;
 };
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unk00[8];
-};
 
 struct BSPathingFaceTarget {
     bool HasFaceTarget() const;

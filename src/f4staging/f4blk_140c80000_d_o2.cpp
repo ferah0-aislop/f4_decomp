@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESAudio_CategoryDuckingType.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c8d100
 namespace f4m_140c8d100 {
@@ -722,14 +723,6 @@ extern "C" void* FUN_140c8ddb0()
 
 // @f4 0x140c8de10
 namespace f4m_140c8de10 {
-// A reader/writer spin lock.  src: modding community
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -802,11 +795,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& crc, unsigned int length, unsigned int seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class BGSScene {
     char m_pad[0x28];

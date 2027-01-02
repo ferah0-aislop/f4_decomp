@@ -19,6 +19,7 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "ACTOR_LIFE_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -177,14 +178,6 @@ public:
 
 
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

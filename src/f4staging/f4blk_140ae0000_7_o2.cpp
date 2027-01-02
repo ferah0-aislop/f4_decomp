@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSGraphics_SetRenderTargetMode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ae7560
 namespace f4m_140ae7560 {
@@ -402,17 +403,6 @@ void FUN_140ae7d20(Object* apArg1)
 
 // @f4 0x140ae7fb0
 namespace f4m_140ae7fb0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;  // name inferred
-    uint32_t uiLockCount;     // name inferred
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

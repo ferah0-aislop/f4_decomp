@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140fa3560
 namespace f4m_140fa3560 {
@@ -275,15 +276,6 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
 
 // @f4 0x140fa3b30
 namespace f4m_140fa3b30 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

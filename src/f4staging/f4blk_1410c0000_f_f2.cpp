@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410cff60
 namespace f4m_1410cff60 {
@@ -138,13 +139,6 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }

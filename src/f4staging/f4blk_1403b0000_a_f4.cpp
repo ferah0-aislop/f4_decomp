@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403baab0
 namespace f4m_1403baab0 {
@@ -74,15 +75,6 @@ private:
     T* ptr;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

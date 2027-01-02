@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NiObjectNET.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b1c160
 namespace f4m_140b1c160 {
@@ -628,10 +629,6 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
 
 // @f4 0x140b1c8c0
 namespace f4m_140b1c8c0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

@@ -558,9 +558,6 @@ public:
     BSTHashMap<unsigned int, BSTTuple<unsigned char, bool> > NodeMap;   // +0x028
 };
 
-class CombatPathDestination
-{
-};
 
 class CombatPathDestinationLocation
 {

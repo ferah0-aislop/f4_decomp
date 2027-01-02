@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSScript_TypeInfo.h"
+#include "BSScript_Variable.h"
 
 namespace BSScript
 {
@@ -24,13 +25,6 @@ namespace BSScript
         virtual TypeInfo::RawType GetRawType() const = 0;
     };
 
-    // src: PDB 1.10.155 (class Variable, its members; the size, 0x10)
-    class Variable
-    {
-    public:
-        TypeInfo VarType;
-        unsigned __int64 uiValue;
-    };
 }
 
 // src: PDB 1.10.155 (the intrusive-refcount policy template)

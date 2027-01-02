@@ -1,8 +1,10 @@
 // src/f4staging/f4blk_142030000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_WAITCONDITION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x14203f370
 namespace f4m_14203f370 {
@@ -150,19 +152,7 @@ public:
 
 class WaitConditionImpl;
 
-// Condition variable bound to a mutex; waiting releases the mutex.
-class WaitCondition : public NewOverrideBase<Stat_Default_Mem>
-{
-    WaitConditionImpl*  pImpl;
-
-public:
-    WaitCondition();
-    ~WaitCondition();
-
-    void    Wait(Mutex* pm = 0);
-    bool    WaitWithTimeout(unsigned milliseconds, Mutex* pm = 0);
-    void    Notify();
-};
+using ::Scaleform::WaitCondition;
 
 // Set of hashable pointers; the buckets live in a block the set allocates, so
 // an empty set is just a null bucket pointer.

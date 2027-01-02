@@ -2,10 +2,13 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1401ac0a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -14,30 +17,7 @@ namespace f4m_1401ac0a0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: modding community (BSTArray over the shared allocator and base)
 template <class T, class Allocator = BSTArrayHeapAllocator>

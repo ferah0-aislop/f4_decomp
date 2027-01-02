@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401f3b70
 namespace f4m_1401f3b70 {
@@ -296,15 +297,6 @@ namespace f4m_1401f3ca0 {
 class BGSKeyword;
 class TESObjectREFR;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

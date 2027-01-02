@@ -37,9 +37,6 @@ float FUN_14047e410(ValueHost* self)
 namespace f4m_14047e460 {
 
 
-struct BSReadWriteLock {
-    uint64_t pad;
-};
 
 struct BSExtraData {
     uint8_t pad0[0x18];

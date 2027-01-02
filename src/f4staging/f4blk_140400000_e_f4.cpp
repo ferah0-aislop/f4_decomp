@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -12,6 +13,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14040ecd0
 namespace f4m_14040ecd0 {
@@ -50,27 +53,7 @@ public:
     T* m_pObject;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* pLock;
-};
 
 
 class TESObjectREFR;
@@ -374,9 +357,6 @@ void Reference::FUN_14040ef00() {
 
 // @f4 0x14040ef80
 namespace f4m_14040ef80 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

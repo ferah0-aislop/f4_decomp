@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140610000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140612680
@@ -10,22 +11,11 @@ class TESIdleForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -107,22 +97,11 @@ class TESIdleForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -204,22 +183,11 @@ class BGSSoundDescriptorForm;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -301,22 +269,11 @@ class BGSCameraPath;
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -396,22 +353,11 @@ namespace f4m_140612f60 {
 // src: modding community (Buffout 4 PDB); class key unknown (no RTTI)
 class TESResponse;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };

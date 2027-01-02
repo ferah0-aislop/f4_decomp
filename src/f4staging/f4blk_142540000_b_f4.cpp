@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MovementAgent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14254b210
 namespace f4m_14254b210 {
@@ -267,15 +268,6 @@ private:
     volatile long signalState;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int writerThread;
-    volatile unsigned int lockState;
-};
 
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }

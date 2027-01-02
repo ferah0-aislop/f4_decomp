@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14251b010
 namespace f4m_14251b010 {
@@ -376,14 +377,6 @@ public:
     virtual ~BSPathingLOSGrid();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int lockState[2];
-};
 
 struct BSTScatterTableDefaultKVStorage {};
 

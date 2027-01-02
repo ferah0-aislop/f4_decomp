@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_142540000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSPathingLocation.h"
 #include "BSTArray.h"
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x142540250
 namespace f4m_142540250 {
@@ -36,30 +39,7 @@ public:
     float z;   // 08
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;     // 00
-    volatile long iLockCount;        // 04
-};
-
-// src: PC_PDB_2019 (BSAutoWriteLock: write-locks a non-null lock for its scope)
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted with a virtual destructor)
 class BSIntrusiveRefCounted

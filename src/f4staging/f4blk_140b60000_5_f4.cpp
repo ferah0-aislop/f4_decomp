@@ -667,15 +667,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 template <class T>
 class BSTArrayIterator {

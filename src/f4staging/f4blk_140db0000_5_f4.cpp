@@ -19,6 +19,7 @@
 #include "PACK_TARG_TYPE.h"
 #include "PTYPE.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140db50f0
 namespace f4m_140db50f0 {
@@ -1309,13 +1310,6 @@ void Unknown140db5cc0::FUN_140db5cc0()
 
 // @f4 0x140db5fd0
 namespace f4m_140db5fd0 {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock); // LockForWrite
 void FUN_1400804c0(void* list, uint8_t flags);

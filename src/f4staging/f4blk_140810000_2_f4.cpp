@@ -14,14 +14,6 @@
 
 // @f4 0x140812280
 namespace f4m_140812280 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

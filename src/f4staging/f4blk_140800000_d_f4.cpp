@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14080d000
 namespace f4m_14080d000 {
@@ -75,15 +76,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Unknown14080d000Handle;
 
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>

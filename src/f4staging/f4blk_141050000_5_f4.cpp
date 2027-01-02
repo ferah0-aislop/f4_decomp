@@ -18,6 +18,7 @@
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
 #include "CombatObjectBase.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141055050
 namespace f4m_141055050 {
@@ -358,12 +359,6 @@ public:
     float fDuration;   // name inferred
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name and value type inferred
-    BSSpinLock Lock; // name inferred from Register
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 class CombatController : public CombatEventSource

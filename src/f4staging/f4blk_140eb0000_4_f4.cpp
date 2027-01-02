@@ -1,22 +1,15 @@
 // src/f4staging/f4blk_140eb0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140eb4250
 namespace f4m_140eb4250 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -145,16 +138,6 @@ unsigned int PlayerCharacter::GetCrimeGoldValue(const TESFaction* apFaction) con
 
 // @f4 0x140eb44f0
 namespace f4m_140eb44f0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    long iLock;
-};
 
 // Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -552,28 +535,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 {
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
-
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 class TESFaction;
 

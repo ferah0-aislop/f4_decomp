@@ -257,9 +257,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace Render {

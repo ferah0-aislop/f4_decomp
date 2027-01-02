@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074fa90
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,12 +24,6 @@ struct MemoryContext {
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned writer, state;
-};
 template<class T> struct BSWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
     static void Unlock(T& lock) { lock.UnlockWrite(); }

@@ -16,6 +16,7 @@
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
 #include "TESCondition.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14059a060
 namespace f4m_14059a060 {
@@ -270,11 +271,6 @@ class BGSDialogueBranch;
 enum ACTOR_CRITICAL_STAGE : int;
 template<class A, class B> struct BSTTuple;
 struct Modifiers;
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 class ActorValueStorage {
 public:
     BSTArray<BSTTuple<unsigned int, float> > BaseValuesA;

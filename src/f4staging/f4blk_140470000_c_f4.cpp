@@ -177,11 +177,6 @@ bool TESObjectREFR::SetMarkerReserved(unsigned int aiMarkerIndex, Actor* apActor
 
 // @f4 0x14047c640
 namespace f4m_14047c640 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -234,11 +229,6 @@ int32_t FUN_14047c640(Obj_14047c640* self, void* arg2, bool arg3) {
 
 // @f4 0x14047c6e0
 namespace f4m_14047c6e0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -310,17 +300,6 @@ protected:
     static void UpdateInitState(char* storage, unsigned int* state);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

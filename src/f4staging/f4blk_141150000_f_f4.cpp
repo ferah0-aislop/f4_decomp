@@ -18,6 +18,7 @@
 #include "BGSLoadFormBuffer.h"
 #include "MagicSystem_CastingSource.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14115f230
 namespace f4m_14115f230 {
@@ -1129,13 +1130,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 // A countdown measured on the AI clock (member names are guesses).

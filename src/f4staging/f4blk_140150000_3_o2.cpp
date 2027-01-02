@@ -9,14 +9,10 @@
 #include "TESFile.h"
 #include "BGSSaveGameBuffer.h"
 #include "BGSLoadGameBuffer.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140153120
 namespace f4m_140153120 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 
 template <class Key>
@@ -102,18 +98,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
 
-// src: symbol map (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 
 // src: symbol map (BGSSaveLoadGame)

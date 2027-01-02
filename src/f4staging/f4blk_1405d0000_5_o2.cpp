@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "TESFullName.h"
 #include "TESFile.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405d5560
 namespace f4m_1405d5560 {
@@ -713,10 +714,6 @@ class BSTSmallArray {
     unsigned int size;
 };
 
-struct BSReadWriteLock {
-    unsigned int owningThread;
-    unsigned int lockState;
-};
 
 struct QUEST_DATA {
     unsigned short flags;

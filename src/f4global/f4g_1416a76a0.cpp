@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x1416a76a0
 // `anonymous namespace'::GetIndexForLoadedAnimGraph (BSAnimation/AnimationFileManagerSingleton.cpp): under the
@@ -9,16 +10,6 @@
 
 bool operator==(const BSFixedString& arString, const char* apString);
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;           // 00
-    volatile uint32_t uiLockCount;     // 04
-};
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, reduced to what this search reads)
 struct LoadedIdleAnimData

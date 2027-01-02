@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "TESFile.h"
 #include "NiNode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403b15f0
 namespace f4m_1403b15f0 {
@@ -60,11 +61,6 @@ struct PtrHolder {
     PtrHolder(NavMesh* p);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern "C" void FUN_1403c4720(void* self);
 extern "C" uint32_t FUN_140126bf0(void* self, PtrHolder* h, bool flag);

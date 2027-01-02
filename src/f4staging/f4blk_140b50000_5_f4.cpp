@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <functional>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b551f0
 #pragma push_macro("SF_INLINE")
@@ -448,15 +449,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 template <class T>
 class BSTArrayIterator {
@@ -732,15 +724,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)

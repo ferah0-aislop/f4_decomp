@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b703c0
 namespace f4m_141b703c0 {
@@ -84,12 +85,6 @@ public:
     const BSTSmartPointer& operator=(T*);
 };
 extern void FUN_141b41d70(BSFixedString*, const BSFixedString&);
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned writer, readers;
-};
 namespace BSResource {
 using ::BSResource::ErrorCode;
 using ::BSResource::EC_UNSUPPORTED;

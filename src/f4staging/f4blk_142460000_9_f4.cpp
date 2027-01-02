@@ -5,6 +5,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_Font.h"
 
 
 // @f4 0x142469e80
@@ -748,9 +749,7 @@ template<class ContainerType> class ShapeDataPacked : public ShapeDataInterface
 };
 }}
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
+using ::Scaleform::Render::Font;
 }}
 namespace Scaleform { namespace Render {
 struct TessMesh

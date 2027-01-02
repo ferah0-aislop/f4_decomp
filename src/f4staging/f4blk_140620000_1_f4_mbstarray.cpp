@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140620000_1_f4_mbstarray.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140621040
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -313,28 +316,7 @@ public:
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;    // 00
-    unsigned int uiLock;            // 04
-};
-
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // guards the said child infos
 extern BSReadWriteLock DAT_1459db510;

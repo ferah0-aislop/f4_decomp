@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include <float.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141029300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -58,15 +59,10 @@ public:
     LastAttackLocation = location;
   }
 };
-class BSReadWriteLock;
 extern void FUN_141b10930(BSReadWriteLock *) throw();
 extern void FUN_141b10bf0(BSReadWriteLock *) throw();
 extern void FUN_141b109b0(BSReadWriteLock *) throw();
 extern void FUN_141b10c00(BSReadWriteLock *) throw();
-class BSReadWriteLock {
-public:
-  unsigned owner, count;
-};
 class ReadGuard {
 public:
   BSReadWriteLock *lock;

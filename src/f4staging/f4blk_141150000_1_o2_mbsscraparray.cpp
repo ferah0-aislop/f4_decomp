@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141151750
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -398,16 +399,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();        // 0x141b10930
-    void UnlockRead();         // 0x141b10bf0
-
-    unsigned int uiWriterThread;
-    unsigned int uiLockValue;
-};
 
 struct FindPerchFunctor;
 

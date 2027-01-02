@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1406409a0
 namespace f4m_1406409a0 {
@@ -537,11 +538,6 @@ public:
     T* m_pntr;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // A BSTHashMap.  src: PC_PDB_2019 (BSTHashMap<K,V,BSTDefaultScatterTable> layout, 0x30 bytes)
 struct Unknown140640f80HashMap {

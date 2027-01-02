@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "INPUT_DEVICE.h"
 #include "UserEvents_INPUT_CONTEXT_ID.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b28080
 namespace f4m_141b28080 {
@@ -141,16 +142,6 @@ void FUN_141b282b0(void* apArg1)
 
 // @f4 0x141b285a0
 namespace f4m_141b285a0 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 extern BSReadWriteLock DAT_145b5be70;   // guards the input context stack
 
@@ -250,12 +241,6 @@ public:
     BSStringPool::Entry* pData;
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead() throw();
-};
 
 extern BSReadWriteLock DAT_145b5be70;
 

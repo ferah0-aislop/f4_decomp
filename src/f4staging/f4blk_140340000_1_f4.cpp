@@ -4,18 +4,10 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140341050
 namespace f4m_140341050 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

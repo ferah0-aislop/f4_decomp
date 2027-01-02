@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410952d0
 namespace f4m_1410952d0 {
@@ -96,14 +97,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiData, uint32_t auiInit);
 }
 
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct ReservationEntry {
     uint32_t key;

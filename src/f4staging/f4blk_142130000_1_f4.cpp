@@ -10,6 +10,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GFx_TagType.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_Font.h"
 
 // @f4 0x1421311b0
 namespace f4m_1421311b0 {
@@ -613,9 +614,7 @@ class TimelineIODef : public TimelineDef
 };
 }}
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
+using ::Scaleform::Render::Font;
 }}
 namespace Scaleform {
 namespace GFx {

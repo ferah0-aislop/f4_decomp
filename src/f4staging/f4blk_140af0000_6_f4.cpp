@@ -4,17 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140af6110
 namespace f4m_140af6110 {
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

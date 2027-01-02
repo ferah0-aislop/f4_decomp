@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b8d1c0
 namespace f4m_141b8d1c0 {
@@ -15,15 +16,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy

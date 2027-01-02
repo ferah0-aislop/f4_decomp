@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14271a010
 namespace f4m_14271a010 {
@@ -531,19 +532,7 @@ namespace BSScript
         } uData;
     };
 
-    // src: modding community (layout)
-    class Variable
-    {
-    public:
-        TypeInfo kVarType;
-        union
-        {
-            int i;
-            float f;
-            bool b;
-            void* p;
-        } kValue;
-    };
+    using ::BSScript::Variable;
 
     class IComplexType
     {

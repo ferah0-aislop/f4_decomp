@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141150030
 namespace f4m_141150030 {
@@ -202,12 +203,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 extern float DAT_145ac7a08;  // current AI time (guess)

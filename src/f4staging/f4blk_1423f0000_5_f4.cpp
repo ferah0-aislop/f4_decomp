@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <string.h>
 #include "Scaleform_Render_DICommandSetType.h"
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x1423f57c0
 namespace f4m_1423f57c0 {
@@ -35,12 +36,7 @@ public:
     };
 };
 
-class WaitCondition
-{
-public:
-    void NotifyAll();
-    void* pImpl;
-};
+using ::Scaleform::WaitCondition;
 
 class Lock
 {

@@ -3,6 +3,7 @@
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x141ad0b20
@@ -132,12 +133,6 @@ struct SoundInfoPool {
   }
 };
 extern SoundInfoPool *DAT_145b0d200;
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 extern BSReadWriteLock DAT_145b0d280;
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned) throw();
 template <class T> struct SoundTable {

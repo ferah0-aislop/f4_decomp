@@ -1,4 +1,6 @@
+#define SCALEFORM_RENDER_DICOMMAND_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_Render_DICommand.h"
 
 // src: PC_PDB_2019 0x1423fb800 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; the gaps are named by offset)
@@ -138,21 +140,6 @@ namespace Scaleform
             T* pObject;
         };
 
-        // src: PDB 1.10.155 (struct, the command base: the vtable pointer and the target image; the slots are named by offset)
-        struct DICommand
-        {
-            virtual ~DICommand();
-            virtual void unknown008() = 0;
-            virtual void unknown010() = 0;
-            virtual void unknown018();
-            virtual void unknown020() = 0;
-            virtual void unknown028();
-            virtual void unknown030();
-            virtual void unknown038();
-            virtual void unknown040();
-
-            Ptr<DrawableImage> pImage;
-        };
 
         // src: PDB 1.10.155 (struct, the image plane: size, pitch and data)
         struct ImagePlane

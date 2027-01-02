@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401abe70
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -71,14 +72,6 @@ template<class T> class BSTEventSource {
 };
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-private:
-    unsigned owningThread;
-    volatile unsigned lockCount;
-};
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }

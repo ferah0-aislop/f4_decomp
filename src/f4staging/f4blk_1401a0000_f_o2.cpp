@@ -16,15 +16,6 @@ class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;

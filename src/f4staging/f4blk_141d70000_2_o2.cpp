@@ -12,6 +12,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141d72080
 namespace f4m_141d72080 {
@@ -474,19 +475,6 @@ extern "C" void FUN_141d729e0(void* self, uint8_t value)
 
 // @f4 0x141d72a30
 namespace f4m_141d72a30 {
-// src: PC_PDB_2019, class and lock methods
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void LockForWrite() throw();
-    void UnlockRead() throw();
-    void UnlockWrite() throw();
-
-private:
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // src: PC_PDB_2019, solver type and method; reasoned name for the step count
 struct hknpSolverInfo

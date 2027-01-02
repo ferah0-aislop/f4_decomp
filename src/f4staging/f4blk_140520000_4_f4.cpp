@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140524370
 namespace f4m_140524370 {
@@ -77,16 +78,6 @@ private:
     void* m_hFile;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int m_uiWriterThread;
-    volatile unsigned int m_uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

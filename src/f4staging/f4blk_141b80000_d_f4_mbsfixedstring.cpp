@@ -1,40 +1,22 @@
 // src/f4staging/f4blk_141b80000_d_f4_mbsfixedstring.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141b8d010
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_141b8d010 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x141b109b0, 0x141b10c00
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: reasoned name (RAII write-lock guard for BSReadWriteLock)
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) {
-        pLock->LockForWrite();
-    }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
 
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 0x141b10740
 namespace BSCRC32 {

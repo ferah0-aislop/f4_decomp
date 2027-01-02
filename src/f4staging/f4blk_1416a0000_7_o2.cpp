@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1416a7400
 namespace f4m_1416a7400 {
@@ -532,15 +533,6 @@ class hkbNode;
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 };
 
-// src: PC_PDB_2019 (class and member names, bound in the shared symbol map)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile int iWriterThread;
-    volatile int iLock;
-};
 
 // An idle animation loaded for the behaviour graphs: its handle, binding and template node.  Reasoned layout.
 struct LoadedIdleAnimData {

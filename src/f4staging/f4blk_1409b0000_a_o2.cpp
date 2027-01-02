@@ -6,6 +6,7 @@
 #include <new>
 #include <float.h>
 #include "CombatBehaviorStack.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ba210
 namespace f4m_1409ba210 {
@@ -438,18 +439,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 

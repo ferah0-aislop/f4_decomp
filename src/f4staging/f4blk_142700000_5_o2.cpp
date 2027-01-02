@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSScript_Variable.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x142705370
 namespace f4m_142705370 {
@@ -37,11 +39,7 @@ uint64_t FUN_142705370(uint64_t arg1, uint64_t arg2)
 namespace f4m_142705c00 {
 namespace BSScript
 {
-    struct Variable
-    {
-        uint64_t uiType;
-        uint64_t uiValue;
-    };
+    using ::BSScript::Variable;
 
     struct MemoryPage
     {
@@ -83,21 +81,7 @@ namespace BSScript
         }
     };
 
-    class StackFrame
-    {
-    public:
-        uint64_t pParent;
-        StackFrame* pPreviousFrame;
-        uint64_t pOwningFunction;
-        uint64_t pOwningObjectType;
-        unsigned int uiIP;
-        unsigned int uiPad24;
-        Variable kSelf;
-        unsigned int uiSize;
-        bool bInstructionsValid;
-        uint8_t cPad3D;
-        uint16_t usPad3E;
-    };
+    using ::BSScript::StackFrame;
 
     class Stack
     {

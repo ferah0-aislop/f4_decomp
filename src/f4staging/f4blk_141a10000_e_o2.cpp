@@ -15,6 +15,7 @@
 #include "hkbInternal_hks_GenericChunkHeader.h"
 #include "hkbInternal_hks_HksGcWeights.h"
 #include "hkbInternal_hks_GarbageCollector.h"
+#include "hkbInternal_hks_MemoryManager.h"
 
 // @f4 0x141a1e050
 namespace f4m_141a1e050 {
@@ -416,7 +417,7 @@ namespace hkbInternal { namespace hks {
 	class InternString;
 }}
 namespace hkbInternal { namespace hks {
-	class MemoryManager;
+	using ::hkbInternal::hks::MemoryManager;
 }}
 namespace hkbInternal { namespace hks {
 	struct Metatable;
@@ -575,20 +576,6 @@ namespace hkbInternal { namespace hks {
 namespace hkbInternal { namespace hks {
 }}
 namespace hkbInternal { namespace hks {
-	class MemoryManager
-	{
-	public:
-		enum ChunkColor {};
-		void* m_allocator;
-		void* m_allocatorUd;
-		hkbInternal::hks::MemoryManager::ChunkColor m_chunkColor;
-		unsigned __int64 m_used;
-		unsigned __int64 m_highwatermark;
-		hkbInternal::hks::ChunkList m_allocationList;
-		hkbInternal::hks::ChunkList m_sweepList;
-		hkbInternal::hks::ChunkHeader* m_lastKeptChunk;
-		hkbInternal::lua_State* m_state;
-	};
 }}
 namespace hkbInternal { namespace hks {
 	struct ProtoList

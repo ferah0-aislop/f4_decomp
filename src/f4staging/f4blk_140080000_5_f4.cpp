@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140085d70
 namespace f4m_140085d70 {
@@ -38,17 +39,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {

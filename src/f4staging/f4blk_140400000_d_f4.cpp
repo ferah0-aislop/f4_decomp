@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "IO_TASK_PRIORITY.h"
 #include "PROCESS_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14040da90
 namespace f4m_14040da90 {
@@ -90,13 +91,6 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 typedef BSSimpleList<ObjectRefHandle> ObjectRefHandleList;
 extern void FUN_1400b4c40(ObjectRefHandleList *self, void *apDeallocateFn, void *apArg); // BSSimpleList::RemoveAll
 
-class BSReadWriteLock {
-  public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T &lock) { lock.LockForRead(); }
     static void Unlock(T &lock) { lock.UnlockRead(); }

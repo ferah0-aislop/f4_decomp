@@ -15,12 +15,12 @@
 #include "IKeywordFormBase.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409cf570
 namespace f4m_1409cf570 {
 class BGSInventoryItem;
 class BSExtraData;
-class BSReadWriteLock;
 class BSScrapArrayAllocator;
 class MemoryManager;
 class TESContainer;
@@ -40,7 +40,6 @@ extern class BSExtraData * FUN_140080410(BaseExtraList *self, class BSExtraData 
 extern class TESContainer * FUN_1404011f0(TESObjectREFR const *self);
 extern class BGSInventoryItem & FUN_1401a5f80();
 extern void FUN_141ba3be0(NiAVObject *self, class NiUpdateData & arData);
-class BSReadWriteLock { public: unsigned state[2]; };
 struct ReadGuard {
     BSReadWriteLock* lock;
     explicit ReadGuard(BSReadWriteLock& r) : lock(&r) { FUN_141b10930(lock); }
@@ -335,10 +334,6 @@ public:
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 extern const RefHandle DAT_1438cce04;
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 extern void FUN_141b109b0(BSReadWriteLock *self) throw();
 extern void FUN_141b10c00(BSReadWriteLock *self) throw();
 extern bool FUN_1400804c0(BaseExtraList *self, unsigned char acType) throw();

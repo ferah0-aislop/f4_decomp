@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "PROCESS_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ce4e0
 namespace f4m_1409ce4e0 {
@@ -464,14 +465,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t threadID;
-    volatile uint32_t lockValue;
-};
 
 class BSReadLockGuard {
 public:

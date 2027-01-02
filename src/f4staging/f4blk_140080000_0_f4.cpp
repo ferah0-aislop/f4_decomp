@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_PUBLIC_DELETETHIS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -11,6 +12,7 @@
 #include "TESObjectCELL.h"
 #include "TESWorldSpace.h"
 #include "BSExtraData.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140080160
 namespace f4m_140080160 {
@@ -151,16 +153,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
@@ -252,24 +244,6 @@ public:
     DAT_146a8c9c0 = context;
   }
   ~MemoryContext() { DAT_146a8c9c0 = saved; }
-};
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForWrite();
-  void UnlockWrite();
-};
-class BSAutoWriteLock {
-  BSReadWriteLock *pLock;
-
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock &lock) : pLock(&lock) {
-    lock.LockForWrite();
-  }
-  ~BSAutoWriteLock() {
-    if (pLock)
-      pLock->UnlockWrite();
-  }
 };
 class BSExtraData {
 public:

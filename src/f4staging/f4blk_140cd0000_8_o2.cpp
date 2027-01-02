@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140cd85b0
 namespace f4m_140cd85b0 {
@@ -228,16 +229,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock
@@ -500,16 +491,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

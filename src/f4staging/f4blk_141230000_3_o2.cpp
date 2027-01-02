@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "CombatPathManager.h"
 
 // @f4 0x141233000
 namespace f4m_141233000 {
@@ -1210,9 +1211,6 @@ struct CombatPathT
     BSTSmartPointer<BSPathingRequest> spRequest;  // +0x90
 };
 
-struct CombatPathManager
-{
-};
 
 // CombatPathManager::QueuePath (src: PDB 1.10.155)
 bool FUN_1411de900(CombatPathManager* apManager, CombatPathT* apPath,

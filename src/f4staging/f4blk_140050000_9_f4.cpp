@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <xmmintrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400590e0
 namespace f4m_1400590e0 {
@@ -78,9 +79,6 @@ BGSConveyorBelt::Errors BGSConveyorBelt::ConveyorBelt::Remove(TESObjectREFR& arR
 
 // @f4 0x140059c20
 namespace f4m_140059c20 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

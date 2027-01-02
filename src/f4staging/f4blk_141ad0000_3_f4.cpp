@@ -6,15 +6,10 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141ad31a0
 namespace f4m_141ad31a0 {
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
@@ -155,13 +150,6 @@ public:
   ~BSTObjectArena() throw();
 };
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void LockForWrite();
-  void UnlockWrite();
-};
 extern BSReadWriteLock DAT_145b0d480;
 
 class BSMultisound;

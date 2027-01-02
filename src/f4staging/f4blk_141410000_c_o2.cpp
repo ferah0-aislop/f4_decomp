@@ -108,15 +108,6 @@ uint32_t FUN_14141c590(EntryArray* entries, void* context)
 
 // @f4 0x14141c600
 namespace f4m_14141c600 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b10930();  // lock for read
-    void FUN_141b10bf0();  // unlock read
-
-    uint32_t writerThread;  // 00
-    uint32_t lockCount;     // 04
-};
 
 struct ReadLockScope
 {
@@ -144,10 +135,10 @@ struct EntryOwner
 void EntryOwner::FUN_14141c600(EntryVisitor& visitor)
 {
     ReadLockScope scope = { &lock };
-    scope.lock->FUN_141b10930();
+    scope.lock->LockForRead();
     entries.FUN_14141c590(visitor);
     if (scope.lock)
-        scope.lock->FUN_141b10bf0();
+        scope.lock->UnlockRead();
 }
 }   // namespace f4m_14141c600
 
@@ -422,16 +413,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -625,16 +606,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -817,16 +788,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 
 // src: modding community (BSTArray over the shared allocator and base)

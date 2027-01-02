@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401f2d20
 namespace f4m_1401f2d20 {
@@ -75,10 +76,6 @@ void Workshop::CopyLinkedContainerContents(TESObjectREFR& arRefr)
 
 // @f4 0x1401f2f60
 namespace f4m_1401f2f60 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

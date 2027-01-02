@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BGSBaseAlias.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405db200
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -202,15 +203,6 @@ public:
     BSTSmallArray() {}
 };
 
-// src: PC_PDB_2019 (LockForWrite and UnlockWrite); src: PDB 1.10.155 (members, the size 0x8)
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // src: PDB 1.10.155 (class BGSDynamicPersistenceManager, the nested RefPromoteAutoLock struct of size 0x1 and its constructor and destructor)
 class BGSDynamicPersistenceManager {

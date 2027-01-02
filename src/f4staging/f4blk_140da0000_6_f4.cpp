@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "STAGGER_MAGNITUDE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140da6180
 namespace f4m_140da6180 {
@@ -67,9 +68,6 @@ void FUN_140da6180(Owner_140da6180* self, void* value)
 
 // @f4 0x140da6400
 namespace f4m_140da6400 {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
 
 extern void FUN_141b109b0(BSReadWriteLock* lock);
 extern void FUN_141b10c00(BSReadWriteLock* lock);

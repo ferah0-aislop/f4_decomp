@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142375060
 namespace f4m_142375060 {
@@ -88,11 +89,7 @@ struct Matrix2x4 : public Matrix2x4Data<T>
     }
 };
 
-// src: PDB 1.10.155
-struct TessBase
-{
-    void** vftable;
-};
+using ::Scaleform::Render::TessBase;
 
 // src: PDB 1.10.155
 class Tessellator : public TessBase
@@ -347,12 +344,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested types, addPendingEnd)
         class Tessellator : public TessBase
@@ -642,11 +634,7 @@ struct TessVertex
     UInt16    Styles[2];
     UInt16    Flags;
 };
-class TessBase
-{
-public:
-    virtual unsigned    GetVertices(TessMesh* mesh, TessVertex* vertices, unsigned num) const = 0;
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class Tessellator : public TessBase
@@ -1089,12 +1077,7 @@ struct TessMesh
     unsigned VertexCount;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {

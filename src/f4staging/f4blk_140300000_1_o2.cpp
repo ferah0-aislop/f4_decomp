@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140301050
 namespace f4m_140301050 {
@@ -63,12 +64,6 @@ inline void* GameHeapAlloc(size_t size)
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
 }
 
-// Read/write lock taken for writing here.
-struct BSReadWriteLock
-{
-    uint32_t threadID;
-    long lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock) throw();
 void FUN_141b10c00(BSReadWriteLock* lock) throw();

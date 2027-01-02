@@ -5,14 +5,10 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140bf1b20
 namespace f4m_140bf1b20 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

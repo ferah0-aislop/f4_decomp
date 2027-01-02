@@ -180,7 +180,6 @@ namespace fl_external {
     class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };
@@ -412,7 +411,6 @@ namespace fl_external {
     class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };

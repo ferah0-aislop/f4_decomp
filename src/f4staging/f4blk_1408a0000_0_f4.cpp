@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a0000
 namespace f4m_1408a0000 {
@@ -230,15 +231,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-// Sends combat events to registered delegates.  src: PC_PDB_2019 CombatEventSource (layout)
-class CombatEventSource {
-public:
-    Unknown1408a0000HashMap Map;
-    uint32_t uiLockOwningThread;
-    uint32_t uiLockCount;
-    uint32_t uiRegisteredEvents;
-    uint32_t uiModifiedCount;
-};
 
 // A timer of AI time.  src: PC_PDB_2019 AITimer
 class AITimer {
@@ -554,15 +546,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-// Sends combat events to registered delegates.  src: PC_PDB_2019 CombatEventSource (layout)
-class CombatEventSource {
-public:
-    Unknown1408a0420HashMap Map;
-    uint32_t uiLockOwningThread;
-    uint32_t uiLockCount;
-    uint32_t uiRegisteredEvents;
-    uint32_t uiModifiedCount;
-};
 
 // A timer of AI time.  src: PC_PDB_2019 AITimer
 class AITimer {

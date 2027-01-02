@@ -8,18 +8,10 @@
 #include "BSScrapArray.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141033280
 namespace f4m_141033280 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 struct WriteLockScope
 {
@@ -54,7 +46,7 @@ struct ItemRegistry
 void ItemRegistry::FUN_141033280(const void* owner, RegisteredItem* item)
 {
     WriteLockScope scope = { &lock };
-    scope.lock->FUN_141b109b0();
+    scope.lock->LockForWrite();
     FUN_141036af0(owner)->items.FUN_14103c880(item->id, item);
     if (scope.lock)
         scope.lock->UnlockWrite();

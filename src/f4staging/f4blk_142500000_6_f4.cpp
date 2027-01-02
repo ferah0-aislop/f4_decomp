@@ -9,21 +9,12 @@
 #include <xmmintrin.h>
 #include "BSTArray_inst.h"
 #include "MovementAgent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142506540
 namespace f4m_142506540 {
 class BSPathingRequest;
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -250,15 +241,6 @@ public:
     virtual ~IMovementTweenerAgent();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

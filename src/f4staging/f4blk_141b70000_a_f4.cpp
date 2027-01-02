@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b70000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <cstring>
@@ -11,30 +12,14 @@
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
 #include "BSResource_ErrorCode.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141b7a0c0
 namespace f4m_141b7a0c0 {
 extern "C" unsigned int DAT_143845978;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t m_threadId;
-    uint32_t m_lock;
-};
 
-struct BSAutoWriteLock {
-    BSReadWriteLock* m_lock;
-    BSAutoWriteLock(BSReadWriteLock& lock) : m_lock(&lock) {
-        m_lock->LockForWrite();
-    }
-    ~BSAutoWriteLock() {
-        if (m_lock) {
-            m_lock->UnlockWrite();
-        }
-    }
-};
 
 class BSTSmallIndexScatterTableUtil {
 public:
@@ -203,14 +188,6 @@ struct Unknown141b7a2b0ContextScope {
     uint32_t saved;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
 template <class T>
@@ -399,7 +376,6 @@ template<class T,class Policy=BSTSmartPointerIntrusiveRefCount>class BSTSmartPoi
 {
 public:T* p;
 };
-class BSReadWriteLock {public: void LockForWrite(); void UnlockWrite(); unsigned int uiWriterThread,uiLock;};
 namespace BSResource
 {
  using ::BSResource::ErrorCode;

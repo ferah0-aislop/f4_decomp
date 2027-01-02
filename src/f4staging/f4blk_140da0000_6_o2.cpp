@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140da6090
 namespace f4m_140da6090 {
@@ -113,13 +114,6 @@ void Actor::ProcessDamageImpacts()
 
 // @f4 0x140da6200
 namespace f4m_140da6200 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 extern int DAT_1438cce00;
 extern uint32_t DAT_1438cce04;
@@ -197,11 +191,6 @@ void FUN_140da6200(Owner* self, void* p, bool flag)
 
 // @f4 0x140da6310
 namespace f4m_140da6310 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -288,11 +277,6 @@ void Target_140da6310::Fn(void* arg2) {
 
 // @f4 0x140da6510
 namespace f4m_140da6510 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

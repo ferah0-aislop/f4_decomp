@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
 #include "BSEventNotifyControl.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409dd880
 namespace f4m_1409dd880 {
@@ -294,16 +295,6 @@ namespace f4m_1409ddfa0 {
 // ViewCasterData ViewCasterBase::GetViewCasterData() const: copies the view caster's current data under its
 // read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 // Read-lock scope guard.  Reasoned name.
 struct BSReadLockGuard1409ddfa0

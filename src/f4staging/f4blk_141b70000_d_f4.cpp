@@ -5,18 +5,10 @@
 #include <windows.h>
 #include <utility>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b7d350
 namespace f4m_141b7d350 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 namespace BSResource {
 class IEntryDB;

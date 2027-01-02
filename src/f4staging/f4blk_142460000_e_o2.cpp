@@ -751,9 +751,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class MeshProvider_KeySupport : public MeshProvider_RCImpl
@@ -1078,9 +1075,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct GlyphRasterEnt

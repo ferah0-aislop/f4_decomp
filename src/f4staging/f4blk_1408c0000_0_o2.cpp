@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1408c0760
 namespace f4m_1408c0760 {
@@ -34,13 +35,6 @@ public:
     float GetRadius() const throw();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "GameScript_FormOrInventoryObj.h"
 #include "GameScript_RefrOrInventoryObj.h"
+#include "BSScript_Variable.h"
 
 
 // @f4 0x14143f0e0
@@ -349,18 +350,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -783,18 +773,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -942,18 +921,7 @@ class Stack;
 template <class T>
 class ArrayWrapper {};
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:

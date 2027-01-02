@@ -257,14 +257,6 @@ struct CellLoadExtra : BSExtraData {
     uint32_t loadCount;
 };
 
-// src: unlock symbol and matching read and write lock operations
-class BSReadWriteLock {
-public:
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // src: reasoned names for the extra data and its lock
 struct CellExtraDataList {

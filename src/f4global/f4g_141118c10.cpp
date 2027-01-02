@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 class HandleManager;
 
@@ -198,13 +199,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-};
 
 enum COMBAT_STANCE : int;
 // Current AI time in seconds (name is a guess).

@@ -10,21 +10,12 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "MovementAgent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
 
 
-// The engine read/write lock (8 bytes); only the two calls are used here.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;       // meaning reasoned
-    volatile uint32_t uiLockCount; // meaning reasoned
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -218,13 +209,6 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 
 // @f4 0x140f3f2f0
 namespace f4m_140f3f2f0 {
-struct BSReadWriteLock
-{
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock) throw();     // LockForWrite
 

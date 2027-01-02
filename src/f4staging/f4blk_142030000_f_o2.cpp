@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <atomic>
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x14203f030
 namespace f4m_14203f030 {
@@ -1444,13 +1445,7 @@ namespace Scaleform
         EventPoolEntry* pQueueTail;
     };
 
-    class WaitCondition
-    {
-    public:
-        void Notify() { pImpl->Notify(); }
-
-        WaitConditionImpl* pImpl;
-    };
+    using ::Scaleform::WaitCondition;
 
     class ThreadList
     {

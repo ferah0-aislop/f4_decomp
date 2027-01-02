@@ -15,6 +15,7 @@
 #include "BGSObjectInstance.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141056960
 namespace f4m_141056960 {
@@ -156,12 +157,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 
@@ -484,13 +479,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-};
 
 enum COMBAT_STANCE : int;
 

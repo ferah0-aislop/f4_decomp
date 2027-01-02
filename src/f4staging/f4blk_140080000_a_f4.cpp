@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14008a260
 namespace f4m_14008a260 {
@@ -26,14 +27,6 @@ struct AllocatorContext
 void* AllocateDefaultAlignedBytes(size_t size);
 void DispatchIfValid(const void* source, void* argument, void* result);
 
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -184,17 +177,6 @@ inline MemoryManager& MemoryManager::Instance()
     return DAT_1438cc980;
 }
 
-// A reader/writer lock.  src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 // Write-lock policy of BSAutoLock.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
 template <class T>

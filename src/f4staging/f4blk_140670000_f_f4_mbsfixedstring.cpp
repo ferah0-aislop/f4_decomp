@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIREFOBJECT_COUNTED_IN
 #define NIUPDATEDATA_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -16,6 +17,8 @@
 #include <intrin.h>
 #include "NiUpdateData.h"
 #include "BSResource_ErrorCode.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14067f110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -545,30 +548,7 @@ namespace f4m_14067ff10 {
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64(void);
 
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// src: PC_PDB_2019
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) {
-        pLock->LockForWrite();
-    }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

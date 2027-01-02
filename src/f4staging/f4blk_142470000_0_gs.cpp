@@ -7,6 +7,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_ImageFormat.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_TessBase.h"
 
 
 // @f4 0x1424700a0
@@ -733,9 +734,7 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class MeshProvider_KeySupport : public MeshProvider_RCImpl

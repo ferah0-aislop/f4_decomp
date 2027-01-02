@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <functional>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b6d900
 namespace f4m_140b6d900 {
@@ -134,7 +135,6 @@ Entry* FUN_140b6da70(const char* str)
 
 // @f4 0x140b6db30
 namespace f4m_140b6db30 {
-class BSReadWriteLock { public: void LockForWrite(); void UnlockWrite(); };
 struct ImageReceiver;
 struct ImageDownloadRequest { char unk00[0x3c]; int state; };
 extern BSTArrayHeapAllocator DAT_145a67bb8;

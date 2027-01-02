@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141cf0030
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -43,9 +44,6 @@ struct TextureIndices : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct SlotArray : BSTArrayHeapAllocator, BSTArrayBase {
   TextureSlot &operator[](unsigned i) { return static_cast<TextureSlot *>(QBuffer())[i]; }
-};
-struct BSReadWriteLock {
-  unsigned owner, count;
 };
 extern void FUN_141b109b0(BSReadWriteLock *);
 extern void FUN_141b10c00(BSReadWriteLock *);

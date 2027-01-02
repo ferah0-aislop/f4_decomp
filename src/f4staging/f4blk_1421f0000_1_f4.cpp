@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_1421f0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_WAITCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x1421f11d0
 #pragma push_macro("SF_NOVTABLE")
@@ -151,13 +153,7 @@ namespace Scaleform
         char Data[40];
     };
 
-    class WaitCondition
-    {
-    public:
-        WaitCondition();
-
-        void* pImpl;
-    };
+    using ::Scaleform::WaitCondition;
 
     using ::Scaleform::ArrayDefaultPolicy;
 
@@ -653,13 +649,7 @@ namespace Scaleform
         char Data[40];
     };
 
-    class WaitCondition
-    {
-    public:
-        WaitCondition();
-
-        void* pImpl;
-    };
+    using ::Scaleform::WaitCondition;
 
     using ::Scaleform::ArrayDefaultPolicy;
 

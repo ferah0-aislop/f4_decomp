@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b83000
 namespace f4m_141b83000 {
@@ -133,19 +134,10 @@ void* FUN_141b83080(UnkObject* self) {
 
 // @f4 0x141b83090
 namespace f4m_141b83090 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_141b83090
 {
-    explicit BSAutoWriteLock_141b83090(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_141b83090(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_141b83090() throw()
     {
         if (lock)
@@ -536,14 +528,6 @@ bool FUN_141b835b0(HashTable* table, HashEntry* entries, uint32_t hash, const Ha
 
 // @f4 0x141b83770
 namespace f4m_141b83770 {
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    int32_t lockCount;
-};
 
 struct BSWriteLockScope
 {

@@ -122,16 +122,6 @@ class Mod;
 }
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

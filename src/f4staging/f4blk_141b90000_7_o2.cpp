@@ -14,6 +14,7 @@
 #include "NiRTTI.h"
 #include "NiObjectNET.h"
 #include "NiExtraData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b970b0
 namespace f4m_141b970b0 {
@@ -733,11 +734,6 @@ bool NiObjectNET::RemoveExtraData(const BSFixedString& key)
 
 // @f4 0x141b97ae0
 namespace f4m_141b97ae0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

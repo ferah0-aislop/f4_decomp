@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142280000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_Font.h"
 
 
 // @f4 0x1422896b0
@@ -1109,17 +1110,7 @@ public:
 
 typedef Rect<float> RectF;
 
-class Font
-{
-public:
-    enum FontFlags { FF_PixelAligned = 0x8000 };
-    virtual ~Font() {}
-    bool IsPixelAligned() const { return (Flags & FF_PixelAligned) != 0; }
-    void*    Pad08;
-    void*    Pad10;
-    UInt32   Pad18;
-    unsigned Flags;
-};
+using ::Scaleform::Render::Font;
 
 namespace Text {
 

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14047c3f0
 namespace f4m_14047c3f0 {
@@ -148,11 +149,6 @@ bool FUN_14047c800(const TESObjectREFR_14047c800* self, Actor_14047c800* apOther
 
 // @f4 0x14047c910
 namespace f4m_14047c910 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

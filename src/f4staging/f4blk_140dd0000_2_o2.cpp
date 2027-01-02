@@ -8,6 +8,7 @@
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dd2080
 namespace f4m_140dd2080 {
@@ -1443,11 +1444,6 @@ namespace f4m_140dd2d50 {
 struct BGSInventoryItem;
 struct InventoryForEachFunctor;
 
-// The lock that guards the inventory's read path.  src: PDB 1.10.155
-struct BSReadWriteLock {
-    uint32_t readerCount;
-    uint32_t writerLock;
-};
 
 // BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> layout.  src: PDB 1.10.155
 struct InventoryArray {

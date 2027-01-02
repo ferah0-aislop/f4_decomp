@@ -2,9 +2,12 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141cf04d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -13,30 +16,7 @@ namespace f4m_141cf04d0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// a lock with many readers and one writer
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;    // +0x00
-    volatile uint32_t uiLock;   // +0x04
-};
-
-// holds a write lock for a scope
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase

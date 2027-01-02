@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include "BSFixedString.h"
 #include "BSScript_ByteCode_Argument.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x142779240
 namespace f4m_142779240 {
@@ -39,10 +40,7 @@ public:
 } // namespace BSScript
 
 namespace BSScript {
-class Variable {
-public:
-  size_t type, value;
-};
+using ::BSScript::Variable;
 class Object {
 public:
   char objectData[48];

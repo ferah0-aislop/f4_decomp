@@ -174,15 +174,6 @@ void FUN_14008a180(Owner_14008a180* self, void* value)
 
 // @f4 0x14008a430
 namespace f4m_14008a430 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 class BSAutoReadLock
 {

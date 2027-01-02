@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_141b20000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
 #include <stdint.h>
 #include "INPUT_EVENT_TYPE.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141b2d050
 namespace f4m_141b2d050 {
@@ -545,11 +548,6 @@ void* Queue_141b2d790::FUN_141b2d790(uint32_t& arTimeCount) {
 
 // @f4 0x141b2d810
 namespace f4m_141b2d810 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -876,29 +874,7 @@ public:
     bool bConnected;   // 28
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock {
-public:
-    // src: BSReadWriteLock::LockForWrite
-    void FUN_141b109b0();
-    // src: BSReadWriteLock::UnlockWrite
-    void FUN_141b10c00();
 
-    uint32_t uiWriterThread;
-    volatile int32_t uiLock;
-};
-
-// Holds a read-write lock for writing while in scope.
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->FUN_141b109b0(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->FUN_141b10c00();
-    }
-    BSReadWriteLock* pLock;
-};
 
 // src: PC_PDB_2019 (layout, 0xef8 bytes)
 class BSInputEventQueue {
@@ -955,15 +931,6 @@ DeviceConnectEvent* BSInputEventQueue::GetCachedEvent(INPUT_EVENT_TYPE aeType,
 
 // @f4 0x141b2dcd0
 namespace f4m_141b2dcd0 {
-class BSReadWriteLock
-{
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
-
-    void FUN_141b109b0();
-    void UnlockWrite();
-};
 
 struct WriteLockScope
 {
@@ -1013,7 +980,7 @@ KinectEvent* BSInputEventQueue::FUN_141b2dcd0(uint32_t eventType, KinectEvent* c
         return result;
 
     WriteLockScope scope = {&inputLock};
-    scope.lock->FUN_141b109b0();
+    scope.lock->LockForWrite();
     InputEvent* current = queueHead;
     InputEvent* found = 0;
     InputEvent* previous = 0;

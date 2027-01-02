@@ -176,14 +176,8 @@ void FUN_140f1d230(ObjectReference* reference)
 
 // @f4 0x140f1d2d0
 namespace f4m_140f1d2d0 {
-class BSReadWriteLock;
 class RefrInteraction;
 class TESObjectREFR;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 class RefrInteraction {
 public:
     static void Desync(TESObjectREFR const & arRef, bool aDeleting);

@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1402100f0
 namespace f4m_1402100f0 {
@@ -202,11 +203,6 @@ public:
   BSTArray<ActorValueInfo *> actorValueInfos;
 };
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 
 template <class T, class Allocator>
 unsigned int AddUnique(BSTArray<T, Allocator> &arArray, const T &arValue) throw();

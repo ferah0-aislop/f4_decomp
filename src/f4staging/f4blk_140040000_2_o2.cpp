@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140042020
 namespace f4m_140042020 {
@@ -1426,18 +1427,10 @@ uint32_t FUN_140042f40(ScrapArray* array, void** element)
 
 // @f4 0x140042fa0
 namespace f4m_140042fa0 {
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140042fa0
 {
-    explicit BSAutoWriteLock_140042fa0(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140042fa0(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140042fa0() throw()
     {
         if (lock)

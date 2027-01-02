@@ -2,18 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140151e30
 namespace f4m_140151e30 {
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 // The engine's CRC-32.  src: PC_PDB_2019 (namespace name)
 namespace BSCRC32 {

@@ -12,6 +12,7 @@
 #include <string.h>
 #include "NoOpPreviousValueFunctor.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141610030
 namespace f4m_141610030 {
@@ -30,16 +31,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-// the lock's member functions, which the shared header does not declare yet
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSWriteLocker
 {

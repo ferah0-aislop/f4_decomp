@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_POINTER_COPY_DESTRUCTOR_ASSIGNMENTS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -21,6 +22,7 @@
 #include "IKeywordFormBase.h"
 #include "BGSBipedObjectForm.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1409cc290
 namespace f4m_1409cc290 {
@@ -628,26 +630,7 @@ public:
     uint8_t cFormType;                    // +0x1a
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() {
-        if (pLock) {
-            pLock->UnlockWrite();
-        }
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 // Extra data type ids, passed as a byte.
 const unsigned char EXTRA_DATA_CD = 0xCD;

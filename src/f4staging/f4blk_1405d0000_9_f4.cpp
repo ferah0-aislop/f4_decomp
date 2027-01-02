@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405d9090
 namespace f4m_1405d9090 {
@@ -23,12 +24,6 @@ public:
   bool Test(unsigned bit) const { return (flags >> bit) & 1; }
 };
 
-struct BSReadWriteLock {
-  unsigned uiWriterThread;
-  volatile unsigned uiLock;
-  void LockForWrite();
-  void UnlockWrite();
-};
 struct WriteLock {
   BSReadWriteLock *lock;
   explicit WriteLock(BSReadWriteLock *l) : lock(l) { lock->LockForWrite(); }

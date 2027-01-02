@@ -1,7 +1,9 @@
 // src/f4staging/f4blk_142030000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_WAITCONDITION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x14203e0b0
 namespace f4m_14203e0b0 {
@@ -170,18 +172,7 @@ public:
 
 class WaitConditionImpl;
 
-class WaitCondition
-{
-    WaitConditionImpl* pImpl;
-
-public:
-    WaitCondition();
-    ~WaitCondition();
-
-    bool Wait(Mutex* pmutex, unsigned delay);
-    void Notify();
-    void NotifyAll();
-};
+using ::Scaleform::WaitCondition;
 
 // An event is signaled once it is set; the wait condition is notified under
 // the state mutex.

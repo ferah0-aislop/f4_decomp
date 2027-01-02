@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c0f690
 namespace f4m_140c0f690 {
@@ -245,15 +246,6 @@ public:
     }
 };
 
-// A read/write lock.  src: f4decomp_symbols.json (BSReadWriteLock members)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // Holds a read lock for its scope.
 class Unknown140c0fd40ReadLock {

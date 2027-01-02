@@ -369,14 +369,6 @@ bool fn_142505b10(const MovementAgentPathFollowerStandard* self) {
 
 // @f4 0x142505b70
 namespace f4m_142505b70 {
-// The engine's read/write lock.  src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    char m_pad000[8];
-};
 
 // A path-following movement agent.  src: PC_PDB_2019 (MovementAgentPathFollowerStandard)
 class MovementAgentPathFollowerStandard

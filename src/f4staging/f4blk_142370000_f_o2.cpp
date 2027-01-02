@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "Scaleform_Render_TessStyleFlags.h"
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x14237f7f0
 namespace f4m_14237f7f0 {
@@ -573,11 +574,7 @@ private:
     UPInt       MaxArrays;
 };
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "CombatPathManager.h"
 
 class Actor;
 
@@ -187,11 +188,6 @@ public:
     CombatFlagsT<int> Flags;
 };
 
-class CombatPathManager
-{
-public:
-    void RemovePath(const CombatPath* apPath);
-};
 
 extern CombatPathManager* DAT_145a5c770;  // CombatPathManager::pinstanceS
 

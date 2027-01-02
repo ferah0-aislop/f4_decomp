@@ -23,6 +23,7 @@
 #include "ITEM_REMOVE_REASON.h"
 #include "RESET_3D_FLAGS.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x141266530 (function name and the locals)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, enumerator, member, method, virtual function and template
@@ -256,16 +257,6 @@ public:
     BSPointerHandleSmartPointer(const H& ahHandle) { HandleManagerInterface::GetSmartPointer(ahHandle, *this); }
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>

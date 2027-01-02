@@ -189,14 +189,6 @@ struct Unknown141b96c80Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
 template <class T>

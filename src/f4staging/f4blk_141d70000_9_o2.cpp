@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141d79030
 namespace f4m_141d79030 {
@@ -972,12 +973,6 @@ public:
     };
 };
 
-// A read/write lock.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void UnlockWrite();
-
-    uint64_t unk00;
-};
 
 class LockedObject : public hkReferencedObject {
 public:

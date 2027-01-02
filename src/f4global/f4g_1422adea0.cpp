@@ -169,7 +169,6 @@ class Vector_int;
 class Vector_uint;
 class Vector_String;
 class Vector_double;
-class Vector_object;
 }
 }
 
@@ -574,16 +573,6 @@ public:
     VectorBase<double> V;
 };
 
-class Vector_object : public fl::Object {
-public:
-    Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee5b80, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_object& other) { V.Append(other.V); }
-    void PushBack(const Value& v) { V.PushBack(v); }
-
-    VectorBase<Value> V;
-};
 
 } // namespace fl_vec
 } // namespace Instances

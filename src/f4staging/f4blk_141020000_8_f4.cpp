@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141028db0
 namespace f4m_141028db0 {
@@ -14,15 +15,6 @@ extern "C" NiPoint3 DAT_145c08da0;
 extern "C" float DAT_143723870;
 extern "C" float DAT_143723888;
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t m_uiThreadID;
-    volatile uint32_t m_uiLockValue;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

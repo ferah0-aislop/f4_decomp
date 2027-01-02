@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403bea10
 namespace f4m_1403bea10 {
@@ -122,15 +123,6 @@ public:
 
 extern NiNode* DAT_145aa4358;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 extern BSReadWriteLock DAT_145a05fd0;
 

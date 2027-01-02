@@ -716,14 +716,6 @@ public:
     float fFadeAlpha;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t iWriterThread;
-    volatile int32_t iLock;
-};
 
 class BSReadLockGuard
 {

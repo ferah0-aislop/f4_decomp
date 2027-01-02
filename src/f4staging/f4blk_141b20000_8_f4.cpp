@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "INPUT_DEVICE.h"
 #include "UserEvents_INPUT_CONTEXT_ID.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b282d0
 namespace f4m_141b282d0 {
@@ -20,14 +21,6 @@ public:
     void* pData;   // 0x0
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
@@ -210,11 +203,6 @@ namespace UserEvents {
 enum INPUT_CONTEXT_ID : int;
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_145b5be70;
 

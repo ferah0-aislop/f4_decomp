@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1420450e0
 namespace f4m_1420450e0 {
@@ -828,10 +829,6 @@ void Dispatcher_142045c00::FUN_142045c00(void* context)
 namespace f4m_142045e70 {
 // src: reasoned name (UI::EnumerateMenuStack<lambda> from the PC PDB; the lambda type cannot be spelled, so the placeholder is kept)
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-};
 extern "C" {
     extern unsigned char DAT_1465774a0[];
 }

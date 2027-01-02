@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142373100
 namespace f4m_142373100 {
@@ -492,12 +493,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested type, GetSrcBounds)
         class Tessellator : public TessBase

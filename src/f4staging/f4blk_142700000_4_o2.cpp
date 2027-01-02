@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSScript_Variable.h"
 
 
 // @f4 0x142704000
@@ -111,11 +112,7 @@ class TypeInfo {
     unsigned char opaque[8];
 };
 
-class Variable {
-public:
-    TypeInfo VarType;
-    unsigned __int64 uiValue;
-};
+using ::BSScript::Variable;
 
 class StackFrame;
 

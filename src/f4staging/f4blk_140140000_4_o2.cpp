@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140144150
 namespace f4m_140144150 {
@@ -778,10 +779,6 @@ void FUN_140144dc0(void*, void* block)
 
 // @f4 0x140144e00
 namespace f4m_140144e00 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 extern BSReadWriteLock DAT_1458d3538;
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);

@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
 #include "PTYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f0b9b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -243,16 +244,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class, the lock members and LockForRead / UnlockRead; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread; // 00
-    unsigned int uiLock;         // 04
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>

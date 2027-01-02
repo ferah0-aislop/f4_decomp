@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x14237e160
 namespace f4m_14237e160 {
@@ -164,11 +165,7 @@ struct TessVertex
     unsigned short mesh;
 };
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {
@@ -367,10 +364,7 @@ struct MonoChainType
     uint32_t unk40;
 };
 
-struct TessBase
-{
-    void* vtable;
-};
+using ::Scaleform::Render::TessBase;
 
 struct Tessellator : TessBase // src: PC_PDB_2019 0x14237e810
 {
@@ -672,11 +666,7 @@ struct TessVertex
 {
     CoordType x, y;
 };
-class TessBase
-{
-public:
-    virtual unsigned    GetVertices(TessMesh* mesh, TessVertex* vertices, unsigned num) const = 0;
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class Tessellator : public TessBase
@@ -1008,11 +998,7 @@ void InsertionSort(Array& arr, Less less)
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {

@@ -17,6 +17,7 @@
 #include "PROCESS_TYPE.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14113a6e0
 namespace f4m_14113a6e0 {
@@ -197,12 +198,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 struct AITimer

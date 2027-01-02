@@ -6,17 +6,10 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <string.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403db070
 namespace f4m_1403db070 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoReadLock_1403db070
 {

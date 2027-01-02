@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_141cb0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141cb8040
 namespace f4m_141cb8040 {
@@ -231,23 +234,7 @@ void* LockFreeQueue_141cb8210::FUN_141cb8210() {
 
 // @f4 0x141cb82d0
 namespace f4m_141cb82d0 {
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  unsigned uiWriterThread;
-  volatile unsigned uiLockCount;
-};
 
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock *apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
-  ~BSAutoWriteLock() throw() {
-    if (pLock)
-      pLock->UnlockWrite();
-  }
-  BSReadWriteLock *pLock;
-};
 
 namespace BSResource {
 class Stream {

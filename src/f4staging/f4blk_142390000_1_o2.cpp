@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x1423911e0
 namespace f4m_1423911e0 {
@@ -54,12 +55,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested types, Tessellate, buildGraph, generateContourAA, generateTriangles)
         class Hairliner : public TessBase
@@ -338,10 +334,7 @@ private:
     T** Pages;
 };
 
-class TessBase
-{
-    void* pad[1];
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {

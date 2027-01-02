@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <type_traits>
+#include "BSReadWriteLock.h"
 
 // @f4 0x142549480
 namespace f4m_142549480 {
@@ -49,15 +50,7 @@ public:
 };
 
 // src: PC_PDB_2019, MovementPlannerAgentNavmeshBounds layout
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
 
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 // src: reasoned from the write-lock operations
 template <class T>

@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "MovementAgent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1425060d0
 namespace f4m_1425060d0 {
@@ -406,12 +407,6 @@ public:
   enum STOP_MOVING_RESULT { NoChange, Completed, Interrupted };
   virtual ~IMovementSetPathFollowing();
   virtual STOP_MOVING_RESULT StopMoving(STOP_MOVING_PREFERENCE) throw();
-};
-class BSReadWriteLock {
-public:
-  unsigned owner, state;
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 };
 struct WriteGuard {
   BSReadWriteLock *lock;

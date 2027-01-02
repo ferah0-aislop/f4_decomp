@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include "BSTArray_inst.h"
 #include "TESFile.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140046000
 namespace f4m_140046000 {
@@ -148,14 +149,7 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 // @f4 0x140046150
 namespace f4m_140046150 {
 // src: PC_PDB_2019 0x140046150
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140046150
 {

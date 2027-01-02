@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "NiObject.h"
 #include "NiAVObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400e5000
 namespace f4m_1400e5000 {
@@ -83,13 +84,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > Handle;
 class IOManager;
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -564,14 +558,6 @@ void ModelLoader::LoadAddons(NiNode *apNode) {
 
 // @f4 0x1400e5880
 namespace f4m_1400e5880 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

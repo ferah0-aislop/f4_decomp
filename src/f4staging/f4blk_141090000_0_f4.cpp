@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141090310
 namespace f4m_141090310 {
@@ -517,15 +518,6 @@ public:
 template <class T>
 class CombatBlackboardKey : public CombatBlackboardMemberBase {}; // src: RTTI
 
-class BSReadWriteLock { // src: PC_PDB_2019 0x1410908f0
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy { // src: PC_PDB_2019

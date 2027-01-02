@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1411dc0d0
 namespace f4m_1411dc0d0 {
@@ -66,7 +67,6 @@ class CombatPathingRequest : public BSPathingRequest
 struct CombatPathController;
 
 
-struct CombatEventSource;
 
 struct BSHandleRefObject
 {
@@ -209,11 +209,6 @@ struct CombatPathController : CombatObject
 	virtual void Shutdown(CombatPath*);
 };
 
-struct CombatEventSource
-{
-	void* eventVtable;
-	bool NotifyInternal(const CombatPathStateChangeEvent&);
-};
 
 extern "C" bool FUN_140023740(CombatPath::Handle*, NiPointer<Actor>*);
 extern "C" void FUN_1411dba90(CombatPath*);

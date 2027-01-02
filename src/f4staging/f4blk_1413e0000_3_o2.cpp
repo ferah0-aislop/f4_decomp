@@ -6,6 +6,8 @@
 #include "BSFixedString.h"
 #include <new>
 #include <cstdlib>
+#include "BSScript_Variable.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x1413e30c0
 namespace f4m_1413e30c0 {
@@ -707,19 +709,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
 template <class Base, class R>
@@ -776,19 +768,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
 template <class Base, class R>
@@ -1032,18 +1014,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -1106,19 +1077,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
 template <class Base, class R, class A1>

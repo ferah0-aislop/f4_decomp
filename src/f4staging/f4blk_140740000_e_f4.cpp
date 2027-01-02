@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074e430
 namespace f4m_14074e430 {
@@ -257,7 +258,6 @@ void NavMeshInfoMap::FixupNumericIDs(BSPathingNumericIDVisitor& arVisitor) {
 
 // @f4 0x14074ee50
 namespace f4m_14074ee50 {
-class BSReadWriteLock;
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern bool FUN_141b10f40(BSTArrayBase *self, void *arFunctor,
                           unsigned int auiAllocSize,
@@ -289,9 +289,6 @@ public:
     if (index != ~0u)
       new (static_cast<T *>(data) + index) T(value);
   }
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class ReadLockGuard {
   BSReadWriteLock *lock;

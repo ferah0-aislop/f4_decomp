@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14037fe10
 namespace f4m_14037fe10 {
@@ -15,25 +16,6 @@ extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
 // src: PC_PDB_2019 (class name)
 
-class BSReadWriteLock {
-
-public:
-
-    // src: PC_PDB_2019 0x141b109b0
-
-    void LockForWrite();
-
-    // src: PC_PDB_2019 0x141b10c00
-
-    void UnlockWrite();
-
-
-
-    uint32_t unk00;
-
-    uint32_t unk04;
-
-};
 
 
 

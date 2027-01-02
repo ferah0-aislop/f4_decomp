@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b7a8a0
 namespace f4m_140b7a8a0 {
@@ -339,11 +340,6 @@ public:
     char sourceState[0x18];
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 class MultiActivateManager;
 extern MultiActivateManager* DAT_145a65b00;

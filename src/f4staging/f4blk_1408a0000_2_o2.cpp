@@ -18,6 +18,7 @@
 #include "BSTArray_inst.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a2120
 namespace f4m_1408a2120 {
@@ -616,18 +617,6 @@ public:
     void AbortThreads(const CombatBehaviorTreeNode* apNode);
 };
 
-class CombatEventSource
-{
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-};
 
 class CombatController : public CombatEventSource
 {

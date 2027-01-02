@@ -13,6 +13,7 @@
 #include "TESWorldSpace.h"
 #include "ScrapHeap.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -345,11 +346,6 @@ public:
     BGSUnloadedFormBuffer Buffer;
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BGSSaveLoadChangesMap : public BSTHashMap<unsigned int, BGSFormChanges, BSTDefaultScatterTable> {
 public:

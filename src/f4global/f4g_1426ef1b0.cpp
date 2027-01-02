@@ -1,19 +1,14 @@
 #include "f4_common.h"
+#include "BSScript_Variable.h"
 
 namespace BSScript {
 class Object;
-class Variable;
 }
 void FUN_1426ef1b0(uint8_t *self, uint8_t *a1, uint8_t *a2);
 namespace BSScript {
 class Object {
 public:
     void IncRef();
-};
-class Variable {
-    friend void ::FUN_1426ef1b0(uint8_t *self, uint8_t *a1, uint8_t *a2);
-private:
-    void Cleanup();
 };
 }
 

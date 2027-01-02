@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409bb070
 namespace f4m_1409bb070 {
@@ -194,16 +195,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 // Write-locks a BSReadWriteLock until Release().  src: reasoned name (BSAutoWriteLock)
 struct BSAutoWriteLock

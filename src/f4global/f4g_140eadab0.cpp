@@ -19,6 +19,7 @@
 #include "BaseExtraList.h"
 #include "NiAVObject.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
@@ -113,16 +114,6 @@ namespace TESHavokUtilities
     float GetSceneGraphMass(NiAVObject* apObject);
 }
 
-// src: PDB 1.10.155 (class BSReadWriteLock: LockForWrite and UnlockWrite, members)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct BSAutoLockWriteLockPolicy: Lock and Unlock)
 template <class T>

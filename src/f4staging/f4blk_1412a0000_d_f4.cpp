@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_1412a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -12,6 +13,8 @@
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
 #include "WARNING_TYPES.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1412ad0b0
 namespace f4m_1412ad0b0 {
@@ -20,19 +23,7 @@ void FUN_141b11250(void* allocator);
 
 extern void* DAT_1458d0ae8;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
-struct BSAutoWriteLock {
-    BSReadWriteLock* pLock;
-    BSAutoWriteLock(BSReadWriteLock* lock) : pLock(lock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-};
 
 struct MessageBoxData {
     virtual ~MessageBoxData();
@@ -214,15 +205,6 @@ public:
     }
 };
 
-// A reader-writer lock.  src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSReadLockPolicy>)
 template <class T>

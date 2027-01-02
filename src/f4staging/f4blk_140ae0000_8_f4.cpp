@@ -354,9 +354,6 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
 
 // @f4 0x140ae8c10
 namespace f4m_140ae8c10 {
-struct BSReadWriteLock {
-  unsigned owner, count;
-};
 extern void FUN_141b10930(BSReadWriteLock *);
 extern void FUN_141b10bf0(BSReadWriteLock *);
 class OldScreenEffectControl {

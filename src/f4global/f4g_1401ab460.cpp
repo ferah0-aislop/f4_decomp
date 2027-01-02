@@ -1,6 +1,9 @@
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "BSTArray.h"
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 class TESBoundObject;
 
@@ -145,29 +148,7 @@ public:
   char eventSourceState[0x58];
 };
 
-class BSReadWriteLock {
-public:
-  bool IsWritingThread() throw();
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
-
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : pLock(&arLock) {
-    pLock->LockForWrite();
-  }
-  ~BSAutoWriteLock() throw() {
-    if (pLock) {
-      pLock->UnlockWrite();
-    }
-  }
-
-  BSReadWriteLock *pLock;
-};
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x1423770d0
 namespace f4m_1423770d0 {
@@ -98,11 +99,7 @@ private:
     size_t      MaxArrays;
 };
 
-class TessBase
-{
-protected:
-    void* vfptr;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {
@@ -561,11 +558,7 @@ struct TessMesh
 struct TessVertex
 {
 };
-class TessBase
-{
-public:
-    virtual unsigned    GetVertices(TessMesh* mesh, TessVertex* vertices, unsigned num) const = 0;
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class Tessellator : public TessBase

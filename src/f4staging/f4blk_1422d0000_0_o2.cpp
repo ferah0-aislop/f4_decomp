@@ -1,11 +1,13 @@
 // src/f4staging/f4blk_1422d0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_WAITCONDITION_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <cstdint>
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x1422d0090
 namespace f4m_1422d0090 {
@@ -1265,16 +1267,7 @@ private:
     void*    OSMutex[5];
 };
 
-class WaitCondition
-{
-public:
-    WaitCondition();
-    ~WaitCondition();
-    void Wait();
-    void NotifyAll();
-private:
-    void*    Handle;
-};
+using ::Scaleform::WaitCondition;
 
 // A lock that keeps its own mutex, for the fine-grained guards around the queue's page list.
 class Lock

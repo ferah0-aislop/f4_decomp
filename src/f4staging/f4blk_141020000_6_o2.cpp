@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141026010
 namespace f4m_141026010 {
@@ -58,15 +59,6 @@ class CombatTarget : public CombatActor {
     uint16_t attackerCount;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -319,15 +311,6 @@ class CombatMember : public CombatActor {
     NiPointer<CombatCluster> cluster;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

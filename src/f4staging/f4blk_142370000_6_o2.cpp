@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142376090
 namespace f4m_142376090 {
@@ -654,12 +655,7 @@ private:
     T*          Array;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1408102b0
 namespace f4m_1408102b0 {
@@ -34,10 +35,6 @@ public:
 };
 template <class T> class BSTEventSource;
 enum BSEventNotifyControl { Continue, Stop };
-class BSReadWriteLock {
-public:
-  unsigned writer, state;
-};
 extern void FUN_141b10930(BSReadWriteLock *);
 extern void FUN_141b10bf0(BSReadWriteLock *);
 class ReadGuard {

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "BSTArray_inst.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x142703960
 namespace f4m_142703960 {
@@ -284,10 +285,7 @@ struct ScriptMemoryContext {
 };
 
 namespace BSScript {
-class Variable {
-public:
-  uint64_t type, value;
-};
+using ::BSScript::Variable;
 class IFunction {
 public:
   virtual ~IFunction();
@@ -442,11 +440,7 @@ public:
     uint64_t uiRawType;
 };
 
-class Variable {
-public:
-    TypeInfo VarType;
-    uint64_t uiValue;
-};
+using ::BSScript::Variable;
 
 class ObjectTypeInfo;
 

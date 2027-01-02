@@ -3,15 +3,10 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1404de3d0
 namespace f4m_1404de3d0 {
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    volatile unsigned uiWriterThread;
-    volatile unsigned uiLockValue;
-};
 template <class T>
 struct BSReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

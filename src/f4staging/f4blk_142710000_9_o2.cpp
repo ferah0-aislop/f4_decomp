@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x142719060
 namespace f4m_142719060 {
@@ -1190,19 +1191,7 @@ namespace BSScript
         } uData;
     };
 
-    // src: modding community (layout)
-    class Variable
-    {
-    public:
-        TypeInfo kVarType;
-        union
-        {
-            int i;
-            float f;
-            bool b;
-            void* p;
-        } kValue;
-    };
+    using ::BSScript::Variable;
 
     class IComplexType
     {
@@ -1536,19 +1525,7 @@ namespace BSScript
         unsigned __int64 uiRawType;
     };
 
-    // src: modding community (layout)
-    class Variable
-    {
-    public:
-        TypeInfo kVarType;
-        union
-        {
-            int i;
-            float f;
-            bool b;
-            void* p;
-        } kValue;
-    };
+    using ::BSScript::Variable;
 
     class IComplexType
     {

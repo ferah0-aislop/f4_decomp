@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f37030
 namespace f4m_140f37030 {
@@ -235,12 +236,6 @@ public:
 class IMovementHandlerAgent {
 public:
   virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &) = 0;
-};
-class BSReadWriteLock {
-public:
-  unsigned owner, lock;
-  void LockForRead();
-  void UnlockRead();
 };
 class MovementHandlerAgent : public MovementAgent,
                              public IMovementHandlerAgent {};

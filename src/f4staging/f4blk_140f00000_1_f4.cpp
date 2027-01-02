@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140f00000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -13,6 +14,8 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BSEventNotifyControl.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140f01910
 namespace f4m_140f01910 {
@@ -154,14 +157,6 @@ struct Unknown140f01a80ContextScope {
     uint32_t saved;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // Locks a BSReadWriteLock for writing through the engine's scoped guard.
 template <class T>
@@ -428,30 +423,7 @@ struct BSTSingletonSDM
 };
 struct BSTSingletonSDMOpStaticBuffer;
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 // src: PC_PDB_2019 (PlayerCharacter: parent cell at 0xb8, position at 0xd0)
@@ -516,9 +488,6 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
 
 // @f4 0x140f01c70
 namespace f4m_140f01c70 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

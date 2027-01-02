@@ -24,6 +24,7 @@
 #include "NiNode.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403b9210
 namespace f4m_1403b9210 {
@@ -776,12 +777,6 @@ public:
 
 extern DynamicNavmesh* DAT_1458e0ae8;   // DynamicNavmesh::pinstanceS
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock DAT_145a05fd0;   // the lock taken around navmesh array walks
 

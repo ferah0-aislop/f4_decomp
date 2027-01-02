@@ -12,6 +12,7 @@
 #include "BSTArray_inst.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141095360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -23,16 +24,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -195,18 +186,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -428,18 +407,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -706,18 +673,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

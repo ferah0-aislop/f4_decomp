@@ -8,6 +8,7 @@
 #include "hkbInternal_hks_AllocTypes.h"
 #include "hkbInternal_HksValue.h"
 #include "hkbInternal_HksObject.h"
+#include "hkbInternal_hks_MemoryManager.h"
 
 // @f4 0x141a06020
 namespace f4m_141a06020 {
@@ -1227,18 +1228,7 @@ public:
   }
 };
 using ::hkbInternal::hks::AllocTypes;
-class MemoryManager {
-  void *(*m_allocator)(void *, void *, size_t, size_t);
-  void *m_allocatorUd;
-  int m_chunkColor;
-  size_t m_used, m_highwatermark;
-  ChunkHeader m_allocationList, m_sweepList;
-  ChunkHeader *m_lastKeptChunk;
-  lua_State *m_state;
-
-public:
-  void release(void *, size_t, AllocTypes);
-};
+using ::hkbInternal::hks::MemoryManager;
 struct GarbageCollector {
   char collectionState[0x60];
   unsigned m_phase;

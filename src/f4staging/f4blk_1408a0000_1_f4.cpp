@@ -18,6 +18,7 @@
 #include "MagicItem.h"
 #include "BGSObjectInstance.h"
 #include "MagicSystem_CastingSource.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a1210
 namespace f4m_1408a1210 {
@@ -207,18 +208,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (the event source: its lock and counters)
-class CombatEventSource
-{
-public:
-    uint8_t unknown000[0x30];
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-
-protected:
-    template <class TEvent> bool NotifyInternal(const TEvent& arEvent);
-};
 
 // src: PDB 1.10.155 (members, the constructor, the static event id)
 class CombatEvent

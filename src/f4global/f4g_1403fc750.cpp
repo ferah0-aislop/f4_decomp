@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
 #include "ITEM_REMOVE_REASON.h"
+#include "BSReadWriteLock.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern unsigned DAT_1438cce04;
@@ -14,12 +15,6 @@ extern ObjectRefHandle FUN_14000a8a0(TESObjectREFR *) throw();
 class ExtraDataList {
 public:
   ObjectRefHandle GetOriginalReferenceHandle() const throw();
-};
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned writerThread, lockCount;
 };
 template <class T> struct BSAutoLockReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }

@@ -10,6 +10,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14089e230
 namespace f4m_14089e230 {
@@ -129,10 +130,6 @@ unsigned ArrayPartitionRecursive(BSTArray<T, Allocator> &, const Order &, unsign
 template <class T, class Order, class Allocator>
 void ArrayQuickSortRecursive(BSTArray<T, Allocator> &, const Order &, unsigned, unsigned) throw();
 
-class CombatEventSource {
-public:
-  char pad[0x40];
-};
 
 class CombatController : public CombatEventSource {
 public:

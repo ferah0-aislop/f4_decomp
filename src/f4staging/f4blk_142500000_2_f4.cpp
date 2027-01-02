@@ -4,6 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142502030
 namespace f4m_142502030 {
@@ -79,15 +80,6 @@ void ElementArray::FUN_142502030(unsigned int a_index, unsigned int a_count)
 
 // @f4 0x142502b90
 namespace f4m_142502b90 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
-};
 
 template <class LockType> struct BSAutoLockWritePolicy {
     static void Lock(LockType& lock) { lock.LockForWrite(); }

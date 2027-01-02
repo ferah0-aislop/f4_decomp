@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Scaleform_Render_TessStyleFlags.h"
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142384160
 namespace f4m_142384160 {
@@ -11,10 +12,7 @@ namespace Render {
 
 class LinearHeap;
 
-class TessBase { // src: PC_PDB_2019 0x142384160
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 template <class T>
 class ArrayUnsafe { // src: PC_PDB_2019 0x142384160
@@ -309,12 +307,7 @@ struct TessMesh
     unsigned VertexCount;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {
@@ -665,11 +658,7 @@ inline CoordType CrossProduct(const V1& v1, const V2& v2, const V3& v)
 
 }
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {

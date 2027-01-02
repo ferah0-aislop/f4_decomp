@@ -9,6 +9,7 @@
 #include "BGSKeyword.h"
 #include "BGSLocation.h"
 #include "BGSSaveGameBuffer.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140381030
 namespace f4m_140381030 {
@@ -644,11 +645,6 @@ void FUN_140381ef0(void)
 // @f4 0x140381f00
 namespace f4m_140381f00 {
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 class MemoryManager;
 extern MemoryManager DAT_1438cc980;

@@ -376,18 +376,10 @@ void Owner_140b7b4d0::FUN_140b7b4d0(uint32_t index)
 
 // @f4 0x140b7b6e0
 namespace f4m_140b7b6e0 {
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140b7b6e0
 {
-    explicit BSAutoWriteLock_140b7b6e0(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140b7b6e0(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140b7b6e0() throw()
     {
         if (lock)
@@ -464,13 +456,6 @@ void MultiActivateManager::ClearButtons()
 
 // @f4 0x140b7b7b0
 namespace f4m_140b7b7b0 {
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile long lockValue;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

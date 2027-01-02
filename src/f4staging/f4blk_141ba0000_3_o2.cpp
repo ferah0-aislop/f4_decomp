@@ -17,6 +17,7 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiNode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141ba3040
 namespace f4m_141ba3040 {
@@ -240,16 +241,6 @@ class NiTimeController;
 
 
 
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    // src: PC_PDB_2019 0x141b10bf0
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // src: PC_PDB_2019, read-lock policy for BSAutoLock.
 template <class T>

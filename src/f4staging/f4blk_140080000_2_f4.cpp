@@ -49,18 +49,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock and write-lock policies of the shared header's
 // BSAutoLock
@@ -257,16 +245,6 @@ enum EXTRA_FLAGS_ENUM
     EXTRA_FLAGS_DO_NOT_CLEAR_MASK = 0x20
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>

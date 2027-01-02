@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "TESModel.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405b3000
 namespace f4m_1405b3000 {
@@ -135,11 +136,6 @@ namespace f4m_1405b3f00 {
 // src: modding community, TESForm layout and record flags
 class TESFile;
 
-// src: RTTI, lock type
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-};
 
 // src: reasoned name, chained bucket with a key and mapped form
 struct FormEditorIDEntry {

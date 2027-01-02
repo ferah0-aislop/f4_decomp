@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1420437b0
 namespace f4m_1420437b0 {
@@ -328,12 +329,6 @@ public:
     void SetCaptureThreadID();
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-    uint32_t m_state[2];
-};
 
 struct MenuMapEntry
 {
@@ -482,13 +477,6 @@ namespace f4m_142043e20 {
 // bool UI::IsMenuRegistered(const BSFixedString& aMenuName) (BSMenu/UI.cpp): looks the name up in the menu map
 // under the map's read lock.
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -660,10 +648,6 @@ void UI::UpdateControllerType()
 
 // @f4 0x142043f30
 namespace f4m_142043f30 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 extern void* DAT_1458d0ac8;
 extern BSReadWriteLock DAT_1465774b0;

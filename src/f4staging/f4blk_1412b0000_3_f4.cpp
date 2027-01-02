@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1412b0000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_ALL_CLASSES
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -13,6 +14,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1412b3220
 namespace f4m_1412b3220 {
@@ -112,30 +115,7 @@ struct MemoryContextScope
     uint32_t saved;
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, reduced to what this function uses)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
-};
-
-// src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 extern BSReadWriteLock DAT_145adc4b8;   // the subtitle lock
 extern uint32_t DAT_1438cce04;          // the null pointer-handle value
@@ -216,11 +196,6 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 template<class T, template<class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 extern BSReadWriteLock DAT_145adc4b8;
 
 

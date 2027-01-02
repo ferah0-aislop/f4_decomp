@@ -98,10 +98,6 @@ public:
 
 class TBO_InstanceData;
 class BSExtraData;
-class BSReadWriteLock {
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
-};
 class BSIntrusiveRefCounted {
     unsigned uiRefCount;
 };

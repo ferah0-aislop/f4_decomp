@@ -12,6 +12,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14008c230
 namespace f4m_14008c230 {
@@ -121,14 +122,8 @@ namespace f4m_14008c390 {
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
-class BSReadWriteLock;
 class ExtraDataList;
 void FUN_14008c390(uint8_t *self,uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class ExtraDataList {
 public:
     BSExtraData * GetExtraData(unsigned char) const;
@@ -579,13 +574,6 @@ public:
 };
 
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

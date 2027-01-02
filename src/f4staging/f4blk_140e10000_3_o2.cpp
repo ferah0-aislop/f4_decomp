@@ -5,13 +5,13 @@
 #include "TESForm.h"
 #include "TESObject.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e13370
 namespace f4m_140e13370 {
 class Actor;
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
-class BSReadWriteLock;
 class EnchantmentItem;
 class ExtraDataList;
 class MagicItem;
@@ -124,9 +124,6 @@ public:
   };
   TESForm *object;
   Stack *stackData;
-};
-class BSReadWriteLock {
-  unsigned writerThread, lockCount;
 };
 struct BSReadLockGuard {
   BSReadWriteLock *lock;

@@ -10,6 +10,7 @@
 #include "TESDescription.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSPickupPutdownSounds.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401f4010
 namespace f4m_1401f4010 {
@@ -498,14 +499,6 @@ struct DataHandler
     }
 };
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-
-    void FUN_141b109b0(); // LockForWrite
-    void FUN_141b10c00(); // UnlockWrite
-};
 
 extern DataHandler* DAT_1458cf080;
 extern BSReadWriteLock DAT_1458e0770;
@@ -532,13 +525,13 @@ void HandleReferenceDestructionEvent(TESObjectREFR& arWorkshop, TESObjectREFR& a
         arReference.GetActorValue(FUN_14006b1f0().powerRequired) > 0.0f)
     {
         FUN_1401f6170(arWorkshop);
-        DAT_1458e0770.FUN_141b109b0();
+        DAT_1458e0770.LockForWrite();
         if (DAT_1458e0778.size == 0)
         {
             DAT_1458df618 = DAT_1436dc158;
         }
         FUN_14021f080(DAT_1458e0778, arWorkshop.FUN_140411410());
-        DAT_1458e0770.FUN_141b10c00();
+        DAT_1458e0770.UnlockWrite();
     }
 }
 } // namespace Workshop

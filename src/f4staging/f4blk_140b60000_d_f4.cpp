@@ -6,6 +6,7 @@
 #include <functional>
 #include "Setting.h"
 #include "ModManager_ASYNC_REQUEST_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b6d030
 namespace f4m_140b6d030 {
@@ -695,15 +696,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)
@@ -1004,15 +996,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 template <class T>
 class BSTArrayIterator {

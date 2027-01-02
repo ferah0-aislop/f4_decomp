@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142046050
 namespace f4m_142046050 {
@@ -218,11 +219,6 @@ void Dispatcher_142046110::FUN_142046110(Event_142046110* event)
 namespace f4m_1420461d0 {
 class BSFixedString;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace Scaleform {
 class RefCountVImpl {
@@ -309,11 +305,6 @@ void FUN_1420461d0(UI* ui)
 namespace f4m_1420462d0 {
 class BSFixedString;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace Scaleform {
 class RefCountVImpl {

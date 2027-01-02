@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b54520
 #pragma push_macro("SF_INLINE")
@@ -167,15 +168,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>

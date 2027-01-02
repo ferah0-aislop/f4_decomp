@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "VisitAction.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1416a6b70
 namespace f4m_1416a6b70 {
@@ -222,17 +223,6 @@ namespace f4m_1416a6e50 {
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
 class BSAnimationDBData;
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    unsigned int writerThread;
-    unsigned int lockState;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>

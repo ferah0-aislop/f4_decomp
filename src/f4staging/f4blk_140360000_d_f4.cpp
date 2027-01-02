@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140360000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSTEventSink.h"
@@ -10,6 +11,7 @@
 #include <string.h>
 #include "IO_TASK_PRIORITY.h"
 #include "BSResource_ErrorCode.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14036d950
 namespace f4m_14036d950 {
@@ -298,22 +300,7 @@ void CDX::QueueMaterials(Tree::Cursor &aCursor, const CDXInfoKey &aCellKey, IO_T
 namespace f4m_14036df80 {
 // src: PC_PDB_2019 0x14036df80
 
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
 
-    unsigned int uiWriterThread;   // 00
-    unsigned int uiLockValue;      // 04
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSResource {
 

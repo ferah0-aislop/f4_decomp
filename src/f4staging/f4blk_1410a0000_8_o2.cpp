@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatObjectBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1410a82a0
 namespace f4m_1410a82a0 {
@@ -800,14 +801,6 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockWord;
-};
 
 struct ReadLockGuard {
     BSReadWriteLock* pLock;

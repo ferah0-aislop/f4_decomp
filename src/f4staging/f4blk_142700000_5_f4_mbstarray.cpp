@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <utility>
+#include "BSScript_Variable.h"
 
 // @f4 0x142705d40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -238,13 +239,7 @@ namespace BSScript
         };
     };
 
-    // src: PDB 1.10.155 (class, members)
-    class Variable
-    {
-    public:
-        TypeInfo VarType;          // 00
-        unsigned __int64 uiValue;  // 08
-    };
+    using ::BSScript::Variable;
 
     // src: PDB 1.10.155 (class, member, QSize and QPageMemory)
     class MemoryPage

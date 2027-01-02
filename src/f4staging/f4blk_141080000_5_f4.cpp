@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_141080000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141085150
 namespace f4m_141085150 {
@@ -243,23 +246,7 @@ __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > MakeHandle(T *p
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  unsigned int uiLock;
-};
 
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock *lock) : pLock(lock) { pLock->LockForWrite(); }
-  ~BSAutoWriteLock() {
-    if (pLock)
-      pLock->UnlockWrite();
-  }
-  BSReadWriteLock *pLock;
-};
 
 extern void FUN_141089ef0(void *);
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned);
@@ -392,29 +379,8 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -729,30 +695,7 @@ inline BSPointerHandle<Actor> GetActorHandle(Actor* apActor)
     return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// src: PC_PDB_2019 (BSAutoWriteLock)
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 namespace BSCRC32
 {
@@ -966,23 +909,7 @@ __forceinline BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > MakeHandle(T *p
   return BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(p);
 }
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  unsigned int uiLock;
-};
 
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock *lock) : pLock(lock) { pLock->LockForWrite(); }
-  ~BSAutoWriteLock() {
-    if (pLock)
-      pLock->UnlockWrite();
-  }
-  BSReadWriteLock *pLock;
-};
 
 extern void FUN_141089ef0(void *);
 extern void FUN_141b107a0(unsigned &, unsigned, unsigned);

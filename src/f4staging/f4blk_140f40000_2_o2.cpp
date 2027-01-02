@@ -158,10 +158,6 @@ protected:
     }
 };
 
-struct BSReadWriteLock {
-    uint32_t state;
-    uint32_t owner;
-};
 
 struct MenuEventSources {
     unsigned char prefix[0x18];

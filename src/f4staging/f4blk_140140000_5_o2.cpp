@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140145060
 namespace f4m_140145060 {
@@ -352,14 +353,6 @@ void* FUN_140145330(UnkObject* self) {
 namespace f4m_140145340 {
 class TESObjectREFR;
 
-struct BSReadWriteLock
-{
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
-
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 namespace BSCRC32
 {

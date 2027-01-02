@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1402b90b0
 namespace f4m_1402b90b0 {
@@ -223,19 +224,10 @@ bool FUN_1402b9270(HashTable* table, HashEntry* entries, unsigned int hash, cons
 
 // @f4 0x1402b9390
 namespace f4m_1402b9390 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_1402b9390
 {
-    explicit BSAutoWriteLock_1402b9390(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_1402b9390(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_1402b9390() throw()
     {
         if (lock)

@@ -11,6 +11,7 @@
 #include "BGSEquipIndex.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140dc9040
 namespace f4m_140dc9040 {
@@ -471,12 +472,6 @@ public:
     float fMeshLODFadeAmount;
 };
 
-// src: modding community
-class BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 // src: PC_PDB_2019 0x140dc95b0
 class bhkWorld : public NiObject

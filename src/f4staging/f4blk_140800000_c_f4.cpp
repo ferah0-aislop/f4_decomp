@@ -160,12 +160,6 @@ public:
     }
   }
 };
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned data[2];
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   ReadGuard(BSReadWriteLock &l) : lock(&l) { lock->LockForRead(); }

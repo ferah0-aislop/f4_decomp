@@ -171,10 +171,6 @@ public:
 };
 
 
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 protected:

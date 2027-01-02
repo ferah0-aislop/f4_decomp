@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ec8640
 namespace f4m_140ec8640 {
@@ -28,14 +29,6 @@ public:
     };
 };
 
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140ec8640
 {

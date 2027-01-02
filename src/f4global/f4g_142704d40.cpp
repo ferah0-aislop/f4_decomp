@@ -8,6 +8,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_Variable.h"
 
 // src: PC_PDB_2019 0x142704d40
 
@@ -147,13 +148,6 @@ public:
     virtual bool LoadStackCallback(const BSStorage& arStorage, bool& arbDataValid, BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& arCallback) const;
 };
 
-// src: PC_PDB_2019 (class name)
-class Variable {
-public:
-    bool ReadVariable(const BSStorage& arStorage, const IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, bool& arbDataValid);
-    unsigned __int64 uiType;
-    unsigned __int64 uiValue;
-};
 
 // src: PC_PDB_2019 (class name)
 class StackFrame {

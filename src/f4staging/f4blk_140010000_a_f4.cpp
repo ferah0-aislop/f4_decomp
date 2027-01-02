@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140010000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -12,6 +13,8 @@
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14001a300
 namespace f4m_14001a300 {
@@ -164,27 +167,7 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
-
-// Holds a write lock for its scope.
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 
 class Actor;
@@ -497,15 +480,6 @@ public:
     typename Table<K, V>::type kTable;   // name is a guess
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // name is a guess
-    volatile unsigned int uiLock;   // name is a guess
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -784,11 +758,6 @@ public:
 
 class RangeLeaderInfo;
 
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BGSRangeFormationsSingleton {
 public:

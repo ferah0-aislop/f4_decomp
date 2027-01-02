@@ -34,6 +34,7 @@
 #include "MEM_CONTEXT.h"
 #include "DIALOGUE_SUBTYPE.h"
 #include "DIALOGUE_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -65,17 +66,6 @@ class BGSDialogueBranch;
 class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (LockForRead, UnlockRead); src: PDB 1.10.155 (its members): a private
-// stand-in because the shared header declares no lock methods
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BGSLoadFormBuffer;
 class BGSLocation;

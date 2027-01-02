@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <cstdint>
@@ -10,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140030140
 namespace f4m_140030140 {
@@ -137,26 +139,7 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -477,26 +460,7 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1044,9 +1008,6 @@ bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t raceFormID
 
 // @f4 0x140030bf0
 namespace f4m_140030bf0 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

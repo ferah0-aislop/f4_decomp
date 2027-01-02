@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401d4020
 namespace f4m_1401d4020 {
@@ -784,10 +785,6 @@ void FUN_1401d4bf0(void)
 
 // @f4 0x1401d4c00
 namespace f4m_1401d4c00 {
-struct BSReadWriteLock {
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
 
 
 class TESForm {
@@ -874,7 +871,7 @@ extern HandleEntry DAT_1438cd030[0x200000];
 // Visits every live reference in the handle table under the read lock.
 void FUN_1401d4c00()
 {
-    DAT_1438cd028.FUN_141b10930();
+    DAT_1438cd028.LockForRead();
     HandleEntry* entry = DAT_1438cd030;
     for (int i = 0; i < 0x200000; ++i) {
         const HandleEntry& e = *entry;
@@ -889,7 +886,7 @@ void FUN_1401d4c00()
         }
         ++entry;
     }
-    DAT_1438cd028.FUN_141b10bf0();
+    DAT_1438cd028.UnlockRead();
 }
 }   // namespace f4m_1401d4c00
 

@@ -7,6 +7,7 @@
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorThread.h"
+#include "CombatEventSource.h"
 extern "C" float __cdecl fmodf(float, float) throw();
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -356,13 +357,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*, BSTDefaultScatterTable> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 

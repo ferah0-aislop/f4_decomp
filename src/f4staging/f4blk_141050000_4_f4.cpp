@@ -19,6 +19,7 @@
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
 #include "CombatBehaviorThread.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1410546e0
 namespace f4m_1410546e0 {
@@ -1030,15 +1031,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-// Sends combat events to registered delegates.  src: PC_PDB_2019 CombatEventSource (layout)
-class CombatEventSource {
-public:
-    Unknown141054f80HashMap Map;
-    uint32_t uiLockOwningThread;
-    uint32_t uiLockCount;
-    uint32_t uiRegisteredEvents;
-    uint32_t uiModifiedCount;
-};
 
 // A timer of AI time.  src: PC_PDB_2019 AITimer
 class AITimer {

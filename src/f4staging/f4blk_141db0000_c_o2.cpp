@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141dbc050
 namespace f4m_141dbc050 {
@@ -759,11 +760,6 @@ public:
     bhkCollisionQueryRequest& operator=(const bhkCollisionQueryRequest& arOther);
 };
 
-struct BSReadWriteLock
-{
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock DAT_1465443b0;
 

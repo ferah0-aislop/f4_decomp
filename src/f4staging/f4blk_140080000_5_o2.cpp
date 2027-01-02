@@ -218,15 +218,6 @@ struct SavedContext
     uint32_t value;
 };
 
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0();
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 struct WriteLockScope
 {
@@ -288,7 +279,7 @@ void ItemRegistry::FUN_140085f70(void* item)
         if (list->count == 0)
         {
             WriteLockScope scope = { &lock };
-            scope.lock->FUN_141b109b0();
+            scope.lock->LockForWrite();
             TypeEntry* removed = map.FUN_140080530(list->type);
             if (removed)
                 removed->Destroy(1);

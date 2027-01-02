@@ -10,12 +10,10 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "ACTOR_LIFE_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409de020
 namespace f4m_1409de020 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -104,12 +102,6 @@ template<class Event> class BSTValueEventSource {
  unsigned char eventState[80];
 public:
  bool SetValueIfDifferent(const ViewCasterUpdateData&);
-};
-class BSReadWriteLock {
- unsigned int uiWriterThread,uiLock;
-public:
- void LockForWrite();
- void UnlockWrite();
 };
 template<class T> struct WriteLockPolicy {
  static void Lock(T& lock) { lock.LockForWrite(); }

@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14116e810
 namespace f4m_14116e810 {
@@ -178,12 +179,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 struct AITimer
@@ -563,12 +558,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 struct AITimer

@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSResource_ErrorCode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b72000
 namespace f4m_141b72000 {
@@ -371,9 +372,6 @@ uint32_t FUN_141b726e0(Context_141b726e0* context)
 
 // @f4 0x141b72750
 namespace f4m_141b72750 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

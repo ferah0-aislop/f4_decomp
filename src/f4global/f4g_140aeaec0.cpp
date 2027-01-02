@@ -1,9 +1,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-class BSReadWriteLock {
-public:unsigned int writerThread,lockState;
- void LockForRead();void LockForWrite();void UnlockRead();void UnlockWrite();
-};
+#include "BSReadWriteLock.h"
 template<class T>struct BSAutoReadLockPolicy {static void Lock(T& lock){lock.LockForRead();}static void Unlock(T& lock){lock.UnlockRead();}};
 template<class T>struct BSAutoWriteLockPolicy {static void Lock(T& lock){lock.LockForWrite();}static void Unlock(T& lock){lock.UnlockWrite();}};
 template<int N>class BSTAlignedHeapArrayAllocator {public:class Allocator;};

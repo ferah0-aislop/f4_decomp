@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TESContainer.h"
+#include "BSReadWriteLock.h"
 
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 struct MemoryContext {
@@ -25,12 +26,6 @@ struct BGSSaveLoadGame {
   bool IsLoading() const { return ((flags >> 1) & 1) != 0; }
 };
 extern BGSSaveLoadGame *DAT_145a73360;
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForRead() throw();
-  void UnlockRead() throw();
-};
 struct ReadGuard {
   BSReadWriteLock *lock;
   explicit ReadGuard(BSReadWriteLock &l) throw() : lock(&l) { l.LockForRead(); }

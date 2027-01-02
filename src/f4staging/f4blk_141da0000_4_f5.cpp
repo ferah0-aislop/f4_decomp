@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141da44e0
 namespace f4m_141da44e0 {
@@ -44,12 +45,6 @@ public:
     bool operator==(const NiPoint3 &p) const { return x==p.x && y==p.y && z==p.z; }
 };
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
-class BSReadWriteLock {
-    unsigned m_writerThread, m_lockCount;
-public:
-    void LockForRead(); void UnlockRead();
-    void LockForWrite(); void UnlockWrite();
-};
 class BSReadLockGuard {
     BSReadWriteLock *m_lock;
 public:

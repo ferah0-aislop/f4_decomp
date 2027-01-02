@@ -19,6 +19,7 @@
 #include "BSPointerHandle.h"
 #include "BGSWorldLocation.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x140847270
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -260,17 +261,6 @@ class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
-class CombatEventSource
-{
-    template<class, class> friend class CombatBehaviorEventSink;
-protected:
-    void Unregister(unsigned int, const class CombatPtr&);
-private:
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 // A countdown measured on the AI clock (member names are guesses).
@@ -808,17 +798,6 @@ class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
 class CombatBehaviorThread;
-class CombatEventSource
-{
-    template<class, class> friend class CombatBehaviorEventSink;
-protected:
-    void Unregister(unsigned int, const class CombatPtr&);
-private:
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 // A countdown measured on the AI clock (member names are guesses).

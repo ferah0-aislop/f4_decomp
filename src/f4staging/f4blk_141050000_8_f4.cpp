@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141058250
 namespace f4m_141058250 {
@@ -151,12 +152,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 struct AITimer
@@ -610,12 +605,6 @@ class BSFixedString;
 class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 

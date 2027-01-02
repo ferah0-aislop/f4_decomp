@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142394680
 namespace f4m_142394680 {
@@ -292,11 +293,7 @@ private:
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {

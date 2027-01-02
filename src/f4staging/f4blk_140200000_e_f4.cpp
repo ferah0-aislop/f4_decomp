@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14020e1f0
 namespace f4m_14020e1f0 {
@@ -308,11 +309,6 @@ public:
   }
 };
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_1458e0770;
 extern BSTArray<ObjectRefHandle> DAT_1458e0778;

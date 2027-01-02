@@ -13,15 +13,6 @@
 
 // @f4 0x140771420
 namespace f4m_140771420 {
-// The engine's reader/writer lock.  src: f4decomp_symbols.json (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
 extern BSReadWriteLock DAT_145a05fd0;
@@ -190,15 +181,6 @@ void NavMeshArray::FUN_140771420(Unknown140771420Fetch& arFunctor)
 
 // @f4 0x140771570
 namespace f4m_140771570 {
-// The engine's reader/writer lock.  src: f4decomp_symbols.json (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 // NavMeshArray::ArrayAccessLock.  src: PC_PDB_2019 (NavMeshArray static member)
 extern BSReadWriteLock DAT_145a05fd0;

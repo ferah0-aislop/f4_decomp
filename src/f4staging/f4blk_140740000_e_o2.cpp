@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074ec50
 namespace f4m_14074ec50 {
@@ -20,14 +21,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t value, uint32_t seed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 // Read lock held through a pointer (released only when set).
 struct ReadLockScope {
@@ -151,12 +144,6 @@ BSNavmeshInfo* NavMeshInfoMap::GetNavMeshInfoFixID(unsigned int auiNavMeshID)
 namespace f4m_14074ed20 {
 class NavMeshInfo;
 
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockValue;
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
 
 void FUN_141b107a0(uint32_t& crc, uint32_t key, uint32_t seed);
 
@@ -237,13 +224,13 @@ struct NavMeshInfoMap {
 NavMeshInfo* NavMeshInfoMap::FUN_14074ed20(uint32_t formID)
 {
     ReadLockScope scope = { &lock };
-    scope.lock->FUN_141b10930();
+    scope.lock->LockForRead();
     NavMeshInfo* result = 0;
     NavMeshInfoIterator it = infoMap.Find(formID);
     if (it.entry)
         result = it.entry->value;
     if (scope.lock)
-        scope.lock->FUN_141b10bf0();
+        scope.lock->UnlockRead();
     return result;
 }
 }   // namespace f4m_14074ed20

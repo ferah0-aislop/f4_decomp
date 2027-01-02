@@ -11,6 +11,7 @@
 #include "hkbInternal_hks_GenericChunkHeader.h"
 #include "hkbInternal_hks_HksGcWeights.h"
 #include "hkbInternal_hks_GarbageCollector.h"
+#include "hkbInternal_hks_MemoryManager.h"
 
 // @f4 0x141a3c680
 namespace f4m_141a3c680 {
@@ -118,7 +119,7 @@ namespace hkbInternal { namespace hks {
     class InternString;
 }}
 namespace hkbInternal { namespace hks {
-    class MemoryManager;
+    using ::hkbInternal::hks::MemoryManager;
 }}
 namespace hkbInternal { namespace hks {
     struct Metatable;
@@ -310,21 +311,6 @@ namespace hkbInternal { namespace hks {
 namespace hkbInternal { namespace hks {
 }}
 namespace hkbInternal { namespace hks {
-    // Havok/script/vm/virtualmachine/memory/memorymanager.h:24  (size 0x58)
-    class MemoryManager
-    {
-    public:
-        enum ChunkColor {};   // enumerators are not in the PDB facts
-        void* m_allocator;   // 0x0; function pointer of unrecorded signature
-        void* m_allocatorUd;   // 0x8
-        hkbInternal::hks::MemoryManager::ChunkColor m_chunkColor;   // 0x10
-        unsigned __int64 m_used;   // 0x18
-        unsigned __int64 m_highwatermark;   // 0x20
-        hkbInternal::hks::ChunkList m_allocationList;   // 0x28
-        hkbInternal::hks::ChunkList m_sweepList;   // 0x38
-        hkbInternal::hks::ChunkHeader* m_lastKeptChunk;   // 0x48
-        hkbInternal::lua_State* m_state;   // 0x50
-    };
 }}
 namespace hkbInternal { namespace hks {
     // Havok/script/vm/virtualmachine/state.h:168  (size 0x10)

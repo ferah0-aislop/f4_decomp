@@ -7,6 +7,7 @@
 #include <math.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b559b0
 namespace f4m_140b559b0 {
@@ -160,13 +161,6 @@ public:
 
 using Scaleform::GFx::Value;
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BSAutoWriteLock {
 public:

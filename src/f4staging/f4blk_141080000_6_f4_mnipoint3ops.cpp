@@ -13,6 +13,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141086030
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -416,15 +417,6 @@ public:
     Entry* pTable;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

@@ -7,10 +7,6 @@
 
 // @f4 0x140400370
 namespace f4m_140400370 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -144,10 +140,6 @@ float Entity::Compute(void* key)
 
 // @f4 0x1404006e0
 namespace f4m_1404006e0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

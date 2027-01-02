@@ -25,6 +25,7 @@
 #include "EXTRA_DATA_TYPE.h"
 #include "DEFAULT_OBJECT.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -239,16 +240,6 @@ public:
     T* pPtr;  // 00
 };
 
-// src: PC_PDB_2019 0x141b10930 (LockForRead), 0x141b10bf0 (UnlockRead); src: PDB 1.10.155 (class, members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;  // 00
-    unsigned int uiLock;  // 04
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members)
 template <class T>

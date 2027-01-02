@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1411d87b0
 namespace f4m_1411d87b0 {
@@ -317,14 +318,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& arCRC, uint64_t auiVal, unsigned int auiStart);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

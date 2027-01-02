@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14279a8d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -265,10 +266,7 @@ namespace BSScript {
         uint64_t data;
     };
 
-    class Variable {
-    public:
-        uint64_t raw[2];
-    };
+    using ::BSScript::Variable;
 
     class PropertyTypeInfo;
 

@@ -607,17 +607,6 @@ public:
 class IOManager { public: bool AddTask(IOTask *); };
 extern IOManager *DAT_145fff088;
 
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 template<class T> struct BSAutoLockReadLockPolicy
 {
     static void Lock(T &lock) { lock.LockForRead(); }

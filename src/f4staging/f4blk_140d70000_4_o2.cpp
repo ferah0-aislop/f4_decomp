@@ -13,14 +13,10 @@
 #include "BSFixedString.h"
 #include "IO_TASK_PRIORITY.h"
 #include "RESET_3D_FLAGS.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d74000
 namespace f4m_140d74000 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

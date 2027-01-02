@@ -18,6 +18,7 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1409b97a0
 namespace f4m_1409b97a0 {
@@ -369,17 +370,7 @@ private:
 };
 
 // Event source base of CombatController; its first 0x40 bytes are not needed here.
-class CombatEventSource {
-public:
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-};
+
 
 class CombatGroup;
 class CombatState;

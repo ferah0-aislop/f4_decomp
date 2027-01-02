@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14009b080
 namespace f4m_14009b080 {
@@ -34,12 +35,6 @@ struct ExtraProjectedDecalData : BSExtraData {
     volatile float height;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
-};
 
 
 class ExtraDataList : public BSIntrusiveRefCounted {

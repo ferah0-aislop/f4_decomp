@@ -4,6 +4,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x142502ca0
 namespace f4m_142502ca0 {
@@ -61,11 +62,6 @@ struct MovementParameters // src: PDB 1.10.155
 
 struct IMovementControllerRegisterInterface; // src: PDB 1.10.155
 
-struct BSReadWriteLock // src: PDB 1.10.155
-{
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 struct BSPathingStreamRead // src: PDB 1.10.155
 {

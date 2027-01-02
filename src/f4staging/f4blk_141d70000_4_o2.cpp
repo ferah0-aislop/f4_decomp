@@ -8,6 +8,7 @@
 #include "havok_base.h"
 #include <new>
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141d74010
 namespace f4m_141d74010 {
@@ -170,11 +171,6 @@ void DeferredPhysicsWorld::hknpBSScaleConvexShapeCommand::executeCommand(hknpWor
 
 // @f4 0x141d746e0
 namespace f4m_141d746e0 {
-// Reader/writer lock: the writing thread and the lock count.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockValue;
-};
 
 // BSReadWriteLock::LockWrite (named after its bound neighbours TryLockWrite/UnlockWrite).
 void FUN_141b109b0(BSReadWriteLock* lock);
@@ -210,11 +206,6 @@ int FUN_141d74700(Object* apThis)
 
 // @f4 0x141d74730
 namespace f4m_141d74730 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-};
 
 union ReferenceWord
 {
@@ -285,13 +276,6 @@ int WorldUnlocker::FUN_141d74730(LockedWorld* world)
 
 // @f4 0x141d74790
 namespace f4m_141d74790 {
-struct BSReadWriteLock
-{
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 class Shared_141d74790
 {
@@ -576,15 +560,6 @@ void FUN_141d74bc0(const ScatterTable* table, const ForEachFunctor& functor)
 namespace f4m_141d74cd0 {
 // src: PC_PDB_2019 0x141d74cd0
 
-// The game's reader/writer lock; only its unlock is called here.
-class BSReadWriteLock
-{
-public:
-	void UnlockWrite();
-
-	long writerThread;  // 00
-	long lockCount;     // 04
-};
 
 // The Havok world of the game: a reference-counted object that carries a lock at +0x6d8.
 class hknpBSWorld_141d74cd0 : public hkReferencedObject
@@ -897,15 +872,6 @@ struct ArrayElementDeleter {
 // layout src: shared header
 
 
-// A lock that many readers or one writer can hold.  src: RTTI; layout src: reasoned (8 bytes)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForWrite  // src: modding community (Buffout 4 PDB)
-    void FUN_141b109b0();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 // A physics world.  src: RTTI; layout src: reasoned (lock at +0x6d8)
 class hknpBSWorld {
@@ -938,7 +904,7 @@ public:
 struct LockWorldsDfcf8f7c {
     BSContainer::ForEachResult operator()(hknpBSWorld* const& world)
     {
-        world->lock.FUN_141b109b0();
+        world->lock.LockForWrite();
         return BSContainer::kContinue;
     }
 };

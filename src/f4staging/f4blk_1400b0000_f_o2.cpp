@@ -52,10 +52,6 @@ void FUN_1400bf0a0(ExtraAliasInstanceArray* apThis)
 namespace f4m_1400bf2a0 {
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct BSReadWriteLock {
-    volatile int32_t writerThread;
-    volatile int32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock) throw();  // lock for write
 void FUN_141b10c00(BSReadWriteLock* lock) throw();  // unlock for write
@@ -112,13 +108,6 @@ public:
     TESNPC* GetNPC() const;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t writerThread;
-    uint32_t lockValue;
-};
 
 struct AutoReadLock {
     BSReadWriteLock* lock;
@@ -436,14 +425,6 @@ TESPackage *ExtraAliasInstanceArray::FindGuardWarnOverrideInteruptPackage(Actor 
 
 // @f4 0x1400bf9b0
 namespace f4m_1400bf9b0 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-
-    uint64_t unk00;
-};
 
 struct ReadLockScope
 {
@@ -548,7 +529,7 @@ EventTarget* EventDispatcher::FUN_1400bf9b0(EventSource* source)
     void* context = FUN_140da4320(source);
     ReadLockScope scope = { &lock };
     EventTarget* result = 0;
-    scope.lock->FUN_141b10930();
+    scope.lock->LockForRead();
     EventRegistration* last = registrations.end();
     for (EventRegistration* current = registrations.begin(); current != last; ++current)
     {
@@ -562,7 +543,7 @@ EventTarget* EventDispatcher::FUN_1400bf9b0(EventSource* source)
         }
     }
     if (scope.lock)
-        scope.lock->FUN_141b10bf0();
+        scope.lock->UnlockRead();
     return result;
 }
 }   // namespace f4m_1400bf9b0

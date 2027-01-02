@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142370000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TessBase.h"
 
 
 // @f4 0x14237dcc0
@@ -53,12 +54,7 @@ namespace Scaleform
             unsigned short Mesh;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, member, verIdx, emitVertex)
         class Tessellator : public TessBase
@@ -171,9 +167,7 @@ struct ArrayUnsafe {
 	T* Array;
 };
 
-struct TessBase {
-	void* unk00;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase {
 public:

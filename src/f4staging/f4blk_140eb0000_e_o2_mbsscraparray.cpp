@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ebe2a0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,9 +32,6 @@ class PlayerCharacter {
 
 protected:
   void PreloadLinkedAreas() throw();
-};
-struct BSReadWriteLock {
-  unsigned state[2];
 };
 struct LoadedReferenceMap {
   BSReadWriteLock Lock;

@@ -1,11 +1,14 @@
 // src/f4staging/f4blk_140380000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
 #include "BGSLocation.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1403800f0
 namespace f4m_1403800f0 {
@@ -330,28 +333,7 @@ memcpy_s(void *dst, size_t dstSize, const void *src, size_t count) throw();
 extern void FUN_141b107a0(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLock;
-};
-
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : pLock(&arLock) {
-    pLock->LockForWrite();
-  }
-  ~BSAutoWriteLock() throw() {
-    if (pLock) {
-      pLock->UnlockWrite();
-    }
-  }
-
-  BSReadWriteLock *pLock;
-};
 
 class BGSLocation;
 class BGSLocationRefType;

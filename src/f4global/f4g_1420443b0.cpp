@@ -6,6 +6,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSTSingletonSDM.h"
 #include "MEM_CONTEXT.h"
+#include "BSReadWriteLock.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& ruiCRC, unsigned __int64 uiValue, unsigned int uiStart);
@@ -102,11 +103,6 @@ public:
     iterator rend() { return iterator(size == 0 ? 0 : static_cast<T*>(data) - 1); }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 extern BSReadWriteLock DAT_1465774b0;   // MenuStackRWLock
 extern BSReadWriteLock DAT_1465774b8;   // MenuMapRWLock

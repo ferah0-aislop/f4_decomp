@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142388190
 namespace f4m_142388190 {
@@ -450,12 +451,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0, size)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, VertexType, PathType, appendPath)
         class StrokeSorter : public TessBase

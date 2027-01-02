@@ -136,13 +136,6 @@ public:
     Handle hHandle;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiThreadID;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -256,16 +249,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock::LockForRead, UnlockRead)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
@@ -475,20 +458,13 @@ class BGSInventoryItem;
 
 class TESObjectREFR;
 
-struct BSReadWriteLock {
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 struct BSAutoWriteLock {
-    BSAutoWriteLock(BSReadWriteLock* l) : lock(l) { lock->FUN_141b10930(); }
+    BSAutoWriteLock(BSReadWriteLock* l) : lock(l) { lock->LockForRead(); }
     ~BSAutoWriteLock()
     {
         if (lock)
-            lock->FUN_141b10bf0();
+            lock->UnlockRead();
     }
 
     BSReadWriteLock* lock;

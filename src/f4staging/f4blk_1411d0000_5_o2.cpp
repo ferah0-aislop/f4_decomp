@@ -11,6 +11,7 @@
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
 #include "CombatBehaviorStack.h"
+#include "CombatPathDestination.h"
 
 // @f4 0x1411d50b0
 namespace f4m_1411d50b0 {
@@ -797,15 +798,6 @@ namespace f4m_1411d5a30 {
 
 class BSPathingStreamWrite;
 
-// The destination block at +0x78 of the path.
-// src: RTTI (the class's third template argument, CombatPathDestinationNone)
-struct CombatPathDestination {
-    void* target;       // +0x00 ref-counted target the destination save hands to the stream
-    void* unk08;        // +0x08
-    uint64_t unk10;     // +0x10
-    float unk18;        // +0x18 written to the stream directly
-    uint64_t unk20;     // +0x20 sub-object with its own save
-};
 
 // A stream writer that also remembers the write stream it serialises into.
 // src: RTTI (??_7PathingStreamSaveGame@@6B@ over ??_7BSPathingStreamWrite@@6B@)

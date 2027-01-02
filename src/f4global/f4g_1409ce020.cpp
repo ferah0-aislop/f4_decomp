@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BGSInventoryItem.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSReadWriteLock.h"
 struct EngineAllocated {
     static void *operator new(size_t size) throw() {
         return MemoryManager::Instance().Allocate(size, 0, false);
@@ -63,13 +64,6 @@ namespace TESModelDB {
 class TESQueuedHandles : public QueuedFile {};
 } // namespace TESModelDB
 typedef BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> ModelQueue;
-struct BSReadWriteLock {
-    unsigned writer, state;
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 template <class T> struct ReadPolicy {
     static void Lock(T &l) { l.LockForRead(); }
     static void Unlock(T &l) { l.UnlockRead(); }

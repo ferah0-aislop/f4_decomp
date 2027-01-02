@@ -15,6 +15,7 @@
 #include "BaseExtraList.h"
 #include "IKeywordFormBase.h"
 #include "BGSMod_Template_Items.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140429000
 namespace f4m_140429000 {
@@ -963,11 +964,6 @@ struct BSIntrusiveRefCounted {
 };
 
 
-// src: PC_PDB_2019 0x141b10910
-class BSReadWriteLock {
-    unsigned int writerThread;
-    unsigned int lockState;
-};
 
 // src: PC_PDB_2019 0x140080750
 class ExtraDataList : public BSIntrusiveRefCounted {

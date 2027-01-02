@@ -12,6 +12,7 @@
 #include "TESFullName.h"
 #include "TESCondition.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405ea0e0
 namespace f4m_1405ea0e0 {
@@ -1166,12 +1167,6 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
 };
 
-class BSReadWriteLock
-{
-public:
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
-};
 
 
 struct QUEST_DATA

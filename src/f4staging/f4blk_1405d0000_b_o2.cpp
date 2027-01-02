@@ -15,6 +15,7 @@
 #include "MagicTarget.h"
 #include "ActorState.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405db0b0
 namespace f4m_1405db0b0 {
@@ -217,15 +218,6 @@ void FUN_1405db480(MainObject_1405db480* object, void* source, void* context)
 
 // @f4 0x1405db690
 namespace f4m_1405db690 {
-// Reader/writer lock.
-class BSReadWriteLock {
-public:
-    void FUN_141b109b0();
-    void UnlockWrite();
-
-    uint32_t writerThread; // +0x00
-    uint32_t lockValue;    // +0x04
-};
 
 // Holds the lock taken for the duration of a lookup.
 struct WriteLockScope {
@@ -291,7 +283,7 @@ struct HandleListMap {
 uint32_t HandleListMap::FUN_1405db690(ListKey* key, HandleSource* source)
 {
     WriteLockScope scope = { &lock };
-    scope.lock->FUN_141b109b0();
+    scope.lock->LockForWrite();
     uint32_t index = FUN_1405e2c50(key);
     uint32_t result = 0xFFFFFFFF;
     if (index != 0xFFFFFFFF) {

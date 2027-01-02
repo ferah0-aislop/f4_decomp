@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405dca50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -140,16 +141,6 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 {
 };
 
-// src: PDB 1.10.155 (class, LockForRead, UnlockRead and the members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock
 template <class T>

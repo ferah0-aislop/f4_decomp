@@ -23,6 +23,7 @@
 #include "TESBoundObject.h"
 #include "TESCondition.h"
 #include "ConditionCheckParams.h"
+#include "BSReadWriteLock.h"
 
 inline void* operator new(size_t, void* where) { return where; }
 inline void operator delete(void*, void*) {}
@@ -71,16 +72,6 @@ public:
 };
 
 
-// Layout at PC_PDB_2019 offsets; methods bound in the shared symbol map.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();  // 0x141b109b0
-    void UnlockWrite();   // 0x141b10c00
-
-    unsigned int uiWriterThread; // 0x0
-    unsigned int uiLock;         // 0x4
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

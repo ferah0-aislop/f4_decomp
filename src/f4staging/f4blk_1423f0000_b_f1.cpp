@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1423f0000_b_f1.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_RENDER_DICOMMAND_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_Render_DICommand.h"
 
 
 // @f4 0x1423fb650
@@ -204,21 +206,7 @@ namespace Scaleform
             T* pObject;
         };
 
-        // src: PDB 1.10.155 (struct, the command base: the vtable pointer and the target image; the slots are named by offset)
-        struct DICommand
-        {
-            virtual ~DICommand();
-            virtual void unknown008() = 0;
-            virtual void unknown010() = 0;
-            virtual void unknown018();
-            virtual void unknown020() = 0;
-            virtual void unknown028();
-            virtual void unknown030();
-            virtual void unknown038();
-            virtual void unknown040();
-
-            Ptr<DrawableImage> pImage;
-        };
+        using ::Scaleform::Render::DICommand;
 
         // src: PDB 1.10.155 (struct, members pSource, SourceRect, DestPoint, CalculateDestClippedRect)
         struct DICommand_SourceRect : public DICommand

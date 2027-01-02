@@ -4,28 +4,18 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140621840
 namespace f4m_140621840 {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -105,22 +95,11 @@ namespace f4m_140621a60 {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -200,22 +179,11 @@ namespace f4m_140621cb0 {
 // src: RTTI (class key)
 class TESTopicInfo;
 
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB)
-class BSReadWriteLock {
-public:
-    // BSReadWriteLock::LockForRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10930();
-    // BSReadWriteLock::UnlockRead  // src: modding community (Buffout 4 PDB)
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    long lockCount;
-};
 
 // Holds a read lock for its lifetime.  src: modding community (Buffout 4 PDB)
 struct BSAutoReadLock {
-    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.FUN_141b10930(); }
-    ~BSAutoReadLock() { lock.FUN_141b10bf0(); }
+    explicit BSAutoReadLock(BSReadWriteLock& lock) : lock(lock) { lock.LockForRead(); }
+    ~BSAutoReadLock() { lock.UnlockRead(); }
 
     BSReadWriteLock& lock;
 };
@@ -292,11 +260,6 @@ uint32_t TESTopicInfo::GetSuccessLevel() const
 
 // @f4 0x140621f00
 namespace f4m_140621f00 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

@@ -10,10 +10,6 @@
 // @f4 0x1400436a0
 namespace f4m_1400436a0 {
 struct BSExtraData;
-struct BSReadWriteLock {
-    uint32_t writeThread;
-    uint32_t lockState;
-};
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 extern BSExtraData* FUN_140080680(BaseExtraList* list, uint8_t type);

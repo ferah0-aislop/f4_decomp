@@ -2,15 +2,11 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140cc0bc0
 namespace f4m_140cc0bc0 {
 extern __declspec(thread) unsigned DAT_146a8c9c0;
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 extern BSReadWriteLock DAT_145a6d678;
 class BSIMusicType {
 public:

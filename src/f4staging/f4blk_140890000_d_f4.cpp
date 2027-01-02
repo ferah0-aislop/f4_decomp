@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "HandleManager.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14089d3b0
 namespace f4m_14089d3b0 {
@@ -214,18 +215,6 @@ enum COMBAT_STANCE {
     COMBAT_STANCE_NONE = 0
 };
 
-// src: PC_PDB_2019 (CombatEventSource, reduced)
-class CombatEventSource {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    BSSpinLock lock;  // +0x30
-    uint64_t unk38;
-};
 
 // src: PC_PDB_2019 (CombatController, reduced)
 class CombatController : public CombatEventSource {
@@ -283,7 +272,7 @@ public:
 void CombatController::Update()
 {
     if (CheckShouldUpdate()) {
-        BSAutoLock<BSSpinLock> locker(lock);
+        BSAutoLock<BSSpinLock> locker(this->Lock);
         CombatHandlePtr<Actor> spattacker(GetAttacker());
         const bool bWasFirstUpdate = !bFirstUpdate;
         if (!bFirstUpdate) {
@@ -1030,15 +1019,6 @@ class CombatArea;
 class CombatTargetSelector;
 class CombatObject;
 
-// Sends combat events to registered delegates.  src: PC_PDB_2019 CombatEventSource (layout)
-class CombatEventSource {
-public:
-    Unknown14089da50HashMap Map;
-    uint32_t uiLockOwningThread;
-    uint32_t uiLockCount;
-    uint32_t uiRegisteredEvents;
-    uint32_t uiModifiedCount;
-};
 
 // A timer of AI time.  src: PC_PDB_2019 AITimer
 class AITimer {
@@ -1282,12 +1262,6 @@ class CombatDelegateBase;
 template <class T, int N> class BSTSmallArray;
 class CombatBehaviorTree;
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*, BSTDefaultScatterTable> delegates; // name and value type inferred
-    BSSpinLock Lock; // name inferred from Register
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 

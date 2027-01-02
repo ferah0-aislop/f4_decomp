@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a0170
 namespace f4m_1408a0170 {
@@ -309,12 +310,6 @@ class CombatDelegateBase;
 template <class T, unsigned int N>
 class BSTSmallArray;
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*> registeredDelegates;
-    BSSpinLock eventLock;
-    uint64_t : 64;
-};
 
 enum COMBAT_STANCE : int;
 

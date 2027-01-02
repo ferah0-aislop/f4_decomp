@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "GameScript_FormOrInventoryObj.h"
+#include "BSScript_StackFrame.h"
 
 
 // @f4 0x1413cd050
@@ -15,19 +16,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
 template <class Base, class R, class A1>
@@ -98,19 +89,9 @@ public:
 };
 
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
 template <class Base, class R, class A1>
@@ -571,7 +552,7 @@ namespace BSScript {
 
 struct StaticFunctionTag;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
 class Variable {
 public:
@@ -583,11 +564,7 @@ public:
     } value;
 };
 
-struct StackFrame {
-    Stack* parent;
-    uint8_t unk08[0x30];
-    uint32_t argCount;
-};
+using ::BSScript::StackFrame;
 
 template <class Base, class Result, class Arg0, class Arg1> class NativeFunction2 {
 public:
@@ -624,8 +601,8 @@ template <>
 bool NativeFunction2<StaticFunctionTag, void, ActorValueInfo*, unsigned int>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& resultValue, const StackFrame& frame) const {
     uint32_t offset = FUN_142704000(frame.parent, frame);
-    ActorValueInfo* arg0 = frame.argCount > 0 ? FUN_1413cc050(FUN_142704060(frame.parent, frame, 0, offset), vm) : 0;
-    uint32_t arg1 = frame.argCount > 1 ? UnpackUInt(FUN_142704060(frame.parent, frame, 1, offset)) : 0;
+    ActorValueInfo* arg0 = frame.size > 0 ? FUN_1413cc050(FUN_142704060(frame.parent, frame, 0, offset), vm) : 0;
+    uint32_t arg1 = frame.size > 1 ? UnpackUInt(FUN_142704060(frame.parent, frame, 1, offset)) : 0;
 
     return FUN_1413cb7e0(baseValue, callback, arg0, arg1, vm, stackID, resultValue);
 }

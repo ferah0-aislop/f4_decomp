@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403fb740
 namespace f4m_1403fb740 {
@@ -31,15 +32,6 @@ namespace BSContainer
     using ::BSContainer::ForEachResult;
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

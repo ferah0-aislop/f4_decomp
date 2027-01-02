@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <functional>
+#include "BSScript_Variable.h"
 
 // @f4 0x142782010
 namespace f4m_142782010 {
@@ -721,10 +722,7 @@ namespace f4m_1427824d0 {
 // src: PC_PDB_2019 0x1427824d0
 namespace BSScript
 {
-	struct Variable
-	{
-		void* data[2];
-	};
+	using ::BSScript::Variable;
 
 	namespace Internal
 	{

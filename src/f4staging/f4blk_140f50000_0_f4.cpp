@@ -78,17 +78,6 @@ void AddtoActorKnowList(Registry* registry, const ActorHandle& handle)
 namespace f4m_140f504f0 {
 // Removes an actor from the list of actors that know about a crime.
 
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>

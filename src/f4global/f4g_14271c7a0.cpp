@@ -7,6 +7,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "BSTArray_inst.h"
 #include "ScrapHeap.h"
+#include "BSScript_Variable.h"
 
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:
@@ -58,13 +59,6 @@ public:
 typedef BSTThreadScrapFunction<bool(const Object &)> ObjectPredicate;
 typedef BSTThreadScrapFunction<void(BSFixedString &)> NameGenerator;
 
-class Variable {
-public:
-    TypeInfo VarType;
-    unsigned __int64 uiValue;
-    void DumpToLogIfObjIs(ErrorLogger &arLogger, const ObjectPredicate &aPredicate,
-                          const NameGenerator &aNameGenerator) const;
-};
 
 class Struct : public BSIntrusiveRefCounted {
     mutable BSSpinLock StructLock;

@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "CombatEventSource.h"
 
 // @f4 0x140847ef0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -162,18 +163,6 @@ public:
     bool GetFlag(const CombatBlackboardFlag* apFlag) const { return (uiFlags & apFlag->uiMask) > 0; }
 };
 
-class CombatEventSource
-{
-public:
-    uint64_t uiUnknown00;  // meaning unknown
-    uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
-    uint64_t uiUnknown30;  // meaning unknown
-    uint64_t uiUnknown38;  // meaning unknown
-};
 
 class CombatGroup;
 class CombatState;

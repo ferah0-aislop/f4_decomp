@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <memory>
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141cb30c0
 namespace f4m_141cb30c0 {
@@ -109,7 +110,6 @@ struct TextureHandle {
   }
 };
 struct BSEventFlag { void *handle; ~BSEventFlag() { CloseHandle(handle); } };
-class BSReadWriteLock { unsigned uiWriterThread; volatile unsigned uiLock; };
 namespace BSBTreeFile { class MemoryPager { unsigned uiPageSize; protected: ~MemoryPager(); }; }
 namespace BSResource {
 class Stream {

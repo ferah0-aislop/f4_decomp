@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "MovementAgent.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142508810
 namespace f4m_142508810 {
@@ -97,10 +98,6 @@ struct IMovementPlayIdleResult { virtual ~IMovementPlayIdleResult(); };
 struct IMovementHandlerAgent { virtual ~IMovementHandlerAgent(); };
 struct IMovementTweenerAgent { virtual ~IMovementTweenerAgent(); };
 
-class BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {

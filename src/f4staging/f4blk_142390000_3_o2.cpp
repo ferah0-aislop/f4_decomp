@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142390000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_TessBase.h"
 
 
 // @f4 0x142393380
@@ -296,11 +297,7 @@ UPInt LowerBound(const Array& arr, const Value& val, Less less)
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {
@@ -503,11 +500,7 @@ private:
     T**         Pages;
 };
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {
@@ -720,11 +713,7 @@ void QuickSort(Array& arr, Less less)
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {

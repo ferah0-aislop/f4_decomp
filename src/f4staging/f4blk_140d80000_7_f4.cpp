@@ -8,13 +8,10 @@
 #include "PACK_LOC_TYPE.h"
 #include "PACK_TARG_TYPE.h"
 #include "PTYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d87950
 namespace f4m_140d87950 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

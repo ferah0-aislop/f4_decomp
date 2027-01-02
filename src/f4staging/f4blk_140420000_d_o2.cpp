@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14042d1b0
 namespace f4m_14042d1b0 {
@@ -745,18 +746,10 @@ void __thiscall PointerMap::FUN_14042def0()
 
 // @f4 0x14042dfa0
 namespace f4m_14042dfa0 {
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_14042dfa0
 {
-    explicit BSAutoWriteLock_14042dfa0(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_14042dfa0(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~BSAutoWriteLock_14042dfa0() throw()
     {
         if (lock)

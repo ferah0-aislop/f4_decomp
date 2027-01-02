@@ -5,6 +5,7 @@
 #include "TESFullName.h"
 #include "TESCondition.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 class BGSBaseAlias;
 class BGSDialogueBranch;
@@ -123,10 +124,6 @@ struct BSTPointerHandle {
     uint32_t handle;
 };
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 struct QUEST_DATA {
     float questDelayTime;

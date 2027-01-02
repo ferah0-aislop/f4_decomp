@@ -30,13 +30,6 @@ public:
     ArrayIterator<T> begin() const { T* first = 0; if (size) first = entries(); return ArrayIterator<T>(first); }
     ArrayIterator<T> end() const { return ArrayIterator<T>(!size ? 0 : entries() + size); }
 };
-class BSReadWriteLock {
-    unsigned uiWriterThread;
-    volatile unsigned uiLock;
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 template<class Mutex> struct BSAutoLockReadLockPolicy {
     static void Lock(Mutex& mutex) { mutex.LockForRead(); }
     static void Unlock(Mutex& mutex) { mutex.UnlockRead(); }

@@ -307,12 +307,6 @@ struct BaseExtraList {
     }
 };
 
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct BSIntrusiveRefCounted { uint32_t uiRefCount; };
 

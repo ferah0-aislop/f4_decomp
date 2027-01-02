@@ -17,6 +17,7 @@
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
 #include "CombatRange.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14123c030
 namespace f4m_14123c030 {
@@ -260,13 +261,6 @@ public:
     float fDuration;   // name inferred
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                  // +30
-    unsigned uiRegisteredEvents;                                      // +38
-    unsigned uiModifiedCount;                                         // +3C
-};
 
 class CombatController : public CombatEventSource
 {

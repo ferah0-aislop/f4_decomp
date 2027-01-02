@@ -397,20 +397,11 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* apFaction, bool abViolent
 
 // @f4 0x140eb4350
 namespace f4m_140eb4350 {
-class BSReadWriteLock
-{
-public:
-	void FUN_141b10930() throw();  // lock for reading
-	void FUN_141b10bf0() throw();  // unlock read
-
-	uint32_t writerThread;  // 00
-	uint32_t lockCount;     // 04
-};
 
 struct BSReadLockGuard
 {
-	explicit BSReadLockGuard(BSReadWriteLock* a_lock) : lock(a_lock) { lock->FUN_141b10930(); }
-	~BSReadLockGuard() { lock->FUN_141b10bf0(); }
+	explicit BSReadLockGuard(BSReadWriteLock* a_lock) : lock(a_lock) { lock->LockForRead(); }
+	~BSReadLockGuard() { lock->UnlockRead(); }
 
 	BSReadWriteLock* lock;
 };

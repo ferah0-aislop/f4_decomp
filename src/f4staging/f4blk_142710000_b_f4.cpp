@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14271b860
 namespace f4m_14271b860 {
@@ -29,12 +30,7 @@ public:
 
 namespace BSScript {
 
-class Variable {
-public:
-    uint64_t m_type;
-    uint64_t m_value;
-    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const;
-};
+using ::BSScript::Variable;
 
 class StructTypeInfo {
 public:

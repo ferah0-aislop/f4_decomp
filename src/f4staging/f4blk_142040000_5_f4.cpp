@@ -436,15 +436,6 @@ template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructI
 
 // @f4 0x142045cc0
 namespace f4m_142045cc0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // 0x141b10930
-    void UnlockRead();    // 0x141b10bf0
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {

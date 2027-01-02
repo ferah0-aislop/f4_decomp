@@ -13,6 +13,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14008d110
 namespace f4m_14008d110 {
@@ -1099,14 +1100,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 class BSAutoWriteLock
 {

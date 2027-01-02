@@ -1,9 +1,12 @@
 // src/f4staging/f4blk_141610000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <new>
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1416100f0
 namespace f4m_1416100f0 {
@@ -15,26 +18,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (BSReadWriteLock::LockForWrite, UnlockWrite)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
-
-// Holds a write lock for the life of the object.
-class BSAutoWriteLock
-{
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 struct ScatterTable1416134a0;
 struct ScatterTableEntry1416134a0;

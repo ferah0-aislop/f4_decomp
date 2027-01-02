@@ -294,13 +294,6 @@ bool BSFaceGenModelMap::GetAt(const char* apName, NiPointer<BSFaceGenModel>& rsp
 
 // @f4 0x1406803d0
 namespace f4m_1406803d0 {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -487,13 +480,6 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
 
 // @f4 0x1406806a0
 namespace f4m_1406806a0 {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;

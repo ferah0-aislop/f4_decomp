@@ -16,6 +16,7 @@
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140bf3d80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -732,15 +733,6 @@ struct RequirementVisitor
 };
 struct PerkVisitor { WorkshopMenu* pMenu; Value* pPerks; };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // 0x0
-    volatile unsigned int uiLock;    // 0x4
-};
 
 // A wire attached to a reference, and which of its connections it uses.
 struct PowerConnection

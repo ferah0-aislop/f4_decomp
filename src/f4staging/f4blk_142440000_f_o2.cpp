@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_SortKey.h"
 
 // @f4 0x14244f040
 namespace f4m_14244f040 {
@@ -772,10 +773,7 @@ struct SortKeyInterface;
 enum StateType : int;
 enum MaskEffectState : int;
 
-class SortKey {
-    SortKeyInterface* pImpl;
-    void* Data;
-};
+using ::Scaleform::Render::SortKey;
 
 class BundleEntry {
 public:

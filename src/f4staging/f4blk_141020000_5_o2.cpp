@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141025280
 namespace f4m_141025280 {
@@ -250,11 +251,6 @@ extern unsigned __int64 DAT_1459d9dc8;        // CombatManager::QInstancePtr // 
 
 struct Actor;                                 // src: PDB 1.10.155
 
-struct BSReadWriteLock                        // src: PDB 1.10.155
-{
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 // BSReadWriteLock::LockForWrite // src: PDB 1.10.155
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);

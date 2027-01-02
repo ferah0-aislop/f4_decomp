@@ -17,6 +17,7 @@
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_Variable.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -635,21 +636,6 @@ namespace BSScript
         void UnlockForRunning(class Stack* apStack);
     };
 
-    // class Variable, AsObjectReference and Cleanup; the size, 0x10
-    class Variable
-    {
-    public:
-        const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
-
-    private:
-        friend class Internal::VirtualMachine;
-        void Cleanup();
-
-    public:
-
-        uint64_t varType;
-        uint64_t value;
-    };
 
     // class StackFrame: the previous frame and the self variable
     class StackFrame

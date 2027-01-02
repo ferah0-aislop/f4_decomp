@@ -5,17 +5,13 @@
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b6f080
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140b6f080 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 namespace BSPlatform {
 enum BNetResult : int;
 }

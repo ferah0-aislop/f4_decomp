@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401fb0f0
 namespace f4m_1401fb0f0 {
@@ -261,10 +262,6 @@ Actor* Workshop::GetAshpileActor(TESObjectREFR* apItem)
 
 // @f4 0x1401fb7d0
 namespace f4m_1401fb7d0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

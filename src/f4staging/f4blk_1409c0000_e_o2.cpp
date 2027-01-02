@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409ce320
 namespace f4m_1409ce320 {
@@ -112,10 +113,6 @@ struct RemoveItemData {
       : object(apObject), count(aiCount), reason(aeReason), otherContainer(apOther), dropLoc(0), rotate(0) {}
 };
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 extern void FUN_141b109b0(BSReadWriteLock *self) throw();
 extern void FUN_141b10c00(BSReadWriteLock *self) throw();
 extern bool FUN_1400804c0(BaseExtraList *self, unsigned char acType) throw();

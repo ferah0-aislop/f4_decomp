@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14160fa50
 namespace f4m_14160fa50 {
@@ -27,16 +28,6 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& auiCRC, uint64_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSReadLocker {
 public:

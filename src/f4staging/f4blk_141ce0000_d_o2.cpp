@@ -1182,14 +1182,6 @@ void MasterTextureDB::RemoveAt(const Info& arInfo, MasterTexture* apTexture) {
 namespace f4m_141cedeb0 {
 // src: PC_PDB_2019 0x141cedeb0
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t m_uiThreadID;
-    uint32_t m_uiState;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

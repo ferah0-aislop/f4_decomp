@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1410a25d0
 namespace f4m_1410a25d0 {
@@ -376,13 +377,6 @@ public:
     bool IsExpired() const { return DAT_145ac7a08 - fStartTime >= fDuration; }
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;
-    BSSpinLock Lock;
-    unsigned int uiRegisteredEvents;
-    unsigned int uiModifiedCount;
-};
 
 enum COMBAT_STANCE : unsigned int;
 

@@ -10,6 +10,7 @@
 #include "BGSInventoryItem.h"
 #include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d8dd60
 namespace f4m_140d8dd60 {
@@ -37,14 +38,6 @@ namespace BSContainer {
 }
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e12c50
 namespace f4m_140e12c50 {
@@ -17,7 +18,6 @@ struct ActorHandle {
 };
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
-class BSReadWriteLock;
 class EnchantmentItem;
 class ExtraDataList;
 class MagicItem;
@@ -233,9 +233,6 @@ public:
   };
   TESForm *object;
   Stack *stackData;
-};
-class BSReadWriteLock {
-  unsigned writerThread, lockCount;
 };
 struct BSReadLockGuard {
   BSReadWriteLock *lock;

@@ -18,6 +18,7 @@
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
 #include "MagicSystem_CastingSource.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c7b5e0
 namespace f4m_140c7b5e0 {
@@ -302,11 +303,6 @@ struct BSNonReentrantSpinLock
     uint32_t uiLock;   // name is a guess
 };
 
-struct BSReadWriteLock
-{
-    uint32_t uiWriterThread;   // name is a guess
-    uint32_t uiLock;           // name is a guess
-};
 
 enum ACTOR_CRITICAL_STAGE
 {

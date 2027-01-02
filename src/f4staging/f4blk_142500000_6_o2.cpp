@@ -187,15 +187,6 @@ bool FUN_142506830(PathFollowerStandardTimeView* part, void* result)
 
 // @f4 0x1425068d0
 namespace f4m_1425068d0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoReadLock
 {

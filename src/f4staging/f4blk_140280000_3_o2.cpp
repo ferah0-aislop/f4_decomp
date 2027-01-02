@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140283050
 namespace f4m_140283050 {
@@ -835,19 +836,10 @@ void FUN_140283940(Object_140283940* object)
 
 // @f4 0x1402839c0
 namespace f4m_1402839c0 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_1402839c0
 {
-    explicit BSAutoWriteLock_1402839c0(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_1402839c0(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_1402839c0() throw()
     {
         if (lock)

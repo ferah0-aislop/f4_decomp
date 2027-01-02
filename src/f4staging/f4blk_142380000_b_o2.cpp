@@ -2,12 +2,13 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x14238b020
 namespace f4m_14238b020 {
 namespace Scaleform { namespace Render {
 
-struct TessBase { char pad00[8]; };
+using ::Scaleform::Render::TessBase;
 struct StrokerTypes {};
 
 template <class T, unsigned S, unsigned PageSize>

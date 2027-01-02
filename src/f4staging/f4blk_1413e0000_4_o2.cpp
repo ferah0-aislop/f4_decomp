@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1413e0000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSScript_Variable.h"
+#include "BSScript_StackFrame.h"
 
 
 // @f4 0x1413e40c0
@@ -233,18 +235,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -308,18 +299,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -448,18 +428,7 @@ class Object;
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t type;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } value;
-};
+using ::BSScript::Variable;
 
 class StackFrame {
 public:
@@ -1039,12 +1008,8 @@ struct Variable {
   } value;
 };
 struct IVirtualMachine;
-struct Stack;
-struct StackFrame {
-  Stack *parent;
-  char invocationState[0x30];
-  unsigned size;
-};
+using ::BSScript::Stack;
+using ::BSScript::StackFrame;
 } // namespace BSScript
 using BSScript::IVirtualMachine;
 using BSScript::Stack;

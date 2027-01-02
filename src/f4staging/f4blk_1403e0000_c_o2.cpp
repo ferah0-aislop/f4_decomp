@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSExtraData.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x1403ec0c0
@@ -14,12 +15,6 @@ void FUN_141b10930(void* lock);
 void FUN_141b10bf0(void* lock);
 void FUN_141b109b0(void* lock);
 
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint64_t unk00;
-};
 
 class ExtraTeleport : public BSExtraData {};
 class ExtraEnableStateParent : public BSExtraData {};

@@ -13,6 +13,7 @@
 #include "BGSObjectInstance.h"
 #include "ITEM_REMOVE_REASON.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409d1200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -185,14 +186,6 @@ public:
     ScopedInventoryChangeMessageContext(bool, bool);
     ~ScopedInventoryChangeMessageContext();
   };
-};
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite();
-  void UnlockWrite();
-  void LockForRead();
-  void UnlockRead();
 };
 template <class L> struct WritePolicy {
   static void Lock(L &lock) { lock.LockForWrite(); }

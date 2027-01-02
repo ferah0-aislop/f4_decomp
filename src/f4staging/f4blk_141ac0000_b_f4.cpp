@@ -5,6 +5,7 @@
 #include "NiAVObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141acb3e0
 namespace f4m_141acb3e0 {
@@ -75,7 +76,6 @@ void BSAudioManager::FadeTo(unsigned auiID, unsigned short ausTargetAttenuation,
 
 // @f4 0x141acb730
 namespace f4m_141acb730 {
-class BSReadWriteLock { unsigned int lockState[2];public: void LockForRead();void UnlockRead(); };
 template<class T> struct ReadLockPolicy {
  static void Lock(T& lock) { lock.LockForRead(); }
  static void Unlock(T& lock) { lock.UnlockRead(); }

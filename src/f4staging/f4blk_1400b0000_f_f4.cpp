@@ -132,16 +132,6 @@ struct BGSRefAliasInstanceData
     const BSTArray<TESPackage*, BSTArrayHeapAllocator>* pPackArrayA;
 };
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // Write-lock policy for the engine's scoped lock guard (the name is a guess).
 template <class T>
@@ -608,17 +598,6 @@ void ExtraAliasInstanceArray::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 namespace f4m_1400bfe00 {
 
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;      // meaning reasoned
-    volatile uint32_t uiLockCount; // meaning reasoned
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

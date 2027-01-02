@@ -9,6 +9,7 @@
 #include "BGSLocalizedString.h"
 #include "TESBoundObject.h"
 #include "TESFile.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1402d1610
 namespace f4m_1402d1610 {
@@ -273,15 +274,6 @@ public:
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
 
-// A lock that many readers or one writer can hold.  src: PC_PDB_2019 (class name); layout src: reasoned
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void FUN_141b10d00(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)

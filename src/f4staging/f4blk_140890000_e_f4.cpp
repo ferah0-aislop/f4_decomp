@@ -18,6 +18,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14089e060
 namespace f4m_14089e060 {
@@ -1076,15 +1077,6 @@ class CombatObject;
 class CombatBehaviorTree;
 
 
-class CombatEventSource
-{
-public:
-    BSTArray<CombatDelegateBase*> delegates;
-    BSTArray<CombatPtr*> pendingRemovals;
-    BSSpinLock lock;
-    unsigned int dispatchDepth;
-    unsigned int nextDelegateID;
-};
 
 class AITimer
 {

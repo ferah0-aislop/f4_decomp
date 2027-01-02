@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "LOADED_REF_DATA.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403eb0c0
 namespace f4m_1403eb0c0 {
@@ -744,12 +745,6 @@ public:
   void RemoveExtra(BSExtraData *, bool) throw();
   void RemoveAllDefault(bool) throw();
   void RemoveAll(bool) throw();
-};
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 };
 template <class T> struct WritePolicy {
   static void Lock(T &lock) { lock.LockForWrite(); }

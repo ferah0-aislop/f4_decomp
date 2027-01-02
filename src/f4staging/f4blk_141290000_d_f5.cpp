@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14129d520
 namespace f4m_14129d520 {
@@ -287,10 +288,6 @@ public:
     int eInputContext;
 };
 
-struct BSReadWriteLock {
-    unsigned int uiThreadID;
-    unsigned int uiLock;
-};
 
 struct HUDModeType {
     BSFixedString Name;

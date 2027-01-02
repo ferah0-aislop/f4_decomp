@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141cd5100
 namespace f4m_141cd5100 {
@@ -954,14 +955,6 @@ struct NodeHolder {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 extern BSReadWriteLock DAT_14609a038;     // ParticleSystemManagerLock
 
@@ -1128,13 +1121,6 @@ void FUN_141cd5e10(void* unused0, void* unused1, void* unused2, Counted_141cd5e1
 namespace f4m_141cd5e40 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  void LockForRead() throw();
-  void UnlockRead() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }

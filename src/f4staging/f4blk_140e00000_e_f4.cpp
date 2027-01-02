@@ -3,13 +3,10 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e0efa0
 namespace f4m_140e0efa0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

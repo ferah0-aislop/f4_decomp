@@ -336,15 +336,6 @@ public:
     uint8_t targetData[0xcc];
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoReadLockPolicy {

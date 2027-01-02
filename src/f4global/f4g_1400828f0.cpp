@@ -14,6 +14,7 @@
 #include "BaseExtraList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiColorA.h"
+#include "BSReadWriteLock.h"
 
 template <class T, class H> class BSPointerHandle
 {
@@ -84,7 +85,6 @@ public:
 class BSIntrusiveRefCounted;
 
 
-class BSReadWriteLock;
 
 class ExtraDataList;
 
@@ -359,12 +359,6 @@ public:
 
 
 
-class BSReadWriteLock
-{
-public:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 
 

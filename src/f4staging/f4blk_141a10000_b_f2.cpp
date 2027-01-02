@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141a10000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "hkbInternal_hks_MemoryManager.h"
 
 
 // @f4 0x141a1b960
@@ -14,17 +15,7 @@ namespace hks {
 class GenericChunkHeader { public: uint64_t m_flags; };
 struct ChunkHeader : GenericChunkHeader { ChunkHeader* m_next; };
 struct ChunkList { ChunkHeader m_head; };
-struct MemoryManager {
-    void* m_allocator;
-    void* m_allocatorUd;
-    int m_chunkColor;
-    uint64_t m_used;
-    uint64_t m_highwatermark;
-    ChunkList m_allocationList;
-    ChunkList m_sweepList;
-    ChunkHeader* m_lastKeptChunk;
-    lua_State* m_state;
-};
+using ::hkbInternal::hks::MemoryManager;
 struct HksGcWeights {
     int m_removeString, m_finalizeUserdataNoMM, m_finalizeUserdataGcMM;
     int m_cleanCoroutine, m_removeWeak, m_markObject, m_traverseString;

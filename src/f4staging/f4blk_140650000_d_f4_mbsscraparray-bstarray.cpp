@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14065d050
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -94,12 +95,6 @@ public:
 
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  unsigned writer, count;
-};
 template <class T> struct ReadLockPolicy {
   static void Lock(T &lock) { lock.LockForRead(); }
   static void Unlock(T &lock) { lock.UnlockRead(); }

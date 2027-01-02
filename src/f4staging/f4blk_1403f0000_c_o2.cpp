@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403fc730
 namespace f4m_1403fc730 {
@@ -288,14 +289,6 @@ void FUN_1403fc9f0(Object* apArg1)
 
 // @f4 0x1403fca00
 namespace f4m_1403fca00 {
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockValue;
-
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-};
 
 struct ReadLockScope
 {
@@ -398,14 +391,14 @@ void InventoryOwner::FUN_1403fca00(InventoryVisitor* visitor, bool includeAll)
     if (list)
     {
         ReadLockScope scope = { &list->lock };
-        scope.lock->FUN_141b10930();
+        scope.lock->LockForRead();
         for (InventoryItem& item : list->items)
         {
             if (context.includeAll || !item.FUN_1401a6c20(false))
                 context.visitor->FUN_1401aba00(&item);
         }
         if (scope.lock)
-            scope.lock->FUN_141b10bf0();
+            scope.lock->UnlockRead();
     }
     else if (extraList)
     {

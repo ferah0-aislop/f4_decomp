@@ -579,15 +579,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

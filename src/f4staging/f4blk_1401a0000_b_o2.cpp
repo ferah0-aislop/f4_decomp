@@ -377,16 +377,6 @@ void BGSInventoryList::AddItem(const BGSInventoryItem& arItem)  // src: PC_PDB_2
 // @f4 0x1401abc40
 namespace f4m_1401abc40 {
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>

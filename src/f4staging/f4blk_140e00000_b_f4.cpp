@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "IKeywordFormBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e0b430
 namespace f4m_140e0b430 {
@@ -366,14 +367,6 @@ public:
     void* spStackData;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

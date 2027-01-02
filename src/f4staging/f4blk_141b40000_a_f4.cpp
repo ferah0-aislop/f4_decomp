@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b4a560
 namespace f4m_141b4a560 {
@@ -176,9 +177,6 @@ struct PathMap {
 };
 struct PathArray {
   char pad[24];
-};
-struct BSReadWriteLock {
-  char pad[8];
 };
 
 namespace BSSystemFileStreamer {

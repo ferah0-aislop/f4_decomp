@@ -7095,7 +7095,7 @@
 "symbols":{
 "??0Lock@Scaleform@f4m_142137a40@@QEAA@I@Z":"0x14211e2e0",
 "??0Mutex@Scaleform@f4m_142137a40@@QEAA@_N0@Z":"0x14203e9b0",
-"??0WaitCondition@Scaleform@f4m_142137a40@@QEAA@XZ":"0x14203ed20",
+"??0WaitCondition@Scaleform@@QEAA@XZ":"0x14203ed20",
 "??_7Image@Render@Scaleform@f4m_142137900@@6B@":"0x142ee8268",
 "??_7Image@Render@Scaleform@f4m_1421379a0@@6B@":"0x142ee8268",
 "??_7Image@Render@Scaleform@f4m_142137fe0@@6B@":"0x142ee8268",
@@ -33025,12 +33025,12 @@
 },
 {
 "address":"0x1421b54f0",
-"symbol":"??0LongFormatter@Scaleform@f4m_1421b54f0@@QEAA@AEBVMsgFormat@12@H@Z",
+"symbol":"??0LongFormatter@Scaleform@f4m_1421b54f0@@QEAA@AEBVMsgFormat@1@H@Z",
 "size":122
 },
 {
 "address":"0x1421b5570",
-"symbol":"??0LongFormatter@Scaleform@f4m_1421b5570@@QEAA@AEBVMsgFormat@12@I@Z",
+"symbol":"??0LongFormatter@Scaleform@f4m_1421b5570@@QEAA@AEBVMsgFormat@1@I@Z",
 "size":115
 },
 {
@@ -44404,8 +44404,7 @@
 "??0StringLH@Scaleform@f4m_1421f18f0@@QEAA@PEBD@Z":"0x142123550",
 "??0SwfShapeCharacterDef@GFx@Scaleform@f4m_1421f18f0@@QEAA@PEAVShapeDataBase@123@@Z":"0x1423192c0",
 "??0TextFieldDef@GFx@Scaleform@f4m_1421f18f0@@QEAA@XZ":"0x1422f73e0",
-"??0WaitCondition@Scaleform@f4m_1421f11d0@@QEAA@XZ":"0x14203ed20",
-"??0WaitCondition@Scaleform@f4m_1421f18f0@@QEAA@XZ":"0x14203ed20",
+"??0WaitCondition@Scaleform@@QEAA@XZ":"0x14203ed20",
 "??4String@Scaleform@f4m_1421f1600@@QEAAXPEBD@Z":"0x142123970",
 "??_7ConstShapeNoStyles@GFx@Scaleform@f4m_1421f18f0@@6B@":"0x142eca500",
 "??_7RefCountImplCore@Scaleform@f4m_1421f11d0@@6B@":"0x142d274a0",
@@ -63658,7 +63657,7 @@
 },
 {
 "address":"0x1422459b0",
-"symbol":"??0?$UnboxArgV3@$$CBVValue@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_int@fl_vec@Instances@2345@PEAVVector_double@782345@AEBVASString@345@@AS3@GFx@Scaleform@f4m_1422459b0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs3@PEAVVector_int@fl_vec@Instances@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_double@234567@AEBVASString@567@@1234@@Z",
+"symbol":"??0?$UnboxArgV3@$$CBVValue@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_int@fl_vec@Instances@234@PEAVVector_double@782345@AEBVASString@345@@AS3@GFx@Scaleform@f4m_1422459b0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs3@PEAVVector_int@fl_vec@Instances@AS3@GFx@Scaleform@@PEAVVector_double@23456f4m_1422459b0@@AEBVASString@568@@1234@@Z",
 "size":191
 },
 {
@@ -63671,7 +63670,7 @@
 "??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_142245530@@JJ@AS3@GFx@Scaleform@f4m_142245530@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@JJ@1234@@Z":"0x142243e00",
 "??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_1422455b0@@JK@AS3@GFx@Scaleform@f4m_1422455b0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@JK@1234@@Z":"0x142243e90",
 "??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_142245700@@NN@AS3@GFx@Scaleform@f4m_142245700@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@NN@1234@@Z":"0x142244030",
-"??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_int@fl_vec@Instances@2345@PEAVVector_double@782345@@AS3@GFx@Scaleform@f4m_1422459b0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@PEAVVector_int@fl_vec@Instances@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_double@234567@@1234@@Z":"0x142244da0",
+"??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_1422459b0@@PEAVVector_int@fl_vec@Instances@234@PEAVVector_double@782345@@AS3@GFx@Scaleform@f4m_1422459b0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@PEAVVector_int@fl_vec@Instances@AS3@GFx@Scaleform@@PEAVVector_double@23456f4m_1422459b0@@@1234@@Z":"0x142244da0",
 "??0?$UnboxArgV2@$$CBVValue@AS3@GFx@Scaleform@f4m_142245db0@@PEAVBitmapData@fl_display@Instances@2345@PEAVMatrix@fl_geom@82345@@AS3@GFx@Scaleform@f4m_142245db0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@PEAVBitmapData@fl_display@Instances@AS3@GFx@Scaleform@f4m_142245db0@@PEAVMatrix@fl_geom@34567@@1234@@Z":"0x1422440c0",
 "??0?$UnboxArgV2@V?$SPtr@VRectangle@fl_geom@Instances@AS3@GFx@Scaleform@f4m_142245b40@@@AS3@GFx@Scaleform@f4m_142245b40@@KK@AS3@GFx@Scaleform@f4m_142245b40@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@KK@1234@@Z":"0x142245220",
 "??0?$UnboxArgV2@_NNN@AS3@GFx@Scaleform@f4m_142245bc0@@QEAA@AEAVVM@1234@AEAVValue@1234@IPEBV61234@AEBU?$DefArgs2@NN@1234@@Z":"0x1422453d0",
@@ -69621,7 +69620,7 @@
 "?LineTo@DrawingContext@GFx@Scaleform@f4m_14225fbd0@@QEAAXMM@Z":"0x142266e00",
 "?LineTo@DrawingContext@GFx@Scaleform@f4m_14225fc10@@QEAAXMM@Z":"0x142266e00",
 "?PushBack@Vector_double@fl_vec@Instances@AS3@GFx@Scaleform@@QEAAXN@Z":"0x142253fe0",
-"?PushBack@Vector_int@fl_vec@Instances@AS3@GFx@Scaleform@f4m_14225fc70@@QEAAXJ@Z":"0x142254070",
+"?PushBack@Vector_int@fl_vec@Instances@AS3@GFx@Scaleform@@QEAAXJ@Z":"0x142254070",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_14225f1c0@@AEBAXXZ":"0x1420c6790",
 "?SetHitStateObject@AvmButton@AS3@GFx@Scaleform@f4m_14225f240@@QEAAXPEAVDisplayObject@345@@Z":"0x1420cfd30",
 "?SetPtr@?$SPtr@VDisplayObject@fl_display@Instances@AS3@GFx@Scaleform@f4m_14225f240@@@AS3@GFx@Scaleform@f4m_14225f240@@QEAAAEAV12345@PEAVDisplayObject@fl_display@Instances@2345@@Z":"0x1420d18b0",
@@ -69891,7 +69890,7 @@
 "?InvalidateHitResult@DisplayObjectBase@GFx@Scaleform@f4m_142260900@@QEBAXXZ":"0x1421e71b0",
 "?MoveTo@DrawingContext@GFx@Scaleform@f4m_142260900@@QEAAXMM@Z":"0x142266e80",
 "?PushBack@Vector_double@fl_vec@Instances@AS3@GFx@Scaleform@@QEAAXN@Z":"0x142253fe0",
-"?PushBack@Vector_int@fl_vec@Instances@AS3@GFx@Scaleform@f4m_1422609c0@@QEAAXJ@Z":"0x142254070",
+"?PushBack@Vector_int@fl_vec@Instances@AS3@GFx@Scaleform@@QEAAXJ@Z":"0x142254070",
 "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@f4m_142260520@@AEBAXXZ":"0x1420c6790",
 "?SetDirtyFlag@DisplayObjectBase@GFx@Scaleform@f4m_142260900@@QEAAXXZ":"0x1421e84a0",
 "?SetPtr@?$SPtr@VDisplayObject@fl_display@Instances@AS3@GFx@Scaleform@f4m_142260520@@@AS3@GFx@Scaleform@f4m_142260520@@QEAAAEAV12345@PEAVDisplayObject@fl_display@Instances@2345@@Z":"0x1420d18b0",
@@ -139427,7 +139426,7 @@
 "??0TreeCacheText@Render@Scaleform@f4m_1423f4580@@QEAA@PEAVTreeText@123@PEAVRenderer2DImpl@123@I@Z":"0x142457370",
 "??1Lock@Scaleform@f4m_1423f49d0@@QEAA@XZ":"0x14211e360",
 "??1Mutex@Scaleform@f4m_1423f49d0@@UEAA@XZ":"0x14203ee80",
-"??1WaitCondition@Scaleform@f4m_1423f49d0@@QEAA@XZ":"0x14203f030",
+"??1WaitCondition@Scaleform@@QEAA@XZ":"0x14203f030",
 "?DAT_142f0f908@f4m_1423f49d0@@3QBQEBXB":"0x142f0f908",
 "?DAT_146577eb0@Scaleform@f4m_1423f4580@@3PEAVMemoryHeap@12@EA":"0x146577eb0",
 "?DAT_146577eb0@f4m_1423f4250@@3PEAULogProvider@1@EA":"0x146577eb0",
@@ -139444,7 +139443,7 @@
 "?FUN_142271b40@TraceText@f4m_1423f4250@@QEAAX_N@Z":"0x142271b40",
 "?FUN_142280090@MovieState@f4m_1423f4250@@QEAAXAEBVTraceText@2@@Z":"0x142280090",
 "?FUN_14228dbf0@ScriptVM@f4m_1423f4250@@QEAAXAEAVTraceText@2@PEAX1@Z":"0x14228dbf0",
-"?NotifyAll@WaitCondition@Scaleform@f4m_1423f4e40@@QEAAXXZ":"0x14203fc30",
+"?NotifyAll@WaitCondition@Scaleform@@QEAAXXZ":"0x14203fc30",
 "?Release@RefCountVImpl@Scaleform@f4m_1423f49d0@@QEAAXXZ":"0x14210ec90",
 "?SetEvent@Event@Scaleform@f4m_1423f4e40@@QEAAXXZ":"0x14203e000",
 "?Unlock@Mutex@Scaleform@f4m_1423f4e40@@QEAAXXZ":"0x142040300",
@@ -139559,7 +139558,7 @@
 "??0Event@Scaleform@f4m_1423f47f0@@QEAA@_N0@Z":"0x14203b1e0",
 "??0Lock@Scaleform@f4m_1423f47f0@@QEAA@I@Z":"0x14211e2e0",
 "??0Mutex@Scaleform@f4m_1423f47f0@@QEAA@_N0@Z":"0x14203e9b0",
-"??0WaitCondition@Scaleform@f4m_1423f47f0@@QEAA@XZ":"0x14203ed20",
+"??0WaitCondition@Scaleform@@QEAA@XZ":"0x14203ed20",
 "?ClearWordWrap@DocView@Text@Render@Scaleform@f4m_1423f4460@@QEAAXXZ":"0x142284870",
 "?DAT_142d274a0@f4m_1423f47f0@@3UVTable@1@B":"0x142d274a0",
 "?DAT_142d274a0@f4m_1423f4950@@3EA":"0x142d274a0",
@@ -139630,7 +139629,7 @@
 "symbols":{
 "?DoLock@Mutex@Scaleform@f4m_1423f57c0@@QEAAXXZ":"0x14203f5b0",
 "?ExecuteCommandsRT@DICommandSet@Render@Scaleform@f4m_1423f57c0@@QEAAXAEAUDICommandContext@234@@Z":"0x1423f5030",
-"?NotifyAll@WaitCondition@Scaleform@f4m_1423f57c0@@QEAAXXZ":"0x14203fc30",
+"?NotifyAll@WaitCondition@Scaleform@@QEAAXXZ":"0x14203fc30",
 "?Unlock@Mutex@Scaleform@f4m_1423f57c0@@QEAAXXZ":"0x142040300",
 "?addToCPUModifiedList@DrawableImage@Render@Scaleform@f4m_1423f5a40@@IEAAXXZ":"0x1422dc350",
 "?executeSWHelper@DICommand@Render@Scaleform@f4m_1423f5a40@@IEBA_NAEAUDICommandContext@234@PEAVDrawableImage@234@AEAUDISourceImages@234@I@Z":"0x1423f60e0",

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14164bd40
 namespace f4m_14164bd40 {
@@ -22,19 +23,6 @@ struct SubgraphIdentifier
     unsigned __int64 ulIdentifier;
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0, 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). A private
-// stand-in: the kit's BSReadWriteLock header is flag-only and does not declare these members.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)
 template <class TLockObj>

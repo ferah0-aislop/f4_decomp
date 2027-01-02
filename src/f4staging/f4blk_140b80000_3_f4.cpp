@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b832b0
 namespace f4m_140b832b0 {
@@ -255,11 +256,6 @@ public:
     uint32_t eInputContext;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown140b83410HUDMode {

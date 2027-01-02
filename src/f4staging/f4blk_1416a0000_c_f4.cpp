@@ -2,23 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1416aca50
 namespace f4m_1416aca50 {
-// src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 0x141b10930
-    void LockForRead();
-    void UnlockRead();
-    // src: PC_PDB_2019 0x141b109b0
-    void LockForWrite();
-    // src: PC_PDB_2019 0x141b10c00
-    void UnlockWrite();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T>

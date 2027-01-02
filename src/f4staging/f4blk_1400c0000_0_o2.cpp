@@ -16,14 +16,6 @@
 
 // @f4 0x1400c0110
 namespace f4m_1400c0110 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct AliasForm_1400c0110
 {
@@ -250,14 +242,6 @@ bool ExtraAliasInstanceArray::IsEssential() const
 
 // @f4 0x1400c0300
 namespace f4m_1400c0300 {
-struct BSReadWriteLock
-{
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct AliasForm_1400c0300
 {
@@ -325,14 +309,6 @@ bool ExtraAliasInstanceArray::IsProtected() const
 namespace f4m_1400c03a0 {
 class TESQuest;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t threadId;
-    uint32_t lockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

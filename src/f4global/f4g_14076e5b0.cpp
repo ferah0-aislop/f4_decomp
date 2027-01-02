@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <new>
 #include "TESFullName.h"
+#include "BSReadWriteLock.h"
 
 class TESWorldSpace;
 class BSNavmeshInfo;
@@ -129,15 +130,6 @@ public:
     explicit BSScrapArray(uint32_t auiInitialReserve) : BSTArray<T, BSScrapArrayAllocator>(auiInitialReserve) {}
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 (class key, members)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile long uiLock;
-};
 
 // A navigation mesh, reference counted.  src: PC_PDB_2019 (class key, GetBounds)
 class BSNavmesh {

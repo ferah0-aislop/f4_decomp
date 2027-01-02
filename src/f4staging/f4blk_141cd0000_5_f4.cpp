@@ -8,6 +8,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141cd5090
 namespace f4m_141cd5090 {
@@ -159,14 +160,6 @@ BSSegmentDataStorage* SegmentStorageCreator::FUN_141cd53a0() const
 
 // @f4 0x141cd5450
 namespace f4m_141cd5450 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

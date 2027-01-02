@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14089f5c0
 namespace f4m_14089f5c0 {
@@ -224,10 +225,6 @@ struct TreeTable {
   }
 };
 
-class CombatEventSource {
-public:
-  char pad[0x40];
-};
 
 class AITimer {
 public:

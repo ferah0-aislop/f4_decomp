@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403d0140
 namespace f4m_1403d0140 {
@@ -143,15 +144,6 @@ int FUN_1403d0280(LockedContainer* container, void* context)
 
 // @f4 0x1403d05e0
 namespace f4m_1403d05e0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include "EDGE_EXTRA_INFO_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1424941b0
 namespace f4m_1424941b0 {
@@ -146,9 +147,6 @@ void FUN_1424941e0(Object* apArg1)
 
 // @f4 0x142494290
 namespace f4m_142494290 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 

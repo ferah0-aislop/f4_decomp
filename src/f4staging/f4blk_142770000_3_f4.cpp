@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x142773170
 #pragma push_macro("POST_COMPARE_ERROR_142773170")
@@ -781,16 +782,7 @@ namespace BSScript
     class Stack;
     class ErrorLogger;
 
-    // Field names guessed except uiIP's offset (the frame's instruction pointer, in bits).
-    class StackFrame
-    {
-    public:
-        Stack* pParent;
-        StackFrame* pPreviousFrame;
-        void* pOwningFunction;
-        void* pOwningObjectType;
-        unsigned int uiIP;
-    };
+    using ::BSScript::StackFrame;
 
     namespace Internal
     {
@@ -845,7 +837,7 @@ namespace BSScript
         bool CodeTasklet::HandleCall(BSBitReader& akArgStream)
         {
             unsigned int uiCallIP = akArgStream.GetBitPosition(pInstructionDataStart) - 6;
-            pTopFrame->uiIP = uiCallIP;
+            pTopFrame->ip = uiCallIP;
             // Q14: the status is widened into a 64-bit local and switched on as 32 bits again. The widening makes the
             // copy out of eax a real zero-extension (mov ebx,eax) instead of a plain register copy, which leaves eax
             // free at the release of the temporary smart pointer: VC2012 then releases with or eax,-1 / lock xadd /

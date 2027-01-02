@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142392070
 namespace f4m_142392070 {
@@ -321,11 +322,7 @@ void QuickSort(Array& arr, Less less)
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {
@@ -619,11 +616,7 @@ void QuickSort(Array& arr, Less less)
 
 namespace Render {
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Hairliner : public TessBase
 {

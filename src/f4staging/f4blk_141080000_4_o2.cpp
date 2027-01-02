@@ -1,5 +1,7 @@
 // src/f4staging/f4blk_141080000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
+#define COMBATPATHMANAGER_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
 #include <stdint.h>
@@ -8,6 +10,9 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
+#include "CombatPathManager.h"
 
 // @f4 0x141084030
 namespace f4m_141084030 {
@@ -152,10 +157,6 @@ class CombatMagicEffectDataManager {
 public:
   CombatMagicEffectDataManager() throw();
 };
-class CombatPathManager {
-public:
-  CombatPathManager() throw();
-};
 class CombatBlackboard {
 public:
   CombatBlackboard() throw();
@@ -253,20 +254,7 @@ extern unsigned int DAT_1438cce00;
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();  // MemoryManager::UpdateInitState
 extern void FUN_141b0f2e0(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();  // MemoryManager::Deallocate
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  unsigned int uiWriterThread;
-  volatile unsigned int uiLockCount;
-};
 
-class BSAutoWriteLock {
-public:
-  explicit BSAutoWriteLock(BSReadWriteLock *apLock) throw() : pLock(apLock) { pLock->LockForWrite(); }
-  ~BSAutoWriteLock() throw() { if (pLock) pLock->UnlockWrite(); }
-  BSReadWriteLock *pLock;
-};
 
 class CombatGroup {
 public:

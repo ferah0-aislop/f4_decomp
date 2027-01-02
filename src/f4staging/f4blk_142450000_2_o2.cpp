@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <string.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142452170
 namespace f4m_142452170 {
@@ -786,9 +787,7 @@ struct LinearHeap {
 	unsigned __int64 MaxPages;
 };
 
-struct TessBase {
-	void* unk00;
-};
+using ::Scaleform::Render::TessBase;
 
 template<class T>
 struct ArrayUnsafe {
@@ -926,9 +925,7 @@ struct LinearHeap {
 	unsigned __int64 MaxPages;
 };
 
-struct TessBase {
-	void* unk00;
-};
+using ::Scaleform::Render::TessBase;
 
 template<class T>
 struct ArrayUnsafe {

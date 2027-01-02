@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1421b0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define SCALEFORM_MSGFORMAT_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
+#include "Scaleform_MsgFormat.h"
 
 
 // @f4 0x1421b50c0
@@ -732,11 +734,7 @@ namespace Scaleform
     extern const void* DAT_142ec4110;   // LongFormatter
     extern const void* DAT_142ec4190;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    using ::Scaleform::MsgFormat;
 
     class Formatter
     {
@@ -835,11 +833,7 @@ namespace Scaleform
     extern const void* DAT_142ec4110;   // LongFormatter
     extern const void* DAT_142ec4190;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    using ::Scaleform::MsgFormat;
 
     class Formatter
     {
@@ -1252,11 +1246,7 @@ namespace Scaleform
     extern const void* DAT_142ec4110;   // LongFormatter
     extern const void* DAT_142ec4190;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    using ::Scaleform::MsgFormat;
 
     class Formatter
     {
@@ -1435,11 +1425,7 @@ namespace Scaleform
     extern const void* DAT_142ec4110;   // LongFormatter_1421b5960
     extern const void* DAT_142ec4190;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    using ::Scaleform::MsgFormat;
 
     class Formatter
     {

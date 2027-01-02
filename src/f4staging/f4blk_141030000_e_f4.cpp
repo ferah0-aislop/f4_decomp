@@ -13,14 +13,6 @@
 namespace f4m_14103e680 {
 extern float DAT_145ac7a08;
 
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_14103e680
 {

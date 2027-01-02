@@ -3,14 +3,10 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140154800
 namespace f4m_140154800 {
-class BSReadWriteLock {
-public:
-  unsigned writerThread;
-  unsigned lockCount;
-};
 class TESDataHandler;
 class TESForm;
 

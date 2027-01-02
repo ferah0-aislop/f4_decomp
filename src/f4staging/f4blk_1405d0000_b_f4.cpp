@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405d0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -11,6 +12,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "TESObjectREFR.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1405db3c0
 namespace f4m_1405db3c0 {
@@ -21,13 +23,6 @@ public:
 
 void FUN_14018cb20(GlobalLock_14018ca80* lock);
 
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile int32_t lockValue;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -81,11 +76,6 @@ void PackageRegistry::FUN_1405db3c0(Actor* actor, Package* package) {
 
 // @f4 0x1405db540
 namespace f4m_1405db540 {
-// Read/write lock guarding the quest's alias tables.  // src: PDB 1.10.155
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
 
 // One aliased ref collection: a small array of object handles (24 bytes).  // src: PDB 1.10.155
 struct RefCollectionEntry {
@@ -493,26 +483,7 @@ public:
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 
 class TESQuest;

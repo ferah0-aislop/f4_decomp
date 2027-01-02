@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x142042030
 namespace f4m_142042030 {
@@ -34,14 +35,6 @@ extern "C" void FUN_142042050(FUN_142042050_Struct* self, uint8_t flag)
 
 // @f4 0x142042070
 namespace f4m_142042070 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiKey, unsigned int auiStart);

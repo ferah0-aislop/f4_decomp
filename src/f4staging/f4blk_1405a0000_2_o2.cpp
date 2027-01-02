@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405a2170
 namespace f4m_1405a2170 {
@@ -744,11 +745,6 @@ public:
     uint32_t uiLock;
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class Actor
     : public TESObjectREFR

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14140d630
 namespace f4m_14140d630 {
@@ -382,11 +383,6 @@ void FUN_14140d830(Object_14140d830* object)
 
 // @f4 0x14140d900
 namespace f4m_14140d900 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

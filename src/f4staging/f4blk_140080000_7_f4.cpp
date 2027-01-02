@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140087090
 namespace f4m_140087090 {
@@ -131,18 +132,10 @@ struct ScopedMemoryContext_140087740
     uint32_t saved;
 };
 
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();   // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140087740
 {
-    explicit BSAutoWriteLock_140087740(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140087740(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140087740() throw()
     {
         if (lock)
@@ -444,17 +437,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence);
 };
 
-// src: PC_PDB_2019 (class and member names)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy {

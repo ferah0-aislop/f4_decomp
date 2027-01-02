@@ -67,14 +67,6 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* object);
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int owner;
-    unsigned int state;
-};
 
 template <class T>
 struct ReadLockPolicy {

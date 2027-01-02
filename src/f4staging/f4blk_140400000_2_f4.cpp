@@ -18,6 +18,7 @@
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
 #include "TESModel.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1404023f0
 namespace f4m_1404023f0 {
@@ -639,9 +640,6 @@ void TESObjectREFR::InitHavok() {
 
 // @f4 0x140402cb0
 namespace f4m_140402cb0 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

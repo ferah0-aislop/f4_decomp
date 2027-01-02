@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include <utility>
+#include "BSScript_Variable.h"
 
 // @f4 0x1427870c0
 namespace f4m_1427870c0 {
@@ -235,16 +236,7 @@ namespace f4m_1427875b0 {
 // One script value: its type (a raw type id or a pointer to a complex type) and the raw value.  src: PDB 1.10.155
 namespace BSScript
 {
-	struct Variable
-	{
-		struct TypeInfo
-		{
-			void* uData; // union of a raw type enum and a complex type pointer
-		};
-
-		TypeInfo VarType;
-		uint64_t uiValue;
-	};
+	using ::BSScript::Variable;
 }
 
 // The engine's dynamic array of script values: the heap block first, then the element count.  src: PDB 1.10.155

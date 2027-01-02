@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x142704120
 namespace f4m_142704120 {
@@ -79,11 +80,7 @@ struct MemoryContext {
   ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
 namespace BSScript {
-class StackFrame {
-public:
-  void *owner;
-  StackFrame *previous;
-};
+using ::BSScript::StackFrame;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> StackTrace;
 class Stack {
   char memoryPages[0x58];
@@ -109,7 +106,7 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
   } else {
     StackFrame *frame = pTop;
     BSFixedString scurrentLine;
-    for (; frame; frame = frame->previous) {
+    for (; frame; frame = frame->previousFrame) {
       TranslateStackFrame(*frame, scurrentLine, true);
       if (!arkStackTrace.tail ||
           arkStackTrace.write == arkStackTrace.tail->entries + 32) {

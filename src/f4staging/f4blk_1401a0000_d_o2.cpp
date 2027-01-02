@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401ad4a0
 namespace f4m_1401ad4a0 {
@@ -23,14 +24,6 @@ public:
 };
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;

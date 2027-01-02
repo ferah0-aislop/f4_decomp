@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b4f020
 #pragma push_macro("EulaArray_140b6be60")
@@ -318,14 +319,6 @@ void FUN_140b4f590()
 
 // @f4 0x140b4f630
 namespace f4m_140b4f630 {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct ImageDownloadRequest
 {

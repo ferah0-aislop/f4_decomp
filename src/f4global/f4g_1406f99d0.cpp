@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include <math.h>
+#include "BSReadWriteLock.h"
 inline void* operator new(unsigned __int64 aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 inline void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 #include <new.h>
@@ -51,15 +52,6 @@ namespace TupleUtils
     };
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class ExtraDataList
 {

@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiExtraData.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140693010
 namespace f4m_140693010 {
@@ -776,22 +777,15 @@ uint32_t FUN_140693ef0(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 
 // @f4 0x140693fc0
 namespace f4m_140693fc0 {
-struct BSReadWriteLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-
-    void FUN_141b10930();  // lock for read
-    void FUN_141b10bf0();  // unlock read
-};
 
 struct BSReadLocker {
     BSReadWriteLock* lock;
 
-    BSReadLocker(BSReadWriteLock* l) : lock(l) { lock->FUN_141b10930(); }
+    BSReadLocker(BSReadWriteLock* l) : lock(l) { lock->LockForRead(); }
     ~BSReadLocker()
     {
         if (lock)
-            lock->FUN_141b10bf0();
+            lock->UnlockRead();
     }
 };
 

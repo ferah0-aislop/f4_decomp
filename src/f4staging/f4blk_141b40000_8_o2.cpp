@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b48000
 namespace f4m_141b48000 {
@@ -184,13 +185,6 @@ public:
 };
 
 
-// Only the size (8 bytes) is known here.
-class BSReadWriteLock
-{
-public:
-    unsigned int uiUnknown00;
-    unsigned int uiUnknown04;
-};
 
 class BSCriticalSection
 {

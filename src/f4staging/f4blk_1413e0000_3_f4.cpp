@@ -4,6 +4,7 @@
 #include <utility>
 #include <stdlib.h>
 #include <new>
+#include "BSScript_StackFrame.h"
 
 // @f4 0x1413e33b0
 namespace f4m_1413e33b0 {
@@ -88,19 +89,9 @@ namespace BSScript
         }
     };
 
-    struct Stack;
+    using ::BSScript::Stack;
 
-    struct StackFrame
-    {
-        Stack* parent;
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-        uint32_t size;
-    };
+    using ::BSScript::StackFrame;
 }
 
 BSScript::Variable* FUN_142704060(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t pageHint);

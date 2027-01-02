@@ -25,6 +25,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandleManager.h"
 #include "ACTOR_STANCE.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x140ebf4a0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and layout of the stand-in types; template
@@ -231,17 +232,6 @@ public:
     BSScrapArray(unsigned int auiReserveSize) : BSTArray<T, BSScrapArrayAllocator>(auiReserveSize) {}
 };
 
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (the two members); src: PDB 1.10.155 (its members): a private stand-in
-// because the shared header declares the fields only
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members and their parameter)
 template <class T>

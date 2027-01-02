@@ -17,6 +17,7 @@
 #include "BaseExtraList.h"
 #include "EXTRA_DATA_TYPE.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 inline void operator delete(void* apPtr)
 {
     MemoryManager::Instance().Deallocate(apPtr, false);
@@ -54,14 +55,6 @@ enum LeveledListAllBelowForce
     DEFAULT = 0,
     ALWAYS = 1,
     SHIFT_UP = 2
-};
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 template <class T>
 struct BSAutoLockReadLockPolicy

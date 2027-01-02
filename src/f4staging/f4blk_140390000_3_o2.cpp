@@ -20,14 +20,6 @@ namespace f4m_140393110 {
 class NiNode;
 class ExteriorCellLoader;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

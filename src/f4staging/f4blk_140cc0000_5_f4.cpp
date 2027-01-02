@@ -9,15 +9,12 @@
 #include "BSPointerHandle.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140cc57a0
 namespace f4m_140cc57a0 {
 // src: PC_PDB_2019 0x140cc57a0
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
+
 
 class TESObjectREFR;
 

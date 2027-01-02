@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "NoOpPreviousValueFunctor.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e465d0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -120,14 +121,6 @@ public:
   unsigned uiValue;
   BGSAttractionObject(TESObjectREFR *, TESObjectREFR *, BGSLocation *,
                       unsigned);
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void LockForWrite();
-  void UnlockWrite();
-  unsigned writer, lock;
 };
 struct HighProcessData {
   char highState[0x2e8];

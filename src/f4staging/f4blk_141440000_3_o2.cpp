@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSScript_StackFrame.h"
 
 // @f4 0x1414433b0
 namespace f4m_1414433b0 {
@@ -154,12 +155,8 @@ struct Variable {
   } value;
 };
 struct IVirtualMachine;
-struct Stack;
-struct StackFrame {
-  Stack *parent;
-  char invocationState[0x30];
-  unsigned size;
-};
+using ::BSScript::Stack;
+using ::BSScript::StackFrame;
 } // namespace BSScript
 using BSScript::IVirtualMachine;
 using BSScript::Stack;
@@ -472,12 +469,8 @@ struct Variable {
   } value;
 };
 struct IVirtualMachine;
-struct Stack;
-struct StackFrame {
-  Stack *parent;
-  char invocationState[0x30];
-  unsigned size;
-};
+using ::BSScript::Stack;
+using ::BSScript::StackFrame;
 } // namespace BSScript
 using BSScript::IVirtualMachine;
 using BSScript::Stack;

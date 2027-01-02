@@ -4,6 +4,7 @@
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_SortKey.h"
 
 namespace Scaleform {
 
@@ -466,12 +467,6 @@ public:
     virtual bool     IsValid() const;
 };
 
-class SortKey
-{
-public:
-    void* pImpl;
-    void* Data;
-};
 
 class Bundle;
 

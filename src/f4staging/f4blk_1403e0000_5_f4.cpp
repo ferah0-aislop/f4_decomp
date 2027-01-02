@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403e5290
 namespace f4m_1403e5290 {
@@ -71,14 +72,6 @@ NiExtraData* FUN_1403e5290()
 
 // @f4 0x1403e5ac0
 namespace f4m_1403e5ac0 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

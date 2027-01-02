@@ -21,6 +21,7 @@
 #include "IKeywordFormBase.h"
 #include "BSISoundDescriptor.h"
 #include "BGSSoundDescriptorForm.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140416000
 namespace f4m_140416000 {
@@ -1342,18 +1343,10 @@ void StartLoopingSoundOnRefr(TESObjectREFR& arRef, unsigned short aFadeMS)
 
 // @f4 0x140416d10
 namespace f4m_140416d10 {
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140416d10
 {
-    explicit BSAutoWriteLock_140416d10(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140416d10(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140416d10() throw()
     {
         if (lock)

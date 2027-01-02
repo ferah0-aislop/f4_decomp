@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140cc2830
 namespace f4m_140cc2830 {
@@ -17,18 +18,10 @@ struct ScopedMemoryContext_140cc2830
     uint32_t saved;
 };
 
-struct BSReadWriteLock
-{
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_140cc2830
 {
-    explicit BSAutoWriteLock_140cc2830(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_140cc2830(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~BSAutoWriteLock_140cc2830() throw()
     {
         if (lock)
@@ -229,16 +222,6 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 
 

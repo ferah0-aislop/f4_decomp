@@ -1,8 +1,11 @@
 // src/f4staging/f4blk_141080000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1410840e0
 namespace f4m_1410840e0 {
@@ -355,26 +358,7 @@ bool CombatManager::AddGroupMember(Actor* apActor, CombatGroup* apGroup)
 
 // @f4 0x141084e20
 namespace f4m_141084e20 {
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-struct BSAutoWriteLock
-{
-    explicit BSAutoWriteLock(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
-    ~BSAutoWriteLock() throw()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 class Actor;
 

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "BaseExtraList.h"
 #include "MagicItem.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d6f440
 namespace f4m_140d6f440 {
@@ -66,14 +67,6 @@ public:
 
 bool FUN_141ac81f0(const BSSoundHandle* handle);
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 template <>
 struct BSAutoLockDefaultPolicy<BSReadWriteLock> {

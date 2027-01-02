@@ -18,6 +18,7 @@
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405dc1e0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -90,15 +91,6 @@ public:
 extern const ObjectRefHandle DAT_1438cce04;   // the invalid handle
 extern const ObjectRefHandle DAT_145aa4390;   // the player's handle
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

@@ -780,9 +780,6 @@ class ImageSource : public ImageBase
 };
 }}
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {

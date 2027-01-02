@@ -188,9 +188,6 @@ void FUN_140f38170(TargetObject_140f38170* self, const SourceData_140f38170* sou
 
 // @f4 0x140f381e0
 namespace f4m_140f381e0 {
-struct BSReadWriteLock {
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *lock);
 
 class ScopedWriteLock {

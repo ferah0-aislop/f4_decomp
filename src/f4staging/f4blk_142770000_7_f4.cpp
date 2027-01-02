@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSScript_ByteCode_Argument.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x142777530
 namespace f4m_142777530 {
@@ -71,12 +72,7 @@ public:
 	UData uData;   // +0x00
 };
 
-class Variable
-{
-public:
-	TypeInfo VarType;               // +0x00
-	unsigned long long uiValue;     // +0x08
-};
+using ::BSScript::Variable;
 
 class IFunction
 {

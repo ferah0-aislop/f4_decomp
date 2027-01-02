@@ -295,14 +295,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray;
 
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiKey, unsigned int auiSeed);

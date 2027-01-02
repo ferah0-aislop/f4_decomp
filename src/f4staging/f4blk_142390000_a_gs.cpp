@@ -4,6 +4,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_Render_SortKey.h"
 
 
 // @f4 0x14239a090
@@ -451,12 +452,7 @@ typedef void* SortKeyData;
 struct SortKeyInterface
 {
 };
-class SortKey
-{
-protected:
-    SortKeyInterface* pImpl;
-    SortKeyData       Data;
-};
+using ::Scaleform::Render::SortKey;
 class BundleEntry
 {
     friend class Bundle;

@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "BSStorageDefs_ErrorCode.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14270f340
 namespace f4m_14270f340 {
@@ -977,13 +978,7 @@ namespace BSScript
         } uData;
     };
 
-    // src: PDB 1.10.155 (class Variable, its members; the size, 0x10)
-    class Variable
-    {
-    public:
-        TypeInfo VarType;
-        unsigned __int64 uiValue;
-    };
+    using ::BSScript::Variable;
 
     // src: PDB 1.10.155 (class IComplexType, its base and virtual slots; the size, 0x10)
     class IComplexType : public BSIntrusiveRefCounted

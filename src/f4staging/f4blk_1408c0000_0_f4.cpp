@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1408c04f0
 namespace f4m_1408c04f0 {
@@ -17,15 +18,6 @@ public:
     BSPointerHandle<Actor> GetActorHandle();
 };
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // The read-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>)
 template <class T>
@@ -137,15 +129,6 @@ namespace f4m_1408c08d0 {
 
 class Actor;
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
 
 // The write-lock policy of the engine's scoped lock guard.  src: PC_PDB_2019 (BSAutoLockWriteLockPolicy<BSReadWriteLock>)
 template <class T>

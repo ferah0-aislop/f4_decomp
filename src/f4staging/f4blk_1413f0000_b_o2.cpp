@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "IKeywordFormBase.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x1413fb050
 namespace f4m_1413fb050 {
@@ -211,19 +212,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
 template <class Base, class R, class A1>
@@ -597,15 +588,6 @@ public:
     virtual ~ActorValueOwner();
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

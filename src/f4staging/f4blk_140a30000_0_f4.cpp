@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140a30ae0
 namespace f4m_140a30ae0 {
@@ -227,14 +228,6 @@ public:
 
 extern Projectile::Manager* DAT_1458d32f0;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int writerThread;
-    unsigned int lockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

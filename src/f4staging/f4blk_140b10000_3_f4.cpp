@@ -62,11 +62,6 @@ struct Unknown140b13630HeapArray {
     BSTArrayBase base;
 };
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)
 class BSInputEventUser {

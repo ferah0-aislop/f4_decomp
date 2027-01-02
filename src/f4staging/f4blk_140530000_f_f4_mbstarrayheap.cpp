@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14053f1f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -103,15 +104,6 @@ public:
     void ClearDetectionState();
 };
 
-// src: PDB 1.10.155 (LockForRead, UnlockRead; the size); a private stand-in until include/ has it
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unknown000[0x8];
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>

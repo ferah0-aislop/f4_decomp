@@ -7,17 +7,13 @@
 #include <new>
 #include "BGSLoadGameBuffer.h"
 #include "BGSLocation.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140381ae0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_140381ae0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
-};
 extern BSReadWriteLock DAT_1459d6538;
 extern __declspec(thread) unsigned DAT_146a8c9c0;
 namespace BSCRC32 {

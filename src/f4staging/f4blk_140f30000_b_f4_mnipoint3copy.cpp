@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f3bfe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -29,15 +30,6 @@ public:
     float fPad;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

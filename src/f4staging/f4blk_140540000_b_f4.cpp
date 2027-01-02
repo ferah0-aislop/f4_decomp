@@ -6,14 +6,10 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14054baf0
 namespace f4m_14054baf0 {
-class BSReadWriteLock {
-public:
-    void LockForRead();   // src: PC_PDB_2019 0x141b10930
-    void UnlockRead();    // src: PC_PDB_2019 0x141b10bf0
-};
 
 class ReadGuard {
     BSReadWriteLock* lock;

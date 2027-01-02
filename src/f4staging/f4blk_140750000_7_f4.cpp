@@ -3,11 +3,11 @@
 #include "f4_common.h"
 #include <new>
 #include <stdlib.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140757d30
 namespace f4m_140757d30 {
 class BSPathManager;
-class BSReadWriteLock;
 class NavMeshObstacleManager;
 class BSPathManager {
 public:
@@ -15,11 +15,6 @@ public:
     void RequestPause();
     bool QPaused();
     void Resume();
-};
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 };
 class NavMeshObstacleManager {
 public:
@@ -182,14 +177,6 @@ struct BSSpinCount {
     uint32_t uiCount;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 class BSAutoWriteLock {
 public:

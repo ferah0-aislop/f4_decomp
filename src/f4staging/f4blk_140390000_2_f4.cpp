@@ -24,17 +24,6 @@ class QueuedFile;
 class TESObjectCELL;
 class TESWorldSpace;
 
-// src: PC_PDB_2019 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). The kit's BSReadWriteLock.h declares no methods, so this
-// private stand-in of that flag-only header carries the PDB's members and the two methods this function calls.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (the write-lock policy: its two static members)
 template <class T>
@@ -993,29 +982,8 @@ void ExteriorCellLoader::PostProcessCompletedTasks() {
 namespace f4m_140392da0 {
 extern __declspec(thread) bool DAT_146a8c708;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 template <class T0, class T1, template <class, class> class T2>
 class BSTHashMap;
@@ -1228,13 +1196,6 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int&, unsigned int, unsigned int);
 }
 
-class BSReadWriteLock {
-    unsigned int owningThread;
-    unsigned int lockCount;
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template<class LockType> struct BSAutoLockWriteLockPolicy {
     static void Lock(LockType& lock) { lock.LockForWrite(); }

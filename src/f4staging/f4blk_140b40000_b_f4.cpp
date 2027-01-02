@@ -11,6 +11,7 @@
 #include "BSSpinLock.h"
 #include "TESFile.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b4b130
 namespace f4m_140b4b130 {
@@ -857,9 +858,6 @@ struct DictionaryEntry {
     BSStringT text;  // +0x20, written from the third argument
 };
 
-struct BSReadWriteLock {
-    BSSpinLock spinLock;
-};
 
 extern DictionaryEntry** DAT_145a67850;  // entry table
 extern uint32_t DAT_145a67860;           // entry count

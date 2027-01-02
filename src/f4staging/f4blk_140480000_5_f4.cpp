@@ -2,18 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1404851a0
 namespace f4m_1404851a0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t threadID;      // 00
-    volatile int32_t lockCount; // 04
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 

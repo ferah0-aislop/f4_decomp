@@ -13,6 +13,7 @@
 #include "NiColorA.h"
 #include "BIPED_OBJECT.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1401c7c10
 namespace f4m_1401c7c10 {
@@ -228,9 +229,6 @@ BSVisit::BSVisitControl DoAdjustSkinComplexion::operator()(NiAVObject* apAVObjec
 
 // @f4 0x1401c7db0
 namespace f4m_1401c7db0 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

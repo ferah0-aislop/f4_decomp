@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1405dce70
 namespace f4m_1405dce70 {
@@ -107,10 +108,6 @@ void FUN_141b10bf0(void*);
 uint32_t FUN_1405e2ba0(const void*, uint32_t);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 struct BSAutoReadLock {
     BSReadWriteLock* lock;

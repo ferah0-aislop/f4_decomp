@@ -7,6 +7,7 @@
 #include <functional>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x14277a240
 namespace f4m_14277a240 {
@@ -31,11 +32,7 @@ public:
 };
 
 namespace BSScript {
-class Variable {
-public:
-  size_t VarType;
-  unsigned __int64 uiValue;
-};
+using ::BSScript::Variable;
 
 class Array {
 public:

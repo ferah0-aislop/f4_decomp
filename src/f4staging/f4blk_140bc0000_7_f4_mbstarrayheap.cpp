@@ -19,6 +19,7 @@
 #include "TESBoundObject.h"
 #include "ContainerObject.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140bc7460
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -288,18 +289,6 @@ namespace BSContainer
 }
 
 
-// src: PC_PDB_2019 (class BSReadWriteLock: LockForRead 0x141b10930, UnlockRead 0x141b10bf0); src: PDB 1.10.155 (the members). A
-// private stand-in: the shared BSReadWriteLock header declares neither member yet.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 // src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)
 template <class TLock>

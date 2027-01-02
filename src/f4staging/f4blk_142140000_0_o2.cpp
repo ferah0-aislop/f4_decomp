@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include <type_traits>
 #include <Windows.h>
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x142140070
 namespace f4m_142140070 {
@@ -705,10 +706,7 @@ private:
     AlreadyLockedAcquireInterface AlreadyLocked;
 };
 
-class WaitCondition {
-    class WaitConditionImpl;
-    WaitConditionImpl* pImpl;
-};
+using ::Scaleform::WaitCondition;
 
 class Event : public Waitable {
 public:

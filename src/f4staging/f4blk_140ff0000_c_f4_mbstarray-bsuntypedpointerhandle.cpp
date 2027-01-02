@@ -13,6 +13,7 @@
 #include <float.h>
 #include <new>
 #include "CombatBlackboard.h"
+#include "CombatEventSource.h"
 
 // @f4 0x140ffca60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -47,11 +48,6 @@ public:
   CombatBlackboard *pCombatBlackboard;
 };
 
-class CombatEventSource {
-  unsigned char Map[0x30];
-  BSSpinLock Lock;
-  unsigned uiRegisteredEvents, uiModifiedCount;
-};
 
 class CombatController : public CombatEventSource {
 public:

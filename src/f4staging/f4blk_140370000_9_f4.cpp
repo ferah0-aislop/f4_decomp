@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403795d0
 namespace f4m_1403795d0 {
@@ -148,16 +149,6 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -284,13 +275,6 @@ void FUN_141b107a0(void*, int, int);
 void FUN_141b10c00(void*);
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void*, size_t, const void*, size_t);
 
-struct BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t locks;
-    void LockForWrite() { FUN_141b109b0(this); }
-    void UnlockWrite() { FUN_141b10c00(this); }
-};
 
 template <class T>
 struct BSAutoWriteLockPolicy

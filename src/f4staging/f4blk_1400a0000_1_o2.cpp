@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400a1000
 namespace f4m_1400a1000 {
@@ -811,10 +812,6 @@ void FUN_1400a1b60(ExtraDataStore* a_store, FlaggedObject* a_object)
 
 // @f4 0x1400a1bb0
 namespace f4m_1400a1bb0 {
-struct BSReadWriteLock {
-    volatile uint32_t writerThread;
-    volatile uint32_t lock;
-};
 
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);

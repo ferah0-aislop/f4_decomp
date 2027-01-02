@@ -411,13 +411,6 @@ bool FUN_14020e2f0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14020e320
 namespace f4m_14020e320 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t data[2];
-};
 
 
 

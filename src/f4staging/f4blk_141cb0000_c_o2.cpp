@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141cbc080
 namespace f4m_141cbc080 {
@@ -176,13 +177,6 @@ unsigned __int64 FUN_141cbc2b0(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141cbc360
 namespace f4m_141cbc360 {
-struct BSReadWriteLock {
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 extern BSReadWriteLock DAT_146098c08;
 
 struct Value_141cbc360;
@@ -210,7 +204,7 @@ struct Table_141cbc360 {
 void Table_141cbc360::FUN_141cbc360(const void* key) throw()
 {
     Value_141cbc360* removed = 0;
-    DAT_146098c08.FUN_141b109b0();
+    DAT_146098c08.LockForWrite();
     uint32_t hash;
     FUN_141b10830(&hash, key, 0);
     if (entries) {

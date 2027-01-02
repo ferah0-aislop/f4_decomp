@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140756130
 namespace f4m_140756130 {
@@ -834,7 +835,6 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 namespace f4m_140756d80 {
 class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
-class BSReadWriteLock;
 class MemoryManager;
 class NavMeshObstacleManager;
 class bhkNPCollisionObject;
@@ -853,11 +853,6 @@ extern void FUN_140764be0(class bhkNPCollisionObject const *const &arg0,
                           const NiPointer<BSNavmeshObstacleData> &arg1) throw();
 extern void FUN_140764bb0(unsigned const &key,
                           ObstacleTaskData *const &value) throw();
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
 extern BSReadWriteLock DAT_145a06010;
 extern unsigned __declspec(thread) DAT_146a8c9c0;
 extern MemoryManager DAT_1438cc980;

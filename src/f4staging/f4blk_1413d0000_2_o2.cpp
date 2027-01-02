@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <new>
 #include <utility>
+#include "BSScript_Variable.h"
+#include "BSScript_StackFrame.h"
 
 // @f4 0x1413d2080
 namespace f4m_1413d2080 {
@@ -1253,19 +1255,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
 template <class Base, class R>
@@ -1320,19 +1312,9 @@ namespace BSScript {
 
 class Variable;
 class IVirtualMachine;
-class Stack;
+using ::BSScript::Stack;
 
-// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
-struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
-};
+using ::BSScript::StackFrame;
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
 template <class Base, class R>
@@ -1383,16 +1365,10 @@ template bool NativeFunction0<BSInputEnableLayer, bool>::MarshallAndDispatch(
 namespace f4m_1413d2fd0 {
 class BSInputEnableLayer;
 namespace BSScript {
-struct Variable {
-    unsigned __int64 type, value;
-};
+using ::BSScript::Variable;
 struct IVirtualMachine;
-struct Stack;
-struct StackFrame {
-    Stack *parent;
-    char invocationState[0x30];
-    unsigned size;
-};
+using ::BSScript::Stack;
+using ::BSScript::StackFrame;
 }
 using BSScript::Variable;
 using BSScript::Stack;

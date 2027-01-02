@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESWorldSpace.h"
 #include "NiPoint3.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14040f080
 namespace f4m_14040f080 {
@@ -51,14 +52,6 @@ private:
     char extraListFields[0x18];
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int state[2];
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

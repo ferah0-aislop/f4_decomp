@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_141d70000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
@@ -7,6 +8,8 @@
 #include "BSSpinLock.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x141d72090
 namespace f4m_141d72090 {
@@ -18,27 +21,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// Holds a write lock for the length of a scope.
-class BSAutoWriteLock {
-public:
-    explicit BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (pLock)
-            pLock->UnlockWrite();
-    }
-
-    BSReadWriteLock* pLock;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -91,15 +74,6 @@ void bhkWorld::AddPhysicsStepListener(bhkIWorldStepListener& arListener)
 
 // @f4 0x141d72190
 namespace f4m_141d72190 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -289,12 +263,6 @@ void bhkWorld::AddPhysicsSystem(hknpPhysicsSystem& system, bool activate)
 
 // @f4 0x141d72770
 namespace f4m_141d72770 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-};
 
 extern __declspec(thread) bool DAT_146a8d539;
 

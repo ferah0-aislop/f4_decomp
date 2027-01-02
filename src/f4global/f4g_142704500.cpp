@@ -6,6 +6,8 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
 #include "BSStorageDefs_ErrorCode.h"
+#include "BSScript_Variable.h"
+#include "BSScript_StackFrame.h"
 
 int BSsprintf(char* apDest, unsigned __int64 auiDestSize, const char* apFormat, ...);
 
@@ -110,24 +112,7 @@ public:
     virtual bool SaveStackCallback(BSStorage& arkStorage, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& arCallback) const = 0;
 };
 
-class Variable {
-public:
-    unsigned char raw[0x10];
-    bool WriteVariable(BSStorage& arkStorage, const IVMSaveLoadInterface& akSaveLoadInterface) const;
-};
 
-class StackFrame {
-public:
-    unsigned char pad00[0x08];
-    StackFrame* pPreviousFrame;
-
-    bool SaveFrame(
-        BSStorage& arkStorage,
-        const IVMSaveLoadInterface& akSaveLoadInterface,
-        const IVirtualMachine& akVM,
-        unsigned int auiStackID,
-        unsigned int auiFrameIndex) const;
-};
 
 namespace Internal {
 class CodeTasklet {
@@ -204,7 +189,7 @@ bool Stack::SaveStack(
         unsigned int uiIdx = uiFrames - 1;
         while (pCur && bSuccess) {
             kframeArray[uiIdx] = pCur;
-            pCur = pCur->pPreviousFrame;
+            pCur = pCur->previousFrame;
             if (uiIdx > 0) {
                 --uiIdx;
             } else if (uiIdx == 0 && pCur) {

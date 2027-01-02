@@ -8,6 +8,7 @@
 #include <new>
 #include <stdint.h>
 #include <stddef.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x1407710b0
 namespace f4m_1407710b0 {
@@ -324,12 +325,6 @@ namespace f4m_140771840 {
 // src: PC_PDB_2019 0x140771840
 struct NavMesh;
 
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadId;
-    uint32_t lockCount;
-};
 
 extern BSReadWriteLock DAT_145a05fd0;
 

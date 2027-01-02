@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x140f382b0
 namespace f4m_140f382b0 {
@@ -25,11 +26,6 @@ struct NiPoint3 {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-    uint32_t writer, state;
-};
 void FUN_141b109b0(BSReadWriteLock*);
 struct WriteGuard {
     BSReadWriteLock* lock;
@@ -78,11 +74,6 @@ void SetRotationTarget(RotationState& rotation, const NiPoint3& requested, float
 
 // @f4 0x140f384c0
 namespace f4m_140f384c0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

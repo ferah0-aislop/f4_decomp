@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140811bc0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -31,15 +32,6 @@ namespace BSContainer
     using ::BSContainer::kContinue;
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -389,16 +381,6 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
 namespace f4m_140811fe0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>)
 template <class T>

@@ -23,16 +23,6 @@ class Actor;
 
 
 
-// src: F4SE
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	volatile int32_t threadID;	// 00
-	volatile int32_t lockValue;	// 04
-};
 
 // Takes the read lock and keeps its address for the matching unlock.  src: reasoned
 struct ReadLockScope
@@ -158,12 +148,6 @@ public:
     uint32_t refCount;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {

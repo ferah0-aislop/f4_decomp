@@ -11,6 +11,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140207eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -29,10 +30,6 @@ class TESObjectREFR;
 class HandleManager;
 template <int I, int J> class BSUntypedPointerHandle;
 
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-};
 extern void FUN_141b10930(BSReadWriteLock *self);
 extern BSExtraData *FUN_140080680(BaseExtraList const *self, unsigned char acType);
 extern void FUN_141b10bf0(BSReadWriteLock *self);

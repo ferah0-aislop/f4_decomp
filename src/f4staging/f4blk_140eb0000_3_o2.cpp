@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "PLAYER_ACTION.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140eb3110
 namespace f4m_140eb3110 {
@@ -1674,16 +1675,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 extern BSReadWriteLock DAT_145ac7c20;           // guards the player's crime gold map
 

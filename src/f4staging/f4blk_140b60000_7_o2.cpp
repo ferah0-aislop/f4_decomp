@@ -5,6 +5,7 @@
 #include <functional>
 #include "BSPlatform_BNetResult.h"
 #include "ModManager_ASYNC_REQUEST_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b67a20
 namespace f4m_140b67a20 {
@@ -211,15 +212,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    volatile int lockValue;
-};
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>

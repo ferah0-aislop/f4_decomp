@@ -10,19 +10,12 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSWorldLocation.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141025c00
 namespace f4m_141025c00 {
 // The engine's reader/writer lock (CombatGroup::Lock, 8 bytes at +0x120; field names are guesses).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;     // name is a guess
-    uint32_t uiLock;             // name is a guess
-};
 
 // Write-lock policy for BSAutoLock (name from the symbol map: BSAutoLockWriteLockPolicy<BSReadWriteLock>).
 template <class T>

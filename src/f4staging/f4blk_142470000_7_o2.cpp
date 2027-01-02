@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x1424770c0
 namespace f4m_1424770c0 {
@@ -352,10 +353,7 @@ private:
     T*          Array;
 };
 
-class TessBase
-{
-    char padBase[8];
-};
+using ::Scaleform::Render::TessBase;
 
 class GlyphFitter : public TessBase
 {
@@ -476,11 +474,7 @@ namespace Scaleform
 {
 namespace Render
 {
-    class TessBase
-    {
-    public:
-        virtual ~TessBase();
-    };
+    using ::Scaleform::Render::TessBase;
 
     class LinearHeap
     {

@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14001a930
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -323,11 +324,6 @@ public:
     BSTArray<BSPointerHandle<Actor> > FollowersA;
 };
 
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BGSRangeFormationsSingleton {
 public:

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "CFilter.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14080f970
 namespace f4m_14080f970 {
@@ -23,12 +24,6 @@ template <class T, class H> class BSPointerHandle {
     bool operator==(const BSPointerHandle &rhs) const { return handle.uiHandle == rhs.handle.uiHandle; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
-class BSReadWriteLock {
-  public:
-    unsigned writer, state;
-    void LockForWrite() throw();
-    void UnlockWrite();
-};
 template <class T> struct WritePolicy {
     static void Lock(T &lock) { lock.LockForWrite(); }
     static void Unlock(T &lock) { lock.UnlockWrite(); }

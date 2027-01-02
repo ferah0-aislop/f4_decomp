@@ -5,7 +5,7 @@
 #include "TESFullName.h"
 #include "TESCondition.h"
 #include "BSContainer_ForEachResult.h"
-struct BSReadWriteLock { uint32_t writerThread; uint32_t lockState; };
+#include "BSReadWriteLock.h"
 
 class BGSBaseAlias;
 class BGSDialogueBranch;

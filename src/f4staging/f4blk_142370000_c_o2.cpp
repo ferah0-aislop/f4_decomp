@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_Render_TessStyleFlags.h"
+#include "Scaleform_Render_TessBase.h"
 
 
 // @f4 0x14237c350
@@ -60,11 +61,7 @@ struct TessVertex
     UInt16    Mesh;
 };
 
-class TessBase
-{
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {
@@ -833,12 +830,7 @@ private:
     T*          Array;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
+using ::Scaleform::Render::TessBase;
 
 class Tessellator : public TessBase
 {
@@ -1086,12 +1078,7 @@ namespace Scaleform
             unsigned __int64 MaxArrays;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested types, verIdx, emitStrokerTrapezoid)
         class Tessellator : public TessBase
@@ -1376,11 +1363,7 @@ struct TessVertex
     UInt16    Styles[2];
     UInt16    Flags;
 };
-class TessBase
-{
-public:
-    virtual unsigned    GetVertices(TessMesh* mesh, TessVertex* vertices, unsigned num) const = 0;
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class Tessellator : public TessBase

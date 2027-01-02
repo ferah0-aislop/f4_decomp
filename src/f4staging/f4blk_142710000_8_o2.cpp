@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include <functional>
 #include "BSTArray_inst.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x142718000
 namespace f4m_142718000 {
@@ -389,10 +390,7 @@ namespace f4m_142718880 {
 
 namespace BSScript {
 
-class Variable {
-public:
-    uint8_t value[16];   // 16-byte element
-};
+using ::BSScript::Variable;
 
 class TypeInfo {
 public:
@@ -445,7 +443,7 @@ extern "C" {
     unsigned int FUN_1426f0cc0(void* self, unsigned __int64 auiRef, BSTScrapSet<unsigned __int64>& arCountedObjects, unsigned int auiRecursionLeft) throw();
 }
 namespace BSScript {
-struct Variable { char m_pad[16]; };
+using ::BSScript::Variable;
 class Array {
 private:
     unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64>& arCountedObjects, unsigned int auiRecursionLeft) const;

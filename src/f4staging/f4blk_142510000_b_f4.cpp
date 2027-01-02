@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14251b6d0
 namespace f4m_14251b6d0 {
@@ -30,9 +31,6 @@ public:
 };
 class BSPathingLOSMap;
 class BSNavmeshInfo;
-class BSReadWriteLock {
-  unsigned writer, state;
-};
 class BSTObjectArenaScrapAlloc {
 public:
   void *heap;
@@ -194,14 +192,6 @@ namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 

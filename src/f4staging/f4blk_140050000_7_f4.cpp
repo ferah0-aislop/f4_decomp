@@ -54,9 +54,6 @@ uint32_t ExtraOwner::FUN_140057080() {
 
 // @f4 0x140057120
 namespace f4m_140057120 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -105,9 +102,6 @@ bool fn_140057120(Obj0057120* self) {
 
 // @f4 0x140057380
 namespace f4m_140057380 {
-struct BSReadWriteLock {
-    uint32_t data[2];
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

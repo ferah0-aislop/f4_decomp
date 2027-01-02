@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -13,6 +14,8 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x1403e2160
 namespace f4m_1403e2160 {
@@ -241,22 +244,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForWrite(); }
-    ~BSAutoWriteLock() { if (pLock) pLock->UnlockWrite(); }
-
-    BSReadWriteLock* pLock;
-};
 
 class TESObjectREFR;
 
@@ -337,13 +325,7 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 namespace f4m_1403e2350 {
 typedef uint64_t vfunc_t(...);
 
-class BSReadWriteLock;
 void FUN_1403e2350(uint8_t *self, uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 void FUN_1400b4530(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);

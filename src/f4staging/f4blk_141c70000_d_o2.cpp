@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiColorA.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141c7d160
 namespace f4m_141c7d160 {
@@ -28,12 +29,6 @@ class NiAdditionalGeometryData;
 class NiPoint2;
 
 
-// Layout not in the pdb (8 bytes).
-class BSReadWriteLock
-{
-public:
-    unsigned long long uiUnknown00;   // meaning unknown
-};
 
 class NiGeometryData : public NiObject
 {

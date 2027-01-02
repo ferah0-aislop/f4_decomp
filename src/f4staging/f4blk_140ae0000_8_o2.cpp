@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "NiColorA.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ae8780
 namespace f4m_140ae8780 {
@@ -25,15 +26,6 @@ namespace BSStringPool
 }
 
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;  // name is a guess
-    uint32_t uiLockCount;     // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -452,11 +444,6 @@ void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
 
 // @f4 0x140ae8b60
 namespace f4m_140ae8b60 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern BSReadWriteLock DAT_145a66b50;
 extern char DAT_145a66b58;

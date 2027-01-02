@@ -3,6 +3,7 @@
 #define BSTOBJECTARENASCRAPALLOCBASE_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x141d70b30
@@ -24,17 +25,6 @@ public:
     int iFlags;
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-private:
-    unsigned int uiOwner;
-    unsigned int uiCount;
-};
 
 class hknpBSWorld
 {

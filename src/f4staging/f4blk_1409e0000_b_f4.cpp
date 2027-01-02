@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BaseExtraList.h"
 #include "IKeywordFormBase.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409eb680
 namespace f4m_1409eb680 {
@@ -16,17 +17,6 @@ class TESFile;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 
-// src: PC_PDB_2019, with layout inferred from the extra-data lookup.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 
 // src: reasoned from the scoped read lock in the extra-data lookup.

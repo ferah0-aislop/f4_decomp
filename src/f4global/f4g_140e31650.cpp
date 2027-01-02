@@ -12,6 +12,7 @@
 #include "MEM_CONTEXT.h"
 #include "PACKAGE_OBJECT_TYPE.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 class TESFaction;
 class TESActorBase;
@@ -96,15 +97,6 @@ public:
     mutable long uiRefCount;   // 0x0
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

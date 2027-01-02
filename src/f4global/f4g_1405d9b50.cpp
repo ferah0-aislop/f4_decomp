@@ -17,6 +17,7 @@
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // src: PC_PDB_2019 0x1405d9b50 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases and layouts of the stand-in types; untouched ranges are gaps named by their offset)
@@ -362,16 +363,6 @@ public:
     unsigned int uiSearchID;       // 08
 };
 
-// src: PDB 1.10.155 (class, LockForRead, UnlockRead and the members, the size); a private stand-in because the shared header declares no member
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // src: PDB 1.10.155 (Lock and Unlock): the read-lock policy of the shared BSAutoLock; the parameter name is ours
 template <class T>

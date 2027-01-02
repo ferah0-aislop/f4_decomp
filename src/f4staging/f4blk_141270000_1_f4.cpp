@@ -934,11 +934,6 @@ public:
 // src: PC_PDB_2019 UIShaderFXInfo
 struct UIShaderFXInfo;
 
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
 struct Unknown141271a20HUDMode {

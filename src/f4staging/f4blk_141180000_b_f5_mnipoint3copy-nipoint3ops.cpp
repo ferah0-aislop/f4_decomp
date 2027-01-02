@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x14118b300
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -204,13 +205,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TMapKey, TMapValue, TT
 
 class CombatDelegateBase;
 class CombatBehaviorTree;
-// src: PDB 1.10.155 (class CombatEventSource: the members at their offsets up to the counted base size)
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates; // name inferred
-    BSSpinLock lock;
-    uint64_t uiUnknown38; // meaning unknown
-};
 
 enum COMBAT_STANCE : int;
 class CombatGroup;

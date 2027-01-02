@@ -122,10 +122,6 @@ struct BSExtraData {
 };
 
 
-struct BSReadWriteLock {
-    uint32_t uiUnk00;                               // 0x00
-    uint32_t uiUnk04;                               // 0x04
-};
 
 struct ExtraObjectSavedUnrecoverableSubgraphs : BSExtraData {
 };

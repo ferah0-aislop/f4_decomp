@@ -13,14 +13,10 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiObjectNET.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b98220
 namespace f4m_141b98220 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -78,13 +74,6 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     operator T*() const { return m_pObject; }
     T* m_pObject;
-};
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
 };
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }

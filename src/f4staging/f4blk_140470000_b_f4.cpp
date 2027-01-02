@@ -15,10 +15,6 @@
 
 // @f4 0x14047bbd0
 namespace f4m_14047bbd0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -64,10 +60,6 @@ bool fn_14047bbd0(Obj47bbd0* self) {
 
 // @f4 0x14047bc70
 namespace f4m_14047bc70 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

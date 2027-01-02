@@ -12,6 +12,7 @@
 #include "MagicItem.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1410560a0
 namespace f4m_1410560a0 {
@@ -731,17 +732,6 @@ public:
     T GetValue(const CombatBlackboardKey<T>& arKey) const;
 };
 
-class CombatEventSource {
-public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-};
 
 class CombatController : public CombatEventSource {
 public:

@@ -11,6 +11,7 @@
 #include "BGSSaveGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1408c1650
 namespace f4m_1408c1650 {
@@ -201,14 +202,6 @@ struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase
 {
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writer thread and the lock count)
-class BSReadWriteLock
-{
-public:
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLockValue;       // 04
-};
 
 // src: PC_PDB_2019 (CombatPositionMap; 0x40 bytes, Map at 08, Lock at 38)
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer>

@@ -4,18 +4,10 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BaseExtraList.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1400f6fc0
 namespace f4m_1400f6fc0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

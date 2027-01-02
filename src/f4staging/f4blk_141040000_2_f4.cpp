@@ -20,6 +20,7 @@
 #include "MagicSystem_CastingSource.h"
 #include "CombatRange.h"
 #include "BSContainer_ForEachResult.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141042230
 namespace f4m_141042230 {
@@ -1030,20 +1031,6 @@ class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
 
-// Partial layout: the event map at +0x00 is not modelled.
-class CombatEventSource
-{
-public:
-    uint64_t uiUnknown00;  // Map (BSTHashMap), not used here
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-    uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    BSSpinLock Lock;                  // +0x30
-    unsigned int uiRegisteredEvents;  // +0x38
-    unsigned int uiModifiedCount;     // +0x3C
-};
 
 class CombatAimController;
 class CombatViewController;

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x141d6e3b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -60,11 +61,6 @@ public:
 
 class bhkIWorldStepListener;
 
-class BSReadWriteLock {
-public:
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {

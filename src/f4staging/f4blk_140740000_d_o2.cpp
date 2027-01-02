@@ -7,6 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include "BSReadWriteLock.h"
 
 // @f4 0x14074d070
 namespace f4m_14074d070 {
@@ -471,12 +472,6 @@ void FUN_14074da80(uint64_t *argument1)
 
 // @f4 0x14074df90
 namespace f4m_14074df90 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint64_t unk00;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock);
 void FUN_14074cd70(void* item, int flag);

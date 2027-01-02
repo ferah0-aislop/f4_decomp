@@ -7,6 +7,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
+#include "Scaleform_MsgFormat.h"
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef ptrdiff_t           SPInt;
@@ -1091,7 +1092,6 @@ class StackMemPool : AFP
 }
 namespace Scaleform {
 template <typename T> struct FmtInfo;
-class MsgFormat;
 class FmtResource
 {
 };
@@ -1103,15 +1103,6 @@ class StrFormatter : public Formatter
 };
 class FormatterFactory
 {
-};
-class MsgFormat : String::InitStruct
-{
-public:
-    class Sink
-    {
-    public:
-        Sink(const StringDataPtr& strData);
-    };
 };
 template <typename T1>
 inline

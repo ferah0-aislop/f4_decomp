@@ -289,11 +289,6 @@ int64_t FUN_1409d3590(int64_t *argument1,uint64_t argument2)
 
 // @f4 0x1409d3650
 namespace f4m_1409d3650 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 

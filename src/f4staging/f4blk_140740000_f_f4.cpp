@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140740000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +8,8 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x14074f3c0
 namespace f4m_14074f3c0 {
@@ -15,15 +18,6 @@ using ::BSContainer::ForEachResult;
 using ::BSContainer::kContinue;
 }
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -177,26 +171,7 @@ public:
     uint32_t previous;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
-class BSAutoWriteLock {
-public:
-    BSAutoWriteLock(BSReadWriteLock& target) : lock(&target) { lock->LockForWrite(); }
-    ~BSAutoWriteLock()
-    {
-        if (lock)
-            lock->UnlockWrite();
-    }
-
-    BSReadWriteLock* lock;
-};
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -493,9 +468,6 @@ void NavMeshInfoMap::AddNavMeshInfo(NavMeshInfo* apNavMeshInfo)
 
 // @f4 0x14074f610
 namespace f4m_14074f610 {
-class BSReadWriteLock {
-  unsigned state[2];
-};
 extern void FUN_141b109b0(BSReadWriteLock *self);
 extern void FUN_141b10c00(BSReadWriteLock *self);
 extern void FUN_141b107a0(unsigned &aiCRC, unsigned auiData,
@@ -608,7 +580,6 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
 // @f4 0x14074f7d0
 namespace f4m_14074f7d0 {
 class BSNavmeshInfo;
-class BSReadWriteLock;
 class MemoryManager;
 class NavMeshInfoMap;
 class TESFile;
@@ -718,9 +689,6 @@ struct InfoTable {
 struct MapMethods {
   void (*methods[0x148 / 8])();
   void (*SetAltered)(NavMeshInfoMap *, bool);
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class NavMeshInfoMap {
   MapMethods *vtable;

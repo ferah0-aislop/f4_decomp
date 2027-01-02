@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "BSTArray_inst.h"
+#include "BSScript_Variable.h"
 
 // @f4 0x1427180c0
 namespace f4m_1427180c0 {
@@ -34,13 +35,7 @@ public:
     uint64_t uiRawType;   // field name guessed
 };
 
-class Variable {
-public:
-    void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStrings, bool abObjectHandleOnly) const;   // third flag name guessed
-
-    TypeInfo VarType;
-    uint64_t uiValue;
-};
+using ::BSScript::Variable;
 
 class Array : public BSIntrusiveRefCounted {
 public:

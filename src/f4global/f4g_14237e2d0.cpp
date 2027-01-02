@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_Render_TessBase.h"
 
 // src: PC_PDB_2019 0x14237e2d0
 // Scaleform::Render::Tessellator::growMonotone(MonotoneType*, unsigned,
@@ -174,12 +175,6 @@ struct TessMesh
     unsigned VertexCount;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
 
 class Tessellator : public TessBase
 {

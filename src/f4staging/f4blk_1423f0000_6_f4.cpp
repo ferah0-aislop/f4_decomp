@@ -8,6 +8,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_DICommandType.h"
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x1423f60e0
 namespace f4m_1423f60e0 {
@@ -621,11 +622,7 @@ namespace Scaleform
 		CRITICAL_SECTION cs;
 	};
 
-	class WaitCondition
-	{
-	public:
-		void* pImpl;
-	};
+	using ::Scaleform::WaitCondition;
 
 	template <class C> class Ptr
 	{

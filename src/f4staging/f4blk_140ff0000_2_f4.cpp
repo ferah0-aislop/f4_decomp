@@ -16,6 +16,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ACTOR_LOS_LOCATION.h"
+#include "CombatEventSource.h"
 
 // @f4 0x140ff2140
 namespace f4m_140ff2140 {
@@ -387,13 +388,6 @@ public:
     float fStartTime, fDuration;  // names inferred
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 
@@ -896,13 +890,6 @@ public:
     float fStartTime, fDuration;  // names inferred
 };
 
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> delegates;  // name and value type inferred
-    BSSpinLock Lock;            // name inferred
-    unsigned int uiUnknown38;  // meaning unknown
-    unsigned int uiUnknown3C;  // meaning unknown
-};
 
 enum COMBAT_STANCE : unsigned int;
 

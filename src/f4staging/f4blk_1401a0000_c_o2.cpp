@@ -510,15 +510,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b10930 and 0x141b10bf0. The field names describe the lock state.
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 
-private:
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 // src: reasoned name for the scoped lock's read operations.
 template <class T>

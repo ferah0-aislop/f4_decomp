@@ -1,10 +1,12 @@
 // src/f4staging/f4blk_142130000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_WAITCONDITION_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Scaleform_Render_ImageFormat.h"
 #include "Scaleform_ArrayDefaultPolicy.h"
+#include "Scaleform_WaitCondition.h"
 
 // @f4 0x142137900
 namespace f4m_142137900 {
@@ -351,13 +353,7 @@ namespace Scaleform
         void* unk20;
     };
 
-    class WaitCondition
-    {
-    public:
-        WaitCondition();
-
-        void* pImpl;
-    };
+    using ::Scaleform::WaitCondition;
 
     namespace Render
     {

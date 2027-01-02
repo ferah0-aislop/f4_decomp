@@ -14,6 +14,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSContainer_ForEachResult.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1408a1020
 namespace f4m_1408a1020 {
@@ -255,21 +256,6 @@ public:
     virtual bool CheckLocation(const BSPathingLocation& aLocation, float aRadius) const = 0;
 };
 
-// The combat event source base (0x40 bytes; its event map and lock are not read here).
-class CombatEventSource
-{
-public:
-    void* unk00;                        // 0x00
-    void* unk08;                        // 0x08
-    void* unk10;                        // 0x10
-    void* unk18;                        // 0x18
-    void* unk20;                        // 0x20
-    void* unk28;                        // 0x28
-    unsigned int unk30;                 // 0x30
-    unsigned int unk34;                 // 0x34
-    unsigned int uiRegisteredEvents;    // 0x38
-    unsigned int uiModifiedCount;       // 0x3c
-};
 
 class CombatGroup;
 class CombatState;
@@ -464,12 +450,6 @@ class BSTHashMap {
 
 // src: reasoned name (event delegate table and dispatch state)
 class CombatDelegateBase;
-class CombatEventSource {
-    BSTHashMap<unsigned, CombatDelegateBase*> delegates;
-    BSSpinLock delegateLock;
-    unsigned dispatchDepth;
-    unsigned pendingChanges;
-};
 
 struct AITimer {
     float startTime;

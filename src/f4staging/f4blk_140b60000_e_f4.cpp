@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "TESFile.h"
 #include "ModManager_ASYNC_REQUEST_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b6e220
 #pragma push_macro("SF_INLINE")
@@ -388,15 +389,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    int lockValue;
-};
 
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)
@@ -500,9 +492,6 @@ struct DictionaryEntry {
     BSStringT text;  // +0x20, written from the third argument
 };
 
-struct BSReadWriteLock {
-    BSSpinLock spinLock;
-};
 
 extern DictionaryEntry** DAT_145a67bd0;  // entry table
 extern uint32_t DAT_145a67be0;           // entry count

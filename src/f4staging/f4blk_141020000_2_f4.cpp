@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141022f20
 namespace f4m_141022f20 {
@@ -66,15 +67,6 @@ struct CombatDialogueTopicData
     int eFailureTimer;                                    // 0x34
 };
 
-// The engine's read/write lock as the PDB has it.  // src: PDB 1.10.155
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;    // 0x00
-    unsigned int uiLock;            // 0x04
-};
 
 // src: reasoned name (holds a write lock for its scope; no lock when given none)
 class BSAutoWriteLock

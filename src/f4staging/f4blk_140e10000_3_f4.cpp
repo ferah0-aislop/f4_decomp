@@ -7,13 +7,13 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e13090
 namespace f4m_140e13090 {
 class Actor;
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
-class BSReadWriteLock;
 class EnchantmentItem;
 class ExtraDataList;
 class MagicItem;
@@ -208,9 +208,6 @@ public:
   };
   TESForm *object;
   Stack *stackData;
-};
-class BSReadWriteLock {
-  unsigned writerThread, lockCount;
 };
 struct BSReadLockGuard {
   BSReadWriteLock *lock;

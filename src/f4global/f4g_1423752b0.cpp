@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_TessBase.h"
 
 // src: PC_PDB_2019 0x1423752b0
 // Scaleform::Render::Tessellator::addEventVertex(
@@ -91,12 +92,6 @@ struct TessVertex
     UInt16    Mesh;
 };
 
-// The tessellator's polymorphic base; only the vfptr slot matters for layout.
-class TessBase
-{
-protected:
-    void* vfptr;
-};
 
 class Tessellator : public TessBase
 {

@@ -9,6 +9,7 @@
 #include "TESFullName.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14003c3b0
 namespace f4m_14003c3b0 {
@@ -110,10 +111,6 @@ uint32_t FUN_14003c840(CountQuery* query)
 
 // @f4 0x14003c8f0
 namespace f4m_14003c8f0 {
-struct BSReadWriteLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
 
 void FUN_141b10930(BSReadWriteLock* lock) throw(); // lock for read
 void FUN_141b10bf0(BSReadWriteLock* lock) throw(); // unlock read

@@ -7,6 +7,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_Render_SampleMode.h"
+#include "Scaleform_Render_Font.h"
 
 
 // @f4 0x14246e000
@@ -641,9 +642,6 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct GlyphRasterEnt
@@ -896,7 +894,7 @@ struct TextureGlyph {
     PointF UvOrigin;
     unsigned BindIndex;
 };
-struct Font { char metrics[28]; unsigned Flags; };
+using ::Scaleform::Render::Font;
 struct GlyphRunData {
     char Param[64];
     RectF Bounds;

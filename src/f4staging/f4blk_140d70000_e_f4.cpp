@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSPointerHandle.h"
 #include "SIT_SLEEP_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140d7e0e0
 namespace f4m_140d7e0e0 {
@@ -600,10 +601,6 @@ void Actor::HandleDefaultAnimationsSwitch()
 
 // @f4 0x140d7eb20
 namespace f4m_140d7eb20 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
 
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <cstddef>
 #include <cstdint>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142381090
 namespace f4m_142381090 {
@@ -168,12 +169,7 @@ namespace Scaleform
             unsigned int VertexCount;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested type, setMesh)
         class Tessellator : public TessBase
@@ -250,10 +246,7 @@ struct TessMesh {
     uint32_t VertexCount;
 };
 
-class TessBase {
-public:
-    virtual ~TessBase();
-};
+using ::Scaleform::Render::TessBase;
 
 template <typename T>
 class ArrayUnsafe {
@@ -458,12 +451,7 @@ namespace Scaleform
             T** Pages;
         };
 
-        // src: PDB 1.10.155 (slot 0)
-        class TessBase
-        {
-        public:
-            virtual ~TessBase();
-        };
+        using ::Scaleform::Render::TessBase;
 
         // src: PDB 1.10.155 (base, members, nested type, setupIntersections)
         class Tessellator : public TessBase
@@ -856,11 +844,7 @@ struct TessVertex
     UInt16    Styles[2];
     UInt16    Flags;
 };
-class TessBase
-{
-public:
-    virtual unsigned    GetVertices(TessMesh* mesh, TessVertex* vertices, unsigned num) const = 0;
-};
+using ::Scaleform::Render::TessBase;
 }}
 namespace Scaleform { namespace Render {
 class Tessellator : public TessBase

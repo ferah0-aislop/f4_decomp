@@ -5,6 +5,7 @@
 #include "TESObjectCELL.h"
 #include "FORM.h"
 #include "TESFile.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x1401186f0
@@ -51,9 +52,6 @@ struct TESDataHandler {
     unsigned __int8 ConstructObjectList(TESFile* pFile, bool abNoExistingForms);  // src: PDB 1.10.155
 };
 
-struct BSReadWriteLock {
-    unsigned int uiWriterThread;
-};
 
 // The base-form-component vtable, modelled up to the slot that returns the editor ID.
 class TESFormVtbl60 {

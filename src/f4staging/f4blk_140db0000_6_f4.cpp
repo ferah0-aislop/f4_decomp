@@ -1,5 +1,6 @@
 // src/f4staging/f4blk_140db0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
+#define BSAUTOWRITELOCK_CONSTRUCTOR_DESTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSFixedString.h"
@@ -10,6 +11,8 @@
 #include "BaseExtraList.h"
 #include "BSExtraData.h"
 #include "TESModel.h"
+#include "BSReadWriteLock.h"
+#include "BSAutoWriteLock.h"
 
 // @f4 0x140db6830
 namespace f4m_140db6830 {
@@ -145,22 +148,6 @@ public:
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-};
-struct BSAutoWriteLock {
-  BSReadWriteLock *lock;
-  explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) {
-    lock->LockForWrite();
-  }
-  ~BSAutoWriteLock() throw() {
-    if (lock)
-      lock->UnlockWrite();
-  }
-};
 class ExtraDataList {
 public:
   void *references;
@@ -234,13 +221,6 @@ void Actor::PreloadRaceData(TESRace *apRace) {
 
 // @f4 0x140db6b50
 namespace f4m_140db6b50 {
-// src: Bethesda's BSReadWriteLock (UnlockWrite is a named function)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint8_t unk00[8];
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock); // LockForWrite
 void FUN_1400804c0(void* list, uint8_t flags);

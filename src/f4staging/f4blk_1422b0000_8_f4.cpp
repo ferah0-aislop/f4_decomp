@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_object.h"
 
 // @f4 0x1422b85e0
 namespace f4m_1422b85e0 {
@@ -660,7 +661,7 @@ namespace fl_external {
     class ExtensionContext { uint64_t qF; };
 }
 namespace fl_vec {
-    class Vector_object { uint64_t qF; };
+    using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_object;
 }
 namespace fl_geom {
     class Matrix { uint64_t qF; };

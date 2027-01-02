@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x1422b1010
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_GFX_AS3_INSTANCES_FL_VEC_VECTOR_UINT_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
@@ -8,6 +9,7 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_AbsoluteIndex.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint.h"
 
 namespace Scaleform {
 
@@ -178,7 +180,6 @@ class XMLList;
 }
 namespace fl_vec {
 class Vector_int;
-class Vector_uint;
 class Vector_String;
 class Vector_double;
 class Vector_object;
@@ -619,16 +620,6 @@ public:
     VectorBase<long> V;
 };
 
-class Vector_uint : public fl::Object {
-public:
-    Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(DAT_142ee56a0), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_uint& other) { V.Append(other.V); }
-    void PushBack(unsigned long v);
-
-    VectorBase<unsigned long> V;
-};
 
 class Vector_double : public fl::Object {
 public:

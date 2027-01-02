@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140b27840
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -83,14 +84,6 @@ public:
     }
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiSem;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

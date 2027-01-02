@@ -289,9 +289,6 @@ class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_Tr
 };
 }}
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -462,9 +459,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;

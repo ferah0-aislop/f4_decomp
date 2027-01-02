@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "NiColorA.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140aea570
 namespace f4m_140aea570 {
@@ -413,11 +414,6 @@ int Owner_140aea930::FUN_140aea930()
 
 // @f4 0x140aea9b0
 namespace f4m_140aea9b0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -812,11 +808,7 @@ uint32_t FUN_140aeae10(Query_140aeae10* query, uint8_t skipFlagged)
 // @f4 0x140aeafc0
 namespace f4m_140aeafc0 {
 // src: PC_PDB_2019 0x140aeafc0
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
+
 
 class Interface3DEnumHelper;
 

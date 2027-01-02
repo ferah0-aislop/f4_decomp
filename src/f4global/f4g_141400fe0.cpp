@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
 #include "TESObjectREFR.h"
+#include "BSScript_Variable.h"
 
 namespace BSScript {
 class ICachedErrorMessage {
@@ -167,10 +168,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefResolver;
 
 namespace BSScript {
-class Variable {
-public:
-  uint64_t VarType, uiValue;
-};
 }
 extern BSScript::Variable &FUN_141416aa0(BSScript::Variable *, TESObjectREFR *,
                                          BSScript::IVirtualMachine *);

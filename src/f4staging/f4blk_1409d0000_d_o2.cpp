@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ACTOR_LIFE_STATE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1409dd040
 namespace f4m_1409dd040 {
@@ -1141,13 +1142,8 @@ struct ScopedSpinLock
     BSSpinLock* lock;
 };
 
-struct BSReadWriteLock {
-    unsigned int owner; unsigned int count;
-    void FUN_141b109b0() throw();
-    void UnlockWrite() throw();
-};
 struct WriteGuard {
-    explicit WriteGuard(BSReadWriteLock* l) throw() : lock(l) { lock->FUN_141b109b0(); }
+    explicit WriteGuard(BSReadWriteLock* l) throw() : lock(l) { lock->LockForWrite(); }
     ~WriteGuard() throw() { if (lock) lock->UnlockWrite(); }
     BSReadWriteLock* lock;
 };

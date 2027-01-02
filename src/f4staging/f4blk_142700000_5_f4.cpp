@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142700000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSScript_StackFrame.h"
 
 
 // @f4 0x142705790
@@ -33,11 +34,7 @@ inline BSFixedString::~BSFixedString() throw()
 
 namespace BSScript {
 
-class StackFrame {
-public:
-    char pad[8];
-    StackFrame* pNext;
-};
+using ::BSScript::StackFrame;
 
 class __declspec(novtable) ICachedErrorMessage {
 public:
@@ -101,7 +98,7 @@ private:
 void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogger, bool abVerbose) const
 {
     unsigned int index = 0;
-    for (const StackFrame* frame = pTop; frame; frame = frame->pNext) {
+    for (const StackFrame* frame = pTop; frame; frame = frame->previousFrame) {
         if (index == auiFrameOffset) {
             DumpFrameDebugInfo(*frame, DAT_142c4bb83, arkErrorLogger, abVerbose);
             return;

@@ -19,6 +19,7 @@
 #include "BSPointerHandle.h"
 #include "CombatPathingGoalPolicy.h"
 #include "CombatRange.h"
+#include "CombatEventSource.h"
 
 // @f4 0x1410f8580
 namespace f4m_1410f8580 {
@@ -204,13 +205,6 @@ class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBa
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;  // +00
-    BSSpinLock Lock;                                                   // +30
-    unsigned int uiRegisteredEvents;                                   // +38
-    unsigned int uiModifiedCount;                                      // +3C
-};
 
 enum COMBAT_STANCE : int;
 

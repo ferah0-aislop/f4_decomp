@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
 #include "BSVisit_BSVisitControl.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141d2e120
 namespace f4m_141d2e120 {
@@ -754,10 +755,6 @@ namespace f4m_141d2eae0 {
 // as include/BSTArray.h, the lock at +0x18) and the visitor are private stand-ins; the lock scope after CommonLibF4
 // BSLock.h (BSAutoReadLock).
 
-struct BSReadWriteLock
-{
-    uint8_t unknown000[8];
-};
 
 void FUN_141b10930(BSReadWriteLock* lock);  // BSReadWriteLock::LockForRead (src: F4SE 0.6.23 GameTypes.h)
 void FUN_141b10bf0(BSReadWriteLock* lock);  // BSReadWriteLock::UnlockRead (src: F4SE 0.6.23 GameTypes.h)

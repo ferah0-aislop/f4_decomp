@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ba2170
 namespace f4m_140ba2170 {
@@ -993,12 +994,6 @@ void SetByteAt2F0To0(uint8_t* fields) {
 
 // @f4 0x140ba2fc0
 namespace f4m_140ba2fc0 {
-class BSReadWriteLock {
-public:
-  void LockForRead() throw();
-  void UnlockRead() throw();
-  unsigned writer, lock;
-};
 struct ReadGuard {
   BSReadWriteLock *pLock;
   ReadGuard(BSReadWriteLock &lock) : pLock(&lock) { lock.LockForRead(); }

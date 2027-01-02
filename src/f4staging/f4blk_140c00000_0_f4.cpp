@@ -17,6 +17,7 @@
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
 #include "UI_MESSAGE_RESULTS.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
@@ -95,10 +96,6 @@ class HUDModeType;
 namespace HUDMode { const HUDModeType& QWorkshopCaravanMode(); }
 extern void FUN_140ae1ff0(const HUDModeType& mode); // SendHUDMessage::PopHudMode
 
-class BSReadWriteLock {
-    unsigned writerThread;
-    unsigned lock;
-};
 template<unsigned Alignment>
 class BSTAlignedHeapArrayAllocator {
 public:

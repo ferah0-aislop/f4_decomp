@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "NiObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141b96110
 namespace f4m_141b96110 {
@@ -641,19 +642,10 @@ void ElementArray::FUN_141b96910(Argument* source)
 
 // @f4 0x141b96980
 namespace f4m_141b96980 {
-class BSReadWriteLock
-{
-public:
-    void FUN_141b109b0() throw();     // LockForWrite
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_141b96980
 {
-    explicit BSAutoWriteLock_141b96980(BSReadWriteLock* lock) throw() : lock(lock) { lock->FUN_141b109b0(); }
+    explicit BSAutoWriteLock_141b96980(BSReadWriteLock* lock) throw() : lock(lock) { lock->LockForWrite(); }
     ~BSAutoWriteLock_141b96980() throw()
     {
         if (lock)
@@ -690,15 +682,6 @@ namespace f4m_141b96aa0 {
 // src: reasoned name. Removes an item from a write-locked collection: under the lock at +0x18, finds the item
 // (FUN_141b969f0) and removes it at that index (FUN_141b971e0); returns whether it was there.
 
-// src: symbol map (BSReadWriteLock::UnlockWrite is bound; LockWrite is 0x141b109b0)
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite() throw();
-
-    volatile uint32_t threadID;
-    volatile uint32_t lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock) throw();   // BSReadWriteLock::LockWrite
 
@@ -789,20 +772,13 @@ public:
     virtual bool IsActive();
 };
 
-struct BSReadWriteLock {
-    void FUN_141b10930();
-    void FUN_141b10bf0();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 struct WriteLockScope {
     BSReadWriteLock* lock;
 
     void Unlock() {
         if (lock)
-            lock->FUN_141b10bf0();
+            lock->UnlockRead();
     }
 };
 
@@ -841,7 +817,7 @@ struct MessageListenerRegistry {
 // Passes the message to every active listener under the write lock.
 void MessageListenerRegistry::FUN_141b96bd0(void* message) {
     WriteLockScope scope = {&lock};
-    scope.lock->FUN_141b10930();
+    scope.lock->LockForRead();
     for (MessageListener*& listener : listeners) {
         if (listener && listener->IsActive())
             listener->Apply(message);

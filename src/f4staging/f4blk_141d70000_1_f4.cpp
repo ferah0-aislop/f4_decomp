@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiObject.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x141d71c50
@@ -9,14 +10,6 @@ namespace f4m_141d71c50 {
 extern __declspec(thread) bool DAT_146a8d539;  // set while this thread already holds the physics world
 extern bool DAT_143851ef4;
 
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockRead();
-  void UnlockWrite();
-  unsigned int uiWriterThread;
-  volatile long iLock;
-};
 
 class CFilter {
 public:

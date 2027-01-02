@@ -17,6 +17,7 @@
 #include "EXTRA_DATA_TYPE.h"
 #include "PTYPE.h"
 #include "PackageNS_CRIME_TYPE.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1351,14 +1352,6 @@ public:
 
 // ---- the list
 extern "C" const unsigned DAT_1436d0f40[];     // the change flag each extra type is saved under, by type
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    unsigned uiLock;
-};
 struct WriteLockPolicy
 {
     static void Lock(BSReadWriteLock& aLock) { aLock.LockForWrite(); }

@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_1422a0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #define SCALEFORM_ARRAYDEFAULTPOLICY_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_GFX_AS3_INSTANCES_FL_VEC_VECTOR_INT_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_GFX_AS3_INSTANCES_FL_VEC_VECTOR_OBJECT_CONSTRUCTOR_MEMBERS
+#define SCALEFORM_GFX_AS3_INSTANCES_FL_VEC_VECTOR_UINT_CONSTRUCTOR_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
@@ -9,6 +12,9 @@
 #include "Scaleform_ArrayDefaultPolicy.h"
 #include "Scaleform_GFx_ASStringNode.h"
 #include "Scaleform_GFx_AS3_AbsoluteIndex.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_int.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_object.h"
+#include "Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint.h"
 
 // @f4 0x1422ad140
 namespace f4m_1422ad140 {
@@ -193,8 +199,8 @@ class GlobalObjectScript;
 class XMLList;
 }
 namespace fl_vec {
-class Vector_int;
-class Vector_uint;
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_int;
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_uint;
 class Vector_double;
 class Vector_String;
 class Vector_object;
@@ -487,27 +493,7 @@ public:
 namespace Instances {
 namespace fl_vec {
 
-class Vector_int : public fl::Object {
-public:
-    Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee6020, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
-    void Append(const Vector_int& other) { V.Append(other.V); }
-    void PushBack(long v);
-
-    VectorBase<long> V;
-};
-
-class Vector_uint : public fl::Object {
-public:
-    Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee6020, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_uint& other) { V.Append(other.V); }
-    void PushBack(unsigned long v);
-
-    VectorBase<unsigned long> V;
-};
 
 class Vector_String : public fl::Object {
 public:
@@ -760,11 +746,11 @@ class GlobalObjectScript;
 class XMLList;
 }
 namespace fl_vec {
-class Vector_int;
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_int;
 class Vector_uint;
 class Vector_double;
 class Vector_String;
-class Vector_object;
+using ::Scaleform::GFx::AS3::Instances::fl_vec::Vector_object;
 }
 }
 
@@ -1054,16 +1040,6 @@ public:
 namespace Instances {
 namespace fl_vec {
 
-class Vector_int : public fl::Object {
-public:
-    Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee5910, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_int& other) { V.Append(other.V); }
-    void PushBack(long v);
-
-    VectorBase<long> V;
-};
 
 class Vector_uint : public fl::Object {
 public:
@@ -1087,16 +1063,6 @@ public:
     VectorBase<Ptr<ASStringNode> > V;
 };
 
-class Vector_object : public fl::Object {
-public:
-    Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = DAT_142ee5910, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
-
-    void Append(const Vector_object& other) { V.Append(other.V); }
-    void PushBack(const Value& v) { V.PushBack(v); }
-
-    VectorBase<Value> V;
-};
 
 } // namespace fl_vec
 } // namespace Instances

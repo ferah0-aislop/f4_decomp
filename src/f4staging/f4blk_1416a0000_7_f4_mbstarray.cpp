@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1416a7a30
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,14 +23,6 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile long iLock;
-};
 
 class BSAutoWriteLock {
 public:

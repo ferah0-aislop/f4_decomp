@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CombatBehaviorStack.h"
+#include "CombatEventSource.h"
 
 // @f4 0x141107740
 namespace f4m_141107740 {
@@ -209,13 +210,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key,
 class BSFixedString;
 class CombatDelegateBase;
 class CombatBehaviorTree;
-class CombatEventSource
-{
-    BSTHashMap<unsigned, BSTSmallArray<CombatDelegateBase, 2>*> Map;
-    BSSpinLock Lock;
-    unsigned uiRegisteredEvents;
-    unsigned uiModifiedCount;
-};
 
 enum COMBAT_STANCE : int;
 // The AI clock the timers are stamped from (a static member of AITimer; not in the shared symbol map).

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSContainer_ForEachResult.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x1403800d0
 namespace f4m_1403800d0 {
@@ -566,12 +567,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiKey, unsigned int uiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 struct SpecialRefMetaData
 {

@@ -2,19 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140e264c0
 namespace f4m_140e264c0 {
-// The read/write lock the storage guards its arrays with.
-class BSReadWriteLock
-{
-public:
-	void LockForRead();      // 0x141b10930
-	void UnlockRead();       // 0x141b10bf0
-
-	uint32_t uiReaderThread;
-	uint32_t uiReaderCount;
-};
 
 // Takes a read lock on a lock and drops it again when the guard goes out of scope.
 class BSReadLockGuard

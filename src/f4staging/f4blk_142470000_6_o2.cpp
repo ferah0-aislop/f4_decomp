@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "Scaleform_Render_TessBase.h"
 
 // @f4 0x142476140
 namespace f4m_142476140 {
@@ -1256,11 +1257,7 @@ public:
     T* Data;
 };
 
-class TessBase
-{
-public:
-    virtual ~TessBase() {}
-};
+using ::Scaleform::Render::TessBase;
 
 class GlyphFitter : public TessBase
 {

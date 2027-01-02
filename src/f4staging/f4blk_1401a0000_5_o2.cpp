@@ -84,11 +84,6 @@ bool FUN_1401a5410()
 
 // @f4 0x1401a5420
 namespace f4m_1401a5420 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
 
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
@@ -813,13 +808,6 @@ extern "C" void FUN_141b0f450(void* apManager, unsigned int* apuiInitFence);
 extern "C" void FUN_141b109b0(void* apLock);
 extern "C" void FUN_141b10c00(void* apLock);
 
-// The engine's read/write lock, 8 bytes: owner thread, then the reader count.
-class BSReadWriteLock
-{
-public:
-    uint32_t m_uiWriterThread;
-    uint32_t m_uiReaderCount;
-};
 
 
 // The reference-counting policy of the engine's smart pointer.

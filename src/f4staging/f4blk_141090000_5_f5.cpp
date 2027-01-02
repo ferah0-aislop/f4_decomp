@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x141095b40
 namespace f4m_141095b40 {
@@ -129,15 +130,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
 {
 };
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // name is a guess
-    volatile unsigned int uiLockCount;   // name is a guess
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

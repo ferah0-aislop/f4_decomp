@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "BSReadWriteLock.h"
 
 // @f4 0x140ae57c0
 namespace f4m_140ae57c0 {
@@ -105,11 +106,6 @@ private:
     const char* data;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 class ReadLock {
 public:

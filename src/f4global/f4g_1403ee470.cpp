@@ -1,5 +1,6 @@
 #include "BSISoundDescriptor.h"
 #include "BGSSoundDescriptorForm.h"
+#include "BSReadWriteLock.h"
 extern const char DAT_142c5fa3c[];
 #include "Setting.h"
 extern SettingT<GameSettingCollection> fSubtitleSpeechDelay;
@@ -16,7 +17,6 @@ class BSAudioManager;
 class BSFixedStringCS;
 class BSISoundCategory;
 class BSISoundOutputModel;
-class BSReadWriteLock;
 class BSSoundHandle;
 class BaseExtraList;
 class DialogueItem;
@@ -93,9 +93,6 @@ public:
   BSISoundCategory category;
 };
 class BGSScene : public TESForm {};
-class BSReadWriteLock {
-  unsigned data[2];
-};
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
   BSReadLockGuard(BSReadWriteLock *p) : lock(p) { FUN_141b10930(lock); }
