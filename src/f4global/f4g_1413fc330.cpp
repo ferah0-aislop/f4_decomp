@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "RESET_3D_FLAGS.h"
 
 #define VSLOT(n) virtual void VirtualSlot##n();
 
@@ -170,10 +171,6 @@ enum COMBAT_WEAPON_TYPE
 };
 
 enum WEAPON_TYPE
-{
-};
-
-enum RESET_3D_FLAGS
 {
 };
 

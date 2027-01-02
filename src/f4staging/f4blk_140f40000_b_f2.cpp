@@ -10,6 +10,7 @@
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
 #include "BGSEquipType.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f4b080
 namespace f4m_140f4b080 {
@@ -70,7 +71,6 @@ class PlayerCharacter : public Actor {
 public:
   void ToggleControllerSprint();
 };
-enum DEFAULT_OBJECT { ReleaseRight = 39, StopSprint = 55 };
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Normal = 2 };

@@ -15,6 +15,8 @@
 #include "HandleManager.h"
 #include "BGSObjectInstance.h"
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140f6b180
 namespace f4m_140f6b180 {
@@ -66,15 +68,6 @@ public:
     BGSEquipIndex() : uiIndex(0) {}
 
     unsigned int uiIndex;
-};
-
-// The attack states this function uses (names from the modding community's tables).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
 };
 
 __declspec(noalias) BGSEquipIndex FUN_140f70050();
@@ -1295,21 +1288,6 @@ public:
 };
 
 
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_SWING = 2,
-    ATTACK_STATE_HIT = 3,
-    ATTACK_STATE_NEXT_ATTACK = 4,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BASH = 6,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_ATTACHED = 9,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
-};
-
 class Actor
 {
 public:
@@ -1819,13 +1797,6 @@ bool PlayerChairEnterHandler::executeHandler(
 // @f4 0x140f6bfc0
 namespace f4m_140f6bfc0 {
 class BSFixedString;
-
-// Sit and sleep states (names as in the modding community's Fallout 4 headers).
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
-};
 
 class ActorState
 {

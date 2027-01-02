@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140e11710
 namespace f4m_140e11710 {
@@ -642,7 +643,6 @@ public:
     void SetAbsorbTimer(float duration);
 };
 
-enum PROCESS_TYPE { kHighProcess = 0 };
 extern "C" PROCESS_TYPE FUN_140db8920(const Actor* actor);
 
 class TESForm {

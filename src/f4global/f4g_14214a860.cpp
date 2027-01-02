@@ -15,6 +15,8 @@
 #include "Scaleform_Render_StereoDisplay.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 bool IsIndexAtMostTwo(unsigned index);
 namespace Scaleform {
 typedef size_t              UPInt;
@@ -433,31 +435,6 @@ class StateData;
 class State;
 }}
 namespace Scaleform { namespace Render {
-enum BlendMode
-{
-  Blend_None          = 0,
-  Blend_Normal        = 1,
-  Blend_Layer         = 2,
-  Blend_Multiply      = 3,
-  Blend_Screen        = 4,
-  Blend_Lighten       = 5,
-  Blend_Darken        = 6,
-  Blend_Difference    = 7,
-  Blend_Add           = 8,
-  Blend_Subtract      = 9,
-  Blend_Invert        = 10,
-  Blend_Alpha         = 11,
-  Blend_Erase         = 12,
-  Blend_Overlay       = 13,
-  Blend_HardLight     = 14,
-  Blend_Overwrite,
-  Blend_OverwriteAll,
-  Blend_FullAdditive,
-  Blend_FilterBlend,
-  Blend_Ignore,
-  Blend_Count,
-  Blend_Invalid,
-};
 class UserDataState
 {
 public:
@@ -824,33 +801,6 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-enum EventType
-{
-  Event_InitHAL,
-  Event_Frame,
-  Event_Scene,
-  Event_BeginScene,
-  Event_Display,
-  Event_Clear,
-  Event_Mask,
-  Event_PopMask,
-  Event_MaskClear,
-  Event_DrawPrimitive,
-  Event_DrawComplex,
-  Event_RenderTarget,
-  Event_Filter,
-  Event_ApplyBlend,
-  Event_ApplyDepthStencil,
-  Event_DrawableImage,
-  Event_DICxform,
-  Event_DICompare,
-  Event_DICopyPixels,
-  Event_DIMerge,
-  Event_DIPaletteMap,
-  Event_DIThreshold,
-  Event_DICopyback,
-  Event_Count
-};
 }}
 namespace Scaleform {
 typedef int SInt32;

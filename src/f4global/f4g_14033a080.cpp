@@ -1,11 +1,11 @@
 #include "f4_common.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 class AIProcess;
 class Actor;
 class BGSDialogueBranch;
 enum COMMAND_REFUSAL_TYPE {};
-enum DIALOGUE_SUBTYPE {};
-enum DIALOGUE_TYPE {};
 struct REFR_LOCK;
 class TESObjectCONT;
 class TESObjectREFR;

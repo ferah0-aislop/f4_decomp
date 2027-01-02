@@ -1413,10 +1413,6 @@ namespace Scaleform
             int LastY;
         };
 
-        enum ShapePathType
-        {
-        };
-
         struct PathDataPackerTypes
         {
         };

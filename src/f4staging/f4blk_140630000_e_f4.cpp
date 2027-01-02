@@ -6,6 +6,7 @@
 #include <type_traits>
 #include "NiPointer.h"
 #include "CFilter.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14063e170
 namespace f4m_14063e170 {
@@ -213,11 +214,8 @@ extern float DAT_143718850[32];   // pfExplosionMult
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
 }
 
 struct ApplyExplosionVelocityFunctor   // stand-in for the lambda's closure (captures by reference)

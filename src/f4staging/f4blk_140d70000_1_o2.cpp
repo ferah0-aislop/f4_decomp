@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include "ExtraDataList.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140d71160
 namespace f4m_140d71160 {
@@ -154,8 +156,6 @@ class ActorPackage;
 class BGSDialogueBranch;
 class BGSStoryTeller;
 class BGSTopicSubtypeUnion;
-enum DIALOGUE_SUBTYPE {};
-enum DIALOGUE_TYPE {};
 class AIProcess {
 public:
     ActorPackage * GetActorPackageThatIsRunning();

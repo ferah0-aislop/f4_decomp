@@ -20,6 +20,10 @@
 #include "BGSInventoryItem.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // src: PC_PDB_2019 0x1405b6fe0 (function name, parameter names and the locals)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout names of the stand-in types; template parameter
@@ -83,37 +87,6 @@ namespace MagicSystem
 }
 enum BGSEquipIndex
 {
-};
-enum BIPED_OBJECT
-{
-};
-enum RESET_3D_FLAGS
-{
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_STATE_REANIMATE = 4,
-    ACTOR_LIFE_STATE_RECYCLE = 5,
-    ACTOR_LIFE_STATE_RESTRAINED = 6,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
 };
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)

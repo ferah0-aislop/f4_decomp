@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_Render_TreeNodeFlags.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142207000
 namespace f4m_142207000 {
@@ -538,31 +539,7 @@ class StateBag : private StateData
 }}
 namespace Scaleform { namespace Render {
 class FilterSet;
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
+using ::Scaleform::Render::BlendMode;
 }}
 namespace Scaleform { namespace Render {
 enum EdgeAAMode

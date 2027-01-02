@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "INPUT_DEVICE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 extern void FUN_1409ff0a0(std::string *self, std::string &&right);
 
@@ -34,7 +35,7 @@ struct KeyFunctor {
     const void *const *vtable;
     BSTArrayHeapAllocator *allocator;
 };
-namespace UserEvents { enum INPUT_CONTEXT_ID { kGameplay }; }
+namespace UserEvents {  }
 
 class ControlMap {
 public:

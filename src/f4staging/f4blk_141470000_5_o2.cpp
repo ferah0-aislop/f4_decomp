@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <cstring>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1414751b0
 namespace f4m_1414751b0 {
@@ -121,7 +122,8 @@ void* FUN_141475430(Owner_141475430* owner, void* first, int second, void* third
 namespace f4m_141475460 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     struct StreamBuffer
     {
         char pad00[0x10];
@@ -389,10 +391,8 @@ namespace BSContainer
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kNoError = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNoError;
 }
 
 struct BSStorageStream
@@ -571,9 +571,8 @@ int FUN_141475d60(void* object, void* object2)
 namespace f4m_141475dc0 {
 
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kError_None = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kError_None;
 }
 
 struct BSStorageStreamBuffer {

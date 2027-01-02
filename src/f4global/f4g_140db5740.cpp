@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include <new>
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 extern BSFixedString DAT_145ac6b58;
 extern unsigned int DAT_145ac6b60;
 extern void __cdecl DAT_142bde520();
@@ -169,8 +171,6 @@ public:
     bool CheckGoodPos(const NiPoint3& arPos, const CheckGoodType& arCheck, bool abTolerant);
 };
 
-enum PTYPE { PTYPE_DISMOUNT = 0x2a };   // package procedure type (only the value used here is named)
-enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };   // package target type (only the value used here is named)
 
 class PackageLocation
 {

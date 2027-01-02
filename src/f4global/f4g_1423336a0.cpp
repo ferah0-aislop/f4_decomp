@@ -2,6 +2,7 @@
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_Array.h, SF_Allocator.h, SF_RefCount.h
 // src: PC_PDB_2019 0x1423336a0
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -101,8 +102,6 @@ public:
 typedef ArrayConstPolicy<0, 8, true> NeverShrinkPolicy;
 
 namespace Render {
-
-enum BlendMode { Blend_None, Blend_Normal };
 
 class BlendPrimitive : public RefCountVImpl {
 public:

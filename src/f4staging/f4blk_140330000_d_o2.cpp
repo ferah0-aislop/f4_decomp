@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "DIALOGUE_SUBTYPE.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14033d010
 namespace f4m_14033d010 {
@@ -11,7 +13,6 @@ class DoorTeleportData;
 class BGSDialogueBranch;
 class ActorValueInfo;
 enum LOCK_LEVEL : int { KeyRequired = 4 };
-enum PACKAGE_OBJECT_TYPE : int { AnyPackageObject };
 enum COMMAND_REFUSAL_TYPE : int { CommandAccepted, RefuseTeleport, CannotUseDoor, RefuseCrime };
 struct REFR_LOCK;
 class TESObjectREFR {
@@ -28,7 +29,6 @@ struct REFR_LOCK {
     int GetLevel(TESObjectREFR*) const;
 };
 enum DIALOGUE_TYPE { CommandDialogue = 4 };
-enum DIALOGUE_SUBTYPE { RefuseAction = 20, RefuseOwned = 22 };
 class AIProcess {
 public:
     bool ProcessGreet(Actor*, DIALOGUE_TYPE, DIALOGUE_SUBTYPE, TESObjectREFR*, BGSDialogueBranch*, bool, bool, bool, bool);

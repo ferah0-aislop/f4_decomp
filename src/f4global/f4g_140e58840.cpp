@@ -19,6 +19,7 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandleManager.h"
 #include "TBO_InstanceData.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager
 inline void operator delete(void* apPtr)
@@ -71,13 +72,6 @@ public:
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-// src: PDB 1.10.155 (enumeration PACKAGE_OBJECT_TYPE, the values the code compares against)
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_WEAP = 0xb,
-    POTYPE_CLOT = 0x10,
-    POTYPE_WEAP_RANGED = 0x14
-};
 
 // src: PDB 1.10.155 (enumeration PACKAGE_TYPE, the value the code compares against)
 enum PACKAGE_TYPE

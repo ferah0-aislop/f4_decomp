@@ -7,6 +7,7 @@
 #include "BGSEquipIndex.h"
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140e46aa0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -18,11 +19,6 @@ class TESAmmo;
 class BGSAttackData;
 class MiddleLowProcessData;
 class HighProcessData;
-
-enum ACTOR_LOS_LOCATION
-{
-    LOS_LOCATION_EYE = 0,
-};
 
 
 template <class T>

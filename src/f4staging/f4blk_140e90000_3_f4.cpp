@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e93480
 namespace f4m_140e93480 {
@@ -614,8 +615,6 @@ public:
 };
 
 class Actor;
-
-enum SIT_SLEEP_STATE { SIT_SLEEP_STATE_NORMAL = 0 };
 
 class AIProcess {
 public:

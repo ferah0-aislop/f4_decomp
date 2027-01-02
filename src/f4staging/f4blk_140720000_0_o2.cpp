@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x140720130
 namespace f4m_140720130 {
@@ -942,11 +943,6 @@ public:
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData {};
 
 class IAITarget : public IAIWorldLocationHandle, public IPackageData {};
-
-enum PACK_TARG_TYPE
-{
-    PTT_REFERENCE = 0   // name is a guess
-};
 
 class PackageTarget
 {

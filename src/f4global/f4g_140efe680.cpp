@@ -24,6 +24,8 @@
 #include <math.h>
 #include <float.h>
 #include "TBO_InstanceData.h"
+#include "ACTOR_LOS_LOCATION.h"
+#include "DETECTION_PRIORITY.h"
 
 class Actor;
 class PlayerCharacter;
@@ -37,8 +39,6 @@ class BGSBodyPart;
 class VATSCommand;
 class VATS;
 
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_0 = 0 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_3 = 3 };
 namespace BGSBodyPartDefs { enum LIMB_ENUM { LIMB_NONE = -1 }; }
 
 extern SettingT<GameSettingCollection> fAutoAimMaxDegrees;

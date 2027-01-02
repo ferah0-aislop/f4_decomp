@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "NiPointer.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "WARNING_TYPES.h"
 
 extern unsigned DAT_145a66d78, DAT_145a66db8;
 extern BSFixedString DAT_145a66d70, DAT_145a66db0;
@@ -84,7 +85,6 @@ public:
 };
 }
 
-enum WARNING_TYPES { BarterWarning = 26 };
 class MessageMenuManager {
 public:
     void Create(const char* apHeaderText, const char* apBodyText, IMessageBoxCallback* apCallback,

@@ -8,6 +8,8 @@
 #include "NiColor.h"
 #include "BackgroundColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b7e6d0
 #pragma push_macro("SF_INLINE")
@@ -356,9 +358,8 @@ void FUN_140ae1ff0(const HUDModeType& mode);
 // The events the player's input sends.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // The input contexts.  src: PC_PDB_2019 (enum name); value src: reasoned
-    enum INPUT_CONTEXT_ID {
-        kContext_PauseMenu = 21,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_PauseMenu;
 }
 // The map of the game's controls.  src: PC_PDB_2019 (class name)
 class ControlMap {
@@ -634,8 +635,6 @@ public:
   unsigned QLength() const { return FUN_141b42170(this); }
   const char *data;
 };
-
-enum UI_MESSAGE_RESULTS { kHandled = 0, kIgnore = 1, kPassOn = 2 };
 
 struct UIMessageData {
   char pad00[0x20];

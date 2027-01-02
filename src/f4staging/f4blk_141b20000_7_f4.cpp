@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include <io.h>
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x141b27a00
 namespace f4m_141b27a00 {
@@ -191,9 +192,8 @@ struct UserEventMapping {
 };
 
 namespace UserEvents {
-    enum INPUT_CONTEXT_ID {
-        ICID_MAIN_GAMEPLAY
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::ICID_MAIN_GAMEPLAY;
     enum INPUT_DEVICE {
         INPUT_DEVICE_KEYBOARD,
         INPUT_DEVICE_MOUSE,

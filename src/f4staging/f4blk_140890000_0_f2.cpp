@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140890760
 namespace f4m_140890760 {
@@ -429,7 +430,6 @@ void CombatBehaviorGunBurstFire::Update()
 // @f4 0x140890da0
 namespace f4m_140890da0 {
 class TESObjectCELL;
-enum ATTACK_STATE_ENUM {};
 
 class BSFixedString;
 

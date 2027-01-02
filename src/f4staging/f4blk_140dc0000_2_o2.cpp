@@ -14,6 +14,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140dc2180
 namespace f4m_140dc2180 {
@@ -404,18 +405,6 @@ namespace f4m_140dc2980 {
 // src: PC_PDB_2019 0x140dc2980
 // Actor::DoSetSitSleepState(SIT_SLEEP_STATE aeState)
 
-enum SIT_SLEEP_STATE {
-    SIT_SLEEP_STATE_0 = 0,
-    SIT_SLEEP_STATE_1 = 1,
-    SIT_SLEEP_STATE_2 = 2,
-    SIT_SLEEP_STATE_3 = 3,
-    SIT_SLEEP_STATE_4 = 4,
-    SIT_SLEEP_STATE_5 = 5,
-    SIT_SLEEP_STATE_6 = 6,
-    SIT_SLEEP_STATE_7 = 7,
-    SIT_SLEEP_STATE_8 = 8,
-};
-
 class Actor;
 
 class AIProcess {
@@ -539,19 +528,6 @@ namespace PerkValueEvents {
     struct PerkEntryUpdatedEvent;
     struct PerkValueChangedEvent;
 }
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 1,
-    SIT_SLEEP_STATE_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_WANT_TO_STAND = 4,
-    SIT_SLEEP_STATE_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_STATE_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7,
-    SIT_SLEEP_STATE_WANT_TO_WAKE = 8
-};
 
 class AIProcess
 {

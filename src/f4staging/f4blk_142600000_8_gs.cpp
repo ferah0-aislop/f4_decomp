@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142600000_8_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "bnet_Platform.h"
 
 
 // @f4 0x1426088d0
@@ -60,10 +61,7 @@ struct FixedWString_14260efa0 {
 
 namespace bnet
 {
-enum Platform
-{
-    PLATFORM_UNKNOWN = 0
-};
+using ::bnet::Platform;
 
 const char* PlatformEnumToString(Platform aePlatform);
 }

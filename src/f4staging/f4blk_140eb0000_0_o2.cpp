@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "NiAVObject.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140eb02c0
 namespace f4m_140eb02c0 {
@@ -1260,13 +1261,6 @@ class TESObjectREFR
 {
 public:
     void SetLight(NiLight* apLight, BSLight* apBSLight);
-};
-
-// src: PC_PDB_2019 (SIT_SLEEP_STATE: 3 and up is sitting or sleeping in place)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
 };
 
 // src: PC_PDB_2019 (PlayerCharacter: the torch lights at 0xc28 (first person) and 0xc30, the torch nodes at 0x7b0)

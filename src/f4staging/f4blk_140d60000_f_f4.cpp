@@ -5,6 +5,7 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "MagicSystem_CastingSource.h"
+#include "PROCESS_TYPE.h"
 
 
 // @f4 0x140d6fa70
@@ -68,8 +69,6 @@ class BSPointerHandleManagerInterface
 public:
 	static ActorHandle CreateHandle(T* apObject);
 };
-
-enum PROCESS_TYPE { NO_PROCESS = -1, HIGH = 0 };
 
 class ProcessLists
 {

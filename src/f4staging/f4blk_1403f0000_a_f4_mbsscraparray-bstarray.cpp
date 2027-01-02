@@ -17,6 +17,7 @@
 #include "BGSInventoryList.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1403fac60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -85,12 +86,6 @@ public:
 
 
 
-
-// src: PC_PDB_2019 (ITEM_REMOVE_REASON)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-};
 
 class TESObjectREFR;
 

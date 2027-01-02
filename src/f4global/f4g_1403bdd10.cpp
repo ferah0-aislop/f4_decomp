@@ -10,6 +10,7 @@
 #include <new>
 #include <utility>
 #include "BaseExtraList.h"
+#include "VisitAction.h"
 class BGSLocation;
 class BGSSaveLoadGame;
 
@@ -221,7 +222,6 @@ extern void FUN_1403cfb70(ReferenceSet *, SetVisitor &);
 struct ArrayIteratorBase {
   ~ArrayIteratorBase() {}
 };
-enum VisitAction { Stop, Continue };
 struct RefIterator : ArrayIteratorBase {
   CellReference *p;
   RefIterator(CellReference *data, unsigned size, unsigned index) {

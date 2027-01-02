@@ -8,6 +8,7 @@
 #include <type_traits>
 #include "TESFullName.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140bba210
 namespace f4m_140bba210 {
@@ -104,10 +105,6 @@ public:
 
     void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     void operator delete(void* memory);
-};
-
-enum WARNING_TYPES
-{
 };
 
 class MessageMenuManager
@@ -284,7 +281,6 @@ protected:
 };
 
 class IMessageBoxCallback;
-enum WARNING_TYPES { WARNING_SPECIAL_MENU = 0x1a }; // src: reasoned from the validation messages
 class MessageMenuManager // src: PC_PDB_2019 0x1412ad190
 {
 public:

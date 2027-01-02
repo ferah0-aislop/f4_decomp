@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141f42270
 namespace f4m_141f42270 {
@@ -143,11 +144,6 @@ namespace f4m_141f42ed0 {
 // src: PC_PDB_2019 0x141f42ed0
 // hkbAnimatedSkeletonGenerator default constructor: the node part with node type 0xe, the generator part (partition
 // info and no sync info), then no animated skeleton.
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_ANIMATED_SKELETON_GENERATOR = 0xe
-};
 
 // src: Havok (hkReferencedObject / hkbBindable / hkbNode layout)
 class hkbNode

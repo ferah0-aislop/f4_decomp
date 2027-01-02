@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141350010
 namespace f4m_141350010 {
@@ -456,10 +457,8 @@ SharedPtr3503e0* SharedPtr3503e0::FUN_1413503e0(SharedBlock3503e0* a_block)
 namespace f4m_141350a10 {
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: PC_PDB_2019 (BSStorageDefs::StreamBuffer)
 struct StreamBuffer

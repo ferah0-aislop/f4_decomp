@@ -11,6 +11,8 @@
 #include "NiPointer.h"
 #include "HandleManager.h"
 #include "TESCondition.h"
+#include "DETECTION_PRIORITY.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x140f59490
 namespace f4m_140f59490 {
@@ -228,7 +230,6 @@ public:
 };
 
 class AIProcess;
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_3 = 3 };
 class Actor : public TESObjectREFR {
 public:
     bool IsKnockedOut() const;
@@ -453,7 +454,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 class Actor;
 class BGSDialogueBranch;
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_COMBAT = 7 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_OBSERVE_COMBAT = 0x54 };
 
 class AIProcess {
 public:

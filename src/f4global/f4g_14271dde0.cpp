@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 class BSFixedStringCS
 {
@@ -20,10 +21,6 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kOK = 0
-    };
 }
 
 class BSStorage : public BSIntrusiveRefCounted

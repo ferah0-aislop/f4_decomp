@@ -35,6 +35,11 @@
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
 #include "CFilter.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "ACTOR_STANCE.h"
+#include "COMMAND_TYPE.h"
+#include "PACK_LOC_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -111,14 +116,6 @@ class HandleManager;
 class TESObjectCELL;
 class TESWorldSpace;
 
-enum SIT_SLEEP_STATE
-{
-    NORMAL = 0,
-    SITTING = 3,
-    SLEEPING = 7,
-    SIT_SLEEP_COUNT = 9
-};
-
 // The form types this function tells apart
 enum FORM_TYPE
 {
@@ -154,10 +151,6 @@ enum FORM_TYPE
 #include "NiTransform.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_RESTRAINED = 6
-};
 
 // The flight states the actor state's nFlyState holds
 enum FLY_STATE
@@ -232,7 +225,7 @@ template <class T0> class CombatFlagsT;
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-enum ACTOR_LIFE_STATE;
+
 enum ACTOR_LOS_LOCATION;
 class AIProcess;
 class ActiveEffectList;
@@ -293,7 +286,7 @@ class PerkEntryVisitor;
 class Perks;
 class Projectile;
 enum RESET_3D_FLAGS;
-enum SIT_SLEEP_STATE;
+
 class SpellItem;
 class TESActorBase;
 class TESBoundObject;
@@ -558,18 +551,6 @@ enum GUN_STATE
     GUN_STATE_FIRE_SIGHTED = 3,
     GUN_STATE_SIGHTED = 4,
     GUN_STATE_FIRE = 5
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum ACTOR_STANCE
-{
-    STANCE_NORMAL = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5,
-    STANCE_COUNT = 6
 };
 
 
@@ -1110,11 +1091,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, ucCellFlags) == 0x40, "cell flags");
 
-enum PACK_LOC_TYPE
-{
-    PACK_LOC_NEAR_EDITOR = 3
-};
-
 class PackageLocation
 {
 public:
@@ -1511,11 +1487,6 @@ struct MiddleHighProcessData
 };
 static_assert(offsetof(MiddleHighProcessData, hCurrentFurniture) == 0x3a4, "current furniture");
 static_assert(offsetof(MiddleHighProcessData, bClothesChanged) == 0x49c, "clothes changed");
-
-enum COMMAND_TYPE
-{
-    COMMAND_RIDE = 11
-};
 
 struct HighProcessData
 {

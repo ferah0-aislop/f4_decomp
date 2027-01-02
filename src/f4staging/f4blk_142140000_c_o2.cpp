@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include "Scaleform_Render_DisplayPass.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x14214c440
 namespace f4m_14214c440 {
@@ -288,30 +289,9 @@ int MonitorAPO::FUN_14214c650(int value)
 namespace f4m_14214c660 {
 namespace Scaleform {
 namespace Render {
-enum BlendMode {
-    Blend_None,
-    Blend_Normal,
-    Blend_Layer,
-    Blend_Multiply,
-    Blend_Screen,
-    Blend_Lighten,
-    Blend_Darken,
-    Blend_Difference,
-    Blend_Add,
-    Blend_Subtract,
-    Blend_Invert,
-    Blend_Alpha,
-    Blend_Erase,
-    Blend_Overlay,
-    Blend_HardLight,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_None;
+using ::Scaleform::Render::Blend_Count;
 
 namespace D3D1x {
 class HAL {

@@ -9,6 +9,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14131e200
 namespace f4m_14131e200 {
@@ -708,12 +709,8 @@ namespace BSStorageDefs
     class StreamBuffer;
 
     // src: PDB 1.10.155 (enumeration, the enumerators)
-    enum ErrorCode
-    {
-        NONE = 0,
-        FAILED = 1,
-        NOTSUPPORTED = 2
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::NONE;
 
     // src: PDB 1.10.155 (enumeration, the enumerators)
     enum SeekMode

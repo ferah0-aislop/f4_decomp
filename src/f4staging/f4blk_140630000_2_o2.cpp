@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "NiRefObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140632080
 namespace f4m_140632080 {
@@ -331,11 +332,9 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     struct FindInactiveCollision
     {
@@ -985,11 +984,10 @@ public:
 
 namespace BSVisit {
 // src: Reasoned names for traversal control and the visitor's captured flag.
-enum BSVisitControl {
-    kContinue,
-    kStop,
-    kSkipChildren
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
+using ::BSVisit::kSkipChildren;
 
 struct FindInactiveCollision {
     bool& hasInactiveCollision;

@@ -1,8 +1,8 @@
 // Written from the game's code with the shared map's names; NVIDIA's NVAPI source was not used.
 
 #include "_NvAPI_Status.h"
+#include "_NVAPI_MODULE_ID.h"
 
-enum _NVAPI_MODULE_ID { };
 enum _NV_ENUM_DIRECTMODE_DISPLAY_FLAG { };
 
 struct _NV_DIRECT_MODE_DISPLAY_HANDLE;

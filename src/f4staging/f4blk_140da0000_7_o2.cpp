@@ -3,6 +3,7 @@
 #define NIPOINTER_WITHOUT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPointer.h"
+#include "COMMAND_TYPE.h"
 
 
 // @f4 0x140da7170
@@ -13,10 +14,6 @@ class Actor;
 class TESPackage;
 class ActorValueInfo;
 class bhkCharacterController;
-
-enum COMMAND_TYPE {
-    COMMAND_NONE = 0
-};
 
 template <class T, class Owner>
 class NiTFlags {

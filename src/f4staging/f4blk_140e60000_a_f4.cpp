@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140e6ad20
 namespace f4m_140e6ad20 {
@@ -172,11 +173,6 @@ public:
 
     char pad30[0x88];
     TESObjectCELL* pParentCell;         // 0xb8
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = 0   // src: reasoned
 };
 
 class Actor : public TESObjectREFR

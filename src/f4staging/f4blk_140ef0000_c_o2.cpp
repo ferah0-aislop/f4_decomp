@@ -7,6 +7,8 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "TBO_InstanceData.h"
+#include "ACTOR_STANCE.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140efc000
 namespace f4m_140efc000 {
@@ -275,7 +277,6 @@ public:
     }
 };
 
-enum ACTOR_STANCE { kCrouchedStance = 1 };
 enum ACTOR_STANCE_MODIFIER { kUnmodifiedStance = 0 };
 
 class ActorStance {
@@ -290,7 +291,6 @@ private:
     bool graphStance;
 };
 
-enum DEFAULT_OBJECT { kActionSneak = 0x30 };
 class ActionInput {
 public:
     enum ACTIONPRIORITY { kTry = 2 };

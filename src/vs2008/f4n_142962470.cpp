@@ -1,9 +1,9 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
+#include "_NVAPI_MODULE_ID.h"
 
 typedef unsigned long NvU32;
 typedef void* StereoHandle;
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 extern "C" int DAT_146734df0[];
 extern "C" void* DAT_146735cd8;

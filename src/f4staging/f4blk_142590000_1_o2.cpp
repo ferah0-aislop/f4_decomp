@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <type_traits>
 #include <vector>
+#include "bnet_Platform.h"
 
 // @f4 0x142591030
 namespace f4m_142591030 {
@@ -925,7 +926,7 @@ namespace std {
 }
 
 namespace bnet {
-    enum Platform {};
+    using ::bnet::Platform;
 
     namespace _impl {
         template <int N, bool B1, bool B2, class A>

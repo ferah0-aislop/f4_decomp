@@ -1,6 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ButtonDef.cpp, ButtonRecord::Read
 // src: PC_PDB_2019 0x14231f190
 #include "f4_common.h"
+#include "Scaleform_GFx_TagType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 namespace Scaleform {
 
@@ -53,8 +55,6 @@ public:
     float M[2][4];
 };
 
-enum BlendMode { Blend_None = 0 };
-
 class Filter;
 class FilterSet : public RefCountVImpl {
 public:
@@ -65,8 +65,6 @@ public:
 } // Render
 
 namespace GFx {
-
-enum TagType { Tag_DefineButton2 = 34 };
 
 template<class T> class LogBase {
 public:

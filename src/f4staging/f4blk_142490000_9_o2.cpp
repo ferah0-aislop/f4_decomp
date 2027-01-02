@@ -5,6 +5,7 @@
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x142499020
 namespace f4m_142499020 {
@@ -1035,12 +1036,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
 
 struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
     NiPoint3 Location;                    // 0x18
-};
-
-enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1,            // reasoned names
-    EDGE_EXTRA_INFO_PORTAL = 0,
-    EDGE_EXTRA_INFO_LEDGE_UP = 1
 };
 
 namespace {

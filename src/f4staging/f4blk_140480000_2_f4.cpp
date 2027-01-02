@@ -22,6 +22,7 @@
 #include "IKeywordFormBase.h"
 #include "NiAVObject.h"
 #include "NiMatrix3.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140482090
 namespace f4m_140482090 {
@@ -122,8 +123,6 @@ public:
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
   }
 };
-
-enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
 
 class Actor : public TESObjectREFR {
 public:

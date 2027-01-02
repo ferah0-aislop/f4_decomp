@@ -21,6 +21,7 @@
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "IO_TASK_PRIORITY.h"
 #include "BSAutoWriteLock.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1409ccfd0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -69,10 +70,6 @@ static inline void SpinLockAcquire(BSSpinLock& lock) {
         _mm_mfence();
     }
 }
-
-enum RESET_3D_FLAGS {
-    RESET_3D_FLAGS_0 = 0
-};
 
 enum INPUT_DEVICE_LIGHT_STATE {
     INPUT_DEVICE_LIGHT_STATE_0 = 0

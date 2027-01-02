@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include <new>
 #include <intrin.h>
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1406ff200
 namespace f4m_1406ff200 {
@@ -177,17 +178,6 @@ struct BGSProcedureSitSleepExecState
 struct ParameterArray
 {
     void* pArray;
-};
-
-// src: PDB 1.10.155
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3,
-    PROCESS_TYPE_COUNT = 4
 };
 
 // The procedure; only its embedded parameter array is used here.  src: PDB 1.10.155

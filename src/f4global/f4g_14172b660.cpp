@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "hkbNodeType.h"
 
 // src: PC_PDB_2019 layouts of hkbContext, hkbNode, BShkbUtils::GraphInspectionConfiguration and
 // BShkbUtils::RecursionParameters; the other Havok Behavior classes follow the Havok 2014.1 SDK layouts
@@ -14,27 +15,6 @@ class hkbVariableBindingSet;
 class hkbNodeInfo;
 class hkbBoneWeightArray;
 class hkClass;
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = 1,
-    HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR = 2,
-    HKB_NODE_TYPE_BLENDER_GENERATOR = 3,
-    HKB_NODE_TYPE_CLIP_GENERATOR = 4,
-    HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR = 5,
-    HKB_NODE_TYPE_MODIFIER_GENERATOR = 6,
-    HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR = 7,
-    HKB_NODE_TYPE_STATE_MACHINE = 8,
-    HKB_NODE_TYPE_SCRIPT_GENERATOR = 9,
-    HKB_NODE_TYPE_LAYER_GENERATOR = 10,
-    HKB_NODE_TYPE_BONE_SWITCH_GENERATOR = 17,
-    HKB_NODE_TYPE_SYNCHRONIZED_CLIP_GENERATOR = 18,
-    HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT = 48,
-    HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT = 48,
-    HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT = 49,
-    HKB_NODE_TYPE_FIRST_MODIFIER = 64
-};
 
 class hkbBindable : public hkReferencedObject
 {

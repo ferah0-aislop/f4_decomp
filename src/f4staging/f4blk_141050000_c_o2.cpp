@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x14105c160
 namespace f4m_14105c160 {
@@ -311,10 +312,6 @@ namespace BSContainer {
         kContinue = 1,
     };
 }
-
-enum ATTACK_STATE_ENUM {
-    ATTACK_STATE_NONE = 0,
-};
 
 // An object together with its (reference-counted) instance data.
 class BGSObjectInstance {

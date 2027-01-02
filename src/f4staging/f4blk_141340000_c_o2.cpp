@@ -4,6 +4,7 @@
 #include <memory>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14134c1a0
 namespace f4m_14134c1a0 {
@@ -11,10 +12,8 @@ namespace f4m_14134c1a0 {
 
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kSuccess = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kSuccess;
 
 	struct StreamBuffer
 	{
@@ -218,10 +217,8 @@ bool FUN_14134c840(WriteContext* ctx, Stream* stream) {
 namespace f4m_14134cc90 {
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kSuccess = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kSuccess;
 
 	struct StreamBuffer
 	{

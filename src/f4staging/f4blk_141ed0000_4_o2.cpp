@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "hkbNodeType.h"
 
 // @f4 0x141ed4000
 namespace f4m_141ed4000 {
@@ -1159,11 +1160,6 @@ public:
 	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
 
 	char m_bool;
-};
-
-enum hkbNodeType
-{
-	HKB_NODE_TYPE_EXTRACT_RAGDOLL_POSE_MODIFIER = 0x67
 };
 
 class __declspec(novtable) hkbNode

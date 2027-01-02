@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "hkbNodeType.h"
 
 extern unsigned long DAT_145b02f18;
 extern const char DAT_142c630d0[];
@@ -67,7 +68,6 @@ class hkbGeneratorSyncInfo;
 class hkbWorld;
 struct hkbVariableInfo;
 class hkMatrix4f;
-enum hkbNodeType { };
 
 struct hkbBindable : hkReferencedObject
 {

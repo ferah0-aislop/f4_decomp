@@ -5,6 +5,7 @@
 #include <functional>
 #include <vector>
 #include "BSPlatform_BNetResult.h"
+#include "bnet_Platform.h"
 
 // @f4 0x1425844a0
 namespace f4m_1425844a0 {
@@ -745,9 +746,7 @@ public:
 }  // namespace _impl
 
 // src: PDB 1.10.155
-enum Platform
-{
-};
+using ::bnet::Platform;
 
 }  // namespace bnet
 

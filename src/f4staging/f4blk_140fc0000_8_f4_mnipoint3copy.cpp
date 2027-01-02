@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BGSSaveLoadFormHeader.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "COL_LAYER.h"
 
 // @f4 0x140fc8380
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -190,10 +191,6 @@ namespace BGSBodyPartDefs
 {
     using ::BGSBodyPartDefs::LIMB_ENUM;
 }
-
-enum COL_LAYER
-{
-};
 
 enum ImpactResult
 {

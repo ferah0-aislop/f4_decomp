@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSTEventSink.h"
 #include "HandleManager.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140c5b5d0
 namespace f4m_140c5b5d0 {
@@ -499,11 +500,6 @@ struct BSSemaphore
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 class DetectionListener;
-
-enum DETECTION_PRIORITY // src: PC_PDB_2019 (name); the one value used here
-{
-    DETECTION_PRIORITY_NORMAL = 3
-};
 
 extern Actor* DAT_145aa4388; // the player
 

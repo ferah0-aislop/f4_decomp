@@ -6,6 +6,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14275f340
 namespace f4m_14275f340 {
@@ -21,7 +22,8 @@ class BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode : int;
     class StreamBuffer {
     public:
@@ -197,7 +199,8 @@ class BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode : int;
     class StreamBuffer {
     public:

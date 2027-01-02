@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // @f4 0x1421e60e0
 namespace f4m_1421e60e0 {
@@ -461,12 +462,7 @@ public:
 namespace Scaleform {
 namespace GFx {
 using Render::PointF;
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId

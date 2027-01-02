@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140acb150
 namespace f4m_140acb150 {
@@ -892,7 +893,6 @@ BSTValueEventSink<MultiActivateUseRolloverEvent>::BSTEventValueData BSTValueEven
 
 // @f4 0x140acbba0
 namespace f4m_140acbba0 {
-enum COMMAND_TYPE {};
 
 template <class T>
 class BSTOptional

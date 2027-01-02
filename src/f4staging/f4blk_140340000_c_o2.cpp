@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "TBO_InstanceData.h"
+#include "ForEachResult.h"
 
 // @f4 0x14034c0b0
 namespace f4m_14034c0b0 {
@@ -635,8 +636,6 @@ class TESObjectWEAP {
 public:
     static TESObjectWEAP* FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod* apMod, BGSEquipSlot* apSlot, BSScrapArray<TESObjectWEAP*>* apAllMatchingA);
 };
-
-enum ForEachResult { FOREACH_STOP = 0, FOREACH_CONTINUE = 1 };
 
 struct WeaponArray {
     TESObjectWEAP** data;

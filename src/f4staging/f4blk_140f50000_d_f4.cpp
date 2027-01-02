@@ -16,6 +16,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "HandleManager.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f5d3b0
 namespace f4m_140f5d3b0 {
@@ -35,12 +36,6 @@ public:
     float ElapsedTime() const { return DAT_145ac7a08 - fTimeStamp; }   // src: PC_PDB_2019 0x14002a890 (kept copy)
 
     float fTimeStamp;
-};
-
-// src: PC_PDB_2019 (enum DETECTION_PRIORITY; 0 = no detection update, a reasoned name)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0
 };
 
 // Per-priority detection timings (8-byte entries indexed by DETECTION_PRIORITY): the delay added to the queued request

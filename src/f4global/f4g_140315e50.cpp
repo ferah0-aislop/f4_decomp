@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 namespace BSStringPool
 {
@@ -63,12 +64,6 @@ enum COMMAND_REFUSAL_TYPE
 enum DIALOGUE_TYPE
 {
     kDialogue_Misc = 4
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    kSubtype_Refuse = 0x14,
-    kSubtype_RefuseOwned = 0x16
 };
 
 enum SEX

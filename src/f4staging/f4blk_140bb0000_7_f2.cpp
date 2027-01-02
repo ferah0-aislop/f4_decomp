@@ -8,6 +8,8 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "IKeywordFormBase.h"
 #include "NiPointer.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140bb76f0
 namespace f4m_140bb76f0 {
@@ -23,21 +25,12 @@ struct BSAnimationGraphEvent;
 enum MENU_RENDER_CONTEXT
 {
 };
-enum UI_MESSAGE_RESULTS
-{
-};
 template <class T> class NiRect;
 
 namespace BGSInventoryListEvent
 {
     struct Event;
 }
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code passes)
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND = 0x6b
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerator the code passes)
 enum ACTOR_VALUE_MODIFIER

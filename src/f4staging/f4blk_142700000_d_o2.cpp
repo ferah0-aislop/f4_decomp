@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14270d040
 namespace f4m_14270d040 {
@@ -845,10 +846,7 @@ extern "C" TargetStruct* FUN_14270deb0(TargetStruct* self)
 namespace f4m_14270ded0 {
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
 }
 
 // Stand-in: only the virtual read slot is used here.

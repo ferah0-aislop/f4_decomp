@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "hkbNodeType.h"
 
 
 class hkbCharacter;
@@ -9,13 +10,6 @@ class hkbNode;
 class hkbGeneratorSyncInfo;
 class hkbBindableCollector;
 struct hkbNodeChildInfo;
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_UNKNOWN = 0,
-    HKB_NODE_TRANSITION_EFFECT_FIRST = 0x30,
-    HKB_NODE_TRANSITION_EFFECT_LAST = 0x3f
-};
 
 // src: Havok 2014.1.0 SDK, hkLocalArray.h
 template <typename T>

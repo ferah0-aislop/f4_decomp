@@ -3,6 +3,7 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandle.h"
 #include "FIGHT_REACTION.h"
+#include "PACK_TARG_TYPE.h"
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -39,8 +40,6 @@ class TESObjectCELL;
 class TESQuest;
 class AITargetContext;
 class BGSProcedureActivateExecState;
-
-enum PACK_TARG_TYPE {};
 
 class HandleManager;
 template<class T, class M> class BSPointerHandleManagerInterface {

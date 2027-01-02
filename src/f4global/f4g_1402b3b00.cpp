@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BSVisit_BSVisitControl.h"
 // src: PDB 1.10.155 0x1402b3b00 (the target)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots and template arguments of the stand-in types; template parameter names are ours; bytes no member names are gaps named by their offset)
 class BSCombinedTriShape;
@@ -348,12 +349,6 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
 }
 
 // src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, the members used, at their offsets, the size, 0xa0, gaps named by their offset)

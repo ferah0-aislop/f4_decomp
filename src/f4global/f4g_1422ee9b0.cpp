@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_TagType.h"
 
 namespace Scaleform
 {
@@ -117,8 +118,6 @@ class ResourceDataNode;
 class FontDataUseNode;
 class TempBindData;
 class TimelineIODef;
-
-enum TagType { Tag_DoAbc = 82 };
 
 // src: PC_PDB_2019 0x1422ee9b0
 struct TagInfo

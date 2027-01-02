@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x1409de020
 namespace f4m_1409de020 {
@@ -92,7 +93,6 @@ struct ViewCasterData {
  void* pShapeCastAVObject;
  unsigned int uiCollisionGroup;
 };
-enum ACTOR_LIFE_STATE { LIFE_STATE_ALIVE = 0 };
 struct ViewCasterUpdateData {
  ViewCasterData CurrentVCData;
  bool PlayerShouldActivate;

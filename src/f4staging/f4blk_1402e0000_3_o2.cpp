@@ -8,17 +8,16 @@
 #include <intrin.h>
 #include <new>
 #include "NiRefObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1402e3060
 namespace f4m_1402e3060 {
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
+    using ::BSVisit::SkipChildren;
 }
 
 class NiRTTI;

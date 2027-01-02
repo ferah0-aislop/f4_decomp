@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "INPUT_DEVICE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bbfa30
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -146,10 +147,8 @@ namespace UIUtils
 // src: PDB 1.10.155 (enumeration UserEvents::INPUT_CONTEXT_ID, the first enumerator)
 namespace UserEvents
 {
-    enum INPUT_CONTEXT_ID
-    {
-        ICI_MAIN_GAMEPLAY = 0
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::ICI_MAIN_GAMEPLAY;
 }
 
 // src: PDB 1.10.155 (class BSTArrayConstIterator: the member, the protected constructor the array uses, the destructor,

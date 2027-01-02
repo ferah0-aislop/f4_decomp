@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "TESFile.h"
 #include "BGSKeyword.h"
+#include "ChunkID.h"
 
 // @f4 0x1406110a0
 namespace f4m_1406110a0 {
@@ -524,11 +525,6 @@ void FUN_140611e70(int64_t argument1,int64_t argument2)
 
 // @f4 0x140611f80
 namespace f4m_140611f80 {
-enum ChunkID
-{
-    CHUNK_TRDA = 0x41445254,
-    CHUNK_TRDT = 0x54445254,
-};
 
 
 namespace BSStreamer

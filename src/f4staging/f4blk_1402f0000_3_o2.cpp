@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1402f3290
 namespace f4m_1402f3290 {
@@ -789,7 +790,9 @@ public:
     Arr<Entry> kParents;
 };
 
-namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop; }
 
 struct InnerLambda
 {

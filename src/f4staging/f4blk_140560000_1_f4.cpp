@@ -8,6 +8,7 @@
 #include "BGSSoundTagComponent.h"
 #include "BGSPreviewTransform.h"
 #include "BGSMod_Template_Items.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140561be0
 namespace f4m_140561be0 {
@@ -224,10 +225,6 @@ public:
     ~BSTSmartPointer();
 
     T* pObject;
-};
-
-enum ITEM_REMOVE_REASON {
-    IRR_NONE = 0
 };
 
 class TESObjectREFR {

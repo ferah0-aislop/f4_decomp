@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x14212f200
 namespace f4m_14212f200 {
@@ -888,10 +889,8 @@ namespace JPEG { class TablesHeader; }
 
 namespace GFx {
 
-enum TagType
-{
-    Tag_DefineBitsJpeg4 = 90
-};
+using ::Scaleform::GFx::TagType;
+using ::Scaleform::GFx::Tag_DefineBitsJpeg4;
 
 struct TagInfo
 {

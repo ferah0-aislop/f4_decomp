@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <vector>
+#include "bnet_Platform.h"
 
 // @f4 0x14262b030
 namespace f4m_14262b030 {
@@ -210,7 +211,15 @@ template<class T, bool Copyable = true> struct Optional {
 
 using _impl::FixedString;
 using _impl::FixedVector;
-enum Platform { Android, XboxOne, PlayStation4, Windows, IOS, Linux, BNet, NintendoNetwork };
+using ::bnet::Platform;
+using ::bnet::Android;
+using ::bnet::XboxOne;
+using ::bnet::PlayStation4;
+using ::bnet::Windows;
+using ::bnet::IOS;
+using ::bnet::Linux;
+using ::bnet::BNet;
+using ::bnet::NintendoNetwork;
 class UgcCreationInfo {
 public:
     FixedString<128> m_title;

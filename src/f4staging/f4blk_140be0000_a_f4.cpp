@@ -16,6 +16,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140bea0e0
 namespace f4m_140bea0e0 {
@@ -764,13 +765,6 @@ namespace InterfaceStrings
     const BSFixedString& QVignetteMenu();
     const BSFixedString& QRobotModMenu();
 }
-
-enum UI_MESSAGE_RESULTS
-{
-    UIMR_HANDLED = 0,
-    UIMR_IGNORE = 1,
-    UIMR_PASS_ON = 2
-};
 
 class IUIMessageData;
 

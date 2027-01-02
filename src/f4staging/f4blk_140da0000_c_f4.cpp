@@ -14,6 +14,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "DEFAULT_OBJECT.h"
+#include "FLY_STATE.h"
 
 // @f4 0x140dac560
 namespace f4m_140dac560 {
@@ -359,8 +362,6 @@ public:
     bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest>& request) const;
 };
 
-enum DEFAULT_OBJECT { kActionStartFlight = 0x4d, kTotalDefaultObjects = 0x18a };
-
 template <class T> class BSTSingletonImplicit {
 public:
     static T& QInstance();
@@ -370,8 +371,6 @@ class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSD
 public:
     TESForm* objects[kTotalDefaultObjects];
 };
-
-enum FLY_STATE { kTakingOff = 1 };
 
 class Actor : public TESObjectREFR {
 public:
@@ -463,11 +462,6 @@ class bhkNPCollisionObject
 public:
 	virtual void v00();
 	CFilter GetCollisionFilterInfo() const;
-};
-
-enum COL_LAYER
-{
-	COL_LAYER_UNIDENTIFIED = 0,
 };
 
 class bhkCharacterController : public bhkNPCollisionObject

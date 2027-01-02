@@ -7,6 +7,7 @@
 #include <string.h>
 #include "Actor.h"
 #include "TBO_InstanceData.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x1404cc030
 namespace f4m_1404cc030 {
@@ -484,7 +485,7 @@ extern __declspec(thread) bool DAT_146a8c830;  // condition logging enabled for 
 
 class Actor : public TESForm {};
 
-namespace PackageNS { enum CRIME_TYPE {}; }
+namespace PackageNS { using ::PackageNS::CRIME_TYPE; }
 
 class ProcessLists
 {

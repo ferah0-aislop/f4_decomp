@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140f70050
 namespace f4m_140f70050 {
@@ -734,10 +735,6 @@ namespace f4m_140f702d0 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class Actor;
-
-enum SIT_SLEEP_STATE : uint32_t
-{
-};
 
 class AIProcess
 {

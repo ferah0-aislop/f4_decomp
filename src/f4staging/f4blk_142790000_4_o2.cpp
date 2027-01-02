@@ -10,6 +10,7 @@
 #include <memory>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1427940a0
 namespace f4m_1427940a0 {
@@ -395,7 +396,8 @@ public:
 // src: PC_PDB_2019, PrepareStreamBuffer signature and BSStorage layout
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     class StreamBuffer
     {

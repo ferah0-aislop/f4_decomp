@@ -8,6 +8,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140163020
 namespace f4m_140163020 {
@@ -428,7 +429,9 @@ extern uint32_t DAT_1436d7af0;   // alpha-test reference used when the flora fla
 extern uint32_t DAT_1436d7ad8;   // alpha-test reference used when it is set
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {

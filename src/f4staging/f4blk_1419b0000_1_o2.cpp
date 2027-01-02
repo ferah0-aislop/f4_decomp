@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1419b1130
 namespace f4m_1419b1130 {
@@ -11,7 +12,6 @@ namespace f4m_1419b1130 {
 // field types, their members after offsets)
 
 struct hkGeometry;
-enum hkbNodeType {};
 
 class hkbProceduralBlenderGenerator
 {

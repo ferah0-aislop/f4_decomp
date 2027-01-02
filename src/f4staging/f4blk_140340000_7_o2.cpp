@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
+#include "ChunkID.h"
 
 // @f4 0x140347010
 namespace f4m_140347010 {
@@ -98,30 +99,6 @@ extern "C" void FUN_140347140(Cls_140347140* self)
 
 // @f4 0x140347220
 namespace f4m_140347220 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_MODD = 0x44444F4D,
-    CHUNK_MOSD = 0x44534F4D,
-    CHUNK_MODS = 0x53444F4D,
-    CHUNK_MODC = 0x43444F4D,
-    CHUNK_FULL = 0x4C4C5546,
-    CHUNK_SNAM = 0x4D414E53,
-    CHUNK_PFIG = 0x47494650,
-    CHUNK_PFPC = 0x43504650,
-    CHUNK_CNAM = 0x4D414E43,
-};
 
 class TESFile
 {

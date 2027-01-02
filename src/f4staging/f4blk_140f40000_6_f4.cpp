@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f46280
 namespace f4m_140f46280 {
@@ -30,10 +31,6 @@ public:
 
 enum GUN_STATE : int {
     GUN_STATE_IRONSIGHTS = 6
-};
-
-enum DEFAULT_OBJECT : int {
-    DEFAULT_OBJECT_ATTACK = 0x21
 };
 
 namespace ActionInput {

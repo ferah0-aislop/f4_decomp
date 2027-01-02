@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSFastNavmeshTriHandle.h"
+#include "VisitAction.h"
 
 // @f4 0x140856050
 namespace f4m_140856050 {
@@ -223,8 +224,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.entries() + index;
 }
 
-enum VisitAction { Stop, Continue };
-
 struct LocationPoint {
   float x, y, z;
 };
@@ -347,7 +346,6 @@ public:
 inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.size ? 0 : list.entries() + index;
 }
-enum VisitAction { Stop, Continue };
 
 struct LocationPoint {
   float x, y, z;

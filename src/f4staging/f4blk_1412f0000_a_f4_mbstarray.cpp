@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412fa1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16,7 +17,8 @@ namespace f4m_1412fa1e0 {
 class TESForm;
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {
@@ -345,7 +347,8 @@ namespace f4m_1412fa490 {
 class TESForm;
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {

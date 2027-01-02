@@ -23,6 +23,7 @@
 #include "TESBoundObject.h"
 #include "BSAutoWriteLock.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "COL_LAYER.h"
 
 // @f4 0x1402fe090
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -36,7 +37,6 @@ namespace f4m_1402fe090 {
 class NiNode;
 class BSGeometry;
 class bhkNPCollisionObject;
-enum COL_LAYER { COL_LAYER_UNIDENTIFIED = 0 };
 
 namespace BSContainer
 {

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1418a9130
 namespace f4m_1418a9130 {
@@ -400,8 +401,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobType {};
-enum hkbNodeType {};
 class hkbGeneratorPartitionInfo
 {
 public:

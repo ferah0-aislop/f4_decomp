@@ -6,6 +6,7 @@
 #include "Actor.h"
 #include "Setting.h"
 #include "ExtraDataList.h"
+#include "PACK_TARG_TYPE.h"
 
 class BGSKeyword;
 class HandleManager;
@@ -73,15 +74,6 @@ class AIProcess
 public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCommandingActor() const;   // 0x140e77d60
     void AddToProcedureIndexRunning(Actor* apActor, int aiIndex);                        // 0x140e2a800
-};
-
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REF = 0,
-    PACK_TARG_OBJECT = 1,
-    PACK_TARG_TYPE_ID = 2,
-    PACK_TARG_LINKED_REF = 3
 };
 
 class TESPackage;

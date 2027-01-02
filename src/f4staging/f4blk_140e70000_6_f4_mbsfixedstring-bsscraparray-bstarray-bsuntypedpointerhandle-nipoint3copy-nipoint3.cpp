@@ -26,6 +26,7 @@
 #include "TESObjectCELL.h"
 #include "BGSObjectInstance.h"
 #include "TBO_InstanceData.h"
+#include "PTYPE.h"
 
 // @f4 0x140e76110
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -70,12 +71,6 @@ enum SEX
 enum ENUM_FORM_ID
 {
     ACHR_ID = 0x41
-};
-
-// src: PDB 1.10.155 (the enumerator used here)
-enum PTYPE
-{
-    PTYPE_FOLLOW = 1
 };
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the dereference, getPtr, Acquire and Release)

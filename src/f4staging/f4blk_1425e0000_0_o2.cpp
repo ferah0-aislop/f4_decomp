@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "bnet_Platform.h"
 
 // @f4 0x1425e0030
 namespace f4m_1425e0030 {
@@ -380,7 +381,7 @@ namespace f4m_1425e0c80 {
 extern void* (*DAT_1465a34b8)(size_t size);  // src: reasoned, allocator pointer
 
 namespace bnet {
-enum Platform { PLATFORM_DUMMY };
+using ::bnet::Platform;
 class UgcAddReleaseNoteRequest {
 public:
     uint8_t pad[0x22668];

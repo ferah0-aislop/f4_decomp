@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426ef070
 namespace f4m_1426ef070 {
@@ -324,9 +325,8 @@ namespace f4m_1426ef6f0 {
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 // src: PC_PDB_2019 (class name)
 struct StreamBuffer {
     char pad00[0x10];

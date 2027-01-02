@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1420a5240
 namespace f4m_1420a5240 {
@@ -41,31 +42,7 @@ enum EdgeAAMode
 };
 
 // src: Render/Render_States.h:36-63 (full enum, transcribed)
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid
-};
+using ::Scaleform::Render::BlendMode;
 
 // src: Render/Render_Types2D.h:186 (Point), :344 (Rect), :817-819 (PointF, RectF)
 template <class T> class Point;

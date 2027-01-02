@@ -6,6 +6,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
@@ -16,9 +17,6 @@ struct MemoryContextScope {
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kErrorCode_None = 0
-};
 }
 
 // src: PC_PDB_2019 (class name)

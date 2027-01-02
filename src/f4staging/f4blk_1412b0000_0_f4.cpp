@@ -14,6 +14,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x1412b0130
 namespace f4m_1412b0130 {
@@ -572,11 +573,6 @@ namespace UIUtils
 {
 void PlayMenuSound(const char* name);
 }
-
-enum UI_MESSAGE_RESULTS
-{
-    kHandled = 0
-};
 
 class TESObjectREFR;
 class HandleManager;

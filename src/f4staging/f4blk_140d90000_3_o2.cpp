@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140d93bf0
 namespace f4m_140d93bf0 {
@@ -35,8 +36,6 @@ inline TESObjectREFR* ResolveTarget(const ObjectRefHandle& handle) {
     ResolveHandle_14000ac90(&handle.iBits, result);
     return result.object;
 }
-
-enum DEFAULT_OBJECT { kDefaultListenIdle = 0x54 };
 
 class BGSIdleCollection;
 

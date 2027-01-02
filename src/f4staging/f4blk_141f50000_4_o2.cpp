@@ -8,6 +8,8 @@
 #include <new>
 #include <intrin.h>
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141f540f0
 namespace f4m_141f540f0 {
@@ -508,7 +510,6 @@ namespace f4m_141f54770 {
 // src: PC_PDB_2019 0x141f54770 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-enum hkbNodeType {};
 class hkbStateMachine;
 
 class hkbNode
@@ -1233,8 +1234,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobType {};   // enumerators are not in the PDB facts
-enum hkbNodeType {};   // enumerators are not in the PDB facts
 // Havok/behavior/utilities/variables/hkvariabletweakinghelper.h:31  (size 0x88)
 class hkVariableTweakingHelper
 {

@@ -18,6 +18,9 @@
 #include "TESFaction.h"
 #include "TESWorldSpace.h"
 #include "MagicSystem_CastingSource.h"
+#include "DETECTION_PRIORITY.h"
+#include "PackageNS_CRIME_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e7ec20
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -38,46 +41,9 @@ enum ENUM_FORM_ID
 namespace PackageNS
 {
     // src: PDB 1.10.155 (enumerators)
-    enum CRIME_TYPE
-    {
-        CRIME_TYPE_NONE = -1,
-        CRIME_TYPE_STEAL = 0,
-        CRIME_TYPE_PICKPOCKET = 1,
-        CRIME_TYPE_TRESPASS = 2,
-        CRIME_TYPE_ATTACK = 3,
-        CRIME_TYPE_MURDER = 4,
-        CRIME_TYPE_ESCAPE = 5,
-        CRIME_TYPE_UNUSED = 6,
-        CRIME_TYPE_COUNT = 7
-    };
+    using ::PackageNS::CRIME_TYPE;
+    using ::PackageNS::CRIME_TYPE_TRESPASS;
 }
-
-// src: PDB 1.10.155 (enumerators)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5,
-    DETECTION_PRIORITY_COUNT = 6
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_WANT_TO_SIT = 1,
-    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_WANT_TO_STAND = 4,
-    SIT_SLEEP_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_WANT_TO_WAKE = 8,
-    SIT_SLEEP_COUNT = 9
-};
 
 class Actor;
 class TESObjectREFR;

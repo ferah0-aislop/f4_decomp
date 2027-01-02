@@ -5,6 +5,8 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1412ad040
 namespace f4m_1412ad040 {
@@ -55,11 +57,6 @@ MessageMenuManager::MessageMenuManager()
 
 // @f4 0x1412ada10
 namespace f4m_1412ada10 {
-// src: PDB 1.10.155
-enum WARNING_TYPES
-{
-	WARNING_TYPE_NONE = 0
-};
 
 class IMessageBoxCallback;
 
@@ -90,7 +87,6 @@ void MessageMenuManager::CreateOKMessage(const char *apHeaderText, const char *a
 // @f4 0x1412ada60
 namespace f4m_1412ada60 {
 class IMessageBoxCallback;
-enum WARNING_TYPES { kWarningDefault = 0 };
 
 class MessageMenuManager {
 public:
@@ -381,12 +377,6 @@ void MessageBoxMenu_1412ade80::FUN_1412ade80(const Params_1412ade80& params) {
 
 // @f4 0x1412adee0
 namespace f4m_1412adee0 {
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-};
 
 class IUIMessageData;
 

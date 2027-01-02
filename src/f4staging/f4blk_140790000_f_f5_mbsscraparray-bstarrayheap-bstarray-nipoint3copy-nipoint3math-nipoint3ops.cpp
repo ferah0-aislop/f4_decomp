@@ -19,6 +19,7 @@
 #include <math.h>
 #include <DirectXMath.h>
 #include "TESForm.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x14079f880
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -335,12 +336,6 @@ class PathingRequestFly : public BSPathingRequest
 // src: PC_PDB_2019 PathingRequestFlyTakeOff
 class PathingRequestFlyTakeOff : public PathingRequestFly
 {
-};
-
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_ACTION_FLY_START = 0x4d,
-    DEFAULT_OBJECT_ACTION_HOVER_START = 0x50
 };
 
 namespace PathBuilderFlight

@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
 #include "BSResource_ErrorCode.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413580b0
 namespace f4m_1413580b0 {
@@ -162,10 +163,9 @@ uint64_t FUN_141358480(uint64_t arg1)
 // @f4 0x1413584c0
 namespace f4m_1413584c0 {
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kErrorCode_None = 0,
-        kErrorCode_InvalidState = 1
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kErrorCode_None;
+    using ::BSStorageDefs::kErrorCode_InvalidState;
 
     enum SeekMode {
         kSeekMode_Set = 0,
@@ -263,11 +263,8 @@ namespace f4m_141358560 {
 void FUN_142936d38(void* dst, int val, size_t count);
 
 namespace BSStorageDefs {
-    enum ErrorCode : int {
-        NONE = 0,
-        PARAM_ERROR = 1,
-        NOTSUPPORTED = 2
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::NONE;
     enum SeekMode : int {
         BEGIN = 0,
         CUR = 1,
@@ -797,7 +794,8 @@ inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecreme
 inline long AtomicIncrement(volatile long* v) { long count = _InterlockedIncrement(v); return count; }
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 struct StreamBuffer_141358d40
@@ -949,10 +947,8 @@ extern "C" bool FUN_141358e00(Cls_141358e00* self, void* arg)
 namespace f4m_141358e80 {
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kSuccess = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kSuccess;
 
 	struct StreamBuffer
 	{

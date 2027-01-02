@@ -12,6 +12,8 @@
 #include "TESFaction.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_LOC_TYPE.h"
 
 // @f4 0x140726010
 namespace f4m_140726010 {
@@ -322,16 +324,6 @@ extern uint32_t DAT_1438cce04;
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
 
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
-};
-
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
 enum PACK_INTERRUPT_LOCATION
 {
@@ -457,16 +449,6 @@ extern uint32_t DAT_1438cce04;
 
 // src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
 
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
-};
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
 enum PACK_INTERRUPT_LOCATION
@@ -921,33 +903,6 @@ class BGSKeyword;
 class PackageLocation;
 
 // src: PDB 1.10.155
-enum PACK_LOC_TYPE
-{
-	PLT_NONE = -1,
-	PLT_REFERENCE = 0,
-	PLT_CELL = 1,
-	PLT_CURRLOC = 2,
-	PLT_EDITORLOC = 3,
-	PLT_OBJECT = 4,
-	PLT_TYPE = 5,
-	PLT_LINKEDREF = 6,
-	PLT_FIRSTLOC = 7,
-	PLT_REF_ALIAS = 8,
-	PLT_LOC_ALIAS = 9,
-	PLT_INTERRUPT_DATA = 10,
-	PLT_PACK_DATA_TARGET = 11,
-	PLT_SELF = 12,
-	PLT_EDITOR_CELL = 13,
-	PLT_REF_COLLECTION = 14
-};
-
-// src: PDB 1.10.155
-enum PACKAGE_OBJECT_TYPE
-{
-	POTYPE_NONE = 0
-};
-
-// src: PDB 1.10.155
 enum PACK_INTERRUPT_LOCATION
 {
 	PIL_NONE = -1
@@ -1162,11 +1117,6 @@ public:
     bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)
@@ -1594,11 +1544,6 @@ class TESNPC : public TESForm
 public:
     uint8_t pad20[0x68 - 0x20];
     TESActorBaseData actorData;     // 68
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_LOCATION)

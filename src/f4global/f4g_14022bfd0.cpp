@@ -8,16 +8,7 @@
 #include "TESObjectCELL.h"
 #include "ExtraDataList.h"
 #include "CFilter.h"
-
-enum COL_LAYER
-{
-    L_UNIDENTIFIED = 0x00,
-    L_STATIC = 0x01,
-    L_TRIGGER = 0x0c,
-    L_TERRAIN = 0x0d,
-    L_NONCOLLIDABLE = 0x0f,
-    L_ACTORZONE = 0x16
-};
+#include "COL_LAYER.h"
 
 static const unsigned char kFormTypeMSTT = 0x26;
 static const unsigned char kFormTypeFLOR = 0x29;

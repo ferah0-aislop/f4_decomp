@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f49040
 namespace f4m_141f49040 {
@@ -293,7 +294,6 @@ template void hkArrayBase<hkRefPtr<hkbClientCharacterState> >::removeAt(int inde
 
 // @f4 0x141f49290
 namespace f4m_141f49290 {
-enum hkbNodeType { HKB_NODE_TYPE_COMPUTE_WORLD_FROM_MODEL_MODIFIER = 0x67 };
 class hkBool {
 public:
     hkBool() {}

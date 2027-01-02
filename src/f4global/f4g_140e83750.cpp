@@ -3,18 +3,11 @@
 #include "AIProcess.h"
 #include "BSFaceGenAnimationData.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // AIProcess::ProcessUseFurniture_MiddleHigh (AIProcess_MiddleHigh.obj)  // src: PC_PDB_2019 0x140e83750
 // Runs an actor's use of a piece of furniture: resolves the middle-high process's current furniture
 // handle, compares it with the reference the actor was told to use, and drives the sit/sleep state.
-
-enum SIT_SLEEP_STATE   // src: PDB 1.10.155
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_COUNT = 9
-};
 
 class TESFurniture;
 

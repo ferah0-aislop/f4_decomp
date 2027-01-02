@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141d920c0
 namespace f4m_141d920c0 {
@@ -591,12 +592,10 @@ int FUN_141d92970(Node* node, Context* context)
 namespace f4m_141d92a50 {
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
+using ::BSVisit::kSkipChildren;
 }
 
 class NiNode;

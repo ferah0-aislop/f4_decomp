@@ -5,6 +5,8 @@
 #include <string.h>
 #include "Scaleform_Render_ImageUse.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x14214c0f0
 namespace f4m_14214c0f0 {
@@ -138,16 +140,12 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enum EventType, the one event used here)
-        enum EventType
-        {
-            Event_DIPaletteMap = 0x14
-        };
+        using ::Scaleform::Render::EventType;
+        using ::Scaleform::Render::Event_DIPaletteMap;
 
         // src: PDB 1.10.155 (enum BlendMode, the one mode used here)
-        enum BlendMode
-        {
-            Blend_OverwriteAll = 0x10
-        };
+        using ::Scaleform::Render::BlendMode;
+        using ::Scaleform::Render::Blend_OverwriteAll;
 
         // src: PDB 1.10.155 (enum ImageUse, the one value used here)
         using ::Scaleform::Render::ImageUse;

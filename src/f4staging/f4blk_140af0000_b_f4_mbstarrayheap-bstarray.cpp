@@ -20,6 +20,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "TESBoundObject.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140afb3f0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -47,7 +48,6 @@ template <class T> class NiRect;
 namespace BGSInventoryListEvent { struct Event; }
 namespace BSStringPool { class Entry; }
 enum MENU_RENDER_CONTEXT {};
-enum UI_MESSAGE_RESULTS {};
 
 void* operator new(size_t auiSize);
 

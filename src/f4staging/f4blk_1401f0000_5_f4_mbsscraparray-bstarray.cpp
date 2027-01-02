@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1401f5900
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,11 +32,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
-};
-
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
 };
 
 // src: PC_PDB_2019 (TESObjectREFR: the handle reference object at 0x20)

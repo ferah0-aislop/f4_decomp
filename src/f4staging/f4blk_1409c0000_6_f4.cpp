@@ -21,6 +21,7 @@
 #include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "CFilter.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1409c60c0
 namespace f4m_1409c60c0 {
@@ -687,7 +688,9 @@ public:
 // The captureless callback lambda passed to FindOrCreateNode.
 void FUN_1409c6960(NiAVObject* apObject, NiNode* apNode);
 
-namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop; }
 
 // Closure of the lambda in PassengerInteraction.cpp (all captures by reference): a node visitor that creates the
 // passenger attach node under the first node it is given and stops.

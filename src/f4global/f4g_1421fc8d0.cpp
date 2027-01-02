@@ -3,6 +3,7 @@
 // Note: volatile is copied from the library's own declaration: LoadingCanceled (GFx/GFx_MovieDef.h:524).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_TagType.h"
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -104,14 +105,6 @@ public:
 };
 
 namespace GFx {
-
-enum TagType
-{
-    Tag_EndFrame = 1,
-    Tag_SWF_TagTableEnd = 92,
-    Tag_GFX_TagTableBegin = 1000,
-    Tag_GFX_TagTableEnd   = 1010
-};
 
 struct TagInfo
 {

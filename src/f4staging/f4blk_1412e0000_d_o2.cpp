@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <memory>
 #include "TESForm.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412ed080
 namespace f4m_1412ed080 {
@@ -395,9 +396,8 @@ bool MagicEffectApplyFilter::PassesFilter(const TESObjectREFR& aCaster, const Ef
 // @f4 0x1412ed930
 namespace f4m_1412ed930 {
 namespace BSStorageDefs {
-enum ErrorCode {
-    kErrorNone
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kErrorNone;
 }
 
 // The buffer a storage writes through when it is buffered.
@@ -637,10 +637,8 @@ namespace MemoryManager
 
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kOK = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kOK;
 
 	enum SeekMode
 	{

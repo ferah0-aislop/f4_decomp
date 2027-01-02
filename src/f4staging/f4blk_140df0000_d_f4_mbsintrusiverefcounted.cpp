@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140dfd310
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -121,8 +122,6 @@ public:
 namespace ActorSounds {
     void RefreshWeaponIdleSound(const Actor&, const Weapon&, BGSEquipIndex);
 }
-
-enum BIPED_OBJECT { kWeapon = 41 };
 
 class BipedAnim : public BSIntrusiveRefCounted {
 public:

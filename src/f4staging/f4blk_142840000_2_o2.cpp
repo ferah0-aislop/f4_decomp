@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "NiColorA.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142842000
 namespace f4m_142842000 {
@@ -338,11 +339,8 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BS_VISIT_CONTINUE = 0,
-        BS_VISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BS_VISIT_CONTINUE;
 }
 
 

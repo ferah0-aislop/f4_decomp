@@ -23,6 +23,7 @@
 #include "BGSObjectInstance.h"
 #include "NiUpdateData.h"
 #include "REMOVE_TYPE.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts,
 // virtual slots and template arguments of the stand-in types; template parameter names are ours as
@@ -55,17 +56,6 @@ __forceinline void* operator new(size_t aSize) // the allocation is inlined at i
 {
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
-};
 
 
 // a .data global with no name in the shared map: the default equip index (DAT_1458e2998, src: PDB 1.10.155)

@@ -5,6 +5,8 @@
 #include "Scaleform_Render_ImageStorage.h"
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 
 
 // @f4 0x1423fdcb0
@@ -413,31 +415,7 @@ namespace Scaleform { namespace Render {
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
+using ::Scaleform::Render::BlendMode;
 }}
 namespace Scaleform { namespace Render {
 class RenderBuffer : public NewOverrideBase<StatRender_TextureManager_Mem>, public RefCountVImpl
@@ -559,33 +537,7 @@ namespace Scaleform { namespace Render {
 class BundleIterator;
 }}
 namespace Scaleform { namespace Render {
-enum EventType
-{
-    Event_InitHAL,
-    Event_Frame,
-    Event_Scene,
-    Event_BeginScene,
-    Event_Display,
-    Event_Clear,
-    Event_Mask,
-    Event_PopMask,
-    Event_MaskClear,
-    Event_DrawPrimitive,
-    Event_DrawComplex,
-    Event_RenderTarget,
-    Event_Filter,
-    Event_ApplyBlend,
-    Event_ApplyDepthStencil,
-    Event_DrawableImage,
-    Event_DICxform,
-    Event_DICompare,
-    Event_DICopyPixels,
-    Event_DIMerge,
-    Event_DIPaletteMap,
-    Event_DIThreshold,
-    Event_DICopyback,
-    Event_Count
-};
+using ::Scaleform::Render::EventType;
 class RenderEvent
 {
 };
@@ -1206,31 +1158,7 @@ namespace Scaleform { namespace Render {
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
+using ::Scaleform::Render::BlendMode;
 }}
 namespace Scaleform { namespace Render {
 class RenderBuffer : public NewOverrideBase<StatRender_TextureManager_Mem>, public RefCountVImpl
@@ -1351,33 +1279,7 @@ namespace Scaleform { namespace Render {
 class BundleIterator;
 }}
 namespace Scaleform { namespace Render {
-enum EventType
-{
-    Event_InitHAL,
-    Event_Frame,
-    Event_Scene,
-    Event_BeginScene,
-    Event_Display,
-    Event_Clear,
-    Event_Mask,
-    Event_PopMask,
-    Event_MaskClear,
-    Event_DrawPrimitive,
-    Event_DrawComplex,
-    Event_RenderTarget,
-    Event_Filter,
-    Event_ApplyBlend,
-    Event_ApplyDepthStencil,
-    Event_DrawableImage,
-    Event_DICxform,
-    Event_DICompare,
-    Event_DICopyPixels,
-    Event_DIMerge,
-    Event_DIPaletteMap,
-    Event_DIThreshold,
-    Event_DICopyback,
-    Event_Count
-};
+using ::Scaleform::Render::EventType;
 class RenderEvent
 {
 };

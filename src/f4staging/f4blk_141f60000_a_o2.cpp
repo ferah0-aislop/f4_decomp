@@ -4,6 +4,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141f6a1e0
 namespace f4m_141f6a1e0 {
@@ -829,10 +830,6 @@ __m128 FUN_141f6aaf0(float r)
 
 // @f4 0x141f6ac10
 namespace f4m_141f6ac10 {
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_BS_LIMB_IK_MODIFIER_141f6ac10 = 0x73
-};
 
 // src: PC_PDB_2019 0x1418bb520
 class hkbNode

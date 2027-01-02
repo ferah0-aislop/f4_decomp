@@ -10,6 +10,7 @@
 #include <memory>
 #include <new>
 #include <string.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 extern void FUN_142788f50(const void* apArg, int* apOut);
 extern void FUN_142790e30(BSScript::ErrorLogger* apLogger, const void* apLambda, const char* asFilename, BSScript::ErrorLogger::Severity aeSeverity);
@@ -37,12 +38,6 @@ struct MemoryContextScope
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        NONE = 0,
-        FAILED = 1,
-        NOTSUPPORTED = 2
-    };
 
     enum SeekMode
     {

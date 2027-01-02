@@ -17,6 +17,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESFile.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1403ed0f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -265,8 +266,6 @@ inline bool TESObjectREFR::GetStartsDead() const {
         return true;
     return false;
 }
-
-enum PROCESS_TYPE {};
 
 class ProcessLists {
 public:

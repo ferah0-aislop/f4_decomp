@@ -9,6 +9,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include <new>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSStorageDefs_ErrorCode.h"
 inline BSFixedString::operator const char*() const { return QString(); }
 inline bool operator==(const BSFixedString& lhs, const BSFixedString& rhs) { return lhs.pData == rhs.pData; }
 inline const BSFixedString& BSShaderDataEmptyPath() {
@@ -19,7 +20,6 @@ inline const BSFixedString& BSFixedString::QEmptyString() {
     return BSShaderDataEmptyPath();
 }
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess };
 enum SeekMode { kBeginning, kCurrent, kEnd };
 }
 class BSStorage {

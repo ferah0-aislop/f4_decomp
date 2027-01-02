@@ -12,6 +12,8 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f49510
 namespace f4m_140f49510 {
@@ -756,7 +758,6 @@ struct ActorVTable {
     void* preceding[201];
     void (*DrawWeaponMagicHands)(Actor*, bool);
 };
-enum ATTACK_STATE_ENUM {};
 class Actor {
 public:
     ActorVTable* methods;
@@ -786,7 +787,6 @@ public:
 };
 class PipboyManager { public: void PlayPipboyLoadHolotapeAnim(BGSNote*, bool) throw(); };
 namespace PowerArmor { bool QActorInPowerArmor(const Actor&) throw(); }
-enum DEFAULT_OBJECT { InterruptRight = 40, ReloadAction = 108 };
 class ActionInput { public: enum ACTIONPRIORITY { Normal = 2 }; };
 class PlayerControls { public: bool DoAction(DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY) throw(); };
 extern ViewCasterBase* DAT_1458e2b30;

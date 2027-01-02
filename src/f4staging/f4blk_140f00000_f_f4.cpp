@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "BGSSaveLoadScrapBuffer.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f0f190
 namespace f4m_140f0f190 {
@@ -354,11 +355,6 @@ public:
     short sDetectionLevel;     // +0x4c, name is a guess
     short sAltDetectionLevel;  // +0x4e, name is a guess
     unsigned int uiFlags;      // +0x50, name is a guess
-};
-
-enum DETECTION_PRIORITY
-{
-    kDetectionPriorityHighest = 3   // src: reasoned
 };
 
 class Actor : public TESObjectREFR

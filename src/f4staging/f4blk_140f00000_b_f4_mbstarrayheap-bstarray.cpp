@@ -13,6 +13,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "PTYPE.h"
 
 // @f4 0x140f0b9b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -389,21 +390,6 @@ public:
 
     uint8_t unknown000[0x18];
     BSTArray<FollowerInfo, BSTArrayHeapAllocator> ActorFollowerArray; // 18
-};
-
-// src: PDB 1.10.155 (enumeration)
-enum PTYPE
-{
-    PTYPE_NONE = -1,
-    PTYPE_EXPLORE = 0,
-    PTYPE_FOLLOW = 1,
-    PTYPE_ESCORT = 2,
-    PTYPE_EAT = 3,
-    PTYPE_SLEEP = 4,
-    PTYPE_WANDER = 5,
-    PTYPE_TRAVEL = 6,
-    PTYPE_ACCOMPANY = 7,
-    PTYPE_COUNT = 0x2d
 };
 
 // src: PDB 1.10.155 (struct, the members; the size, 0xc)

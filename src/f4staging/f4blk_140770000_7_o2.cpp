@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <stdlib.h>
+#include "BSCRC32_ForceCaseMode.h"
 
 // @f4 0x140777050
 namespace f4m_140777050 {
@@ -669,8 +670,7 @@ uint32_t FUN_140777a40()
 namespace f4m_140777a70 {
 namespace BSCRC32 {
 // src: modding community (Buffout 4 PDB)
-enum ForceCaseMode {
-};
+using ::BSCRC32::ForceCaseMode;
 
 // BSCRC32::GenerateCRC(uint&,char*,ForceCaseMode,uint)  src: modding community (Buffout 4 PDB)
 void FUN_141b10470(uint32_t& crc, const char* text, ForceCaseMode mode, uint32_t seed);

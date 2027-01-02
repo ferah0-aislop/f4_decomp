@@ -5,16 +5,11 @@
 #include "hkcdRay.h"
 #include "hkAabb16.h"
 #include <intrin.h>
+#include "BSVisit_BSVisitControl.h"
+#include "COL_LAYER.h"
 
 // @f4 0x140fda430
 namespace f4m_140fda430 {
-enum COL_LAYER
-{
-    L_UNIDENTIFIED = 0x00,
-    L_BIPED = 0x08,
-    L_DEADBIP = 0x20,
-    L_BIPED_NO_CC = 0x21
-};
 
 enum BIPED_PART
 {
@@ -24,12 +19,8 @@ enum BIPED_PART
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
 }
 
 class CFilter

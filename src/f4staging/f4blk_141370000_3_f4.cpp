@@ -8,6 +8,8 @@
 #include <type_traits>
 #include <windows.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1413730b0
 namespace f4m_1413730b0 {
@@ -258,7 +260,7 @@ namespace f4m_141373ab0 {
 class BSStorage;
 class GameVM;
 namespace BSStorageDefs {
-enum ErrorCode {};
+using ::BSStorageDefs::ErrorCode;
 }
 void FUN_141373ab0(uint8_t *self,uint8_t *a1);
 class BSStorage {
@@ -491,10 +493,6 @@ extern const void* const DAT_142d92b08[];
 class ExitToMainMenuCallback : public IMessageBoxCallback {
 public:
     ExitToMainMenuCallback() { pVTable = DAT_142d92b08; }
-};
-
-enum WARNING_TYPES {
-    WARNING_SAVE_LOAD = 6
 };
 
 class MessageMenuManager {

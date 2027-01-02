@@ -5,6 +5,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "BSTArray_inst.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1405df8a0
 namespace f4m_1405df8a0 {
@@ -262,11 +263,6 @@ struct BranchTopicsHashMap
 {
     uint8_t pad00[0x08];
     BSTScatterTable<BranchTopicsTraits> m_table;    // 08
-};
-
-// src: PC_PDB_2019
-enum DIALOGUE_TYPE
-{
 };
 
 // src: PC_PDB_2019
@@ -573,11 +569,6 @@ struct BranchTopicsHashMap
 };
 
 // src: PC_PDB_2019
-enum DIALOGUE_TYPE
-{
-};
-
-// src: PC_PDB_2019
 struct DIALOGUE_DATA
 {
     uint8_t cFlags;             // 00
@@ -850,11 +841,6 @@ struct BranchTopicsHashMap
 {
     uint8_t pad00[0x08];
     BSTScatterTable<BranchTopicsTraits> m_table;    // 08
-};
-
-// src: PC_PDB_2019
-enum DIALOGUE_TYPE
-{
 };
 
 // src: PC_PDB_2019
@@ -1207,11 +1193,6 @@ struct BranchTopicsHashMap
 
     uint8_t pad00[0x08];
     BSTScatterTable<BranchTopicsTraits> m_table;    // 08
-};
-
-// src: PC_PDB_2019
-enum DIALOGUE_TYPE
-{
 };
 
 // src: PC_PDB_2019

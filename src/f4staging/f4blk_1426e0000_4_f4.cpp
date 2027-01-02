@@ -6,6 +6,7 @@
 #include <new>
 #include <stdlib.h>
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426e43a0
 namespace f4m_1426e43a0 {
@@ -264,9 +265,8 @@ public:
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
-enum ErrorCode {
-    kNoError = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 }
 
 // src: PC_PDB_2019 (class name)

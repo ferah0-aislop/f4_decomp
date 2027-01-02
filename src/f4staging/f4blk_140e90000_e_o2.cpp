@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e9e490
 namespace f4m_140e9e490 {
@@ -373,8 +374,6 @@ public:
 private:
     T* pointer;
 };
-
-enum SIT_SLEEP_STATE { kNormal };
 
 class ActorState {
 public:

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include "hkbNodeType.h"
 
 // @f4 0x141ecf090
 namespace f4m_141ecf090 {
@@ -150,7 +151,6 @@ hkObj* target_141ecf160(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ecf1c0
 namespace f4m_141ecf1c0 {
-enum hkbNodeType { HKB_NODE_TYPE_DETECT_CLOSE_TO_GROUND_MODIFIER = 0x5c };
 
 struct hkBool
 {

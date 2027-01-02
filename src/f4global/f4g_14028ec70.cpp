@@ -1,11 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "TESFile.h"
-
-enum ChunkID
-{
-    CHUNK_RDOB = 0x424F4452,
-};
+#include "ChunkID.h"
 
 
 void FUN_141b0f450(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton

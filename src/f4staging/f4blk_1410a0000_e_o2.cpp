@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x1410ae0e0
 namespace f4m_1410ae0e0 {
@@ -709,8 +710,6 @@ public:
     uint8_t pad00[0xd0];
     NiPoint3 pos;
 };
-
-enum ACTOR_LOS_LOCATION { kDefault = 0 };
 
 class CombatUtilities {
 public:

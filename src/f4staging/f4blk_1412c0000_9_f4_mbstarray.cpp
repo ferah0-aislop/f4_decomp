@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412c9950
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -110,9 +111,7 @@ public:
 }
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kNone
-};
+using ::BSStorageDefs::ErrorCode;
 }
 
 class BSStorage : public BSIntrusiveRefCounted {

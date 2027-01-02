@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
+#include "WARNING_TYPES.h"
 
 // @f4 0x140b78010
 namespace f4m_140b78010 {
@@ -249,11 +250,6 @@ public:
 
     void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { DynamicMemoryManagementPol::Deallocate(apMemory); }
-};
-
-// The kinds of message box.  src: f4decomp_symbols.json (Create_VariableButtons)
-enum WARNING_TYPES {
-    WARNING_TYPE_REPORT_MOD = 0x14
 };
 
 // Shows message boxes.  src: f4decomp_symbols.json (Create_VariableButtons)

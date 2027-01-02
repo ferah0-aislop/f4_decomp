@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1423f0000_b_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x1423fb1a0
@@ -98,7 +99,9 @@ typedef Matrix2x4<float> Matrix2F;
 
 class Texture;
 
-enum BlendMode { Blend_Overwrite = 15, Blend_OverwriteAll = 16 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Overwrite;
+using ::Scaleform::Render::Blend_OverwriteAll;
 
 class HAL
 {

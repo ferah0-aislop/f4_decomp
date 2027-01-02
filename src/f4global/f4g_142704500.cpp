@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 int BSsprintf(char* apDest, unsigned __int64 auiDestSize, const char* apFormat, ...);
 
@@ -46,9 +47,6 @@ public:
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kNone = 0
-    };
     struct StreamBuffer {
         unsigned char pad00[0x10];
         unsigned char* pCurr;

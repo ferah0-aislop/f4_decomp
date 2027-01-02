@@ -6,6 +6,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e80ba0
 namespace f4m_140e80ba0 {
@@ -19,8 +21,6 @@ class TESObjectCELL;
 class TESPackage;
 class TESWorldSpace;
 
-enum SIT_SLEEP_STATE {};
-enum PROCESS_TYPE {};
 
 
 

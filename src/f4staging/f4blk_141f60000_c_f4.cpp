@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f6cae0
 namespace f4m_141f6cae0 {
@@ -13,7 +14,6 @@ public:
  hkArray<hkbBindable*> m_cachedBindables;
  hkBool m_areBindablesCached,m_hasEnableChanged;
 };
-enum hkbNodeType { NODE_BS_LOOK_AT_MODIFIER=116 };
 class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 public:

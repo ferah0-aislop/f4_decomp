@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x142789020
 namespace f4m_142789020 {
@@ -508,7 +509,7 @@ uint32_t Argument::GetBitStreamSize(uint32_t auiLocalVarBits, uint32_t auiMember
 // @f4 0x1427898e0
 namespace f4m_1427898e0 {
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
 struct StreamBuffer {
   size_t Capacity;
   MemoryManager::AutoScrapBuffer Buffer;

@@ -26,6 +26,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include "FORM.h"
 #include "MEM_CONTEXT.h"
+#include "DIALOGUE_TYPE.h"
+#include "PROCESS_TYPE.h"
 
 // Thread-local flags and context (DAT_146a8c9c0 declared in Setting.h)
 extern __declspec(thread) bool DAT_146a8c6f8;     // TESDataHandler::bHotLoading
@@ -78,16 +80,6 @@ enum CHUNK_ID
     EDID_ID = 0x44494445,
     ONAM_ID = 0x4d414e4f,
     TNAM_ID = 0x4d414e54
-};
-
-enum DIALOGUE_TYPE
-{
-    DT_PLAYERDIALOGUE = 0
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_LOW = 3
 };
 
 class BGSAddonNode;

@@ -6,6 +6,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141341290
 namespace f4m_141341290 {
@@ -49,7 +50,8 @@ extern "C" Obj_141341290* FUN_141341290(Obj_141341290* self, Obj_141341290* src)
 namespace f4m_141341380 {
 // GameScript::`anonymous namespace'::SavePathingCallbackFunctor::operator()
 // src: PC_PDB_2019 0x141341380
-namespace BSStorageDefs { enum ErrorCode { kSuccess = 0 }; }
+namespace BSStorageDefs { using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess; }
 
 struct StreamBuffer_14140edc0
 {

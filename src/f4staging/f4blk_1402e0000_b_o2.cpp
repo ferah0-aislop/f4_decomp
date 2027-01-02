@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSResource_ErrorCode.h"
+#include "ChunkID.h"
 
 // @f4 0x1402eb200
 namespace f4m_1402eb200 {
@@ -164,21 +165,6 @@ void FUN_1402eb2b0(ListOwner* owner)
 
 // @f4 0x1402eb3e0
 namespace f4m_1402eb3e0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-};
 
 class TESFile
 {

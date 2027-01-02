@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "BIPED_OBJECT.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -109,7 +110,7 @@ class TargetEntry;
 // src: PDB 1.10.155 (the nested struct BGSInventoryListEvent::Event, declared only)
 struct BGSInventoryListEvent { struct Event; };
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
-enum BIPED_OBJECT;
+
 enum RESET_3D_FLAGS;
 enum ITEM_REMOVE_REASON;
 enum IO_TASK_PRIORITY;
@@ -134,26 +135,6 @@ enum TEMP_EFFECT_TYPE
     REFERENCE_EFFECT_SHADER = 10,
     MAGIC_SUMMON_EFFECT = 11,
     TEMP_EFFECT_TYPE_COUNT = 12
-};
-
-// src: PDB 1.10.155 (enumeration BIPED_OBJECT: the enumerators the code uses)
-enum BIPED_OBJECT
-{
-    BO_NONE = -1,
-    BIPED_OBJECT_EDITOR_COUNT = 0x20,
-    BO_WEAPON_HAND = 0x20,
-    BO_WEAPON_SWORD = 0x21,
-    BO_WEAPON_DAGGER = 0x22,
-    BO_WEAPON_AXE = 0x23,
-    BO_WEAPON_MACE = 0x24,
-    BO_WEAPON_TWO_HAND_MELEE = 0x25,
-    BO_WEAPON_BOW = 0x26,
-    BO_WEAPON_STAFF = 0x27,
-    BO_QUIVER = 0x28,
-    BO_WEAPON_GUN = 0x29,
-    BO_WEAPON_GRENADE = 0x2a,
-    BO_WEAPON_MINE = 0x2b,
-    BIPED_OBJECT_COUNT = 0x2c
 };
 
 // src: PDB 1.10.155 (struct BSIntrusiveRefCounted: member, IncRef and DecRef)

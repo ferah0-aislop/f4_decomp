@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "ACTOR_LIFE_STATE.h"
 
 class ActorMover;
 class BGSAction;
@@ -126,18 +127,6 @@ struct RadioReceiverData {
     bool bInRange;
 };
 }
-
-enum ACTOR_LIFE_STATE {
-    ACTOR_LIFE_ALIVE = 0,
-    ACTOR_LIFE_DYING = 1,
-    ACTOR_LIFE_DEAD = 2,
-    ACTOR_LIFE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_REANIMATE = 4,
-    ACTOR_LIFE_RECYCLE = 5,
-    ACTOR_LIFE_RESTRAINED = 6,
-    ACTOR_LIFE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_BLEEDOUT = 8
-};
 
 struct MemoryContextTracker {
     explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }

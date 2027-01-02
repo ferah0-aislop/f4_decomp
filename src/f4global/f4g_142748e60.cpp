@@ -16,6 +16,7 @@
 #include <memory>
 #include "MEM_CONTEXT.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(unsigned __int64 aSize)
@@ -453,10 +454,6 @@ namespace BSScript { namespace Internal { class AttachedScript; class EventRelay
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
 
     enum SeekMode
     {

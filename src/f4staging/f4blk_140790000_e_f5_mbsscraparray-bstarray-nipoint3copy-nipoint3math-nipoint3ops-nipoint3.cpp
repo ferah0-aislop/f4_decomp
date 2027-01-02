@@ -19,6 +19,7 @@
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
 #include "NiMatrix3.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14079ee80
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -138,12 +139,6 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle)
 
 extern const NiPoint3 DAT_145c08da0;
 extern void FUN_1424cb2c0(const IMovementState *self, NiPoint3 &arAngles, bool abHeadingOnly);
-enum PROCESS_TYPE {
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
-};
 // AIProcess::GetOccupiedFurniture (the handle comes back through the result slot)
 extern RefHandle* FUN_140e75370(const AIProcess* apProcess, RefHandle* apResult);
 extern RefHandle DAT_1438cce04;   // null handle

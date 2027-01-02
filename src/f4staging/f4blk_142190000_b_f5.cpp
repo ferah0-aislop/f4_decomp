@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x14219b900
 namespace f4m_14219b900 {
@@ -772,7 +773,7 @@ private:
 };
 template <int Stat> class RefCountCollector;
 bool StrictEqual(const Value& x, const Value& y);
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
 inline
 bool Value::operator ==(const Value& other) const
 {

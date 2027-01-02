@@ -5,6 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413773f0
 namespace f4m_1413773f0 {
@@ -163,10 +164,8 @@ namespace f4m_1413779c0 {
 // src: PC_PDB_2019 (BSStorageDefs::ErrorCode, BSStorageDefs::StreamBuffer)
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     class StreamBuffer
     {
@@ -388,7 +387,7 @@ bool GameVM::SaveDelayFunctorQueue(
 // @f4 0x141377f20
 namespace f4m_141377f20 {
 namespace BSStorageDefs {
-enum ErrorCode { OK = 0 };
+using ::BSStorageDefs::ErrorCode;
 struct StreamBuffer {
     uint64_t Capacity;
     void* Buffer;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14134b5e0
 namespace f4m_14134b5e0 {
@@ -14,10 +15,8 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kErrorNone;
 
     // Buffer that collects small writes before they reach the file.
     class StreamBuffer

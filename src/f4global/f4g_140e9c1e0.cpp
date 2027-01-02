@@ -14,6 +14,7 @@
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
 #include "TESFaction.h"
+#include "PTYPE.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -497,12 +498,6 @@ public:
 
 class TESNPC : public TESActorBase
 {
-};
-
-// src: PDB 1.10.155 (enumeration PTYPE: the enumerator this function passes)
-enum PTYPE
-{
-    PTYPE_ALARM = 0x15
 };
 
 // src: PDB 1.10.155 (class AIProcess; GetOccupiedFurniture, the shared map has no name at this address)

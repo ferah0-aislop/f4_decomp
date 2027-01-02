@@ -1,6 +1,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <stddef.h>
+#include "hkbNodeType.h"
 
 class hkbVariableBindingSet : public hkReferencedObject
 {
@@ -15,9 +16,6 @@ class hkbBindable : public hkReferencedObject
     virtual ~hkbBindable();
 };
 class hkbNodeInfo;
-enum hkbNodeType
-{
-};
 class hkbNode : public hkbBindable
 {
   public:

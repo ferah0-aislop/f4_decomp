@@ -12,6 +12,7 @@
 #include "BGSObjectInstance.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BIPED_OBJECT.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 typedef NiPointer<TESObjectREFR> RefPointer;
@@ -61,7 +62,6 @@ class MagicCaster;
 class MagicTarget;
 class TESActorBase;
 class BSFaceGenNiNode;
-enum BIPED_OBJECT : int { BIPED_OBJECT_QUIVER = 40 };
 enum IO_TASK_PRIORITY : int;
 enum ITEM_REMOVE_REASON : int;
 namespace MagicSystem {

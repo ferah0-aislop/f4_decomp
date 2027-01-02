@@ -6,14 +6,11 @@
 #include "BSFixedString.h"
 #include "NiColor.h"
 #include "NiColorA.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140ec70e0
 namespace f4m_140ec70e0 {
 // src: PC_PDB_2019 0x140ec70e0 (`anonymous namespace'::HandleShowTutorialMenu, Game/AI/PlayerCharacter.cpp)
-
-enum DEFAULT_OBJECT
-{
-};
 
 class ActorValueInfo;
 

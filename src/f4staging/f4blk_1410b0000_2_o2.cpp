@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <malloc.h>
 #include "Setting.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1410b2080
 namespace f4m_1410b2080 {
@@ -173,10 +174,6 @@ class Actor;
 class CombatGroup {
 public:
     bool IsTarget(Actor* apActor) const;
-};
-
-enum DETECTION_PRIORITY {
-    DETECTION_PRIORITY_VERY_LOW = 1
 };
 
 class TESObjectREFR {

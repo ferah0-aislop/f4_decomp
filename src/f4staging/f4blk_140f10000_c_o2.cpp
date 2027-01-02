@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140f1c030
 namespace f4m_140f1c030 {
@@ -877,7 +878,6 @@ class BGSDefaultObjectManager {
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-enum SIT_SLEEP_STATE { Sitting = 3 };
 class AIProcess {
   public:
     void SetFurniture(Actor &, ObjectRefHandle) throw();
@@ -1113,7 +1113,6 @@ public:
 };
 extern BGSDefaultObjectManager &FUN_14006b2a0() throw();
 
-enum SIT_SLEEP_STATE { Standing, SitExit = 4, SleepExit = 8 };
 class ActorState {
 public:
   virtual void StateSlot0();

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "TESObjectCELL.h"
+#include "BSVisit_BSVisitControl.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -370,7 +371,6 @@ struct UpdateGeometryBoundFunc {
 };
 }
 namespace BSVisit {
-enum BSVisitControl { kContinue, kStop };
 template <class Functor> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor& visitor);
 }
 extern void FUN_14040c060(TESObjectREFR* self, const NiPoint3& arPoint);

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
+#include "DEFAULT_OBJECT.h"
 
 // src: PC_PDB_2019 0x1406d46e0
 
@@ -23,10 +24,6 @@ class TESPackage;
 struct LOADED_REF_DATA;
 class BGSInventoryList;
 class BSFixedString;
-
-enum DEFAULT_OBJECT
-{
-};
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
 template <class T0> struct BSTSmartPointerIntrusiveRefCount;

@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "Scaleform_Render_EventType.h"
 
 // src: PC_PDB_2019 0x1423f5030 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -162,11 +163,6 @@ namespace Scaleform
 
     namespace Render
     {
-        // src: PDB 1.10.155 (enum EventType, the one event used here)
-        enum EventType
-        {
-            Event_DrawableImage = 0xf
-        };
 
         // src: PDB 1.10.155 (class template Size: the converting operator builds the other element type from the two members)
         template <class T>

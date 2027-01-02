@@ -38,6 +38,8 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "PROCESS_TYPE.h"
 
 class TESRace;
 
@@ -707,7 +709,6 @@ static inline void InitiateGetUpPackage(Actor *apActor) {
 }
 
 extern bool FUN_140d79b00(Actor *self, bool abIncludeMount);         // Actor::IsInSittingSleepingState
-enum ATTACK_STATE_ENUM {};
 extern ATTACK_STATE_ENUM FUN_140e007c0(const Actor *self, BGSEquipIndex aEquipIndex); // Actor::GetAttackState
 extern bool FUN_140dff2b0(const Actor *self);                         // Actor::IsInActiveCombat
 extern void FUN_140dafad0(Actor *self, const NiPoint3 &arPoint, float afAngleTolerance, float afRotationSpeed,
@@ -814,7 +815,6 @@ public:
 class BGSProcessContext;
 class ActorPackage;
 class IVisitProcedures;
-enum PROCESS_TYPE {};
 class IProcedureTreeExecState {
 public:
   virtual ~IProcedureTreeExecState();

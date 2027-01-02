@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1403ee040
 namespace f4m_1403ee040 {
@@ -410,17 +412,6 @@ class BGSDialogueBranch;
 class BGSKeyword;
 class DialogueItem;
 class TESObjectREFR;
-
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_MISC = 7,
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DIALOGUE_SUBTYPE_PLAYER_GREETING = 0x58,   // names assumed
-    DIALOGUE_SUBTYPE_GREETING = 0x76,
-};
 
 // src: PC_PDB_2019 (BSSimpleList<T>)
 template <class T>

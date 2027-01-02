@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSEventNotifyControl.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140eed3d0
 namespace f4m_140eed3d0 {
@@ -159,8 +160,6 @@ struct BSTOptional {
 // src: modding community (Buffout 4 PDB)
 class PlayerCommandTypeEvent;
 // src: modding community (Buffout 4 PDB)
-enum COMMAND_TYPE {
-};
 template <class Event>
 struct BSTValueRequestEvent;
 

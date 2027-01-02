@@ -4,6 +4,7 @@
 #include <string.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x1421a6020
 namespace f4m_1421a6020 {
@@ -534,7 +535,9 @@ private:
     Extra   Bonus;
     VU      value;
 };
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
+using ::Scaleform::GFx::AS3::undefined3;
+using ::Scaleform::GFx::AS3::false3;
 CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
 }}}
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -759,12 +762,9 @@ namespace Scaleform
         namespace AS3
         {
             // src: PDB 1.10.155 (enum values)
-            enum Boolean3
-            {
-                undefined3 = 0,
-                true3 = 1,
-                false3 = 2
-            };
+            using ::Scaleform::GFx::AS3::Boolean3;
+            using ::Scaleform::GFx::AS3::undefined3;
+            using ::Scaleform::GFx::AS3::false3;
 
             // src: PDB 1.10.155 (member, constructors, destructor, conversion, DoNotCheck)
             class CheckResult

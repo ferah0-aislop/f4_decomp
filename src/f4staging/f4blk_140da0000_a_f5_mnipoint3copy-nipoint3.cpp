@@ -9,6 +9,7 @@
 #include <math.h>
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140daabe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -16,10 +17,6 @@
 namespace f4m_140daabe0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-enum ACTOR_LOS_LOCATION {
-    ACTOR_LOS_NONE = 0,
-};
 
 class Actor;
 class HandleManager;

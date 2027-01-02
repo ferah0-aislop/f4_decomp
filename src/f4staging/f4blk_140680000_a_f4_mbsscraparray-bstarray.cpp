@@ -13,6 +13,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "MEM_CONTEXT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14068afc0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -169,7 +170,8 @@ extern bool DAT_143733d88;
 extern bool DAT_143733da0;
 
 namespace BSVisit {
-    enum BSVisitControl { kContinue, kStop };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
     template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, F& arFunctor);
 }
 

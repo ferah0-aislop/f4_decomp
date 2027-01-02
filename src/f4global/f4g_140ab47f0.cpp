@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 inline void* operator new(size_t, void* a_where) { return a_where; }
 inline void operator delete(void*, void*) {}
@@ -16,7 +17,6 @@ inline bool IsActionSet(CopyEventDataAction eActionFlag, CopyEventDataAction eFl
 
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kInputContextNone = 0 };
 }
 
 class ShowRolloverParameters {

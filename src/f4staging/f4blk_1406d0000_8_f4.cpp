@@ -11,6 +11,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406d8430
 namespace f4m_1406d8430 {
@@ -445,11 +446,6 @@ public:
 };
 
 extern BGSAIOperationsMeter* DAT_145a01710;
-
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-};
 
 class TESObjectREFR
 {

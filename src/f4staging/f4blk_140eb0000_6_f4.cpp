@@ -17,55 +17,14 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "COMMAND_TYPE.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140eb6050
 namespace f4m_140eb6050 {
 // src: PC_PDB_2019 0x140eb6050 (function name)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PDB 1.10.155 (enumeration COMMAND_TYPE)
-enum COMMAND_TYPE
-{
-    COMMAND_NONE = 0,
-    COMMAND_CALL = 1,
-    COMMAND_FOLLOW = 2,
-    COMMAND_MOVE = 3,
-    COMMAND_ATTACK = 4,
-    COMMAND_INSPECT = 5,
-    COMMAND_RETRIEVE = 6,
-    COMMAND_STAY = 7,
-    COMMAND_RELEASE = 8,
-    COMMAND_HEAL = 9,
-    COMMAND_ASSIGN = 10,
-    COMMAND_RIDE = 11,
-    COMMAND_ENTER = 12,
-    COMMAND_COUNT = 13
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_TYPE)
-enum DIALOGUE_TYPE
-{
-    DT_COMMANDDIALOGUE = 1,
-    DT_FAVORS = 4
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_SUBTYPE)
-enum DIALOGUE_SUBTYPE
-{
-    DST_COMMANDDIALOGUE_CALL = 4,
-    DST_COMMANDDIALOGUE_FOLLOW = 5,
-    DST_COMMANDDIALOGUE_MOVE = 6,
-    DST_COMMANDDIALOGUE_ATTACK = 7,
-    DST_COMMANDDIALOGUE_INSPECT = 8,
-    DST_COMMANDDIALOGUE_RETRIEVE = 9,
-    DST_COMMANDDIALOGUE_STAY = 10,
-    DST_COMMANDDIALOGUE_RELEASE = 11,
-    DST_COMMANDDIALOGUE_HEAL = 14,
-    DST_COMMANDDIALOGUE_ASSIGN = 15,
-    DST_COMMANDDIALOGUE_ENTER = 16,
-    DST_FAVOR_AGREE = 19,
-    DST_FAVOR_REFUSE = 20
-};
 
 // src: PDB 1.10.155 (enumeration OBJECT_ACTION)
 enum OBJECT_ACTION
@@ -473,25 +432,6 @@ void PlayerCharacter::SayCommand()
 namespace f4m_140eb63a0 {
 // src: PC_PDB_2019 0x140eb63a0 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PDB 1.10.155 (enumeration COMMAND_TYPE)
-enum COMMAND_TYPE
-{
-    COMMAND_NONE = 0,
-    COMMAND_CALL = 1,
-    COMMAND_FOLLOW = 2,
-    COMMAND_MOVE = 3,
-    COMMAND_ATTACK = 4,
-    COMMAND_INSPECT = 5,
-    COMMAND_RETRIEVE = 6,
-    COMMAND_STAY = 7,
-    COMMAND_RELEASE = 8,
-    COMMAND_HEAL = 9,
-    COMMAND_ASSIGN = 10,
-    COMMAND_RIDE = 11,
-    COMMAND_ENTER = 12,
-    COMMAND_COUNT = 13
-};
 
 class HandleManager;
 struct BSActiveGraphIfInactiveEvent;

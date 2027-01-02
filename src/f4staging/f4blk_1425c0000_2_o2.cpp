@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <new>
 #include <xutility>
+#include "bnet_Platform.h"
 
 // @f4 0x1425c2000
 namespace f4m_1425c2000 {
@@ -58,7 +59,7 @@ struct _Container_base0
 }
 
 namespace bnet {
-enum Platform {};
+using ::bnet::Platform;
 }
 
 extern void* (*DAT_1465a34b8)(size_t);

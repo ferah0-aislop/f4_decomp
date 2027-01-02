@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142300000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x142304090
@@ -346,12 +347,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators)
-        enum ShapePathType
-        {
-            Shape_EndShape = 0,
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2
-        };
+        using ::Scaleform::Render::ShapePathType;
+        using ::Scaleform::Render::Shape_NewPath;
 
         // src: PDB 1.10.155 (members, constructor)
         struct ShapePosInfo
@@ -1200,12 +1197,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators)
-        enum ShapePathType
-        {
-            Shape_EndShape = 0,
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2
-        };
+        using ::Scaleform::Render::ShapePathType;
+        using ::Scaleform::Render::Shape_NewPath;
 
         // src: PDB 1.10.155 (members, constructor)
         struct ShapePosInfo

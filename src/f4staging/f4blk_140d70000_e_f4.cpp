@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d7e0e0
 namespace f4m_140d7e0e0 {
@@ -46,8 +47,6 @@ public:
             vtable->DeleteThis(this);
     }
 };
-
-enum SIT_SLEEP_STATE { kNormal };
 
 class ActorState {
     struct VirtualTable {

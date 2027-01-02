@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140e83600
 namespace f4m_140e83600 {
@@ -29,11 +30,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     char cData030[0xb0];
     TESBoundObject* pObjectReference;   // 0xe0
-};
-
-enum PACKAGE_OBJECT_TYPE
-{
-    PACKAGE_OBJECT_TYPE_NONE = 0,
 };
 
 enum PACK_TARG_TYPE

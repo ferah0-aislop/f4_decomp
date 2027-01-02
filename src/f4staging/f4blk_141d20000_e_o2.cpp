@@ -8,6 +8,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "BSSpinLock.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141d2e120
 namespace f4m_141d2e120 {
@@ -1052,7 +1053,9 @@ uint32_t Traverse_141d2ec40(NiAVObject_141d2ec40* obj, Functor_141d2ec40& fn) {
 // @f4 0x141d2ed10
 namespace f4m_141d2ed10 {
 namespace BSVisit {
-enum BSVisitControl { Continue = 0, Stop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 }
 
 struct Visitor {

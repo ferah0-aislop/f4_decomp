@@ -3,13 +3,13 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x14172b3e0
 namespace f4m_14172b3e0 {
 // src: PC_PDB_2019 0x14172b3e0
 
 class hkbContext;
-enum hkbNodeType { HKB_NODE_TYPE_DUMMY };
 
 class hkbNodeChildInfo
 {

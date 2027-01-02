@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142310000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_TagType.h"
 
 
 // @f4 0x14231bfb0
@@ -125,10 +126,8 @@ namespace Scaleform
     namespace GFx
     {
         // src: PDB 1.10.155 (enum, the shape tag with the stroke extensions)
-        enum TagType
-        {
-            Tag_DefineShape4 = 83
-        };
+        using ::Scaleform::GFx::TagType;
+        using ::Scaleform::GFx::Tag_DefineShape4;
 
         // src: PDB 1.10.155 (class template, the logging base)
         template <class Owner>

@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140f6b1d0
 namespace f4m_140f6b1d0 {
@@ -63,11 +64,6 @@ public:
     BGSEquipIndex() : uiIndex(0) {}
 
     unsigned int uiIndex;
-};
-
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_SWING = 2
 };
 
 namespace BGSAudio

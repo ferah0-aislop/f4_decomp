@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x14214e410
 namespace f4m_14214e410 {
@@ -210,10 +211,8 @@ namespace Scaleform
             int Flags;
         };
 
-        enum EventType
-        {
-            Event_RenderTarget = 11
-        };
+        using ::Scaleform::Render::EventType;
+        using ::Scaleform::Render::Event_RenderTarget;
 
         class RenderEvent
         {

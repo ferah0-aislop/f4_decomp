@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <new>
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 class AIProcess;
 class BGSInventoryItem;
@@ -39,8 +40,6 @@ struct MemoryContextScope {
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 
 class IUIMessageData {
 public:

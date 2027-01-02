@@ -14,6 +14,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x1412710d0
 namespace f4m_1412710d0 {
@@ -867,11 +868,6 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_RESET = 2,
     UI_MESSAGE_HIDE = 3,
     UI_MESSAGE_USER_EVENT = 7
-};
-
-// How a menu handled a message.  src: PC_PDB_2019 UI_MESSAGE_RESULTS
-enum UI_MESSAGE_RESULTS {
-    UI_MESSAGE_RESULT_HANDLED = 0
 };
 
 // A message to a menu.  src: PC_PDB_2019 UIMessage (layout)

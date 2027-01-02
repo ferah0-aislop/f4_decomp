@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ecd830
 namespace f4m_141ecd830 {
@@ -250,8 +251,6 @@ hkObj* target_141ecd9e0(hkObj* self, uint32_t flags) {
 namespace f4m_141ecda60 {
 // src: PC_PDB_2019 0x141ecda60 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 extern char DAT_142e9dc68[];
 
@@ -656,11 +655,6 @@ public:
 	hkBool(bool b) : m_bool(static_cast<char>(b)) {}
 
 	char m_bool;
-};
-
-enum hkbNodeType
-{
-	HKB_NODE_TYPE_COMBINE_TRANSFORMS_MODIFIER = 0x43
 };
 
 class __declspec(novtable) hkbNode

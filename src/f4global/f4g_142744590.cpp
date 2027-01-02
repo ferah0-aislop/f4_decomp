@@ -3,9 +3,9 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
     char* pBuffer;     // +0x00
     char* pEnd;        // +0x08

@@ -26,6 +26,7 @@
 #include <math.h>
 #include <new>
 #include <DirectXMath.h>
+#include "PROCESS_TYPE.h"
 
 template<class T0, class T1> class BSTArray;
 class BSNavmeshInfo;
@@ -142,9 +143,6 @@ public:
     uint64_t unk08;
     uint64_t unk10;
 };
-
-// src: PC_PDB_2019 PROCESS_TYPE
-enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1, PROCESS_TYPE_HIGH = 0, PROCESS_TYPE_MIDDLE_HIGH = 1, PROCESS_TYPE_MIDDLE_LOW = 2, PROCESS_TYPE_LOW = 3 };
 
 // src: PC_PDB_2019 Actor (IMovementState at 0x128 through ActorState)
 class Actor : public TESObjectREFR, public MagicTarget, public IMovementState

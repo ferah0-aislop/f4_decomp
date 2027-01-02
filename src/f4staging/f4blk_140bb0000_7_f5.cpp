@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x140bb77b0
 namespace f4m_140bb77b0 {
@@ -41,9 +42,6 @@ public:
     float fValue;                   // 0x38
     float fHeldDownSecs;            // 0x3C
 };
-
-// The kinds of dialogue line an actor can speak.
-enum DIALOGUE_SUBTYPE {};
 
 // A living form; the player is one.
 class Actor

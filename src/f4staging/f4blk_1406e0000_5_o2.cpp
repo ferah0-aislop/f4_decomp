@@ -6,6 +6,7 @@
 #include <atomic>
 #include <stdint.h>
 #include <new>
+#include "FLY_STATE.h"
 
 // @f4 0x1406e5000
 namespace f4m_1406e5000 {
@@ -281,13 +282,6 @@ namespace f4m_1406e5200 {
 class TESObjectCELL;
 class TESWorldSpace;
 class BGSPackageDataList;
-
-enum FLY_STATE {
-    FLY_STATE_NONE,
-    FLY_STATE_TAKEOFF,
-    FLY_STATE_CRUISING,
-    FLY_STATE_HOVERING
-};
 
 class Actor;
 struct ActorVtbl {

@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c4840
 namespace f4m_1401c4840 {
@@ -63,7 +64,6 @@ int FUN_1401c4890(Ref_1401c4890* ref)
 
 // @f4 0x1401c4cd0
 namespace f4m_1401c4cd0 {
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 enum ENUM_FORM_ID { kNONE = 0 };
 
 class NiAVObject;

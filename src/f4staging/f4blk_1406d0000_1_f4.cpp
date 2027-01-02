@@ -12,6 +12,8 @@
 #include "HandleManager.h"
 #include "BGSInventoryItem.h"
 #include "BSReadWriteLock.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406d1740
 namespace f4m_1406d1740 {
@@ -242,18 +244,6 @@ public:
   virtual bool IsValid() const;
 };
 
-enum PACK_TARG_TYPE {
-  PACK_TARG_REF = 0,
-  PACK_TARG_OBJECT = 1,
-  PACK_TARG_OBJ_TYPE = 2,
-  PACK_TARG_LINKED_REF = 3,
-  PACK_TARG_REF_ALIAS = 4,
-  PACK_TARG_INTERRUPT_DATA = 5,
-  PACK_TARG_SELF = 6,
-  PACK_TARG_KEYWORD = 7,
-  PACK_TARG_UNKNOWN = 8
-};
-enum PACKAGE_OBJECT_TYPE {};
 
 class AITargetContext {
 public:

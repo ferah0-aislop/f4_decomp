@@ -13,6 +13,8 @@
 #include "WEAPON_STATE.h"
 #include "BSFixedString.h"
 #include "BSPointerHandle.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140d91410
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -43,16 +45,6 @@ class ViewCasterBase;
 enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_0 = 0
-};
-
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_7 = 7
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DIALOGUE_SUBTYPE_75 = 0x75
 };
 
 namespace BSStringPool

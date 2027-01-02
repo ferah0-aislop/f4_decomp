@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x1409b50a0
 namespace f4m_1409b50a0 {
@@ -170,17 +171,6 @@ public:
     void Set(int aiFlag, bool abSet) { if (abSet) Flags |= (1 << aiFlag); else Flags &= ~(1 << aiFlag); }
 
     T Flags;    // 0x00
-};
-
-// src: PDB 1.10.155 (enumeration: the values the code uses)
-enum DIALOGUE_SUBTYPE
-{
-    DST_COMBAT_ORDER_FALLBACK = 0x25,
-    DST_COMBAT_ORDER_ADVANCE = 0x26,
-    DST_COMBAT_ORDER_FLANK = 0x27,
-    DST_COMBAT_ORDER_TAKE_COVER = 0x28,
-    DST_COMBAT_PROVIDE_SUPPORT = 0x2b,
-    DST_COUNT = 0x7d
 };
 
 // src: PDB 1.10.155 (base CombatSharedObject, members, the nested enumeration TYPE, QFlag, SetFlag and StartedSuppression; the size, 0x38)

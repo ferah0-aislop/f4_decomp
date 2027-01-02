@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14140e300
 namespace f4m_14140e300 {
@@ -466,7 +467,8 @@ void FUN_14140ed50(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TES
 namespace f4m_14140edc0 {
 // GameScript::`anonymous namespace'::SetScaleFunctor::SaveImpl
 // src: PC_PDB_2019 0x14140edc0
-namespace BSStorageDefs { enum ErrorCode { kSuccess = 0 }; }
+namespace BSStorageDefs { using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess; }
 
 struct StreamBuffer_14140edc0
 {

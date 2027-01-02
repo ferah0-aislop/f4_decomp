@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include <string.h>
+#include "BSVisit_BSVisitControl.h"
 
 // BSTArray's iterator and its range-for begin and end (the shared template has no members)
 class BSTArrayIteratorBase {
@@ -236,7 +237,6 @@ struct TESObjectREFRSlots {
 extern BSFixedString DAT_145a01298;   // the hair highlight extra data's name
 
 namespace BSVisit {
-enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP = 1 };
 }
 
 namespace BSFaceGenUtils {

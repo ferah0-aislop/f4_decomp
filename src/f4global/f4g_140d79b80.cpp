@@ -2,12 +2,11 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 extern unsigned int DAT_1438cce04;    // the null handle bits
-
-enum PROCESS_TYPE { kHigh = 0, kMiddleHigh = 1, kMiddleLow = 2, kLow = 3 };
 
 // src: PC_PDB_2019 (class key); only what this function needs
 class AIProcess {

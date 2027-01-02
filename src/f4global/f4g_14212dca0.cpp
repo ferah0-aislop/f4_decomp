@@ -2,6 +2,8 @@
 // src: PC_PDB_2019 0x14212dca0
 // Note: Stream::ReadU16 uses __forceinline, which is what the library's SF_INLINE on it (GFx_Stream.h:93) expands to on MSVC (Kernel/SF_Types.h:388).
 
+#include "Scaleform_GFx_TagType.h"
+
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -126,13 +128,6 @@ public:
     enum { VerboseParse = 0x01 };
     unsigned ParseFlags;
     bool    IsVerboseParse() const { return (ParseFlags & VerboseParse) != 0; }
-};
-
-enum TagType
-{
-    Tag_FileAttributes = 69,
-    Tag_ExporterInfo = 1000,
-    Tag_GFX_TagTableBegin = 1000
 };
 
 struct TagInfo

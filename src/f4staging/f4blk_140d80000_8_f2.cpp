@@ -3,11 +3,11 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d888c0
 namespace f4m_140d888c0 {
 enum FALLOUT_BEHAVIORS { kTalk = 1 };
-enum SIT_SLEEP_STATE { kNormal = 0, kSitting = 3 };
 
 class ActorState
 {

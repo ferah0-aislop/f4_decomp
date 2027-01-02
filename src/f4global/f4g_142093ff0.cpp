@@ -3,6 +3,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // Q14: forced inline: the members marked __forceinline stand for the library's own inline macro. The number on a marked line is
 // the size of VM::ExecuteCode when that one marker is taken off (13460 bytes with it; 8124 without all 86).
@@ -151,7 +152,6 @@ class VSBase;
 class Value;
 struct TypeInfo;
 namespace ClassTraits { class Traits; }
-enum Boolean3 { undefined3 = 0, true3 = 1, false3 = 2 };
 
 // src: PDB 1.10.155 (class, member Result, the constructors, the destructor, operator bool)
 class CheckResult {

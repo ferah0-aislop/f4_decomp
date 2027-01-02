@@ -19,6 +19,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "PLAYER_ACTION.h"
 #include "TESCondition.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x14058e330
 namespace f4m_14058e330 {
@@ -571,7 +572,6 @@ struct PLAYER_TARGET_LOC
     uint64_t uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48, uiUnknown50, uiUnknown58;   // meaning unknown
 };
 struct BSSoundHandle { uint64_t uiUnknown00; };   // layout not modelled
-enum DEFAULT_OBJECT {};
 class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
 class IMovementPlayerControlsFilter { public: virtual ~IMovementPlayerControlsFilter(); };
 class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;

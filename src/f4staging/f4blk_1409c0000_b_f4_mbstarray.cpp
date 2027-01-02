@@ -11,6 +11,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1409cb8b0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -28,12 +29,6 @@ class TESForm;
 class TESObjectARMO;
 class TESObjectREFR;
 struct INSTANCE_FILTER;
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0
-};
 
 namespace BSContainer
 {

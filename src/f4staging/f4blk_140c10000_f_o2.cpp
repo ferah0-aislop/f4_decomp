@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "UI_MESSAGE_TYPE.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140c1f010
 namespace f4m_140c1f010 {
@@ -676,7 +677,6 @@ public:
     BSGamepadDevice* FUN_141b2bfd0();  // QGamepad
 };
 
-enum DEFAULT_OBJECT { kActionPipboyOpen = 0x7d };
 namespace ActionInput {
 enum ACTIONPRIORITY { kActionPriorityTry = 1 };
 }

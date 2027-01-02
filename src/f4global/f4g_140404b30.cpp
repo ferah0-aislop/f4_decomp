@@ -17,6 +17,7 @@
 #include "TESObjectCELL.h"
 #include "NiUpdateData.h"
 #include "BGSDestructibleObjectForm.h"
+#include "PROCESS_TYPE.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -398,7 +399,6 @@ public:
     unsigned char eModelState;                                // 0x10a
     bool bPredestroyed;                                       // 0x10b
 };
-enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
 class Actor : public TESObjectREFR {
 public:
     PROCESS_TYPE GetCurrentProcessType() const;

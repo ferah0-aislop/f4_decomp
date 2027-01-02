@@ -9,6 +9,7 @@
 #include <new>
 #include "BGSLocalizedString.h"
 #include "TESFullName.h"
+#include "ChunkID.h"
 
 // @f4 0x1404bd050
 namespace f4m_1404bd050 {
@@ -43,30 +44,6 @@ void FUN_1404bd050(Cls1404bd050* p1)
 
 // @f4 0x1404bd0b0
 namespace f4m_1404bd0b0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_FULL = 0x4C4C5546,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_CNAM = 0x4D414E43,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_ONAM = 0x4D414E4F,
-    CHUNK_SNAM = 0x4D414E53,
-    CHUNK_VNAM = 0x4D414E56,
-    CHUNK_UNAM = 0x4D414E55,
-};
 
 class TESFile
 {

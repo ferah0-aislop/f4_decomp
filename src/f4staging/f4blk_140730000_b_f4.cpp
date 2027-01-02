@@ -15,6 +15,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "RequestAction.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14073b180
 namespace f4m_14073b180 {
@@ -104,8 +105,6 @@ public:
 private:
     T* object;
 };
-
-enum PROCESS_TYPE { kHighProcess = 0 };
 
 class Actor : public TESObjectREFR {
 public:

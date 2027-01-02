@@ -18,6 +18,8 @@
 #include "BGSMod_Template_Items.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1403280d0
 namespace f4m_1403280d0 {
@@ -516,16 +518,6 @@ class BGSSoundDescriptorForm;
 class BGSDialogueBranch;
 class AIProcess;
 class ProcessLists;
-
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_MISC = 7  // guess: the misc dialogue group (value from this call)
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DIALOGUE_SUBTYPE_ACTIVATE = 122  // guess: the activate greeting (value from this call)
-};
 
 // Only the members this function needs. The virtual functions before Activate (slot 64)
 // are not called here and were not identified: their names are slot numbers only.

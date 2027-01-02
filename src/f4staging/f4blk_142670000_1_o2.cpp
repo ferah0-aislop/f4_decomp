@@ -4,6 +4,7 @@
 #include <new>
 #include <vector>
 #include <stdexcept>
+#include "bnet_Platform.h"
 
 // @f4 0x142671020
 namespace f4m_142671020 {
@@ -163,10 +164,7 @@ extern void (*DAT_1465a34c0)(void* a_ptr);
 
 namespace bnet
 {
-enum Platform
-{
-    PlatformNone = 0
-};
+using ::bnet::Platform;
 }
 
 template <>

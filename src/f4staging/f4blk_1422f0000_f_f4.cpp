@@ -4,6 +4,7 @@
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_TagType.h"
 
 
 // @f4 0x1422ff6e0
@@ -118,10 +119,7 @@ namespace Scaleform
         class LoadProcess;
         class MovieBindProcess;
 
-        enum TagType
-        {
-            Tag_End
-        };
+        using ::Scaleform::GFx::TagType;
 
         struct TagInfo
         {

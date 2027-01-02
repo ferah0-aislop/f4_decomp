@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140f0a2d0
 namespace f4m_140f0a2d0 {
@@ -149,7 +150,7 @@ inline ActorHandle GetActorHandle(Actor *actor) {
 }
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_TYPE_NONE = -1 };
+using ::PackageNS::CRIME_TYPE;
 }
 
 class Crime {

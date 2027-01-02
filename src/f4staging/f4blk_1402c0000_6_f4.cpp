@@ -5,6 +5,8 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1402c6170
 namespace f4m_1402c6170 {
@@ -31,19 +33,6 @@ enum SCENE_ACTION_PLAYER_RESPONSE_TYPE
     SAPR_QUESTION = 3,
     SAPR_COUNT = 4,
     SAPR_NONE = 4
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerator)
-enum DIALOGUE_TYPE
-{
-    DT_PLAYERDIALOGUE = 0
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum DIALOGUE_SUBTYPE
-{
-    DST_PLAYERDIALOGUE_CUSTOM = 0,
-    DST_PLAYERDIALOGUE_PLAYER_RUMOR = 2
 };
 
 

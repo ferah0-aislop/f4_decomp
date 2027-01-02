@@ -17,6 +17,7 @@
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "DEFAULT_OBJECT.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t auiSize)
@@ -151,13 +152,6 @@ enum SEX
     SEX_MALE = 0,
     SEX_FEMALE = 1,
     SEX_COUNT = 2
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators used here)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_ACTIVATE = 0x2b,
-    DO_ACTION_LARGE_MOVEMENT_DELTA = 0x4c
 };
 
 // src: PDB 1.10.155 (struct, the members and the constructors)

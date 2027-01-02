@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BGSInventoryItem.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140de61a0
 namespace f4m_140de61a0 {
@@ -574,8 +575,6 @@ uint32_t FUN_140de63a0(char* arg0, char* arg1)
 // @f4 0x140de64e0
 namespace f4m_140de64e0 {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
 
 
 class TESPackage

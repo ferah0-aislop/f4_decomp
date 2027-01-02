@@ -12,6 +12,7 @@
 #include "BSSimpleList.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "VisitAction.h"
 
 // @f4 0x140f04000
 namespace f4m_140f04000 {
@@ -469,8 +470,6 @@ inline bool IsHandleValid(ActorHandle aHandle) {
     return false;
   return (rEntry.pObject->m_uiRefCount >> 11) == iIndex;
 }
-
-enum VisitAction { Stop, Continue };
 
 struct RemoveStaleHandle {
   VisitAction operator()(const ActorHandle &handle, bool &remove) const {

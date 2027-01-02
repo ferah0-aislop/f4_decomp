@@ -7,6 +7,9 @@
 #include "BaseExtraList.h"
 #include "ExtraDataList.h"
 #include "BGSLocation.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d9b2c0
 namespace f4m_140d9b2c0 {
@@ -27,16 +30,6 @@ struct BSTDefaultScatterTable;
 template <class Key, class Value, class Table>
 class BSTHashMap;
 
-enum PROCESS_TYPE {
-    kNoProcess = -1,
-    kHighProcess = 0,
-    kMiddleHighProcess = 1,
-    kMiddleLowProcess = 2,
-    kLowProcess = 3
-};
-
-enum SIT_SLEEP_STATE { kNormal = 0, kPreserveSitSleepState = 9 };
-enum ACTOR_LIFE_STATE { kAlive = 0, kDying = 1, kEssentialDown = 7 };
 
 enum PackageType : unsigned char {
     kSleepPackage = 5,
@@ -510,12 +503,6 @@ enum PROCESS_TYPE {
     PROCESS_MIDDLE_HIGH,
     PROCESS_MIDDLE_LOW,
     PROCESS_LOW
-};
-
-enum SIT_SLEEP_STATE {
-    NOT_SITTING_OR_SLEEPING = 0,
-    IS_SITTING = 3,
-    IS_SLEEPING = 7
 };
 
 enum ACTOR_LIFE_STATE {

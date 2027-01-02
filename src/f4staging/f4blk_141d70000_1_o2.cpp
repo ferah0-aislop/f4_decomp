@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141d71050
 namespace f4m_141d71050 {
@@ -70,7 +71,8 @@ public:
     }
 };
 
-namespace BSVisit { enum BSVisitControl { kContinue, kStop }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue; }
 struct RemoveCollisionVisitor {
     BSVisit::BSVisitControl operator()(NiAVObject* object) const
     {

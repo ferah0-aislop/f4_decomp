@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSResource_ResourceState.h"
 
 // @f4 0x1407b9e30
 namespace f4m_1407b9e30 {
@@ -58,18 +59,10 @@ struct DBTraits;
 namespace BSResource
 {
 // src: PDB 1.10.155 (enumerators)
-enum ResourceState
-{
-    RS_NON_EXISTENT = 0,
-    RS_SEARCHING = 0x10000000,
-    RS_LOADING = 0x20000000,
-    RS_AVAILABLE = 0x30000000,
-    RS_RELEASING = 0x40000000,
-    RS_FAILED = 0x50000000,
-    RS_NOT_SEEN = 0x60000000,
-    RS_DESTROYING = 0x70000000,
-    RS_MASK = 0x70000000
-};
+using ::BSResource::ResourceState;
+using ::BSResource::RS_AVAILABLE;
+using ::BSResource::RS_RELEASING;
+using ::BSResource::RS_MASK;
 
 // src: PDB 1.10.155 (the entry database and its traits' argument type, declared only)
 template <class Traits>
@@ -202,18 +195,10 @@ struct DBTraits;
 namespace BSResource
 {
 // src: PDB 1.10.155 (enumerators)
-enum ResourceState
-{
-    RS_NON_EXISTENT = 0,
-    RS_SEARCHING = 0x10000000,
-    RS_LOADING = 0x20000000,
-    RS_AVAILABLE = 0x30000000,
-    RS_RELEASING = 0x40000000,
-    RS_FAILED = 0x50000000,
-    RS_NOT_SEEN = 0x60000000,
-    RS_DESTROYING = 0x70000000,
-    RS_MASK = 0x70000000
-};
+using ::BSResource::ResourceState;
+using ::BSResource::RS_AVAILABLE;
+using ::BSResource::RS_RELEASING;
+using ::BSResource::RS_MASK;
 
 // src: PDB 1.10.155 (the entry database and its traits' argument type, declared only)
 template <class Traits>

@@ -18,6 +18,10 @@
 #include "NiAVObject.h"
 #include "TBO_InstanceData.h"
 #include "CFilter.h"
+#include "BIPED_OBJECT.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "RESET_3D_FLAGS.h"
+#include "SIT_SLEEP_STATE.h"
 // src: PC_PDB_2019 0x140e2a2a0. The shared layout lacks the by-value handle copy constructor.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
 {
@@ -593,11 +597,6 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR* apActor, ACTOR_ACTION_TYPE aeAction, bool abValue);
 };
 
-enum BIPED_OBJECT {};
-enum DIALOGUE_SUBTYPE
-{
-    DIALOGUE_SUBTYPE_LEAVE_WATER_BREATH = 0x70,
-};
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_HIGH = 7,
@@ -606,19 +605,11 @@ enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_VOICE = 0,
 };
-enum RESET_3D_FLAGS
-{
-    RESET_3D_MODEL = 1,
-};
 enum ArchetypePendingChangeType : char
 {
     ARCHETYPE_CHANGE_NONE = 0,
     ARCHETYPE_CHANGE_ARCHETYPE = 1,
     ARCHETYPE_CHANGE_FLAVOR = 2,
-};
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_SLEEPING = 7,
 };
 
 // The lambdas this update hands to the equipped-item walks.

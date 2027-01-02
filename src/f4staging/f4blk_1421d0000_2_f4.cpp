@@ -5,6 +5,7 @@
 #include "Scaleform_Render_StrokeStyleFlags.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x1421d23c0
@@ -330,12 +331,9 @@ struct ShapePosInfo
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
     ShapePosInfo(unsigned pos) ;
 };
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

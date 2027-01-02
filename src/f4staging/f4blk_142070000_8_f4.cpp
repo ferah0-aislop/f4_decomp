@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x142078190
 namespace f4m_142078190 {
@@ -2204,12 +2205,10 @@ namespace Scaleform
             };
 
             // src: PDB 1.10.155 (enumeration and enumerators)
-            enum Boolean3
-            {
-                undefined3 = 0,
-                true3 = 1,
-                false3 = 2
-            };
+            using ::Scaleform::GFx::AS3::Boolean3;
+            using ::Scaleform::GFx::AS3::undefined3;
+            using ::Scaleform::GFx::AS3::true3;
+            using ::Scaleform::GFx::AS3::false3;
 
             // src: PC_PDB_2019 0x1420b42e0 (kept copy)
             // A number value that is not a number (the library's own force-inline marker)

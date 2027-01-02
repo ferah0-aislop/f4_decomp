@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 class Actor;
 class TESObjectCELL;
@@ -168,11 +169,6 @@ public:
 
     char pad30[0x88];
     TESObjectCELL* pParentCell;         // 0xb8
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = 0   // src: reasoned
 };
 
 class Actor : public TESObjectREFR

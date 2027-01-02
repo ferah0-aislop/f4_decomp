@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include "StorageError.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412fb240
 namespace f4m_1412fb240 {
@@ -914,10 +915,8 @@ enum ForEachResult
 namespace BSStorageDefs
 {
 // src: PC_PDB_2019 (BSStorageDefs::ErrorCode; 0 is success)
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: reasoned layout (the stream buffer's write position at +0x10)
 struct StreamBuffer
@@ -1120,10 +1119,8 @@ enum ForEachResult
 namespace BSStorageDefs
 {
 // src: PC_PDB_2019 (BSStorageDefs::ErrorCode; 0 is success)
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: reasoned layout (the stream buffer's write position at +0x10)
 struct StreamBuffer
@@ -1315,10 +1312,8 @@ template bool SaveMap<unsigned __int64, Internal::MagicEffectApplyRegistrationLi
 namespace f4m_1412fbcc0 {
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kNoError = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNoError;
 }
 
 struct BSStorageStreamBuffer

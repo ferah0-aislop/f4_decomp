@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 namespace Scaleform {
 namespace GFx {
@@ -146,13 +147,6 @@ namespace TerminalMenuUtils
 {
     BGSNote* GetCurrentHolotape(BSPointerHandle<TESObjectREFR>& arRef, unsigned int& auiIndex, unsigned short& ausFlags);
 }
-
-enum UI_MESSAGE_RESULTS
-{
-    UI_MESSAGE_RESULT_HANDLED = 0,
-    UI_MESSAGE_RESULT_IGNORE = 1,
-    UI_MESSAGE_RESULT_PASS = 2
-};
 
 enum UI_MESSAGE_TYPE
 {

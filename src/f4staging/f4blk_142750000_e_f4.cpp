@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <cstring>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14275e6b0
 namespace f4m_14275e6b0 {
@@ -24,7 +25,8 @@ void FUN_141b41e60(BSFixedString* string);
 
 // src: reasoned from the buffered and unbuffered storage write paths
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {
@@ -373,9 +375,8 @@ int FormatTextBuffer(char* buffer, uint64_t bufferSize, const char* format, ...)
 
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {

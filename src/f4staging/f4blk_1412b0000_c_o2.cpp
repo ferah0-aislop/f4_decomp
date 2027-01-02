@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1412bc0e0
 namespace f4m_1412bc0e0 {
@@ -785,12 +786,6 @@ void FUN_1412bcaf0(void* __restrict apArg1, int apArg2)
 // @f4 0x1412bcb90
 namespace f4m_1412bcb90 {
 class IMessageBoxCallback;
-
-// src: PC_PDB_2019 (enum key; the value name is reasoned: the type passed by this call)
-enum WARNING_TYPES
-{
-    kWarningType6 = 6
-};
 
 // src: PC_PDB_2019 (class key, CreateOKMessage)
 class MessageMenuManager

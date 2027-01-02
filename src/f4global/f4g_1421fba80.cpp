@@ -9,6 +9,7 @@
 //      Src/Kernel/SF_Atomic.h (Lock, Lock::Locker), Src/Kernel/SF_Array.h (ArrayLH)
 // src: PC_PDB_2019 0x1421fba80
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -222,11 +223,6 @@ public:
 };
 
 namespace Render {
-
-enum BlendMode
-{
-    Blend_None = 0
-};
 
 class Image;
 

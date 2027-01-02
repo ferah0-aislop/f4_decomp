@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <new>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426e46e0
 namespace f4m_1426e46e0 {
@@ -160,10 +161,8 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kNone = 0,
-    kFailed = 1
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 class BSStorage {

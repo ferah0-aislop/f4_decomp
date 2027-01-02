@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include <new>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ef1050
 namespace f4m_141ef1050 {
@@ -526,11 +527,6 @@ class hkbBindableCollector;
 class hkbContext;
 struct hkbNodeInfo;
 struct hkbSyncVariableSetup;
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_MOVE_CHARACTER_MODIFIER = 0x54,
-};
 
 class hkbVariableBindingSet;
 
@@ -1320,13 +1316,6 @@ public:
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
-enum hkbNodeType {
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR,
-    // src: reasoned (the value the constructor passes)
-    HKB_NODE_TYPE_POWERED_RAGDOLL_CONTROLS_MODIFIER = 0x55
-};
 class hkbNode : public hkbBindable {
 public:
     // src: PC_PDB_2019 (bound name)

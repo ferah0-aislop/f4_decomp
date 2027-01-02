@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1423fa310
 namespace f4m_1423fa310 {
@@ -89,11 +90,8 @@ namespace Render
         unsigned int Flags;
     };
 
-    enum BlendMode
-    {
-        Blend_None = 0,
-        Blend_Normal = 1
-    };
+    using ::Scaleform::Render::BlendMode;
+    using ::Scaleform::Render::Blend_Normal;
 
     enum HALStateFlags
     {

@@ -12,6 +12,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include "NiPointer.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141ba2030
 namespace f4m_141ba2030 {
@@ -281,12 +282,9 @@ extern unsigned char DAT_145c08f18[];
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
 }
 
 struct NiAVObject

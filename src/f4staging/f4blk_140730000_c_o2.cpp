@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14073c0a0
 namespace f4m_14073c0a0 {
@@ -817,11 +818,8 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
 }
 
 namespace BSTerrainEffect
@@ -1024,11 +1022,8 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
 }
 
 extern NiFixedString DAT_145c0bdf8;

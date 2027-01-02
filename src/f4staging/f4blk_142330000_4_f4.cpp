@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1423341b0
 namespace f4m_1423341b0 {
@@ -96,10 +97,7 @@ namespace Scaleform
 
     namespace Render
     {
-        enum BlendMode
-        {
-            Blend_None
-        };
+        using ::Scaleform::Render::BlendMode;
 
         class BlendPrimitive : public RefCountVImpl
         {

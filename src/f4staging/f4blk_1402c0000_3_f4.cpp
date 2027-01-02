@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESCondition.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1402c31a0
 namespace f4m_1402c31a0 {
@@ -688,12 +689,6 @@ public:
     TESQuest* pParentQuest;     // a8
 };
 
-// src: PC_PDB_2019 (DIALOGUE_TYPE)
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_TOPIC = 0
-};
-
 // src: PC_PDB_2019 (DIALOGUE_SUBTYPE)
 enum DIALOGUE_SUBTYPE
 {
@@ -881,12 +876,6 @@ class TESTopic
 public:
     // src: PC_PDB_2019 0x14061a7a0
     TESTopicInfo* GetMatchingInfo(TESObjectREFR* apSpeaker, TESObjectREFR* apTarget) const;
-};
-
-// src: PC_PDB_2019 (DIALOGUE_TYPE)
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_TOPIC = 0
 };
 
 // src: PC_PDB_2019 (DIALOGUE_SUBTYPE)

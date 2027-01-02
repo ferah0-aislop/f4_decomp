@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "TESFaction.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140d83c20
 namespace f4m_140d83c20 {
@@ -174,7 +175,8 @@ struct ActorHandleScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 };
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_STEAL, CRIME_PICKPOCKET, CRIME_TRESPASS, CRIME_ATTACK, CRIME_MURDER };
+using ::PackageNS::CRIME_TYPE;
+using ::PackageNS::CRIME_ATTACK;
 }
 
 class Crime {

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x1401ee010
 namespace f4m_1401ee010 {
@@ -785,7 +786,6 @@ public:
   ExtraDataList *pExtraList;
 };
 
-enum ACTOR_LIFE_STATE { kAlive, kDying, kDead, kUnconscious, kReanimate, kRecycle, kRestrained, kEssentialDown };
 struct ActorState {
   void *movementStateVtable;
   unsigned int moveMode : 14;

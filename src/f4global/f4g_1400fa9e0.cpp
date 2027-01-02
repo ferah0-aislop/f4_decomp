@@ -1,11 +1,6 @@
 #include "f4_common.h"
 #include "Actor.h"
-
-// Parts of the actor's 3D that are waiting to be reset (AIProcess::Get3DUpdateFlag); 0x20 is the skeleton.
-enum RESET_3D_FLAGS
-{
-    RESET_3D_SKELETON = 0x20
-};
+#include "RESET_3D_FLAGS.h"
 
 class AIProcess
 {

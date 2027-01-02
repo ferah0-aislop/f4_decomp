@@ -8,25 +8,12 @@
 #include "OBJ_REFR.h"
 #include "ActorState.h"
 #include "NiPointer.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // src: PC_PDB_2019 0x140d96070 (function name)
 // src: PDB 1.10.155 (class, member, method, enumerator and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 
 class TESObjectCELL;
-
-// src: PDB 1.10.155 (enumeration)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_STATE_REANIMATE = 4,
-    ACTOR_LIFE_STATE_RECYCLE = 5,
-    ACTOR_LIFE_STATE_RESTRAINED = 6,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
-};
 
 // src: PDB 1.10.155 (enumeration)
 enum SCENE_ACTOR_FLAG

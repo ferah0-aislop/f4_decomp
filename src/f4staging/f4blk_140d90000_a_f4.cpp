@@ -9,6 +9,8 @@
 #include "BaseExtraList.h"
 #include "BSPointerHandle.h"
 #include "BGSLocation.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d9a9f0
 namespace f4m_140d9a9f0 {
@@ -133,8 +135,6 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
 typedef BSPointerHandleSmartPointer<RefManager> RefSmartPointer;
 
-enum SIT_SLEEP_STATE {};
-enum PROCESS_TYPE {};
 
 class ProcessLists {
 public:

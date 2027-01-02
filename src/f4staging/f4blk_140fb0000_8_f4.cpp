@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "Setting.h"
 #include "LOADED_REF_DATA.h"
+#include "COL_LAYER.h"
 
 // @f4 0x140fb8760
 namespace f4m_140fb8760 {
@@ -148,11 +149,6 @@ struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpBodyQualityId : public hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant>
 {
     explicit hknpBodyQualityId(int v) : hkHandle<hkUint8, 0xff, hknpBodyQualityIdBaseDiscriminant>(v) {}
-};
-
-enum COL_LAYER
-{
-    COL_LAYER_UNIDENTIFIED = 0
 };
 
 class NiAVObject;

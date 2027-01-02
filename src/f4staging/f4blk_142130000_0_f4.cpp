@@ -6,6 +6,7 @@
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x142130290
 namespace f4m_142130290 {
@@ -894,10 +895,7 @@ namespace Scaleform
         class LoadProcess;
         class MovieBindProcess;
 
-        enum TagType
-        {
-            Tag_End
-        };
+        using ::Scaleform::GFx::TagType;
 
         struct TagInfo
         {
@@ -1580,9 +1578,7 @@ namespace Scaleform
 			void Read(LoadProcess* p, ResourceId charId);
 		};
 
-		enum TagType
-		{
-		};
+		using ::Scaleform::GFx::TagType;
 
 		struct TagInfo
 		{

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <math.h>
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x14129d2b0
 namespace f4m_14129d2b0 {
@@ -232,8 +233,6 @@ class NiControllerSequence
 public:
     bool Activate(char cPriority, bool bStartOver, float fWeight, float fEaseInTime, NiControllerSequence* pkTimeSyncSeq, bool bTransition);
 };
-
-enum DEFAULT_OBJECT { kTutorialPad = 0x118, kTutorialKbd = 0x117 };
 
 class TutorialMenu
 {

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140711460
 namespace f4m_140711460 {
@@ -392,11 +393,6 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer*) const = 0;
     virtual void LoadGame(BGSLoadFormBuffer*) = 0;
     virtual void InitLoadGame(BGSLoadFormBuffer*) = 0;
-};
-
-// src: PDB 1.10.155 (enumeration PROCESS_TYPE)
-enum PROCESS_TYPE : int
-{
 };
 
 // src: PDB 1.10.155 (the members at their offsets, the size, 0x38)

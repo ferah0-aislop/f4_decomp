@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140dc8ed0
 namespace f4m_140dc8ed0 {
@@ -13,12 +14,6 @@ namespace f4m_140dc8ed0 {
 
 class BSFixedString;
 class TESForm;
-
-// src: PC_PDB_2019 (BIPED_OBJECT)
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_WEAPON = 0x29
-};
 
 // src: PC_PDB_2019 (BipedAnim)
 class BipedAnim

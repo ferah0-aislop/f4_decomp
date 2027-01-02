@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418990d0
 namespace f4m_1418990d0 {
@@ -195,7 +196,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
-enum hkbNodeType {};
 
 class hkbBindable : public hkReferencedObject
 {

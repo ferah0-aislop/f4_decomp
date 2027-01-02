@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include "NiPoint3.h"
 #include "MagicSystem_CastingSource.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140c53110
 namespace f4m_140c53110 {
@@ -244,7 +245,6 @@ void ActorMagicCaster::SpellCast(bool abSuccess, unsigned int auiTargetCount, Ma
 
 // @f4 0x140c537d0
 namespace f4m_140c537d0 {
-enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
 class TESObjectREFR;
 class Actor;

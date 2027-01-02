@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141ecc030
 namespace f4m_141ecc030 {
@@ -361,10 +362,6 @@ hkArrayBase<hkbAttributeModifier::Assignment>& hkArrayBase<hkbAttributeModifier:
 namespace f4m_141ecc500 {
 // src: PC_PDB_2019 0x141ecc500
 // hkbBlendingTransitionEffect::hkbBlendingTransitionEffect
-
-enum hkbNodeType {
-    HKB_NODE_TYPE_TRANSITION_EFFECT = 0x30
-};
 
 class hkbTransitionEffect {
 public:

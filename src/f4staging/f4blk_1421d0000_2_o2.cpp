@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <math.h>
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x1421d2860
 namespace f4m_1421d2860 {
@@ -28,12 +29,7 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enumerators)
-        enum ShapePathType
-        {
-            Shape_EndShape = 0,
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2
-        };
+        using ::Scaleform::Render::ShapePathType;
 
         struct ShapePosInfo;
 

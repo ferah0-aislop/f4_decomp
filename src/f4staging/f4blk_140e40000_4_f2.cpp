@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140e44810
 namespace f4m_140e44810 {
@@ -165,10 +166,6 @@ namespace f4m_140e44cd0 {
 class NiAVObject;
 class TESBoundObject;
 class Actor;
-
-enum PROCESS_TYPE {
-    kHighProcess = 0,
-};
 
 class TESObjectREFR {
 public:

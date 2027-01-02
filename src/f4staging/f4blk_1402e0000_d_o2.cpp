@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "ChunkID.h"
 
 // @f4 0x1402ed340
 namespace f4m_1402ed340 {
@@ -66,25 +67,6 @@ void FUN_1402ed3d0(uint8_t* self)
 
 // @f4 0x1402ed470
 namespace f4m_1402ed470 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_FULL = 0x4C4C5546,
-    CHUNK_EITM = 0x4D544945,
-    CHUNK_EAMT = 0x544D4145,
-    CHUNK_MNAM = 0x4D414E4D,
-};
 
 class TESFile
 {

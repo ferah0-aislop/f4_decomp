@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1413fc1e0
 namespace f4m_1413fc1e0 {
@@ -65,12 +66,6 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-};
-
-// src: PC_PDB_2019 (class name)
-enum ITEM_REMOVE_REASON
-{
-    kItemRemoveReason_Unk4 = 4
 };
 
 // src: PC_PDB_2019 (class name)
@@ -294,12 +289,6 @@ class HandleManager;
 
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-
-// src: PC_PDB_2019 0x140236510
-enum ITEM_REMOVE_REASON {
-    kRemove = 0,
-    kTransfer = 4
-};
 
 class BSTSmallArrayHeapAllocatorCore {
 public:

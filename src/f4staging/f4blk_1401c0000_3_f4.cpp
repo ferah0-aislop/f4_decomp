@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "CFilter.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c3240
 #pragma push_macro("VSLOT")
@@ -128,11 +129,6 @@ class BSPointerHandleManagerInterface
 public:
     // noalias: the caller keeps the smart pointer in a register after this call (NOALIAS-ON-ADDRESS-TAKER recipe)
     static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut);
-};
-
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_NONE = -1
 };
 
 

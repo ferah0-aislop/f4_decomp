@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 
 // @f4 0x141b61c30
@@ -21,7 +22,8 @@ extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
 
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 class BSStorage {
 public:

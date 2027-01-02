@@ -21,12 +21,12 @@
 #include "HandleManager.h"
 #include "MEM_CONTEXT.h"
 #include "BSResource_ErrorCode.h"
+#include "BIPED_OBJECT.h"
 
 class NiExtraData;
 class NiNode;
 class BSInputEnableLayer;
 class AnimationObject;
-enum BIPED_OBJECT { BIPED_NONE = -1 };
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 
 namespace UserEvents {

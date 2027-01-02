@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274d110
 namespace f4m_14274d110 {
@@ -114,7 +115,8 @@ unsigned lambda_930cba5d84e5ab0d55e2fed36d85771f::operator()(const AttachedScrip
 namespace f4m_14274d910 {
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 class BSStorage {
@@ -315,7 +317,8 @@ BSContainer::ForEachResult FUN_14274d910(SaveStructLambda* self, const BSScript:
 namespace f4m_14274dd00 {
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 class BSStorage {

@@ -1,6 +1,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "IO_TASK_PRIORITY.h"
+#include "SIT_SLEEP_STATE.h"
 
 class BGSKeyword;
 class ProcessLists;
@@ -9,8 +10,6 @@ class TESFurniture;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-enum SIT_SLEEP_STATE { kSleeping = 7 };
 
 struct SubgraphHandle {
     uint64_t handle;

@@ -11,6 +11,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140ba8b40
 namespace f4m_140ba8b40 {
@@ -615,11 +616,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     const char* QString() const;
     const char* data;
-};
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
 };
 
 class IUIMessageData;

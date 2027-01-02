@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <windows.h>
 #include "_NvAPI_Status.h"
+#include "_NVAPI_MODULE_ID.h"
 
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
 void InitCriticalSection();
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 extern CRITICAL_SECTION DAT_146734d80;

@@ -24,6 +24,7 @@
 #include <new>
 #include "BaseExtraList.h"
 #include "BSPointerHandleManager.h"
+#include "ACTOR_STANCE.h"
 
 // src: PC_PDB_2019 0x140ebf4a0 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, parameter and layout of the stand-in types; template
@@ -46,18 +47,6 @@ namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
 }
-
-// src: PDB 1.10.155 (enumerators)
-enum ACTOR_STANCE
-{
-    STANCE_NORMAL = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5,
-    STANCE_COUNT = 6
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 

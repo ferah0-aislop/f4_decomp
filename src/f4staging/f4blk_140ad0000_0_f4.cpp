@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140ad0440
 namespace f4m_140ad0440 {
@@ -26,8 +27,7 @@ public:
 
 // An input context (values not needed here).  src: PC_PDB_2019 UserEvents::INPUT_CONTEXT_ID
 namespace UserEvents {
-enum INPUT_CONTEXT_ID {
-};
+using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // What the activation rollover shows.  src: PC_PDB_2019 ShowRolloverParameters (layout); f4decomp_symbols.json (copy constructor)

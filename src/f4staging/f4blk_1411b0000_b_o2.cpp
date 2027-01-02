@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x1411bb150
 namespace f4m_1411bb150 {
@@ -117,8 +118,6 @@ typedef BSPointerHandle<Actor> ActorHandle;
 
 extern const ActorHandle DAT_1438cce04;
 
-
-enum ACTOR_STANCE { ACTOR_STANCE_2 = 2, ACTOR_STANCE_3 = 3 };
 
 class Actor {
 public:

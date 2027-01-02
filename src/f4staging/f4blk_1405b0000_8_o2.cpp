@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405b0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "RESET_3D_FLAGS.h"
 
 
 // @f4 0x1405b80d0
@@ -97,7 +98,6 @@ public:
 };
 enum SEX { SEX_MALE, SEX_FEMALE };
 enum ENUM_FORM_ID { kNONE = 0, kALCH = 0x2b };
-enum RESET_3D_FLAGS { RESET_3D_MODEL = 1, RESET_3D_HEAD = 0x800 };
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LIMB_TORSO, LIMB_HEAD1 };
 }

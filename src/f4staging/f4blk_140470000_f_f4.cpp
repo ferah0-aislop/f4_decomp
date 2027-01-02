@@ -13,6 +13,7 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14047f260
 namespace f4m_14047f260 {
@@ -177,7 +178,6 @@ public:
 };
 class AIProcess;
 extern bool FUN_140e3b030(const AIProcess *);
-enum PACKAGE_OBJECT_TYPE { POT_NONE };
 struct FactionDispatch {
   void *preceding[266];
   bool (*IsInFaction)(const Actor *, const TESFaction *);

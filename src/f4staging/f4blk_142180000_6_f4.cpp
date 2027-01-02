@@ -7,6 +7,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x142186330
 namespace f4m_142186330 {
@@ -2325,7 +2326,7 @@ template <int Stat> class RefCountCollector;
 typedef ArrayDH<Value>  ValueArrayDH;
 typedef ValueArrayDH    ScopeStackType;
 typedef ArrayLH<Instances::fl::GlobalObject*> TGlobalObjects;
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

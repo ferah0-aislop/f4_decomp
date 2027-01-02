@@ -5,6 +5,7 @@
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include "NiPointer.h"
+#include "BSVisit_BSVisitControl.h"
 
 namespace DirectX
 {
@@ -64,12 +65,6 @@ class BSMultiIndexTriShape;
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1,
-        kSkip = 2
-    };
 }
 
 class BSShaderProperty : public NiRefObject

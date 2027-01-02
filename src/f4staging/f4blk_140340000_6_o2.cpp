@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
+#include "ChunkID.h"
 
 // @f4 0x140346110
 namespace f4m_140346110 {
@@ -213,28 +214,6 @@ extern "C" void FUN_140346420(Cls_140346420* self)
 
 // @f4 0x1403464c0
 namespace f4m_1403464c0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_FULL = 0x4C4C5546,
-    CHUNK_MODD = 0x44444F4D,
-    CHUNK_MOSD = 0x44534F4D,
-    CHUNK_MODC = 0x43444F4D,
-    CHUNK_MODS = 0x53444F4D,
-    CHUNK_PRPS = 0x53505250,
-    CHUNK_FTYP = 0x50595446,
-};
 
 class TESFile
 {

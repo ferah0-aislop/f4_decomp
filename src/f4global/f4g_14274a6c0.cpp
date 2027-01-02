@@ -4,13 +4,10 @@
 #include "BSTArray_inst.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
 }
 
 // src: PC_PDB_2019 (class name)

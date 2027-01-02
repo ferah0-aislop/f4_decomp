@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401bfa40
 namespace f4m_1401bfa40 {
@@ -399,11 +400,6 @@ public:
     }
 };
 
-enum BIPED_OBJECT
-{
-    kBipedObjectCount = 44
-};
-
 struct BIPOBJECT
 {
     uint64_t unk00;
@@ -664,13 +660,6 @@ struct BIPOBJECT
     uint64_t unk50;                         // 50
 };
 
-
-// src: PC_PDB_2019 (BIPED_OBJECT)
-enum BIPED_OBJECT
-{
-    // src: reasoned name (no biped slot)
-    BIPED_OBJECT_NONE = -1
-};
 
 // src: PC_PDB_2019 (BipedAnim)
 class BipedAnim

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1402f5000
 namespace f4m_1402f5000 {
@@ -312,7 +313,10 @@ extern TaskQueueInterface* DAT_145ac64f0;
 extern "C" void FUN_140d58ae0(TaskQueueInterface*, NiAVObject*);
 
 namespace BSVisit {
-    enum BSVisitControl { Continue = 0, Stop = 1, Skip = 2 };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
+    using ::BSVisit::Skip;
 
     template <class T>
     BSVisitControl TraverseScenegraphNodes(NiAVObject* ap3D, const T& visitor);

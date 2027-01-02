@@ -9,6 +9,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x140dc25b0
 namespace f4m_140dc25b0 {
@@ -372,7 +373,6 @@ class AIProcess {
 public:
   void SetRegenDelay(const ActorValueInfo &, float);
 };
-enum DIALOGUE_SUBTYPE { BreathLoop = 105, BreathOut = 110 };
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
   char movementData[0x300 - 0x138];

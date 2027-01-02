@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <intrin.h>
 #include <emmintrin.h>
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140ab6100
 namespace f4m_140ab6100 {
@@ -264,7 +265,7 @@ template <> struct BSTValueEventSink<ViewCasterUpdateEvent> : BSTEventSink<ViewC
 template <> struct BSTValueEventSink<QuickContainerStateEvent> : BSTEventSink<QuickContainerStateEvent> {
     ~BSTValueEventSink(); char pad[0xd8 - 8]; };
 
-namespace UserEvents { enum INPUT_CONTEXT_ID { ICx }; }
+namespace UserEvents { using ::UserEvents::INPUT_CONTEXT_ID; }
 struct ControlMap { bool PopInputContext(UserEvents::INPUT_CONTEXT_ID id); };
 extern ControlMap* DAT_1459da210;
 

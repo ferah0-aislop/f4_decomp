@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "ExtraDataList.h"
 #include "MEM_CONTEXT.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x1412ab100
 namespace f4m_1412ab100 {
@@ -247,13 +248,6 @@ public:
     T* operator->() const { return pPtr; }
 
     T* pPtr;
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators used here)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2
 };
 
 // src: PDB 1.10.155 (member bit fields, GetLifeState)

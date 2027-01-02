@@ -8,6 +8,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "BSPointerHandleManager.h"
+#include "VisitAction.h"
 
 // @f4 0x140f54a20
 namespace f4m_140f54a20 {
@@ -140,7 +141,6 @@ class FleePackage : public TESPackage {
 };
 
 static inline bool IsDisabled(TESObjectREFR *ref) { return (ref->iFormFlags >> 11) & 1; }
-enum VisitAction { Stop, Continue };
 struct AvoidVisitor {
     FleePackage *self;
     RefPointer &spfromref;

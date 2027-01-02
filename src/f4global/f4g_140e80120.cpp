@@ -11,6 +11,7 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "PROCESS_TYPE.h"
 
 class RefrInteraction
 {
@@ -91,8 +92,6 @@ class TESNPC;
 class TESPackage;
 class CombatController;
 class PlayerCharacter : public Actor {};
-
-enum PROCESS_TYPE {};
 
 struct CollectRidersFunctor
 {

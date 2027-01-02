@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413ff200
 namespace f4m_1413ff200 {
@@ -402,11 +403,8 @@ namespace f4m_1413ffbe0 {
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-        kError   = 1
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     class StreamBuffer
     {

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "FLY_STATE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x1406ec780
 namespace f4m_1406ec780 {
@@ -166,13 +168,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum SIT_SLEEP_STATE {
-  kSitSleep_WaitingForSitAnim = 2,
-  kSitSleep_IsSitting = 3,
-  kSitSleep_WaitingForSleepAnim = 6,
-  kSitSleep_IsSleeping = 7
-};
-enum FLY_STATE { kFly_None = 0, kFly_Cruising = 2, kFly_Perching = 5 };
 class IMovementState {
 public:
   virtual ~IMovementState();

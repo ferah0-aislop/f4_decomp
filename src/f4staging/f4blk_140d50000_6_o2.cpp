@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d56080
 namespace f4m_140d56080 {
@@ -543,12 +544,10 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1,
-        kSkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
+    using ::BSVisit::kSkipChildren;
 }
 
 namespace

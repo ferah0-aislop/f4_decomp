@@ -6,13 +6,12 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418d3000
 namespace f4m_1418d3000 {
 // src: PC_PDB_2019 0x1418d3000 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 class hkbTransitionEffect
 {

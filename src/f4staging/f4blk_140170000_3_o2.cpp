@@ -7,6 +7,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <string.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140173200
 namespace f4m_140173200 {
@@ -457,10 +458,8 @@ void Holder::FUN_140173d00()
 // @f4 0x140173f40
 namespace f4m_140173f40 {
 namespace BSVisit {
-enum BSVisitControl {
-    BSVisitControl_Continue = 0,
-    BSVisitControl_Stop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVisitControl_Continue;
 }
 
 class NiAVObject {

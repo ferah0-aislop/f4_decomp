@@ -14,6 +14,7 @@
 #include "Setting.h"
 #include <emmintrin.h>
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412cb080
 namespace f4m_1412cb080 {
@@ -630,9 +631,8 @@ void UpdateTarget::UpdateResourceState(const ResourceHandle& source)
 // @f4 0x1412cb620
 namespace f4m_1412cb620 {
 namespace BSStorageDefs {
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {

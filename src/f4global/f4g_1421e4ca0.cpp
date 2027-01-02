@@ -1,5 +1,6 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_DisplayObject.cpp, DisplayObjectBase::ConvertToTreeContainer
 #include "Scaleform_Render_StateType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // src: PC_PDB_2019 0x1421e4ca0
 extern "C" void* memset(void*, int, unsigned __int64);
@@ -102,8 +103,6 @@ struct __declspec(align(16)) Cxform
 {
     float M[2][4];
 };
-
-enum BlendMode { Blend_None = 0 };
 
 extern "C" const Matrix2F DAT_1436d4300;
 extern "C" const Matrix3F DAT_1458d0810;

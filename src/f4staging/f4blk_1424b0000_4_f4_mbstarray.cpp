@@ -9,6 +9,7 @@
 #include <new>
 #include "MEM_CONTEXT.h"
 #include "BSNavmeshVertex.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1424b4240
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -72,15 +73,6 @@ struct BSNavmeshTriangleEdgePortal
     unsigned int OtherMeshID;
     unsigned short sTriangle;
     unsigned char EdgeIndex;
-};
-
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EIT_INVALID = -1,
-    EIT_PORTAL = 0,
-    EIT_LEDGE_UP = 1,
-    EIT_LEDGE_DOWN = 2,
-    EIT_ENABLE_DISABLE_PORTAL = 3
 };
 
 struct BSNavmeshEdgeExtraInfo

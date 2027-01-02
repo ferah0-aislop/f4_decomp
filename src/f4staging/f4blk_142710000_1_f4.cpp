@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1427114f0
 namespace f4m_1427114f0 {
@@ -20,10 +21,8 @@ namespace BSContainer
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kNone = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNone;
 
     struct StreamBuffer
     {
@@ -241,7 +240,8 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 struct StreamBuffer {
   size_t Capacity;
   MemoryManager::AutoScrapBuffer Buffer;

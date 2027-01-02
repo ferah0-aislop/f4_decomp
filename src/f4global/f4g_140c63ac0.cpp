@@ -28,6 +28,7 @@
 #include <intrin.h>
 #include <DirectXMath.h>
 #include "TBO_InstanceData.h"
+#include "COL_LAYER.h"
 class TESBoundObject;
 class TESObjectCELL;
 class AlchemyItem;
@@ -72,18 +73,6 @@ namespace MagicSystem
     TARGET_LOCATION = 4
   };
 }
-enum COL_LAYER
-{
-  L_UNIDENTIFIED = 0,
-  L_STATIC = 1,
-  L_ANIMSTATIC = 2,
-  L_TRANSPARENT = 3,
-  L_CLUTTER = 4,
-  L_WEAPON = 5,
-  L_PROJECTILE = 6,
-  L_SPELL = 7,
-  L_BIPED = 8
-};
 enum BIPED_PART
 {
   P_OTHER = 0,

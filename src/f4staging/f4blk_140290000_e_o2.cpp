@@ -7,6 +7,7 @@
 #include <functional>
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14029e070
 namespace f4m_14029e070 {
@@ -1041,11 +1042,9 @@ private:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     typedef BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32> SubIndexArena;
 

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140f6c060
 namespace f4m_140f6c060 {
@@ -900,22 +901,6 @@ public:
     unsigned int uiIndex;
 };
 
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_SWING = 2,
-    ATTACK_STATE_HIT = 3,
-    ATTACK_STATE_NEXT_ATTACK = 4,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BASH = 6,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_ATTACHED = 9,
-    ATTACK_STATE_BOW_DRAWN = 10,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
-};
-
 class Actor
 {
 public:
@@ -1075,22 +1060,6 @@ public:
     explicit BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
 
     unsigned int uiIndex;
-};
-
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_SWING = 2,
-    ATTACK_STATE_HIT = 3,
-    ATTACK_STATE_NEXT_ATTACK = 4,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BASH = 6,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_ATTACHED = 9,
-    ATTACK_STATE_BOW_DRAWN = 10,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
 };
 
 class Actor
@@ -1426,22 +1395,6 @@ public:
     explicit BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
 
     unsigned int uiIndex;
-};
-
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_SWING = 2,
-    ATTACK_STATE_HIT = 3,
-    ATTACK_STATE_NEXT_ATTACK = 4,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BASH = 6,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_ATTACHED = 9,
-    ATTACK_STATE_BOW_DRAWN = 10,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14
 };
 
 class Actor

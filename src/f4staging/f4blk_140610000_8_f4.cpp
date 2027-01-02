@@ -7,6 +7,7 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "TESBoundObject.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1406189c0
 namespace f4m_1406189c0 {
@@ -96,10 +97,6 @@ public:
     void* data;
 };
 
-// The kinds of dialogue topic.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum DIALOGUE_TYPE {
-    DIALOGUE_TYPE_0 = 0
-};
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
 
 

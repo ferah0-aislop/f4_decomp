@@ -1,12 +1,12 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
+#include "_NVAPI_MODULE_ID.h"
 
 struct NvDisplayHandle__;
 typedef NvDisplayHandle__* NvDisplayHandle;
 struct NvPhysicalGpuHandle__;
 typedef NvPhysicalGpuHandle__* NvPhysicalGpuHandle;
 typedef unsigned int NvU32;
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 extern "C" int DAT_146734df0[];
 extern "C" void* DAT_146734ed8;

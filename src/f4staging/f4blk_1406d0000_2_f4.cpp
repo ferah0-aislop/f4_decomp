@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 
 // @f4 0x1406d2bb0
@@ -328,12 +330,6 @@ void* FUN_1404011f0(TESObjectREFR* apRef);
 // TESObjectREFR::GetOwnerAsFaction
 TESFaction* FUN_14047ed80(TESObjectREFR* apRef);
 
-enum PACK_TARG_TYPE {
-    PACK_TARG_SPECIFIC_OBJECT = 1,
-    PACK_TARG_OBJECT_TYPE = 2,
-    PACK_TARG_KEYWORD = 7
-};
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_NONE = 0 };
 
 class PackageTarget
 {

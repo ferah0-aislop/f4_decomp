@@ -6,6 +6,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141ee5020
 namespace f4m_141ee5020 {
@@ -416,10 +417,6 @@ public:
 
 struct hkVector4f {
     float v[4];
-};
-
-enum hkbNodeType {
-    HKB_NODE_TYPE_JIGGLER_MODIFIER = 0x60,
 };
 
 class hkbBehaviorGraph;

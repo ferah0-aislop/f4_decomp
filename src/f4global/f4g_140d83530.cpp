@@ -33,6 +33,11 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BGSInventoryItem.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "DETECTION_PRIORITY.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "PTYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // src: PC_PDB_2019 0x140d83530 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -88,7 +93,7 @@ class TrapEntry;
 class hkVector4f;
 struct hknpBodyId;
 struct LOADED_REF_DATA;
-enum ACTOR_LIFE_STATE;
+
 enum ACTOR_LOS_LOCATION;
 enum BGSEquipIndex;
 enum BIPED_OBJECT;
@@ -98,7 +103,7 @@ enum ITEM_REMOVE_REASON;
 enum POWER_ATTACK_TYPE;
 enum RESET_3D_FLAGS;
 enum SIT_SLEEP_STATE;
-enum PTYPE;
+
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace MagicSystem { enum CastingSource; }
@@ -667,32 +672,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (enumeration DETECTION_PRIORITY with its enumerators)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5,
-    DETECTION_PRIORITY_COUNT = 6
-};
-
-// src: PDB 1.10.155 (enumeration ACTOR_LIFE_STATE with its enumerators)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_STATE_REANIMATE = 4,
-    ACTOR_LIFE_STATE_RECYCLE = 5,
-    ACTOR_LIFE_STATE_RESTRAINED = 6,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
-};
-
 // src: PDB 1.10.155 (class templates BSPointerHandleManagerInterface with CreateHandle, GetHandle and GetSmartPointer and
 // their parameters, and BSPointerHandleSmartPointer over its ObjectType, with its constructors taking a handle)
 template <class T, class Manager>
@@ -732,32 +711,7 @@ public:
 // src: PDB 1.10.155 (enumeration PackageNS::CRIME_TYPE with its enumerators)
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_TYPE_NONE = -1,
-        CRIME_TYPE_STEAL = 0,
-        CRIME_TYPE_PICKPOCKET = 1,
-        CRIME_TYPE_TRESPASS = 2,
-        CRIME_TYPE_ATTACK = 3,
-        CRIME_TYPE_MURDER = 4,
-        CRIME_TYPE_ESCAPE = 5,
-        CRIME_TYPE_UNUSED = 6,
-        CRIME_TYPE_COUNT = 7
-    };
 }
-
-// src: PDB 1.10.155 (enumeration PTYPE, the enumerator this function tests)
-enum PTYPE
-{
-    PTYPE_PICKPOCKET_WARNING = 0x23
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_SUBTYPE, the enumerators this function passes)
-enum DIALOGUE_SUBTYPE
-{
-    DST_COMBAT_PICKPOCKET = 0x31,
-    DST_COMBAT_PICKPOCKET_NC = 0x36
-};
 
 
 

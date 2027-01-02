@@ -4,6 +4,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "TESBoundObject.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406cc010
 namespace f4m_1406cc010 {
@@ -779,7 +780,6 @@ enum ForEachResult {
 }
 
 class TESForm;
-enum PACKAGE_OBJECT_TYPE {};
 
 class TESPackage {
 public:

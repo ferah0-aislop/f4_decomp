@@ -9,6 +9,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "COMMAND_TYPE.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140eb9ff0
 #pragma push_macro("SLOT")
@@ -25,9 +27,7 @@ class TESBoundObject;
 class ExtraDataList;
 class NiPoint3;
 
-enum COMMAND_TYPE { kCommandHeal = 9 };
 enum DEFAULT_OBJECT { kHealTeammateIdle = 0x2b };
-enum ITEM_REMOVE_REASON { kRemove = 0 };
 
 class BSTSmallArrayHeapAllocatorCore {
 public:

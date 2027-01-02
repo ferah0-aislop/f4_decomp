@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BGSEquipIndex.h"
+#include "ITEM_REMOVE_REASON.h"
 
 
 // @f4 0x140e9bde0
@@ -152,11 +153,6 @@ private:
 enum class ENUM_FORM_ID : uint8_t
 {
     kArmor = 0x1D
-};
-
-enum class ITEM_REMOVE_REASON
-{
-    kRemove
 };
 
 // Unused vtable entries in these partial class declarations.

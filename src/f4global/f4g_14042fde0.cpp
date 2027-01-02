@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BGSSaveGameBuffer.h"
 #include "BGSSaveFormBuffer.h"
+#include "BIPED_OBJECT.h"
 
 
 class IAnimationStreamWrite {
@@ -53,7 +54,6 @@ struct GraphHolderMethods {
 class NiControllerManager;
 class NiNode;
 class ExtraDataList;
-enum BIPED_OBJECT { kFirst, kLast = 43 };
 struct BIPOBJECT {
   char equipment[0x40];
   IAnimationGraphManagerHolder *spObjectGraphManager;

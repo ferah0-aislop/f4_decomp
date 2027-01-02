@@ -9,6 +9,7 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <new>
 #include "TBO_InstanceData.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140339850
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -21,7 +22,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Reference
 class PlayerCharacter;
 enum DIALOGUE_TYPE : int;
 enum DIALOGUE_SUBTYPE : int;
-enum PACKAGE_OBJECT_TYPE { kNoObjectType = 0 };
 enum ContainerMenuMode : int;
 enum ITEM_REMOVE_REASON : int;
 

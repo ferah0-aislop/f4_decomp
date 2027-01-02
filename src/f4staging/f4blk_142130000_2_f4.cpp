@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x142132ca0
 namespace f4m_142132ca0 {
@@ -66,9 +67,7 @@ public:
 
 namespace GFx {
 
-enum TagType {
-    Tag_End = 0
-};
+using ::Scaleform::GFx::TagType;
 
 struct TagInfo {
     TagType TagType;

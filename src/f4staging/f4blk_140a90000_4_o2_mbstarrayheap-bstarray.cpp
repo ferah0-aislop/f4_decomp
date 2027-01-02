@@ -23,6 +23,9 @@
 #include "IKeywordFormBase.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140a946c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -70,9 +73,6 @@ template <class T> class BSScrapArray;
 template <int Length> class BSStaticStringT;
 template <class T> class BGSObjectInstanceT;
 enum BGSEquipIndex {};
-enum BIPED_OBJECT {};
-enum RESET_3D_FLAGS {};
-enum ITEM_REMOVE_REASON {};
 namespace MagicSystem { using ::MagicSystem::CastingSource; }
 class MagicCaster;
 namespace BGSInventoryListEvent { struct Event; }

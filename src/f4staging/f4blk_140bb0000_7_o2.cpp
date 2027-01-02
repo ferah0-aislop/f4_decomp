@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140bb7160
 namespace f4m_140bb7160 {
@@ -199,7 +200,6 @@ public:
   void FUN_14204cb90(const BSFixedString &, int) throw();
 };
 extern void FUN_140396340(class ImageSpaceModifierInstance *apInstance) throw();
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 struct ScopeMessageData {
   char messageData[0x28];
   int action;

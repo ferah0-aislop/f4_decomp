@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x1420c4050
@@ -58,12 +59,10 @@ public:
 
 namespace Render {
 
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewPath;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 
 struct ShapePosInfo
 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "BGSKeyword.h"
+#include "ChunkID.h"
 
 // @f4 0x1402c40d0
 namespace f4m_1402c40d0 {
@@ -91,12 +92,6 @@ Object* FUN_1402c4170(Object* apThis)
 
 // @f4 0x1402c41f0
 namespace f4m_1402c41f0 {
-enum ChunkID
-{
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_DTID = 0x44495444,
-    CHUNK_DTGT = 0x54475444,
-};
 
 class TESFile
 {

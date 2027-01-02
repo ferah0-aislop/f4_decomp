@@ -13,6 +13,7 @@
 #include "NiMatrix3.h"
 #include "NiNode.h"
 #include "NiTransform.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140488030
 namespace f4m_140488030 {
@@ -84,12 +85,10 @@ namespace f4m_140488100 {
 namespace BSVisit
 {
     // src: PC_PDB_2019 enum name, reasoned enumerator names
-    enum BSVisitControl
-    {
-        Continue,
-        Stop,
-        SkipChildren
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
+    using ::BSVisit::SkipChildren;
 
     template <class Visitor>
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apAVObject, Visitor& visitor);

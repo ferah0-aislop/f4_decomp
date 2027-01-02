@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <d3d11.h>
 #include <string.h>
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x14214b320
 namespace f4m_14214b320 {
@@ -180,10 +181,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enum EventType, the one event used here)
-        enum EventType
-        {
-            Event_DrawPrimitive = 9
-        };
+        using ::Scaleform::Render::EventType;
+        using ::Scaleform::Render::Event_DrawPrimitive;
 
         // src: PDB 1.10.155 (class RenderEvent: Begin at slot 2, the event name travels as a String)
         class RenderEvent
@@ -794,33 +793,9 @@ namespace Render
 {
 
 // The rendering events the GPU capture tools bracket.
-enum EventType
-{
-    Event_InitHAL,
-    Event_Frame,
-    Event_Scene,
-    Event_BeginScene,
-    Event_Display,
-    Event_Clear,
-    Event_Mask,
-    Event_PopMask,
-    Event_MaskClear,
-    Event_DrawPrimitive,
-    Event_DrawComplex,
-    Event_RenderTarget,
-    Event_Filter,
-    Event_ApplyBlend,
-    Event_ApplyDepthStencil,
-    Event_DrawableImage,
-    Event_DICxform,
-    Event_DICompare,
-    Event_DICopyPixels,
-    Event_DIMerge,
-    Event_DIPaletteMap,
-    Event_DIThreshold,
-    Event_DICopyback,
-    Event_Count
-};
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_DrawPrimitive;
+using ::Scaleform::Render::Event_DICompare;
 
 class RenderEvent
 {
@@ -1211,7 +1186,9 @@ public:
     RectI ViewRect;
 };
 
-enum EventType { Event_DrawableCxform = 16, Event_DrawableMerge = 19 };
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_DrawableCxform;
+using ::Scaleform::Render::Event_DrawableMerge;
 
 class RenderEvent {
     virtual void Reserved00() = 0;
@@ -1476,7 +1453,9 @@ public:
     RectI ViewRect;
 };
 
-enum EventType { Event_DrawableCxform = 16, Event_DrawableMerge = 19 };
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_DrawableCxform;
+using ::Scaleform::Render::Event_DrawableMerge;
 
 class RenderEvent {
     virtual void Reserved00() = 0;

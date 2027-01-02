@@ -9,6 +9,7 @@
 #include "TESFullName.h"
 #include "TESReactionForm.h"
 #include "FACTION_CRIME_DATA.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x1405a5260
 namespace f4m_1405a5260 {
@@ -270,7 +271,12 @@ void FUN_1405a55c0(Object* apThis, unsigned char auiArg1, unsigned char auiArg2)
 namespace f4m_1405a5690 {
 namespace PackageNS
 {
-enum CRIME_TYPE { kSteal, kPickpocket, kTrespass, kAttack, kMurder };
+using ::PackageNS::CRIME_TYPE;
+using ::PackageNS::kSteal;
+using ::PackageNS::kPickpocket;
+using ::PackageNS::kTrespass;
+using ::PackageNS::kAttack;
+using ::PackageNS::kMurder;
 }
 
 class TESFaction

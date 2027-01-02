@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1404f01a0
 namespace f4m_1404f01a0 {
@@ -122,7 +123,6 @@ public:
     OBJ_REFR data;
 };
 
-enum ITEM_REMOVE_REASON { kRemoveMe = 4 }; // Enumerator name inferred.
 extern "C" void FUN_141b10fc0(BSTArrayBase*);
 
 class BSTSmallArrayHeapAllocatorCore {

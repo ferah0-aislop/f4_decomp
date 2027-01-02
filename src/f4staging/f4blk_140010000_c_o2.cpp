@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include <new>
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14001c000
 namespace f4m_14001c000 {
@@ -181,11 +182,6 @@ struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct BSFastNavmeshEdgeHandle;
-
-// The kind of extra information an edge carries; -1 when it has none.  src: modding community (Buffout 4 PDB)
-enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_NONE = -1
-};
 
 // A navmesh of one cell.  src: RTTI
 class BSNavmesh : public NiRefObject {

@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "NiNode.h"
+#include "VisitAction.h"
 
 // @f4 0x1400c6060
 namespace f4m_1400c6060 {
@@ -1130,7 +1131,6 @@ extern unsigned FUN_1400d7d30(void *, BSMagicShaderParticles *const &);
 inline EffectIterator::EffectIterator(unsigned index) {
   current = !DAT_1458d0718.count.size ? 0 : DAT_1458d0718.data() + index;
 }
-enum VisitAction { StopVisit, ContinueVisit };
 struct UpdateEffect {
   VisitAction operator()(BreakableEffect &effect, bool &remove) const;
 };

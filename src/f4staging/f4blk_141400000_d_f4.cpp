@@ -18,6 +18,7 @@
 #include "HandleManager.h"
 #include "ActorValueInfo.h"
 #include "TBO_InstanceData.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14140d0d0
 namespace f4m_14140d0d0 {
@@ -1219,11 +1220,6 @@ template <class T> class BSTSingletonImplicit
 {
 public:
     static T& QInstance();
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_HIGH = 0
 };
 
 // src: PC_PDB_2019 (AIProcess)

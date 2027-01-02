@@ -1,6 +1,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "PACK_TARG_TYPE.h"
 class TESObjectREFR;
 // Equivalent typed-handle lifetime to the untyped handle's reset-on-destruction:
 // CommonLibF4, RE/Bethesda/BSPointerHandle.h (BSUntypedPointerHandle).
@@ -189,8 +190,6 @@ enum PACKAGE_OBJECT_TYPE {
     kObjectCategory26 = 26,
     kObjectCategory27 = 27
 };
-
-enum PACK_TARG_TYPE { kReferenceTarget = 0, kLinkedReferenceTarget = 3 };
 
 class PackageTarget {
 public:

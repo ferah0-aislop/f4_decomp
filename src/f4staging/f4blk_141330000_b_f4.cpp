@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14133b490
 namespace f4m_14133b490 {
@@ -323,9 +324,8 @@ struct MemoryContextScope {
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kErrorNone = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kErrorNone;
 }
 
 class BSStorage {

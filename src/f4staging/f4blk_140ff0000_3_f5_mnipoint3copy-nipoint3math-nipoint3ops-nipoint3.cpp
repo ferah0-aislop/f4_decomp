@@ -10,6 +10,7 @@
 #include "AITimer.h"
 #include "Actor.h"
 #include "NiPointer.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140ff3d40
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -92,7 +93,6 @@ struct CombatFlags {
     void Set(unsigned bit) { bits |= (1u << bit); }
     bool Test(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
 };
-enum ACTOR_LOS_LOCATION { LOS_DEFAULT = 2, LOS_ALTERNATE = 4 };
 class CombatUtilities {
 public:
     static void CalculateAnticipatedLocationAndAim(Actor *apActor, float afTime, NiPoint3 &arLocation,

@@ -33,6 +33,7 @@
 #include "TESWorldSpace.h"
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
+#include "COL_LAYER.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -55,19 +56,6 @@ extern SettingT<GameSettingCollection> fMagicUnitsPerFoot;  // src: PC_PDB_2019 
 extern const float DAT_143786ff8;  // fHk2BSScaleSC (src: PC_PDB_2019, this file's copy)
 static const float DAT_145a6a510 = 1.0f / DAT_143786ff8;  // fBS2HkScaleSC (src: PDB 1.10.155)
 
-// src: PDB 1.10.155 (class CFilter, members, the layer and part enumerations)
-enum COL_LAYER
-{
-    L_UNIDENTIFIED = 0,
-    L_STATIC = 1,
-    L_ANIMSTATIC = 2,
-    L_TRANSPARENT = 3,
-    L_CLUTTER = 4,
-    L_WEAPON = 5,
-    L_PROJECTILE = 6,
-    L_SPELL = 7,
-    L_BIPED = 8
-};
 enum BIPED_PART
 {
     P_OTHER = 0,

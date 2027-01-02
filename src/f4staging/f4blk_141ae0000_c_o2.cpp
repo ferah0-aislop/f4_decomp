@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141aec0a0
 namespace f4m_141aec0a0 {
@@ -281,10 +282,7 @@ namespace f4m_141aec390 {
 // window PrepareStreamBuffer grows; pvCurrent is where the next value lands.
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSucceeded = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
 
     struct StreamBuffer
     {
@@ -399,10 +397,8 @@ namespace BSAudioEffects
 namespace f4m_141aec540 {
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage
@@ -751,9 +747,8 @@ unsigned int BSAudioEffects::BSDelayEffectParams::QSerializationSize() const
 // @f4 0x141aec920
 namespace f4m_141aec920 {
 namespace BSStorageDefs {
-enum ErrorCode {
-  kNone = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 class BSStorage {
@@ -842,7 +837,8 @@ failed:
 namespace f4m_141aecad0 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kSeekSet = 0 };
 }
 

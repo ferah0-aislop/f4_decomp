@@ -6,6 +6,7 @@
 #include <math.h>
 #include <emmintrin.h>
 #include "BSFixedString.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x140db8000
 namespace f4m_140db8000 {
@@ -765,18 +766,6 @@ namespace f4m_140db8e40 {
 // src: PC_PDB_2019 0x140db8e40
 
 // Private stand-ins until include/ has the types.
-
-// src: PDB 1.10.155 (enumerators)
-enum ACTOR_STANCE
-{
-    STANCE_NORMAL = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5,
-    STANCE_COUNT = 6
-};
 
 // src: PDB 1.10.155 (enumerators)
 enum ACTOR_STANCE_MODIFIER

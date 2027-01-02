@@ -9,6 +9,7 @@
 #include <memory>
 #include "ScrapHeap.h"
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14270e0b0
 namespace f4m_14270e0b0 {
@@ -872,10 +873,8 @@ namespace BSScript
 namespace f4m_14270ec50 {
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     // The buffer a streaming storage writes into (its write position at 0x10; name assumed).
     struct StreamBuffer

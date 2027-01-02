@@ -6,6 +6,8 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include "BSTSingletonImplicit.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x140721020
 namespace f4m_140721020 {
@@ -65,11 +67,6 @@ class BGSPackageDataLocation : public BGSPackageDataLocationBase, public IPackag
 public:
     uint8_t pad10[0x18 - 0x10];
     PackageLocation* pLocation;         // 18
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageLocation)
@@ -349,11 +346,6 @@ class BSPointerHandle
 public:
     BSPointerHandle(const BSPointerHandle& other) : m_handle(other.m_handle) {}
     Handle m_handle;
-};
-
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageTarget)
@@ -873,7 +865,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Reference
 // GetHandle fills the caller's handle and returns its address for SetTargReference.
 extern ReferenceHandle *FUN_140411410(TESObjectREFR *, ReferenceHandle *);
 
-enum PACK_TARG_TYPE { kReference = 0 };
 class PackageTarget {
 public:
   void SetTargType(PACK_TARG_TYPE aeType);

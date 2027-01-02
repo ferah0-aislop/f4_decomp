@@ -6,6 +6,8 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "FLY_STATE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // src: PDB 1.10.155 for every type, member and local name below unless tagged otherwise
 
@@ -200,21 +202,6 @@ public:
     NiPoint3 GroundLocation;   // 0x164
     LANDING_TYPE eLandingType;   // 0x170
     unsigned char padLand[0xc];
-};
-
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0
 };
 
 // ActorState's virtual functions up to DoSetSitSleepState (slot 35).

@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BGSInventoryItem.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bef1e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -256,7 +257,7 @@ public:
     void QueueSaveLoadTask(QUEUED_TASK aeQueuedTask);
 };
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { INPUT_CONTEXT_NONE };
+using ::UserEvents::INPUT_CONTEXT_ID;
 }
 class ControlMap {
 public:

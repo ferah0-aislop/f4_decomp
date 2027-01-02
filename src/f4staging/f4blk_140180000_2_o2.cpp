@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
 #include "NiObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140182510
 namespace f4m_140182510 {
@@ -911,11 +912,9 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
+    using ::BSVisit::BSVISIT_STOP;
 }
 
 // The two scene-graph visitors (lambdas in the original).

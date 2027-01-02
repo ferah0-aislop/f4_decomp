@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <utility>
 #include <new>
+#include "bnet_Platform.h"
 
 // @f4 0x1426aa010
 namespace f4m_1426aa010 {
@@ -110,10 +111,7 @@ extern "C" void FUN_14263ebe0(void*, const char*, unsigned __int64) throw(...);
 
 namespace bnet
 {
-    enum Platform : int
-    {
-        PlatformUnknown
-    };
+    using ::bnet::Platform;
 
     namespace _impl
     {

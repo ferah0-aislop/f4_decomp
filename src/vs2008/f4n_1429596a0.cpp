@@ -1,10 +1,6 @@
 // twin propagate: copied from matched 0x1429391e0 (imm-masked-identical body), references renamed positionally; constants substituted
 #include "_NvAPI_Status.h"
-
-// src: PC_PDB_2019 0x1429596a0 (_NvAPI_Status NvAPI_D3D9_DMA(unsigned long* pDev, _NVAPI_D3D9_DMA_PARAMS* pVideoDMAParams))
-// NVIDIA generated API entry stub: counts the call per module, validates the module, looks up the
-// interface by ID once, calls through it and reports the call to the optional tracing hooks.
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
+#include "_NVAPI_MODULE_ID.h"
 
 struct NvDisplayHandle__;
 struct _NV_HDCP_INFO_V2;

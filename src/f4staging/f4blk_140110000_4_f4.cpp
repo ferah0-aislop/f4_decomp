@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiUpdateData.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1401140b0
 #pragma push_macro("SLOT")
@@ -451,8 +452,6 @@ class BGSSaveLoadGame {
 public:
     bool GetChange(TESForm* form, BGSChangeFlags flags);
 };
-
-enum RESET_3D_FLAGS { kUpdatePlacement3D = 0x41 };
 
 class AIProcess {
 public:

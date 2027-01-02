@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141de3090
 namespace f4m_141de3090 {
@@ -1199,7 +1200,6 @@ class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbVariableBindingSet;
 class hkbVariableValueSet;
-enum hkbNodeType {};
 class hkbEventBase
 {
 public:

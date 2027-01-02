@@ -7,11 +7,14 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d6d450
 namespace f4m_140d6d450 {
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 }
 using BSVisit::BSVisitControl;
 class NiAVObject;
@@ -353,7 +356,9 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl { Continue, Stop };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
 }
 
 extern const NiRTTI DAT_146098dd0;

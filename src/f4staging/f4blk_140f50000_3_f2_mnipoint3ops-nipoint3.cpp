@@ -12,6 +12,7 @@
 #include <math.h>
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "PTYPE.h"
 
 // @f4 0x140f53f10
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -148,7 +149,6 @@ public:
 }; // Q14: no exception frame while the door reference is in scope
 class PackageLocation;
 class PackageTarget;
-enum PTYPE { kFlee = 22 };
 class TESPackage : public TESForm {
 public:
 protected:

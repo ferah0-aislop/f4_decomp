@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "NiRTTI.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141cfb010
 namespace f4m_141cfb010 {
@@ -45,10 +46,8 @@ namespace f4m_141cfb0a0 {
 // src: PC_PDB_2019 0x141cfb0a0
 
 namespace BSVisit {
-enum BSVisitControl {
-    BSVisitControl_Continue = 0,
-    BSVisitControl_Stop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVisitControl_Continue;
 }
 
 // A scene-graph object.  The virtual at slot 17 returns the object itself when it is a

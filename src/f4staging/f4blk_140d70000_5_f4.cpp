@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140d75280
 namespace f4m_140d75280 {
@@ -136,13 +137,9 @@ void Actor::HideDroppedItems() {
 // @f4 0x140d75700
 namespace f4m_140d75700 {
 namespace PackageNS {
-enum CRIME_TYPE {
-  CRIME_STEAL,
-  CRIME_PICKPOCKET,
-  CRIME_TRESPASS,
-  CRIME_ATTACK,
-  CRIME_MURDER
-};
+using ::PackageNS::CRIME_TYPE;
+using ::PackageNS::CRIME_PICKPOCKET;
+using ::PackageNS::CRIME_ATTACK;
 }
 class TESFaction {
 public:

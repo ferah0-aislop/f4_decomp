@@ -18,6 +18,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401becb0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -70,11 +71,6 @@ class BSPointerHandle : public THandleType
 {
 public:
     BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
-};
-
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_NONE = -1
 };
 
 enum SEX

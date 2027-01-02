@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274a0c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -22,9 +23,8 @@ void FUN_14270a140(void* apThis);
 }
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kNoError = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 class StreamBuffer;
 }
 

@@ -5,6 +5,7 @@
 #include "AIProcess.h"
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
+#include "SIT_SLEEP_STATE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -38,7 +39,6 @@ bool FUN_14000ab60(ObjectRefHandle& aHandle, NiPointer<TESObjectREFR>& spSmartPo
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 enum SEX { SEX_MALE, SEX_FEMALE };
-enum SIT_SLEEP_STATE { SS_SITTING = 3, SS_SLEEPING = 7 };
 
 
 struct ReferenceMethods {

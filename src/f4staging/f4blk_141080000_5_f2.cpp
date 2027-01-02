@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1410855d0
 namespace f4m_1410855d0 {
@@ -191,7 +192,6 @@ public:
 };
 
 
-enum DETECTION_PRIORITY { kDetectionPriority3 = 3 };
 class Actor : public TESObjectREFR
 {
 public:

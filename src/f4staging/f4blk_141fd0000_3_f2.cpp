@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141fd36d0
 #pragma push_macro("NDEBUG")
@@ -22,7 +23,6 @@ public:
 };
 
 // src: PC_PDB_2019 hkbNode.
-enum hkbNodeType {};
 class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {

@@ -7,6 +7,7 @@
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141336910
 namespace f4m_141336910 {
@@ -121,7 +122,8 @@ ForEachResult ForEach(Container& arContainer, Functor& arFunctor) {
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer {
     char* pBuffer;
     unsigned __int64 uiSize;

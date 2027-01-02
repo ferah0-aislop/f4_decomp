@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontGlyphPacker.cpp, FontGlyphPacker::generateGlyphInfo
 // src: PC_PDB_2019 0x1423a0600
 #include "f4_common.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) { }
@@ -82,7 +83,6 @@ struct ShapePosInfo
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
 
-enum ShapePathType { Shape_NewPath = 1, Shape_NewLayer = 2, Shape_EndShape = 0 };
 enum { Edge_MaxCoord = 6 };
 enum BoundEdges { Bound_OuterEdges, Bound_FillEdges, Bound_AllEdges };
 

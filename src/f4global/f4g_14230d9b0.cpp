@@ -1,4 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_FontResource.cpp, FontDataCompactedSwf::Read (line 1078) and Normalizer (line 925)
+#include "Scaleform_GFx_TagType.h"
+#include "Scaleform_Render_ShapePathType.h"
+
 // Note: volatile is copied from the library's own declaration: RefCount (Kernel/SF_RefCount.h:70).
 // Library templates and inline helpers copied (not #included) from:
 //   Src/GFx/GFx_Stream.h (Stream::ReadU8/ReadU16/ReadU32/ReadS16/Tell/EnsureBufferSize/EnsureBufferSize1)
@@ -356,14 +359,6 @@ struct ShapePosInfo
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
 
-enum ShapePathType
-{
-    Shape_EndShape = 0,
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_MaxCoord = 6
-};
-
 enum PathEdgeType
 {
     Edge_EndPath = 0,
@@ -409,8 +404,6 @@ public:
 }
 
 namespace GFx {
-
-enum TagType { Tag_DefineShape2 = 22, Tag_DefineFont2 = 48, Tag_DefineFont3 = 75 };
 
 struct TagInfo
 {

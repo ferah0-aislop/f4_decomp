@@ -6,6 +6,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSource.h"
 #include <new>
+#include "VisitAction.h"
 
 // @f4 0x140fdb070
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -84,8 +85,6 @@ struct HandleIterator {
   }
   bool operator!=(const HandleIterator &other) const { return entry != other.entry; }
 };
-
-enum VisitAction { Stop, Continue };
 
 // The object the lambda captures by reference: a pending list at +8 and an event source at +0x70.
 struct ProjectileUpdateState {

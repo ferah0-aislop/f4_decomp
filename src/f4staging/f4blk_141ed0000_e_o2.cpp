@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ede000
 namespace f4m_141ede000 {
@@ -146,7 +147,6 @@ hkObj* target_141ede110(hkObj* self, uint32_t flags) {
 namespace f4m_141ede200 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 class hkbBindable:public hkReferencedObject {public:hkRefPtr<class hkbVariableBindingSet> m_variableBindingSet;hkArray<hkbBindable*> m_cachedBindables;hkBool m_areBindablesCached,m_hasEnableChanged;};
-enum hkbNodeType {GET_UP=95};
 class hkbNode:public hkbBindable {public:hkUint64 m_userData;hkStringPtr m_name;hkUint16 m_id;hkInt8 m_cloneState;hkUint8 m_type;class hkbNodeInfo* m_nodeInfo;hkbNode(hkbNodeType);virtual ~hkbNode();};
 class hkbModifier:public hkbNode {public:hkBool m_enable;hkbModifier(hkbNodeType type):hkbNode(type),m_enable(true){}};
 class hkbGetUpModifier:public hkbModifier {public:hkVector4f m_groundNormal;float m_duration,m_alignWithGroundDuration;short m_rootBoneIndex,m_otherBoneIndex,m_anotherBoneIndex;float m_timeSinceBegin,m_timeStep;hkBool m_initNextModify;hkbGetUpModifier();virtual ~hkbGetUpModifier();};
@@ -427,8 +427,6 @@ hkObj* target_141edee10(hkObj* self, uint32_t flags) {
 namespace f4m_141edee70 {
 // src: PC_PDB_2019 0x141edee70 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 extern char DAT_142e9f1c8[];
 

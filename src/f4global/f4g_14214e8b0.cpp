@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_BlendMode.h"
 
 // src: PC_PDB_2019 0x14214e8b0 (function name, parameter names, local names primsize, frameRect, blendprimsize)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -182,17 +183,6 @@ namespace Scaleform
             const T& Sy() const { return M[1][1]; }
             const T& Tx() const { return M[0][3]; }
             const T& Ty() const { return M[1][3]; }
-        };
-
-        // src: PDB 1.10.155 (enum BlendMode)
-        enum BlendMode
-        {
-            Blend_None = 0,
-            Blend_Normal = 1,
-            Blend_Layer = 2,
-            Blend_Alpha = 11,
-            Blend_Erase = 12,
-            Blend_Ignore = 0x13
         };
 
         // src: PDB 1.10.155 (class BlendState: the static test of which blend modes need a render target of their own)

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14252d4e0
 namespace f4m_14252d4e0 {
@@ -35,8 +36,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
 struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
     NiPoint3 Location;                    // 0x18
 };
-
-enum EDGE_EXTRA_INFO_TYPE { EDGE_EXTRA_INFO_NONE = -1 };
 
 // src: PC_PDB_2019 (class key)
 struct EdgeFilterFunctor {
@@ -123,8 +122,6 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle {
 struct BSFastNavmeshEdgeLocation : public BSFastNavmeshEdgeHandle {
     NiPoint3 Location;                    // 0x18
 };
-
-enum EDGE_EXTRA_INFO_TYPE { EDGE_EXTRA_INFO_NONE = -1 };
 
 // src: PC_PDB_2019 (class key)
 struct EdgeFilterFunctor {

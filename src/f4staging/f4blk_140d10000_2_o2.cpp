@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "VisitAction.h"
 
 // @f4 0x140d12010
 namespace f4m_140d12010 {
@@ -766,8 +767,6 @@ struct HandleList {
 inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : (list.local ? list.stored : list.heap) + index;
 }
-
-enum VisitAction { Stop, Continue };
 
 struct ExpirationVisitor {
   VisitAction operator()(TimedHandle &entry, bool &remove) const {

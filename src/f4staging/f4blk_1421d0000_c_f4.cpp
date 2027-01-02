@@ -4,6 +4,7 @@
 #include <math.h>
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x1421dc300
 namespace f4m_1421dc300 {
@@ -75,7 +76,10 @@ struct ShapePosInfo {
     bool Initialized;
 };
 
-enum ShapePathType { Shape_EndShape, Shape_NewPath, Shape_NewLayer };
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_EndShape;
+using ::Scaleform::Render::Shape_NewPath;
+using ::Scaleform::Render::Shape_NewLayer;
 enum PathEdgeType { Edge_EndPath, Edge_LineTo, Edge_QuadTo, Edge_CubicTo };
 
 class ShapeDataInterface : public RefCountVImpl {
@@ -325,12 +329,10 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enum values)
-        enum ShapePathType
-        {
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2,
-            Shape_EndShape = 0
-        };
+        using ::Scaleform::Render::ShapePathType;
+        using ::Scaleform::Render::Shape_NewPath;
+        using ::Scaleform::Render::Shape_NewLayer;
+        using ::Scaleform::Render::Shape_EndShape;
 
         // src: PDB 1.10.155 (member, GetWrapMode)
         struct ImageFillMode
@@ -744,12 +746,10 @@ struct ShapePosInfo
         LastX(0), LastY(0),         FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewPath;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

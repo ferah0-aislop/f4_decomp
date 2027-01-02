@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "Scaleform_Render_FilterType.h"
 #include "Scaleform_Render_RenderTargetUse.h"
+#include "Scaleform_Render_BlendMode.h"
 
 extern "C" void* memset(void*, int, size_t);
 
@@ -354,8 +355,6 @@ public:
     virtual bool IsFilterCachingEnabled() const;
     UPInt pad[4];
 };
-
-enum BlendMode { Blend_FilterBlend = 0x12 };
 
 class HAL
 {

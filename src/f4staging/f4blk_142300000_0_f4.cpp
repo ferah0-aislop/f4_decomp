@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x142300270
 namespace f4m_142300270 {
@@ -189,7 +190,7 @@ typedef Point<float> PointF;
 
 namespace GFx {
 
-enum TagType { Tag_DefineText = 11, Tag_DefineText2 = 33 };
+using ::Scaleform::GFx::TagType;
 
 class Resource {
 public:

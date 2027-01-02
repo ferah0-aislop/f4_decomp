@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include <intrin.h>
 #include "NiPointer.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x14124e110
 namespace f4m_14124e110 {
@@ -109,7 +110,8 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21,5> > CreateHandle(T* apObj);
 };
 
-namespace UserEvents { enum INPUT_CONTEXT_ID { ICI_10 = 10 }; }
+namespace UserEvents { using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::ICI_10; }
 class ControlMap
 {
 public:

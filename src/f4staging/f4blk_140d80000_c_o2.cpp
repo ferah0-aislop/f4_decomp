@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "TESObjectCELL.h"
+#include "PROCESS_TYPE.h"
 
 
 // @f4 0x140d8c710
@@ -9,7 +10,6 @@ namespace f4m_140d8c710 {
 class Actor;
 class ModelLoader;
 class NiAVObject;
-enum PROCESS_TYPE {};
 class PlayerCharacter;
 class TES;
 class TESObjectREFR;

@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include <xmmintrin.h>
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x1410b1800
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -24,11 +25,6 @@ namespace f4m_1410b1800 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_HEAD = 2
-};
 
 enum
 {

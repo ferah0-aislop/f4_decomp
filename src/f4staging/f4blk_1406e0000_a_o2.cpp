@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "FLY_STATE.h"
 
 // @f4 0x1406ea010
 namespace f4m_1406ea010 {
@@ -470,12 +471,6 @@ class TESObjectCELL;
 class TESWorldSpace;
 class BGSPackageDataList;
 
-enum FLY_STATE {
-    FLY_STATE_NONE,
-    FLY_STATE_TAKEOFF,
-    FLY_STATE_CRUISING
-};
-
 class Actor;
 struct ActorVtbl {
     void *pad0[0x460 / 8];
@@ -931,7 +926,6 @@ public:
   virtual TESObjectCELL *GetCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
 };
-enum FLY_STATE { FLY_STATE_CRUISING = 2 };
 struct ActorMethods;
 class Actor {
 public:

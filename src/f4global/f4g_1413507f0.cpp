@@ -1,7 +1,8 @@
 #include "f4_common.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // src: PC_PDB_2019 0x1413507f0
-namespace BSStorageDefs { enum ErrorCode { kErrorNone = 0 }; }
+namespace BSStorageDefs {  }
 class BSStorage
 {
 public:

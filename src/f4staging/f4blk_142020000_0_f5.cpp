@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x142020300
 namespace f4m_142020300 {
@@ -94,7 +95,6 @@ public:
 };
 extern unsigned long DAT_145b02f18;
 extern const char DAT_142c630d0[];
-enum hkbNodeType { NODE_MODIFIER = 6, NODE_SCRIPT = 9 };
 class hkbCpuUtils {
 public:
     static bool canGenerateOnSpu(hkbGenerator* gen, hkbNodeType gt, hkbBehaviorGraph& rootBehavior);

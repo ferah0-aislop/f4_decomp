@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406f5e30
 namespace f4m_1406f5e30 {
@@ -13,11 +14,6 @@ class IAITarget;
 class IAIWorldLocation;
 class PackageTarget;
 class BGSProcessParams;
-
-enum PACK_TARG_TYPE
-{
-    PTT_REF = 0
-};
 
 namespace BGSSandbox
 {

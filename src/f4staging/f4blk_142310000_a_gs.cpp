@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x14231a1e0
 namespace f4m_14231a1e0 {
@@ -25,7 +26,8 @@ public:
 
 struct FillStyleType;
 struct StrokeStyleType;
-enum ShapePathType { Shape_EndShape, Shape_NewPath, Shape_NewLayer };
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_EndShape;
 enum PathEdgeType : int;
 
 struct ShapePosInfo {

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f5e5c0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -124,12 +125,6 @@ private:
 };
 
 class ActorKnowledge;
-
-// src: PC_PDB_2019 (DETECTION_PRIORITY)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0
-};
 
 // src: PC_PDB_2019 (DetectionListener; vtable 0x142d42200, reference counted)
 class DetectionListener : public NiRefObject

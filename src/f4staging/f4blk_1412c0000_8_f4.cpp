@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412c8170
 namespace f4m_1412c8170 {
@@ -417,7 +418,8 @@ private:
 extern GameVM* DAT_1458d3308;
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 enum SeekMode { kBegin, kCurrent, kEnd };
 
 class StreamBuffer {

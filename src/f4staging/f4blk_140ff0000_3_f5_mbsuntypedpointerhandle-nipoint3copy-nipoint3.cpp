@@ -13,6 +13,7 @@
 #include <float.h>
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140ff3930
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -35,17 +36,6 @@ class TESObjectREFR;
 
 extern const BSUntypedPointerHandle<21, 5> DAT_1438cce04;  // BSUntypedPointerHandle<21,5>::hNull
 extern float DAT_145ac7a08;                                // AITimer::fTimer
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ACTOR_LOS_LOCATION : int
-{
-    ACTOR_LOS_LOCATION_NONE = 0,
-    ACTOR_LOS_LOCATION_EYE = 1,
-    ACTOR_LOS_LOCATION_HEAD = 2,
-    ACTOR_LOS_LOCATION_TORSO = 3,
-    ACTOR_LOS_LOCATION_FEET = 4,
-    ACTOR_LOS_LOCATION_COUNT = 5,
-};
 
 
 

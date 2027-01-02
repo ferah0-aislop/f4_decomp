@@ -10,6 +10,7 @@
 #include "TESWorldSpace.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1409cc610
 namespace f4m_1409cc610 {
@@ -169,7 +170,6 @@ public:
 };
 extern BGSDynamicPersistenceManager *DAT_1458d0888;
 
-enum PROCESS_TYPE {};
 class TESRace : public TESForm {};
 
 namespace PowerArmor {

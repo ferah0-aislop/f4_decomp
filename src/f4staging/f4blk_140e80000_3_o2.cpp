@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e833e0
 namespace f4m_140e833e0 {
@@ -241,13 +242,6 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
 
 // @f4 0x140e83950
 namespace f4m_140e83950 {
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 1,
-    SIT_SLEEP_STATE_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-};
 
 // src: PC_PDB_2019 (the reference part of an actor, up to its ActorState base at 0x128)
 class TESObjectREFRPart

@@ -15,6 +15,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401b1000
 namespace f4m_1401b1000 {
@@ -1059,10 +1060,9 @@ public:
 namespace BSVisit
 {
     // src: PDB 1.10.155
-    enum BSVisitControl {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 }
 
 // src: reasoned from the scenegraph remap

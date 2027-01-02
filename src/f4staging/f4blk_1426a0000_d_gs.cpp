@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <type_traits>
 #include <vector>
+#include "bnet_Platform.h"
 
 // @f4 0x1426ad140
 namespace f4m_1426ad140 {
@@ -513,10 +514,7 @@ extern int FUN_142634440(const char* platformText);
 
 namespace bnet
 {
-    enum Platform
-    {
-        PlatformUnknown = 0
-    };
+    using ::bnet::Platform;
 
     namespace _impl
     {

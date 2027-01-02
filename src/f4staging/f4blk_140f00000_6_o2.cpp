@@ -14,6 +14,8 @@
 #include "BSHandleRefObject.h"
 #include <new>
 #include "NiPointer.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140f06090
 namespace f4m_140f06090 {
@@ -191,17 +193,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >&, NiPointer<T>&);
-};
-
-// src: PDB 1.10.155 (DIALOGUE_TYPE / DIALOGUE_SUBTYPE)
-enum DIALOGUE_TYPE
-{
-    DT_MISCELLANEOUS = 7
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_IDLE = 0x68
 };
 
 class BGSDialogueBranch;

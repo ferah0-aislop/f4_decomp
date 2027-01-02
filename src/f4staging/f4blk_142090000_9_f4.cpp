@@ -8,6 +8,7 @@
 #include "Scaleform_PickType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // @f4 0x1420990c0
 namespace f4m_1420990c0 {
@@ -2923,12 +2924,8 @@ namespace Scaleform
     namespace GFx
     {
         // src: PDB 1.10.155 (enum values)
-        enum FocusMovedType
-        {
-            GFx_FocusMovedByMouse = 1,
-            GFx_FocusMovedByKeyboard = 2,
-            GFx_FocusMovedByAS = 3,
-        };
+        using ::Scaleform::GFx::FocusMovedType;
+        using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 
         // src: PDB 1.10.155 (members, GetVisible slot, IsInteractiveObject, IsDisplayObjContainer)
         class DisplayObjectBase : public RefCountNTSImpl

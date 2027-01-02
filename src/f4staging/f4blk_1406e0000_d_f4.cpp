@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406ed110
 namespace f4m_1406ed110 {
@@ -520,8 +521,6 @@ class BGSPackageDataBool : public IPackageData {
 public:
     unsigned char valueFlags;
 };
-
-enum PACK_TARG_TYPE { PACK_TARG_REFERENCE };
 
 class PackageTarget {
 public:

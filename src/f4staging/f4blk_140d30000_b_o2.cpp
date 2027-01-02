@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140d3b4e0
 namespace f4m_140d3b4e0 {
@@ -195,7 +196,6 @@ class Main;
 class MessageMenuManager;
 class TES;
 class TESDataHandler;
-enum WARNING_TYPES {};
 namespace BSResource { void Update(); }
 class BSSystemUtility {
 public:

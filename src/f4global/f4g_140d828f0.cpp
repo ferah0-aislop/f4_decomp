@@ -15,6 +15,10 @@
 #include "ExtraDataList.h"
 #include "TBO_InstanceData.h"
 #include "PLAYER_ACTION.h"
+#include "COMMAND_TYPE.h"
+#include "DETECTION_PRIORITY.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -36,12 +40,8 @@ class HandleManager;
 class GameSettingCollection;
 
 namespace PackageNS {
-    enum CRIME_TYPE { kCrimeSteal = 0 };
 }
 
-enum DETECTION_PRIORITY { kDetectionPriority3 = 3 };
-enum DIALOGUE_SUBTYPE { kDialogueSubtype2E = 0x2e, kDialogueSubtype37 = 0x37 };
-enum COMMAND_TYPE { kCommandType6 = 6 };
 
 template<int V0, int V1> class BSUntypedPointerHandle;
 

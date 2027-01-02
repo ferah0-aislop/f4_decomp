@@ -12,6 +12,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x14088f360
 namespace f4m_14088f360 {
@@ -260,14 +261,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
 
-
-// src: PC_PDB_2019 (ATTACK_STATE_ENUM; the bow states assumed)
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_BOW_ATTACHED = 8,
-    ATTACK_STATE_BOW_DRAWN = 9,
-    ATTACK_STATE_BOW_RELEASING = 10
-};
 
 // src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
 class Actor

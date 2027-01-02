@@ -5,6 +5,8 @@
 #include "Scaleform_GFx_PlayState.h"
 #include "Scaleform_GFx_StatMovieData.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142097590
 namespace f4m_142097590 {
@@ -360,11 +362,8 @@ using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::Matrix4F;
 using ::Scaleform::GFx::PlayState;
-enum FocusMovedType{
- GFx_FocusMovedByMouse=1,
- GFx_FocusMovedByKeyboard=2,
- GFx_FocusMovedByAS=3
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 template<UInt32 mask> inline void G_SetFlag(UInt32&pvalue,bool state){
  (state) ? (pvalue |= mask):(pvalue&= (~mask));
 }
@@ -399,8 +398,7 @@ class AmpStats:public RefCountBase<AmpStats,Stat_Default_Mem>{};
 class AmpMovieObjectDesc:public RefCountBase<AmpMovieObjectDesc,Stat_Default_Mem>{};
 }
 namespace Scaleform{namespace Render{
-enum BlendMode
-{};
+using ::Scaleform::Render::BlendMode;
 }namespace GFx{
 class	ASIMEManager;
 struct MemoryParams;

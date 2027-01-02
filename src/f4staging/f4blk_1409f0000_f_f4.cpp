@@ -6,6 +6,8 @@
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
 #include "ContainerMenuMode.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1409ffbe0
 namespace f4m_1409ffbe0 {
@@ -162,8 +164,6 @@ class Actor;
 class BGSDialogueBranch;
 class TESTopic;
 class TESPackage;
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 
 class AIProcess {
 public:

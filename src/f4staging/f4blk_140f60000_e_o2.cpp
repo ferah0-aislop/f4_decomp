@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "BGSEquipIndex.h"
 #include "TBO_InstanceData.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140f6e060
 namespace f4m_140f6e060 {
@@ -430,25 +431,6 @@ public:
                      TESAmmo* apAmmo, AlchemyItem* apPoison) throw();
 };
 
-
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_SWING = 2,
-    ATTACK_STATE_HIT = 3,
-    ATTACK_STATE_NEXT_ATTACK = 4,
-    ATTACK_STATE_FOLLOW_THROUGH = 5,
-    ATTACK_STATE_BASH = 6,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_ATTACHED = 9,
-    ATTACK_STATE_BOW_DRAWN = 10,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 14,
-    ATTACK_STATE_FIRE = 15,
-    ATTACK_STATE_FIRING = 16,
-    ATTACK_STATE_FIRED = 17
-};
 
 class Actor : public TESObjectREFR
 {
@@ -1124,13 +1106,6 @@ namespace BSAnimationGraphEventUtils
 
 
 extern const BGSEquipIndex DAT_1436e000c; // no particular equip index
-
-// Attack states (names as in the modding community's Fallout 4 headers).
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_FIRE = 15
-};
 
 enum GUN_STATE
 {

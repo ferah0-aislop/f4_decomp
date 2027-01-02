@@ -9,6 +9,8 @@
 #include "NiAVObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LOS_LOCATION.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1404cddf0
 namespace f4m_1404cddf0 {
@@ -149,18 +151,6 @@ public:
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
-};
-
-// src: PC_PDB_2019 (ACTOR_LOS_LOCATION)
-enum ACTOR_LOS_LOCATION
-{
-};
-
-// src: PC_PDB_2019 (DETECTION_PRIORITY)
-enum DETECTION_PRIORITY
-{
-    // src: reasoned name (the priority a condition check asks with)
-    DETECTION_PRIORITY_3 = 3
 };
 
 // src: PC_PDB_2019 (Actor, a TESObjectREFR; form type 41)

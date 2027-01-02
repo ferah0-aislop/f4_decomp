@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "TESObjectREFR.h"
+#include "BSVisit_BSVisitControl.h"
 
 class NiAVObject;
 class HandleManager;
@@ -10,7 +11,6 @@ template <class T> class NiPointer;
 template <class T, class TManager> class BSPointerHandleManagerInterface;
 
 namespace BSVisit {
-    enum BSVisitControl { Continue = 0, Stop = 1, SkipChildren = 2 };
 }
 
 typedef BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > AttachRefList;

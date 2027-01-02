@@ -10,6 +10,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSReadWriteLock.h"
 #include <new>
+#include "WARNING_TYPES.h"
 
 // @f4 0x1412ad4e0
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -109,7 +110,6 @@ typedef BSTArray<BSString, BSScrapArrayAllocator> ButtonNames;
 class UIMessage;
 class MessageBoxData;
 class MessageMenuManager;
-enum WARNING_TYPES { kPriorityWarning = 26, kNoWarning = 34 };
 namespace BSStringUtilities {
 bool IsWhitespace(char);
 }

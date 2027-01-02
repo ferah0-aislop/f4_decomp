@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f5f020
 namespace f4m_140f5f020 {
@@ -463,14 +464,6 @@ void Object_140f5f710::FUN_140f5f710()
 // @f4 0x140f5f7b0
 namespace f4m_140f5f7b0 {
 // src: PC_PDB_2019 0x140f5f7b0
-
-// Which detection priority the collector reports.
-enum DETECTION_PRIORITY
-{
-    DEPRIORITY_NONE = 0,
-    DEPRIORITY_LOW = 1,
-    DEPRIORITY_HIGH = 2
-};
 
 class ActorKnowledge;
 class DetectionState;

@@ -22,6 +22,8 @@
 #include "BSTArray_inst.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandleManager.h"
+#include "DEFAULT_OBJECT.h"
+#include "PROCESS_TYPE.h"
 
 // src: PC_PDB_2019 0x140db1240 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and
@@ -248,13 +250,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT, the enumerators the code passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_ACTIVATE = 0x2b,
-    DO_ACTION_SUMMONED_START = 0x52
-};
-
 
 
 // src: PDB 1.10.155 (class, bases up to 0xb8 in the PDB's order, the members used and their methods; the size, 0x110)
@@ -286,11 +281,6 @@ public:
     unsigned char eModelState;
     bool bPredestroyed;
     uint8_t unknown10c[0x4];
-};
-
-// src: PDB 1.10.155 (enumeration PROCESS_TYPE, the return type of the process-level query)
-enum PROCESS_TYPE
-{
 };
 
 // src: PDB 1.10.155 (base; the size, 0x490)

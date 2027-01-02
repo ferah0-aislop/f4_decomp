@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412c9100
 namespace f4m_1412c9100 {
@@ -25,7 +26,8 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kBegin, kCurrent, kEnd };
 
     class StreamBuffer
@@ -201,9 +203,8 @@ class BSIntrusiveRefCounted {
 
 namespace BSStorageDefs {
     // src: PC_PDB_2019 (BSStorage::PrepareStreamBuffer)
-    enum ErrorCode {
-        kSuccess = 0 // src: reasoned from the success checks
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     enum SeekMode : int; // src: PC_PDB_2019 (BSMemStorage::Seek)
 

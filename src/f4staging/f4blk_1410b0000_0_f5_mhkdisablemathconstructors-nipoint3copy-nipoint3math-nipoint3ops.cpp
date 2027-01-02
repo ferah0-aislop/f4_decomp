@@ -12,6 +12,7 @@
 #include <math.h>
 #include "LOADED_REF_DATA.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
 
 // @f4 0x1410b0dc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -25,11 +26,6 @@ namespace f4m_1410b0dc0 {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-
-enum COL_LAYER
-{
-    COL_LAYER_UNKNOWN000 = 0,
-};
 
 class hknpBSWorld;
 class NiAVObject;

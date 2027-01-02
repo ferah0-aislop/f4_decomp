@@ -2,6 +2,7 @@
 // src: PC_PDB_2019 0x1423a1520
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_ShapePathType.h"
 
 extern "C" float floorf(float);
 extern const float DAT_142f00cf8;
@@ -104,7 +105,6 @@ public:
     bool GetImageData(ImageData* pdata);
 };
 
-enum ShapePathType { Shape_EndShape = 0, Shape_NewPath = 1, Shape_NewLayer = 2 };
 enum PathEdgeType { Edge_EndPath = 0, Edge_LineTo = 1, Edge_QuadTo = 2, Edge_MaxCoord = 6 };
 
 struct ShapePosInfo

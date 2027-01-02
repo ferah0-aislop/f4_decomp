@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14133c170
 namespace f4m_14133c170 {
@@ -195,10 +196,8 @@ namespace f4m_14133c370 {
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     struct StreamBuffer
     {

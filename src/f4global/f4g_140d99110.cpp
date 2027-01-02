@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "AIProcess.h"
+#include "PACK_LOC_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -276,8 +277,6 @@ public:
     // Q14: race flag bit 9 (its name is not known)
     unsigned char GetFlag9() const { return (unsigned char)(uiFlags >> 9) & 1; }
 };
-
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
 
 class PackageLocation
 {

@@ -13,6 +13,9 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d892e0
 namespace f4m_140d892e0 {
@@ -72,15 +75,6 @@ class ExtraDataList
 {
 public:
     BSSimpleList<Crime*>* GetPlayerCrimeList();
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
 };
 
 class AIProcess
@@ -845,8 +839,6 @@ public:
     void SetEyeTrackingState(bool enabled, Actor* actor);
 };
 
-enum ACTOR_LIFE_STATE { kAlive = 0, kUnconscious = 3 };
-enum SIT_SLEEP_STATE { kSleeping = 7 };
 
 class ActorState {
 public:

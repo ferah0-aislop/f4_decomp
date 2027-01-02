@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1427d81b0
 namespace f4m_1427d81b0 {
@@ -709,11 +710,8 @@ int32_t FUN_1427d8b30(Source* pSource, Arg* pArg)
 namespace f4m_1427d8b90 {
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVC_CONTINUE = 0,
-        BSVC_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVC_CONTINUE;
 }
 
 class NiColor;

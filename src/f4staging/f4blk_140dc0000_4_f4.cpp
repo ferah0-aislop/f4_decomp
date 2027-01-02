@@ -18,6 +18,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x140dc40a0
 namespace f4m_140dc40a0 {
@@ -702,14 +703,6 @@ public:
     ObjectRefHandle GetHandle();
 
     uint64_t unk50[27]; // not identified yet (up to MagicTarget)
-};
-
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
 };
 
 class Actor : public TESObjectREFR

@@ -12,6 +12,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140fa6000
 namespace f4m_140fa6000 {
@@ -234,10 +235,9 @@ void FUN_140fa73e0(void* apSource, BSProceduralGeomEventSink* apSink);
 
 namespace BSVisit {
 
-enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 
 struct UnregisterBeamSinkVisitor {
     BeamProjectile* pBeam;
@@ -724,10 +724,9 @@ void FUN_140fa7170(BSTEventSource<BSProceduralGeomEvent>* source, BSTEventSink<B
 
 
 namespace BSVisit {
-enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 namespace {

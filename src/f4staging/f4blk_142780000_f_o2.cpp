@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "ScrapHeap.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14278f290
 namespace f4m_14278f290 {
@@ -88,10 +89,8 @@ BSContainer::ForEachResult UnlinkedTypes::CountInstructionInfo::operator()(ByteC
 namespace f4m_14278f3c0 {
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     // The buffer a streaming storage writes into (its write position at 0x10; name assumed).
     struct StreamBuffer

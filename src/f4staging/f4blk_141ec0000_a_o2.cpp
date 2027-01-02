@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141eca260
 namespace f4m_141eca260 {
@@ -549,7 +550,6 @@ namespace f4m_141eca9c0 {
 
 class hkbAttachmentInstance;
 class hkbHandle;
-enum hkbNodeType {};
 
 class hkbNode
 {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bc66d0
 namespace f4m_140bc66d0 {
@@ -281,10 +282,8 @@ void KillScreenEffects();
 
 namespace UserEvents
 {
-enum INPUT_CONTEXT_ID
-{
-    ICID_TERMINAL = 3,
-};
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::ICID_TERMINAL;
 }
 
 class ControlMap

@@ -10,6 +10,7 @@
 #include "BSTArray_inst.h"
 #include "NiPointer.h"
 #include "TESFaction.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140d84a60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -127,7 +128,8 @@ struct PlayerCharacterPtr {
 extern PlayerCharacterPtr DAT_145aa4388;
 extern Actor *DAT_1459d6fd0;
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_TRESPASS = 2 };
+using ::PackageNS::CRIME_TYPE;
+using ::PackageNS::CRIME_TRESPASS;
 }
 class TESActorBaseData {
 public:

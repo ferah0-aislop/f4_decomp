@@ -6,6 +6,7 @@
 #include <float.h>
 #include "BSTArray.h"
 #include "Setting.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x14108c030
 namespace f4m_14108c030 {
@@ -307,7 +308,6 @@ extern CombatDialogueManager* DAT_145a5c978;
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMin;
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMax;
 
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_NONE = 0 };
 class CombatUnreachableTarget;
 class CombatThreat;
 class UnreachableLocation;

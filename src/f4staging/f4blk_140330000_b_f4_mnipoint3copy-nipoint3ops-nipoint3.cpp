@@ -15,6 +15,9 @@
 #include <new>
 #include "TESFullName.h"
 #include "TESBoundObject.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14033b860
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -299,7 +302,6 @@ public:
     virtual int DoGetSitSleepState() const;   // slot 36
 };
 
-enum PACKAGE_OBJECT_TYPE { POTYPE_NONE };
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
@@ -377,8 +379,6 @@ public:
 };
 static_assert(offsetof(PlayerCharacter, hCommandTarget) == 0xA58, "PlayerCharacter");
 
-enum DIALOGUE_TYPE { DT_MISCELLANEOUS = 7 };
-enum DIALOGUE_SUBTYPE { DST_MISC_PLAYER_ACTIVATE_DOOR = 0x77 };
 class AIProcess
 {
 public:

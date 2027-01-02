@@ -20,6 +20,9 @@
 #include "BGSInventoryItem.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140bd5190
 namespace f4m_140bd5190 {
@@ -496,9 +499,6 @@ namespace MagicSystem
 {
     using ::MagicSystem::CastingSource;
 }
-enum BIPED_OBJECT {};
-enum ITEM_REMOVE_REASON {};
-enum RESET_3D_FLAGS {};
 template <class TObject> struct BSTSmartPointerIntrusiveRefCount;
 template <class TObject, template <class> class TRefCount> class BSTSmartPointer;
 

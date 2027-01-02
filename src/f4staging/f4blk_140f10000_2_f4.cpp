@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "hkPlanarPrelude.h"
 #include "BSHandleRefObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140f12c20
 #pragma push_macro("VSLOT")
@@ -305,11 +306,7 @@ namespace
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSVisit::BSVisitControl;
 
     // BSVisit::TraverseScenegraphNPCollision<lambda_bd804c1ca710f6a96648a58e539dfe2a>
     BSVisitControl FUN_140f17960(NiAVObject* apObject, const lambda_bd804c1ca710f6a96648a58e539dfe2a& arFunctor);

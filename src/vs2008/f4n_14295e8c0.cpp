@@ -1,10 +1,6 @@
 // twin propagate: copied from matched 0x1429421e0 (imm-masked-identical body), references renamed positionally; constants substituted
 #include "_NvAPI_Status.h"
-
-// src: PC_PDB_2019 0x14295e8c0 (_NvAPI_Status NvAPI_D3D_DirectModeDestroySurface(_NV_DIRECT_MODE_DISPLAY_HANDLE* phDisplay, unsigned long hSurface))
-// NVIDIA generated API entry stub: counts the call per module, validates the module, looks up the
-// interface by ID once, calls through it and reports the call to the optional tracing hooks.
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
+#include "_NVAPI_MODULE_ID.h"
 
 struct NV_GPU_TOPOLOGIES;
 

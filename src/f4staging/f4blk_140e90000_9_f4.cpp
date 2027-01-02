@@ -10,6 +10,9 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "BIPED_OBJECT.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x140e99540
 namespace f4m_140e99540 {
@@ -269,8 +272,6 @@ struct BIPOBJECT {
     bool skinned;
 };
 
-enum BIPED_OBJECT : int { kNoBipedObject = -1, kBipedObjectCount = 44 };
-
 class BipedAnim {
 public:
     ~BipedAnim();
@@ -447,16 +448,6 @@ enum PTYPE
 {
     PTYPE_FIND = 0x1B,
     PTYPE_VAMPIRE_FEED = 0x25
-};
-
-enum PACK_LOC_TYPE
-{
-    PACK_LOC_NEAR_REFERENCE = 0
-};
-
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_SPECIFIC_REFERENCE = 0
 };
 
 class PackageLocation

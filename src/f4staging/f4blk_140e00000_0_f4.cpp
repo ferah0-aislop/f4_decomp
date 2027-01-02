@@ -19,6 +19,7 @@
 #include "IKeywordFormBase.h"
 #include "TBO_InstanceData.h"
 #include "BSIntrusiveRefCounted.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e003b0
 namespace f4m_140e003b0 {
@@ -380,8 +381,6 @@ public:
 };
 
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
-
-enum DEFAULT_OBJECT { kActionBlockAnticipate = 0x41, kTotalDefaultObjects = 0x18a };
 
 template <class T> class BSTSingletonImplicit {
 public:

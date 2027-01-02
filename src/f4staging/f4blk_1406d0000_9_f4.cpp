@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406d91a0
 namespace f4m_1406d91a0 {
@@ -212,10 +213,6 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual IMovementPathAgent* QueryInterface(BSPathingInterfaceID* apID);
-};
-
-enum FLY_STATE {
-    FLY_STATE_NONE = 0
 };
 
 class AIProcess;

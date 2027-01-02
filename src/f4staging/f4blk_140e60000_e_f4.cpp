@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140e6e8c0
 namespace f4m_140e6e8c0 {
@@ -222,11 +223,6 @@ public:
     typename T::InstanceData* GetInstanceData() const { return (typename T::InstanceData*)spInstanceData; }
 };
 
-
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0
-};
 
 
 class BSSoundHandle

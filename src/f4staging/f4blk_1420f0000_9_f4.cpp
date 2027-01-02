@@ -5,6 +5,7 @@
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_Render_ContextImpl_SnapshotState.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 
 // @f4 0x1420f94e0
@@ -783,12 +784,7 @@ typedef Matrix4x4<float>    Matrix4F;
 namespace Scaleform {
 namespace GFx {
 using Render::PointF;
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
 template <UInt32 mask>
 inline void G_SetFlag(UInt32& pvalue, bool state)
 {

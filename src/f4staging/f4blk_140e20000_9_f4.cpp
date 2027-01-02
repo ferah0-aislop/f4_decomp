@@ -8,6 +8,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140e29f90
 namespace f4m_140e29f90 {
@@ -40,16 +42,6 @@ class BSPointerHandleManagerInterface
 public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject);
     static BSPointerHandle<T> GetHandle(T* apObject);
-};
-
-enum PTYPE
-{
-    PTYPE_FOLLOW = 1
-};
-
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REFERENCE = 0
 };
 
 class PackageLocation

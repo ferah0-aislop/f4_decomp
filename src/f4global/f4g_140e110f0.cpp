@@ -10,14 +10,7 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "MEM_CONTEXT.h"
-
-// src: PC_PDB_2019 PACKAGE_OBJECT_TYPE, MagicSystem and MEM_CONTEXT
-enum PACKAGE_OBJECT_TYPE {
-    POTYPE_SPELL = 21,
-    POTYPE_SPELL_RANGED = 22,
-    POTYPE_SPELL_TOUCH = 23,
-    POTYPE_SPELL_SELF = 24
-};
+#include "PACKAGE_OBJECT_TYPE.h"
 
 namespace MagicSystem {
     enum SpellType { DISEASE = 1, ABILITY = 4 };

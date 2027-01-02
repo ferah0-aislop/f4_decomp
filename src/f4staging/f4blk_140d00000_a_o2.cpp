@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include <cstdint>
 #include <string.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x140d0a090
 namespace f4m_140d0a090 {
@@ -311,10 +312,7 @@ unsigned int FUN_140d0a570(const SaveStorageWrapper*)
 namespace f4m_140d0a580 {
 namespace BSStorageDefs
 {
-enum ErrorCode // src: PDB 1.10.155
-{
-    NOTSUPPORTED = 2,
-};
+using ::BSStorageDefs::ErrorCode;
 
 struct StreamBuffer // src: PDB 1.10.155
 {

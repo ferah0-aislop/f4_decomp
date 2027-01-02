@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include <intrin.h>
 #include "BSFastNavmeshTriHandle.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14252d000
 namespace f4m_14252d000 {
@@ -262,10 +263,6 @@ namespace f4m_14252d6b0 {
 struct BSNavmeshVertex;
 struct BSFastNavmeshEdgeLocation;
 class BSPathingLockData;
-enum EDGE_EXTRA_INFO_TYPE : int
-{
-    kUnknown1 = 1  // meaning unknown
-};
 
 template<> class BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount>
 {

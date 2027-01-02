@@ -8,14 +8,7 @@
 #include <memory>
 #include <type_traits>
 #include "UI_MESSAGE_TYPE.h"
-
-// src: modding community
-enum UI_MESSAGE_RESULTS
-{
-    UIMR_HANDLED,
-    UIMR_IGNORE,
-    UIMR_PASS_ON
-};
+#include "UI_MESSAGE_RESULTS.h"
 
 class IUIMessageData;
 

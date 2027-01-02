@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142150000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x142153910
@@ -116,14 +117,13 @@ class HMatrix {
 };
 }
 
-enum BlendMode {
-    BlendLayer = 2,
-    BlendLighten = 5,
-    BlendDarken,
-    BlendDifference,
-    BlendOverlay = 13,
-    BlendHardLight
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::BlendLayer;
+using ::Scaleform::Render::BlendLighten;
+using ::Scaleform::Render::BlendDarken;
+using ::Scaleform::Render::BlendDifference;
+using ::Scaleform::Render::BlendOverlay;
+using ::Scaleform::Render::BlendHardLight;
 class CacheablePrimitive {
   public:
     char cacheState[0x30];
@@ -675,7 +675,8 @@ extern const char DAT_142ebc378[];
 namespace BGSTextureUseDebug {
 void LogTextureUse(const char *, const Size<unsigned long> &);
 }
-enum BlendMode { Blend_Normal = 1 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Normal;
 struct VertexFormat;
 struct ImageFillMode {
     unsigned char Fill;

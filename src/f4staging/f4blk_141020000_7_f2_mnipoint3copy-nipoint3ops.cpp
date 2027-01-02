@@ -7,6 +7,7 @@
 #include "BSPathingLocation.h"
 #include "Setting.h"
 #include <float.h>
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x141027800
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -23,15 +24,6 @@ class Pathing;
 class PlayerCharacter;
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-
-enum DETECTION_PRIORITY {
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5
-};
 
 extern float DAT_145ac7a08;                          // the AI timer's current time
 extern PlayerCharacter* DAT_1459d6fd0;               // the player

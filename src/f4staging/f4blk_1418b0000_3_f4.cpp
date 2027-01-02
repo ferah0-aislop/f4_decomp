@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418b35a0
 namespace f4m_1418b35a0 {
@@ -265,8 +266,6 @@ public:
     char m_pad2[3];
     hkBool m_checkNodeValidity;
 };
-
-enum hkbNodeType { NODE_TYPE_CLIP_GENERATOR = 4, NODE_TYPE_PARAMETRIC_MOTION_GENERATOR = 12 };
 
 class hkbNode {
 public:

@@ -8,6 +8,9 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "COMMAND_TYPE.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140d81060
 namespace f4m_140d81060 {
@@ -49,8 +52,6 @@ class BGSDialogueBranch;
 
 enum PTYPE { PTYPE_MOVEMENT_BLOCKED = 0x24, PTYPE_COMMAND = 0x18 };
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 4 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_MOVEMENT_BLOCKED = 0x18 };
-enum COMMAND_TYPE { COMMAND_TYPE_NONE = 0 };
 
 class TESPackage
 {
@@ -465,10 +466,6 @@ public:
     void* pData;
 };
 
-enum PTYPE {
-    PTYPE_LAND = 0x27
-};
-
 class TESPackage {
 public:
     static TESPackage* CreatePackage(PTYPE aeType);
@@ -863,7 +860,6 @@ private:
     MEM_CONTEXT previous;
 };
 
-enum PTYPE { kFlyLand = 0x27 };
 enum PACKAGE_PROCEDURE_TYPE { kFlyLandProcedure = 0x2f };
 
 class TESPackage {
@@ -1012,7 +1008,6 @@ private:
     unsigned int previous;
 };
 
-enum PTYPE { kCustomPackage = 0x12 };
 enum PACKAGE_PROCEDURE_TYPE { kWarnToLeaveProcedure = 0x31 };
 
 extern "C" void FUN_140718f90(TESPackage* package, TESQuest* ownerQuest);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <float.h>
 #include <xmmintrin.h>
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x1421d6840
 namespace f4m_1421d6840 {
@@ -107,12 +108,8 @@ struct ShapePosInfo // src: reasoned path decoder state
 struct FillStyleType;
 struct StrokeStyleType;
 
-enum ShapePathType // src: reasoned path traversal result
-{
-    Shape_EndShape = 0,
-    Shape_NewPath,
-    Shape_NewLayer
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_EndShape;
 
 enum PathEdgeType : int;
 enum BoundEdges // src: reasoned bounds mode

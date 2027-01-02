@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <math.h>
+#include "FLY_STATE.h"
 
 // @f4 0x14123e370
 namespace f4m_14123e370 {
@@ -315,12 +316,6 @@ public:
     virtual void UnknownVirtualE0();
     virtual void UnknownVirtualE8();
     virtual void UnknownVirtualF0();
-};
-
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,     // guess (Skyrim value names)
-    FLY_STATE_PERCHED = 5   // guess
 };
 
 class ActorState : public IMovementState

@@ -25,6 +25,9 @@
 #include "hkPlanarPrelude.h"
 #include "STAGGER_MAGNITUDE.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "DEFAULT_OBJECT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e86810
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -83,22 +86,6 @@ enum ENUM_FORM_ID
     ACHR_ID = 0x41
 };
 
-// src: PDB 1.10.155 (enumerators SIT_SLEEP_NORMAL to SIT_SLEEP_COUNT)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_WANT_TO_SIT = 1,
-    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_WANT_TO_STAND = 4,
-    SIT_SLEEP_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_WANT_TO_WAKE = 8,
-    SIT_SLEEP_COUNT = 9,
-    SIT_SLEEP_RIDING_MOUNT = 3
-};
-
 // src: PDB 1.10.155 (enumerators KNOCK_STATE_NORMAL to KNOCK_STATE_WAIT_FOR_TASK_QUEUE)
 enum KNOCK_STATE_ENUM
 {
@@ -111,18 +98,6 @@ enum KNOCK_STATE_ENUM
     KNOCK_STATE_GET_UP = 6,
     KNOCK_STATE_DOWN = 7,
     KNOCK_STATE_WAIT_FOR_TASK_QUEUE = 8
-};
-
-// src: PDB 1.10.155 (enumerator L_BIPED)
-enum COL_LAYER
-{
-    L_BIPED = 8
-};
-
-// src: PDB 1.10.155 (enumerator DO_ACTION_STAGGER_START)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_STAGGER_START = 0x3F
 };
 
 // src: PDB 1.10.155 (nested enumerators, PRESET_DYNAMIC)

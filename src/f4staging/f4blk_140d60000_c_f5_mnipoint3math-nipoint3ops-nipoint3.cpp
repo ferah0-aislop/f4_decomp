@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d6c9a0
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -19,7 +20,9 @@ namespace f4m_140d6c9a0 {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
-namespace BSVisit { enum BSVisitControl { kContinue, kStop }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop; }
 
 
 class NiTexture : public NiRefObject {};

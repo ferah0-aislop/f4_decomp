@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406e2450
 namespace f4m_1406e2450 {
@@ -151,20 +153,6 @@ private:
 
 public:
     AIProcess* currentProcess;
-};
-
-// src: PC_PDB_2019 0x140729520 and 0x140729550. Enumerator names reflect the target checks.
-enum PACK_TARG_TYPE
-{
-    kTargetNone = -1,
-    kTargetObject = 1,
-    kTargetObjectType = 2,
-    kTargetLinkedReference = 3
-};
-
-enum PACKAGE_OBJECT_TYPE
-{
-    kObjectTypeNone
 };
 
 class PackageTarget

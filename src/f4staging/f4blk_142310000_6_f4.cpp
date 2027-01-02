@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x142316030
 #pragma push_macro("SF_MAX_UINT")
@@ -600,7 +601,8 @@ public:
 
 namespace GFx {
 
-enum TagType { Tag_EndFrame = 1 };
+using ::Scaleform::GFx::TagType;
+using ::Scaleform::GFx::Tag_EndFrame;
 
 struct TagInfo
 {

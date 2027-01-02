@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1409ce4e0
 namespace f4m_1409ce4e0 {
@@ -542,10 +543,6 @@ public:
     TESBoundObject* objectReference;
     char padE8[0x18];
     BSTSmartPointer<ExtraDataList> extraList;
-};
-
-enum PROCESS_TYPE {
-    PROCESS_TYPE_NONE = -1
 };
 
 class Actor : public TESObjectREFR {

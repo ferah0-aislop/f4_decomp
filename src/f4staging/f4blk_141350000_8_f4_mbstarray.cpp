@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141358f50
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -14,10 +15,8 @@ namespace f4m_141358f50 {
 namespace BSStorageDefs
 {
 // src: PC_PDB_2019 (BSStorageDefs::ErrorCode; 0 is success)
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 // src: PC_PDB_2019 (BSStorage, 32 bytes: vftable, BSIntrusiveRefCounted at +8, upStreamBuffer at +0x10,

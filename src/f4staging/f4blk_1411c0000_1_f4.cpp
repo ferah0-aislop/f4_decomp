@@ -13,11 +13,6 @@ class HandleManager;
 class TESObjectWEAP;
 
 
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_15 = 15
-};
-
 
 class Actor : public TESForm, public BSHandleRefObject
 {

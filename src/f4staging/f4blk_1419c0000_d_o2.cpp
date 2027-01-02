@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1419cd010
 namespace f4m_1419cd010 {
@@ -80,8 +81,6 @@ hkObj* target_1419cd060(hkObj* self, uint32_t flags) {
 namespace f4m_1419cd0c0 {
 // src: PC_PDB_2019 0x1419cd0c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 class hkbNode
 {

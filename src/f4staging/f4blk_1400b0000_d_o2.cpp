@@ -13,6 +13,8 @@
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
 #include "NiColorA.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1400bd080
 namespace f4m_1400bd080 {
@@ -1163,29 +1165,6 @@ ExtraPatrolRefInUseData* FUN_1400bdd60(ExtraPatrolRefInUseData* self, PatrolSrc_
 
 // @f4 0x1400bdda0
 namespace f4m_1400bdda0 {
-// Enumerations from the 1.10.155 symbols (not yet in a shared header).
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3,
-    PROCESS_TYPE_COUNT = 4
-};
-
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_STATE_REANIMATE = 4,
-    ACTOR_LIFE_STATE_RECYCLE = 5,
-    ACTOR_LIFE_STATE_RESTRAINED = 6,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
-};
 
 // TESForm::GetFormByNumericID (0x140152c90, static; not declared in shared TESForm.h).
 TESForm* FUN_140152c90(unsigned int auiFormID);

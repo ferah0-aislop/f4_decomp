@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiObjectNET.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141bb4190
 namespace f4m_141bb4190 {
@@ -253,12 +254,10 @@ extern const NiRTTI DAT_145c08f18;
 // src: PDB 1.10.155 (enumeration BSVisit::BSVisitControl, the enumerators)
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
+    using ::BSVisit::SkipChildren;
 }
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator),

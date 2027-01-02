@@ -6,6 +6,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSInventoryItem.h"
+#include "ITEM_REMOVE_REASON.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 extern unsigned DAT_1438cce04;
@@ -68,7 +69,6 @@ struct StackIndices : StackIndexAllocator, BSTArrayBase {
     }
   }
 };
-enum ITEM_REMOVE_REASON { RemoveNone, DropInWorld = 3, MoveToContainer = 4 };
 class NiPoint3;
 class TESObjectCELL;
 struct LOADED_REF_DATA;

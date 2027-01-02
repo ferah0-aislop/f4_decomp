@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f54700
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -356,18 +357,6 @@ public:
 
 private:
     unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - static_cast<T*>(this->QBuffer())); }
-};
-
-// src: PDB 1.10.155 (enumeration DETECTION_PRIORITY)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5,
-    DETECTION_PRIORITY_COUNT = 6
 };
 
 class DetectionState;

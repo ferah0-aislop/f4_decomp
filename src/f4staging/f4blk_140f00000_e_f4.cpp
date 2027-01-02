@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "NiObject.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f0e060
 namespace f4m_140f0e060 {
@@ -651,16 +652,6 @@ public:
     }
     // src: reasoned name (one past the last element, or no element when the array is empty)
     iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
-};
-
-// src: PC_PDB_2019 (PROCESS_TYPE; the names of its values are reasoned from the arrays they select)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3,
-    PROCESS_TYPE_COUNT = 4
 };
 
 typedef BSTArray<BSPointerHandle<Actor> > ActorHandleArray;

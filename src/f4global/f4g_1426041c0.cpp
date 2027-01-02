@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "bnet_Platform.h"
 
 void operator delete(void*, void*) throw();
 
@@ -22,11 +23,6 @@ public:
 };
 namespace bnet
 {
-// src: PDB 1.10.155: the platform a session is created for
-enum Platform
-{
-    PLATFORM_NONE
-};
 
 // src: PDB 1.10.155: the owning pointer a job queue takes, {object, deleter}
 template <class T>

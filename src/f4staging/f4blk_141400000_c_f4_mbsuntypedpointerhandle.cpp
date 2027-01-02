@@ -165,15 +165,6 @@ class TESTopicInfo;
 class TrapEntry;
 class BGSEquipIndex;
 class BGSEquipSlot;
-enum BIPED_OBJECT
-{
-};
-enum RESET_3D_FLAGS
-{
-};
-enum ITEM_REMOVE_REASON
-{
-};
 namespace MagicSystem
 {
 }

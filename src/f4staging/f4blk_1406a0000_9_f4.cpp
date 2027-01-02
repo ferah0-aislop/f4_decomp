@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "MEM_CONTEXT.h"
+#include "PACK_LOC_TYPE.h"
 
 // @f4 0x1406a9970
 namespace f4m_1406a9970 {
@@ -250,10 +251,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != nullptr;
 }
-
-// Package location kinds; the names are not known.  src: PC_PDB_2019 PACK_LOC_TYPE
-enum PACK_LOC_TYPE {
-};
 
 // src: PC_PDB_2019 PACK_INTERRUPT_TARGET
 enum PACK_INTERRUPT_TARGET {

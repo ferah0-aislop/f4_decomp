@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "VisitAction.h"
 
 // @f4 0x140f55350
 namespace f4m_140f55350 {
@@ -76,7 +77,6 @@ struct AvoidVisitor {
     float* pfavoidNodeRadius;
     AvoidVisitor(BSPathingAvoidNodeArray** a, float* r) : ppavoidNodeArray(a), pfavoidNodeRadius(r) {}
 };
-enum VisitAction { Stop, Continue };
 extern VisitAction FUN_140f55b40(AvoidVisitor* visitor, unsigned* handle, bool* remove) throw();
 
 // src: PC_PDB_2019 0x140f55350

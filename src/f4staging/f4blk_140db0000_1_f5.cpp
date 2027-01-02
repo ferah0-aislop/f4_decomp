@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "MEM_CONTEXT.h"
 #include "PLAYER_ACTION.h"
+#include "PTYPE.h"
 
 // @f4 0x140db1730
 namespace f4m_140db1730 {
@@ -53,12 +54,6 @@ enum BUMP_TYPE
     BUMP_TYPE_NONE = -1,
     BUMP_TYPE_SMALL = 0,
     BUMP_TYPE_LARGE = 1
-};
-
-// src: PDB 1.10.155 (enumerator)
-enum PTYPE
-{
-    PTYPE_BUMP_REACTION = 0x20
 };
 
 // src: PDB 1.10.155 (members, the constructor and the copy constructor it declares, GetZAngleFromVector)

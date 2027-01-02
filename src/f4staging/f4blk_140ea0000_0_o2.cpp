@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140ea0630
 namespace f4m_140ea0630 {
@@ -668,8 +669,6 @@ public:
     void* pInstanceData;
 };
 
-
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = 0 };
 
 class BipedHolder {
 public:

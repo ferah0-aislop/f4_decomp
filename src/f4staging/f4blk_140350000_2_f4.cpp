@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "IKeywordFormBase.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140352780
 namespace f4m_140352780 {
@@ -136,8 +137,6 @@ public:
     uint8_t pad000[0x1b8];
     TESRace* pRace;
 };
-
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_0 };
 
 extern const float DAT_142c4b1f0;
 

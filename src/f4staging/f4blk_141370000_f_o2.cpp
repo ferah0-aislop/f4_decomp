@@ -9,6 +9,7 @@
 #include <string.h>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14137f030
 namespace f4m_14137f030 {
@@ -653,10 +654,8 @@ namespace BSContainer
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     // The buffer a streaming storage writes into: its start, its size and the write position (names assumed).
     struct StreamBuffer

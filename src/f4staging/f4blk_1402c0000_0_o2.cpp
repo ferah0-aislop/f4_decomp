@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BGSKeyword.h"
 #include "ScrapHeap.h"
+#include "ChunkID.h"
 
 // @f4 0x1402c0060
 namespace f4m_1402c0060 {
@@ -637,11 +638,6 @@ ConversationAction* FUN_1402c0d20(ConversationAction* thisPtr)
 
 // @f4 0x1402c0dc0
 namespace f4m_1402c0dc0 {
-enum ChunkID
-{
-    CHUNK_ONAM = 0x4D414E4F,
-    CHUNK_DTID = 0x44495444,
-};
 
 class TESFile
 {

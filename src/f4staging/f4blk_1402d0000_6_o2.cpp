@@ -7,6 +7,7 @@
 #include <float.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "ChunkID.h"
 
 // @f4 0x1402d6030
 namespace f4m_1402d6030 {
@@ -212,20 +213,6 @@ void NameMap::FUN_1402d6380() {
 
 // @f4 0x1402d6420
 namespace f4m_1402d6420 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_SNAM = 0x4D414E53,
-    CHUNK_CNAM = 0x4D414E43,
-};
 
 class TESFile
 {

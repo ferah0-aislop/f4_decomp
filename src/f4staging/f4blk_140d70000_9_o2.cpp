@@ -5,13 +5,14 @@
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
 #include "BGSKeyword.h"
+#include "RESET_3D_FLAGS.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d79120
 namespace f4m_140d79120 {
 class AIProcess;
 class Actor;
 class ActorPackage;
-enum RESET_3D_FLAGS {};
 class TESObjectREFR;
 namespace PowerArmor { void SwitchToPowerArmor(Actor &, TESObjectREFR *, bool); }
 class AIProcess {
@@ -213,7 +214,6 @@ unsigned char FUN_140d79250(__int64 a0, int a1)
 // @f4 0x140d79360
 namespace f4m_140d79360 {
 class Actor;
-enum SIT_SLEEP_STATE { SitSleepNormal };
 enum QUICK_FURN_INIT { PositionSucceeded = 1 };
 class AIProcess {
 public:

@@ -11,6 +11,7 @@
 #include "TESObjectCELL.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1403fa2b0
 namespace f4m_1403fa2b0 {
@@ -703,16 +704,6 @@ unsigned int TESObjectREFR::GetGoldAmount() const
 namespace f4m_1403fa9c0 {
 class TESBoundObject; // src: PDB 1.10.155
 class NiPoint3; // src: PDB 1.10.155
-
-// src: PDB 1.10.155
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_DROP = 1,
-    IRR_STEAL = 2,
-    IRR_SELL = 3,
-    IRR_STORE_IN_CONTAINER = 4
-};
 
 // src: PDB 1.10.155
 struct BSPointerHandle

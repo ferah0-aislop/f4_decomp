@@ -12,6 +12,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BSEventNotifyControl.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140c45140
 namespace f4m_140c45140 {
@@ -581,13 +583,6 @@ public:
 
 class PipboyArray;
 
-// An actor's life state.  src: PC_PDB_2019 (ACTOR_LIFE_STATE); value names: modding community
-enum ACTOR_LIFE_STATE {
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2
-};
-
 namespace PlayerLifeStateChanged {
 
 // Sent when the player's life state changes.  src: PC_PDB_2019 (PlayerLifeStateChanged::Event)
@@ -920,11 +915,6 @@ class BSTEventSink {
 public:
     virtual ~BSTEventSink();
     virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* source) = 0;
-};
-
-// The biped slots; the value names are not known.  src: PC_PDB_2019 (BIPED_OBJECT)
-enum BIPED_OBJECT {
-    BIPED_OBJECT_0 = 0
 };
 
 // The biped slots of a form.  src: PC_PDB_2019 (BGSBipedObjectForm); the virtual function names are not known

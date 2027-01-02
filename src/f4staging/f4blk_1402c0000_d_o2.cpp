@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESForm.h"
+#include "ChunkID.h"
 
 // @f4 0x1402cd100
 namespace f4m_1402cd100 {
@@ -208,26 +209,6 @@ void InitializeFields98AndA0(uint8_t* fields) {
 
 // @f4 0x1402cd4a0
 namespace f4m_1402cd4a0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_FULL = 0x4C4C5546,
-    CHUNK_CUSD = 0x44535543,
-    CHUNK_SNAM = 0x4D414E53,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_GNAM = 0x4D414E47,
-};
 
 class TESFile
 {

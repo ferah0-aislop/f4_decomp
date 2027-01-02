@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ecf410
 namespace f4m_141ecf410 {
@@ -305,12 +306,6 @@ public:
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
     bool m_hasEnableChanges;                               // +29
-};
-// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
-// The kinds of behavior nodes.  src: PC_PDB_2019 (enum name)
-enum hkbNodeType {
-    // src: reasoned (the value the constructor passes)
-    HKB_NODE_TYPE_DOCKING_GENERATOR = 0xb
 };
 class hkbNode : public hkbBindable {
 public:

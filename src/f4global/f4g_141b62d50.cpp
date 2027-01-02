@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 class BSSystemFile;
 class BSSystemFileStorage;
 namespace BSStorageDefs {
-enum ErrorCode {};
 }
 class BSSystemFile {
 public:

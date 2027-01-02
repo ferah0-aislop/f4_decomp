@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "NiPointer.h"
+#include "BSResource_ResourceState.h"
 
 // @f4 0x141c9b010
 namespace f4m_141c9b010 {
@@ -370,10 +371,8 @@ namespace BSTextureDB
 
 namespace BSResource
 {
-    enum ResourceState
-    {
-        kStateMissing = 0x60000000
-    };
+    using ::BSResource::ResourceState;
+    using ::BSResource::kStateMissing;
 
     struct FileID
     {

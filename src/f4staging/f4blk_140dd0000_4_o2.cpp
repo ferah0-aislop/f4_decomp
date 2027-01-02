@@ -12,6 +12,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "FIGHT_REACTION.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140dd40f0
 namespace f4m_140dd40f0 {
@@ -655,11 +656,6 @@ public:
 
 
 
-
-// The kind of object a package uses.  src: modding community (Buffout 4 PDB, name)
-enum PACKAGE_OBJECT_TYPE {
-    kNone = 0
-};
 
 // src: RTTI
 class TESPackage {

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140e46010
 namespace f4m_140e46010 {
@@ -512,14 +513,6 @@ class DetectionListener;
 class HighProcessData;
 class ActorKnowledge;
 class AIProcess;
-
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_0,
-    DETECTION_PRIORITY_1,
-    DETECTION_PRIORITY_2,
-    DETECTION_PRIORITY_3
-};
 
 class ProcessLists
 {

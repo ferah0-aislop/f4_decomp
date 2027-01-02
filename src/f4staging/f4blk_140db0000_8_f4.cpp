@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140db80d0
 namespace f4m_140db80d0 {
@@ -509,7 +510,6 @@ bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* id
 
 // @f4 0x140db8ed0
 namespace f4m_140db8ed0 {
-enum BIPED_OBJECT : int32_t {};
 
 class TESBoundObject {
 public:

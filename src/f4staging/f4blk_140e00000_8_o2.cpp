@@ -5,6 +5,7 @@
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "BGSEquipIndex.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140e08290
 namespace f4m_140e08290 {
@@ -116,7 +117,6 @@ int FUN_140e08590(Self* self, void* pArg)
 // @f4 0x140e08900
 namespace f4m_140e08900 {
 class BGSAction;
-enum ATTACK_STATE_ENUM { ATTACK_STATE_NONE = 0 };
 class BSFixedString
 {
 public:

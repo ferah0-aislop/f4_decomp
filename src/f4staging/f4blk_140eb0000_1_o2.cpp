@@ -13,6 +13,8 @@
 #include "BSReadWriteLock.h"
 #include "TBO_InstanceData.h"
 #include "PLAYER_ACTION.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140eb1280
 namespace f4m_140eb1280 {
@@ -193,19 +195,6 @@ void PlayerCharacter::ReAddLights()
 
 // @f4 0x140eb1560
 namespace f4m_140eb1560 {
-enum DEFAULT_OBJECT {
-    kActionLeftAttack = 0x21,
-    kActionRightAttack = 0x25,
-    kActionRightRelease = 0x27,
-    kActionLeftPowerAttack = 0x3a,
-    kActionRightPowerAttack = 0x3b,
-    kActionDualPowerAttack = 0x3c,
-    kActionReload = 0x6c,
-    kActionFireSingle = 0x71,
-    kActionFireCharge = 0x72,
-    kActionFireAuto = 0x74
-};
-enum ATTACK_STATE_ENUM {};
 class BGSEquipIndex {
 public:
     unsigned uiIndex;

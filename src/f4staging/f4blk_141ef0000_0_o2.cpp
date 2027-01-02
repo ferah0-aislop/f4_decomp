@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include <cstdint>
 #include <stdint.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ef0030
 namespace f4m_141ef0030 {
@@ -1351,8 +1352,6 @@ template void hkArray<uint64_t>::FUN_141ef0f20(const uint64_t& t);
 namespace f4m_141ef0f80 {
 // src: PC_PDB_2019 0x141ef0f80 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 extern char DAT_142e591e8[];
 

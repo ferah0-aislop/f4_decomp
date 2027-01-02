@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "TESObjectREFR.h"
 #include "HandleManager.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x14138a0d0
 namespace f4m_14138a0d0 {
@@ -794,7 +795,6 @@ enum Severity { kInfo, kWarning, kError };
 }
 }
 class TESForm {};
-enum RESET_3D_FLAGS { RESET_3D_MODEL = 1 };
 class BGSOutfit;
 class AIProcess {
 public:

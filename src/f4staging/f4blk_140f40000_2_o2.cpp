@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f421e0
 namespace f4m_140f421e0 {
@@ -623,7 +624,6 @@ namespace f4m_140f42ef0 {
 // Private types until the shared headers define them.
 class TESObjectREFR;
 class BGSAction;
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_NONE = 0 };
 
 class BSFixedString {
 public:

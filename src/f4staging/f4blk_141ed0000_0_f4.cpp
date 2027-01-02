@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ed0330
 namespace f4m_141ed0330 {
@@ -45,16 +46,6 @@ class hkbContext;
 class hkbNode;
 struct hkbSyncVariableSetup;
 class hkbEvent;
-
-// src: Havok 2013 (Project Anarchy, Behavior/Behavior/Node/hkbNode.h, hkbNodeType)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH,
-    HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR,
-    HKB_NODE_TYPE_BLENDER_GENERATOR,
-    HKB_NODE_TYPE_CLIP_GENERATOR
-};
 
 // src: Havok 2013 (Project Anarchy, Behavior/Behavior/Node/hkbNodeInfo.h, hkbNodeChildInfo)
 struct hkbNodeChildInfo

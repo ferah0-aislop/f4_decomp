@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x141249d70
 namespace f4m_141249d70 {
@@ -257,12 +258,6 @@ public:
 
 private:
     uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (enumerator)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0
 };
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetSitSleepState in slot 36, GetSitSleepState); the other slots by

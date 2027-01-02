@@ -5,6 +5,9 @@
 #include <stdint.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140d87950
 namespace f4m_140d87950 {
@@ -104,21 +107,6 @@ class ExtraDataList;
 
 
 class TESObjectREFR;
-
-enum PTYPE
-{
-    PTYPE_CANNIBAL = 0x26,
-};
-
-enum PACK_LOC_TYPE
-{
-    PACK_LOC_NEAR_REFERENCE = 0,
-};
-
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REFERENCE = 0,
-};
 
 class PackageLocation
 {

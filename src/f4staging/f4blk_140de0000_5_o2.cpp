@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "BGSInventoryItem.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140de5030
 namespace f4m_140de5030 {
@@ -1019,10 +1020,6 @@ public:
     uint32_t uiFormID;          // 14
     uint16_t usInGameFormFlags; // 18
     uint8_t cFormType;          // 1a
-};
-
-enum DETECTION_PRIORITY {
-    kDetectionPriority5 = 5
 };
 
 class AIProcess {

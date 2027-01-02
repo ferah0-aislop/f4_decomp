@@ -30,6 +30,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "ACTOR_STANCE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -73,17 +74,6 @@ enum COVER_TYPE
     COVER_LOW = 4,
     COVER_MID = 5,
     COVER_HIGH = 6
-};
-
-// src: PDB 1.10.155 (enumeration ACTOR_STANCE, the enumerators used)
-enum ACTOR_STANCE
-{
-    STANCE_NORMAL = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5
 };
 
 

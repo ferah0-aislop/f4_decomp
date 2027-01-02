@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // src: PC_PDB_2019 0x14210abb0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct, member, method, enumerator and parameter names, layouts, virtual slots, base
@@ -222,14 +223,6 @@ namespace Scaleform
     namespace GFx
     {
         class InteractiveObject;
-
-        // src: PDB 1.10.155 (enumeration)
-        enum FocusMovedType
-        {
-            GFx_FocusMovedByMouse = 1,
-            GFx_FocusMovedByKeyboard = 2,
-            GFx_FocusMovedByAS = 3
-        };
 
         // src: PDB 1.10.155 (bases, member, GetParent)
         class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, 322>

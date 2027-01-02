@@ -11,6 +11,9 @@
 #include "BSPointerHandle.h"
 #include "AITimer.h"
 #include "IO_TASK_PRIORITY.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "PROCESS_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -28,9 +31,6 @@ struct ObjectstoAcquire;
 struct Owner_140e33e70;
 class TESPackage;
 
-enum PACK_TARG_TYPE { PACK_TARG_TYPE_0 = 0, PACK_TARG_TYPE_3 = 3 };
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
-enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
 
 #include "NiPointer.h"
 

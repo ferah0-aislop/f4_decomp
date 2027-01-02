@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140f51020
 namespace f4m_140f51020 {
@@ -378,10 +379,7 @@ public:
 // src: PC_PDB_2019
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_NONE = -1,
-    };
+    using ::PackageNS::CRIME_TYPE;
 }
 
 // src: PC_PDB_2019 (Crime; layout from the code)
@@ -460,10 +458,7 @@ __forceinline MemoryManager& GetMemoryManager()
 // src: PC_PDB_2019
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_NONE = -1,
-    };
+    using ::PackageNS::CRIME_TYPE;
 }
 
 class Crime;

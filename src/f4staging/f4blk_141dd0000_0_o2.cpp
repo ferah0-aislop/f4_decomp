@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
 
 // @f4 0x141dd0000
 namespace f4m_141dd0000 {
@@ -397,20 +398,6 @@ __declspec(align(8)) class hkCriticalSection
 {
 public:
     void* m_criticalSection[5];
-};
-
-// src: Havok 2013 hkJobQueue.h
-enum hkJobType
-{
-    HK_JOB_TYPE_DYNAMICS,
-    HK_JOB_TYPE_COLLIDE,
-    HK_JOB_TYPE_COLLISION_QUERY,
-    HK_JOB_TYPE_RAYCAST_QUERY,
-    HK_JOB_TYPE_ANIMATION_SAMPLE_AND_COMBINE,
-    HK_JOB_TYPE_ANIMATION_SAMPLE_AND_BLEND,
-    HK_JOB_TYPE_ANIMATION_MAPPING,
-    HK_JOB_TYPE_BEHAVIOR,
-    HK_JOB_TYPE_CLOTH,
 };
 
 // src: PC_PDB_2019 0x141dd0700

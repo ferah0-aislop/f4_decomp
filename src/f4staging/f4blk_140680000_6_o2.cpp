@@ -12,6 +12,7 @@
 #include "NiAVObject.h"
 #include "NiTArray.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140686020
 namespace f4m_140686020 {
@@ -532,10 +533,9 @@ class NiAlphaProperty;
 
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
 namespace BSVisit {
-enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community

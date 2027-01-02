@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "TESBoundObject.h"
 #include "ExtraDataList.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140e7b990
 namespace f4m_140e7b990 {
@@ -81,11 +82,6 @@ class TESValueForm
 {
 public:
     static int GetFormValue(const TESForm* apForm, const TBO_InstanceData* apInstance);
-};
-
-enum PACKAGE_OBJECT_TYPE
-{
-    POT_NONE = 0
 };
 
 struct ObjectstoAcquire

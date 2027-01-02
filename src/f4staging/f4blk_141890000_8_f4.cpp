@@ -5,6 +5,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141898120
 namespace f4m_141898120 {
@@ -438,7 +439,6 @@ public:
 };
 static_assert(sizeof(hkbBindable) == 48, "bindable size");
 class hkbNodeInfo;
-enum hkbNodeType { NODE_TYPE_INVALID };
 class hkbNode : public hkbBindable
 {
 public:

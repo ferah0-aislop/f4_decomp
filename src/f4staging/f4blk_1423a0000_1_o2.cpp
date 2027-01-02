@@ -298,12 +298,6 @@ namespace Scaleform { namespace Render {
 struct ShapePosInfo
 {
 };
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
 enum PathEdgeType
 {
     Edge_LineTo  = 1,

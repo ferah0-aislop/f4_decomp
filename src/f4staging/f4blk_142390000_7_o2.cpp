@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1423970d0
 namespace f4m_1423970d0 {
@@ -532,10 +533,7 @@ namespace f4m_142397e20 {
 namespace Scaleform {
 namespace Render {
 
-enum BlendMode {
-    Blend_None,
-    Blend_Normal
-};
+using ::Scaleform::Render::BlendMode;
 
 class BundleEntry;
 

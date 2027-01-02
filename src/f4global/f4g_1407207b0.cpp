@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACK_TARG_TYPE.h"
 
 // src: PC_PDB_2019 0x1407207b0 (function name and the parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -29,21 +30,6 @@ template <class T>
 struct BSTSmartPointerIntrusiveRefCount;
 enum PACK_INTERRUPT_LOCATION;
 enum PACK_INTERRUPT_TARGET;
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum PACK_TARG_TYPE
-{
-    PTT_NONE = -1,
-    PTT_REFERENCE = 0,
-    PTT_OBJECT = 1,
-    PTT_TYPE = 2,
-    PTT_LINKEDREF = 3,
-    PTT_REF_ALIAS = 4,
-    PTT_INTERRUPT_DATA = 5,
-    PTT_SELF = 6,
-    PTT_KEYWORD = 7,
-    PTT_REF_COLLECTION = 8
-};
 
 // src: PDB 1.10.155 (function operator== of BSFixedString)
 // The interned-string equality the scatter table's key comparison uses, in our own words.

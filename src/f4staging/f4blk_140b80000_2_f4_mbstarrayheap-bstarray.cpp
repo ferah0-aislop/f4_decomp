@@ -18,6 +18,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "ContainerObject.h"
+#include "DEFAULT_OBJECT.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b828a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -461,14 +463,6 @@ public:
     BSTArray<HolotapeSaveData, BSTArrayHeapAllocator> HolotapesDataA;  // 10
 };
 
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators the code passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_PIPBOY_TAB = 0x82,
-    DO_ACTION_PIPBOY_TAB_PREVIOUS = 0x83,
-    DO_ACTION_PIPBOY_SELECT = 0x84
-};
-
 namespace ActionInput
 {
     // src: PDB 1.10.155 (enumeration)
@@ -491,9 +485,6 @@ class ButtonEvent;
 class UIMessage;
 template <class T> class NiRect;
 enum MENU_RENDER_CONTEXT
-{
-};
-enum UI_MESSAGE_RESULTS
 {
 };
 

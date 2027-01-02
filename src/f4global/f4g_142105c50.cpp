@@ -9,6 +9,7 @@
 //      SF_SIMD_ALIGN), Src/Kernel/SF_SIMD_SSE.h:27 (SF_SIMD_ALIGN)
 // src: PC_PDB_2019 0x142105c50
 #include "f4_common.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 namespace Scaleform {
 
@@ -193,14 +194,6 @@ namespace GFx {
 
 using Render::PointF;
 using Render::RectF;
-
-// Src/GFx/GFx_Types.h:112 (FocusMovedType)
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
 
 // Src/Kernel/SF_KeyCodes.h:172 (KeyModifiers)
 class KeyModifiers

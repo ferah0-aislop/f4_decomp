@@ -4,6 +4,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "DETECTION_PRIORITY.h"
+#include "PACK_LOC_TYPE.h"
 
 class Actor;
 class NiAVObject;
@@ -93,7 +95,6 @@ struct ActorState {
   unsigned movementFlags;
   unsigned stateFlags;
 };
-enum PACK_LOC_TYPE {};
 class PackageLocation {
 public:
   TESObjectREFR *GetLocReference() const throw();
@@ -118,7 +119,6 @@ public:
   ObjectRefHandle GetCurrentHeadTrackTarget(HEAD_TRACK_TYPE) const throw();
 };
 extern bool FUN_140e35e50(const AIProcess *) throw();
-enum DETECTION_PRIORITY {};
 class Actor : public TESObjectREFR {
 public:
   char actorComponents[0x128 - sizeof(TESObjectREFR)];

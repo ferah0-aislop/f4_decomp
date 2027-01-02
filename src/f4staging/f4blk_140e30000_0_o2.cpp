@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140e30010
 namespace f4m_140e30010 {
@@ -145,7 +146,6 @@ public:
     char referenceComponents[0x90];
     OBJ_REFR data;
 };
-enum PROCESS_TYPE {};
 class Actor : public TESObjectREFR { public: PROCESS_TYPE GetCurrentProcessType() const; };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;

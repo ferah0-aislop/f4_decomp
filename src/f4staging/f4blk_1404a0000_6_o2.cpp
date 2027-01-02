@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "ScrapHeap.h"
+#include "ChunkID.h"
 
 // @f4 0x1404a6020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -941,24 +942,6 @@ BGSCollisionLayer::~BGSCollisionLayer() throw()
 
 // @f4 0x1404a6d00
 namespace f4m_1404a6d00 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DESC = 0x43534544,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_GNAM = 0x4D414E47,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_INTV = 0x56544E49,
-    CHUNK_CNAM = 0x4D414E43,
-};
 
 class TESFile
 {

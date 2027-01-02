@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "MEM_CONTEXT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142928090
 namespace f4m_142928090 {
@@ -305,10 +306,9 @@ bool PointerArray::FUN_142928330(void* const& item)
 // @f4 0x142928390
 namespace f4m_142928390 {
 namespace BSVisit {
-    enum BSVisitControl {
-        BSVisitControl_Continue = 0,
-        BSVisitControl_Stop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVisitControl_Continue;
+    using ::BSVisit::BSVisitControl_Stop;
 }
 
 struct Block64 {

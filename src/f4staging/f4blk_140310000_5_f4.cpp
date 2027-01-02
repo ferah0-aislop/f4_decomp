@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140315610
 namespace f4m_140315610 {
@@ -245,10 +246,6 @@ class PlayerCamera
     void StartFurnitureMode(const TESObjectREFR *);
 };
 class IMessageBoxCallback;
-enum WARNING_TYPES
-{
-    kWarningServeJailTime = 0x1a
-};
 class MessageMenuManager
 {
   public:

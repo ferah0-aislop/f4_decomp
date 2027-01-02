@@ -87,7 +87,6 @@ class hkbWorld;
 struct hkbWorldEnums;
 struct hkbWorldFromModelModeData;
 class hkbWorldListener;
-enum hkbNodeType {};
 class hkbAttachmentManager
 {
 public:

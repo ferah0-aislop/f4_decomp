@@ -11,6 +11,7 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406cb840
 namespace f4m_1406cb840 {
@@ -170,12 +171,6 @@ enum PACK_TARG_TYPE
     PACK_TARG_TYPE_FORM = 1,            // src: reasoned names
     PACK_TARG_TYPE_OBJECT_TYPE = 2,
     PACK_TARG_TYPE_SELF_FOOD = 6
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-    PACKAGE_OBJECT_TYPE_NONE = 0
 };
 
 // src: PC_PDB_2019 (PackageTarget)

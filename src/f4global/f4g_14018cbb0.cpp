@@ -15,6 +15,7 @@
 #include "TESFileArray.h"
 #include "TESWorldSpace.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 namespace BGSMod { namespace Template {
     class Items;
@@ -69,10 +70,6 @@ public:
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-enum PROCESS_TYPE
 {
 };
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141471020
 namespace f4m_141471020 {
@@ -1440,7 +1441,8 @@ bool FUN_141471b80(ScriptTimerHeap* heap, const FindTimerItemWithObjectAndIDFunc
 // @f4 0x141471c90
 namespace f4m_141471c90 {
 namespace BSStorageDefs {
-enum ErrorCode { kNoError = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 
 struct StreamBuffer {
   char pad_00[0x10];

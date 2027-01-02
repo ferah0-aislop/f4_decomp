@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141a80400
 #pragma push_macro("s_alloc")
@@ -506,7 +507,6 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
 
 // @f4 0x141a80fd0
 namespace f4m_141a80fd0 {
-enum hkbNodeType { NODE_TYPE_INVALID };
 class hkbNode {
 public:
   char m_bindings[48];

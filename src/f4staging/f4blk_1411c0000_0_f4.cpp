@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x1411c0540
 namespace f4m_1411c0540 {
@@ -19,17 +20,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
-};
-
-enum ACTOR_STANCE
-{
-	ACTOR_STANCE_4 = 4,
-	ACTOR_STANCE_5 = 5
-};
 
 class ActorStance
 {

@@ -1,17 +1,12 @@
 // src/f4staging/f4blk_140e50000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "SIT_SLEEP_STATE.h"
 
 
 // @f4 0x140e59ac0
 namespace f4m_140e59ac0 {
 class Actor;
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3
-};
 
 // src: PC_PDB_2019 (ActorState is a base of Actor at +0x128; slot 36 is DoGetSitSleepState).
 // Only the slot this function calls is named; the earlier slots keep the layout.

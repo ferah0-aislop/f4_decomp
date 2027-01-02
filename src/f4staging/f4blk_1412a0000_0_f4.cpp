@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <functional>
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x1412a07e0
 namespace f4m_1412a07e0 {
@@ -14,12 +15,6 @@ public:
     bool operator==(const BSFixedString& rhs) const { return data == rhs.data; }
 
     void* data;
-};
-
-enum UI_MESSAGE_RESULTS {
-    kHandled = 0,
-    kIgnore = 1,
-    kPassOn = 2
 };
 
 class IUIMessageData {

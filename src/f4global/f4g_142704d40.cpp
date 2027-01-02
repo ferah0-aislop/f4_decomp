@@ -7,6 +7,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 #include "BSScript_IVirtualMachine.h"
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // src: PC_PDB_2019 0x142704d40
 
@@ -19,10 +20,6 @@ struct MemoryContextScope {
 };
 
 namespace BSStorageDefs {
-// src: PC_PDB_2019 (enum name)
-enum ErrorCode {
-    kSuccess = 0
-};
 }
 
 // src: PC_PDB_2019 (class name)

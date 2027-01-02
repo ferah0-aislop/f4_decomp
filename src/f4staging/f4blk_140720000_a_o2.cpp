@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14072a110
 namespace f4m_14072a110 {
@@ -38,11 +39,6 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 public:
     uint8_t pad28[0x50 - 0x28];
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)

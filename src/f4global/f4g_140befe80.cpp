@@ -23,6 +23,7 @@
 #include "TESForm.h"
 #include "Workshop_ContextData.h"
 #include "Workshop_WorkshopMenuNode.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 extern "C" int __cdecl atexit(void(__cdecl*)());
 
@@ -424,11 +425,6 @@ namespace UserEvents
         SENDER_GAMEPLAY = 1,
         SENDER_MENU = 2,
         SENDER_SCRIPT = 3
-    };
-
-    enum INPUT_CONTEXT_ID
-    {
-        ICI_WORKSHOP_ADDENDUM = 20
     };
 
     const BSFixedString& QZoomIn();

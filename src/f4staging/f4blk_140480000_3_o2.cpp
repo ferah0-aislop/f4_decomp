@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
 
 // @f4 0x1404830a0
 namespace f4m_1404830a0 {
@@ -294,11 +295,6 @@ bool FindEmittanceProperty(NiAVObject* apObj)
 // @f4 0x140483570
 namespace f4m_140483570 {
 class NiAVObject;
-
-enum COL_LAYER
-{
-    L_UNIDENTIFIED = 0
-};
 
 
 class bhkNPCollisionObject

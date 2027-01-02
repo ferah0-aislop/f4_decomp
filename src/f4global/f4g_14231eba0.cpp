@@ -1,4 +1,6 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_ButtonDef.cpp, ButtonDef::Read
+#include "Scaleform_GFx_TagType.h"
+
 // src: PC_PDB_2019 0x14231eba0
 typedef unsigned __int64 size_t;
 extern "C" void* memmove(void*, const void*, size_t);
@@ -56,13 +58,6 @@ typedef int BlendMode;
 } // namespace Render
 
 namespace GFx {
-
-enum TagType
-{
-    Tag_ButtonCharacter  = 7,
-    Tag_ButtonSound      = 17,
-    Tag_ButtonCharacter2 = 34
-};
 
 class LoadProcess;
 

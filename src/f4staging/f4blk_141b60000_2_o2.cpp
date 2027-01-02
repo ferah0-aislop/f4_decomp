@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141b62060
 namespace f4m_141b62060 {
@@ -22,10 +23,8 @@ namespace BTar
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage
@@ -618,7 +617,9 @@ void* Storage_141b62b90::FUN_141b62b90()
 namespace f4m_141b62bf0 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { ERROR_NONE = 0, ERROR_FAILED = 1 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::ERROR_NONE;
+    using ::BSStorageDefs::ERROR_FAILED;
     enum SeekMode { SEEK_BEGIN = 0, SEEK_CURRENT = 1, SEEK_END = 2 };
 }
 

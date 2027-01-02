@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "bnet_Platform.h"
 
 // @f4 0x1426043e0
 namespace f4m_1426043e0 {
@@ -27,7 +28,7 @@ class GlobalInfo {
 public:
 
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 
@@ -179,7 +180,7 @@ class GlobalInfo {
 public:
 
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 
@@ -330,7 +331,7 @@ class GlobalInfo {
 public:
     int32_t m_value;
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 
@@ -481,7 +482,7 @@ class GlobalInfo {
 public:
 
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 
@@ -636,7 +637,7 @@ class GlobalInfo {
 public:
 
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 
@@ -787,7 +788,7 @@ class GlobalInfo {
 public:
     int32_t m_value;
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 

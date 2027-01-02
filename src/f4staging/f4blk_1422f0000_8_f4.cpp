@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1422f0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_TagType.h"
 
 
 // @f4 0x1422f8ed0
@@ -58,7 +59,7 @@ inline float TwipsToPixels(float x) { return x * 0.05f; }
 
 namespace GFx {
 
-enum TagType { Tag_DefineEditText = 37 };
+using ::Scaleform::GFx::TagType;
 
 class Resource {
 public:

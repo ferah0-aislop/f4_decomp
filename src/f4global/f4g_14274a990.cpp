@@ -14,6 +14,7 @@
 #include <new>
 #include <string.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -33,10 +34,6 @@ struct MemoryContextScope
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
 }
 
 // src: PC_PDB_2019 (class name)

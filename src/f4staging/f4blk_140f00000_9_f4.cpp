@@ -15,6 +15,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "MEM_CONTEXT.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f09430
 namespace f4m_140f09430 {
@@ -887,7 +888,6 @@ struct ActorMethods {
   void (*UpdateCombat)(Actor *);
   void (*StopCombat)(Actor *);
 };
-enum PROCESS_TYPE { kHighProcess = 0 };
 class Actor : public TESObjectREFR {
 public:
   char eventInterfaces[0x28];

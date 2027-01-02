@@ -5,6 +5,7 @@
 #include <memory>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141371e70
 namespace f4m_141371e70 {
@@ -16,7 +17,8 @@ struct BSIntrusiveRefCounted
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kBegin, kCurrent, kEnd };
 
     class StreamBuffer

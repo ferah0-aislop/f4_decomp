@@ -6,6 +6,8 @@
 #include "havok_base.h"
 #include <stdlib.h>
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418ac5f0
 namespace f4m_1418ac5f0 {
@@ -422,8 +424,6 @@ class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
-enum hkJobType {};   // enumerators are not in the PDB facts
-enum hkbNodeType {};   // enumerators are not in the PDB facts
 class hkaAnimation : public hkReferencedObject
 {
 public:

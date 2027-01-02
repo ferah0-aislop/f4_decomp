@@ -4,6 +4,7 @@
 #include "Scaleform_Render_ImageStorage.h"
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x1423fa250
@@ -311,31 +312,9 @@ class ContextCaptureNotify : public ListNode<ContextCaptureNotify>
 };
 }}}
 namespace Scaleform { namespace Render {
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Overwrite;
+using ::Scaleform::Render::Blend_OverwriteAll;
 }}
 namespace Scaleform { namespace Render {
 class DrawableImage : public Image, public ListNode<DrawableImage>
@@ -423,7 +402,9 @@ namespace f4m_1423fa940 {
 
 namespace Scaleform { namespace Render {
 
-enum BlendMode { Blend_Overwrite = 15, Blend_OverwriteAll = 16 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Overwrite;
+using ::Scaleform::Render::Blend_OverwriteAll;
 
 class Texture;
 template<class C> struct Matrix2x4 { float M[2][4]; };
@@ -566,11 +547,9 @@ public:
 };
 
 // src: reasoned from the overwrite modes used for opaque and transparent images.
-enum BlendMode
-{
-    Blend_Overwrite = 15,
-    Blend_OverwriteAll = 16
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Overwrite;
+using ::Scaleform::Render::Blend_OverwriteAll;
 
 class HAL
 {
@@ -758,11 +737,9 @@ namespace Scaleform
         class Texture;
 
         // src: PDB 1.10.155 (enumerators used here)
-        enum BlendMode
-        {
-            Blend_Overwrite = 15,
-            Blend_OverwriteAll = 16
-        };
+        using ::Scaleform::Render::BlendMode;
+        using ::Scaleform::Render::Blend_Overwrite;
+        using ::Scaleform::Render::Blend_OverwriteAll;
 
         // src: PDB 1.10.155 (member)
         template <class T>
@@ -1048,11 +1025,9 @@ namespace Alg
     { return Max<T>(minVal, Min<T>(v, maxVal)); }
 }
 
-enum BlendMode
-{
-    Blend_OverwriteAll = 16,
-    Blend_Overwrite    = 15
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_OverwriteAll;
+using ::Scaleform::Render::Blend_Overwrite;
 
 class Texture;
 

@@ -3,6 +3,7 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include <new.h>
+#include "hkbNodeType.h"
 
 #define HK_NULL 0
 
@@ -24,11 +25,6 @@ class hkbVariableInfo;
 class hkbVariableValueSet;
 struct hkbNodeChildInfo;
 struct hkbNodePartitionInfo;
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_UNKNOWN = 0
-};
 
 class hkbNode
 {

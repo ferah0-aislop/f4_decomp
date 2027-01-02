@@ -5,6 +5,7 @@
 #include <memory>
 #include <new>
 #include <stdint.h>
+#include "bnet_Platform.h"
 
 // @f4 0x14258a010
 namespace f4m_14258a010 {
@@ -353,7 +354,7 @@ void FUN_14258a490(void* apA, void* apB, void* apC)
 
 // @f4 0x14258a4b0
 namespace f4m_14258a4b0 {
-namespace bnet { enum Platform { PLATFORM_NONE = 0 }; }
+namespace bnet { using ::bnet::Platform; }
 
 // src: PC_PDB_2019 0x14258a4b0
 template void std::_Rotate<bnet::Platform*, __int64, bnet::Platform>(bnet::Platform*, bnet::Platform*, bnet::Platform*, __int64*, bnet::Platform*);
@@ -493,7 +494,7 @@ void* Vector_14258a650::Ucopy(void* first, void* last, void* dest)
 // @f4 0x14258a6a0
 namespace f4m_14258a6a0 {
 namespace bnet {
-enum Platform { PLATFORM_NONE = 0 };
+using ::bnet::Platform;
 namespace _impl {
 template<class T> struct StdAllocator {
     typedef T value_type;
@@ -684,10 +685,7 @@ namespace f4m_14258a840 {
 
 namespace bnet
 {
-    enum Platform
-    {
-        Platform_None = 0
-    };
+    using ::bnet::Platform;
 
     namespace _impl
     {
@@ -869,7 +867,7 @@ struct _Container_base0 {
 
 namespace bnet {
 
-enum Platform {};
+using ::bnet::Platform;
 
 // Stand-ins for the iterator tags (the real <xutility> cannot be included next to the dllimport
 // _Container_base0).

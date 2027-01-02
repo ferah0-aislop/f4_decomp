@@ -8,21 +8,20 @@
 #include "TESReactionForm.h"
 #include "FACTION_CRIME_DATA.h"
 #include "TESFaction.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140da4150
 namespace f4m_140da4150 {
 struct GROUP_REACTION;
 
 namespace PackageNS {
-    enum CRIME_TYPE {
-        CRIME_NONE = -1,
-        CRIME_STEAL = 0,
-        CRIME_PICKPOCKET = 1,
-        CRIME_TRESPASS = 2,
-        CRIME_ATTACK = 3,
-        CRIME_MURDER = 4,
-        CRIME_ESCAPE = 5
-    };
+    using ::PackageNS::CRIME_TYPE;
+    using ::PackageNS::CRIME_STEAL;
+    using ::PackageNS::CRIME_PICKPOCKET;
+    using ::PackageNS::CRIME_TRESPASS;
+    using ::PackageNS::CRIME_ATTACK;
+    using ::PackageNS::CRIME_MURDER;
+    using ::PackageNS::CRIME_ESCAPE;
 }
 
 

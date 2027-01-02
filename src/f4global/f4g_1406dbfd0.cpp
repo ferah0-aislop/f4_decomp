@@ -19,6 +19,9 @@
 #include "ExtraDataList.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "MEM_CONTEXT.h"
+#include "DETECTION_PRIORITY.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 class Actor;
 class AIProcess;
@@ -730,7 +733,6 @@ public:
     unsigned char ucPad00[0x50];
     unsigned int uiFlags;                            // 0x50
 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 
 class Actor : public TESObjectREFR
 {
@@ -962,8 +964,6 @@ public:
     void QueueAddFollower(ActorHandle ahLeader, ActorHandle ahFollower, float afRadius);
 };
 
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_TRESPASS = 0x56 };
 class BGSStoryTeller;
 extern BGSStoryTeller* DAT_1458d0778;                // BGSStoryTeller::pInstanceS
 class BGSStoryTeller

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiRTTI.h"
+#include "BSVisit_BSVisitControl.h"
 
 
 // @f4 0x140171b80
@@ -12,7 +13,8 @@ namespace f4m_140171b80 {
 
 extern NiRTTI DAT_145c09018; // RTTI the light must derive from
 
-namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue; }
 
 class NiLight
 {

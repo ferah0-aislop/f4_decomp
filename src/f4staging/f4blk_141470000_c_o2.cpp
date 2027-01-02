@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "VisitAction.h"
 
 // @f4 0x14147c070
 namespace f4m_14147c070 {
@@ -771,7 +772,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.data() + index;
 }
 
-enum VisitAction { Stop, Continue };
 struct HandleVisitor {
   unsigned __int64 handle;
   VisitAction operator()(Registration *const &event, bool &remove) const {

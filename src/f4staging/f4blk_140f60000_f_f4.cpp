@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140f6f150
 namespace f4m_140f6f150 {
@@ -15,11 +16,6 @@ class TBO_InstanceData;
 class Actor;
 class BSFixedString;
 class BGSEquipSlot;
-
-enum COMMAND_TYPE : int {
-    COMMAND_TYPE_NONE = 0,
-    COMMAND_TYPE_HEAL = 9,
-};
 
 class AIProcess {
 public:

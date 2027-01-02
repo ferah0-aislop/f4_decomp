@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142430000_7_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x1424376b0
@@ -102,7 +103,9 @@ struct ShapePosInfo
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
 
-enum ShapePathType { Shape_EndShape = 0, Shape_NewPath = 1, Shape_NewLayer = 2 };
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_EndShape;
+using ::Scaleform::Render::Shape_NewLayer;
 enum PathEdgeType { Edge_EndPath = 0, Edge_LineTo = 1, Edge_QuadTo = 2, Edge_CubicTo = 3, Edge_MaxCoord = 6 };
 
 class ShapeDataInterface
@@ -375,12 +378,9 @@ struct ShapePosInfo
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
 
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 
 enum PathEdgeType
 {

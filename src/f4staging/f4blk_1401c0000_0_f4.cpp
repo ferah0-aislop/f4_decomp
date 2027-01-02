@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c0640
 namespace f4m_1401c0640 {
@@ -423,11 +424,6 @@ public:
 
 extern bool DAT_1459d6ee1;
 extern BGSKeyword* DAT_1458d4b58;   // the keyword the ammo needs to show on the biped
-
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_AMMO = 40
-};
 
 class NiNode;
 

@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e424b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -274,7 +275,6 @@ public:
 
 enum WEAPON_STATE { kSheathed = 0, kWantToDraw = 1, kDrawing = 2, kDrawn = 3 };
 enum SEX { kMale = 0, kFemale = 1 };
-enum SIT_SLEEP_STATE { kNormal = 0 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {

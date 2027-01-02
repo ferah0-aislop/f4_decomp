@@ -3,16 +3,13 @@
 #include "Actor.h"
 #include "NiPointer_NiTexture.h"
 #include "Setting.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
 
 // src: PDB 1.10.155
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_TYPE_TRESPASS = 2
-    };
 }
 
 // src: PDB 1.10.155

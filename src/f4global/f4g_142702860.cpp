@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <functional>
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 struct AutoMemContext
 {
@@ -297,12 +298,6 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        NONE = 0,
-        FAILED = 1,
-        NOTSUPPORTED = 2
-    };
 }
 
 class BSStorage : public BSIntrusiveRefCounted

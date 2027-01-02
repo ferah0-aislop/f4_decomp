@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
 #include "MEM_CONTEXT.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406ee810
 namespace f4m_1406ee810 {
@@ -131,18 +132,6 @@ public:
 
 private:
     uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5,
-    FLY_STATE_ACTION = 6
 };
 
 // src: PDB 1.10.155 (the virtual destructor)

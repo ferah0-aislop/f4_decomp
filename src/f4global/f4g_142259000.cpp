@@ -2,6 +2,8 @@
 // src: PC_PDB_2019 0x142259000
 // src: Scaleform GFx 4.3.28 Src/GFx/AS3/Obj/Display/AS3_Obj_Display_BitmapData.cpp:474 (function body)
 
+#include "Scaleform_Render_BlendMode.h"
+
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -165,11 +167,6 @@ class Cxform
 public:
     __declspec(align(16)) float M[2][4];
     Cxform();
-};
-
-enum BlendMode
-{
-    Blend_None
 };
 
 class Image

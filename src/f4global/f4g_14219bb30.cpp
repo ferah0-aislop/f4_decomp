@@ -2,6 +2,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x142195d70
@@ -864,7 +865,6 @@ bool IsXMLObject(const Value& v) { return v.IsObject() && IsXMLObject(v.GetObjec
 bool IsXMLListObject(Object* obj);
 inline
 bool IsXMLListObject(const Value& v) { return v.IsObject() && IsXMLListObject(v.GetObjectA()); }
-enum Boolean3 { undefined3, true3, false3 };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

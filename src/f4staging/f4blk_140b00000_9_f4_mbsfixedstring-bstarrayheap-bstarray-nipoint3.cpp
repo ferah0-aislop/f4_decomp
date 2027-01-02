@@ -25,6 +25,7 @@
 #include "BSResource_ErrorCode.h"
 #include "ContainerMenuMode.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b09860
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -169,12 +170,8 @@ public:
 }
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID {
-    ICI_MAIN_GAMEPLAY,
-    ICI_CONSOLE,
-    ICI_ITEM_MENU,
-    ICI_MENU_MODE
-};
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::ICI_MENU_MODE;
 }
 
 enum HUDColorTypes {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140dab4d0
 namespace f4m_140dab4d0 {
@@ -85,8 +86,6 @@ public:
     static void GetAimAnglesFromVector(const NiPoint3 &arVector, float &arfHorizontalAngle, float &arfVerticalAngle) throw();
 };
 float GetAngleDelta(float afStartAngle, float afTargetAngle) throw();
-
-enum ACTOR_LOS_LOCATION { kLOS_Eye = 1 };
 
 class Actor {
 public:

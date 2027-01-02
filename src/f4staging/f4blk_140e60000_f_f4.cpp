@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e6f170
 namespace f4m_140e6f170 {
@@ -154,12 +155,6 @@ public:
 
     char cFormData[0x20];
     BSHandleRefObject kHandleRefObject;   // 0x20
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_COUNT = 9,
 };
 
 // src: PC_PDB_2019 (ActorState: SetSitSleepState in vtable slot 35)

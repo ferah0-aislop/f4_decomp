@@ -710,7 +710,6 @@ class hkbWorld;
 struct hkbWorldEnums;
 struct hkbWorldFromModelModeData;
 class hkbWorldListener;
-enum hkbNodeType {};
 struct hkbWorldFromModelModeData
 {
 	enum WorldFromModelMode {};

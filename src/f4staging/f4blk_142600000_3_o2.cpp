@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <type_traits>
+#include "bnet_Platform.h"
 
 // @f4 0x142603090
 namespace f4m_142603090 {
@@ -412,7 +413,7 @@ class GlobalInfo {
 public:
     int32_t m_value;
 };
-enum Platform { PLATFORM_UNKNOWN = 0 };
+using ::bnet::Platform;
 class AccountResult;
 class AccountAuthenticationStatus;
 

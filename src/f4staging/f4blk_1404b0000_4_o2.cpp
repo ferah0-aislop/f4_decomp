@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "TESFile.h"
+#include "ChunkID.h"
 
 // @f4 0x1404b4050
 namespace f4m_1404b4050 {
@@ -752,27 +753,6 @@ void FUN_1404b47d0(Object* apThis)
 
 // @f4 0x1404b4820
 namespace f4m_1404b4820 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_ICON = 0x4E4F4349,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_CNAM = 0x4D414E43,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_HNAM = 0x4D414E48,
-};
 
 class TESFile
 {

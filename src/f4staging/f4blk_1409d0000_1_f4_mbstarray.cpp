@@ -11,6 +11,7 @@
 #include "BaseExtraList.h"
 #include "TBO_InstanceData.h"
 #include "BGSObjectInstance.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1409d1200
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -61,11 +62,6 @@ struct StackIDArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase
             size = 0;
         }
     }
-};
-
-enum ITEM_REMOVE_REASON {
-    IRR_NONE = 0,
-    IRR_STORE_IN_CONTAINER = 4
 };
 
 struct RemoveItemData {

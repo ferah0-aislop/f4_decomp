@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 
 // @f4 0x141296040
@@ -180,12 +182,6 @@ public:
     const char* data;
 };
 
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-};
-
 class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
@@ -231,9 +227,8 @@ namespace UIUtils {
 // The game's input contexts.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-    enum INPUT_CONTEXT_ID {
-        kContext_MainGameplay = 0,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_MainGameplay;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)

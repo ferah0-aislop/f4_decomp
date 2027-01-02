@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142410000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 
 // @f4 0x1424152d0
@@ -243,9 +244,8 @@ namespace GFx {
 class InteractiveObject : public RefCountNTSImpl {
 };
 
-enum FocusMovedType {
-    GFx_FocusMovedByAS = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByAS;
 
 struct FocusGroupDescr {
     WeakPtr<InteractiveObject> LastFocused;

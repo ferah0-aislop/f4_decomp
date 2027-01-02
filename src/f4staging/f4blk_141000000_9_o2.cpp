@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x141009090
 namespace f4m_141009090 {
@@ -155,15 +156,6 @@ uint32_t Thresholds141009b70::FUN_141009b70(uint8_t level, float range) const
 namespace f4m_141009c00 {
 extern uint32_t DAT_145ad7508;
 extern uint32_t DAT_145ad750c;
-
-enum ACTOR_STANCE {
-    kStance_0 = 0,
-    kStance_1 = 1,
-    kStance_2 = 2,
-    kStance_3 = 3,
-    kStance_4 = 4,
-    kStance_5 = 5
-};
 
 enum COVER_TYPE {
     kCover_3 = 3,

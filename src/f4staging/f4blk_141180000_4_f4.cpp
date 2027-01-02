@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1411846b0
 namespace f4m_1411846b0 {
@@ -474,8 +475,6 @@ extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
-
-enum FLY_STATE { FLY_STATE_0 };
 
 class ActorState {
 public:

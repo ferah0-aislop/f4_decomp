@@ -30,6 +30,7 @@
 #include <new.h>
 #include <intrin.h>
 #include <DirectXMath.h>
+#include "PROCESS_TYPE.h"
 
 class Actor;
 class TESAmmo;
@@ -768,7 +769,6 @@ public:
     uint64_t unk108;
 };
 
-enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0 };
 enum DETECTION_PRIORITY { DETECTION_PRIORITY_VERY_HIGH = 5 };
 
 class Actor : public TESObjectREFR

@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14146f030
 namespace f4m_14146f030 {
@@ -356,10 +357,8 @@ namespace f4m_14146f6e0 {
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "VisitAction.h"
 
 // @f4 0x141b52050
 namespace f4m_141b52050 {
@@ -940,7 +941,6 @@ extern JobListArray DAT_145be80b0;
 inline JobListIterator::JobListIterator(unsigned index) {
   current = !DAT_145be80b0.count.size ? 0 : DAT_145be80b0.data() + index;
 }
-enum VisitAction { StopVisit, ContinueVisit };
 struct RemoveJobList {
   BSJobs::JobList *pJobList;
   VisitAction operator()(BSJobs::JobList *&apEntry, bool &remove) const {

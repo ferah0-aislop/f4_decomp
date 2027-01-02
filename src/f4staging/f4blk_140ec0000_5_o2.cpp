@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <stdint.h>
 #include "NiRTTI.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140ec5090
 namespace f4m_140ec5090 {
@@ -412,7 +413,9 @@ namespace f4m_140ec5d30 {
 
 extern NiRTTI DAT_145fff100; // BSValueNode::ms_RTTI
 
-namespace BSVisit { enum BSVisitControl { kContinue = 0, kStop = 1 }; }
+namespace BSVisit { using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop; }
 
 class NiAVObject_140ec5d30
 {

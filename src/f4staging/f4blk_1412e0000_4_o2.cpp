@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412e4290
 namespace f4m_1412e4290 {
@@ -421,7 +422,8 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kBegin, kCurrent, kEnd };
 
     class StreamBuffer
@@ -519,11 +521,8 @@ struct TESFile;  // src: PDB 1.10.155
 void FUN_1401549f0(unsigned int* auiID, TESFile* aFile);  // TESForm::AddCompileIndex  // src: PDB 1.10.155
 
 namespace BSStorageDefs {
-enum ErrorCode : int  // src: PDB 1.10.155
-{
-    ERROR_NONE = 0,
-    NOTSUPPORTED = 2,
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::ERROR_NONE;
 }
 
 struct BSStorage;  // src: PDB 1.10.155

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BGSInventoryItem.h"
 #include "MEM_CONTEXT.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 class TESFaction;
 class TESActorBase;
@@ -21,8 +22,6 @@ namespace BSContainer
 {
     enum ForEachResult { kStop, kContinue };
 }
-
-enum PACKAGE_OBJECT_TYPE {};
 
 // The game's memory context (TLS), set for the scope of the call.
 extern __declspec(thread) int DAT_146a8c9c0;

@@ -8,6 +8,7 @@
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <new>
+#include "ACTOR_STANCE.h"
 
 // @f4 0x141004a40
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -51,18 +52,6 @@ public:
     float fLength;                          // 48
     unsigned int uiCoverKey;                // 4c
     unsigned short usCoverEdgeIndexArray[2]; // 50
-};
-
-// src: PDB 1.10.155 (enumeration)
-enum ACTOR_STANCE
-{
-    STANCE_NORMAL = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5,
-    STANCE_COUNT = 6
 };
 
 // src: PDB 1.10.155 (enumeration)

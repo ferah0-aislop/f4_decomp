@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140e1c040
 namespace f4m_140e1c040 {
@@ -472,7 +473,6 @@ ActorEquipManager::CanEquip(Actor &arActor,
 
 // @f4 0x140e1cee0
 namespace f4m_140e1cee0 {
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 
 namespace MagicSystem {
 enum SpellType { kSpell, kDisease, kPower, kLesserPower };

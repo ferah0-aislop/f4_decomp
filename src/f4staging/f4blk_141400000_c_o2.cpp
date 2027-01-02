@@ -8,6 +8,7 @@
 #include "ActorValueOwner.h"
 #include "BSTEventSource.h"
 #include <new>
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x14140c030
 namespace f4m_14140c030 {
@@ -307,10 +308,6 @@ void FUN_14140c6e0(void* self, uint32_t id, Ref_14140c6e0* ref)
 // @f4 0x14140ce90
 namespace f4m_14140ce90 {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-enum ITEM_REMOVE_REASON
-{
-};
 
 class TESObjectREFR : public TESForm
 {

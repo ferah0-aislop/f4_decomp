@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421d0000_9_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x1421d9280
@@ -85,11 +86,8 @@ namespace f4m_1421d9710 {
 namespace Scaleform {
 namespace Render {
 
-enum ShapePathType {
-    Shape_EndShape,
-    Shape_NewPath,
-    Shape_NewLayer
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_EndShape;
 
 enum { Edge_MaxCoord = 6 };
 

@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "BSHandleRefObject.h"
 #include "LOADED_REF_DATA.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140410140
 namespace f4m_140410140 {
@@ -55,11 +56,6 @@ class DoorTeleportData
 {
 public:
     TESObjectCELL* GetTeleportCell();
-};
-
-enum PACKAGE_OBJECT_TYPE
-{
-    POT_NONE = 0
 };
 
 struct OBJ_REFR

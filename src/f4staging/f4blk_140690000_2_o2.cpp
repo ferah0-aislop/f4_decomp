@@ -17,6 +17,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "TESModel.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140692030
 namespace f4m_140692030 {
@@ -291,7 +292,9 @@ public:
 
 namespace BSVisit
 {
-enum BSVisitControl { kContinue, kStop, kSkip };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 namespace BSFaceGenUtils
@@ -461,11 +464,9 @@ extern const BSFixedString DAT_145a01298;   // the extra data name dropped from 
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     // The BSFaceGenUtils.cpp lambda (captures nothing).
     struct ClearSkinnedGeometryFunctor
@@ -623,10 +624,9 @@ public:
 extern BSFaceGenManager* DAT_1458d0880;
 
 namespace BSVisit {
-    enum BSVisitControl {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     template <class Functor>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, Functor& visitor);

@@ -18,6 +18,7 @@
 #include "BGSEquipIndex.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
+#include "COL_LAYER.h"
 
 // src: PC_PDB_2019 0x140fc4110 (function name and the local hdesiredTarget)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, virtual slots
@@ -62,9 +63,6 @@ class NiLight;
 class NiNode;
 class QueuedFile;
 class TESAmmo;
-enum COL_LAYER
-{
-};
 namespace BGSBodyPartDefs
 {
 }

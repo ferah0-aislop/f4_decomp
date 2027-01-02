@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include <new>
 #include "HandleManager.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 class BGSProcedureSandboxExecState;
 class BSFurnitureMarker;
@@ -176,8 +178,6 @@ public:
     const TESQuest* pQuest;
 };
 
-enum PACK_TARG_TYPE {};
-enum PACKAGE_OBJECT_TYPE {};
 class PackageTarget {
 public:
     PACK_TARG_TYPE GetTargType() const;

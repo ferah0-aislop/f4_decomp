@@ -19,6 +19,7 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "BSVisit_BSVisitControl.h"
 
 class NiNode;
 class TESObjectCELL;
@@ -337,10 +338,6 @@ class BSUtilities
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    kVisitContinue
-};
 BSVisitControl FUN_140c76a10(NiAVObject* pkObject, void* kFunctor);
 } // namespace BSVisit
 

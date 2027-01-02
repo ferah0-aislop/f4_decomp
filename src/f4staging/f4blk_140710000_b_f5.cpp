@@ -10,6 +10,7 @@
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x14071bb70
 namespace f4m_14071bb70 {
@@ -323,14 +324,6 @@ public:
 
     uint64_t unk08;             // 08
     uint64_t unk10;             // 10
-};
-
-// src: PC_PDB_2019 (SIT_SLEEP_STATE, the type Actor::DoGetSitSleepState answers with)
-// src: modding-community layout (the two states asked about here; their names are reasoned)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)

@@ -22,6 +22,9 @@
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MEM_CONTEXT.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -82,9 +85,6 @@ class MagicCaster;
 class MagicTarget;
 class TESActorBase;
 class BSFaceGenNiNode;
-enum BIPED_OBJECT {};
-enum RESET_3D_FLAGS {};
-enum ITEM_REMOVE_REASON {};
 namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
@@ -114,18 +114,6 @@ namespace BGSBodyPartDefs
 }
 struct LOADED_REF_DATA;
 class BGSInventoryList;
-
-// src: PDB 1.10.155 (enumeration)
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5,
-    FLY_STATE_ACTION = 6
-};
 
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)

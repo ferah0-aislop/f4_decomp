@@ -9,6 +9,7 @@
 #include "NiAVObject.h"
 #include "NiPoint3A.h"
 #include "NiTransform.h"
+#include "COL_LAYER.h"
 
 // @f4 0x141d9faf0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -168,7 +169,6 @@ class bhkCharacterControllerShapeManager {
 public:
     hknpCapsuleShape *GetCapsuleShape(const NiPoint3 &arVertA, const NiPoint3 &arVertB, float afRadius);
 };
-enum COL_LAYER { L_NONE = 0, L_CHARCONTROLLER = 30 };
 class bhkCollisionFilter {
 public:
     bool FindLayerByName(const BSFixedString &arName, COL_LAYER &areLayerValue) const;

@@ -6,6 +6,8 @@
 #include <new>
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x14126a380
 namespace f4m_14126a380 {
@@ -666,11 +668,6 @@ public:
     const char* data;
 };
 
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_PassOn = 2,
-};
-
 class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
@@ -713,9 +710,8 @@ namespace InterfaceStrings {
 // The game's input contexts.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-        kContext_Cursor = 4,   // src: reasoned
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_Cursor;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)

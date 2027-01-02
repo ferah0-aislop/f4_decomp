@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_24.h"
 #include "BSFixedString.h"
+#include "ChunkID.h"
 
 // @f4 0x1402ce030
 namespace f4m_1402ce030 {
@@ -24,12 +25,6 @@ void DestroyBGSCompoundSoundDef(uint8_t* object) {
 
 // @f4 0x1402ce190
 namespace f4m_1402ce190 {
-enum ChunkID
-{
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_GNAM = 0x4D414E47,
-    CHUNK_SNAM = 0x4D414E53,
-};
 
 class TESFile
 {

@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f4a130
 namespace f4m_140f4a130 {
@@ -49,8 +50,6 @@ class BSTEventSource
 public:
     void Notify(const T& arEvent);
 };
-
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_SNEAK = 0x30 };
 
 struct ActionInput
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x142795360
 namespace f4m_142795360 {
@@ -125,7 +126,8 @@ void FUN_142795620(const Relay* relay, SaveLoadInterface* arSaveLoadInterface)
 // @f4 0x1427956d0
 namespace f4m_1427956d0 {
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer {
   void *pStart;
   void *pEnd;

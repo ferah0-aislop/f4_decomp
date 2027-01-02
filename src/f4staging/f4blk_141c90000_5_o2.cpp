@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include "Setting.h"
 #include <type_traits>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141c95150
 namespace f4m_141c95150 {
@@ -219,10 +220,9 @@ struct NiRTTI;
 extern const NiRTTI DAT_145c08f18;
 
 namespace BSVisit {
-enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 } // namespace BSVisit
 
 class NiNode;

@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "NiPoint3.h"
 #include "Setting.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x1410ae1c0
 namespace f4m_1410ae1c0 {
@@ -120,18 +121,6 @@ public:
 };
 
 class BGSAttackData;
-
-// The body point a line-of-sight test aims at. This function passes 2 and 3; the names and the other values are
-// descriptive and not checked against the symbols.
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_NONE = 0,
-    ACTOR_LOS_LOCATION_EYE = 1,
-    ACTOR_LOS_LOCATION_HEAD = 2,
-    ACTOR_LOS_LOCATION_TORSO = 3,
-    ACTOR_LOS_LOCATION_FEET = 4,
-    ACTOR_LOS_LOCATION_COUNT = 5
-};
 
 // Virtual slot 192 of Actor: whether the actor is dead. src: reasoned from 0x1410ae1c0.
 inline bool IsDead(const Actor* apActor, bool abNotEssential)

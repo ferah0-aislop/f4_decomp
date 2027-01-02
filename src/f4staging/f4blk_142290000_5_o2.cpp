@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <new>
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // @f4 0x142295050
 namespace f4m_142295050 {
@@ -475,7 +476,7 @@ bool TextField::IsFocusAllowed(MovieImpl* proot, unsigned int controllerIdx) con
 // @f4 0x142295660
 namespace f4m_142295660 {
 namespace Scaleform { namespace GFx {
-enum FocusMovedType { GFx_FocusMovedByMouse = 1 };
+using ::Scaleform::GFx::FocusMovedType;
 class AvmTextFieldBase {
 public:
     virtual void VUnk000();

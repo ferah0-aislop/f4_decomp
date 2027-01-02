@@ -7,6 +7,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "VisitAction.h"
 
 // @f4 0x1407d4080
 namespace f4m_1407d4080 {
@@ -188,8 +189,6 @@ struct SampleArray {
 inline SampleIterator::SampleIterator(SampleArray& points, bool atEnd) {
     point = points.count.size == 0 ? 0 : points.data() + (atEnd ? points.count.size : 0);
 }
-
-enum VisitAction { Stop, Continue };
 
 struct SampleStats {
     const SamplePoint& origin;

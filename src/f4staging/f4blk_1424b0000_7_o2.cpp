@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "ForEachResult.h"
 
 // @f4 0x1424b7000
 namespace f4m_1424b7000 {
@@ -624,11 +625,6 @@ struct PrecutEntry {
     uint32_t key;
     void* value;
     PrecutEntry* next;
-};
-
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
 };
 
 struct RemovePrecutsFunctor {

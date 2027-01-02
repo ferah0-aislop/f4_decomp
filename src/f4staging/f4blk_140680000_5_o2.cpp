@@ -13,6 +13,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140685000
 namespace f4m_140685000 {
@@ -493,7 +494,7 @@ public:
 
 namespace BSVisit {
 
-    enum BSVisitControl { BSVC_CONTINUE = 0, BSVC_SKIP = 1, BSVC_STOP = 2 };
+    using ::BSVisit::BSVisitControl;
 
     template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, F& arFunctor);
 

@@ -7,6 +7,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include "NiPointer.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140e6e060
 namespace f4m_140e6e060 {
@@ -688,11 +689,6 @@ struct FireLocationArray140e6ea10
 
     BSTArrayHeapAllocator allocator;   // 00
     BSTArrayBase base;                 // 10
-};
-
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0
 };
 
 // src: PC_PDB_2019

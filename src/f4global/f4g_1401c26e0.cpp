@@ -7,6 +7,7 @@
 #include "NiRTTI.h"
 #include "NiUpdateData.h"
 #include "TESModel.h"
+#include "BIPED_OBJECT.h"
 
 class NiNode;
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPointer;
@@ -339,7 +340,6 @@ struct BIPOBJECT {
   TESModel *pPart;
   char tail[0x58 - 0x28];
 };
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 struct ExtraDataFinder {
   NiExtraData **ppResult;
 };

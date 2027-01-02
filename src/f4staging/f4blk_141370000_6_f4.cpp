@@ -5,11 +5,13 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141376930
 namespace f4m_141376930 {
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 class BSStorage {

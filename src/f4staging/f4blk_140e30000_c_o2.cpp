@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e3c000
 namespace f4m_140e3c000 {
@@ -908,13 +909,6 @@ struct TESObjectCELL;
 struct TESBoundObject;
 struct AIProcess;
 struct Actor;
-
-enum SIT_SLEEP_STATE // src: PDB 1.10.155
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_IS_SLEEPING = 7
-};
 
 struct VATS // src: PDB 1.10.155
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140eacd10
 namespace f4m_140eacd10 {
@@ -218,8 +219,6 @@ private:
     bool missingFiles;
 };
 }
-
-enum RESET_3D_FLAGS { kResetSharedPlayerAppearance = 0x3b };
 
 class AIProcess {
 public:

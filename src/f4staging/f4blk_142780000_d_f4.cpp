@@ -8,6 +8,7 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14278dd80
 namespace f4m_14278dd80 {
@@ -38,12 +39,9 @@ namespace BSContainer
 // src: PDB 1.10.155 (namespace BSStorageDefs, enumerations ErrorCode and SeekMode, class StreamBuffer and its members)
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        NONE = 0,
-        FAILED = 1,
-        NOTSUPPORTED = 2
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::NONE;
+    using ::BSStorageDefs::FAILED;
 
     enum SeekMode
     {

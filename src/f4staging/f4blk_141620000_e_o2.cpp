@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14162e070
 namespace f4m_14162e070 {
@@ -1081,12 +1082,10 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1,
-        kSkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
+    using ::BSVisit::kSkipChildren;
 
     // The BShkbAnimationGraph.cpp lambda: finds the body index of the collision object that belongs to the given
     // physics system and scene object, and stops once one is known.

@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
 
 // @f4 0x1418f1b00
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -26,7 +27,6 @@ class hkJobQueue;
 struct hkJobQueueHwSetup;
 class hkSemaphore;
 struct hkSpuThreadPool;
-enum hkJobType {};   // enumerators are not in the PDB facts
 // winnt.h:17231  (size 0x28)
 struct _RTL_CRITICAL_SECTION
 {

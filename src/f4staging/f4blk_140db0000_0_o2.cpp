@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "ExtraDataList.h"
 #include "IKeywordFormBase.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140db01c0
 namespace f4m_140db01c0 {
@@ -279,8 +280,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class BSFixedString;
 extern "C" const BSFixedString DAT_1465948e0;
 extern "C" float DAT_1437926a0;
-
-enum ACTOR_LOS_LOCATION { kEyes = 1 };
 
 class IMovementInterface {
 public:

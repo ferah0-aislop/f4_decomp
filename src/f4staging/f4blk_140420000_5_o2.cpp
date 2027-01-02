@@ -10,6 +10,7 @@
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
 #include "BGSObjectInstance.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140425040
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -498,8 +499,6 @@ public:
     uint32_t unk20;   // 20
     uint32_t unk24;   // 24
 };
-
-enum BIPED_OBJECT {};
 
 class GetBestArmorFunctor : public InventoryScoringFunctor
 {

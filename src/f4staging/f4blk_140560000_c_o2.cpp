@@ -6,6 +6,7 @@
 #include <string.h>
 #include "TESForm.h"
 #include "TESFile.h"
+#include "ChunkID.h"
 
 // @f4 0x14056c020
 namespace f4m_14056c020 {
@@ -788,21 +789,6 @@ void FUN_14056c8b0(Object_14056c8b0* __restrict object)
 
 // @f4 0x14056c9a0
 namespace f4m_14056c9a0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_SPED = 0x44455053,
-    CHUNK_JNAM = 0x4D414E4A,
-    CHUNK_LNAM = 0x4D414E4C,
-};
 
 class TESFile
 {

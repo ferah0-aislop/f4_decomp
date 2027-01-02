@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140dba280
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -68,14 +69,6 @@ class BSPointerHandle : public HandleT {
 public:
     explicit BSPointerHandle(uint32_t h = 0) { this->iBits = h; }
     BSPointerHandle(const BSPointerHandle& o) { this->handle = o.handle; }
-};
-
-enum PROCESS_TYPE {
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
 };
 
 class Actor;

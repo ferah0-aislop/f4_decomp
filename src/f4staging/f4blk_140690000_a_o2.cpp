@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "VisitAction.h"
 
 // @f4 0x14069a080
 namespace f4m_14069a080 {
@@ -217,7 +218,6 @@ extern CauseArray DAT_145a01388;
 inline CauseIterator::CauseIterator(unsigned index) {
   current = !DAT_145a01388.count.size ? 0 : DAT_145a01388.data() + index;
 }
-enum VisitAction { StopVisit, ContinueVisit };
 struct RemoveUnused {
   VisitAction operator()(ActorCause *&apCause, bool &remove) const {
     ActorCause *pCause = apCause;

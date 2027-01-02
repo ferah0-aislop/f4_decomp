@@ -14,6 +14,7 @@
 #include "NiColor.h"
 #include "NiColorA.h"
 #include "BSResource_ErrorCode.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x1407db7b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -415,11 +416,6 @@ public:
 
     char pad_1a0[0x30];
     NiColorA kSilhouetteColor;   // 0x1d0
-};
-
-// src: PC_PDB_2019 (PlayerCharacter); primary vftable: the three virtuals this function calls, the other slots are placeholders
-enum ACTOR_LOS_LOCATION
-{
 };
 
 class PlayerCharacter

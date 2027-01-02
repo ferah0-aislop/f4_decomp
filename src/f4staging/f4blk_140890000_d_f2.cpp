@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14089d760
 namespace f4m_14089d760 {
@@ -93,7 +94,6 @@ class CombatState;
 class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
-enum PROCESS_TYPE { PROCESS_HIGH };
 class CombatController {
 public:
   char controllerState[0x40];

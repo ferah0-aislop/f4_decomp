@@ -1,10 +1,6 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
-
-enum _NVAPI_MODULE_ID
-{
-    NVAPI_MODULE_CORE = 0
-};
+#include "_NVAPI_MODULE_ID.h"
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 

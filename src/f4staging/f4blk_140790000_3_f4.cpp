@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x1407932e0
 namespace f4m_1407932e0 {
@@ -93,8 +94,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-enum DEFAULT_OBJECT {};
 
 template <class T> static inline void WriteForm(BSPathingStreamWrite &arStream, const T *const &apForm) {
     bool bHasForm = apForm != 0;

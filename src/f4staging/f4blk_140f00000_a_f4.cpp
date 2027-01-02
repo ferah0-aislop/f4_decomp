@@ -15,6 +15,7 @@
 #include "TESFaction.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140f0a0e0
 namespace f4m_140f0a0e0 {
@@ -561,7 +562,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-namespace PackageNS { enum CRIME_TYPE { CRIME_TYPE_FIRST = 0 }; }
+namespace PackageNS { using ::PackageNS::CRIME_TYPE; }
 
 class Crime
 {

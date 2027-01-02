@@ -11,6 +11,8 @@
 #include <memory>
 #include "BSFixedString.h"
 #include "BSPlatform_BNetResult.h"
+#include "BSStorageDefs_ErrorCode.h"
+#include "bnet_Platform.h"
 
 // @f4 0x142582250
 #pragma push_macro("_VARIADIC_MAX")
@@ -398,10 +400,7 @@ uint64_t BSModsManager::GetBlacklistAsync(Fn_t aCallback) {
 namespace f4m_1425828f0 {
 namespace bnet
 {
-    enum Platform
-    {
-        Platform_Unknown = 0
-    };
+    using ::bnet::Platform;
 
     // A small array with inline storage: the heap block is in use when its two pointers differ.
     struct PlatformArray
@@ -1165,7 +1164,7 @@ public:
 extern uint64_t FUN_1425de0f0(bnet::FileChunk *, unsigned char *, uint64_t);
 
 namespace BSStorageDefs {
-enum ErrorCode {};
+using ::BSStorageDefs::ErrorCode;
 enum SeekMode {};
 } // namespace BSStorageDefs
 class BSStorage {

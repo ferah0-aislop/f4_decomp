@@ -17,6 +17,9 @@
 #include "KNOCK_STATE_ENUM.h"
 #include "STAGGER_MAGNITUDE.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "DEFAULT_OBJECT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e83a60
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -38,21 +41,6 @@ class bhkCharacterController;
 class bhkRagdollPenetrationUtil;
 class bhkWorld;
 class hknpBSWorld;
-
-enum COL_LAYER
-{
-    L_BIPED = 8
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0
-};
-
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_STAGGER_START = 0x3f
-};
 
 namespace BSContainer
 {

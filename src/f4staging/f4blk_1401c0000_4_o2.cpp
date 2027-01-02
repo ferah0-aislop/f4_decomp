@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <intrin.h>
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c4110
 namespace f4m_1401c4110 {
@@ -12,12 +13,6 @@ class NiAVObject;
 class Object_1401c6f90;
 
 int FUN_1401c6f90(Object_1401c6f90*,void*);
-
-// src: PC_PDB_2019 0x1401c4110
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_FIRST_1401c4110 = 0
-};
 
 struct BipedObjects_1401c4110
 {

@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BGSEquipIndex.h"
 #include "BGSObjectInstance.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140e09040
 namespace f4m_140e09040 {
@@ -454,7 +455,6 @@ namespace f4m_140e09880 {
 namespace BSContainer {enum ForEachResult {kStop,kContinue};}
 class TESBoundObject;class TBO_InstanceData;class BGSEquipSlot;class TESAmmo;class AimModel;class MuzzleFlash;class NiAVObject;
 class EquippedItemData:public NiRefObject {};
-enum ATTACK_STATE_ENUM {AttackStateNone=0};
 class EquippedWeaponData:public EquippedItemData {
 public:TESAmmo* pAmmo;unsigned int uiAmmoCount;AimModel* pAimModel;MuzzleFlash* pMuzzleFlash;NiAVObject* pFireNode;ATTACK_STATE_ENUM eAttackState;
     static bool StopsTraversal(unsigned int state){return state>=8 && state<=17;}

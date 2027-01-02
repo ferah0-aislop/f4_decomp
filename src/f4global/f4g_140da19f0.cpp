@@ -12,6 +12,10 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormData.h"
 #include "BGSLoadFormBuffer.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
+#include "RESET_3D_FLAGS.h"
+#include "SIT_SLEEP_STATE.h"
 
 class TESObjectREFR;
 
@@ -175,14 +179,6 @@ namespace BSContainer
     };
 }
 
-enum RESET_3D_FLAGS
-{
-    RESET_3D_FLAG_SKIN = 0x20,
-    RESET_3D_FLAG_HEAD = 0x100,
-    RESET_3D_FLAG_WEAPON = 0x400,
-    RESET_3D_FLAGS_POWER_ARMOR = 0x520
-};
-
 // src: PDB 1.10.155 (the members at their offsets, Revert)
 struct Modifiers
 {
@@ -199,21 +195,6 @@ class BSAnimationGraphManager;
 class CombatController;
 class BSExtraData;
 class EquippedItemArray;
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
-};
-
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_RESTRAINED = 6
-};
 
 // src: PDB layout of ActorState (size 0x10); slots 35 to 37 named from Actor's overrides
 class ActorState : public IMovementState
@@ -464,7 +445,7 @@ public:
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
 // and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes no
 // member names are gaps named by their offset)
-enum ACTOR_LIFE_STATE;
+
 enum ACTOR_LOS_LOCATION;
 class AIProcess;
 class ActiveEffectList;
@@ -529,8 +510,8 @@ class PackageLocation;
 class PerkEntryVisitor;
 class Perks;
 class Projectile;
-enum RESET_3D_FLAGS;
-enum SIT_SLEEP_STATE;
+
+
 class SpellItem;
 class TBO_InstanceData;
 class TESActorBase;
@@ -787,17 +768,6 @@ struct MiddleHighProcessData;
 struct MiddleLowProcessData;
 struct ObjectstoAcquire;
 class ActorKnowledge;
-
-// src: PDB 1.10.155 (the members at their offsets, the size, 0xe8; GetCommandingActor, GetEndAlarm and
-// CreateActorKnowledge with their parameters); a private copy because the shared header declares no methods
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
-};
 
 class AIProcess
 {

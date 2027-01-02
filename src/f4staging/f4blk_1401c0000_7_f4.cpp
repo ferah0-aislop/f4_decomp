@@ -11,6 +11,8 @@
 #include <cstdint>
 #include "NiPointer.h"
 #include "NiColorA.h"
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401c7c10
 namespace f4m_1401c7c10 {
@@ -34,12 +36,8 @@ namespace BGSCharacterTint {
 }
 
 namespace BSVisit {
-    enum BSVisitControl
-    {
-        BS_CONTINUE = 0,
-        BS_SKIP = 1,
-        BS_STOP = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BS_CONTINUE;
 }
 
 
@@ -163,11 +161,6 @@ struct BIPOBJECT
     uint64_t unk00, unk08, unk10, unk18, unk20;
     BGSTextureSet* pSkinTexture;                    // +0x28
     uint64_t unk30, unk38, unk40, unk48, unk50;
-};
-
-enum BIPED_OBJECT
-{
-    BO_NONE = -1
 };
 
 class DoAdjustSkinComplexion

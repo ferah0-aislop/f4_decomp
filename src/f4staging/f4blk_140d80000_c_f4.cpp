@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140d8c020
 namespace f4m_140d8c020 {
@@ -29,10 +30,6 @@ class TESPackage;
 class NiAVObject;
 class HandleManager;
 
-enum PROCESS_TYPE {
-    PROCESS_TYPE_HIGH, PROCESS_TYPE_MIDDLE_HIGH, PROCESS_TYPE_MIDDLE_LOW,
-    PROCESS_TYPE_LOW, PROCESS_TYPE_COUNT
-};
 enum EXTRA_FLAGS_ENUM { EXTRA_FLAG_BLOCK_PLAYER_ACTIVATE = 2 };
 enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_ESCORT_ACTOR = 8 };
 
@@ -584,14 +581,6 @@ public:
 
 protected:
     static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
-enum PROCESS_TYPE {
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
 };
 
 enum EXTRA_FLAGS_ENUM {

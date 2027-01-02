@@ -17,40 +17,7 @@
 #include "BGSInventoryItem.h"
 #include "BGSInventoryList.h"
 #include "TESObjectCELL.h"
-
-// src: modding community, package object categories
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0x0,
-    POTYPE_ACTI = 0x1,
-    POTYPE_ARMO = 0x2,
-    POTYPE_BOOK = 0x3,
-    POTYPE_CONT = 0x4,
-    POTYPE_DOOR = 0x5,
-    POTYPE_INGR = 0x6,
-    POTYPE_LIGH = 0x7,
-    POTYPE_MISC = 0x8,
-    POTYPE_FLOR = 0x9,
-    POTYPE_FURN = 0xA,
-    POTYPE_WEAP = 0xB,
-    POTYPE_AMMO = 0xC,
-    POTYPE_KEYM = 0xD,
-    POTYPE_ALCH = 0xE,
-    POTYPE_FOOD = 0xF,
-    POTYPE_CLOT = 0x10,
-    POTYPE_WEAR = 0x11,
-    POTYPE_WEAP_NONE = 0x12,
-    POTYPE_WEAP_MELEE = 0x13,
-    POTYPE_WEAP_RANGED = 0x14,
-    POTYPE_SPELL = 0x15,
-    POTYPE_SPELL_RANGED = 0x16,
-    POTYPE_SPELL_TOUCH = 0x17,
-    POTYPE_SPELL_SELF = 0x18,
-    POTYPE_ACTOR = 0x19,
-    POTYPE_FURN_BED = 0x1A,
-    POTYPE_FURN_CHAIR = 0x1B,
-    POTYPE_SHOUT = 0x1C
-};
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // src: PC_PDB_2019 0x140e33a70
 namespace BSContainer

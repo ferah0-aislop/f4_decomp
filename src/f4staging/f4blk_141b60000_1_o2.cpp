@@ -11,6 +11,7 @@
 #include "NiObject.h"
 #include <memory>
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141b61050
 namespace f4m_141b61050 {
@@ -562,7 +563,8 @@ unsigned __int64 CalculateSize(const FileArray& aFiles) {
 // @f4 0x141b617b0
 namespace f4m_141b617b0 {
 namespace BSStorageDefs {
-    enum ErrorCode { NONE, FAILED, NOTSUPPORTED };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::NONE;
     enum SeekMode { BEGIN, CUR, END };
 
     class StreamBuffer {

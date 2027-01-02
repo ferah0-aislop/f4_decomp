@@ -5,13 +5,10 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1419bdb10
 namespace f4m_1419bdb10 {
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_INVALID = 0
-};
 
 class hkbNode
 {

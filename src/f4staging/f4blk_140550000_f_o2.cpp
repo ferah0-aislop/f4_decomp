@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "ChunkID.h"
 
 // @f4 0x14055f130
 namespace f4m_14055f130 {
@@ -49,25 +50,6 @@ void BGSBodyPartData::FUN_14055f140()
 
 // @f4 0x14055f160
 namespace f4m_14055f160 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_BPTN = 0x4E545042,
-    CHUNK_BPNN = 0x4E4E5042,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_RAGA = 0x41474152,
-};
 
 class TESFile
 {

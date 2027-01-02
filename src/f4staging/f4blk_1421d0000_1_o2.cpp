@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include "Scaleform_Render_Math2D_SegmentType.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x1421d1000
 namespace f4m_1421d1000 {
@@ -75,12 +76,7 @@ namespace Scaleform
         class LinearHeap;
 
         // src: PDB 1.10.155 (enumerators)
-        enum ShapePathType
-        {
-            Shape_EndShape = 0,
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2
-        };
+        using ::Scaleform::Render::ShapePathType;
 
         struct ShapePosInfo;
         class ShapeDataInterface;

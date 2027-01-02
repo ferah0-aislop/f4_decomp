@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "Scaleform_GFx_TagType.h"
 
 // Scaleform::GFx::Resource vftable
 extern const void* const DAT_142eafc20[];
@@ -145,11 +146,6 @@ namespace Scaleform
         class ResourceLib;
         class LoadProcess;
         class MovieBindProcess;
-
-        enum TagType
-        {
-            Tag_End
-        };
 
         struct TagInfo
         {

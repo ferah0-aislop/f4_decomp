@@ -22,6 +22,8 @@
 #include "TESObjectREFR.h"
 #include "ContainerMenuMode.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "DETECTION_PRIORITY.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x141265010
 namespace f4m_141265010 {
@@ -558,18 +560,6 @@ protected:
     unsigned char unknown030[0xe0];
 };
 
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5,
-    DETECTION_PRIORITY_COUNT = 6
-};
-
 // src: PC_PDB_2019 0x140daa580 (RequestDetectionLevel); src: PDB 1.10.155 (class, the first base, the destructor)
 class Actor : public TESObjectREFR
 {
@@ -745,14 +735,6 @@ public:
 
 protected:
     bool InputEventHandlingEnabled;   // 08
-};
-
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum UI_MESSAGE_RESULTS
-{
-    UIMR_HANDLED = 0,
-    UIMR_IGNORE = 1,
-    UIMR_PASS_ON = 2
 };
 
 // src: PDB 1.10.155 (enumeration, enumerators)

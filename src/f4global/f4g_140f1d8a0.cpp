@@ -6,11 +6,11 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 
 class Actor;
 class RefrInteraction;
-enum SIT_SLEEP_STATE { NotSitting };
 class AIProcess {
 public:
     BSPointerHandle<TESObjectREFR> FUN_140e753a0() const throw();

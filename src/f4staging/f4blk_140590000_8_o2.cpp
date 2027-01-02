@@ -8,6 +8,7 @@
 #include <new>
 #include "TESFile.h"
 #include "BGSKeyword.h"
+#include "ChunkID.h"
 
 // @f4 0x140598010
 namespace f4m_140598010 {
@@ -342,18 +343,6 @@ bool FUN_140598460(void* unused, Record** recordSlot) {
 
 // @f4 0x1405984b0
 namespace f4m_1405984b0 {
-enum ChunkID
-{
-    CHUNK_HTID = 0x44495448,
-    CHUNK_VENC = 0x434E4556,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_ONAM = 0x4D414E4F,
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_DMIN = 0x4E494D44,
-    CHUNK_CRIS = 0x53495243,
-    CHUNK_DMAX = 0x58414D44,
-};
 
 
 struct ScrapBuffer

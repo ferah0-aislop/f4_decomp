@@ -12,6 +12,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "HandleManager.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14135b850
 namespace f4m_14135b850 {
@@ -269,9 +270,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 BSStorageDefs::ErrorCode
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 // A stream of bytes.  src: PC_PDB_2019 BSStorage

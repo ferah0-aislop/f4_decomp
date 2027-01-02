@@ -6,11 +6,13 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412cf070
 namespace f4m_1412cf070 {
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 struct StreamBuffer_1412cf070

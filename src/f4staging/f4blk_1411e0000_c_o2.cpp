@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTSmartPointer_BSPathingCell_BSTSmartPointerIntrusiveRefCount.h"
 #include "CombatPathingGoalPolicy.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1411ec060
 namespace f4m_1411ec060 {
@@ -391,16 +392,6 @@ class BSNavmesh;
 class BSPathingLockData;
 class CombatPathingRequest;
 class CombatNavmeshSearch;
-
-// The kind of record an edge's extra information entry carries.
-// 1 and 2 are the two directions of a one-way ledge edge: a backward search blocks the other direction.
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EDGE_EXTRA_INFO_NONE = -1,
-    EDGE_EXTRA_INFO_PORTAL = 0,
-    EDGE_EXTRA_INFO_LEDGE_UP = 1,
-    EDGE_EXTRA_INFO_LEDGE_DOWN = 2,
-};
 
 // The flags of a navmesh triangle (BSNavmeshTriangle::usTriangleFlags).
 enum BSNavmeshTriangleFlags

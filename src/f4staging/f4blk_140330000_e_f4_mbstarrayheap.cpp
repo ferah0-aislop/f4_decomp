@@ -17,6 +17,7 @@
 #include "TESFullName.h"
 #include "NiUpdateData.h"
 #include "IKeywordFormBase.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14033e510
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -75,7 +76,9 @@ enum ForEachResult { STOP = 0, CONTINUE = 1 };
 }
 
 namespace BSVisit {
-enum BSVisitControl { BSVISIT_CONTINUE = 0, BSVISIT_STOP = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVISIT_CONTINUE;
+using ::BSVisit::BSVISIT_STOP;
 }
 
 // A smart pointer that holds a reference on a NiRefObject.  src: Gamebryo

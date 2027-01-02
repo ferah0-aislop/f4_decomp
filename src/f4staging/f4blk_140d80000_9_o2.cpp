@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140d89200
 namespace f4m_140d89200 {
@@ -969,8 +970,6 @@ inline const T& FieldAt(const void* object, size_t offset)
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess, kMiddleHighProcess, kMiddleLowProcess, kLowProcess };
 
 class AIProcess
 {

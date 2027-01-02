@@ -13,6 +13,7 @@
 #include "TESFullName.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1404ef090
 namespace f4m_1404ef090 {
@@ -75,7 +76,6 @@ public:
   void (*callback)(unsigned);
   explicit DefaultMessageBoxCallback(void (*fn)(unsigned)) : callback(fn) {}
 };
-enum WARNING_TYPES { kScriptWarning = 26 };
 class MessageMenuManager {
 public:
   void Create(const char *, const char *, IMessageBoxCallback *, WARNING_TYPES,

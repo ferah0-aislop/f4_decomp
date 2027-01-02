@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x1410110b0
 namespace f4m_1410110b0 {
@@ -77,7 +78,6 @@ void FUN_141011130(void)
 
 // @f4 0x1410114e0
 namespace f4m_1410114e0 {
-enum ACTOR_STANCE : int {};
 enum COVER_TYPE : int {};
 
 class ActorStance {
@@ -594,7 +594,6 @@ void Actor::FUN_141011a90(AimData* data)
 // @f4 0x141011ed0
 namespace f4m_141011ed0 {
 class Actor;
-enum ACTOR_STANCE { kStance_Normal = 0 };
 
 namespace ActionInput
 {

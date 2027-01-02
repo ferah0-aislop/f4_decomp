@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_142330000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 
 
 // @f4 0x142335e50
@@ -90,10 +92,7 @@ public:
     Viewport VP;
 };
 
-enum BlendMode
-{
-    Blend_None = 0
-};
+using ::Scaleform::Render::BlendMode;
 
 class MatrixState
 {
@@ -106,10 +105,8 @@ public:
     virtual Viewport GetViewport(const Viewport& vp) const = 0;
 };
 
-enum EventType
-{
-    Event_BeginDisplay = 4
-};
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_BeginDisplay;
 
 class RenderEvent
 {

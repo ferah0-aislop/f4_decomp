@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141420210
 namespace f4m_141420210 {
@@ -62,10 +63,8 @@ namespace f4m_1414202f0 {
 namespace BSStorageDefs
 {
     // src: PC_PDB_2019
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     enum SeekMode
     {
@@ -133,12 +132,8 @@ namespace f4m_141420370 {
 namespace BSStorageDefs {
 
 // src: PDB 1.10.155
-enum ErrorCode
-{
-    NONE = 0,
-    FAILED = 1,
-    NOTSUPPORTED = 2
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::NONE;
 
 enum SeekMode {};   // src: PDB 1.10.155
 

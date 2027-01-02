@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e352d0
 namespace f4m_140e352d0 {
@@ -75,7 +76,6 @@ private:
 };
 
 class Actor : public TESObjectREFR {};
-enum DEFAULT_OBJECT : int { kDefaultObjectCount = 0x18a };
 
 template <class T>
 class BSTSingletonImplicit {

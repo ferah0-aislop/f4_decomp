@@ -7,6 +7,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141edd0d0
 namespace f4m_141edd0d0 {
@@ -964,7 +965,6 @@ void hkArray<hkbFootIkModifier::InternalLegData, hkContainerHeapAllocator>::setS
 
 // @f4 0x141edd930
 namespace f4m_141edd930 {
-enum hkbNodeType { HKB_NODE_TYPE_MODIFIER = 0x5e };
 extern "C" void FUN_1414b0100(void* stringPtr);
 extern "C" void* DAT_142e9ef78;   // hkbGetHandleOnBoneModifier vtable
 

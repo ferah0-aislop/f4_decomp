@@ -23,6 +23,7 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x140012c70
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -53,10 +54,6 @@ class PackageTarget;
 class TESIdleForm;
 class TESObjectREFR;
 class HandleManager;
-
-enum PACK_TARG_TYPE : int
-{
-};
 
 
 template <class HandleType> class BSPointerHandleManager;

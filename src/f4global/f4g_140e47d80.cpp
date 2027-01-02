@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "ExtraDataList.h"
+#include "DETECTION_PRIORITY.h"
+#include "PTYPE.h"
 
 class Actor;
 class ActorPackageData;
@@ -117,9 +119,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (enumerations and the enumerators used)
-enum PTYPE { PTYPE_NONE = -1, PTYPE_GUARD = 14, PTYPE_FLEE = 22 };
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 
 // src: PDB 1.10.155 (class, members)
 struct PACKAGE_DATA

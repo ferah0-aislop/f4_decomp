@@ -16,6 +16,7 @@
 #include "HandleManager.h"
 #include "BSAutoReadLock.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e0f050
 namespace f4m_140e0f050 {
@@ -618,7 +619,6 @@ class Actor;
 class RefrInteraction;
 class TESObjectREFR;
 
-enum SIT_SLEEP_STATE { kWantToSit = 1 };
 enum MEM_CONTEXT { kInteractionMemory = 0x65 };
 extern __declspec(thread) MEM_CONTEXT DAT_146a8c9c0;
 

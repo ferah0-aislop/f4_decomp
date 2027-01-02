@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
 #include "BGSObjectInstance.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x141042080
 namespace f4m_141042080 {
@@ -42,7 +43,6 @@ public:
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-enum BIPED_OBJECT {};
 class TESRace {
 public:
     char raceData[0x1c0];

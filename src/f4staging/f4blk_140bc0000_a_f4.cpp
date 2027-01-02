@@ -8,6 +8,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140bca2c0
 namespace f4m_140bca2c0 {
@@ -483,11 +484,6 @@ class TESBoundObject {
 };
 // A note or holotape.  src: PC_PDB_2019 (class name)
 class BGSNote : public TESBoundObject {
-};
-
-// Why an item leaves an inventory.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-enum ITEM_REMOVE_REASON {
-    kStoreContainer = 4,
 };
 
 // A placed object.  src: PC_PDB_2019 (class name and virtual order); slots 1-108 are not used here

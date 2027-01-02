@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include "TESBoundObject.h"
 #include "BGSSaveLoadFormHeader.h"
+#include "PROCESS_TYPE.h"
 
 static inline size_t BSstrlen(const char* apString)
 {
@@ -32,15 +33,6 @@ static inline int BSstrnicmp(const char* apStr1, const char* apStr2, size_t auiC
 }
 
 int BSsprintf(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3,
-    PROCESS_TYPE_COUNT = 4
-};
 
 
 class TESObjectREFR : public TESForm

@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x14124d6f0
 namespace f4m_14124d6f0 {
@@ -211,7 +212,8 @@ public:
 };
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kLooksMenu = 10 };
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::kLooksMenu;
 }
 
 class ControlMap {

@@ -6,15 +6,15 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274a340
 namespace f4m_14274a340 {
 // src: PC_PDB_2019 0x14274a340
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kError_OK = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kError_OK;
 
 struct StreamBuffer {
     char* m_begin;
@@ -255,9 +255,8 @@ class Entry;
 
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kNoError = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 class StreamBuffer;
 }
 

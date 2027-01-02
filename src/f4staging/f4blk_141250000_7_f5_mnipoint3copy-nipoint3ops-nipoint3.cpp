@@ -17,6 +17,7 @@
 #include "NiTObjectArray.h"
 #include "NiObject.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x141257b90
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -281,12 +282,6 @@ public:
 
 // ---------------------------------------------------------------------------------------------------------------
 // Interface
-
-enum UI_MESSAGE_RESULTS {
-    kHandled = 0,
-    kIgnore = 1,
-    kPassOn = 2
-};
 
 class IUIMessageData;
 

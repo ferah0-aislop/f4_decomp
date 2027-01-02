@@ -9,6 +9,7 @@
 #include <new>
 #include "ExtraDataList.h"
 #include "ScrapHeap.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1409ea020
 namespace f4m_1409ea020 {
@@ -42,11 +43,6 @@ namespace BSCRC32
 
 
 
-
-enum RESET_3D_FLAGS
-{
-    RESET_3D_SKIN = 4
-};
 
 // src: PC_PDB_2019 (AIProcess, reduced)
 class AIProcess

@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418b2bf0
 namespace f4m_1418b2bf0 {
@@ -102,8 +104,6 @@ struct hkbNodeInfo;
 class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbVariableBindingSet;
-enum hkJobType {};   // enumerators are not in the PDB facts
-enum hkbNodeType {};   // enumerators are not in the PDB facts
 // Havok/behavior/utilities/utils/hkbbehaviorlinkingutils.h:38  (size 0x1)
 class hkbBehaviorLinkingUtils
 {

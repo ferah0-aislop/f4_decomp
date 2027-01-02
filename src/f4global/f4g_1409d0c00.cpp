@@ -16,6 +16,10 @@
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
 #include "STAGGER_MAGNITUDE.h"
+#include "BIPED_OBJECT.h"
+#include "DEFAULT_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // src: PDB 1.10.155 0x1409d0c00 (the target)
 // src: PDB 1.10.155 (namespace, class, struct, enumeration, member, method, template and parameter names, the captured
@@ -74,9 +78,6 @@ class HandleManager;
 template <int iSize> class BSStaticStringT;
 template <class T, unsigned int uiCount> class BSTSmallArray;
 enum BGSEquipIndex {};
-enum BIPED_OBJECT {};
-enum ITEM_REMOVE_REASON {};
-enum RESET_3D_FLAGS {};
 namespace MagicSystem
 {
 }
@@ -90,12 +91,6 @@ namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;
 }
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerator the function uses)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_LIMB_CRITICAL = 0x97
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted

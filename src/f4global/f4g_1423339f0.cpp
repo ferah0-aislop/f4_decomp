@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_Render_EventType.h"
 
 // src: PC_PDB_2019 0x1423339f0 (function name)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -55,18 +56,6 @@ namespace Scaleform
 
     namespace Render
     {
-        // src: PDB 1.10.155 (enum EventType, the positions of the events)
-        enum EventType
-        {
-            Event_InitHAL,
-            Event_Frame,
-            Event_Scene,
-            Event_BeginScene,
-            Event_Display,
-            Event_Clear,
-            Event_Mask,
-            Event_PopMask
-        };
 
         // src: PDB 1.10.155 (class RenderEvent, virtual End at +0x18)
         class RenderEvent

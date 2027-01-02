@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "PTYPE.h"
 
 // @f4 0x140f591c0
 namespace f4m_140f591c0 {
@@ -74,12 +75,6 @@ public:
 struct SpectatorThreatInfo
 {
     char data[0x40];
-};
-
-// src: PC_PDB_2019 (PTYPE)
-enum PTYPE
-{
-    PTYPE_SPECTATOR = 0x18
 };
 
 // src: PC_PDB_2019 (TESPackage, reduced)

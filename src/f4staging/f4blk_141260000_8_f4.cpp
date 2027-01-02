@@ -9,6 +9,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "ContainerMenuMode.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x141268950
 namespace f4m_141268950 {
@@ -185,7 +186,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 class Actor;
-enum DETECTION_PRIORITY { DETECTION_NORMAL=3 };
 class Actor : public TESObjectREFR {
 public:
     int RequestDetectionLevel(Actor*, DETECTION_PRIORITY);

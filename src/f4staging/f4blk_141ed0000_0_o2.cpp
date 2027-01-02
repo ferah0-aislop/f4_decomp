@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141ed00b0
 namespace f4m_141ed00b0 {
@@ -413,12 +414,6 @@ public:
 };
 
 class hkbCompiledExpressionSet;
-
-// src: Havok (hkbNodeType)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_EVALUATE_EXPRESSION_MODIFIER = 0x49,
-};
 
 // src: PC_PDB_2019 (hkbNode, reduced)
 class __declspec(novtable) hkbNode

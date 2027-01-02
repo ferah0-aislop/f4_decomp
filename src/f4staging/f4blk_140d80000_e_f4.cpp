@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140d8e290
 namespace f4m_140d8e290 {
@@ -486,7 +487,6 @@ class TESAmmo;
 class TESObjectREFR;
 
 enum ENUM_FORM_ID { kArmor = 0x1d, kLight = 0x22, kWeapon = 0x2b, kAmmo = 0x2c };
-enum RESET_3D_FLAGS { kModel = 1 };
 
 class TESForm {
 public:

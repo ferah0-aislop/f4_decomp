@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <limits.h>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142315960
 #pragma push_macro("SF_MAX_UINT")
@@ -450,10 +451,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enum value)
-        enum BlendMode
-        {
-            Blend_None = 0
-        };
+        using ::Scaleform::Render::BlendMode;
+        using ::Scaleform::Render::Blend_None;
 
         // src: PDB 1.10.155 (member, constructor)
         class Cxform

@@ -1,6 +1,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 
 // src: PC_PDB_2019 0x1423342d0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -161,11 +163,6 @@ namespace Scaleform
 
     namespace Render
     {
-        // src: PDB 1.10.155 (enum EventType, the positions of the events)
-        enum EventType
-        {
-            Event_Filter = 12
-        };
 
         // src: PDB 1.10.155 (class RenderEvent: Begin at slot 2, the event name travels as a String)
         class RenderEvent
@@ -251,12 +248,6 @@ namespace Scaleform
             const T& Sy() const { return M[1][1]; }
             const T& Tx() const { return M[0][3]; }
             const T& Ty() const { return M[1][3]; }
-        };
-
-        // src: PDB 1.10.155 (enum BlendMode, the one mode used here)
-        enum BlendMode
-        {
-            Blend_Normal = 1
         };
 
         // src: PDB 1.10.155 (class Color: the raw value; the copy constructor is user-declared)

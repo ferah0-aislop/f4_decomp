@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f24590
 namespace f4m_140f24590 {
@@ -24,17 +25,6 @@ namespace BSStringPool
 {
     class Entry;
 }
-
-// src: PDB 1.10.155 (enumeration, the enumerator the code passes)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3,
-    PROCESS_TYPE_COUNT = 4
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerator IsActor checks)
 enum ENUM_FORM_ID

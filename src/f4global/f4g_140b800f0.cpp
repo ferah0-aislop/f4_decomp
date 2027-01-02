@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPointer.h"
+#include "WARNING_TYPES.h"
 
 // src: PC_PDB_2019 0x140b800f0 (function name)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -17,11 +18,6 @@ enum DifficultyLevel
     DIFFICULTY_SURVIVAL = 5,
     DIFFICULTY_TRUE_SURVIVAL = 6,
     DIFFICULTY_HIGH = 6,
-};
-
-enum WARNING_TYPES
-{
-    WARN_MENUS = 0x14,
 };
 
 // src: PDB 1.10.155 (class)

@@ -8,6 +8,7 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "FIGHT_REACTION.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140dc0050
 namespace f4m_140dc0050 {
@@ -425,7 +426,6 @@ public:
   T *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
-enum BIPED_OBJECT {};
 enum ENUM_FORM_ID {};
 
 class BGSBipedObjectForm {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418ccc80
 namespace f4m_1418ccc80 {
@@ -97,7 +98,6 @@ class hkbSymbolIdMap;
 struct hkbSyncVariableSetup;
 class hkbVariableBindingSet;
 class hkbVariableValueSet;
-enum hkbNodeType {};
 class hkbGeneratorPartitionInfo
 {
 public:

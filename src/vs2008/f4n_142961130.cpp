@@ -1,10 +1,7 @@
 // src: PC_PDB_2019 0x142961130 (names and layout from the PDB facts)
 #include "_NV_StereoRegistryProfileType.h"
 #include "_NvAPI_Status.h"
-
-// NVIDIA generated API entry stub: counts the call per module, validates the module, looks up the
-// interface by ID once, calls through it and reports the call to the optional tracing hooks.
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
+#include "_NVAPI_MODULE_ID.h"
 
 enum _NV_StereoRegistryID { _NV_StereoRegistryID_zero = 0 };
 

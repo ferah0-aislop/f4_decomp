@@ -8,6 +8,8 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "DETECTION_PRIORITY.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140dc1460
 namespace f4m_140dc1460 {
@@ -176,13 +178,6 @@ private:
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
 };
 
-// src: reasoned name (the process levels: an actor without a process has none, 0 is the high process)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0
-};
-
 // src: PC_PDB_2019 (AIProcess)
 // src: reasoned layout (the process level is the byte at df, which Actor::GetProcessLevel at 0x140db8920 reads;
 // the members before it are not used here)
@@ -273,13 +268,6 @@ struct ActorValueStorage
     uint64_t unk20;                         // 20
     uint64_t unk28;                         // 28
     uint64_t unk30;                         // 30
-};
-
-// src: PC_PDB_2019 (DETECTION_PRIORITY)
-enum DETECTION_PRIORITY
-{
-    // src: reasoned name (the priority this function asks with)
-    DETECTION_PRIORITY_3 = 3
 };
 
 // src: PC_PDB_2019 (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128, pCurrentProcess at 300,

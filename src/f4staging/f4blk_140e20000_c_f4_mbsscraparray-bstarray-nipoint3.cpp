@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include <new>
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140e2ce60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -27,7 +28,6 @@ class BGSKeyword;
 // GetLinkedRef takes the reference first and the keyword second.
 extern TESObjectREFR *FUN_140481000(const TESObjectREFR *self, BGSKeyword *apKeyword);
 enum PACK_LOC_TYPE { kReference = 0, kObject = 4, kObjectType = 5, kLinkedReference = 6 };
-enum PACKAGE_OBJECT_TYPE { kAnyObject = 0 };
 
 class PackageLocation {
 public:

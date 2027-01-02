@@ -13,6 +13,8 @@
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x14071d430
 namespace f4m_14071d430 {
@@ -448,16 +450,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
-// src: symbol map (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageTarget)

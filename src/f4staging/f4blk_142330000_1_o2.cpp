@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142331040
 namespace f4m_142331040 {
@@ -712,7 +713,7 @@ public:
 
 namespace Render {
 
-enum BlendMode {};
+using ::Scaleform::Render::BlendMode;
 
 class RenderEvent {
 public:

@@ -3,6 +3,8 @@
 #include "ActorPackage.h"
 #include "TESForm.h"
 #include "Actor.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PROCESS_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -100,11 +102,6 @@ static inline bool LookupByHandle(BSPointerHandle<T, BSUntypedPointerHandle<21, 
 {
     return BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(static_cast<const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >&>(ahHandle), arOut);
 }
-
-enum PACKAGE_OBJECT_TYPE
-{
-    PACKAGE_OBJECT_TYPE_NONE = 0
-};
 
 enum PACK_TARG_TYPE
 {
@@ -331,11 +328,6 @@ public:
     virtual void unresolved_vfunc_190();
     virtual void unresolved_vfunc_191();
     virtual bool IsDead(bool abNotEssential) const;   // slot 192 (+0x600)
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1
 };
 
 // The form as an actor, or null when it is not one.

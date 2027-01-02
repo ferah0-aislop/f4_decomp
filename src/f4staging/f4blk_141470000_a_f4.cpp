@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14147a4c0
 namespace f4m_14147a4c0 {
@@ -170,7 +171,8 @@ class IVirtualMachine;
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer {
     char* pBuffer;
     unsigned __int64 uiSize;

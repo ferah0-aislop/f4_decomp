@@ -16,6 +16,9 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "ACTOR_LOS_LOCATION.h"
+#include "DETECTION_PRIORITY.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x141030e60
 namespace f4m_141030e60 {
@@ -31,28 +34,12 @@ class BSPathingLOSGridMap;
 
 extern SettingT<GameSettingCollection> fCombatDetectionLowDetectionDistance;
 
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0
-};
-
 // Actor::GetProcessLevel (src: PC_PDB_2019 0x140db8920; not yet bound in the shared map)
 extern PROCESS_TYPE FUN_140db8920(const Actor* apActor);
 
 enum DETECTION_TYPE
 {
     DETECTION_TYPE_NORMAL = 0
-};
-
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_HEAD = 2
-};
-
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0
 };
 
 

@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "MEM_CONTEXT.h"
+#include "BIPED_OBJECT.h"
 
 // src: PC_PDB_2019 0x1401c4150 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -294,14 +295,6 @@ struct BIPOBJECT
     BSTSmartPointer<WeaponAnimationGraphManagerHolder, BSTSmartPointerIntrusiveRefCount> spObjectGraphManager;
     NiPointer<ModelReferenceEffect> spHitEffect;
     bool bSkinned;
-};
-
-// src: PDB 1.10.155 (enumeration BIPED_OBJECT: the enumerators and values used here)
-enum BIPED_OBJECT
-{
-    BO_WEAPON_HAND = 0x20,
-    BO_QUIVER = 0x28,
-    BO_WEAPON_GUN = 0x29
 };
 
 class BipedAnim;

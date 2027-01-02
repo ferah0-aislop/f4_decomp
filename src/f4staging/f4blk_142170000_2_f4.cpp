@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <string.h>
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x142172060
 namespace f4m_142172060 {
@@ -55,7 +56,7 @@ class NamespaceArray;
 template<int Stat> class RefCountCollector;
 namespace Instances { namespace fl { class Namespace; class XML; class XMLList; class QName; } }
 
-enum Boolean3 { undefined3, true3, false3 };   // enumerator names and order inferred
+using ::Scaleform::GFx::AS3::Boolean3;   // enumerator names and order inferred
 
 class CheckResult
 {

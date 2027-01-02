@@ -10,6 +10,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b33280
 #pragma push_macro("SF_INLINE")
@@ -520,12 +521,6 @@ public:
 };
 class DynamicMemoryManagementPol;
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-};
 
 class IUIMessageData;
 

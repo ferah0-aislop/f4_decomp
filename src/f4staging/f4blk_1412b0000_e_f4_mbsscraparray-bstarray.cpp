@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include "BSTArray_inst.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x1412be630
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -18,20 +19,6 @@ namespace f4m_1412be630 {
 class Actor;
 class DoorTeleportData;
 class TESRace;
-
-enum COMMAND_TYPE {
-    COMMAND_CALL = 1,
-    COMMAND_FOLLOW = 2,
-    COMMAND_MOVE = 3,
-    COMMAND_ATTACK = 4,
-    COMMAND_INSPECT = 5,
-    COMMAND_RETRIEVE = 6,
-    COMMAND_STAY = 7,
-    COMMAND_HEAL = 9,
-    COMMAND_ASSIGN = 10,
-    COMMAND_RIDE = 11,
-    COMMAND_ENTER = 12
-};
 
 enum SEX {
     SEX_NONE = -1

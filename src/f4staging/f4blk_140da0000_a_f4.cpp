@@ -5,6 +5,7 @@
 #include "AITimeStamp.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140daa8d0
 namespace f4m_140daa8d0 {
@@ -26,15 +27,6 @@ public:
 enum DETECTION_TYPE
 {
     DETECTION_TYPE_0 = 0
-};
-
-enum ACTOR_LOS_LOCATION
-{
-    NoLOS,
-    Eyes,
-    Torso,
-    Head,
-    Feet
 };
 
 class DetectionState : public NiRefObject

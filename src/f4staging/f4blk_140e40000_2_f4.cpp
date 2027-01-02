@@ -14,6 +14,7 @@
 #include "BGSLoadFormData.h"
 #include "BGSLoadFormBuffer.h"
 #include "MEM_CONTEXT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e42180
 namespace f4m_140e42180 {
@@ -104,10 +105,6 @@ public:
 
     void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     void ForceAddDetectionListener(DetectionListener* apListener);
-};
-
-enum SIT_SLEEP_STATE
-{
 };
 
 class BGSListForm;

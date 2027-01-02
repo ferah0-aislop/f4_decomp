@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "NiNode.h"
 #include "NiTransform.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142841650
 namespace f4m_142841650 {
@@ -61,7 +62,7 @@ public:
 };
 
 namespace BSVisit {
-    enum BSVisitControl { BSVISIT_CONTINUE = 0, BSVISIT_STOP = 1 };
+    using ::BSVisit::BSVisitControl;
 
     template <class T>
     BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* pObject, T& kFunctor);

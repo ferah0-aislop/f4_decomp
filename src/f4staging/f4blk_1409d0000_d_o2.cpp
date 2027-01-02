@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x1409dd040
 namespace f4m_1409dd040 {
@@ -818,11 +819,6 @@ bool FUN_1409ddb30(void* context, ManagedObject* const& object)
 namespace f4m_1409ddc10 {
 class NiAVObject;
 class HandleManager;
-
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0
-};
 
 class Actor
 {

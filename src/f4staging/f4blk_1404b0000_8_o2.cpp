@@ -12,6 +12,7 @@
 #include "MemoryManager.h"
 #include "TESFile.h"
 #include "ScrapHeap.h"
+#include "ChunkID.h"
 
 // @f4 0x1404b8000
 namespace f4m_1404b8000 {
@@ -1307,13 +1308,6 @@ BGSMusicSingleTrack::~BGSMusicSingleTrack()
 
 // @f4 0x1404b8f80
 namespace f4m_1404b8f80 {
-enum ChunkID
-{
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_LNAM = 0x4D414E4C,
-};
 
 class TESFile
 {

@@ -1,9 +1,9 @@
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 typedef uint64_t vfunc_t(...);
 
 namespace Scaleform {
 namespace Render {
-enum BlendMode {};
 namespace D3D1x {
 class HAL;
 }

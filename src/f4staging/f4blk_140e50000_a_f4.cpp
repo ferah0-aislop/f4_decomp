@@ -6,6 +6,8 @@
 #include "BSHandleRefObject.h"
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x140e5a7d0
 namespace f4m_140e5a7d0 {
@@ -113,20 +115,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* apObject);
-};
-
-// What a package target names. The enumerator names are reasoned from how each value is handled below.
-enum PACK_TARG_TYPE
-{
-    PTT_REFERENCE = 0,        // one reference
-    PTT_OBJECT = 1,           // a base object
-    PTT_OBJECT_TYPE = 2,      // any object of a type
-    PTT_LINKED_REFERENCE = 3  // the actor's linked reference
-};
-
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0
 };
 
 class PackageTarget

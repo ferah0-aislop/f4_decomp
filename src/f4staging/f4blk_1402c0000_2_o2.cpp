@@ -5,6 +5,7 @@
 #include <string.h>
 #include <new>
 #include "TESFile.h"
+#include "ChunkID.h"
 
 // @f4 0x1402c2010
 namespace f4m_1402c2010 {
@@ -663,10 +664,6 @@ bool FUN_1402c2a20(void* context, ManagedObject* const& object)
 
 // @f4 0x1402c2a70
 namespace f4m_1402c2a70 {
-enum ChunkID
-{
-    CHUNK_ANAM = 0x4D414E41,
-};
 
 
 class BGSSceneAction

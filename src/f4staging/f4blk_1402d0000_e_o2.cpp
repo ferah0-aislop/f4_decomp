@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <string.h>
+#include "ChunkID.h"
 
 // @f4 0x1402de000
 namespace f4m_1402de000 {
@@ -699,27 +700,6 @@ void* ScatterTableFindValue_1402debf0(Owner_1402debf0* table, const uint64_t& ke
 
 // @f4 0x1402dec80
 namespace f4m_1402dec80 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_TNAM = 0x4D414E54,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_CNAM = 0x4D414E43,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_HNAM = 0x4D414E48,
-};
 
 class TESFile
 {

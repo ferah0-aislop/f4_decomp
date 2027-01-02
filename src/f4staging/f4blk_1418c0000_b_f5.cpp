@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1418cbf70
 namespace f4m_1418cbf70 {
@@ -32,7 +33,6 @@ class hkbVariableBindingSet;
 struct hkbNodeInternalStateInfo;
 struct hkbSyncVariableSetup;
 class hkbAttachmentManager;
-enum hkbNodeType {};
 
 // src: Havok 2014.1.0 Source/Common/Base/Container/LocalArray/hkLocalArray.h (hkLocalArray)
 template <typename T>

@@ -11,6 +11,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1412ad0b0
 namespace f4m_1412ad0b0 {
@@ -285,10 +286,6 @@ public:
 
 // Receives the button a message box was closed with.  src: PC_PDB_2019 IMessageBoxCallback
 class IMessageBoxCallback;
-
-// The kinds of message box.  src: PC_PDB_2019 WARNING_TYPES
-enum WARNING_TYPES {
-};
 
 // Shows message boxes.  src: PC_PDB_2019 MessageMenuManager
 class MessageMenuManager {

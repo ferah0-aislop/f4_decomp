@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140afa980
 #pragma push_macro("SF_INLINE")
@@ -193,13 +194,6 @@ public:
 
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
-};
 
 class IUIMessageData;
 

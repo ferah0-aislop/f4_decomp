@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1418dfa00
 namespace f4m_1418dfa00 {
@@ -181,7 +182,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
-enum hkbNodeType {};
 
 class hkbBindable : public hkReferencedObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <type_traits>
+#include "bnet_Platform.h"
 
 // @f4 0x1426c1b50
 namespace f4m_1426c1b50 {
@@ -37,7 +38,7 @@ namespace bnet
 class BeamUserData;
 class HttpResponseInfo;
 struct GlobalInfo;
-enum Platform { kPlatformUnknown };
+using ::bnet::Platform;
 template <class T> class UniquePtr;
 template <class Result, class Response> class Callback;
 

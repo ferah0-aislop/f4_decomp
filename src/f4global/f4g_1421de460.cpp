@@ -5,6 +5,9 @@
 #include "Scaleform_Render_ImageTarget.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421de460
@@ -553,12 +556,6 @@ struct ShapePosInfo
         LastX(0), LastY(0),         FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
 enum PathEdgeType
 {
     Edge_LineTo  = 1,
@@ -635,31 +632,6 @@ class Matrix4x4 : public Matrix4x4Data<T>
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
 }}
 namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
@@ -862,33 +834,6 @@ namespace Scaleform { namespace Render {
 class BundleIterator;
 }}
 namespace Scaleform { namespace Render {
-enum EventType
-{
-    Event_InitHAL,
-    Event_Frame,
-    Event_Scene,
-    Event_BeginScene,
-    Event_Display,
-    Event_Clear,
-    Event_Mask,
-    Event_PopMask,
-    Event_MaskClear,
-    Event_DrawPrimitive,
-    Event_DrawComplex,
-    Event_RenderTarget,
-    Event_Filter,
-    Event_ApplyBlend,
-    Event_ApplyDepthStencil,
-    Event_DrawableImage,
-    Event_DICxform,
-    Event_DICompare,
-    Event_DICopyPixels,
-    Event_DIMerge,
-    Event_DIPaletteMap,
-    Event_DIThreshold,
-    Event_DICopyback,
-    Event_Count
-};
 class RenderEvent
 {
 };

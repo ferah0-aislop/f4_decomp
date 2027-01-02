@@ -10,6 +10,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1410a3360
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -79,12 +80,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     // src: PC_PDB_2019 0x14040bcb0
     BGSWorldLocation GetWorldLocation() const;
-};
-
-// src: PC_PDB_2019 (DETECTION_PRIORITY)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_3 = 3    // src: reasoned name (its PDB name is not known)
 };
 
 // src: RTTI (Actor: its TESObjectREFR base is at 0); numbered stand-ins in front of IsDead in virtual slot 192

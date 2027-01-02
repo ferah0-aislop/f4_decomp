@@ -12,6 +12,9 @@
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <intrin.h>
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
+#include "PACK_LOC_TYPE.h"
 
 // Private stand-ins until include/ has the types.
 
@@ -29,9 +32,6 @@ struct ObjectstoAcquire;
 struct Owner_140e33e70;
 class TESPackage;
 
-enum PACK_TARG_TYPE { PACK_TARG_TYPE_0 = 0, PACK_TARG_TYPE_3 = 3 };
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
-enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
 
 // src: PDB 1.10.155 (the typed handle: its copy constructor makes it a class passed and returned through memory)
 template <class THandleObject, class THandleType>
@@ -1525,8 +1525,6 @@ struct HighProcessData
     uint32_t unk574;
 };
 
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_3 = 3 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_29 = 0x1d };
 
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;

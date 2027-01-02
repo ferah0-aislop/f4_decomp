@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "BSPathingLocation.h"
+#include "FLY_STATE.h"
 
 class TESIdleForm;
 class BGSAction;
@@ -185,7 +186,6 @@ public:
       BSTSmartPointer<BSPathingRequest> &aspRetPathingRequest) const;
 };
 
-enum FLY_STATE { Grounded = 0, Landing = 4 };
 // The shared classes expose the fields. These calls pass the object in their
 // first argument.
 extern bool FUN_140db8230(Actor *, FLY_STATE);

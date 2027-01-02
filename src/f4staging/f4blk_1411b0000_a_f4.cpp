@@ -16,6 +16,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1411ba4e0
 namespace f4m_1411ba4e0 {
@@ -544,7 +545,6 @@ public:
 class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
-enum PROCESS_TYPE { PROCESS_HIGH };
 class CombatController {
 public:
   char controllerState[0x40];

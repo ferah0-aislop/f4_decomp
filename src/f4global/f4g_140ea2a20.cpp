@@ -29,6 +29,9 @@
 #include "BGSObjectInstance.h"
 #include "IKeywordFormBase.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -168,18 +171,6 @@ enum OBJECT_ACTION
 enum EXTRA_FLAGS_ENUM
 {
     EXTRA_FLAG_PLAYER_HAS_TAKEN = 0x20
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_TYPE: the enumerator this function uses)
-enum DIALOGUE_TYPE
-{
-    DT_MISCELLANEOUS = 7
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_SUBTYPE: the enumerator this function uses)
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_PLAYER_AQUIRE_FEATURED_ITEM = 0x7c
 };
 
 // src: PDB 1.10.155 (class, base, the constructors and the __m128 conversion as the header defines them; the size, 0x10)
@@ -1006,12 +997,6 @@ inline Actor* TESForm::IsActor()
 enum CameraStates
 {
     CS_DIALOGUE = 12
-};
-
-// src: PDB 1.10.155 (enumeration COL_LAYER: the enumerator this function uses)
-enum COL_LAYER
-{
-    L_LOS = 0x29
 };
 
 class NiPoint4

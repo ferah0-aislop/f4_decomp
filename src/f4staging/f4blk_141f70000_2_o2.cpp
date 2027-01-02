@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f72310
 namespace f4m_141f72310 {
@@ -981,11 +982,6 @@ void* BSRandomAlarmModifier::FUN_141f72b40(uint32_t flags)
 
 // @f4 0x141f72bf0
 namespace f4m_141f72bf0 {
-// Havok node type tags.  src: PC_PDB_2019 (hkbNodeType)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_GENERATOR = 0x17
-};
 
 // Per-generator partition data.  src: PC_PDB_2019
 class hkbGeneratorPartitionInfo

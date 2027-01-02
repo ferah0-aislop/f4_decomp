@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include "NiPointer.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14022b0f0
 namespace f4m_14022b0f0 {
@@ -163,7 +164,9 @@ public:
 };
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 
 template <class F> BSVisitControl TraverseScenegraphNPCollision(NiAVObject* apAVObject, const F& visitor)
 {
@@ -462,7 +465,9 @@ TraversalResult FUN_14022b520(NiAVObject* object, const BoundsAccumulator& accum
 // @f4 0x14022b600
 namespace f4m_14022b600 {
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 class NiAVObject;

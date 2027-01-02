@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_LOC_TYPE.h"
 
 // @f4 0x140e7e530
 namespace f4m_140e7e530 {
@@ -109,7 +110,6 @@ class PlayerCharacter : public Actor {
 extern PlayerCharacter *DAT_145aa4388;
 extern int DAT_14371af28;
 extern float DAT_14371afb8;
-enum PACK_LOC_TYPE {};
 class PackageLocation {
   public:
     PACK_LOC_TYPE GetLocType() const;
@@ -321,7 +321,6 @@ public:
 extern PlayerCharacter *DAT_145aa4388;
 extern int DAT_14371af28;
 extern float DAT_14371afb8;
-enum PACK_LOC_TYPE {};
 class PackageLocation {
 public:
   PACK_LOC_TYPE GetLocType() const;

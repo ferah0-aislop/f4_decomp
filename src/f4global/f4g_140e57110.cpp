@@ -18,6 +18,10 @@
 #include "BSHandleRefObject.h"
 #include "TESBoundObject.h"
 #include "BSPointerHandleManager.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 // src: PC_PDB_2019 SetTarget 0x140e2a2a0 passes a separate handle copy to SetTarget_MiddleHigh.
 // The shared layout lacks the nontrivial copy operation.
 template<class T> class BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > : public BSUntypedPointerHandle<21, 5>
@@ -72,93 +76,6 @@ namespace BSRandom
 {
     unsigned int UnsignedInt(unsigned int auiMax);
 }
-
-// src: PDB 1.10.155 (enumeration PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0,
-    POTYPE_ACTI = 1,
-    POTYPE_ARMO = 2,
-    POTYPE_BOOK = 3,
-    POTYPE_CONT = 4,
-    POTYPE_DOOR = 5,
-    POTYPE_INGR = 6,
-    POTYPE_LIGH = 7,
-    POTYPE_MISC = 8,
-    POTYPE_FLOR = 9,
-    POTYPE_FURN = 10,
-    POTYPE_WEAP = 11,
-    POTYPE_AMMO = 12,
-    POTYPE_KEYM = 13,
-    POTYPE_ALCH = 14,
-    POTYPE_FOOD = 15,
-    POTYPE_CLOT = 0x10,
-    POTYPE_WEAR = 0x11,
-    POTYPE_WEAP_NONE = 0x12,
-    POTYPE_WEAP_MELEE = 0x13,
-    POTYPE_WEAP_RANGED = 0x14,
-    POTYPE_SPELL = 0x15,
-    POTYPE_SPELL_RANGED = 0x16,
-    POTYPE_SPELL_TOUCH = 0x17,
-    POTYPE_SPELL_SELF = 0x18,
-    POTYPE_ACTOR = 0x19,
-    POTYPE_FURN_BED = 0x1a,
-    POTYPE_FURN_CHAIR = 0x1b,
-    POTYPE_SHOUT = 0x1c,
-    POTYPE_HEADTRACK = 0x1d,
-    POTYPE_COUNT = 0x1e
-};
-
-// src: PDB 1.10.155 (enumeration PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-    PTT_NONE = -1,
-    PTT_REFERENCE = 0,
-    PTT_OBJECT = 1,
-    PTT_TYPE = 2,
-    PTT_LINKEDREF = 3,
-    PTT_REF_ALIAS = 4,
-    PTT_INTERRUPT_DATA = 5,
-    PTT_SELF = 6,
-    PTT_KEYWORD = 7,
-    PTT_REF_COLLECTION = 8
-};
-
-// src: PDB 1.10.155 (enumeration PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
-    PLT_NONE = -1,
-    PLT_REFERENCE = 0,
-    PLT_CELL = 1,
-    PLT_CURRLOC = 2,
-    PLT_EDITORLOC = 3,
-    PLT_OBJECT = 4,
-    PLT_TYPE = 5,
-    PLT_LINKEDREF = 6,
-    PLT_FIRSTLOC = 7,
-    PLT_REF_ALIAS = 8,
-    PLT_LOC_ALIAS = 9,
-    PLT_INTERRUPT_DATA = 10,
-    PLT_PACK_DATA_TARGET = 11,
-    PLT_SELF = 12,
-    PLT_EDITOR_CELL = 13,
-    PLT_REF_COLLECTION = 14
-};
-
-// src: PDB 1.10.155 (enumeration SIT_SLEEP_STATE, the enumerator the code compares against)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_WANT_TO_SIT = 1,
-    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_WANT_TO_STAND = 4,
-    SIT_SLEEP_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_WANT_TO_WAKE = 8,
-    SIT_SLEEP_COUNT = 9
-};
 
 
 // src: PDB 1.10.155 (member, the constructors, the destructor, the assignment from a pointer, the conversion,

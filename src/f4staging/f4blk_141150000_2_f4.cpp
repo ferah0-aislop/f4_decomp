@@ -14,6 +14,7 @@
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "FLY_STATE.h"
 
 // @f4 0x141152000
 namespace f4m_141152000 {
@@ -890,8 +891,6 @@ extern int32_t DAT_1438cce00;
 void FUN_141b0f450(MemoryManager* manager, int32_t* state) throw();
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
-
-enum FLY_STATE { FLY_STATE_0, FLY_STATE_1, FLY_STATE_CRUISING, FLY_STATE_3, FLY_STATE_4, FLY_STATE_PERCHING };
 
 class ActorState {
 public:

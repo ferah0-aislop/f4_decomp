@@ -9,6 +9,7 @@
 #include <functional>
 #include <new>
 #include "BSPlatform_BNetResult.h"
+#include "bnet_Platform.h"
 
 extern const char DAT_142c4bb83[];
 extern const char DAT_14303b360[];
@@ -66,7 +67,6 @@ template <size_t N> struct EditString : std::_Container_base0 {
     last = first;
   }
 };
-enum Platform {};
 struct Platforms {
   Platform *first, *last, *end;
   size_t count;

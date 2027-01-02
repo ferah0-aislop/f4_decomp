@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <math.h>
 #include "TESFaction.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140d7a100
 namespace f4m_140d7a100 {
@@ -402,14 +404,6 @@ public:
     void CheckRemoveRunOnceDayPackage(char);
 };
 
-enum ACTOR_LIFE_STATE {
-    kAlive = 0,
-    kDead = 2,
-    kUnconscious = 3,
-    kRecycle = 5,
-    kEssentialDown = 7
-};
-
 class TESObjectREFR {
 public:
     bool GetRefRespawns() const;
@@ -486,8 +480,6 @@ public:
     BGSScene* baseScene;
     uint32_t sceneDataFlags;
 };
-
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0, kMiddleHighProcess = 1, kLowProcess = 3 };
 
 class AIProcess;
 extern "C" TESPackage* FUN_140e72bb0(AIProcess*); // src: reasoned middle-low package getter

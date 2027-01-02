@@ -3,11 +3,14 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d6c5b0
 namespace f4m_140d6c5b0 {
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 }
 using BSVisit::BSVisitControl;
 class NiAVObject;

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <windows.h>
 #include "BSEventNotifyControl.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d6c000
 namespace f4m_140d6c000 {
@@ -502,7 +503,9 @@ uint64_t FUN_140d6c580(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg
 // @f4 0x140d6cc50
 namespace f4m_140d6cc50 {
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 }
 using BSVisit::BSVisitControl;
 
@@ -718,10 +721,8 @@ namespace f4m_140d6ce70 {
 class NiAVObject;
 
 namespace BSVisit {
-    enum BSVisitControl {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
 }
 
 class ProcessObjects {
@@ -770,10 +771,8 @@ extern volatile unsigned int DAT_145ac65a0;
 extern unsigned int DAT_145ac65a4;
 
 namespace BSVisit {
-enum BSVisitControl {
-	kContinue = 0,
-	kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
 }
 
 namespace BSTextureStreamer {

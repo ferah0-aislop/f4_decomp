@@ -7,6 +7,7 @@
 #include <new>
 #include <stdint.h>
 #include "INPUT_DEVICE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x141b28080
 namespace f4m_141b28080 {
@@ -155,12 +156,10 @@ extern BSReadWriteLock DAT_145b5be70;   // guards the input context stack
 
 namespace UserEvents
 {
-    enum INPUT_CONTEXT_ID
-    {
-        ICID_MAIN_GAMEPLAY = 0,
-        ICID_CONSOLE = 6,
-        ICID_COUNT = 0x21,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::ICID_MAIN_GAMEPLAY;
+    using ::UserEvents::ICID_CONSOLE;
+    using ::UserEvents::ICID_COUNT;
 }
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -445,7 +444,7 @@ public:
   const char *pData;
 };
 namespace UserEvents {
-enum INPUT_CONTEXT_ID {};
+using ::UserEvents::INPUT_CONTEXT_ID;
 }
 class BSInputDeviceManager {
 public:

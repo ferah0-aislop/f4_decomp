@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <stdint.h>
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1424941b0
 namespace f4m_1424941b0 {
@@ -299,13 +300,6 @@ void FUN_142494d20(uint64_t arg1)
 namespace f4m_142494df0 {
 struct BSFastNavmeshEdgeLocation;
 struct BSFastNavmeshEdgeHandle;
-
-// extra information of a navmesh edge
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EDGE_EXTRA_INFO_UNKNOWN_M1 = -1,
-    EDGE_EXTRA_INFO_UNKNOWN_0 = 0
-};
 
 // tells the ray cast of BSPathing::CheckTangents whether it may cross an edge: only edges of type -1 or 0
 bool FUN_142494df0(BSFastNavmeshEdgeLocation& location, BSFastNavmeshEdgeHandle& handle, EDGE_EXTRA_INFO_TYPE type)

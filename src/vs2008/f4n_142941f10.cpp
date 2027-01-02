@@ -1,10 +1,6 @@
 // twin propagate: copied from matched 0x142939fe0 (imm-masked-identical body), references renamed positionally; constants substituted
 #include "_NvAPI_Status.h"
-
-// src: PC_PDB_2019 0x142941f10 (_NvAPI_Status NvAPI_I2CReadEx(NvPhysicalGpuHandle__* hPhysicalGpu, NV_I2C_INFO_V3* pI2cInfo, NV_I2C_INFO_EX* pI2cInfoEx))
-// NVIDIA generated API entry stub: counts the call per module, validates the module, looks up the
-// interface by ID once, calls through it and reports the call to the optional tracing hooks.
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
+#include "_NVAPI_MODULE_ID.h"
 
 
 extern int DAT_146734df0[];

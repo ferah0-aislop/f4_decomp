@@ -11,6 +11,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
 
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > constructors)
 template <class ObjectType, class HandleBaseType> class BSPointerHandle : public HandleBaseType
@@ -65,62 +66,6 @@ namespace TESHavokUtilities
 TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aBodyId);
 }
 
-
-// src: PDB 1.10.155 (COL_LAYER)
-enum COL_LAYER
-{
-    L_UNIDENTIFIED = 0,
-    L_STATIC = 1,
-    L_ANIMSTATIC = 2,
-    L_TRANSPARENT = 3,
-    L_CLUTTER = 4,
-    L_WEAPON = 5,
-    L_PROJECTILE = 6,
-    L_SPELL = 7,
-    L_BIPED = 8,
-    L_TREES = 9,
-    L_PROPS = 10,
-    L_WATER = 11,
-    L_TRIGGER = 12,
-    L_TERRAIN = 13,
-    L_TRAP = 14,
-    L_NONCOLLIDABLE = 15,
-    L_CLOUDTRAP = 16,
-    L_GROUND = 17,
-    L_PORTAL = 18,
-    L_DEBRIS_SMALL = 19,
-    L_DEBRIS_LARGE = 20,
-    L_ACOUSTIC_SPACE = 21,
-    L_ACTORZONE = 22,
-    L_PROJECTILEZONE = 23,
-    L_GASTRAP = 24,
-    L_SHELLCASING = 25,
-    L_TRANSPARENT_SMALL = 26,
-    L_INVISIBLE_WALL = 27,
-    L_TRANSPARENT_SMALL_ANIM = 28,
-    L_CLUTTER_LARGE = 29,
-    L_CHARCONTROLLER = 30,
-    L_STAIRHELPER = 31,
-    L_DEADBIP = 32,
-    L_BIPED_NO_CC = 33,
-    L_AVOIDBOX = 34,
-    L_COLLISIONBOX = 35,
-    L_CAMERASPHERE = 36,
-    L_DOORDETECTION = 37,
-    L_CONEPROJECTILE = 38,
-    L_CAMERA = 39,
-    L_ITEMPICKER = 40,
-    L_LOS = 41,
-    L_PATHINGPICK = 42,
-    L_UNUSED_0 = 43,
-    L_UNUSED_1 = 44,
-    L_SPELLEXPLOSION = 45,
-    L_DROPPINGPICK = 46,
-    NUMFILTERLAYERS = 47,
-    DATADEFINEDLAYERSBEGIN = 47,
-    L_DATADEFINED_1 = 48,
-    MAXLAYERSIZE = 64
-};
 
 extern COL_LAYER DAT_1458e0f58;  // enavCutLayer (src: PDB 1.10.155)
 

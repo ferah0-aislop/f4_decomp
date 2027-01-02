@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1418ad040
 namespace f4m_1418ad040 {
@@ -576,7 +577,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
-enum hkbNodeType {};
 
 class hkbBindable : public hkReferencedObject
 {

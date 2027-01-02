@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include <stdlib.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 class BSFixedStringCS {
 public:
@@ -38,7 +39,6 @@ inline const BSFixedStringCS& BSFixedStringCS::QEmptyString()
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
 enum SeekMode { kStart, kCurrent, kEnd };
 }
 

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f750d0
 namespace f4m_141f750d0 {
@@ -284,8 +285,6 @@ void* FUN_141f753d0(hk_size_t nbytes)
 namespace f4m_141f75420 {
 // src: PC_PDB_2019 0x141f75420 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 extern char DAT_142ea6a28[];
 
@@ -682,7 +681,6 @@ void* DeleteBSRootTwistModifier(void* object, uint32_t flags) {
 
 // @f4 0x141f75b40
 namespace f4m_141f75b40 {
-enum hkbNodeType { HKB_NODE_TYPE_BS_SPEED_SAMPLER = 0x7a };
 
 struct hkBool
 {
@@ -1126,10 +1124,6 @@ float FUN_141f75e30(void* object, uint32_t id, float value, float defaultValue)
 namespace f4m_141f75e70 {
 // src: PC_PDB_2019 0x141f75e70
 // Stand-ins for Havok behavior types (not present in the shared headers).
-
-enum hkbNodeType {
-    HKB_NODE_TYPE_TIMER_MODIFIER = 0x7b
-};
 
 class hkbNode {
 public:

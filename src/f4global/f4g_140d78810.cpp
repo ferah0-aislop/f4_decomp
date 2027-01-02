@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 class Actor;
 class AIProcess;
@@ -197,8 +198,6 @@ struct BSPointerHandle
 {
     unsigned int index;
 };
-
-enum BIPED_OBJECT { BO_NONE = -1 };
 
 class TESObjectREFR
 {

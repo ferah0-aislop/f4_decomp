@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1420b0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_FocusMovedType.h"
 
 
 // @f4 0x1420ba0e0
@@ -168,12 +169,7 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (class, the focus-moved enumeration)
-        enum FocusMovedType
-        {
-            GFx_FocusMovedByMouse = 1,
-            GFx_FocusMovedByKeyboard = 2,
-            GFx_FocusMovedByAS = 3
-        };
+        using ::Scaleform::GFx::FocusMovedType;
 
         // src: PDB 1.10.155 (class, base, the focus-event enumeration)
         class InteractiveObject : public DisplayObject

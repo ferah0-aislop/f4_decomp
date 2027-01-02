@@ -5,6 +5,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "DEFAULT_OBJECT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e82780
 namespace f4m_140e82780 {
@@ -16,8 +18,6 @@ class AIProcess;
 class TESPackage;
 
 // src: Reasoned names for the idle used by the eat procedure and the furniture states.
-enum DEFAULT_OBJECT { kDefaultEatIdle = 0x35 };
-enum SIT_SLEEP_STATE { kNotSitting = 0, kSitting = 3, kExitFurniture = 9 };
 
 // src: PC_PDB_2019, reference handle template names and arguments.
 template <int IndexBits, int AgeBits>

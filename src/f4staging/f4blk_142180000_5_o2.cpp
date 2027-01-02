@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 
 // @f4 0x142185080
@@ -671,12 +672,10 @@ namespace Scaleform
     {
         namespace AS3
         {
-            enum Boolean3
-            {
-                boolean_undefined = 0,
-                boolean_true = 1,
-                boolean_false = 2
-            };
+            using ::Scaleform::GFx::AS3::Boolean3;
+            using ::Scaleform::GFx::AS3::boolean_undefined;
+            using ::Scaleform::GFx::AS3::boolean_true;
+            using ::Scaleform::GFx::AS3::boolean_false;
 
             namespace Instances
             {
@@ -995,7 +994,10 @@ Boolean3 XMLElement::EqualsInternal(const XML& other)
 // @f4 0x142185c90
 namespace f4m_142185c90 {
 namespace Scaleform { namespace GFx { namespace AS3 {
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
+using ::Scaleform::GFx::AS3::undefined3;
+using ::Scaleform::GFx::AS3::true3;
+using ::Scaleform::GFx::AS3::false3;
 namespace Instances { namespace fl {
 class XML {
 public:

@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSScrapArray.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 namespace BSStringPool { class Entry; }
 
@@ -29,7 +30,6 @@ public:
 #include "BSIntrusiveRefCounted.h"
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };   // other values unknown
     enum SeekMode { kSeekSet, kSeekCurrent };   // src: reasoned
     class StreamBuffer;
 }

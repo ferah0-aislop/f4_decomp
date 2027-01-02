@@ -2,6 +2,9 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "COMMAND_TYPE.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1412ab480
 namespace f4m_1412ab480 {
@@ -88,9 +91,6 @@ public:
 };
 class TESPackage;
 class TESTopic;
-enum COMMAND_TYPE {};
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 class AIProcess {
 public:
   COMMAND_TYPE QCommandType();

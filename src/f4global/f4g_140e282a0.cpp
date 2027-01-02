@@ -15,6 +15,7 @@
 #include "ExtraDataList.h"
 #include "MEM_CONTEXT.h"
 #include "TESCondition.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // src: PC_PDB_2019 0x140e282a0 (function name, parameters and locals)
 // The package layout below is inferred from its use during the update; the visitor layout is the PDB's.
@@ -186,7 +187,6 @@ public:
     TESObjectREFR* GetLocReference() const;
 };
 
-enum PACKAGE_OBJECT_TYPE {};
 class PackageTarget
 {
 public:

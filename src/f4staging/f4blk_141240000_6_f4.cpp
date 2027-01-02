@@ -8,12 +8,11 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x141246100
 namespace f4m_141246100 {
 class Actor;
-
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
 
 class ActorState {
 public:

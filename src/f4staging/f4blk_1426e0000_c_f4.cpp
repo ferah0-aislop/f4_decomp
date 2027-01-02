@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426ec220
 namespace f4m_1426ec220 {
@@ -251,9 +252,8 @@ namespace f4m_1426ec6c0 {
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 // src: PC_PDB_2019 (class name)

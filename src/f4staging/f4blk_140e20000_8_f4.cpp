@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "FLY_STATE.h"
 
 // @f4 0x140e28af0
 namespace f4m_140e28af0 {
@@ -184,14 +185,6 @@ struct MemoryContextScope
 
 class NiAVObject;
 class Actor;
-
-// src: PC_PDB_2019 (FLY_STATE)
-enum FLY_STATE
-{
-	FLY_STATE_NONE = 0,
-	FLY_STATE_TAKEOFF = 1,
-	FLY_STATE_CRUISING = 2
-};
 
 // src: PC_PDB_2019 (TESPackage; PACKAGE_DATA.cPackType at 0x24)
 class TESPackage

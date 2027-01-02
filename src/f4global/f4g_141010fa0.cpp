@@ -3,6 +3,7 @@
 #include "Actor.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
+#include "ACTOR_STANCE.h"
 
 enum COMBAT_STANCE
 {
@@ -12,16 +13,6 @@ enum COMBAT_STANCE
     COMBAT_STANCE_COVER = 3,
     COMBAT_STANCE_IDLE = 4,
     COMBAT_STANCE_COVER_IDLE = 5
-};
-
-enum ACTOR_STANCE
-{
-    STANCE_NONE = 0,
-    STANCE_SNEAKING = 1,
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_LOW = 3,
-    STANCE_COVER_MID = 4,
-    STANCE_COVER_HIGH = 5
 };
 
 class CombatCoverLocation : public NiRefObject

@@ -15,6 +15,8 @@
 #include "BSHandleRefObject.h"
 #include "TESFaction.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "PTYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x14009d540
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -411,7 +413,6 @@ namespace PowerArmor
     void ResetActorInPowerArmor(Actor& aActor, bool abRemove);
 }
 class TESObjectCELL { public: static void QueueMovingRefOperation(TESObjectREFR* apRef, bool abAdd); };
-enum PTYPE {};
 class TESPackage : public TESForm
 {
 public:
@@ -422,7 +423,7 @@ public:
 };
 class TESDataHandler { public: bool IsFormIDCreated(unsigned aiFormID); };
 extern "C" TESDataHandler* DAT_1458cf080;
-namespace PackageNS { enum CRIME_TYPE {}; }
+namespace PackageNS { using ::PackageNS::CRIME_TYPE; }
 class ProcessLists { public: Crime* GetCrimeinGlobalCrimeList(PackageNS::CRIME_TYPE aeType, unsigned aiNumber); };
 extern "C" ProcessLists* DAT_1458cee98;
 class BGSSaveLoadGame

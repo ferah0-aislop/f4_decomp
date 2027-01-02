@@ -10,6 +10,7 @@
 #include <new>
 #include <float.h>
 #include "BSNavmeshVertex.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1424944e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -17,16 +18,6 @@
 namespace f4m_1424944e0 {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 edec9b8. Partial navmesh through triangles.
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EIT_INVALID = -1,
-    EIT_PORTAL = 0,
-    EIT_LEDGE_UP = 1,
-    EIT_LEDGE_DOWN = 2,
-    EIT_ENABLE_DISABLE_PORTAL = 3
-};
 
 
 template<class T> static __forceinline T& item(const BSTArray<T,BSTArrayHeapAllocator>& a, unsigned index)

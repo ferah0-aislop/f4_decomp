@@ -10,6 +10,8 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
+#include "ACTOR_LIFE_STATE.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140dff330
 namespace f4m_140dff330 {
@@ -58,7 +60,6 @@ public:
     void QueueActorStopCombat(Actor& actor);
 };
 
-enum PROCESS_TYPE { kHighProcess = 0 };
 extern "C" PROCESS_TYPE FUN_140db8920(const Actor* actor);
 
 class Actor {
@@ -150,14 +151,6 @@ public:
 };
 
 enum ACTOR_COMBAT_STATE { ACTOR_COMBAT_STATE_NONE = 0 };
-
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
-};
 
 class TESObjectREFR;
 class Actor;

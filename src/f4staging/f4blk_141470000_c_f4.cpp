@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "VisitAction.h"
 
 // @f4 0x14147cd00
 namespace f4m_14147cd00 {
@@ -73,7 +74,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.size ? 0 : list.values() + index;
 }
 
-enum VisitAction { Stop, Continue };
 template <class T> struct BSTThreadScrapSTLAllocator {
   ~BSTThreadScrapSTLAllocator() {}
 };

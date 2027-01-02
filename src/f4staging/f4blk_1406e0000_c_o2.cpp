@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406ec000
 namespace f4m_1406ec000 {
@@ -232,7 +233,6 @@ public:
   RefHandle FUN_140e75370() const;
 };
 extern bool FUN_14000aef0(const RefHandle &);
-enum FLY_STATE { kFlyCruising = 2 };
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x300 - 0xe8];

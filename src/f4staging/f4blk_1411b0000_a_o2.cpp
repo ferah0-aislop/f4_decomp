@@ -10,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x1411ba900
 namespace f4m_1411ba900 {
@@ -112,15 +113,6 @@ public:
     BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
 
     Handle m_handle;
-};
-
-// src: PC_PDB_2019 (ACTOR_STANCE)
-// src: reasoned name (the enumerators: only the values 2, 3 and 5 are used here)
-enum ACTOR_STANCE
-{
-    ACTOR_STANCE_2 = 2,
-    ACTOR_STANCE_3 = 3,
-    ACTOR_STANCE_5 = 5
 };
 
 // src: PC_PDB_2019 (ActorStance)

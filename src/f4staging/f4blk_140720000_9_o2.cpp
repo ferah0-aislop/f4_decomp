@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 
 // @f4 0x140729020
@@ -218,16 +220,6 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
 namespace f4m_140729220 {
 class TESForm;
 
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
 enum PACK_INTERRUPT_TARGET
 {
@@ -319,16 +311,6 @@ PackageTarget::PackageTarget(PACK_TARG_FILE* apPTFile)
 // @f4 0x140729300
 namespace f4m_140729300 {
 class TESForm;
-
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
 enum PACK_INTERRUPT_TARGET
@@ -657,16 +639,6 @@ void* FUN_140729600(Obj* self) { return self->m_type == 7 ? self->m_value : 0; }
 namespace f4m_140729620 {
 class TESForm;
 
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
 enum PACK_INTERRUPT_TARGET
 {
@@ -942,18 +914,8 @@ public:
     Handle m_handle;
 };
 
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
 enum PACK_INTERRUPT_TARGET
-{
-};
-
-// src: PC_PDB_2019 (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
 {
 };
 
@@ -1086,11 +1048,6 @@ public:
     bool operator!=(const BSPointerHandle& other) const { return m_handle.iBits != other.m_handle.iBits; }
 
     Handle m_handle;
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
@@ -1299,11 +1256,6 @@ public:
     void FUN_140718fa0();
 };
 
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
-};
-
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)
 enum PACK_INTERRUPT_TARGET
 {
@@ -1443,11 +1395,6 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 public:
     uint8_t Header[0x10];   // 18
     TESForm* pForm;         // 28
-};
-
-// src: PC_PDB_2019 (PACKAGE_OBJECT_TYPE)
-enum PACKAGE_OBJECT_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PACK_INTERRUPT_TARGET)

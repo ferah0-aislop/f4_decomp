@@ -7,6 +7,7 @@
 #include <string.h>
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141477030
 namespace f4m_141477030 {
@@ -510,9 +511,8 @@ enum ForEachResult {
 }
 
 namespace BSStorageDefs {
-enum ErrorCode {
-	kNoError = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 }
 
 struct BSStorageStream {

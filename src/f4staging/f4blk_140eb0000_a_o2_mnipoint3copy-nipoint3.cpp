@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "NiAVObject.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140eba5f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -57,17 +58,6 @@ public:
     float m_fScale;          // 3C
 };
 
-
-// src: PDB 1.10.155 (enumerators)
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_NONE = 0,
-    ACTOR_LOS_LOCATION_EYE = 1,
-    ACTOR_LOS_LOCATION_HEAD = 2,
-    ACTOR_LOS_LOCATION_TORSO = 3,
-    ACTOR_LOS_LOCATION_FEET = 4,
-    ACTOR_LOS_LOCATION_COUNT = 5
-};
 
 // src: PDB 1.10.155 (members)
 struct OBJ_REFR

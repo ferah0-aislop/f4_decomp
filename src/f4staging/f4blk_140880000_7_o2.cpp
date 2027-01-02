@@ -12,6 +12,7 @@
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
 #include "BGSObjectInstance.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x1408874f0
 namespace f4m_1408874f0 {
@@ -497,29 +498,6 @@ void CombatBehaviorContextGrenade::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140887e30
 namespace f4m_140887e30 {
-
-// src: PDB 1.10.155
-enum ATTACK_STATE_ENUM
-{
-    ATTACK_STATE_NONE = 0x0,
-    ATTACK_STATE_DRAW = 0x1,
-    ATTACK_STATE_SWING = 0x2,
-    ATTACK_STATE_HIT = 0x3,
-    ATTACK_STATE_NEXT_ATTACK = 0x4,
-    ATTACK_STATE_FOLLOW_THROUGH = 0x5,
-    ATTACK_STATE_BASH = 0x6,
-    ATTACK_STATE_BOW_DRAW = 0x8,
-    ATTACK_STATE_BOW_ATTACHED = 0x9,
-    ATTACK_STATE_BOW_DRAWN = 0xA,
-    ATTACK_STATE_BOW_RELEASING = 0xB,
-    ATTACK_STATE_BOW_RELEASED = 0xC,
-    ATTACK_STATE_BOW_NEXT_ATTACK = 0xD,
-    ATTACK_STATE_BOW_FOLLOW_THROUGH = 0xE,
-    ATTACK_STATE_FIRE = 0xF,
-    ATTACK_STATE_FIRING = 0x10,
-    ATTACK_STATE_FIRED = 0x11,
-    ATTACK_STATE_COUNT = 0x12
-};
 
 
 // Combat handle with its cached smart pointer, raw pointer and original target.  // src: reasoned

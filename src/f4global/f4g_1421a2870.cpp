@@ -2,6 +2,7 @@
 #include "Scaleform_GFx_AS3_BuiltinTraitsType.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421a2870
@@ -932,7 +933,6 @@ typedef ArrayDH<Value>  ValueArrayDH;
 typedef ValueArrayDH    ScopeStackType;
 typedef ArrayLH<Instances::fl::GlobalObject*> TGlobalObjects;
 bool StrictEqual(const Value& x, const Value& y);
-enum Boolean3 { undefined3, true3, false3 };
 inline
 bool Value::operator ==(const Value& other) const
 {

@@ -10,6 +10,8 @@
 #include "TESObject.h"
 #include "TESBoundObject.h"
 #include "NiObjectNET.h"
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // src: PC_PDB_2019 0x1401c3900 (function name, parameter name)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -138,7 +140,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-enum BIPED_OBJECT;
+
 enum ITEM_REMOVE_REASON;
 enum RESET_3D_FLAGS;
 
@@ -258,21 +260,9 @@ public:
 
 namespace BSVisit
 {
-    // src: PDB 1.10.155 (enumeration BSVisit::BSVisitControl)
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
 }
 
 class BSGeometry;
-
-// src: PDB 1.10.155 (enumeration; no enumerator is used here)
-enum BIPED_OBJECT
-{
-};
 
 
 // src: PDB 1.10.155 (base; the size, 0x120)

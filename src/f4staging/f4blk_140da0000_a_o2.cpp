@@ -2,6 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "ACTOR_LOS_LOCATION.h"
+#include "DETECTION_PRIORITY.h"
+#include "PACK_LOC_TYPE.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140daa180
 namespace f4m_140daa180 {
@@ -19,8 +23,6 @@ public:
     char pad00[8];
     BGSPackageDataList dataList;        // 0x08
 };
-
-enum PACK_LOC_TYPE { PACK_LOC_TYPE_DUMMY = 0 };
 
 class PackageLocation
 {
@@ -291,7 +293,6 @@ namespace f4m_140daa340 {
 class Actor;
 class DetectionState;
 enum DETECTION_PRIORITY : int;
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess, kMiddleHighProcess, kMiddleLowProcess, kLowProcess };
 
 class ActorKnowledge
 {
@@ -509,9 +510,6 @@ uint32_t FUN_140daa520(char* arg0, char* arg1, uint32_t arg2)
 
 // @f4 0x140daa580
 namespace f4m_140daa580 {
-enum DETECTION_PRIORITY {
-    DETECTION_PRIORITY_NONE = 0
-};
 
 class Actor;
 
@@ -1045,7 +1043,6 @@ class AIProcess;
 class Actor;
 class ActorKnowledge;
 class CombatGroup;
-enum DETECTION_PRIORITY {};
 class DetectionState;
 class AIProcess {
 public:
@@ -1110,11 +1107,6 @@ LAB_140daaaa7:
 namespace f4m_140daaad0 {
 class NiAVObject;
 class Actor;
-
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_NONE = 0
-};
 
 class TESForm
 {

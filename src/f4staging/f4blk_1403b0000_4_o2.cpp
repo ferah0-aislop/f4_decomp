@@ -13,6 +13,7 @@
 #include "BSTArray_inst.h"
 #include "TESForm.h"
 #include "TESFullName.h"
+#include "COL_LAYER.h"
 
 // @f4 0x1403b4610
 namespace f4m_1403b4610 {
@@ -708,12 +709,6 @@ struct LOADED_CELL_DATA
 {
     char m_unk000[0x1c0];
     NiAVObject* pGroundObject;   // 1c0
-};
-
-// collision layer of the cell's ground  src: modding community (COL_LAYER 17 = L_GROUND)
-enum COL_LAYER
-{
-    COL_LAYER_GROUND = 17
 };
 
 // src: PC_PDB_2019 (TESObjectCELL, reduced to the fields used here)

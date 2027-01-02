@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <new>
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1409d5f00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -80,8 +81,6 @@ public:
 };
 
 class TESObjectREFR;
-
-enum ITEM_REMOVE_REASON { IRR_NONE = 0 };
 
 struct RemoveItemData {
     RemoveItemData(TESForm* apObject, int32_t aiCount) throw()

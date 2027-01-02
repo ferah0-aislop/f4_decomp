@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BGSLoadGameBuffer.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x14100b060
 namespace f4m_14100b060 {
@@ -928,10 +929,6 @@ public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 
     T iFlags;
-};
-
-enum ACTOR_STANCE
-{
 };
 
 // src: PC_PDB_2019 (CombatCoverLocation)

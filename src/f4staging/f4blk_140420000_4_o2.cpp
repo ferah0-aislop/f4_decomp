@@ -11,17 +11,16 @@
 #include "TBO_InstanceData.h"
 #include "BGSObjectInstance.h"
 #include "TESObjectREFR.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140424040
 namespace f4m_140424040 {
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
+using ::BSVisit::kSkipChildren;
 }
 
 class NiNode;

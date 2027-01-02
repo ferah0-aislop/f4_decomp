@@ -5,6 +5,7 @@
 #include <functional>
 #include "BSFixedString.h"
 #include "BSPlatform_BNetResult.h"
+#include "bnet_Platform.h"
 
 // @f4 0x142590050
 namespace f4m_142590050 {
@@ -1493,7 +1494,7 @@ extern void (*DAT_1465a34c0)(void*);
 
 namespace bnet
 {
-enum Platform { Platform_None = 0 };
+using ::bnet::Platform;
 
 namespace _impl
 {

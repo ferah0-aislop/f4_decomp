@@ -3,6 +3,7 @@
 #define BSUNTYPEDPOINTERHANDLE_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 
 // @f4 0x140179590
@@ -10,8 +11,6 @@ namespace f4m_140179590 {
 class TESObjectREFR;
 class Actor;
 class MemoryManager;
-
-enum PROCESS_TYPE {};
 
 extern void *FUN_1400030d0(unsigned __int64 aSize) throw();
 extern void FUN_141b0f450(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();

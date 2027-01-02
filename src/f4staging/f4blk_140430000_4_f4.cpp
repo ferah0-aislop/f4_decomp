@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1404341e0
 namespace f4m_1404341e0 {
@@ -52,7 +53,8 @@ struct BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };   // other values unknown
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;   // other values unknown
     enum SeekMode : int;
 }
 

@@ -20,6 +20,7 @@
 #include "IKeywordFormBase.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x141167020
 namespace f4m_141167020 {
@@ -31,11 +32,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
-};
 
 class Actor : public TESObjectREFR, public BSHandleRefObject
 {
@@ -1103,11 +1099,6 @@ class BGSEquipIndex
 public:
 	BGSEquipIndex& operator=(const BGSEquipIndex& a) { uiIndex = a.uiIndex; return *this; }
 	uint32_t uiIndex;
-};
-
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
 };
 
 class Actor : public TESObjectREFR, public BSHandleRefObject

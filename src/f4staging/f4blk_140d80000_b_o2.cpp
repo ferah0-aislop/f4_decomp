@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140d8bb70
 namespace f4m_140d8bb70 {
 class AIProcess;
 class Actor;
-enum COMMAND_TYPE {};
 class TESPackage;
 bool HasOptionalByteAt10Offset575(unsigned char const *const *);
 class AIProcess {

@@ -7,6 +7,7 @@
 #include <cstring>
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x1412b5040
 namespace f4m_1412b5040 {
@@ -199,11 +200,6 @@ protected:
 };
 
 
-// src: PDB 1.10.155 (the enumeration's name; its enumerators are not needed here)
-enum DEFAULT_OBJECT
-{
-};
-
 // TutorialMenu::TutorialsShownA (src: PDB 1.10.155), the menu's static list of the tutorials already shown, not named
 // in the shared map
 extern BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator> DAT_145adc4f8;
@@ -358,10 +354,6 @@ bool FUN_1412b5aa0(void* entry)
 
 // @f4 0x1412b5b00
 namespace f4m_1412b5b00 {
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_COUNT = 0x7FFFFFFF
-};
 
 template <class T>
 struct ArrayQuickSortFunctor
@@ -411,9 +403,6 @@ unsigned int FindFirstGreaterEqualSorted<DEFAULT_OBJECT, ArrayQuickSortFunctor<D
 
 // @f4 0x1412b5b80
 namespace f4m_1412b5b80 {
-// The game's default-object identifiers (an enum; its enumerators are not needed here).  src: PC_PDB_2019 (name)
-enum DEFAULT_OBJECT {
-};
 
 // The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
 

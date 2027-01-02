@@ -11,6 +11,7 @@
 #include "BSContainer_ForEachResult_140d23300.h"
 #include "ContainerObject.h"
 #include "TESEnchantableForm.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140dd61d0
 namespace f4m_140dd61d0 {
@@ -241,7 +242,6 @@ public:
     unsigned int uiNumContainerObjects;
     template<class F>BSContainer::ForEachResult ForEachContainerObject(const F& arFunc);
 };
-enum PACKAGE_OBJECT_TYPE {NoPackageObjectType=0};
 class TESPackage {
 public:
     static bool FormMatchesPackageObjectType(TESForm*,PACKAGE_OBJECT_TYPE);

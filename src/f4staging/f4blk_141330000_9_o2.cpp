@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413390b0
 namespace f4m_1413390b0 {
@@ -649,7 +650,8 @@ bool FUN_1413398d0(void* item)
 // @f4 0x141339930
 namespace f4m_141339930 {
 namespace BSStorageDefs {
-enum ErrorCode { E_NO_ERROR = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::E_NO_ERROR;
 }
 
 namespace BSContainer {

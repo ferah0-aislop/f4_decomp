@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "NiPointer.h"
 #include "CFilter.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140ea55b0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -414,8 +415,6 @@ public:
     OBJ_REFR data;                // 0xc0
 };
 
-
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_UNKNOWN3 = 3 };
 
 class Actor : public TESObjectREFR
 {

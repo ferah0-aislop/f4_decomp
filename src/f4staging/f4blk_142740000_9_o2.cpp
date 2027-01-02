@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x142749700
 namespace f4m_142749700 {
@@ -407,10 +408,8 @@ enum ForEachResult
 namespace BSStorageDefs
 {
 // src: PC_PDB_2019 (BSStorageDefs::ErrorCode; 0 is success)
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: reasoned layout (the stream buffer's write position at +0x10)
 struct StreamBuffer

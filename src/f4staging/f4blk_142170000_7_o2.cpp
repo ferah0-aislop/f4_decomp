@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 
 // @f4 0x142177360
@@ -1607,7 +1608,7 @@ class Value
 {
 };
 template <int Stat> class RefCountCollector;
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140057080
 namespace f4m_140057080 {
@@ -246,11 +247,8 @@ namespace BGSConveyorBelt
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
 }
 
 // Stand-in for <lambda_35216c8d724d3d94cbef3f88da84fd32> (BGSConveyorBelt.cpp): captures the belt; visits each collision object.

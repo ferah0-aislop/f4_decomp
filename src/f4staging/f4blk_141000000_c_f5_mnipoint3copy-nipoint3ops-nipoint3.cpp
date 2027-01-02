@@ -10,6 +10,7 @@
 #include <float.h>
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x14100c530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -35,11 +36,6 @@ extern unsigned DAT_145ad7500;
 extern unsigned DAT_145ad7504;
 extern unsigned DAT_145ad7508;
 extern unsigned DAT_145ad750c;
-
-enum ACTOR_STANCE
-{
-    ACTOR_STANCE_NONE = 0
-};
 
 
 class BSNavmeshInfo;

@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "TESFile.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x14059c0e0
 namespace f4m_14059c0e0 {
@@ -380,7 +381,6 @@ void BGSSceneActionPackage::CalculateCurrentScenePackage(BGSScene* apParentScene
 namespace f4m_14059c430 {
 class AIProcess;
 class Actor;
-enum COMMAND_TYPE {};
 enum SCENE_ACTION_TYPE {};
 class TESObjectREFR;
 class TESPackage;

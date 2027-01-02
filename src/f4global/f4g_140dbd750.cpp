@@ -8,6 +8,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "BSEventNotifyControl.h"
+#include "PROCESS_TYPE.h"
 
 class VATS;
 
@@ -75,7 +76,6 @@ public:
   float fPitchAngle;
   float fRollAngle;
 };
-enum PROCESS_TYPE { PROCESS_TYPE_HIGH = 0 };
 class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager();

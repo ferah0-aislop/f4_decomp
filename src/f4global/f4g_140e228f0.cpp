@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "PTYPE.h"
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;   // thread memory context
 extern char DAT_1438cc980;
@@ -19,8 +20,6 @@ class MemoryManager
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
-
-enum PTYPE { PTYPE_DUMMY };
 
 class TESPackage
 {

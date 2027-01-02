@@ -10,6 +10,7 @@
 #include <math.h>
 #include <new>
 #include "BGSInventoryItem.h"
+#include "ITEM_REMOVE_REASON.h"
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 namespace BSScript
@@ -31,9 +32,6 @@ class BGSComponent;
 class TESContainer;
 class NiPoint3;
 class AIProcess;
-
-// enumerator names not in the PDB facts used here; the values are the game's
-enum ITEM_REMOVE_REASON {};
 
 enum ENUM_FORM_ID
 {

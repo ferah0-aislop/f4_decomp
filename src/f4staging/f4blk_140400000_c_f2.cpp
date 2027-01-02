@@ -6,6 +6,7 @@
 #include "ExtraDataList.h"
 #include "ActorValue.h"
 #include "ActorValueOwner.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x14040c060
 namespace f4m_14040c060 {
@@ -100,7 +101,6 @@ public:
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
 enum DIALOGUE_TYPE { CommandDialogue = 4 };
-enum DIALOGUE_SUBTYPE { RefuseAction = 20 };
 enum COMMAND_TYPE : int;
 enum FIGHT_REACTION : int;
 class AIProcess {

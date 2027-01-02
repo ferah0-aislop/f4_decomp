@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "ForEachResult.h"
 
 // @f4 0x1402b14b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -615,12 +616,6 @@ inline NiNode* BSDismember::CloneBoneFunctor::CloneRoot()
 {
     return DoClone(static_cast<BGSDismembermentManager::DismemberState*>(pInput)->CreationData.pRoot, false, false);
 }
-
-enum ForEachResult
-{
-    kForEachStop = 0,
-    kForEachContinue = 1
-};
 
 struct HitBoneFunctor
 {

@@ -4,11 +4,13 @@
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413fc6c0
 namespace f4m_1413fc6c0 {
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0, kFailed = 1 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 class StreamBuffer {
 public:
     char header[16];
@@ -101,7 +103,8 @@ bool AddItemFunctor::SaveImpl(BSStorage& arStorage) const
 namespace f4m_1413fc830 {
 // GameScript::`anonymous namespace'::AddItemFunctor::LoadImpl
 // src: PC_PDB_2019 0x1413fc830
-namespace BSStorageDefs { enum ErrorCode { kSuccess = 0 }; }
+namespace BSStorageDefs { using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess; }
 
 class BSStorage
 {

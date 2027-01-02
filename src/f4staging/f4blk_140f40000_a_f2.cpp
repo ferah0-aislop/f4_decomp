@@ -9,6 +9,7 @@
 #include <type_traits>
 #include "BGSEquipIndex.h"
 #include "MagicSystem_CastingSource.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f4a0c0
 namespace f4m_140f4a0c0 {
@@ -421,8 +422,6 @@ public:
     std::aligned_storage<0x120, 8>::type uiData;
     BSTEventSource<TutorialEvent> tutorialEvents;
 };
-
-enum DEFAULT_OBJECT { kLeftReleaseAction = 0x23 };
 
 namespace ActionInput {
 enum ACTIONPRIORITY { kReleasePriority = 2 };

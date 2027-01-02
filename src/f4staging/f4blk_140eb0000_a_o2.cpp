@@ -18,6 +18,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140eba170
 namespace f4m_140eba170 {
@@ -28,8 +29,6 @@ class BGSEquipSlot;
 
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-enum COMMAND_TYPE { kNoCommand = 0 };
 
 class AIProcess {
 public:

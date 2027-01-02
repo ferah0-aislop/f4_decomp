@@ -26,6 +26,9 @@
 #include "BGSDestructibleObjectForm.h"
 #include "ContainerMenuMode.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1412692b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -76,9 +79,7 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
-enum RESET_3D_FLAGS {};
 enum MENU_RENDER_CONTEXT {};
 class ActorValueInfo;
 class TESFaction;
@@ -91,17 +92,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCountPolicy>
 class BSTSmartPointer;
 class ExtraDataList;
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 enum AQUIRE_TYPE

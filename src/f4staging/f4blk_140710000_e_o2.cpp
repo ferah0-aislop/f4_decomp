@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_LOC_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x14071e420
 namespace f4m_14071e420 {
@@ -214,11 +216,6 @@ public:
     TESForm* pObjectReference;  // e0
 };
 
-// src: PC_PDB_2019 (SIT_SLEEP_STATE)
-enum SIT_SLEEP_STATE
-{
-};
-
 // src: symbol map (ActorState)
 class ActorState
 {
@@ -271,11 +268,6 @@ class Actor : public TESObjectREFR
 public:
     uint8_t pade8[0x128 - 0xe8];
     ActorState actorState;  // 128
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageLocation)

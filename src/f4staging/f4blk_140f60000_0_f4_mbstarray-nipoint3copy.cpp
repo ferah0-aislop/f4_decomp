@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140f60320
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -99,7 +100,6 @@ extern ProcessLists* DAT_1458cee98;   // ProcessLists::pinstanceS
 extern const NiPoint3 DAT_145c08da0;
 
 enum DETECTION_TYPE {};
-enum ACTOR_LOS_LOCATION {};
 
 class DetectionLevels
 {

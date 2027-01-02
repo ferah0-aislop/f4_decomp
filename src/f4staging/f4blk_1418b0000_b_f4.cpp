@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1418bb5a0
 #pragma push_macro("HK_FORCE_INLINE")
@@ -298,8 +299,6 @@ public:
     }
     STORAGE m_storage;
 };
-// The kinds of behavior nodes.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum hkbNodeType { HKB_NODE_TYPE_INVALID = 0 };
 
 // A node of a behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x1418bb5a0)
 class hkbNode : public hkbBindable {

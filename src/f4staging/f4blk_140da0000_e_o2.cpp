@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140dae3f0
 namespace f4m_140dae3f0 {
@@ -375,8 +376,6 @@ namespace f4m_140daeb70 {
 
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
-
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
 
 class AIProcess {
 public:

@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140df3eb0
 namespace f4m_140df3eb0 {
@@ -47,8 +48,6 @@ struct BSTOptional {
 // src: modding community (Buffout 4 PDB)
 class PlayerCommandTypeEvent;
 // src: modding community (Buffout 4 PDB)
-enum COMMAND_TYPE {
-};
 template <class Event>
 struct BSTValueRequestEvent;
 

@@ -3,6 +3,7 @@
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "TESModel.h"
+#include "BIPED_OBJECT.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
     ObjectRefHandle;
@@ -35,8 +36,6 @@ bool FUN_14000ab60(ObjectRefHandle &aHandle,
   }
   return spSmartPointerOut.m_pObject != nullptr;
 }
-
-enum BIPED_OBJECT { BIPED_NONE = -1 };
 
 class BSGeometrySegmentData {
 public:

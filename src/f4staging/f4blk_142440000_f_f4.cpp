@@ -4,6 +4,7 @@
 #include "Scaleform_Render_MaskEffectState.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x14244f070
@@ -621,7 +622,9 @@ public:
 namespace Render {
 
 enum SortKeyType { SortKey_None, SortKey_BlendModeStart = 6, SortKey_BlendModeEnd };
-enum BlendMode { Blend_Count = 20, Blend_Invalid };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_Count;
+using ::Scaleform::Render::Blend_Invalid;
 
 typedef void* SortKeyData;
 

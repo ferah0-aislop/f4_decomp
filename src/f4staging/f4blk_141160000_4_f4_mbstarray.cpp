@@ -72,11 +72,6 @@ public:
 };
 
 
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
-};
-
 class Actor : public TESObjectREFR, public BSHandleRefObject
 {
 };

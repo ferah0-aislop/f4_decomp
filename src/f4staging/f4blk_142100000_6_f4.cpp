@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // @f4 0x1421060e0
 namespace f4m_1421060e0 {
@@ -357,12 +358,8 @@ inline bool G_Is3WayFlagTrue(unsigned value)
     return G_Get3WayFlag<shift>(value) == 1;
 }
 
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByMouse;
 
 class KeyModifiers
 {

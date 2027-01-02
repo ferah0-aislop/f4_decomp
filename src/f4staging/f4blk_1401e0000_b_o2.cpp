@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include "NiPointer.h"
 #include "BSGeometry.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401eb3c0
 namespace f4m_1401eb3c0 {
@@ -631,11 +632,9 @@ public:
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    CONTINUE = 0,
-    STOP = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::CONTINUE;
+using ::BSVisit::STOP;
 
 template <class Visitor>
 BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Visitor& visitor);

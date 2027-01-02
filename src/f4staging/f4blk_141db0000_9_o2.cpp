@@ -9,6 +9,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "hkSerializeUtil_SaveOptionBits.h"
+#include "hkJobType.h"
 
 // @f4 0x141db9050
 namespace f4m_141db9050 {
@@ -707,7 +708,6 @@ namespace f4m_141db97a0 {
 // bhkThreadPool::processJobQueue(hkJobQueue* apJobQueue, hkJobType)
 
 struct hkJobQueue;
-enum hkJobType { HK_JOBTYPE_DUMMY = 0 };
 
 namespace BSJobs {
 struct JobList { bool IsSubmitted() const; };

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "PTYPE.h"
 
 // @f4 0x140719180
 #pragma push_macro("HEAP_DELETE")
@@ -45,7 +46,6 @@ enum CHUNK_ID {
   CHUNK_PKCU = 0x55434b50,
 };
 enum ENUM_FORM_ID : unsigned char { kPackage = 0x52 };
-enum PTYPE : int {};
 
 extern __declspec(thread) unsigned DAT_146a8c9c0; // thread memory context
 struct MemoryContext {

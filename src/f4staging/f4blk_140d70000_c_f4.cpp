@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSEventNotifyControl.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d7cc70
 namespace f4m_140d7cc70 {
@@ -642,7 +643,6 @@ public:
     void SetMovementOutputData(const ActorMovementData&);
 };
 
-enum SIT_SLEEP_STATE { kSitting = 3 };
 enum FLY_STATE : unsigned { kNotFlying = 0, kPerched = 5 };
 
 class ActorState {

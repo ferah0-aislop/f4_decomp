@@ -6,6 +6,8 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "ACTOR_STANCE.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e04190
 namespace f4m_140e04190 {
@@ -104,8 +106,6 @@ public:
   T *operator->() const { return pObject; }
   T *pObject;
 };
-
-enum ACTOR_STANCE { ACTOR_STANCE_NONE = 0 };
 
 class ActorState {
 public:
@@ -258,15 +258,12 @@ public:
     static T& QInstance();
 };
 
-enum DEFAULT_OBJECT { kActionGunDown = 0x6f, kActionExitCover = 0x78 };
-
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
     char formFields[0x20];
     TESForm* objects[0x18a];
 };
 
-enum ACTOR_STANCE { kStanding = 0, kFirstCoverStance = 2, kLastCoverStance = 5 };
 enum GUN_STATE { kGunRaised = 6, kGunRaisedAlternate = 8 };
 
 class Actor : public TESObjectREFR {

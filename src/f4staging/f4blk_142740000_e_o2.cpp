@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "NiPointer.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14274e000
 namespace f4m_14274e000 {
@@ -53,7 +54,8 @@ class BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode : int;
     class StreamBuffer {
     public:

@@ -10,14 +10,13 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1403ca2c0
 namespace f4m_1403ca2c0 {
 namespace BSVisit {
-    enum BSVisitControl {
-        BSVisit_Continue = 0,
-        BSVisit_Stop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVisit_Continue;
 }
 
 template <class T>

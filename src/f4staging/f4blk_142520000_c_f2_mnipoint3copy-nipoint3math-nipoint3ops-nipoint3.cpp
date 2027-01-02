@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14252cac0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -41,7 +42,6 @@ struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct BSFastNavmeshEdgeHandle;
-enum EDGE_EXTRA_INFO_TYPE { EDGE_EXTRA_INFO_NONE = -1 };
 
 class BSNavmeshMath {
 public:

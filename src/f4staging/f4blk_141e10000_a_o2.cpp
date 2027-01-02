@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <emmintrin.h>
+#include "hkJobType.h"
 
 // @f4 0x141e1a200
 namespace f4m_141e1a200 {
@@ -749,11 +750,6 @@ namespace f4m_141e1a810 {
 // src: PC_PDB_2019 0x141e1a810
 // hkbBehaviorJobQueueUtils::registerWithJobQueue: fills the behaviour job's process
 // function table and registers the behaviour job handlers with the job queue.
-
-enum hkJobType
-{
-    HK_JOB_TYPE_BEHAVIOR = 7
-};
 
 class hkJobQueue
 {

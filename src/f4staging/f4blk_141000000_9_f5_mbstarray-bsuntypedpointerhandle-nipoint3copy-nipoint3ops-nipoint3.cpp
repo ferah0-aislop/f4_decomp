@@ -14,6 +14,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BGSEquipIndex.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x1410090e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -174,7 +175,6 @@ public:
   char cacheState[0x178 - 0xb8];
   Actor *spCachedAttacker, *spCachedTarget;
 };
-enum ACTOR_LOS_LOCATION { kTargetAim = 2 };
 class CombatUtilities {
 public:
   static NiPoint3 GetTargetAttackOffset(TESObjectREFR *apTarget, ACTOR_LOS_LOCATION aeLOSLocation);

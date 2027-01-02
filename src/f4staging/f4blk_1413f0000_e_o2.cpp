@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <memory>
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413fe0a0
 namespace f4m_1413fe0a0 {
@@ -185,10 +186,8 @@ unsigned char FUN_1413fe0a0(Object* apThis)
 namespace f4m_1413fe600 {
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kSuccess = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kSuccess;
 
 	struct StreamBuffer
 	{
@@ -375,10 +374,8 @@ namespace f4m_1413fede0 {
 
 namespace BSStorageDefs {
     // src: PC_PDB_2019 (enum name)
-    enum ErrorCode {
-        kSuccess = 0,
-        kBufferFull = 1
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 // The buffer a storage fills before it flushes.  src: reasoned name

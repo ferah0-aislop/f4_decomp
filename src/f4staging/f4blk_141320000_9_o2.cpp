@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <utility>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141329080
 namespace f4m_141329080 {
@@ -662,9 +663,8 @@ namespace BSContainer {
 }
 
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kNone = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNone;
     struct StreamBuffer {
         uint64_t unk00;
         uint64_t unk08;

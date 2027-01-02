@@ -1,5 +1,6 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Render_CacheEffect.cpp, BlendModeEffect::Create
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeCacheNode.h, TreeCacheNode::GetNodeData
 // src: Scaleform GFx 4.3.28, Src/Render/Render_TreeNode.h, TreeNode::GetDisplayData, NodeData::Cx
@@ -401,31 +402,6 @@ class StateBag : private StateData
 };
 class State : public StateData
 {
-};
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
 };
 class BlendState : public State
 {

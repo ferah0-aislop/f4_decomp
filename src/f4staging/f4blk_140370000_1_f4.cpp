@@ -10,6 +10,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NiObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140371380
 namespace f4m_140371380 {
@@ -41,7 +42,9 @@ extern BSGraphics::Renderer DAT_1461e0900;
 
 namespace BSVisit
 {
-    enum BSVisitControl { BS_VISIT_CONTINUE, BS_VISIT_STOP };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BS_VISIT_CONTINUE;
+    using ::BSVisit::BS_VISIT_STOP;
 }
 
 namespace BGSCombinedCellGeometryDB

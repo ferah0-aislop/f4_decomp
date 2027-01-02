@@ -3,6 +3,7 @@
 // src: PC_PDB_2019 0x14214ecd0
 #include <new>
 #include <string.h>
+#include "Scaleform_Render_EventType.h"
 
 struct ID3D11ShaderResourceView;
 struct ID3D11SamplerState;
@@ -251,14 +252,6 @@ public:
     bool UVPOChanged;
     Ptr<RefCountVImpl> pS3DParams;
     unsigned char Unknown290[0x30];
-};
-
-// src: Scaleform GFx 4.3.28 Src/Render/Render_Events.h:25-41
-enum EventType
-{
-    Event_InitHAL, Event_Frame, Event_Scene, Event_BeginScene, Event_Display,
-    Event_Clear, Event_Mask, Event_PopMask, Event_MaskClear, Event_DrawPrimitive,
-    Event_DrawComplex, Event_RenderTarget
 };
 
 class RenderEvent

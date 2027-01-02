@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413150e0
 namespace f4m_1413150e0 {
@@ -119,11 +120,8 @@ enum ForEachResult
 
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0,
-    kFailure = 1,
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 struct StreamBuffer
 {
@@ -834,10 +832,8 @@ namespace f4m_141315ae0 {
 namespace BSStorageDefs
 {
     // src: PC_PDB_2019
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     enum SeekMode
     {

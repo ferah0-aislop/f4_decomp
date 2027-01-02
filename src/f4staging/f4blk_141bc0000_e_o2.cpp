@@ -11,6 +11,7 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141bce5f0
 namespace f4m_141bce5f0 {
@@ -667,7 +668,10 @@ public:
 };
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1, kSkipChildren = 2 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
+using ::BSVisit::kSkipChildren;
 
 }
 

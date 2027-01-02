@@ -20,6 +20,7 @@
 #include "NiNode.h"
 #include "TBO_InstanceData.h"
 #include "TESModel.h"
+#include "BIPED_OBJECT.h"
 
 // src: PC_PDB_2019 0x1401c4510 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -168,7 +169,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-enum BIPED_OBJECT;
+
 enum IO_TASK_PRIORITY;
 enum ITEM_REMOVE_REASON;
 enum RESET_3D_FLAGS;
@@ -481,14 +482,6 @@ namespace BGSAnimationSystemUtils
 
 // src: PDB 1.10.155 (the comparison and its parameters)
 bool operator!=(const BSFixedString& aLhs, const char* apRhs);
-
-// src: PDB 1.10.155 (enumerators used here, their values)
-enum BIPED_OBJECT
-{
-    BO_NONE = -1,
-    BO_QUIVER = 0x28,
-    BIPED_OBJECT_COUNT = 0x2c
-};
 
 class TESAmmo;
 class TESObjectARMA;

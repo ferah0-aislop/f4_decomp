@@ -2,8 +2,7 @@
 
 #include "NVAPI_DEVICE_FEATURE_LEVEL.h"
 #include "_NvAPI_Status.h"
-
-enum _NVAPI_MODULE_ID { };
+#include "_NVAPI_MODULE_ID.h"
 
 struct HINSTANCE__;
 

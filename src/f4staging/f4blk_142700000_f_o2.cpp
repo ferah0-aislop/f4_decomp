@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <stdint.h>
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14270f340
 namespace f4m_14270f340 {
@@ -61,7 +62,8 @@ private:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess }; // src: reasoned from the read result
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess; // src: reasoned from the read result
 class StreamBuffer;
 }
 

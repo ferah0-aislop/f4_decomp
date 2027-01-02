@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "bnet_Platform.h"
 
 // @f4 0x1426523d0
 namespace f4m_1426523d0 {
@@ -44,7 +45,7 @@ template <class Threading, class Errors> class Sequence : public Composite_FUN_1
     virtual ~Sequence() {}
 };
 enum BNetError { success };
-enum Platform { PlatformNone };
+using ::bnet::Platform;
 namespace _impl {
 class AsyncOperation;
 template <class Operation, class Error> class Observable {

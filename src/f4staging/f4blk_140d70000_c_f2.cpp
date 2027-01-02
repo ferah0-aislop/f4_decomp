@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d70000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "PROCESS_TYPE.h"
 
 
 // @f4 0x140d7c740
@@ -28,8 +29,6 @@ struct MemoryContext {
     MemoryContext(unsigned id) : previous(DAT_146a8c9c0) { DAT_146a8c9c0 = id; }
     ~MemoryContext() { DAT_146a8c9c0 = previous; }
 };
-
-enum PROCESS_TYPE { NONE = -1, HIGH = 0 };
 
 class AIProcess {
 public:

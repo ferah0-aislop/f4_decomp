@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "VisitAction.h"
 
 // @f4 0x1411fd1a0
 namespace f4m_1411fd1a0 {
@@ -43,8 +44,6 @@ struct HandleList {
 inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.entries() + index;
 }
-
-enum VisitAction { Stop, Continue };
 
 struct LocationPoint {
   float x, y, z;
@@ -162,8 +161,6 @@ struct HandleList {
 inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.entries() + index;
 }
-
-enum VisitAction { Stop, Continue };
 
 struct LocationPoint {
   float x, y, z;

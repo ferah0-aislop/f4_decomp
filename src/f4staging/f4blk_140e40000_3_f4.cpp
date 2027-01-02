@@ -7,6 +7,9 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "DEFAULT_OBJECT.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140e43b10
 namespace f4m_140e43b10 {
@@ -274,21 +277,6 @@ namespace TESObjectREFR_Events
     void SendPackage(uint32_t auiPackageID, const NiPointer<TESObjectREFR>& aspRef, TESPackageEvent::PackageEventType aeType);
     void SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& aspRef, const NiPointer<TESObjectREFR>& aspTarget, int aiCommandType);
 }
-
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_35 = 0x35,
-};
-
-enum DIALOGUE_TYPE
-{
-    DIALOGUE_TYPE_4 = 4,
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DIALOGUE_SUBTYPE_18 = 0x18,
-};
 
 class HighProcessData
 {

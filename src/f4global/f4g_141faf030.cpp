@@ -5,6 +5,8 @@
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
+#include "hkbNodeType.h"
 
 #ifndef HK_FORCE_INLINE
 #define HK_FORCE_INLINE __forceinline
@@ -91,19 +93,6 @@ class hkbVariableValueSet;
 class hkbWorld;
 class hkaBoneAttachment;
 class hkbAnimationBindingSet;
-
-enum hkJobType {};
-
-// src: Havok 2013.2 hkbNode.h
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = 1,
-    HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR = 2,
-    HKB_NODE_TYPE_BLENDER_GENERATOR = 3,
-    HKB_NODE_TYPE_CLIP_GENERATOR = 4
-};
 
 // src: PC_PDB_2019 hkbGeneratorOutput::TrackFlags
 enum hkbTrackFlags

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <string.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426e5b90
 namespace f4m_1426e5b90 {
@@ -15,10 +16,8 @@ void FUN_141b10fc0(BSTArrayBase* apBase);
 
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kSuccess = 0,
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kSuccess;
 
 	struct StreamBuffer
 	{
@@ -208,9 +207,8 @@ namespace BSCRC32 {
 }
 
 namespace BSStorageDefs {
-    enum ErrorCode {
-        kNone = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNone;
     struct StreamBuffer;
 }
 

@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f62040
 namespace f4m_140f62040 {
@@ -553,18 +554,6 @@ Object* FUN_140f62d00(Object* apThis)
 namespace f4m_140f62d20 {
 // src: PDB 1.10.155 (class BSFixedString)
 class BSFixedString;
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators this function passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_TURN_RIGHT = 0x60,
-    DO_ACTION_TURN_LEFT = 0x61,
-    DO_ACTION_TURN_STOP = 0x62,
-    DO_ACTION_MOVE_FORWARD = 0x63,
-    DO_ACTION_MOVE_BACKWARD = 0x64,
-    DO_ACTION_MOVE_LEFT = 0x65,
-    DO_ACTION_MOVE_RIGHT = 0x66
-};
 
 // src: PC_PDB_2019 0x140e39300 (QueueAnimationAction); src: PDB 1.10.155 (class, member and its parameter)
 class AIProcess

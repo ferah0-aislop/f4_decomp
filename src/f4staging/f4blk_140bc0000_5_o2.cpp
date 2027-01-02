@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include <new>
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bc5040
 namespace f4m_140bc5040 {
@@ -448,11 +450,6 @@ public:
 }  // namespace GFx
 }  // namespace Scaleform
 
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-};
-
 class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
@@ -503,10 +500,9 @@ public:
 // The game's input contexts.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-        kContext_Menu = 3,                   // src: reasoned
-        kContext_StreamingInstallMenu = 30,  // src: reasoned
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_Menu;
+    using ::UserEvents::kContext_StreamingInstallMenu;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)

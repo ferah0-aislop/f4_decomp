@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x14070bc90
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -351,7 +352,6 @@ public:
     NiObject* holder;
 };
 
-enum ACTOR_LOS_LOCATION { kAimLocation = 3 };
 class AIProcess
 {
 public:

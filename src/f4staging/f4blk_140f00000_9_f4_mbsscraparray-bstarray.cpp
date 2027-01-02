@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f09ad0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -69,12 +70,6 @@ public:
 };
 class AIProcess;
 extern TESPackage *FUN_140e2a710(AIProcess *);
-enum PROCESS_TYPE {
-  ProcessHigh,
-  ProcessMiddleHigh,
-  ProcessMiddleLow,
-  ProcessLow
-};
 class Actor : public TESObjectREFR {
 public:
   char referenceAndActorState[0x2d0];

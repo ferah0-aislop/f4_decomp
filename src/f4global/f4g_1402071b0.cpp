@@ -11,6 +11,7 @@
 #include "Workshop_WorkshopMenuNode.h"
 #include "TESBoundObject.h"
 #include "ExtraDataList.h"
+#include "ITEM_REMOVE_REASON.h"
 
 class HandleManager;
 class NiAVObject;
@@ -22,8 +23,6 @@ struct BSAutoLockReadLockPolicy {
 };
 
 
-
-enum ITEM_REMOVE_REASON : int { kRemoveItem = 0 };
 
 // Q14: Call member functions not declared on the shared TESObjectREFR/Actor headers using the x64 calling convention.
 extern "C" int GetInventoryCount_FUN_1403fb4e0(const TESObjectREFR* reference, bool includeQuestItems, bool includeEquipped);

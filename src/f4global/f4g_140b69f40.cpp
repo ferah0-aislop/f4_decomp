@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "WARNING_TYPES.h"
 
 // src: PC_PDB_2019 0x140b69f40 (function name, parameters and the locals strmanifestName, manifestFile, pluginFiles,
 // strPath, wasDisabledVal and undefVal)
@@ -282,12 +283,6 @@ class TESDataHandler
 {
 public:
     TESFile* GetListFile(const char* apFileName);
-};
-
-// src: PC_PDB_2019 (enum WARNING_TYPES, in CreateOKMessage's decorated name); src: PDB 1.10.155 (the enumerator)
-enum WARNING_TYPES
-{
-    WARN_MENUS = 0x14
 };
 
 class IMessageBoxCallback;

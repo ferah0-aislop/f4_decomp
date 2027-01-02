@@ -7,6 +7,7 @@
 #include <string.h>
 #include "NiRTTI.h"
 #include "NiColorA.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142824090
 namespace f4m_142824090 {
@@ -216,11 +217,8 @@ namespace f4m_142824390 {
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
 }
 
 class NiRTTI;
@@ -349,9 +347,8 @@ BSVisit::BSVisitControl DoEnableWeaponBlood::operator()(NiAVObject* apAVObject)
 // @f4 0x142824490
 namespace f4m_142824490 {
 namespace BSVisit {
-enum BSVisitControl {
-    BSVisitControl_Continue = 0
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVisitControl_Continue;
 }
 
 struct NiAVObject;

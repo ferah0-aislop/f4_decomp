@@ -7,6 +7,8 @@
 #include <intrin.h>
 #include "BGSEquipIndex.h"
 #include "TESBoundObject.h"
+#include "PROCESS_TYPE.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140dba9e0
 namespace f4m_140dba9e0 {
@@ -42,19 +44,6 @@ enum WEAPON_TYPE
     WEAPON_TYPE_BOW = 7,
     WEAPON_TYPE_GUN = 9,
     WEAPON_TYPE_GRENADE = 10,
-};
-
-// src: modding community (RESET_3D_FLAGS values)
-enum RESET_3D_FLAGS
-{
-    RESET_3D_DONT_ADD_OUTFIT = 0x200,
-};
-
-// src: modding community (PROCESS_TYPE values)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
 };
 
 // src: modding community (the inventory bit of a reference's change flags)

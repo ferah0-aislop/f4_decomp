@@ -17,6 +17,7 @@
 #include "MagicTarget.h"
 #include "ActorState.h"
 #include "NiPointer.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f08160
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -134,11 +135,6 @@ public:
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData
 {
 public:
-};
-
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NORMAL = 3
 };
 
 class TESObjectREFR : public TESForm,

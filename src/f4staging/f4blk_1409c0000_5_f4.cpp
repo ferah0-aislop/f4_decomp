@@ -12,6 +12,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "CFilter.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x1409c5010
 namespace f4m_1409c5010 {
@@ -682,7 +683,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 }
 
 
-enum SIT_SLEEP_STATE { SIT_SLEEP_STATE_NORMAL = 0 };
 class AIProcess {
 public:
     void SetSitSleepState(Actor* apActor, SIT_SLEEP_STATE aeState);

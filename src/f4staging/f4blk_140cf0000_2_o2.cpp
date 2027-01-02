@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140cf2060
 namespace f4m_140cf2060 {
@@ -354,7 +355,6 @@ namespace {
         virtual void operator()(unsigned);
     };
 }
-enum WARNING_TYPES { SaveLoadWarning = 6 };
 class MessageMenuManager {
 public:
     void Create(const char*, const char*, IMessageBoxCallback*, WARNING_TYPES,

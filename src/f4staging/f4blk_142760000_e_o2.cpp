@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14276e020
 namespace f4m_14276e020 {
@@ -275,7 +276,8 @@ bool ByteFieldOwner::FUN_14276e2a0(Stream& stream)
 namespace f4m_14276e320 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kBegin, kCurrent, kEnd };
 }
 struct BSIntrusiveRefCounted

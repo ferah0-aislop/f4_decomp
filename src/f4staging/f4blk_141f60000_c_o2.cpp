@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f6c020
 namespace f4m_141f6c020 {
@@ -98,7 +99,6 @@ bool* FUN_141f6c0e0(bool* result, uint64_t value2, uint64_t value3, uint64_t val
 
 // @f4 0x141f6c190
 namespace f4m_141f6c190 {
-enum hkbNodeType { HKB_NODE_TYPE_BS_LOOK_AT_CAPTURE_POSE = 0x80 };
 
 struct hkBool
 {

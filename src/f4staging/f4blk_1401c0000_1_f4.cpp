@@ -17,6 +17,7 @@
 #include "NiAVObject.h"
 #include "BGSObjectInstance.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c12c0
 namespace f4m_1401c12c0 {
@@ -270,15 +271,6 @@ class TESObjectARMA;
 class BGSObjectInstanceExtra;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
-
-// src: PDB 1.10.155 (enumerators used here, their values)
-enum BIPED_OBJECT
-{
-    BO_NONE = -1,
-    BIPED_OBJECT_EDITOR_COUNT = 0x20,
-    BO_WEAPON_HAND = 0x20,
-    BIPED_OBJECT_COUNT = 0x2c
-};
 
 // src: PDB 1.10.155 (member, QIndex; the size, 0x4)
 class BGSEquipIndex

@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "TESFile.h"
+#include "ChunkID.h"
 
 // @f4 0x1405970e0
 namespace f4m_1405970e0 {
@@ -187,15 +188,6 @@ BGSSceneAction *BGSSceneAction::CreateAction(SCENE_ACTION_TYPE aeType) {
 
 // @f4 0x1405975e0
 namespace f4m_1405975e0 {
-enum ChunkID
-{
-    CHUNK_ENAM = 0x4D414E45,
-    CHUNK_ALID = 0x44494C41,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_NAM0 = 0x304D414E,
-    CHUNK_INAM = 0x4D414E49,
-    CHUNK_SNAM = 0x4D414E53,
-};
 
 
 // src: RTTI (BGSSceneAction); field names reasoned from the chunks

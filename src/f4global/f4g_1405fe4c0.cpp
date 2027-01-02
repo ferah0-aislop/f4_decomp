@@ -6,12 +6,12 @@
 #include "TESForm.h"
 #include <string.h>
 #include "TESModel.h"
+#include "BIPED_OBJECT.h"
 
 class BGSExplosion;
 class BGSDebris;
 class BGSImpactDataSet;
 enum RACE_SIZE : int { kMediumRace = 1 };
-enum BIPED_OBJECT : int { kNoBipedObject = -1 };
 struct RACE_DATA {
   float fHeight[2];
   NiPoint3 kWeight[2];

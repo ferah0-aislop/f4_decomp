@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
 #include "IKeywordFormBase.h"
+#include "ACTOR_STANCE.h"
 
 // src: PC_PDB_2019 0x140dc3450 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
@@ -47,13 +48,6 @@ namespace PerkValueEvents
 enum ACTOR_STANCE_LOCATION
 {
     STANCE_LOCATION_DIRECT_AT = 2
-};
-
-// src: PDB 1.10.155 (enumeration ACTOR_STANCE, the enumerators used here)
-enum ACTOR_STANCE
-{
-    STANCE_COVER_VERY_LOW = 2,
-    STANCE_COVER_HIGH = 5
 };
 
 // src: PDB 1.10.155 (enumeration ACTOR_STANCE_MODIFIER)

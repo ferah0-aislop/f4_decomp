@@ -1,15 +1,9 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 class hkbBehaviorGraph;
 class hkbStateMachine;
-
-// src: PDB 1.10.155 hkbNode constructor; node types from the derived constructors.
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_BEHAVIOR_REFERENCE = 2,
-    HKB_NODE_TYPE_STATE_MACHINE = 8
-};
 
 class hkbNode : public hkReferencedObject
 {

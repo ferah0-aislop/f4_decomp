@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140ca2d00
 namespace f4m_140ca2d00 {
@@ -240,7 +241,6 @@ public:
     AIProcess* pCurrentProcess;
 };
 enum DIALOGUE_SUBTYPE : int;
-enum DIALOGUE_TYPE { kMiscDialogue = 7 };
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 class BGSScene { public: RefHandle GetLastSpeaker(); };
 class AIProcess {

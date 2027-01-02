@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MagicSystem_CastingSource.h"
+#include "DEFAULT_OBJECT.h"
 
 
 // @f4 0x140c52a00
@@ -12,7 +13,6 @@ class MagicTarget;
 class TESObjectREFR;
 
 enum ACTOR_VALUE_MODIFIER { AVM_PERMANENT, AVM_TEMPORARY, AVM_DAMAGE, AVM_COUNT };
-enum DEFAULT_OBJECT { DO_COUNT = 0x18a };
 
 class ActorValueOwner
 {

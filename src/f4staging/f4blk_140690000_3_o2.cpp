@@ -9,6 +9,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "NiExtraData.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140693010
 namespace f4m_140693010 {
@@ -283,7 +284,8 @@ public:
 };
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
 }
 
 extern BSFixedString DAT_145a00ea0;

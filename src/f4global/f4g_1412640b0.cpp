@@ -6,6 +6,7 @@
 #include "BSTArray_inst.h"
 #include "ContainerMenuMode.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "WARNING_TYPES.h"
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, its parameter)
 inline void* operator new(size_t a_size)
@@ -50,11 +51,6 @@ class IMessageBoxCallback : public BSIntrusiveRefCounted
 public:
     virtual ~IMessageBoxCallback();
     virtual void operator()(char a_button) = 0;
-};
-
-enum WARNING_TYPES
-{
-    WARN_INGAME_MESSAGE = 0x1a
 };
 
 class MessageMenuManager

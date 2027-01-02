@@ -23,6 +23,8 @@
 #include "BSPointerHandleManager.h"
 #include "BGSKeyword.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "DEFAULT_OBJECT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e0eaa0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -51,21 +53,6 @@ enum SEX
     SEX_MALE = 0,
     SEX_FEMALE = 1,
     SEX_COUNT = 2
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_WANT_TO_SIT = 1,
-    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_WANT_TO_STAND = 4,
-    SIT_SLEEP_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_WANT_TO_WAKE = 8,
-    SIT_SLEEP_COUNT = 9,
-    SIT_SLEEP_RIDING_MOUNT = 3
 };
 
 enum INTERACTION_EXIT
@@ -990,12 +977,6 @@ class BGSAction : public BGSKeyword
 public:
     unsigned int uiIndex;  // 28
     unsigned char unknown02c[0x4];
-};
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT, the one enumerator used)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_INTERACTION_EXIT_QUICK = 0x8d
 };
 
 // src: PDB 1.10.155 (class, base TESForm, members, QDefaultObject)

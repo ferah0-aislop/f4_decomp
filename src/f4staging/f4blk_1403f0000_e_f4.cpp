@@ -9,6 +9,7 @@
 #include "BGSInventoryItem.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1403fe2f0
 namespace f4m_1403fe2f0 {
@@ -127,11 +128,6 @@ public:
     BSTArray<BGSInventoryItem> data;
     char cData[0x8];
     mutable BSReadWriteLock rwLock;
-};
-
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_NONE = -1,
 };
 
 // Finds the equipped instance of an object, or of a form type worn on a body part.  src: PC_PDB_2019 (FindEquippedObjectFunctor; layout from its use)

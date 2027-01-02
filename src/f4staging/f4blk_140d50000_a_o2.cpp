@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "LOADED_REF_DATA.h"
 #include "NiAVObject.h"
+#include "COL_LAYER.h"
 
 // @f4 0x140d5a190
 namespace f4m_140d5a190 {
@@ -221,9 +222,6 @@ void TaskQueueInterface::QueueHavokCollisionFilterChange(bhkNPCollisionObject* a
 
 // @f4 0x140d5a510
 namespace f4m_140d5a510 {
-enum COL_LAYER {
-    COL_LAYER_UNIDENTIFIED = 0
-};
 
 
 struct BSPackedTask {

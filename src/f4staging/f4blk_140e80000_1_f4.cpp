@@ -8,6 +8,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "HandleManager.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140e81200
 namespace f4m_140e81200 {
@@ -26,10 +27,6 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-enum PACKAGE_OBJECT_TYPE
-{
-    PACKAGE_OBJECT_WORN_ITEMS = 17
-};
 enum ACQUIRE_OBJECT_TYPE
 {
     ACQUIRE_TYPE_PICKPOCKET = 5

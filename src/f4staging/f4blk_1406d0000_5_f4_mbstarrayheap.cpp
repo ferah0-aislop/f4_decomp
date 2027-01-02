@@ -20,6 +20,9 @@
 #include "BSHandleRefObject.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1406d5e50
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -364,10 +367,7 @@ struct BSAnimationGraphEvent;
 struct BSAnimationUpdateData;
 struct hknpBodyId;
 class hkVector4f;
-enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
-enum ITEM_REMOVE_REASON {};
-enum RESET_3D_FLAGS {};
 namespace ActorValueEvents
 {
     struct ActorValueChangedEvent;

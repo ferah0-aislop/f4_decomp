@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include "BGSKeyword.h"
+#include "ChunkID.h"
 
 // @f4 0x1402e7160
 namespace f4m_1402e7160 {
@@ -797,34 +798,6 @@ void FUN_1402e77f0(RegisteredObject* object)
 
 // @f4 0x1402e7900
 namespace f4m_1402e7900 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_YNAM = 0x4D414E59,
-    CHUNK_ZNAM = 0x4D414E5A,
-    CHUNK_DESC = 0x43534544,
-    CHUNK_FVPA = 0x41505646,
-    CHUNK_CTDA = 0x41445443,
-    CHUNK_CNAM = 0x4D414E43,
-    CHUNK_BNAM = 0x4D414E42,
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_INTV = 0x56544E49,
-    CHUNK_NAM1 = 0x314D414E,
-    CHUNK_NAM2 = 0x324D414E,
-    CHUNK_NAM3 = 0x334D414E,
-};
 
 class TESFile
 {

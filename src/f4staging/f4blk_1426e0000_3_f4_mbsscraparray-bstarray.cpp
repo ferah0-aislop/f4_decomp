@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426e3e90
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -31,10 +32,8 @@ struct MemoryContextScope
 
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 struct StreamBuffer
 {

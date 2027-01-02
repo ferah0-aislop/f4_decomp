@@ -15,6 +15,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x141166010
 namespace f4m_141166010 {
@@ -518,11 +519,6 @@ class TESObjectREFR : public TESForm
 {
 };
 
-
-enum ATTACK_STATE_ENUM
-{
-	ATTACK_STATE_2 = 2
-};
 
 class Actor : public TESObjectREFR, public BSHandleRefObject
 {

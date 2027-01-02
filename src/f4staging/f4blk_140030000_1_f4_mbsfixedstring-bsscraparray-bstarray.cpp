@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "IKeywordFormBase.h"
 #include "TESForm.h"
+#include "VisitAction.h"
 
 // @f4 0x140031f30
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -32,7 +33,6 @@ template <class T, class A, unsigned N> class BSTObjectArena;
 struct BSTObjectArenaScrapAlloc;
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> PathArena;
 
-enum VisitAction { Stop, Continue };
 struct FilterKeywords {
     VisitAction operator()(const BGSKeyword* keyword, bool& remove) const {
         remove = !keyword->IsAnimationKeyword();

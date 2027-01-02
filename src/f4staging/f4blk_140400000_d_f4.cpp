@@ -10,6 +10,7 @@
 #include "TESObjectCELL.h"
 #include "BSPointerHandle.h"
 #include "IO_TASK_PRIORITY.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14040da90
 namespace f4m_14040da90 {
@@ -248,7 +249,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 extern bool FUN_140481c40(TESObjectREFR *self); // TESObjectREFR::IsEnableStateInverse
 
-enum PROCESS_TYPE { kProcessHigh = 0, kProcessLow = 3 };
 class Actor;
 class ProcessLists;
 class ModelLoader;

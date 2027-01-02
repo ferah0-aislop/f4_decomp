@@ -5,6 +5,7 @@
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141aeb060
 namespace f4m_141aeb060 {
@@ -771,7 +772,8 @@ failed:
 namespace f4m_141aebf40 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage

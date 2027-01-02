@@ -25,6 +25,8 @@
 #include "BGSDestructibleObjectForm.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140b181b0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -577,9 +579,6 @@ template <class T> class NiRect;
 enum MENU_RENDER_CONTEXT
 {
 };
-enum UI_MESSAGE_RESULTS
-{
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 2; the size, 0x10)
 class SWFToCodeFunctionHandler
@@ -789,13 +788,6 @@ namespace Scaleform
         };
     }
 }
-
-// src: PDB 1.10.155 (enumeration WARNING_TYPES, the enumerators up to the one the code passes)
-enum WARNING_TYPES
-{
-    WARN_DEFAULT = 0,
-    WARN_INGAME_MESSAGE = 0x1a,
-};
 
 class IMessageBoxCallback;
 

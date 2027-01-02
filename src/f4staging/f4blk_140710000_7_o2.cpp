@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 #include "TESForm.h"
+#include "PACK_LOC_TYPE.h"
+#include "PROCESS_TYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140717010
 namespace f4m_140717010 {
@@ -70,10 +73,6 @@ struct TESQuest; // src: PDB 1.10.155
 struct BGSPackageDataList; // src: PDB 1.10.155
 struct ActorPackage; // src: PDB 1.10.155
 struct IVisitProcedures; // src: PDB 1.10.155
-
-enum PROCESS_TYPE // src: PDB 1.10.155
-{
-};
 
 int __cdecl FUN_140db8920(Actor *); // src: PDB 1.10.155
 
@@ -536,11 +535,6 @@ struct FormTypeScope
 class TESObjectREFR;
 class TESObjectCELL;
 
-
-// src: symbol map (PTYPE)
-enum PTYPE
-{
-};
 
 class TESPackage : public TESForm
 {
@@ -1279,11 +1273,6 @@ struct PACKAGE_DATA
     uint16_t wFOBehaviorFlags;      // 08
     uint16_t wPackageSpecificFlags; // 0a
     uint8_t pad0c[0x10 - 0x0c];
-};
-
-// src: symbol map (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageLocation)

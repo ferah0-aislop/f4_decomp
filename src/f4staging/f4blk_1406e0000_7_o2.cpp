@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1406e7040
 namespace f4m_1406e7040 {
@@ -241,7 +242,6 @@ namespace f4m_1406e7360 {
 class IPackageDataAIWorldLocationHandle;
 
 class Actor;
-enum DETECTION_PRIORITY { DETECTION_PRIORITY_NORMAL = 3 };
 
 struct Targeter {
     virtual void vfn0(); virtual void vfn1(); virtual void vfn2(); virtual void vfn3(); virtual void vfn4();

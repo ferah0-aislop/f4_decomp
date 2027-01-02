@@ -10,6 +10,7 @@
 #include "NiPoint2.h"
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x140e045e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -24,7 +25,6 @@ class TESForm;
 class TBO_InstanceData;
 class Actor;
 
-enum ACTOR_STANCE { ACTOR_STANCE_DEFAULT };
 enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_DEFAULT };
 enum ACTOR_STANCE_LOCATION { ACTOR_STANCE_LOCATION_DEFAULT };
 

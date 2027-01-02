@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include <xutility>
+#include "bnet_Platform.h"
 
 // @f4 0x1425970d0
 namespace f4m_1425970d0 {
@@ -648,7 +649,7 @@ struct _Container_base0 {
 }
 
 namespace bnet {
-enum Platform {};
+using ::bnet::Platform;
 const char* PlatformEnumToString(Platform platform);
 }
 

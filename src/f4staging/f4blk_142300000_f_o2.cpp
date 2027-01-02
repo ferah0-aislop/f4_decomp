@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142300000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_GFx_TagType.h"
 
 
 // @f4 0x14230fc20
@@ -121,11 +122,9 @@ namespace Scaleform
         class Stream;
 
         // src: PDB 1.10.155 (enum values)
-        enum TagType
-        {
-            Tag_DefineFontInfo = 13,
-            Tag_DefineFontInfo2 = 0x3e
-        };
+        using ::Scaleform::GFx::TagType;
+        using ::Scaleform::GFx::Tag_DefineFontInfo;
+        using ::Scaleform::GFx::Tag_DefineFontInfo2;
 
         template <class T> class LogBase;
 

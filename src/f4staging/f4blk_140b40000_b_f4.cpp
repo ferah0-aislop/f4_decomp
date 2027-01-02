@@ -10,6 +10,7 @@
 #include <functional>
 #include "BSSpinLock.h"
 #include "TESFile.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x140b4b130
 namespace f4m_140b4b130 {
@@ -186,7 +187,8 @@ class BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };   // other values unknown
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;   // other values unknown
     enum SeekMode : int;
     class StreamBuffer;
 }

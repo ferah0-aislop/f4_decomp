@@ -7,6 +7,7 @@
 #include "NiTObjectArray.h"
 #include "ScrapHeap.h"
 #include "BSResource_ErrorCode.h"
+#include "BSVisit_BSVisitControl.h"
 
 
 
@@ -115,7 +116,7 @@ struct DBTraits
 BSResource::ErrorCode Demand(const char* apPath, NiPointer<NiNode>& arModel, const DBTraits::ArgsType& arArgs);
 }
 
-namespace BSVisit { enum BSVisitControl { Continue, Stop }; }
+namespace BSVisit {  }
 struct ExtractWrinkleDataFunctor {
     float* pfWeights;
     uint32_t& uiRLE;

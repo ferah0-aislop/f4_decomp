@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include <string.h>
+#include "VisitAction.h"
 
 // @f4 0x140eca020
 namespace f4m_140eca020 {
@@ -295,7 +296,6 @@ extern void FUN_1412be320(const char *);
 extern const char *FUN_1401599b0(const MagicItem *);
 extern void FUN_140ae1e90(const char *, const char *, bool, bool);
 
-enum VisitAction { Stop, Continue };
 struct WornOffChem {
   VisitAction operator()(MagicItem *item, bool &remove) const {
     remove = !FUN_140c6b9b0(&DAT_145aa4388->magicTarget, item);

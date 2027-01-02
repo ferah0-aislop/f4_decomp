@@ -9,12 +9,11 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "MagicItem.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14089d230
 namespace f4m_14089d230 {
 class HandleManager;
-
-enum PROCESS_TYPE { PROCESS_HIGH };
 
 struct EquippedObject {
     char equippedData[0x28];

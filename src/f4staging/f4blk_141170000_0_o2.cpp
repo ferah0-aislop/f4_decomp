@@ -6,6 +6,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
+#include "VisitAction.h"
 
 // @f4 0x1411700f0
 namespace f4m_1411700f0 {
@@ -661,8 +662,6 @@ inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.entries() + index;
 }
 
-enum VisitAction { Stop, Continue };
-
 struct LocationPoint {
   float x, y, z;
 };
@@ -779,8 +778,6 @@ struct HandleList {
 inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.entries() + index;
 }
-
-enum VisitAction { Stop, Continue };
 
 struct LocationPoint {
   float x, y, z;

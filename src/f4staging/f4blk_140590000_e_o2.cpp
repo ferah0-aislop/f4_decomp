@@ -9,6 +9,7 @@
 #include <string.h>
 #include "TESFile.h"
 #include "TESCondition.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14059e010
 namespace f4m_14059e010 {
@@ -879,10 +880,8 @@ public:
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kErrorNone = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kErrorNone;
 
     class StreamBuffer
     {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1422064c0
 namespace f4m_1422064c0 {
@@ -182,10 +183,7 @@ namespace Scaleform
         class FilterSet;
 
         // src: PDB 1.10.155 (enum)
-        enum BlendMode
-        {
-            Blend_None = 0
-        };
+        using ::Scaleform::Render::BlendMode;
 
         // src: PDB 1.10.155 (size)
         class Cxform

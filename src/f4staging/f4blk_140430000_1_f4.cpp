@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x140431240
 namespace f4m_140431240 {
@@ -253,11 +254,6 @@ struct BSAnimationUpdateData
     bool bFlag3;        // 0x1b
     bool bFlag4;        // 0x1c
     bool bFlag5;        // 0x1d
-};
-
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_FIRST = 0
 };
 
 struct BIPOBJECT

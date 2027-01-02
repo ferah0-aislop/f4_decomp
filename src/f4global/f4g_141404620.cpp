@@ -17,6 +17,7 @@
 #include "BSFixedString.h"
 #include "BGSKeyword.h"
 #include "STAGGER_MAGNITUDE.h"
+#include "DEFAULT_OBJECT.h"
 
 // src: PC_PDB_2019 0x140003110
 inline void operator delete(void* apPtr)
@@ -691,12 +692,6 @@ public:
     unsigned int uFlags;
     ActorValue::AVType eAVType;
     unsigned char unknown174[0x1c];
-};
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT, the enumerator the code passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_AOE_ATTACK = 0x97
 };
 
 class BGSDefaultObjectManager;

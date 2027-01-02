@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/Render/Render_ShapeMeshProvider.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x1421dd520
@@ -405,12 +406,6 @@ struct ShapePosInfo
     ShapePosInfo(unsigned pos) : Pos(pos), StartX(0), StartY(0),
         LastX(0), LastY(0),         FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
-};
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
 };
 enum PathEdgeType
 {

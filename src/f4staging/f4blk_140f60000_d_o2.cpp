@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "TESObjectCELL.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140f6d010
 namespace f4m_140f6d010 {
@@ -318,7 +319,6 @@ namespace f4m_140f6d1a0 {
 class AIProcess;
 class Actor;
 class RefrInteraction;
-enum SIT_SLEEP_STATE {};
 class TESObjectREFR;
 bool FUN_140f6d1a0(uint8_t *self,uint8_t *a1,uint8_t *a2);
 class AIProcess {

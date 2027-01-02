@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140de67e0
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -89,8 +90,6 @@ template <class T, uint32_t N>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
 {
 };
-
-enum ITEM_REMOVE_REASON { ITEM_REMOVE_REASON_STORE_CONTAINER = 4 };
 
 class TESForm
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141312bb0
 namespace f4m_141312bb0 {
@@ -122,7 +123,8 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer {
     char* pBuffer;
     unsigned __int64 uiSize;

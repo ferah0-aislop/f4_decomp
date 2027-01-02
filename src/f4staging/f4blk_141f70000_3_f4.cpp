@@ -3,10 +3,10 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f73b70
 namespace f4m_141f73b70 {
-enum hkbNodeType { HKB_NODE_TYPE_REVERSE_SPINE = 0x78 };
 
 class hkbNode : public hkReferencedObject {
 public:

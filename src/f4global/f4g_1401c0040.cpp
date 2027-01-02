@@ -17,6 +17,8 @@
 #include "BGSEquipIndex.h"
 #include "TESObject.h"
 #include "TESBoundObject.h"
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // src: PC_PDB_2019 0x1401c0040 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -177,7 +179,7 @@ namespace MagicSystem
 {
     enum CastingSource;
 }
-enum BIPED_OBJECT;
+
 enum IO_TASK_PRIORITY;
 class NiAVObject;
 enum ITEM_REMOVE_REASON;
@@ -311,13 +313,6 @@ public:
 
 namespace BSVisit
 {
-    // src: PDB 1.10.155 (enumeration BSVisit::BSVisitControl)
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
 }
 
 
@@ -394,13 +389,6 @@ public:
 
     NiNode* m_pkParent;
     unsigned char unknown030[0xf0];
-};
-
-// src: PDB 1.10.155 (enumerators used here, their values)
-enum BIPED_OBJECT
-{
-    BO_NONE = -1,
-    BIPED_OBJECT_COUNT = 0x2c
 };
 
 class TESModel;

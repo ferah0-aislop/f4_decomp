@@ -4,6 +4,7 @@
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f13180
 #pragma push_macro("VF1")
@@ -11,8 +12,6 @@
 namespace f4m_140f13180 {
 #define VF1(n) virtual void vf##n();
 #define VF8(a) VF1(a##0) VF1(a##1) VF1(a##2) VF1(a##3) VF1(a##4) VF1(a##5) VF1(a##6) VF1(a##7)
-
-enum PROCESS_TYPE { PT_NONE = -1 };
 
 class TESObjectCELL;
 class TESFile;

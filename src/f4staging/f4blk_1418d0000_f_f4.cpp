@@ -5,6 +5,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include <windows.h>
+#include "hkbNodeType.h"
 
 // @f4 0x1418df710
 #pragma push_macro("HK_FORCE_INLINE")
@@ -457,7 +458,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
-enum hkbNodeType {};
 
 class hkbBindable : public hkReferencedObject
 {

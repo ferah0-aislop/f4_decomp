@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x1412b41e0
 namespace f4m_1412b41e0 {
@@ -575,8 +576,6 @@ inline void Lowercase(char* text, unsigned int capacity) {
         text[index] = static_cast<char>(tolower(text[index]));
     }
 }
-
-enum UI_MESSAGE_RESULTS { kHandled = 0, kPassOn = 2 };
 
 class UIMessage {
 public:

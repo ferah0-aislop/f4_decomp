@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141340000
 namespace f4m_141340000 {
@@ -18,10 +19,9 @@ namespace f4m_141340000 {
 namespace BSStorageDefs {
 enum SeekMode : int;
 
-enum ErrorCode {
-    kSuccess = 0,
-    kNotEnoughSpace = 1
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
+using ::BSStorageDefs::kNotEnoughSpace;
 
 class StreamBuffer {
 public:

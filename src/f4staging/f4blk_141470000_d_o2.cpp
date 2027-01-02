@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "VisitAction.h"
 
 // @f4 0x14147d1e0
 namespace f4m_14147d1e0 {
@@ -56,7 +57,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.data() + index;
 }
 
-enum VisitAction { Stop, Continue };
 struct PairVisitor {
   ScriptObject *const &receiver;
   const unsigned __int64 &first, &second;
@@ -152,7 +152,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.data() + index;
 }
 
-enum VisitAction { Stop, Continue };
 struct ReceiverVisitor {
   ScriptObject *const &receiver;
   VisitAction operator()(Registration *const &event, bool &remove) const {

@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x142558eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -79,11 +80,6 @@ struct BSNavmeshTriangle {
 };
 
 struct BSFastNavmeshEdgeHandle;
-
-// EDGE_EXTRA_INFO_TYPE (name: PC_PDB_2019 symbols; -1 = no extra info, as GetEdgeType's callers test it; reasoned enumerator name).
-enum EDGE_EXTRA_INFO_TYPE {
-    EDGE_EXTRA_INFO_TYPE_NONE = -1
-};
 
 // The navmesh (name and methods: PC_PDB_2019 symbols; arrays at 0x10 and 0x28 from the bytes).
 class BSNavmesh {

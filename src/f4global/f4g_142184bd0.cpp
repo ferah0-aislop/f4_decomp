@@ -1,6 +1,7 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/Obj/AS3_Obj_All.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 //      this one function needs)
 // src: PC_PDB_2019 0x142184bd0
@@ -472,7 +473,6 @@ private:
     };
 };
 template <int Stat> class RefCountCollector;
-enum Boolean3 { undefined3, true3, false3 };
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

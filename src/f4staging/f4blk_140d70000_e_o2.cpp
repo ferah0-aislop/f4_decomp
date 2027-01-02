@@ -4,6 +4,9 @@
 #include <stdint.h>
 #include "BSHandleRefObject.h"
 #include "TESFaction.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140d7e080
 namespace f4m_140d7e080 {
@@ -78,10 +81,8 @@ class TESFaction;
 class TESObjectREFR;
 
 namespace PackageNS {
-enum CRIME_TYPE { CRIME_NONE = -1 };
+using ::PackageNS::CRIME_TYPE;
 }
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_NONE = -1 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_NONE = -1 };
 
 class TESForm {
 public:

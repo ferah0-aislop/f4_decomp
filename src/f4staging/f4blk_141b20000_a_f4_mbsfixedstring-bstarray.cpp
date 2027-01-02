@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include "INPUT_DEVICE.h"
 #include "MEM_CONTEXT.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x141b2a1d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -81,9 +82,7 @@ public:
 
 namespace UserEvents
 {
-    enum INPUT_CONTEXT_ID
-    {
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
     enum USER_EVENT_FLAG
     {
     };

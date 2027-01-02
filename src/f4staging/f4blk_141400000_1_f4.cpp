@@ -14,6 +14,7 @@
 #include "TESObjectCELL.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141401420
 #pragma push_macro("VSLOT")
@@ -564,11 +565,7 @@ namespace GameScript
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kStop = 0,
-        kContinue = 1
-    };
+    using ::BSVisit::BSVisitControl;
 
     // BSVisit::TraverseScenegraphNPCollision<lambda_c823770f99c9585dddfa170167c6a39e>
     BSVisitControl FUN_141420210(NiAVObject* apObject, const GameScript::ApplyHavokImpulseClosure_141401790& arFunctor);

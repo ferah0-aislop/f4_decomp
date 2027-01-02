@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSVisit_BSVisitControl.h"
 
 
 // @f4 0x142858360
@@ -67,11 +68,9 @@ extern float DAT_146721ba8;
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    BSVISIT_CONTINUE = 0,
-    BSVISIT_STOP = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVISIT_CONTINUE;
+using ::BSVisit::BSVISIT_STOP;
 }
 
 // Finds a geometry skinned with the expected number of bones.

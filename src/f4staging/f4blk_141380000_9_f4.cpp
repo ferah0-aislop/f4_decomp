@@ -16,6 +16,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "BSScript_ErrorLogger_Severity.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x141389010
 namespace f4m_141389010 {
@@ -442,12 +443,6 @@ public:
     virtual void* GetTargetStatsObject();
     virtual bool MagicTargetIsActor() const;
     virtual bool IsInvulnerable() const;
-};
-
-// src: PC_PDB_2019 (TESForm)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_ALIVE
 };
 
 // src: PC_PDB_2019 (TESForm, Actor vtable slots)

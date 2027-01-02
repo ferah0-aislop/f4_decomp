@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "FLY_STATE.h"
 
 // @f4 0x141185ca0
 namespace f4m_141185ca0 {
@@ -210,9 +211,6 @@ uint64_t FUN_141185fc0(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141185ff0
 namespace f4m_141185ff0 {
-enum FLY_STATE {
-    kFlyStateNone = 0
-};
 
 struct MemberFuncExpr {
     void* pFunc;

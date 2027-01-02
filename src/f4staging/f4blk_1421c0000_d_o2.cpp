@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "Scaleform_Render_StateType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1421cd010
 namespace f4m_1421cd010 {
@@ -732,7 +733,8 @@ class Cxform { public: float M[2][4]; Cxform& operator=(const Cxform& c) { const
 
 using ::Scaleform::Render::StateType;
 using ::Scaleform::Render::State_BlendMode;
-enum BlendMode { Blend_None = 0 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_None;
 
 class StateData { public: class Interface; };
 class State {

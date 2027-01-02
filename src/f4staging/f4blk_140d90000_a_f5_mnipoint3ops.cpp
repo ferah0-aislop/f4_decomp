@@ -9,6 +9,8 @@
 #include <intrin.h>
 #include "BSPointerHandle.h"
 #include "BGSLocation.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d9a170
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -127,8 +129,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 
-enum SIT_SLEEP_STATE {};
-enum PROCESS_TYPE {};
 
 class ProcessLists {
 public:

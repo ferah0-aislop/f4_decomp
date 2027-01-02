@@ -1,12 +1,12 @@
 #include "f4_common.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
 class Actor;
 class BGSDialogueBranch;
 class BSFixedString;
-enum DIALOGUE_SUBTYPE {};
-enum DIALOGUE_TYPE {};
 class PlayerCharacter;
 class TESObjectREFR;
 class UI;

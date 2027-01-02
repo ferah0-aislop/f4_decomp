@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 
 // @f4 0x140e39650
@@ -14,16 +16,6 @@ class TESPackage;
 class BSFaceGenAnimationData;
 
 
-
-enum PTYPE
-{
-    PTYPE_FOLLOW = 1
-};
-
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REFERENCE = 0
-};
 
 class PackageTarget
 {

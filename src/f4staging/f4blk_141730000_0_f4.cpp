@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141730000
 namespace f4m_141730000 {
@@ -241,15 +242,6 @@ namespace BShkbUtils
         bool bResetCurrentMatchLocalTime;
     };
 }
-
-// src: PDB 1.10.155 (enumeration hkbNodeType; the values the code uses)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_BLENDER_GENERATOR = 3,
-    HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR = 5,
-    HKB_NODE_TYPE_LAYER_GENERATOR = 10,
-    HKB_NODE_TYPE_BS_GAMEBRYO_SEQUENCE_GENERATOR = 15
-};
 
 // src: PDB 1.10.155 (class, base and virtual slots 4 to 6; the size, 0x30)
 class hkbBindable : public hkReferencedObject

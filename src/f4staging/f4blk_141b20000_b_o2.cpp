@@ -7,6 +7,7 @@
 #include <new>
 #include <type_traits>
 #include "BSFixedString.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x141b2b020
 namespace f4m_141b2b020 {
@@ -716,8 +717,7 @@ void FUN_141b2b9e0(BSTArrayContext* a_this, uint32_t aiIndex, uint32_t aiHowMany
 namespace f4m_141b2ba40 {
 namespace UserEvents {
 // Stand-in: its values are not used here.
-enum INPUT_CONTEXT_ID {
-};
+using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)

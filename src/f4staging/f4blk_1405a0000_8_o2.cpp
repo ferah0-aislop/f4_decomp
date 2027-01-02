@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405a0000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "ChunkID.h"
 
 
 // @f4 0x1405a80a0
@@ -590,25 +591,6 @@ TESIdleForm* TESIdleForm::FUN_1405a86e0(bool deep, RemapMap* map)
 
 // @f4 0x1405a8900
 namespace f4m_1405a8900 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_CTDA = 0x41445443,
-    CHUNK_ANAM = 0x4D414E41,
-    CHUNK_ENAM = 0x4D414E45,
-    CHUNK_GNAM = 0x4D414E47,
-};
 
 class TESFile
 {

@@ -9,6 +9,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1413bf010
 namespace f4m_1413bf010 {
@@ -1224,7 +1225,8 @@ struct BSIntrusiveRefCounted
 
 namespace BSStorageDefs
 {
-    enum ErrorCode { kNone = 0 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNone;
 
     enum SeekMode { kBegin = 0 };
 

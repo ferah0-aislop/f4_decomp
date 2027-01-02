@@ -6,6 +6,7 @@
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include "NiPointer.h"
 #include "TESForm.h"
+#include "DETECTION_PRIORITY.h"
 
 // src: PC_PDB_2019 0x1411f9c80 (function name, parameter names, local names)
 // src: PC_PDB_2019 (class, base, member, method and parameter names, layouts and slots)
@@ -83,12 +84,6 @@ public:
     CombatState* pCombatState;
     uint8_t unknown050[0x1C];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
-};
-
-// src: PDB 1.10.155 (the enumeration, the enumerator used here)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NORMAL = 3
 };
 
 // src: PC_PDB_2019 (members, the two named methods); the pad up to pCombatController at 0x328 is unproven

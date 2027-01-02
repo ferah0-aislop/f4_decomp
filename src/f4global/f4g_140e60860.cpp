@@ -16,6 +16,8 @@
 #include "ExtraDataList.h"
 #include "TESObjectCELL.h"
 #include "BSAutoReadLock.h"
+#include "BIPED_OBJECT.h"
+#include "SIT_SLEEP_STATE.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -130,7 +132,6 @@ public:
 extern BGSEquipIndex DAT_1458e2998;
 extern BSFixedString DAT_1458d5338;
 
-enum BIPED_OBJECT { kWeapon = 41 };
 class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
@@ -250,7 +251,6 @@ inline const BipedPointer& GetBiped(Actor* actor, bool firstPerson)
 
 // src: PC_PDB_2019 0x140e60860
 enum IO_TASK_PRIORITY { kDefaultPriority, kImmediate = 7 };
-enum SIT_SLEEP_STATE { kClearState = 9 };
 unsigned short FUN_140e749a0(const AIProcess*); // GetAll3DUpdateFlags
 bool FUN_140e2a340(const AIProcess*); // QUpdateEditorDeadActorModel
 void FUN_140e74960(AIProcess*); // ClearAll3DUpdateFlags

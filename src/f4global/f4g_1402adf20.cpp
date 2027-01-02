@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "NiUpdateData.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "COL_LAYER.h"
 
 class BSFixedString {
 public:
@@ -30,10 +31,6 @@ extern __declspec(thread) bool DAT_146a8d539;
 
 namespace BGSBodyPartDefs {
 }
-
-enum COL_LAYER {
-    kColLayer_Unidentified = 0
-};
 
 namespace hknpMotionPropertiesId {
     enum Preset {

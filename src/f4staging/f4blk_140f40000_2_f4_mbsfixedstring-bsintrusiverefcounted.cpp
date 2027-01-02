@@ -13,6 +13,7 @@
 #include "BGSEquipIndex.h"
 #include "BSPointerHandleManager.h"
 #include "TBO_InstanceData.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f42fe0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -32,25 +33,6 @@ class BGSAttackData;
 class BGSDefaultObjectManager : public TESForm {
 public:
   BGSAction *objects[394];
-};
-enum DEFAULT_OBJECT {
-  LeftAttack = 33,
-  RightAttack = 37,
-  DualAttack = 41,
-  Activate = 43,
-  LeftPowerAttack = 58,
-  RightPowerAttack,
-  DualPowerAttack,
-  RightSyncAttack = 62,
-  Reload = 108,
-  Melee = 112,
-  FireSingle,
-  FireCharge,
-  FireChargeHold,
-  FireAuto,
-  FireEmpty,
-  BeginLoopingActivate = 374,
-  EndLoopingActivate
 };
 class ActionInput {
 public:

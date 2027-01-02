@@ -3,6 +3,7 @@
 #include <string.h>
 #include <new>
 #include "Scaleform_Render_RenderTargetUse.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // src: PC_PDB_2019 0x14214dcb0 (function name, local names)
 // src: PDB 1.10.155 (class, struct and member names, layouts and virtual slots of the stand-in types; the gaps are named by offset)
@@ -177,27 +178,6 @@ namespace Scaleform
 
     namespace Render
     {
-        // src: PDB 1.10.155 (enum BlendMode)
-        enum BlendMode
-        {
-            Blend_None = 0,
-            Blend_Normal = 1,
-            Blend_Layer = 2,
-            Blend_Multiply = 3,
-            Blend_Screen = 4,
-            Blend_Lighten = 5,
-            Blend_Darken = 6,
-            Blend_Difference = 7,
-            Blend_Add = 8,
-            Blend_Subtract = 9,
-            Blend_Invert = 10,
-            Blend_Alpha = 11,
-            Blend_Erase = 12,
-            Blend_Overlay = 13,
-            Blend_HardLight = 14,
-            Blend_Overwrite = 15,
-            Blend_OverwriteAll = 16
-        };
 
         // src: PDB 1.10.155 (class BlendState: only the test for the modes that need a target of their own is used here)
         struct BlendState

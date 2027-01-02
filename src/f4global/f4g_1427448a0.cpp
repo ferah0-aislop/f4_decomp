@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "MEM_CONTEXT.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 inline void ourFree(void* aPtr) {
     MemoryManager::Instance().Deallocate(aPtr, false);
@@ -73,11 +74,6 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    NONE = 0,
-    FAILED = 1,
-    NOTSUPPORTED = 2
-};
 }
 
 class BSStorage {

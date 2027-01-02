@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "NiPoint3A.h"
+#include "COL_LAYER.h"
 
 // @f4 0x141d9bc60
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -93,7 +94,6 @@ public:
   CFilter GetCollisionFilterInfo() const;
   bool GetLinearVelocity(hkVector4f &) const;
 };
-enum COL_LAYER { L_CHARCONTROLLER = 0x1e };
 // The anonymous layer lookup writes the controller layer through its reference.
 extern bool FUN_141d9fa60(COL_LAYER &layer);
 // SetAt takes the table kernel following the map policy. Both table calls use

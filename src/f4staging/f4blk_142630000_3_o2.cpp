@@ -6,6 +6,7 @@
 #include <memory>
 #include <stdexcept>
 #include <intrin.h>
+#include "bnet_Platform.h"
 
 // @f4 0x1426330e0
 namespace f4m_1426330e0 {
@@ -639,7 +640,7 @@ class HttpResponseInfo;
 template <class T> class UniquePtr {};
 template <class T> class Count {};
 template <class A, class B> class Callback {};
-enum Platform { kZero = 0 };
+using ::bnet::Platform;
 template <class Cb>
 class HttpRequest : public HttpRequestBase_142633960 {
 public:

@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "ExtraDataList.h"
 #include "BSPointerHandleManager.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1405997e0
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -42,8 +44,6 @@ class MenuTopicManager;
 class PlayerCharacter;
 class HandleManager;
 
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 enum SCENE_ACTION_TYPE {};
 
 class BSSoundHandle

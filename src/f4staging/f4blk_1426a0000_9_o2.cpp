@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <utility>
+#include "bnet_Platform.h"
 
 // @f4 0x1426a9010
 namespace f4m_1426a9010 {
@@ -898,10 +899,7 @@ extern "C" void FUN_1425949a0(void*, const char*, unsigned __int64) throw(...);
 
 namespace bnet
 {
-    enum Platform : int
-    {
-        PlatformUnknown
-    };
+    using ::bnet::Platform;
 
     struct MediaImageFile
     {

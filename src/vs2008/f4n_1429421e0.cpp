@@ -1,7 +1,6 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
-
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_DEFAULT = 0 };
+#include "_NVAPI_MODULE_ID.h"
 
 extern "C" int DAT_146734df0[];
 extern "C" void* DAT_146735188;

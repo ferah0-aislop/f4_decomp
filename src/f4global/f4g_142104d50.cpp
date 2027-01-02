@@ -1,6 +1,8 @@
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 //      this one function needs)
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on IRound (Kernel/SF_Alg.h:57).
@@ -705,12 +707,6 @@ using Render::PointF;
 using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::Matrix4F;
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
 template <UInt32 shift>
 inline int G_Get3WayFlag(UInt32 value)
 {
@@ -725,31 +721,6 @@ inline bool G_Is3WayFlagTrue(UInt32 value)
 }}
 namespace Scaleform { namespace Render {
 class FilterSet;
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
 }}
 namespace Scaleform { namespace GFx {
 class FileTypeConstants

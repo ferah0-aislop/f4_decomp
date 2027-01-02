@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 class BSInputEnableManager;
 class ControlMap;
@@ -7,7 +8,6 @@ class PlayerCamera;
 class PlayerControls;
 class UI;
 namespace UserEvents {
-enum INPUT_CONTEXT_ID {};
 enum SENDER_ID {};
 }
 class BSInputEnableManager {

@@ -7,6 +7,8 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140ca3160
 namespace f4m_140ca3160 {
@@ -157,8 +159,6 @@ class AIProcess;
 class Actor;
 class BGSDialogueBranch;
 
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 enum SCENE_ACTION_PLAYER_RESPONSE_TYPE {};
 
 // src: RTTI (Actor)

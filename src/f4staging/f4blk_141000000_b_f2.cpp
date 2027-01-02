@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <float.h>
+#include "ACTOR_STANCE.h"
 
 // @f4 0x14100bba0
 namespace f4m_14100bba0 {
@@ -12,8 +13,6 @@ public:
     return x == pt.x && y == pt.y && z == pt.z;
   }
 };
-
-enum ACTOR_STANCE { ACTOR_STANCE_COUNT = 5 };
 
 template <class T> class CombatFlagsT {
 public:

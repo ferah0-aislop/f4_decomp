@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x140a3c050
 namespace f4m_140a3c050 {
@@ -439,14 +440,6 @@ public:
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
     void* spExtraList;                      // 100
     uint64_t unk108;                        // 108
-};
-
-// src: PC_PDB_2019 (ACTOR_LIFE_STATE)
-// src: modding-community layout (the values; only the ones named here are used)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3
 };
 
 // src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)

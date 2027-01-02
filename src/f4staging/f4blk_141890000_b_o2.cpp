@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
+#include "hkbNodeType.h"
 
 // @f4 0x14189b010
 namespace f4m_14189b010 {
@@ -73,8 +75,6 @@ class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
-enum hkJobType {};   // enumerators are not in the PDB facts
-enum hkbNodeType {};   // enumerators are not in the PDB facts
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
 class hkbBindable : public hkReferencedObject
 {
@@ -898,8 +898,6 @@ class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
 class hkbWorld;
-enum hkJobType {};   // enumerators are not in the PDB facts
-enum hkbNodeType {};   // enumerators are not in the PDB facts
 // havok/source/behavior/behavior/node/hkbbindable.h:30  (size 0x30)
 class hkbBindable : public hkReferencedObject
 {

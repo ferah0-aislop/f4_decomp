@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "BGSLoadGameBuffer.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406f96a0
 namespace f4m_1406f96a0 {
@@ -168,11 +169,6 @@ class IAITarget
 {
 public:
     virtual void Reserved00();
-};
-
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REFERENCE = 0
 };
 
 class PackageTarget

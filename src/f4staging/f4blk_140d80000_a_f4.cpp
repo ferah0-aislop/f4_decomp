@@ -15,6 +15,12 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectCELL.h"
 #include "HandleManager.h"
+#include "COMMAND_TYPE.h"
+#include "DEFAULT_OBJECT.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140d8a6d0
 namespace f4m_140d8a6d0 {
@@ -119,8 +125,6 @@ public:
     uint32_t GetStackCount() const;
     const Stack* GetStackAt(uint32_t auiIndex) const;
 };
-
-enum ITEM_REMOVE_REASON { ITEM_REMOVE_DROPPING = 3 };
 
 
 class TESForm {
@@ -396,11 +400,6 @@ class TBO_InstanceData;
 class CombatTargetSelector;
 class NiAVObject;
 
-enum COMMAND_TYPE {};
-enum DEFAULT_OBJECT {};
-enum PACKAGE_OBJECT_TYPE {};
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 enum EXTRA_FLAGS_ENUM {};
 
 class ExtraDataList

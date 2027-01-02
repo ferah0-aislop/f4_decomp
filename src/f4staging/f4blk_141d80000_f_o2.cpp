@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141d8f480
 namespace f4m_141d8f480 {
@@ -406,10 +407,8 @@ extern "C" int FUN_141d8f8f0(Cls_141d8f8f0* self, Cls_141d8f8f0_b* other)
 namespace f4m_141d8f980 {
 
 namespace BSVisit {
-enum BSVisitControl {
-    BSVisit_Continue = 0,
-    BSVisit_Stop = 1,
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVisit_Continue;
 }
 
 class hknpBody;

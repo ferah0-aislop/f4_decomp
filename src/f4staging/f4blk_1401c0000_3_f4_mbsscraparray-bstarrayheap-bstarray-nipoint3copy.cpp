@@ -20,6 +20,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "TESModel.h"
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401c3a10
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -55,18 +57,11 @@ public:
     BSPointerHandle(const BSPointerHandle& aRhs) { this->iBits = aRhs.iBits; }
 };
 
-enum BIPED_OBJECT
-{
-    BIPED_OBJECT_NONE = -1
-};
-
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
+    using ::BSVisit::BSVISIT_STOP;
 }
 
 namespace BSContainer

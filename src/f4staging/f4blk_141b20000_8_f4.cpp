@@ -5,6 +5,7 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include "INPUT_DEVICE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x141b282d0
 namespace f4m_141b282d0 {
@@ -92,7 +93,7 @@ inline ArrayReverseIterator<T> ArrayREnd(BSTArray<T, Allocator>& arArray)
 }
 
 namespace UserEvents {
-    enum INPUT_CONTEXT_ID { };
+    using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 class ControlMap {

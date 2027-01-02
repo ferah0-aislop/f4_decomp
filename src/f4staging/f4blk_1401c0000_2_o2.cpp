@@ -5,6 +5,7 @@
 #include "TESBoundObject.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BIPED_OBJECT.h"
 
 // @f4 0x1401c2420
 namespace f4m_1401c2420 {
@@ -16,8 +17,6 @@ class NiLight;
 template <class T> class NiPointer;
 class TESObjectREFR;
 class BipedAnim;
-
-enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
 

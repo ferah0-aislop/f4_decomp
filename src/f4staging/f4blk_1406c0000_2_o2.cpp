@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "TESBoundObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x1406c2340
 namespace f4m_1406c2340 {
@@ -184,10 +185,6 @@ private:
 };
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
-
-enum PACK_TARG_TYPE {
-    kTargetReference
-};
 
 class PackageTarget {
 public:

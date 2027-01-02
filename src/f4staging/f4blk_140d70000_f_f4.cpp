@@ -10,6 +10,8 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IKeywordFormBase.h"
+#include "COMMAND_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d7f1f0
 namespace f4m_140d7f1f0 {
@@ -418,13 +420,6 @@ private:
     }
 };
 
-enum SIT_SLEEP_STATE
-{
-    kNormal = 0,
-    kSitting = 3,
-    kSleeping = 7,
-};
-
 struct ActorState;
 struct ActorStateVirtuals
 {
@@ -442,11 +437,6 @@ class bhkCharacterController
 public:
     unsigned char controllerData[0x300];
     unsigned flags;
-};
-
-enum COMMAND_TYPE
-{
-    kNoCommand = 0,
 };
 
 enum PROCESS_LEVEL : unsigned

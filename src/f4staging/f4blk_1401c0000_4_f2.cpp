@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiRTTI.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401c4b90
 namespace f4m_1401c4b90 {
@@ -311,9 +312,8 @@ extern "C" void FUN_140ebabb0(PlayerCharacter* player, const NiPointer<NiLight>&
 
 namespace BSVisit {
     // src: PC_PDB_2019 scene graph visitor return type.
-    enum BSVisitControl {
-        kContinue
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
 }
 
 // src: PC_PDB_2019 0x1401c4b90

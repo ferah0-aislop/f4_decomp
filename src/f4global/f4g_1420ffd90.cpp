@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <type_traits>
+#include "Scaleform_GFx_FocusMovedType.h"
 
 namespace Scaleform
 {
@@ -79,11 +80,6 @@ namespace Scaleform
 
     namespace GFx
     {
-        // src: PC_PDB_2019 QueueSetFocusTo signature
-        enum FocusMovedType
-        {
-            GFx_FocusMovedByKeyboard = 2
-        };
 
         // src: PC_PDB_2019 DisplayObjectBase::GetType
         enum CharacterDefType

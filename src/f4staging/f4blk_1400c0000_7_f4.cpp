@@ -7,6 +7,7 @@
 #include "BSTArray_inst.h"
 #include "NiNode.h"
 #include "MEM_CONTEXT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1400c7a00
 namespace f4m_1400c7a00 {
@@ -347,9 +348,7 @@ namespace bhkUtilFunctions
 
 namespace BSVisit
 {
-	enum BSVisitControl
-	{
-	};
+	using ::BSVisit::BSVisitControl;
 }
 
 // The lambda of this function, written out as the closure the compiler

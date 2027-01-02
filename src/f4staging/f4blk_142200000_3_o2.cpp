@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_GFx_TagType.h"
 
 // @f4 0x142203810
 namespace f4m_142203810 {
@@ -551,10 +552,8 @@ public:
 namespace Scaleform { namespace GFx {
 
 // SWF tag codes; the color readers only care where the alpha tags begin.
-enum TagType
-{
-    Tag_DefineShape2 = 0x16
-};
+using ::Scaleform::GFx::TagType;
+using ::Scaleform::GFx::Tag_DefineShape2;
 
 class Stream
 {

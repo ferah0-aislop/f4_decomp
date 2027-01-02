@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14147a800
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -62,7 +63,8 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer;
 }
 

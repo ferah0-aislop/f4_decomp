@@ -10,6 +10,9 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "IO_TASK_PRIORITY.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "PROCESS_TYPE.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140d744b0
 namespace f4m_140d744b0 {
@@ -406,11 +409,6 @@ class TESObjectREFR;
 class NiAVObject;
 class NiPoint3;
 
-enum RESET_3D_FLAGS : unsigned {
-    kResetModel = 0x01,
-    kResetSkin = 0x80
-};
-enum ITEM_REMOVE_REASON : int { kRemoveForFarSkin = 0 };
 
 class AIProcess {
 public:
@@ -1134,15 +1132,6 @@ public:
     AIProcess();
 
     char pad000[0xe8];
-};
-
-// src: PC_PDB_2019 (PROCESS_TYPE)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
 };
 
 // src: PC_PDB_2019 (ProcessLists)

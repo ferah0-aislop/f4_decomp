@@ -5,6 +5,7 @@
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 
 // @f4 0x142187440
@@ -713,7 +714,7 @@ private:
     VU      value;
 };
 template <int Stat> class RefCountCollector;
-enum Boolean3 { undefined3, true3, false3 };
+using ::Scaleform::GFx::AS3::Boolean3;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

@@ -8,6 +8,7 @@
 #include "BGSObjectInstance.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1403fe040
 namespace f4m_1403fe040 {
@@ -834,7 +835,6 @@ void FUN_1403fe6b0(TESForm* form)
 
 // @f4 0x1403fe6d0
 namespace f4m_1403fe6d0 {
-enum ITEM_REMOVE_REASON : int {};
 struct TESObjectREFR;
 struct Item;
 struct Object;

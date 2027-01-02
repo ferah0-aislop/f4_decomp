@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
+#include "COL_LAYER.h"
 
 // @f4 0x140fd5070
 namespace f4m_140fd5070 {
@@ -209,14 +210,6 @@ public:
 };
 
 class TESBoundObject : public TESForm {};
-
-// Collision layer indices; the names are the game's own layer name strings, in their order.
-enum COL_LAYER
-{
-    L_TRIGGER = 12,
-    L_PROJECTILEZONE = 23,
-    L_GASTRAP = 24
-};
 
 class TESDescription
 {

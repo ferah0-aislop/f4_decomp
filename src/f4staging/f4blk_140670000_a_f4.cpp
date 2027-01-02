@@ -15,6 +15,7 @@
 #include "NiUpdateData.h"
 #include "MEM_CONTEXT.h"
 #include "BS_TASK_STATE.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14067adc0
 namespace f4m_14067adc0 {
@@ -492,7 +493,7 @@ void FUN_14067b970(TESNPC *,NiPointer<BSFaceGenNiNode> &,FaceGeomHandle &,bool,b
 void FUN_14067b540(TESNPC *,NiAVObject *);
 // PDB helper_func_cdecl metadata identifies a captureless closure; no fields are read by the visitor.
 struct EmptyAttachVisitor {};
-namespace BSVisit { enum BSVisitControl : int {}; }
+namespace BSVisit { using ::BSVisit::BSVisitControl; }
 BSVisit::BSVisitControl FUN_14067c6e0(NiAVObject *,const EmptyAttachVisitor &);
 const TESNPC *FUN_1405b3770(const TESNPC *); // TESNPC::GetRootFaceNPC, proper binding absent.
 void FUN_1428201d0(NiAVObject *); // BSShaderUtil::ClearRenderPasses, proper binding absent.

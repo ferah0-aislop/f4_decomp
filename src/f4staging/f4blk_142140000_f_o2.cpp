@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <d3d11.h>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x14214f0c0
 namespace f4m_14214f0c0 {
@@ -763,7 +764,13 @@ namespace f4m_14214f8a0 {
 extern unsigned char DAT_14657d42c;
 namespace Scaleform {
 namespace Render {
-enum BlendMode { BlendLayer=2, BlendLighten=5, BlendDarken, BlendDifference, BlendOverlay=13, BlendHardLight };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::BlendLayer;
+using ::Scaleform::Render::BlendLighten;
+using ::Scaleform::Render::BlendDarken;
+using ::Scaleform::Render::BlendDifference;
+using ::Scaleform::Render::BlendOverlay;
+using ::Scaleform::Render::BlendHardLight;
 template<class T> class Matrix2x4 { public: T M[2][4]; };
 class Texture;
 struct VertexFormat;

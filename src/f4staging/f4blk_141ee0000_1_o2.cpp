@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141ee16b0
 namespace f4m_141ee16b0 {
@@ -341,8 +342,6 @@ __m128 FUN_141ee1b40(float r)
 namespace f4m_141ee1c60 {
 // src: PC_PDB_2019 0x141ee1c60 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
-
-enum hkbNodeType {};
 
 class hkbNode
 {

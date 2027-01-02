@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141eee000
 namespace f4m_141eee000 {
@@ -510,7 +511,6 @@ void hkArray<hkbGenerator*, hkContainerHeapAllocator>::setSize(int size, hkbGene
 
 // @f4 0x141eee420
 namespace f4m_141eee420 {
-enum hkbNodeType { HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT = 0x32 };
 template <class T>
 class hkArray {
 public:
@@ -812,8 +812,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobType {};
-enum hkbNodeType {};
 class hkbBindable : public hkReferencedObject
 {
 public:

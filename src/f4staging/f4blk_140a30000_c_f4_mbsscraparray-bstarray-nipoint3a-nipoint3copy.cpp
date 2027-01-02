@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
+#include "VisitAction.h"
 
 // @f4 0x140a3c260
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -156,11 +157,6 @@ extern void FUN_140a3d0f0(BSTArray<unsigned, BSTArrayHeapAllocator>& arArray,
 enum MarkerIconTypes
 {
     MARKER_ICON_LOCATION = 5
-};
-enum VisitAction
-{
-    Stop,
-    Continue
 };
 struct LocationFilter
 {

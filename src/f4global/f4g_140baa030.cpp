@@ -14,6 +14,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -812,9 +813,6 @@ void Update();
 }
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID {
-    ICID_31 = 31
-};
 }
 
 class ControlMap {

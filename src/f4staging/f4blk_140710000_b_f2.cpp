@@ -4,6 +4,8 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "TESObjectCELL.h"
+#include "PACK_LOC_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x14071b6f0
 namespace f4m_14071b6f0 {
@@ -284,11 +286,6 @@ public:
     TESForm* pObjectReference;  // e0
 };
 
-// src: PC_PDB_2019 (SIT_SLEEP_STATE)
-enum SIT_SLEEP_STATE
-{
-};
-
 // src: symbol map (ActorState)
 class ActorState
 {
@@ -336,11 +333,6 @@ public:
     AIProcess* currentProcess;  // 300
     uint8_t pad308[0x43c - 0x308];
     uint32_t uiBoolBits;        // 43c
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageLocation)

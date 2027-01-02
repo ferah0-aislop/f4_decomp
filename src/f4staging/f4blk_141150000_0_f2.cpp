@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "COMBAT_PATH_STATE.h"
+#include "FLY_STATE.h"
 
 // @f4 0x141150870
 namespace f4m_141150870 {
@@ -109,17 +110,6 @@ public:
     unsigned int bForceSneak : 1;
     unsigned int bHeadTracking : 1;
     unsigned int uiStateFlags;
-};
-
-// The flight states an actor can be in.
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5
 };
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)

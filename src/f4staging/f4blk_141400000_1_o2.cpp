@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141401220
 namespace f4m_141401220 {
@@ -342,10 +343,8 @@ bool RagdollFunctor::FUN_1414016e0(LoadBuffer* buffer, void* unused, HandlePolic
 namespace f4m_141401a00 {
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: PC_PDB_2019 (BSStorageDefs::StreamBuffer)
 struct StreamBuffer

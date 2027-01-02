@@ -19,6 +19,7 @@
 #include "BSReadWriteLock.h"
 #include "IKeywordFormBase.h"
 #include "IO_TASK_PRIORITY.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x1409d0050
 namespace f4m_1409d0050 {
@@ -30,13 +31,6 @@ enum SEX
 {
     kMale = 0,    // names guessed
     kFemale = 1
-};
-
-// Only the values this function uses; names guessed.
-enum PROCESS_TYPE
-{
-    kProcessMiddleHigh = 1,  // the process levels below the highest start here
-    kProcessValue4 = 4       // meaning unknown
 };
 
 

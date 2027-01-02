@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x14040c270
 namespace f4m_14040c270 {
@@ -344,8 +345,6 @@ class TESFullName {
 public:
     static const char* GetFullName(const TESForm* form);
 };
-
-enum COMMAND_TYPE { kPickUpObject = 6 };
 
 class AIProcess {
 public:

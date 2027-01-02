@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412fa740
 namespace f4m_1412fa740 {
@@ -260,9 +261,8 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kErrorNone = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kErrorNone;
 }
 
 class BSStorage {
@@ -667,9 +667,8 @@ public:
 };
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kErrorNone = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kErrorNone;
 }
 
 class BSStorage {

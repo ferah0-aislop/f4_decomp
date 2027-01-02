@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x141f70320
 namespace f4m_141f70320 {
@@ -106,10 +107,6 @@ inline const hkbAnimationBindingSet* hkbCharacter::getAnimationBindingSet() cons
 class hkbContext {
 public:
     hkbCharacter* m_character;
-};
-
-enum hkbNodeType {
-    HKB_NODE_TYPE_CLIP_GENERATOR = 4
 };
 
 class hkbNode : public hkReferencedObject {

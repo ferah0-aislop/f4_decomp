@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
 #include "NiColorA.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140265000
 namespace f4m_140265000 {
@@ -1179,7 +1180,9 @@ public:
 };
 
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 }
 
 namespace BSVisit {

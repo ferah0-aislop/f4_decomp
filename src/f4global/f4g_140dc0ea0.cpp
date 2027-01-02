@@ -10,6 +10,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "RESET_3D_FLAGS.h"
 
 class Actor;
 class AIProcess;
@@ -387,13 +388,6 @@ protected:
     TESForm* pEditorLocForm;
     BGSLocation* pEditorLocation;
     AIProcess* pCurrentProcess;
-};
-
-// src: reasoned name from the model update calls.
-enum RESET_3D_FLAGS {
-    kResetModel = 0x01,
-    kResetEquipment = 0x10,
-    kResetDismemberment = 0x800
 };
 
 class AIProcess {

@@ -13,6 +13,8 @@
 #include "BSPathingLocation.h"
 #include "NiPoint3A.h"
 #include "TESWorldSpace.h"
+#include "DEFAULT_OBJECT.h"
+#include "FLY_STATE.h"
 
 // @f4 0x140dac090
 namespace f4m_140dac090 {
@@ -499,9 +501,6 @@ class BGSAction;
 class TESIdleForm;
 class TESConditionItem;
 
-// src: reasoned name for the flight state set after a failed hover action.
-enum FLY_STATE { kFlyStateHovering = 3 };
-
 extern "C" void FUN_141b41ca0(BSFixedString*);
 extern "C" void FUN_141b41e60(BSFixedString*);
 extern "C" BSFixedString& FUN_141b41ed0(BSFixedString*, const BSFixedString&);
@@ -595,9 +594,6 @@ class BSTSingletonImplicit {
 public:
     static T& QInstance();
 };
-
-// src: Actor::StopHover, with the start-hover action index inferred from its slot.
-enum DEFAULT_OBJECT { kActionStartHover = 0x4f, kTotalDefaultObjects = 0x18a };
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:

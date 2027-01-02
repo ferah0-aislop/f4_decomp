@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141338b00
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -18,10 +19,8 @@ namespace f4m_141338b00 {
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage

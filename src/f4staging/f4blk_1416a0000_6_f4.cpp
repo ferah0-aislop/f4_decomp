@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "VisitAction.h"
 
 // @f4 0x1416a6b70
 namespace f4m_1416a6b70 {
@@ -117,7 +118,6 @@ struct LoadingIdleAnimData {
   ~LoadingIdleAnimData();
 };
 
-enum VisitAction { Stop, Continue };
 struct IdleVisitor {
   VisitAction operator()(LoadedIdleAnimData &item, bool &remove) const {
     remove = item.uiTemplate == 0xffffffffu;

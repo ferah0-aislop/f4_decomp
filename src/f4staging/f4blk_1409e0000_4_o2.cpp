@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include "BSEventNotifyControl.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x1409e4060
 namespace f4m_1409e4060 {
@@ -832,10 +833,6 @@ extern "C" void FUN_1409e4db0(TargetStruct* self, uint32_t* src)
 
 // @f4 0x1409e4dc0
 namespace f4m_1409e4dc0 {
-enum ACTOR_LIFE_STATE
-{
-	ACTOR_LIFE_STATE_ALIVE = 0
-};
 
 template <class T>
 class BSTOptional

@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140ff2140
 namespace f4m_140ff2140 {
@@ -691,13 +692,6 @@ public:
     uint8_t ucStance;                   // 0
     uint8_t ucStanceModifier;           // 1
     bool bMirrored;                     // 2
-};
-
-// src: PC_PDB_2019 (ACTOR_LOS_LOCATION)
-// src: reasoned name (the enumerator: only its value 2 is known)
-enum ACTOR_LOS_LOCATION
-{
-    ACTOR_LOS_LOCATION_2 = 2
 };
 
 // src: PC_PDB_2019 (CombatUtilities)

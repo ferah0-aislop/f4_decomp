@@ -12,6 +12,7 @@
 #include "NiBound.h"
 #include "NiNode.h"
 #include "NiObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14284ef00
 namespace f4m_14284ef00 {
@@ -98,7 +99,9 @@ public:
   }
 };
 namespace BSVisit {
-enum BSVisitControl { Continue, Stop };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::Continue;
+using ::BSVisit::Stop;
 struct DrawWorldGeometryFunctor {
 
   BSVisitControl operator()(NiAVObject *object) const {

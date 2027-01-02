@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140a92350
 namespace f4m_140a92350 {
@@ -328,7 +329,9 @@ const HUDModeType& QActivateTypeMode();
 void FUN_140ae2030(const HUDModeType&);  // Remove the active HUD mode.
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kQuickContainer = 0x19, kQuickContainerAlternate = 0x1c };
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::kQuickContainer;
+using ::UserEvents::kQuickContainerAlternate;
 }
 
 class ControlMap {

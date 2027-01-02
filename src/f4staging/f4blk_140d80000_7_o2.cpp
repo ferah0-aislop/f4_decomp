@@ -1,6 +1,9 @@
 // src/f4staging/f4blk_140d80000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 
 // @f4 0x140d87060
@@ -882,9 +885,6 @@ typedef uint64_t vfunc_t(...);
 
 class AIProcess;
 class Actor;
-enum PACK_LOC_TYPE {};
-enum PACK_TARG_TYPE {};
-enum PTYPE {};
 class PackageLocation;
 class PackageTarget;
 class TESObjectREFR;

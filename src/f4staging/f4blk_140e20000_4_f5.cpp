@@ -12,6 +12,8 @@
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e246e0
 namespace f4m_140e246e0 {
@@ -38,31 +40,6 @@ class TBO_InstanceData;
 enum ENUM_FORM_ID
 {
     ACHR_ID = 0x41
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators used)
-enum ATTACK_STATE_ENUM : int
-{
-    ATTACK_STATE_NONE = 0,
-    ATTACK_STATE_DRAW = 1,
-    ATTACK_STATE_BOW_DRAW = 8,
-    ATTACK_STATE_BOW_DRAWN = 10,
-    ATTACK_STATE_BOW_RELEASING = 11,
-    ATTACK_STATE_FIRE = 15,
-    ATTACK_STATE_FIRED = 0x11
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators used)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_LEFTATTACK = 0x21,
-    DO_ACTION_LEFTRELEASE = 0x23,
-    DO_ACTION_JUMP = 0x2c,
-    DO_ACTION_SPRINT_START = 0x36,
-    DO_ACTION_SPRINT_STOP = 0x37,
-    DO_ACTION_FIRESINGLE = 0x71,
-    DO_ACTION_FIRECHARGEHOLD = 0x73,
-    DO_ACTION_THROW = 0x76
 };
 
 // src: PDB 1.10.155 (enumeration, the enumerator used)

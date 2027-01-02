@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "ForEachResult.h"
 
 // @f4 0x1401ff400
 namespace f4m_1401ff400 {
@@ -17,11 +18,6 @@ public:
 
 class NiObjectNET;
 class NiExtraData;
-
-// What a ForEach call tells its array: go on or stop.
-enum ForEachResult
-{
-};
 
 // src: PDB 1.10.155
 // The filter a ForEachParent call applies: the keyword a parent must carry (none when empty), and where the answer goes.

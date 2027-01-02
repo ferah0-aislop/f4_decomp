@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_TagType.h"
 
 // src: PC_PDB_2019 0x14212d770 (function name, parameter names pfilename, pinfo, getTagCount and loadConstants, local names fileName, loc, fileDataKey and pi)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
@@ -340,12 +341,6 @@ class LogBase
 {
 public:
     virtual ~LogBase();
-};
-
-// src: PDB 1.10.155 (enumeration, the first tag)
-enum TagType
-{
-    Tag_End = 0
 };
 
 // src: PDB 1.10.155 (class, the empty base of the file type constants, the first file format)

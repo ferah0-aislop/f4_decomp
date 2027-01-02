@@ -12,6 +12,7 @@
 #include "IKeywordFormBase.h"
 #include "NiPoint3.h"
 #include <new>
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140e16230
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -47,13 +48,8 @@ struct DialogueResponse;
 struct TrapData;
 struct TrapEntry;
 struct TargetEntry;
-enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
 enum EQUIP_TYPE {};
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0
-};
 
 namespace BGSInventoryListEvent
 {

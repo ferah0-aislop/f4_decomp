@@ -7,6 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412e91b0
 namespace f4m_1412e91b0 {
@@ -422,11 +423,9 @@ namespace BSContainer
 // BSStorage::FlushStreamBuffer (0x140455910) and BSStorage::PrepareStreamBuffer (0x140466520))
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-        kError = 1
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
+    using ::BSStorageDefs::kError;
 
     class StreamBuffer
     {

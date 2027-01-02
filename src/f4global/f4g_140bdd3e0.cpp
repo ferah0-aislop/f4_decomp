@@ -35,6 +35,9 @@
 #include "IO_TASK_PRIORITY.h"
 #include "MEM_CONTEXT.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 extern const __m128 DAT_142c4a520;   // infinity in every lane
 
@@ -107,15 +110,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-enum BIPED_OBJECT
-{
-};
-enum RESET_3D_FLAGS
-{
-};
-enum ITEM_REMOVE_REASON
-{
-};
 template <class TObject> struct BSTSmartPointerIntrusiveRefCount;
 template <class TObject, template <class> class TRefCount> class BSTSmartPointer;
 namespace MagicSystem

@@ -13,6 +13,7 @@
 #include "BSReadWriteLock.h"
 #include "BSPointerHandle.h"
 #include "BSAutoWriteLock.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141326740
 namespace f4m_141326740 {
@@ -194,7 +195,8 @@ void FUN_141326bb0(InventoryEventHandler* handler)
 // @f4 0x141326cb0
 namespace f4m_141326cb0 {
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 struct StreamBuffer {
   void *pStart;
   void *pEnd;

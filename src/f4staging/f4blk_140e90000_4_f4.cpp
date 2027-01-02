@@ -19,6 +19,8 @@
 #include "IKeywordFormBase.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e941d0
 namespace f4m_140e941d0 {
@@ -39,11 +41,6 @@ protected:
 
 private:
     uint8_t magicTargetData[0x10];
-};
-
-enum SIT_SLEEP_STATE {
-    kSitting = 3,
-    kSleeping = 7
 };
 
 class ActorState {
@@ -450,11 +447,6 @@ public:
     CFilter GetCollisionFilter() const;
 };
 
-enum COL_LAYER
-{
-    COL_LAYER_33 = 0x21   // enumerator name unknown
-};
-
 namespace bhkUtilFunctions
 {
     void SetLayerAndGroup(NiAVObject* apObject, COL_LAYER aeLayer, unsigned int auiGroup);
@@ -583,8 +575,6 @@ class NiTransform;
 class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;
-
-enum COL_LAYER { COL_LAYER_33 = 33 };
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* p) { _InterlockedIncrement((long*)&p->uiRefCount); }

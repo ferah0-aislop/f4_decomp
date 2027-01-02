@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKind.h"
 #include "Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "Scaleform_GFx_AS3_Boolean3.h"
 
 // @f4 0x1420e80b0
 #pragma push_macro("SF_INLINE")
@@ -1562,12 +1563,10 @@ namespace Scaleform
 
             }
 
-            enum Boolean3
-            {
-                undefined3,
-                true3,
-                false3
-            };
+            using ::Scaleform::GFx::AS3::Boolean3;
+            using ::Scaleform::GFx::AS3::undefined3;
+            using ::Scaleform::GFx::AS3::true3;
+            using ::Scaleform::GFx::AS3::false3;
 
             __declspec(noalias) CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
             __declspec(noalias) CheckResult Add(StringManager& sm, Value& result, const Value& l, const Value& r);
@@ -2219,12 +2218,10 @@ namespace Scaleform
 
             }
 
-            enum Boolean3
-            {
-                undefined3,
-                true3,
-                false3
-            };
+            using ::Scaleform::GFx::AS3::Boolean3;
+            using ::Scaleform::GFx::AS3::undefined3;
+            using ::Scaleform::GFx::AS3::true3;
+            using ::Scaleform::GFx::AS3::false3;
 
             __declspec(noalias) CheckResult AbstractLessThan(Boolean3& result, const Value& l, const Value& r);
             __declspec(noalias) CheckResult Add(StringManager& sm, Value& result, const Value& l, const Value& r);

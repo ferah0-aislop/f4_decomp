@@ -1,10 +1,6 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
-
-enum _NVAPI_MODULE_ID
-{
-    NvapiDefaultModule = 0
-};
+#include "_NVAPI_MODULE_ID.h"
 
 typedef _NvAPI_Status (*DisplaySettingsFn)(uint64_t, uint64_t, uint32_t);
 

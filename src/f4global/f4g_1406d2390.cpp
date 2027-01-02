@@ -11,6 +11,8 @@
 #include "TESFaction.h"
 #include "BGSInventoryItem.h"
 #include "BSPointerHandle.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 class Actor;
 extern TESObjectREFR* DAT_1459d6fd0;
@@ -34,8 +36,6 @@ namespace BGSInventoryListEvent { struct Event; }
 template<class SmartObject, template<class> class SmartPolicy> class BSTSmartPointer;
 template<class SmartObject> struct BSTSmartPointerIntrusiveRefCount;
 
-enum PACK_TARG_TYPE {};
-enum PACKAGE_OBJECT_TYPE {};
 
 TESContainer* FUN_1404011f0(TESObjectREFR* pRef); // TESObjectREFR::HasContainer
 void FUN_1406d33f0(TESContainer* pContainer, const void* pLambda); // TESContainer::ForEachContainerObject

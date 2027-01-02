@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140ca2190
 namespace f4m_140ca2190 {
@@ -730,7 +731,6 @@ public:
 class TESTopicInfo;
 class TESIdleForm;
 class Actor;
-enum DEFAULT_OBJECT { kDialogueIdle = 0x59 };
 enum GUN_STATE { kLowered = 1 };
 enum SCENE_ACTION_PLAYER_RESPONSE_TYPE { kNoResponse = 4 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

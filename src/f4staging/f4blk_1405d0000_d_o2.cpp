@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1405dd0a0
 namespace f4m_1405dd0a0 {
@@ -699,12 +701,6 @@ enum DIALOGUE_TYPE {
     kDialogueNone = 8
 };
 
-enum DIALOGUE_SUBTYPE {
-    kDialogueSubtypeFirstKeyword = 0x58,
-    kDialogueSubtypeSecondKeyword = 0x68,
-    kDialogueSubtypeNone = 0x7D
-};
-
 extern unsigned int DAT_1438cce04;
 extern BGSKeyword* DAT_1459db010;
 extern BGSKeyword* DAT_1459db048;
@@ -801,8 +797,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiData, unsigned int auiSeed);
 }
 
-enum DIALOGUE_TYPE { };
-enum DIALOGUE_SUBTYPE { };
 
 class TESTopic
 {

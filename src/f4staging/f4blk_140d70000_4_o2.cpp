@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include "BSFixedString.h"
 #include "IO_TASK_PRIORITY.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140d74000
 namespace f4m_140d74000 {
@@ -872,7 +873,6 @@ class TESObjectREFR;
 
 struct BSTSmartPointerIntrusiveRefCount;
 class NiPoint3;
-enum RESET_3D_FLAGS {};
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
   T *pPtr;

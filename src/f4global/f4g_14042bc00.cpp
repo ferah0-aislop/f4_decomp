@@ -13,6 +13,7 @@
 #include "TESEnchantableForm.h"
 #include "TESModel.h"
 #include "BGSDestructibleObjectForm.h"
+#include "BIPED_OBJECT.h"
 
 class BGSAttackDataMap;
 class BGSAimModel;
@@ -46,11 +47,6 @@ enum COMBAT_WEAPON_TYPE
 enum WEAPON_TYPE
 {
     WEAPON_NONE = -1
-};
-
-enum BIPED_OBJECT
-{
-    BO_NONE = -1
 };
 
 template <>

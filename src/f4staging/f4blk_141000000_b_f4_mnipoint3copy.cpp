@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_STANCE.h"
 
 // @f4 0x14100b7f0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -128,10 +129,6 @@ public:
     NiPoint3 ActorLocation;                       // 30
     NiPoint3 ThreatLocation;                      // 3C
     NiPoint3 ThreatAimLocation;                   // 48
-};
-
-enum ACTOR_STANCE
-{
 };
 
 class CombatCoverUtilities

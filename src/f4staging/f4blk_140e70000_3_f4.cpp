@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e73480
 #pragma push_macro("DUMMY_VFUNC")
@@ -23,19 +24,6 @@ class BSFurnitureMarker;
 class Actor;
 
 enum SEX { SEX_MALE, SEX_FEMALE };
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 1,
-    SIT_SLEEP_STATE_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_WANT_TO_STAND = 4,
-    SIT_SLEEP_STATE_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_STATE_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7,
-    SIT_SLEEP_STATE_WANT_TO_WAKE = 8
-};
 
 
 

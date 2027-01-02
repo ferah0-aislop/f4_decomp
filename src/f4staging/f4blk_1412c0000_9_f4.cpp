@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "BSEventNotifyControl.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412c9190
 namespace f4m_1412c9190 {
@@ -17,7 +18,8 @@ struct BSIntrusiveRefCounted {
 
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode { kBegin, kCurrent, kEnd };
 }
 

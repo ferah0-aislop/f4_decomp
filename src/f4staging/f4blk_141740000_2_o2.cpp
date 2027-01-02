@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141742480
 namespace f4m_141742480 {
@@ -65,8 +66,6 @@ struct hkbVariableBounds;
 class hkbVariableInfo;
 class hkbVariableValue;
 class hkbVariableValueSet;
-enum hkJobType {};
-enum hkbNodeType {};
 class hkbGeneratorPartitionInfo
 {
 public:

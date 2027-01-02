@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140353060
 namespace f4m_140353060 {
@@ -348,11 +349,9 @@ enum ForEachResult
 namespace BSVisit
 {
 // src: PDB 1.10.155
-enum BSVisitControl
-{
-    kContinue = 0,
-    kStop = 1,
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 

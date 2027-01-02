@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140372380
 namespace f4m_140372380 {
@@ -27,7 +28,7 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl { kVisitContinue, kVisitStop };
+    using ::BSVisit::BSVisitControl;
 
     template <class Visitor>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, Visitor& aVisitor);

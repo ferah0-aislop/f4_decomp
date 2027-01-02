@@ -5,6 +5,7 @@
 #include <windows.h>
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_StateType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1421ce100
 namespace f4m_1421ce100 {
@@ -1247,10 +1248,8 @@ namespace Scaleform { namespace Render
         Change_State_BlendMode = 0x20000
     };
 
-    enum BlendMode
-    {
-        Blend_None = 0
-    };
+    using ::Scaleform::Render::BlendMode;
+    using ::Scaleform::Render::Blend_None;
 
     // BlendState's StateData::Interface, not yet named in the shared symbol map.
     extern StateData::Interface DAT_146591ad0;

@@ -28,6 +28,7 @@
 #include "BGSObjectInstance.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "MagicSystem_CastingSource.h"
+#include "COL_LAYER.h"
 
 // src: PC_PDB_2019 0x140fcd580 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, member, method, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -249,15 +250,6 @@ class TESPackage;
 class TESTopicInfo;
 class TrapEntry;
 struct BGSEquipSlot;
-enum BIPED_OBJECT
-{
-};
-enum RESET_3D_FLAGS
-{
-};
-enum ITEM_REMOVE_REASON
-{
-};
 namespace MagicSystem
 {
 }
@@ -443,15 +435,6 @@ public:
 
     TESObjectCELL* pParentCell;   // B8
     uint8_t unknown0c0[0x50];
-};
-
-// src: PDB 1.10.155 (enumeration COL_LAYER, the enumerators used here)
-enum COL_LAYER
-{
-    L_BIPED = 8,
-    L_WATER = 0xb,
-    L_DEADBIP = 0x20,
-    L_BIPED_NO_CC = 0x21
 };
 
 // src: PDB 1.10.155 (enumeration ImpactResult, the enumerators)

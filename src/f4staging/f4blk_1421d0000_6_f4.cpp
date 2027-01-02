@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1421d0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x1421d6fb0
@@ -68,7 +69,8 @@ struct ShapePosInfo {
     bool Initialized;
 };
 
-enum ShapePathType { ShapeEnd, ShapeNewPath, ShapeNewLayer };
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::ShapeEnd;
 enum PathEdgeType { EdgeEnd, EdgeLine, EdgeQuad, EdgeCubic };
 
 class ShapeDataInterface : public RefCountVImpl {

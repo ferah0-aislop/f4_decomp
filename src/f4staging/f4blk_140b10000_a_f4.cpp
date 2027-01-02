@@ -11,6 +11,7 @@
 #include "BSPointerHandle.h"
 #include "TBO_InstanceData.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b1a7b0
 namespace f4m_140b1a7b0 {
@@ -64,11 +65,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_PassOn = 2,
-};
 
 class IUIMessageData;
 

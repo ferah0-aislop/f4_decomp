@@ -7,6 +7,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "TESObjectCELL.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140f53c40
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -25,7 +27,6 @@ public:
 };
 extern void FUN_1407268b0(PackageLocation*, TESForm*);
 
-enum PACK_TARG_TYPE { kReference };
 class PackageTarget {
 public:
     PackageTarget();
@@ -38,7 +39,6 @@ public:
     void SetTargReference(TESObjectREFR*);
     void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
 };
-enum PTYPE { kFlee = 22 };
 class TESPackage : public TESForm {
 public:
 protected:

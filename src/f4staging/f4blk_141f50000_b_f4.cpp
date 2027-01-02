@@ -3,17 +3,12 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f5b370
 namespace f4m_141f5b370 {
 class hkbVariableBindingSet;
 class hkbNodeInternalStateInfo;
-
-// src: reasoned name (Havok behavior node type id 0x7e passed to hkbNode::hkbNode)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_BS_ALIGN_BONE_MODIFIER = 0x7e
-};
 
 // Havok behavior base classes (layouts only; hkbModifier is 0x58 bytes in the PDB).
 class hkbBindable : public hkReferencedObject

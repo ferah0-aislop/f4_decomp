@@ -16,6 +16,9 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryList.h"
+#include "ATTACK_STATE_ENUM.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x140dfd890
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -34,19 +37,6 @@ class TESObjectWEAP;
 class TESAmmo;
 class TBO_InstanceData;
 struct LOADED_REF_DATA;
-
-// src: PDB 1.10.155 (enum names)
-enum BIPED_OBJECT
-{
-};
-
-enum ATTACK_STATE_ENUM
-{
-};
-
-enum ITEM_REMOVE_REASON
-{
-};
 
 struct BSContainer
 {

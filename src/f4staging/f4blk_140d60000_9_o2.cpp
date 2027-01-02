@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <emmintrin.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140d69030
 namespace f4m_140d69030 {
@@ -1183,7 +1184,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 class NiAVObject;
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1, kSkip = 2 };
+using ::BSVisit::BSVisitControl;
 }
 
 namespace BSTextureStreamer {

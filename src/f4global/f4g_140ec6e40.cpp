@@ -18,6 +18,9 @@
 #include "BGSEquipIndex.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -66,15 +69,6 @@ namespace BGSInventoryListEvent
 namespace MagicSystem
 {
 }
-enum BIPED_OBJECT
-{
-};
-enum RESET_3D_FLAGS
-{
-};
-enum ITEM_REMOVE_REASON
-{
-};
 class BGSBehaviorRootData;
 class BGSInventoryItem
 {

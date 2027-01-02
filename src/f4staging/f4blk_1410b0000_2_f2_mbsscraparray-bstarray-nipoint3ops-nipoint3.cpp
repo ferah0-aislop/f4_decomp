@@ -8,6 +8,7 @@
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include <new>
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1410b2eb0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -43,7 +44,6 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 struct BSNavmeshEdgeVertices {
   const NiPoint3 *pVertex1, *pVertex2;
 };
-enum EDGE_EXTRA_INFO_TYPE {};
 struct BSNavmeshTriangle {
   char links[0x14];
   unsigned char ucTraversalFlags;

@@ -2,6 +2,7 @@
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
 #include "BSScript_IVirtualMachine.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 class GameVM {
 public:
@@ -15,7 +16,6 @@ class IVMSaveLoadInterface;
 }
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
 }
 
 class BSStorage {

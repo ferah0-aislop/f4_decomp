@@ -16,6 +16,7 @@
 #include "NiTObjectArray.h"
 #include "NiNode.h"
 #include "BSAutoWriteLock.h"
+#include "PROCESS_TYPE.h"
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit
 // (as in the verified matches that use it).
@@ -70,11 +71,6 @@ public:
     uint32_t capacity;    // 0x08
     uint32_t uiPad0C;     // 0x0c (alignment)
     uint32_t size;        // 0x10
-};
-
-// The actor process levels; their names are not known here (0 is the high process).
-enum PROCESS_TYPE
-{
 };
 
 class Actor;

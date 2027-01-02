@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141ee4010
 namespace f4m_141ee4010 {
@@ -56,11 +57,6 @@ public:
     hkArray<hkbBindable*, hkContainerHeapAllocator> m_cachedBindables;
     bool                                       m_areBindablesCached;
     bool                                       m_hasEnableChanged;
-};
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_HAND_IK_MODIFIER = 0x67
 };
 
 class hkbNode : public hkbBindable

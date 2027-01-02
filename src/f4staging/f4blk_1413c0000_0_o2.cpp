@@ -10,6 +10,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1413c01f0
 namespace f4m_1413c01f0 {
@@ -687,7 +688,6 @@ struct BipedAnim {
   ~BipedAnim();
   void RemoveAllParts();
 };
-enum RESET_3D_FLAGS { RESET_3D_MODEL = 1 };
 struct AIProcess {
   void Set3DUpdateFlag(RESET_3D_FLAGS flag);
 };

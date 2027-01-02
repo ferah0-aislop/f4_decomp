@@ -13,6 +13,7 @@
 #include "BSSpinLock.h"
 #include "NiPointer.h"
 #include "NiTArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1407e3040
 namespace f4m_1407e3040 {
@@ -154,10 +155,9 @@ class NiAlphaProperty;
 
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
 namespace BSVisit {
-enum BSVisitControl {
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community

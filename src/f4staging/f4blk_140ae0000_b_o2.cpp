@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "NiTObjectArray.h"
 #include "BSGeometry.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140aeb090
 namespace f4m_140aeb090 {
@@ -265,11 +266,9 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     // The geometry visitor this traversal was instantiated with: makes every geometry visible again.
     struct ShowGeometryFunctor
@@ -475,7 +474,9 @@ struct lambda_e1396b870cd182d102e4ddd0acf253e1
 
 namespace BSVisit
 {
-    enum BSVisitControl { Continue, Stop };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
 
     // src: PC_PDB_2019 0x140aeb4f0
     template <class Visitor>

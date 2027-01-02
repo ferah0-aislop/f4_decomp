@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14147b520
 namespace f4m_14147b520 {
@@ -52,10 +53,8 @@ namespace MemoryManager
 
 namespace BSStorageDefs
 {
-	enum ErrorCode
-	{
-		kOK = 0
-	};
+	using ::BSStorageDefs::ErrorCode;
+	using ::BSStorageDefs::kOK;
 
 	// The scratch stream the game writes through directly.  src: PDB 1.10.155
 	struct StreamBuffer

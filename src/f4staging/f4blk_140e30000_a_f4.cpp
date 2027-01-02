@@ -6,6 +6,8 @@
 #include <stddef.h>
 #include <new>
 #include "BSHandleRefObject.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x140e3a4d0
 namespace f4m_140e3a4d0 {
@@ -54,8 +56,6 @@ class MiddleLowProcessData;
 class MiddleHighProcessData;
 class HighProcessData;
 
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 
 class TESTopicInfo {
 public:
@@ -157,8 +157,6 @@ extern unsigned DAT_1438cce00;
 extern void FUN_141b0f450(MemoryManager *, unsigned *) throw();
 extern void *FUN_141b0efd0(MemoryManager *, size_t, unsigned, bool) throw();
 
-enum DIALOGUE_TYPE {};
-enum DIALOGUE_SUBTYPE {};
 
 class TESObjectREFR;
 class TESTopicInfo;

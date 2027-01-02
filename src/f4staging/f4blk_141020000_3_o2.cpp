@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "NiTArray.h"
+#include "DIALOGUE_TYPE.h"
 
 // @f4 0x1410231b0
 namespace f4m_1410231b0 {
@@ -98,13 +99,6 @@ class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSD
 public:
     TESForm* defaultObjects[193];
     enum { kDialogueSoundOutput = 192 }; // src: reasoned from the dialogue attenuation lookup
-};
-
-// src: PC_PDB_2019 0x1407fa8e0 (type names) and topic table selection (values).
-enum DIALOGUE_TYPE : int
-{
-    DIALOGUE_TYPE_COMBAT = 3,
-    DIALOGUE_TYPE_DETECTION = 5
 };
 
 enum DIALOGUE_SUBTYPE : int;

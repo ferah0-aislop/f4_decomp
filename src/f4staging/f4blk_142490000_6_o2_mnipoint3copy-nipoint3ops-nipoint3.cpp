@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x142496400
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -17,13 +18,6 @@ namespace f4m_142496400 {
 
 // Fraction by which a crossing point is pulled towards the next triangle's centre.
 static const float fEdgeNudge = 0.01f;
-
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EDGE_EXTRA_INFO_NONE = -1,
-    EDGE_EXTRA_INFO_PORTAL = 0,
-    EDGE_EXTRA_INFO_LEDGE = 1
-};
 
 struct BSNavmeshTriangle
 {

@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141357090
 namespace f4m_141357090 {
@@ -76,10 +77,8 @@ namespace f4m_1413571c0 {
 namespace BSStorageDefs
 {
     // src: PC_PDB_2019
-    enum ErrorCode
-    {
-        kSuccess = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     enum SeekMode
     {

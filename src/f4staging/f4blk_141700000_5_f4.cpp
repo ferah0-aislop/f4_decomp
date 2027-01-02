@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1417050c0
 namespace f4m_1417050c0 {
@@ -43,16 +44,6 @@ class hkbStateMachine;
 class hkbSymbolIdMap;
 class hkbVariableValueSet;
 class hkPseudoRandomGenerator;
-
-// src: PDB 1.10.155 (enumeration hkbNodeType; the values the code uses)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT = 0x30,
-    HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT = 0x30,
-    HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT = 0x31,
-    HKB_NODE_TYPE_END_OF_SPU_TRANSITION_EFFECTS = 0x32,
-    HKB_NODE_TYPE_MANUAL_SELECTOR_TRANSITION_EFFECT = 0x32
-};
 
 // src: PDB 1.10.155 (struct and members; the size, 0x18)
 struct hkbNodeChildInfo

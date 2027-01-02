@@ -19,6 +19,9 @@
 #include "BGSObjectInstance.h"
 #include "MEM_CONTEXT.h"
 #include "PLAYER_ACTION.h"
+#include "COMMAND_TYPE.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -119,27 +122,6 @@ namespace MagicSystem
     };
 }
 
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_NORMAL = 0,
-    SIT_SLEEP_WANT_TO_SIT = 1,
-    SIT_SLEEP_WAITING_FOR_SIT_ANIM = 2,
-    SIT_SLEEP_IS_SITTING = 3,
-    SIT_SLEEP_WANT_TO_STAND = 4,
-    SIT_SLEEP_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_WAITING_FOR_SLEEP_ANIM = 6,
-    SIT_SLEEP_IS_SLEEPING = 7,
-    SIT_SLEEP_WANT_TO_WAKE = 8,
-    SIT_SLEEP_COUNT = 9
-};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum PACKAGE_OBJECT_TYPE
-{
-    POTYPE_NONE = 0
-};
-
 // src: PDB 1.10.155 (enumeration: unsigned char)
 enum ArchetypePendingChangeType : unsigned char
 {
@@ -152,10 +134,6 @@ enum BUMP_TYPE
     BUMP_TYPE_SMALL = 0,
     BUMP_TYPE_LARGE = 1,
     BUMP_TYPE_COUNT = 2
-};
-
-enum COMMAND_TYPE
-{
 };
 
 enum VOICE_STATE

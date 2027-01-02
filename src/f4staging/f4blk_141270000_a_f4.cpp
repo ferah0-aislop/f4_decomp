@@ -17,6 +17,7 @@
 #include "NiObjectNET.h"
 #include "NiUpdateData.h"
 #include "BSResource_ErrorCode.h"
+#include "BSResource_ResourceState.h"
 
 // @f4 0x14127ae00
 namespace f4m_14127ae00 {
@@ -113,18 +114,10 @@ public:
 namespace BSResource
 {
     // src: PDB 1.10.155 (enumerators)
-    enum ResourceState
-    {
-        RS_NON_EXISTENT = 0,
-        RS_SEARCHING = 0x10000000,
-        RS_LOADING = 0x20000000,
-        RS_AVAILABLE = 0x30000000,
-        RS_RELEASING = 0x40000000,
-        RS_FAILED = 0x50000000,
-        RS_NOT_SEEN = 0x60000000,
-        RS_DESTROYING = 0x70000000,
-        RS_MASK = 0x70000000
-    };
+    using ::BSResource::ResourceState;
+    using ::BSResource::RS_AVAILABLE;
+    using ::BSResource::RS_RELEASING;
+    using ::BSResource::RS_MASK;
 
     // src: PDB 1.10.155 (enumerators)
     using ::BSResource::ErrorCode;

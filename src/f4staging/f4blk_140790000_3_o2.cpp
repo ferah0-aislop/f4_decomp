@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSHandleRefObject.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140793010
 namespace f4m_140793010 {
@@ -328,7 +329,6 @@ public:
     arStream.ReadFloat(z);
   }
 };
-enum DEFAULT_OBJECT {};
 
 class PathingRequestFly {
 public:

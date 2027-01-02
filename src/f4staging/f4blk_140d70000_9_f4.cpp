@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140d79580
 namespace f4m_140d79580 {
@@ -256,16 +257,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     }
     return spSmartPointerOut.m_pObject != 0;
 }
-
-// src: PC_PDB_2019 (SIT_SLEEP_STATE)
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0,
-    SIT_SLEEP_STATE_WANT_TO_SIT = 1,
-    SIT_SLEEP_STATE_IS_SITTING = 3,
-    SIT_SLEEP_STATE_WANT_TO_SLEEP = 5,
-    SIT_SLEEP_STATE_IS_SLEEPING = 7
-};
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess

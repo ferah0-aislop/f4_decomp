@@ -11,6 +11,7 @@
 #include "Scaleform_StatGroup.h"
 #include "Scaleform_Render_DICommandType.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x1422d8400
 namespace f4m_1422d8400 {
@@ -1445,11 +1446,7 @@ class Matrix3x4 : public Matrix3x4Data<T>
 };
 typedef Matrix3x4<float> Matrix3F;
 
-enum BlendMode
-{
-    Blend_None,
-    Blend_Normal
-};
+using ::Scaleform::Render::BlendMode;
 
 class Viewport
 {
@@ -2500,11 +2497,7 @@ class Matrix3x4 : public Matrix3x4Data<T>
 };
 typedef Matrix3x4<float> Matrix3F;
 
-enum BlendMode
-{
-    Blend_None,
-    Blend_Normal
-};
+using ::Scaleform::Render::BlendMode;
 
 class Viewport
 {

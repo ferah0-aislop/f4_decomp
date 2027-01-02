@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "FIGHT_REACTION.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140f5dbc0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -23,18 +24,6 @@ class ActorKnowledge;
 class DetectionListener;
 class DetectionState;
 class DetectionManager;
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NONE = 0,
-    DETECTION_PRIORITY_VERY_LOW = 1,
-    DETECTION_PRIORITY_LOW = 2,
-    DETECTION_PRIORITY_NORMAL = 3,
-    DETECTION_PRIORITY_HIGH = 4,
-    DETECTION_PRIORITY_CRITICAL = 5,
-    DETECTION_PRIORITY_COUNT = 6
-};
 
 // src: PDB 1.10.155 (member, the floating-point constructor): a private stand-in because the shared header
 // declares the layout only, with no constructor (flag-only under Q5)

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142650000_6_gs.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "bnet_Platform.h"
 
 
 // @f4 0x142656110
@@ -13,9 +14,7 @@ extern void (*DAT_1465a34c0)(void*);
 
 namespace bnet {
 
-enum Platform
-{
-};
+using ::bnet::Platform;
 
 class HttpResponseInfo;
 

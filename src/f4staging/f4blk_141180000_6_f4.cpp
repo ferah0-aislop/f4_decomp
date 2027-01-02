@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSFixedString.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1411864c0
 namespace f4m_1411864c0 {
@@ -50,11 +51,6 @@ class ActorSecondBase
 };
 
 class Actor : public ActorFirstBase, public ActorSecondBase, public ActorState
-{
-};
-
-// The actor's flying state.
-enum FLY_STATE
 {
 };
 

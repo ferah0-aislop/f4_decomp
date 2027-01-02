@@ -10,6 +10,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NiObjectNET.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1404230b0
 namespace f4m_1404230b0 {
@@ -411,12 +412,10 @@ extern BSFixedString DAT_1458d5010;
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1,
-        BSVISIT_SKIP_CHILDREN = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
+    using ::BSVisit::BSVISIT_STOP;
+    using ::BSVisit::BSVISIT_SKIP_CHILDREN;
 }
 
 // Stand-ins for the two lambdas of TESObjectREFR.cpp: the inner one (0x140415510) takes each collision object,
@@ -1219,12 +1218,10 @@ namespace f4m_140423f60 {
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    kContinue = 0,
-    kStop = 1,
-    kSkipChildren = 2
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
+using ::BSVisit::kSkipChildren;
 }
 
 class NiNode;

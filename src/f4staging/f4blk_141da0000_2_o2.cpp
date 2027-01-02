@@ -9,6 +9,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "CFilter.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141da2030
 namespace f4m_141da2030 {
@@ -705,12 +706,8 @@ namespace f4m_141da28f0 {
 
 namespace BSVisit
 {
-enum BSVisitControl
-{
-    BSVC_Continue = 0,
-    BSVC_Skip = 1,
-    BSVC_Abort = 2
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVC_Continue;
 }
 
 class BSScrapArrayAllocator

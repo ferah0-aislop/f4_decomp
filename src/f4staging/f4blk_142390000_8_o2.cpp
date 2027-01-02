@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142398030
 namespace f4m_142398030 {
@@ -594,7 +595,7 @@ namespace Scaleform {
 namespace Render {
 
 enum SortKeyType { SortKey_Dummy };
-enum BlendMode { Blend_None };
+using ::Scaleform::Render::BlendMode;
 
 class SortKeyInterface
 {

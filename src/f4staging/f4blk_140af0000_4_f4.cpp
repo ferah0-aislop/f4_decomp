@@ -16,6 +16,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
+#include "ForEachResult.h"
+#include "VisitAction.h"
 
 // @f4 0x140af4380
 namespace f4m_140af4380 {
@@ -209,11 +211,6 @@ public:
             new (static_cast<Unknown140af4380Entry*>(pBuffer) + at) Unknown140af4380Entry(item);
         }
     }
-};
-
-enum ForEachResult {
-    FOR_EACH_STOP,
-    FOR_EACH_CONTINUE
 };
 
 // Whether the item has a form and the stack at auiIndex is one the menu shows.
@@ -804,7 +801,6 @@ struct InventoryFilter {
   bool *excludeWeapons;
   bool *excludeArmor;
 };
-enum VisitAction { Stop, Continue };
 struct RemoveInventoryEntries {
   InventoryFilter *filter;
   unsigned *index;

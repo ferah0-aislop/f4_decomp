@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
+#include "FLY_STATE.h"
 
 // src: PC_PDB_2019 0x1411f7bd0 (function name, parameter names)
 // src: PC_PDB_2019 0x1411f79d0 (the one-location overload's name and parameter names)
@@ -173,13 +174,6 @@ public:
 
 private:
     uint8_t unknown008[0x10];
-};
-
-// src: PDB 1.10.155 (enumerators)
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_PERCHING = 5
 };
 
 // src: PDB 1.10.155 (the virtual destructor in slot 0)

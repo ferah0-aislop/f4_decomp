@@ -11,6 +11,7 @@
 #include "TESForm.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "BSCRC32_ForceCaseMode.h"
 
 class HandleManager;
 class GameSettingCollection;
@@ -18,10 +19,6 @@ class BSPathingLocation;
 
 namespace BSCRC32
 {
-    enum ForceCaseMode
-    {
-        FCM_NONE = 0
-    };
 
     unsigned int GenerateCRC(unsigned int& aruiCRC, const char* __restrict apString, ForceCaseMode aeMode, unsigned int auiSeed);   // 0x141b10470
 }

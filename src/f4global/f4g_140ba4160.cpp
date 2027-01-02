@@ -19,6 +19,10 @@
 #include "TESBoundObject.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -66,22 +70,8 @@ namespace BGSInventoryListEvent
 namespace MagicSystem
 {
 }
-enum BIPED_OBJECT {};
 enum EQUIP_TYPE {};
 enum MENU_RENDER_CONTEXT {};
-enum RESET_3D_FLAGS {};
-enum UI_MESSAGE_RESULTS {};
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
-};
 
 namespace Scaleform
 {

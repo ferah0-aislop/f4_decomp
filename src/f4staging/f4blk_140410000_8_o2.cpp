@@ -6,6 +6,7 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "NiRTTI.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140418060
 namespace f4m_140418060 {
@@ -375,11 +376,9 @@ extern const NiRTTI DAT_145c0a1f8;
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
+    using ::BSVisit::BSVISIT_STOP;
 }
 
 inline bool NiIsKindOf(const NiRTTI* apRTTI, const NiObject* apObject)

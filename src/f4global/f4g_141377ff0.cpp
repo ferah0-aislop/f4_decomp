@@ -3,6 +3,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
+#include "BSStorageDefs_ErrorCode.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 // Q14: throw() keeps this TU in the game's no-exception frame (callees known not to throw).
@@ -68,12 +69,6 @@ namespace BSScript
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        NONE = 0,
-        FAILED = 1,
-        NOTSUPPORTED = 2
-    };
 
     enum SeekMode;
 }

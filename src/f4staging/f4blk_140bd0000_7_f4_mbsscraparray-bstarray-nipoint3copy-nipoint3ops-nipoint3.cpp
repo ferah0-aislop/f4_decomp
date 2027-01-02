@@ -24,6 +24,7 @@
 #include <new>
 #include "TBO_InstanceData.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bd78c0
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -236,7 +237,9 @@ void SetShowEffect(bool abShow);
 }
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kVATS = 0xd, kVATSPlayback = 0xe };
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::kVATS;
+using ::UserEvents::kVATSPlayback;
 }
 class ControlMap;
 extern ControlMap* DAT_1459da210;

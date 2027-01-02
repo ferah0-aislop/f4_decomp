@@ -2,6 +2,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbNodeType.h"
 
 template <typename T>
 class hkLocalBuffer
@@ -93,13 +94,6 @@ public:
 };
 
 typedef hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int, hkContainerHeapAllocator> > > hkBitField;
-
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_MODIFIER_GENERATOR = 0x6,
-    HKB_NODE_TYPE_OTHER_GENERATOR = 0xE,
-    HKB_NODE_TYPE_FIRST_MODIFIER = 0x40,
-};
 
 struct hkbNodeInfo;
 class hkbNode;

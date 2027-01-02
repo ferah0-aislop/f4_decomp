@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <string.h>
 #include "Scaleform_Render_SampleMode.h"
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x14214b960
 namespace f4m_14214b960 {
@@ -86,10 +87,8 @@ struct ImageFillMode
     unsigned char Mode;
 };
 
-enum EventType
-{
-    Event_DrawableCopyback = 22 // src: "HAL::DrawableCopyback"
-};
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_DrawableCopyback;
 
 class RenderEvent
 {

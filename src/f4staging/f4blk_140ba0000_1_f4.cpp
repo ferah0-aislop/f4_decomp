@@ -13,6 +13,8 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140ba11a0
 namespace f4m_140ba11a0 {
@@ -348,13 +350,6 @@ public:
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 
 
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
-};
-
 class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4 UIMessage)
@@ -407,10 +402,9 @@ public:
 // The game's input contexts.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-        kContext_Menu = 3,          // src: reasoned
-        kContext_PlayBinkMenu = 30, // src: reasoned
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_Menu;
+    using ::UserEvents::kContext_PlayBinkMenu;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)

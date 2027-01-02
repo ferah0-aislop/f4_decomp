@@ -14,6 +14,8 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IO_TASK_PRIORITY.h"
+#include "BSVisit_BSVisitControl.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e743e0
 #pragma push_macro("VSLOT")
@@ -173,11 +175,7 @@ namespace RagdollSystemUtils
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
 }
 
 class bhkNPCollisionObject;
@@ -750,18 +748,6 @@ private:
     ExtraDataList* spExtraList;
     uint16_t refScale;
     char remainingReferenceData[6];
-};
-
-enum SIT_SLEEP_STATE {
-    kNormal,
-    kWantToSit,
-    kWaitingForSitAnimation,
-    kSitting,
-    kWantToStand,
-    kWantToSleep,
-    kWaitingForSleepAnimation,
-    kSleeping,
-    kWantToWake
 };
 
 class MagicTarget {

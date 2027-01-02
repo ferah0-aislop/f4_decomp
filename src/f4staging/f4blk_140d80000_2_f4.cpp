@@ -3,6 +3,7 @@
 #define BSUNTYPEDPOINTERHANDLE_DEFAULT_COPY_MEMBERS
 #include "f4_common.h"
 #include "BSPointerHandle.h"
+#include "COMMAND_TYPE.h"
 
 
 // @f4 0x140d82540
@@ -50,7 +51,6 @@ public:
   }
 };
 
-enum COMMAND_TYPE {};
 enum PACK_INTERRUPT_TARGET {};
 enum PACK_INTERRUPT_LOCATION {};
 

@@ -2,12 +2,10 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "Setting.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f4afe0
 namespace f4m_140f4afe0 {
-enum DEFAULT_OBJECT
-{
-};
 
 namespace ActionInput
 {

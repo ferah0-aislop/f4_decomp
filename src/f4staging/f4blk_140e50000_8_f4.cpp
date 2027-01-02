@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x140e58310
 namespace f4m_140e58310 {
@@ -60,8 +61,6 @@ public:
     NiPoint3 position;
     char afterPosition[0x110 - 0xdc];
 };
-
-enum DETECTION_PRIORITY { kAmbushDetectionPriority = 3 };
 
 class Actor : public TESObjectREFR {
 public:

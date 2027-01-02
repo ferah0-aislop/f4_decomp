@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141400270
 namespace f4m_141400270 {
@@ -119,7 +120,8 @@ namespace f4m_141400590 {
 class TESObjectREFR;
 namespace BSStorageDefs
 {
-enum ErrorCode { kNone = 0, kError = 1 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 class StreamBuffer
 {
 public:
@@ -460,10 +462,8 @@ Result* FUN_141400900(FunctorState* self, Result* out, PositionInput* input)
 namespace f4m_1414009d0 {
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: PC_PDB_2019 (BSStorageDefs::StreamBuffer)
 struct StreamBuffer
@@ -703,10 +703,8 @@ __int64 FUN_141400c70(__int64 value, __int64 obj, __int64 obj2)
 namespace f4m_141400d40 {
 namespace BSStorageDefs
 {
-enum ErrorCode
-{
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 
 // src: PC_PDB_2019 (BSStorageDefs::StreamBuffer)
 struct StreamBuffer

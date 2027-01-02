@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x14173e010
 namespace f4m_14173e010 {
@@ -614,11 +615,6 @@ class hkbBindable : public hkReferencedObject
     unsigned char m_bindingData[0x20];
 };
 
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_STATE_MACHINE = 8
-};
-
 class hkbNode : public hkbBindable
 {
 public:
@@ -915,11 +911,6 @@ public:
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
-enum hkbNodeType {
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR
-};
 class hkbNode : public hkbBindable {
 public:
     // src: PC_PDB_2019 (bound name)

@@ -12,6 +12,7 @@
 #include "TESFullName.h"
 #include "TESBoundObject.h"
 #include "TESObjectCELL.h"
+#include "FLY_STATE.h"
 extern SettingT<GameSettingCollection> fAIPatrolHysteresisWidth;
 
 // src: PC_PDB_2019 0x1406edb40 (the function name, its parameters and the local)
@@ -28,18 +29,6 @@ class TESQuest;
 class TESWorldSpace;
 class ActorPackageData;
 class PatrolActorPackageData;
-
-// src: PDB 1.10.155
-enum FLY_STATE : int
-{
-    FLY_STATE_NONE = 0x0,
-    FLY_STATE_TAKEOFF = 0x1,
-    FLY_STATE_CRUISING = 0x2,
-    FLY_STATE_HOVERING = 0x3,
-    FLY_STATE_LANDING = 0x4,
-    FLY_STATE_PERCHING = 0x5,
-    FLY_STATE_ACTION = 0x6,
-};
 
 // src: PDB 1.10.155 (size 0x8)
 class IPackageData

@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x140c73b00
 namespace f4m_140c73b00 {
@@ -120,14 +121,6 @@ class ExtraDataList
 public:
     // src: PC_PDB_2019 0x14008db30
     BSPointerHandle<TESObjectREFR> GetAshPileRef();
-};
-
-// src: PC_PDB_2019 (ACTOR_LIFE_STATE)
-// src: modding-community layout (the values; only the ones named here are used)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7
 };
 
 // src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)

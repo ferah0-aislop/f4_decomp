@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <d3d11.h>
 #include <intrin.h>
+#include "Scaleform_Render_BlendMode.h"
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x142152900
 namespace f4m_142152900 {
@@ -39,8 +41,9 @@ public:
 };
 
 namespace Render {
-enum BlendMode { Blend_None = 0 };
-enum EventType { Event_DepthStencil = 14 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::EventType;
+using ::Scaleform::Render::Event_DepthStencil;
 
 class RenderEvent {
 public:

@@ -32,6 +32,8 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "MEM_CONTEXT.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -823,12 +825,6 @@ public:
 
 
 
-// src: PDB 1.10.155 (enumeration PTYPE, the enumerator the code tests)
-enum PTYPE
-{
-    PTYPE_ALARM = 0x15
-};
-
 // src: PDB 1.10.155 (members iPackFlags and cPackType; the size, 0xc)
 struct PACKAGE_DATA
 {
@@ -915,19 +911,6 @@ class TESFurniture : public TESBoundObject
 {
 public:
     bool QMustExitToTalk();
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_TYPE, the enumerator the code passes)
-enum DIALOGUE_TYPE
-{
-    DT_MISCELLANEOUS = 7
-};
-
-// src: PDB 1.10.155 (enumeration DIALOGUE_SUBTYPE, the enumerators the code passes)
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_HELLO = 0x58,
-    DST_MISC_GREETING = 0x76
 };
 
 // src: PDB 1.10.155 (enumeration ACTOR_ACTION_TYPE, the enumerator the code passes)

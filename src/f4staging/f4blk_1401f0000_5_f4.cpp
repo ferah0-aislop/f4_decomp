@@ -14,6 +14,7 @@
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
 #include "TESDescription.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1401f53c0
 namespace f4m_1401f53c0 {
@@ -183,10 +184,6 @@ namespace Workshop {
         uint64_t unk40;
     };
 }
-
-enum WARNING_TYPES {
-    WARNING_TYPE_26 = 0x1a,
-};
 
 // src: PC_PDB_2019 MessageMenuManager
 class MessageMenuManager {

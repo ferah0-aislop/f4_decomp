@@ -14,6 +14,7 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b7b280
 namespace f4m_140b7b280 {
@@ -673,9 +674,8 @@ namespace InterfaceStrings {
 // The events the player's input sends.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // The input contexts.  src: PC_PDB_2019 (enum name); value src: reasoned
-    enum INPUT_CONTEXT_ID {
-        kContext_MultiActivate = 15,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_MultiActivate;
 }
 // The map of the game's controls.  src: PC_PDB_2019 (class name)
 class ControlMap {

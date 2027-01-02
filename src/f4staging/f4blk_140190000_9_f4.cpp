@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140199410
 namespace f4m_140199410 {
@@ -225,7 +226,6 @@ public:
   virtual void v096() const;
   virtual bool GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData> &arBehaviorRoots) const throw();
 };
-enum DEFAULT_OBJECT : int {};
 struct EVENT_COLLECT_FILTER;
 
 extern bool FUN_14019c530(const BSScrapArray<BGSBehaviorRootData> &arRootA, const unsigned int &arRaceIDC, DEFAULT_OBJECT eAction, const TESObjectREFR *apActionRef, const TESObjectREFR *apActivatedRef, const EVENT_COLLECT_FILTER *apFilter, bool abIgnoreConditionsC, BSScrapArray<CollectQualifyingIdlesHelperData> &arIdleA) throw();

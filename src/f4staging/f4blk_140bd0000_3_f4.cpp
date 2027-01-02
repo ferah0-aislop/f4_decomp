@@ -12,6 +12,8 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "DEFAULT_OBJECT.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140bd3a50
 namespace f4m_140bd3a50 {
@@ -238,13 +240,6 @@ VATSMenu::VATSMenu(const UIMessage&)
 // @f4 0x140bd3fe0
 namespace f4m_140bd3fe0 {
 
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-    kMessageResult_Ignore = 1,
-    kMessageResult_PassOn = 2,
-};
-
 class IUIMessageData;
 
 // A message to a menu.  src: PC_PDB_2019 (class name and layout)
@@ -370,10 +365,6 @@ public:
 // The player.  src: reasoned
 extern Actor* DAT_145aa4388;
 
-// The game's default objects.  src: PC_PDB_2019 (enum name)
-enum DEFAULT_OBJECT {
-    kDefaultObject_ActionReload = 0x6c,   // src: reasoned
-};
 // src: PC_PDB_2019 (namespace name)
 namespace ActionInput {
     // src: PC_PDB_2019 (enum name)

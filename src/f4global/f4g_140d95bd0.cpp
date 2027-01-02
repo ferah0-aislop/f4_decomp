@@ -1,11 +1,11 @@
 #include "f4_common.h"
+#include "COMMAND_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 typedef uint64_t vfunc_t(...);
 
 class AIProcess;
 class Actor;
-enum COMMAND_TYPE {};
-enum PACK_TARG_TYPE {};
-enum PTYPE {};
 class PackageLocation;
 class PackageTarget;
 class PlayerCharacter;

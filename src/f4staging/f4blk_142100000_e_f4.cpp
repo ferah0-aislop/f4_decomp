@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x14210e8e0
 namespace f4m_14210e8e0 {
@@ -280,9 +281,8 @@ enum UI_DEPTH_PRIORITY {
 // The events the player's input sends.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // The input contexts.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)
-    enum INPUT_CONTEXT_ID {
-        kContext_None = 34,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContext_None;
 }
 
 // A menu.  src: PC_PDB_2019 (class name, bases and field names)

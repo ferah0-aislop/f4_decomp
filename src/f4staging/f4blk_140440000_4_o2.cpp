@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <memory>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x140444030
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
@@ -814,7 +815,8 @@ int FUN_140444740(IValueSource* source, uint32_t* result)
 namespace f4m_140444770 {
 // src: PC_PDB_2019 0x140444770
 namespace BSStorageDefs {
-enum ErrorCode { kErrorNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kErrorNone;
 
 struct StreamBuffer {
     char pad_00[0x10];
@@ -860,7 +862,8 @@ BSStorageDefs::ErrorCode BSStorage::Write<unsigned short>(unsigned short akValue
 namespace f4m_1404447e0 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kNone = 0, kFail = 1 };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kNone;
     struct StreamBuffer
     {
         unsigned long long unk00;

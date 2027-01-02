@@ -18,6 +18,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "BGSEquipIndex.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // src: PC_PDB_2019 0x140ea0fd0 (function name and parameter)
 // src: PDB 1.10.155 (class, struct, member, method, parameter, enumeration and enumerator names, bases, layouts and virtual slots of the stand-in types; untouched ranges are gaps named by their offset)
@@ -53,17 +54,6 @@ template <class T> class BSTEventSource;
 enum ENUM_FORM_ID
 {
     ACHR_ID = 0x41
-};
-
-// src: PDB 1.10.155 (enumeration ITEM_REMOVE_REASON, the enumerator the code sends)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
 };
 
 // src: PDB 1.10.155 (class, base, the virtual destructor, IsActor, IsCreated, the members; the size, 0x20): a private stand-in because the shared header's TESForm declares no IsActor or IsCreated; Actor is only declared here, so the pointer is converted as it is

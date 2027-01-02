@@ -12,6 +12,8 @@
 #include "NiPointer.h"
 #include "TESObjectCELL.h"
 #include "TBO_InstanceData.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 class ActorEquipManager;
 class BGSEquipSlot;
@@ -27,8 +29,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 
 enum SIT_SLEEP_STATE { SIT_SLEEP_NONE = 0, SIT_SLEEP_SITTING = 3, SIT_SLEEP_WAITING_FOR_GETUP = 7, SIT_SLEEP_COUNT = 9 };
-enum PACK_TARG_TYPE { PACK_TARG_OBJECT = 1 };
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_FOOD = 15 };
 enum ACQUIRE_TYPE { ACQUIRE_BUY = 3 };
 enum PACKAGE_PROCEDURE_TYPE { PACKAGE_PROCEDURE_EAT = 35 };
 

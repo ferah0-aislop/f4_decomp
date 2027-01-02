@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "f4_common.h"
+#include "ACTOR_STANCE.h"
 
 class CombatCoverEdge {
 public:
@@ -13,7 +14,6 @@ public:
   unsigned uiCoverKey;
   unsigned short usCoverEdgeIndexArray[2];
 };
-enum ACTOR_STANCE { kCrouching = 1 };
 class CombatCoverLocation : public NiRefObject {
 public:
   CombatCoverEdge CoverEdge;

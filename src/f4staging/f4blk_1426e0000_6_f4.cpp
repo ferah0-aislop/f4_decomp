@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1426e60a0
 namespace f4m_1426e60a0 {
@@ -16,9 +17,8 @@ namespace f4m_1426e60a0 {
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)
-enum ErrorCode {
-    kNoError = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNoError;
 }
 
 // src: PC_PDB_2019 (class name)

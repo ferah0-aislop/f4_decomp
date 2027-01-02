@@ -14,6 +14,7 @@
 #include "AIProcess.h"
 #include "NiPointer.h"
 #include "HandleManager.h"
+#include "PTYPE.h"
 
 // @f4 0x140f06020
 namespace f4m_140f06020 {
@@ -879,10 +880,6 @@ namespace f4m_140f06c10 {
 
 // src: PC_PDB_2019 0x140f06c10 (function name, parameters and the locals hactor and spactor; ProcessLists::AllProcessArrays at 0xa0)
 // src: PDB 1.10.155 (PTYPE; TESPackage's type byte at 0x24)
-
-enum PTYPE
-{
-};
 
 // src: PDB 1.10.155 (TESPackage: TESForm then the package data, whose type byte sits at 0x24)
 class TESPackage : public TESForm

@@ -12,6 +12,7 @@
 #include "ExtraDataList.h"
 #include "TESBoundObject.h"
 #include "BSEventNotifyControl.h"
+#include "ITEM_REMOVE_REASON.h"
 
 // @f4 0x1409d20a0
 namespace f4m_1409d20a0 {
@@ -767,12 +768,6 @@ class TESBoundObject;
 enum ITEM_ACQUIRE_TYPE
 {
     AQUIRE_TYPE_CONTAINER = 5
-};
-
-// ITEM_REMOVE_REASON  // src: PDB 1.10.155
-enum ITEM_REMOVE_REASON
-{
-    IRR_STORE_IN_CONTAINER = 4
 };
 
 // BSPointerHandle<TESObjectREFR>  // src: PDB 1.10.155

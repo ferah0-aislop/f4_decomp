@@ -2,6 +2,7 @@
 #include "hkbGeneratorOutput.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 extern unsigned long DAT_145b02f18;
 extern const char DAT_142c630d0[];
@@ -42,15 +43,6 @@ template <class T> struct hkLocalArray : hkArray<T> {
 
   T *m_localMemory;
   int m_initialCapacity;
-};
-
-enum hkbNodeType {
-  HKB_NODE_TYPE_BLENDER_GENERATOR = 3,
-  HKB_NODE_TYPE_CLIP_GENERATOR = 4,
-  HKB_NODE_TYPE_MODIFIER_GENERATOR = 6,
-  HKB_NODE_TYPE_LAYER_GENERATOR = 10,
-  HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT = 48,
-  HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT = 49
 };
 
 class hkbNode;

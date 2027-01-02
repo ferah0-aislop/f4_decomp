@@ -13,6 +13,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e7d130
 namespace f4m_140e7d130 {
@@ -29,7 +31,6 @@ struct ObjectstoAcquire;
 struct Owner_140e33e70;
 
 enum IO_TASK_PRIORITY : int;
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
 
 class TESObjectCELL {
 public:
@@ -705,8 +706,6 @@ private:
     uint8_t targetData[0x10];
 };
 
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping = 0 };
-enum PROCESS_TYPE { kMiddleHighProcess = 1 };
 
 class ActorState {
 public:

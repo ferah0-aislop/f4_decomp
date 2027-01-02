@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkJobType.h"
 
 // @f4 0x141dd0570
 namespace f4m_141dd0570 {
@@ -9,11 +10,6 @@ class hclCollidable;
 class hclAction;
 class hclWorldListener;
 class hclClothInstance;
-
-enum hkJobType
-{
-    kClothJob = 8   // name is a guess; the cloth job constructor writes this type
-};
 
 class hkJobQueue
 {

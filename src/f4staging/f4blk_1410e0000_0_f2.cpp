@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <type_traits>
+#include "FLY_STATE.h"
 
 // @f4 0x1410e0360
 namespace f4m_1410e0360 {
@@ -124,18 +125,6 @@ public:
     unsigned int bForceSneak : 1;
     unsigned int bHeadTracking : 1;
     unsigned int uiStateFlags;
-};
-
-// The flight states an actor can be in: only an actor on the ground, or one perched on something,
-// is in a position to dodge.
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5
 };
 
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)

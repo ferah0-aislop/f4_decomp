@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "NiTObjectArray.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142823060
 namespace f4m_142823060 {
@@ -1061,10 +1062,9 @@ public:
 
 namespace BSVisit {
 
-enum BSVisitControl {
-    BSVISIT_CONTINUE = 0,
-    BSVISIT_STOP = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BSVISIT_CONTINUE;
+using ::BSVisit::BSVISIT_STOP;
 
 struct GeometryVisitor {
     void* pData;
@@ -1104,11 +1104,9 @@ BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, const Geomet
 namespace f4m_142823a80 {
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVISIT_CONTINUE = 0,
-        BSVISIT_STOP = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVISIT_CONTINUE;
+    using ::BSVisit::BSVISIT_STOP;
 }
 
 class NiNode;

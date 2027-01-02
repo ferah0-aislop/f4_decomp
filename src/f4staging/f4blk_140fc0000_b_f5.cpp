@@ -16,6 +16,9 @@
 #include "NiObjectNET.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140fcb850
 namespace f4m_140fcb850 {
@@ -59,12 +62,6 @@ namespace MagicSystem
     using ::MagicSystem::CastingSource;
 }
 enum BGSEquipIndex {};
-enum BIPED_OBJECT {};
-enum RESET_3D_FLAGS {};
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0
-};
 class BGSExplosion;
 
 

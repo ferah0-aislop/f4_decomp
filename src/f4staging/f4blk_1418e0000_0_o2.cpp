@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include <cstdint>
+#include "hkbNodeType.h"
 
 // @f4 0x1418e0010
 namespace f4m_1418e0010 {
@@ -190,7 +191,6 @@ class hkbTransitionEffect;
 class hkbCondition;
 class hkbStateListener;
 class hkbStateMachineEventPropertyArray;
-enum hkbNodeType {};
 
 class hkbBindable : public hkReferencedObject
 {

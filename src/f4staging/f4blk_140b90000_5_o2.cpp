@@ -8,6 +8,8 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include "BSEventNotifyControl.h"
+#include "DEFAULT_OBJECT.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b95210
 namespace f4m_140b95210 {
@@ -699,7 +701,8 @@ void FUN_140b957c0(char* arg0)
 namespace f4m_140b958d0 {
 namespace UserEvents
 {
-    enum INPUT_CONTEXT_ID { kContextPipboy = 5 };
+    using ::UserEvents::INPUT_CONTEXT_ID;
+    using ::UserEvents::kContextPipboy;
 }
 
 class ControlMap
@@ -990,8 +993,7 @@ extern PipboyManager* DAT_1459d9dd0;
 // src: PC_PDB_2019 (class name)
 namespace UserEvents {
     // src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // src: PC_PDB_2019 (class name)
@@ -1199,14 +1201,6 @@ class PipboyRadioMenu : public PipboySubMenu
 public:
     bool unk18;  // +0x18
     void ToggleRadioMode();
-};
-
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_PIPBOY_STATS = 0x7e,
-    DEFAULT_OBJECT_PIPBOY_INVENTORY = 0x7f,
-    DEFAULT_OBJECT_PIPBOY_DATA = 0x80,
-    DEFAULT_OBJECT_PIPBOY_MAP = 0x81
 };
 
 class ActionInput

@@ -18,6 +18,8 @@
 #include "ExtraDataList.h"
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
+#include "PACKAGE_OBJECT_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
@@ -118,8 +120,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the package target and its accessors)
-enum PACK_TARG_TYPE {};
-enum PACKAGE_OBJECT_TYPE {};
 
 class PackageTarget
 {

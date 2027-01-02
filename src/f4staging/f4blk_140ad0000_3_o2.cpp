@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140ad3020
 namespace f4m_140ad3020 {
@@ -272,9 +273,7 @@ public:
 
 namespace UserEvents {
 // src: PC_PDB_2019 (UserEvents::INPUT_CONTEXT_ID)
-enum INPUT_CONTEXT_ID
-{
-};
+using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // src: PC_PDB_2019 (ShowRolloverParameters)

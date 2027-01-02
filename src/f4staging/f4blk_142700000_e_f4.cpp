@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "BSFixedString.h"
 #include <string.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14270e450
 namespace f4m_14270e450 {
@@ -37,10 +38,8 @@ inline const BSFixedString& QEmptyString()
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 // src: PC_PDB_2019 (BSStorage); slot 4 reads raw bytes (name assumed)

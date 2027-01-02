@@ -13,6 +13,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406f6280
 namespace f4m_1406f6280 {
@@ -237,13 +238,6 @@ public:
 
     uint64_t uiUnknown08;
     uint64_t uiUnknown10;
-};
-
-// src: PC_PDB_2019 (FLY_STATE)
-enum FLY_STATE
-{
-    FLY_STATE_NONE = 0,
-    FLY_STATE_PERCHING = 5
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; the fly state is bits 14 to 16 of the first flags)

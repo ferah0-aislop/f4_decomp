@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "hkJobSpuType.h"
+#include "hkJobType.h"
 
 // @f4 0x1418eef60
 #pragma push_macro("CUSTOM_JOB_TYPE_MAX")
@@ -52,27 +53,6 @@ extern hkThreadLocalData<int> DAT_145b07bd4;
 
 // Havok 2014.1 hkJobQueue.h, hkQueue.h, only what this function uses.
 typedef hkUint8 hkJobSubType;
-
-enum hkJobType
-{
-	HK_JOB_TYPE_DYNAMICS,
-	HK_JOB_TYPE_COLLIDE,
-	HK_JOB_TYPE_COLLISION_QUERY,
-	HK_JOB_TYPE_RAYCAST_QUERY,
-	HK_JOB_TYPE_ANIMATION_SAMPLE_AND_COMBINE,
-	HK_JOB_TYPE_ANIMATION_SAMPLE_AND_BLEND,
-	HK_JOB_TYPE_ANIMATION_MAPPING,
-	HK_JOB_TYPE_BEHAVIOR,
-	HK_JOB_TYPE_CLOTH,
-	HK_JOB_TYPE_DESTRUCTION,
-	HK_JOB_TYPE_UNIT_TEST,
-	HK_JOB_TYPE_CHARACTER_PROXY,
-	HK_JOB_TYPE_VEHICLE,
-	HK_JOB_TYPE_COLLIDE_STATIC_COMPOUND,
-	HK_JOB_TYPE_HAVOK_MAX,
-	HK_JOB_TYPE_USER_0 = HK_JOB_TYPE_HAVOK_MAX,
-	HK_JOB_TYPE_MAX
-};
 
 struct hkJob
 {

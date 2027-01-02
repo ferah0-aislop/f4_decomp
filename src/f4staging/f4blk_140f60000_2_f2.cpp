@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "BSTObjectArenaScrapAllocBase.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f627f0
 namespace f4m_140f627f0 {
@@ -65,7 +66,6 @@ enum GraphSpeedInputResponse { NoResponse };
 }
 using namespace AnimationSpeedInformationTypes;
 typedef BSTObjectArena<AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> AdjustmentArena;
-enum DEFAULT_OBJECT { MovementStart = 0x5e, MovementStop = 0x5f };
 class AIProcess {
 public:
     void GetLastQueuedAnimationGraphAdjustments(AdjustmentArena&);
@@ -155,14 +155,6 @@ template<> void ActorSpeedChannel<Actor,float>::operator()(const BSFixedString&,
 namespace f4m_140f62b40 {
 // src: PDB 1.10.155 (class BSFixedString)
 class BSFixedString;
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators this function passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_TURN_RIGHT = 0x60,
-    DO_ACTION_TURN_LEFT = 0x61,
-    DO_ACTION_TURN_STOP = 0x62
-};
 
 // src: PC_PDB_2019 0x140e39300 (QueueAnimationAction); src: PDB 1.10.155 (class, member and its parameter)
 class AIProcess

@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x141d91140
 namespace f4m_141d91140 {
@@ -263,11 +264,9 @@ public:
 namespace BSVisit
 {
     // src: PC_PDB_2019 (BSVisit::BSVisitControl)
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     template <class Functor>
     BSVisitControl TraverseScenegraphAVObjects(NiAVObject* apObject, Functor& arFunctor);

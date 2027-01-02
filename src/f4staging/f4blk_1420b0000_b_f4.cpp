@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "Scaleform_GFx_FocusMovedType.h"
 
 // @f4 0x1420bb860
 namespace f4m_1420bb860 {
@@ -148,12 +149,8 @@ namespace Scaleform
         };
 
         // src: PDB 1.10.155 (enumerators)
-        enum FocusMovedType
-        {
-            GFx_FocusMovedByMouse = 1,
-            GFx_FocusMovedByKeyboard = 2,
-            GFx_FocusMovedByAS = 3
-        };
+        using ::Scaleform::GFx::FocusMovedType;
+        using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 
         class AvmDisplayObjBase;
 
@@ -707,10 +704,8 @@ public:
 };
 
 // src: PDB 1.10.155 (enumeration and its enumerators)
-enum FocusMovedType
-{
-    GFx_FocusMovedByKeyboard = 2
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 
 // src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
 // InclFocusEnabled and Initialized); the members before them are one gap

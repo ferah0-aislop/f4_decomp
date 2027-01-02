@@ -11,6 +11,7 @@
 #include "BSTArray_inst.h"
 #include "NiTObjectArray.h"
 #include "BSGeometry.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142858050
 namespace f4m_142858050 {
@@ -353,11 +354,9 @@ public:
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     // The DrawWorld.cpp lambda this traversal was instantiated with: flags every geometry (bit 11) and gives it a
     // unit world-bound radius.
@@ -434,10 +433,9 @@ struct NiAVObject {
 
 namespace BSVisit {
 
-enum BSVisitControl {
-    VisitContinue = 0,
-    VisitStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::VisitContinue;
+using ::BSVisit::VisitStop;
 
 struct lambda_a13b353f7d9ceb866cfdb1a8ac317256 {
 };
@@ -589,7 +587,9 @@ public:
 
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {

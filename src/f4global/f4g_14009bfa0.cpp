@@ -14,6 +14,8 @@
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
 #include "BGSDestructibleObjectForm.h"
 #include "EXTRA_DATA_TYPE.h"
+#include "PTYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // src: PC_PDB_2019 0x14009bfa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, layouts, virtual slots; the save
@@ -756,9 +758,6 @@ public:
 
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-    };
 }
 
 class Crime
@@ -804,11 +803,6 @@ public:
     bool bRemoveCrimeFaction;
     BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionChangesA;
     TESFaction* pCrimeFaction;
-};
-
-// src: PDB 1.10.155 (virtual slots 1 and 5); the slots this function does not call are named by their vtable offsets
-enum PTYPE
-{
 };
 
 class ActorPackageData

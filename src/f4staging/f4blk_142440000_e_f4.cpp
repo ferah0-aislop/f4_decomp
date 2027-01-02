@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142440000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x14244e4a0
@@ -326,7 +327,9 @@ class TreeCacheNode;
 class State;
 class BundleEntryRange;
 enum StateType : int;
-enum BlendMode { BlendMode_End = 20, BlendMode_EndLayer = 21 };
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::BlendMode_End;
+using ::Scaleform::Render::BlendMode_EndLayer;
 enum SortKeyType { SortKey_BlendStart = 6, SortKey_BlendEnd = 7 };
 
 namespace MatrixPoolImpl {

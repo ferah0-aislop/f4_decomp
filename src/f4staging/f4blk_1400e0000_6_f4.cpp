@@ -11,6 +11,7 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "IO_TASK_PRIORITY.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x1400e6250
 namespace f4m_1400e6250 {
@@ -29,8 +30,6 @@ class TESNPC;
 class QueuedReference;
 class QueuedFile;
 class QueuedHead;
-
-enum RESET_3D_FLAGS {};
 
 class BipedAnim {
 public:

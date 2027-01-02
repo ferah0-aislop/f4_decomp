@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412ca100
 namespace f4m_1412ca100 {
@@ -83,7 +84,8 @@ void FUN_1412ca670(AnimationCallbacks* thisPtr, const ObjectSmartPointer* aspTar
 // @f4 0x1412caa50
 namespace f4m_1412caa50 {
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kNone;
 }
 
 struct StreamBuffer_1412caa50

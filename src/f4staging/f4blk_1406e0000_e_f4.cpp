@@ -12,6 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406eedf0
 namespace f4m_1406eedf0 {
@@ -117,16 +118,6 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual IMovementInterface* QueryInterface(const BSFixedString& arName);
-};
-
-enum FLY_STATE {
-    FLY_STATE_NONE = 0,
-    FLY_STATE_TAKEOFF = 1,
-    FLY_STATE_CRUISING = 2,
-    FLY_STATE_HOVERING = 3,
-    FLY_STATE_LANDING = 4,
-    FLY_STATE_PERCHING = 5,
-    FLY_STATE_ACTION = 6
 };
 
 class ActorState {

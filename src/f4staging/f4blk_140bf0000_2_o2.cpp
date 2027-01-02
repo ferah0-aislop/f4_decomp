@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "BSEventNotifyControl.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bf2130
 namespace f4m_140bf2130 {
@@ -205,7 +206,8 @@ namespace Workshop {
 const Actor* IsTurret(const TESObjectREFR* reference);
 }
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kWorkshopPower = 0x14 };
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::kWorkshopPower;
 }
 class ControlMap {
 public:

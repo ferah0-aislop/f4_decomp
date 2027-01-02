@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include <type_traits>
 #include <atomic>
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140dab110
 namespace f4m_140dab110 {
@@ -98,9 +99,6 @@ public:
     std::aligned_storage<0x44, 4>::type cellFormData;
     State cellState;
 };
-
-// src: PC_PDB_2019 0x140dab330
-enum ACTOR_LOS_LOCATION { kLOSEye = 1 };
 
 // src: reasoned name for the dispatch table containing CalculateLOSLocation.
 struct ActorVirtualFunctions
@@ -259,8 +257,6 @@ public:
 extern "C" const NiAVObject* FUN_140e78520(const AIProcess*);
 extern "C" const NiAVObject* FUN_140e78540(const AIProcess*);
 extern "C" const float DAT_142c5fed0, DAT_142c4b1a0, DAT_142c57bb8;
-
-enum ACTOR_LOS_LOCATION { kOrigin, kEyes, kHead, kTorso, kLowerBody };
 
 class Actor {
 public:

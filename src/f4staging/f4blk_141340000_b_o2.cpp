@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x14134b750
 namespace f4m_14134b750 {
@@ -54,7 +55,8 @@ public:
 };
 extern GameVM* DAT_1458d3308; // GameVM::pinstanceS
 
-namespace BSStorageDefs { enum ErrorCode { kSuccess = 0 }; }
+namespace BSStorageDefs { using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess; }
 
 class BSStorage : public BSIntrusiveRefCounted
 {
@@ -126,10 +128,8 @@ namespace BSContainer
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kSuccess = 0,
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 
     // The buffer a streaming storage writes into (its write position at 0x10; name assumed).
     struct StreamBuffer
@@ -324,7 +324,8 @@ namespace GameScript
 namespace f4m_14134bd90 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
     enum SeekMode : int;
 }
 

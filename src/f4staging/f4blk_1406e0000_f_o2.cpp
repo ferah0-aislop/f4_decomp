@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "FLY_STATE.h"
 
 // @f4 0x1406ef080
 namespace f4m_1406ef080 {
@@ -50,13 +51,6 @@ public:
 class AIProcess {
 public:
     float GetTimeDelta() const;
-};
-
-// src: modding community (flight states)
-enum FLY_STATE {
-    kNotFlying = 0,
-    kCruising = 2,
-    kPerching = 5,
 };
 
 class Actor : public TESObjectREFR {

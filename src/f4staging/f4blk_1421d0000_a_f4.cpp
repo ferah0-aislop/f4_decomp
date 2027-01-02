@@ -5,6 +5,7 @@
 #include <math.h>
 #include "Scaleform_Render_FillMergeFlags.h"
 #include "Scaleform_Render_TessStyleFlags.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x1421dab10
 namespace f4m_1421dab10 {
@@ -333,12 +334,9 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enums ShapePathType and PathEdgeType)
-        enum ShapePathType
-        {
-            Shape_NewPath = 1,
-            Shape_NewLayer = 2,
-            Shape_EndShape = 0
-        };
+        using ::Scaleform::Render::ShapePathType;
+        using ::Scaleform::Render::Shape_NewLayer;
+        using ::Scaleform::Render::Shape_EndShape;
 
         enum PathEdgeType
         {

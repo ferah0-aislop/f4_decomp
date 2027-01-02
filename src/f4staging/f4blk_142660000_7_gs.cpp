@@ -76,7 +76,6 @@ template <size_t Capacity, int A, int B, class Allocator> class FixedString;
 }
 class HttpResponseInfo;
 struct GlobalInfo;
-enum Platform { kPlatformUnknown };
 template <class T> class UniquePtr;
 template <class Result, class Response> class Callback;
 

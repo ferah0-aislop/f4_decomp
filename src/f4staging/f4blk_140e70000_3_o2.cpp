@@ -9,6 +9,8 @@
 #include "BSHandleRefObject.h"
 #include "IKeywordFormBase.h"
 #include "CFilter.h"
+#include "COL_LAYER.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e73370
 namespace f4m_140e73370 {
@@ -950,20 +952,11 @@ class hknpBSWorld;
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
 
-enum SIT_SLEEP_STATE {
-    kNotSittingOrSleeping
-}; // src: reasoned name
-
 enum KNOCK_STATE {
     kKnockNormal,
     kKnockOut = 3,
     kKnockQueued = 6
 }; // src: reasoned name
-
-// src: modding community
-enum COL_LAYER {
-    kLayerBiped = 8
-};
 
 namespace bhkUtilFunctions {
 namespace AttachCollisionObjectsMassMode {

@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiRTTI.h"
 #include "NiColorA.h"
+#include "BSVisit_BSVisitControl.h"
 
 
 // @f4 0x1428c7080
@@ -436,7 +437,9 @@ public:
 
 
 namespace BSVisit {
-enum BSVisitControl { kContinue = 0, kStop = 1 };
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 
 template <class F> BSVisitControl TraverseScenegraphGeometries(NiAVObject* apAVObject, F& visitor)
 {

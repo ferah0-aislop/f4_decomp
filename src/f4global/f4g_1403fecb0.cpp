@@ -11,6 +11,7 @@
 #include "NiTObjectArray.h"
 #include "BGSInventoryItem.h"
 #include "BGSBodyPartDefs_LIMB_ENUM.h"
+#include "BIPED_OBJECT.h"
 
 class AIProcess;
 class BGSBodyPart;
@@ -165,7 +166,6 @@ public:
   __forceinline BGSInventoryItem *end() { return uiSize == 0 ? 0 : pData + uiSize; }
 };
 
-enum BIPED_OBJECT {};
 enum SEX {};
 static inline unsigned int BipedObjectMask(BIPED_OBJECT aeObject) {
   unsigned int uiMask = 0;

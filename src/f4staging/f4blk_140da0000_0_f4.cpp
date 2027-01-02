@@ -3,6 +3,8 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "PROCESS_TYPE.h"
+#include "RESET_3D_FLAGS.h"
 
 // @f4 0x140da0350
 namespace f4m_140da0350 {
@@ -83,11 +85,6 @@ class CombatController
 {
 public:
     void InitLoadGame(BGSLoadFormBuffer* apBuffer);
-};
-
-enum RESET_3D_FLAGS
-{
-    RESET_3D_FLAG_20 = 0x20
 };
 
 // The lambda the symbol map names after ForEachEquippedItem's address: it captures the actor and whether its
@@ -343,11 +340,6 @@ public:
     unsigned int nInteractingState : 2;
     unsigned int bHeadTrackRotation : 1;
     unsigned int bInSyncAnim : 1;
-};
-
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_HIGH = 0
 };
 
 class PlayerCharacter

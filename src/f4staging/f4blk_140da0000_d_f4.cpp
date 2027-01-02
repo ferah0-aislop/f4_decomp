@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "TBO_InstanceData.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140dad140
 namespace f4m_140dad140 {
@@ -137,8 +138,6 @@ public:
 };
 
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
-
-enum DEFAULT_OBJECT { kActionStopHover = 0x50, kTotalDefaultObjects = 0x18a };
 
 template <class T> class BSTSingletonImplicit {
 public:

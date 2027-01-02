@@ -10,6 +10,8 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PACK_LOC_TYPE.h"
+#include "PACK_TARG_TYPE.h"
 
 // @f4 0x14071a010
 namespace f4m_14071a010 {
@@ -118,11 +120,6 @@ class BSPointerHandleManagerInterface
 {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
-};
-
-// src: symbol map (PACK_TARG_TYPE)
-enum PACK_TARG_TYPE
-{
 };
 
 // src: PC_PDB_2019 (PackageTarget)
@@ -266,11 +263,6 @@ inline NiPointer<TESObjectREFR> GetRefFromHandle(const BSPointerHandle<TESObject
     FUN_14000ac90(handle, spref);
     return spref;
 }
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-enum PACK_LOC_TYPE
-{
-};
 
 // src: PC_PDB_2019 (PackageLocation)
 class PackageLocation
@@ -633,27 +625,6 @@ public:
 private:
     BSScopedHandleRef(const BSScopedHandleRef&);
     BSScopedHandleRef& operator=(const BSScopedHandleRef&);
-};
-
-// src: PC_PDB_2019 (PACK_LOC_TYPE)
-// src: modding-community facts (the values, named after the editor's list of package location types)
-enum PACK_LOC_TYPE
-{
-    PACK_LOC_NEAR_REFERENCE = 0,
-    PACK_LOC_IN_CELL = 1,
-    PACK_LOC_NEAR_PACKAGE_START = 2,
-    PACK_LOC_NEAR_EDITOR_LOCATION = 3,
-    PACK_LOC_OBJECT_ID = 4,
-    PACK_LOC_OBJECT_TYPE = 5,
-    PACK_LOC_NEAR_LINKED_REFERENCE = 6,
-    PACK_LOC_AT_PACKAGE_LOCATION = 7,
-    PACK_LOC_ALIAS_REFERENCE = 8,
-    PACK_LOC_ALIAS_LOCATION = 9,
-    PACK_LOC_TARGET = 10,
-    PACK_LOC_TARGET_LOCATION = 11,
-    PACK_LOC_NEAR_SELF = 12,
-    PACK_LOC_NEAR_EDITOR_LOCATION_CELL = 13,
-    PACK_LOC_ALIAS_REF_COLLECTION = 14
 };
 
 // src: PC_PDB_2019 (PackageLocation)

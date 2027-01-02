@@ -12,6 +12,7 @@
 #include "TBO_InstanceData.h"
 #include "MagicSystem_CastingSource.h"
 #include "PLAYER_ACTION.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140f48930
 namespace f4m_140f48930 {
@@ -587,7 +588,6 @@ public:
   bool HasCastableSpell(MagicSystem::CastingSource aeWhichHand) const;
   bool DualCastSpell(TESObjectREFR *apTarget);
 };
-enum DEFAULT_OBJECT { kDefaultObjectNone };
 namespace ActionInput {
 enum ACTIONPRIORITY { kPriorityNone };
 }

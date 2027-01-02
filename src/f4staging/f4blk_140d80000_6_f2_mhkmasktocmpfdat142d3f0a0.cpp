@@ -3,6 +3,7 @@
 #define HK_MASKTOCMP_F DAT_142d3f0a0
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "PROCESS_TYPE.h"
 extern "C" __declspec(align(16)) const int DAT_142d3f0a0[64];
 
 // @f4 0x140d866a0
@@ -22,8 +23,6 @@ class bhkNPCollisionObject {
 public:
     bool GetAabb(hkAabb&) const;
 };
-
-enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
 
 class AIProcess {
 public:

@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x141b21020
 namespace f4m_141b21020 {
@@ -22,10 +23,8 @@ namespace BSStringPool
 
 namespace BSStorageDefs
 {
-    enum ErrorCode
-    {
-        kError_None = 0
-    };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kError_None;
 
     class StreamBuffer
     {

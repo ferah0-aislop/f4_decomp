@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
+#include "BSResource_ResourceState.h"
 
 // src: PDB 1.10.155 (operator new and its parameter)
 inline void* operator new(size_t aSize)
@@ -190,19 +191,6 @@ struct DBTraits;
 
 namespace BSResource
 {
-// src: PDB 1.10.155 (enumerators)
-enum ResourceState
-{
-    RS_NON_EXISTENT = 0,
-    RS_SEARCHING = 0x10000000,
-    RS_LOADING = 0x20000000,
-    RS_AVAILABLE = 0x30000000,
-    RS_RELEASING = 0x40000000,
-    RS_FAILED = 0x50000000,
-    RS_NOT_SEEN = 0x60000000,
-    RS_DESTROYING = 0x70000000,
-    RS_MASK = 0x70000000
-};
 
 // src: PDB 1.10.155 (the entry database and its traits' argument type, declared only)
 template <class Traits>

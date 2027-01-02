@@ -8,6 +8,7 @@
 #include <utility>
 #include <memory>
 #include <stdint.h>
+#include "bnet_Platform.h"
 
 // @f4 0x14263c080
 namespace f4m_14263c080 {
@@ -440,10 +441,7 @@ namespace f4m_14263cdf0 {
 
 namespace bnet
 {
-    enum Platform
-    {
-        PlatformUnknown
-    };
+    using ::bnet::Platform;
 
     const char* PlatformEnumToString(Platform platform);
 }

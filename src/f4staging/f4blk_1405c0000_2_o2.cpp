@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1405c21b0
 namespace f4m_1405c21b0 {
@@ -508,11 +509,8 @@ __forceinline bool Contains(const ObjectArena& arArena, const NiAVObject* apObje
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
 }
 
 struct ScaleSkinClosure

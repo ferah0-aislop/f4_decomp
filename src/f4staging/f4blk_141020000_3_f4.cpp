@@ -11,6 +11,7 @@
 #include "BSTSingletonSDM.h"
 #include "NiPointer_NiTexture.h"
 #include "TESForm.h"
+#include "DIALOGUE_SUBTYPE.h"
 
 // @f4 0x1410235c0
 namespace f4m_1410235c0 {
@@ -32,11 +33,6 @@ public:
 enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_DIALOGUE = 0
-};
-
-enum DIALOGUE_SUBTYPE
-{
-    DST_MISC_OUT_OFF_BREATH_SOUND = 110
 };
 
 enum TOPIC_INFO_RESULT_SCRIPT

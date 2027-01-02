@@ -16,6 +16,9 @@
 #include "BSPointerHandle.h"
 #include "IKeywordFormBase.h"
 #include "MEM_CONTEXT.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140db50f0
 namespace f4m_140db50f0 {
@@ -427,9 +430,7 @@ private:
 
 typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 
-enum PTYPE { kMount = 0x29 };
 enum PACKAGE_PROCEDURE_TYPE { kMountProcedure = 0x15 };
-enum PACK_TARG_TYPE { kReferenceTarget };
 
 class PackageLocation {
 public:
@@ -474,7 +475,6 @@ struct ActorPackage {
     TESPackage* pPackage;
 };
 
-enum SIT_SLEEP_STATE { kNotSittingOrSleeping };
 enum PROCESS_LEVEL { kNoProcess = -1, kHighProcess, kMiddleHighProcess };
 
 class AIProcess {
@@ -754,8 +754,6 @@ done:
 namespace f4m_140db5b90 {
 class AIProcess;
 class Actor;
-enum PACK_TARG_TYPE {};
-enum PTYPE {};
 class PackageLocation;
 class PackageTarget;
 class TESObjectREFR;

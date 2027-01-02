@@ -15,6 +15,7 @@
 #include <DirectXMath.h>
 #include "LOADED_REF_DATA.h"
 #include "TESObjectCELL.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140dc85a0
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -34,11 +35,6 @@ enum MOVE_RESULTS
     MOVE_RESULT_MOVED = 0,
     MOVE_RESULT_NOT_MOVED = 1,
     MOVE_RESULT_MOVED_DEFERRED = 2
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0
 };
 
 class hknpCharacterState

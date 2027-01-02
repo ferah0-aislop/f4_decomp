@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140f03160
 namespace f4m_140f03160 {
@@ -336,8 +337,6 @@ unsigned int AddUnique(BSTArray<T, Alloc>& arr, const T& item);
 extern "C" BSSpinLock DAT_145ac8ed0;
 extern "C" unsigned int DAT_145ac8ed4;
 
-enum PROCESS_TYPE { PROCESS_TYPE_DUMMY };
-
 class ProcessLists {
     char m_pad00[0xa0];
     BSTArray<ActorPtrHandle, BSTArrayHeapAllocator >* m_arrays[8];
@@ -399,8 +398,6 @@ struct HandleArray : BSTArrayHeapAllocator, BSTArrayBase
         }
     }
 };
-
-enum PROCESS_TYPE {};
 
 extern BSSpinLock DAT_145ac8ed0;
 

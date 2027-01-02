@@ -9,6 +9,7 @@
 #include <string.h>
 #include "BSGraphics_Format.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b3d7a0
 namespace f4m_140b3d7a0 {
@@ -64,10 +65,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name)
-enum UI_MESSAGE_RESULTS {
-};
 
 class IUIMessageData;
 

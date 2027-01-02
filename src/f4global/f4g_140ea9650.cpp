@@ -30,6 +30,7 @@
 #include "TESWorldSpace.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // Private copies of NiPoint3A, OBJ_REFR, TESObjectREFR and Actor (include/NiPoint3A.h has no 16-byte alignment; the
 // PDB layouts align it: OBJ_REFR is 16-aligned and PlayerCharacter pads before each NiPoint3A member).
@@ -701,10 +702,6 @@ public:
 };
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_NONE = -1
-    };
 }
 class ProcessLists
 {

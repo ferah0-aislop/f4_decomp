@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include <windows.h>
 #include <new>
+#include "hkbNodeType.h"
 
 // @f4 0x141ef2060
 namespace f4m_141ef2060 {
@@ -112,10 +113,6 @@ hkObj* target_141ef20e0(hkObj* self, uint32_t flags) {
 // @f4 0x141ef2140
 namespace f4m_141ef2140 {
 // src: PC_PDB_2019 0x141ef2140 (Havok/Behavior/Behavior/Modifier/Ragdoll/hkbRigidBodyRagdollControlsModifier.cpp)
-
-enum hkbNodeType {
-    HKB_NODE_TYPE_RIGID_BODY_RAGDOLL_CONTROLS_MODIFIER = 0x56
-};
 
 // src: Havok SDK (hkbNode)
 class hkbNode

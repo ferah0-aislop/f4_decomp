@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "hkPlanarPrelude.h"
+#include "hkbNodeType.h"
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
@@ -213,12 +214,6 @@ class hkaBoneAttachment;
 class hkbEventQueue;
 class hkbProjectAssetManager;
 struct hkbGeneratorOutput;
-
-// src: PDB 1.10.155 (enumeration hkbNodeType; only the enumerator this function tests)
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_STATE_MACHINE = 8
-};
 
 // src: PDB 1.10.155 (class hkbBindable: base, members; the size, 0x30)
 class hkbBindable : public hkReferencedObject

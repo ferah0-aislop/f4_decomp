@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140c00ab0
 namespace f4m_140c00ab0 {
@@ -232,10 +233,6 @@ Workshop_CaravanMenu::Workshop_CaravanMenu(const UIMessage&)
 
 // @f4 0x140c00cb0
 namespace f4m_140c00cb0 {
-enum UI_MESSAGE_RESULTS
-{
-    UI_MESSAGE_RESULTS_0 = 0
-};
 
 namespace nsWS_Caravan
 {

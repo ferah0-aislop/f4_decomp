@@ -12,6 +12,7 @@
 #include <functional>
 #include "TESFile.h"
 #include "BSPlatform_BNetResult.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x140b64670
 namespace f4m_140b64670 {
@@ -77,7 +78,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess };
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 enum SeekMode { kBegin };
 }
 
@@ -229,7 +231,8 @@ class BSIntrusiveRefCounted {
 };
 
 namespace BSStorageDefs {
-    enum ErrorCode { kSuccess };   // other values unknown
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;   // other values unknown
     enum SeekMode : int;
     class StreamBuffer;
 }

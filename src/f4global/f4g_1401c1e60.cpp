@@ -5,13 +5,10 @@
 #include "Actor.h"
 #include "NiTransform.h"
 #include "TBO_InstanceData.h"
+#include "BIPED_OBJECT.h"
 
 class NiAVObject;
 class PlayerCharacter;
-enum BIPED_OBJECT : int
-{
-    BIPED_OBJECT_QUIVER = 40
-};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 struct ReferenceSlots
 {

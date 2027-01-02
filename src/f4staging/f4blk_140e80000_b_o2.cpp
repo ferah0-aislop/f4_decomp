@@ -14,6 +14,7 @@
 #include "NiAVObject.h"
 #include "NiNode.h"
 #include "NiObjectNET.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140e8b050
 namespace f4m_140e8b050 {
@@ -118,11 +119,9 @@ extern const BSFixedString DAT_146544208;
 namespace BSVisit
 {
     // src: PC_PDB_2019 traversal declaration and reasoned control names
-    enum BSVisitControl
-    {
-        Continue,
-        Stop
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
+    using ::BSVisit::Stop;
 
     // src: reasoned name for the visitor that collects cloth extra data
     struct CollectClothExtraData

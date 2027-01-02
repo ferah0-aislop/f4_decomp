@@ -8,6 +8,7 @@
 #include "BSTArray_inst.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "hkbNodeType.h"
 
 // @f4 0x1417141d0
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -121,7 +122,6 @@ class hkbBehaviorReferenceGenerator : public hkbGenerator {
 public:
     hkStringPtr m_behaviorName;
 };
-enum hkbNodeType { HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR = 2, HKB_NODE_TYPE_CLIP_GENERATOR = 4 };
 
 extern const hkClass DAT_145b07470;
 extern const char *FUN_1414ff3b0(const hkClass *self);

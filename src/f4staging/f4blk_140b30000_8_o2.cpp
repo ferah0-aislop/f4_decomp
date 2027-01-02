@@ -5,6 +5,8 @@
 #include <stddef.h>
 #include <type_traits>
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b38010
 namespace f4m_140b38010 {
@@ -171,7 +173,6 @@ void FUN_140b38350(LevelUpMenu* apThis)
 
 // @f4 0x140b384e0
 namespace f4m_140b384e0 {
-enum UI_MESSAGE_RESULTS { kHandled, kIgnore, kPassOn };
 class IUIMessageData;
 class UIMessage {
 public:
@@ -204,7 +205,11 @@ const BSFixedString &QLevelUpMenu();
 const BSFixedString &QRefreshMenu();
 } // namespace InterfaceStrings
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kBasicMenuNav = 1, kThumbNav = 2, kLevelupMenu = 22, kLevelupMenuPrevNext = 23 };
+using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::kBasicMenuNav;
+using ::UserEvents::kThumbNav;
+using ::UserEvents::kLevelupMenu;
+using ::UserEvents::kLevelupMenuPrevNext;
 }
 class ControlMap {
 public:

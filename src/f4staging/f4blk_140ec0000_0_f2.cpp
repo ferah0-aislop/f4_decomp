@@ -6,6 +6,7 @@
 #include <math.h>
 #include <type_traits>
 #include "BGSEquipIndex.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140ec07c0
 namespace f4m_140ec07c0 {
@@ -101,11 +102,6 @@ private:
     unsigned char : 3;
     unsigned char bSprintToggled : 1;
     unsigned char : 4;
-};
-
-enum DEFAULT_OBJECT {
-    kSprintStart = 0x36,
-    kSprintStop = 0x37
 };
 
 namespace ActionInput {

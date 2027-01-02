@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include <string.h>
+#include "PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x14030a030
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -563,8 +564,6 @@ bool Requirement::FUN_14030a4c0(Actor* actor, void* unused, bool allowUnflagged)
 namespace f4m_14030a610 {
 class TESForm;
 class TESBoundObject;
-
-enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_TYPE_NONE = 0 };
 
 class TESObjectCELL {
 public:

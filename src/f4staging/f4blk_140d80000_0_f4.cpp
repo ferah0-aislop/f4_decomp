@@ -17,6 +17,11 @@
 #include "MEM_CONTEXT.h"
 #include "PLAYER_ACTION.h"
 #include "TESCondition.h"
+#include "DEFAULT_OBJECT.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "DIALOGUE_TYPE.h"
+#include "PACK_TARG_TYPE.h"
+#include "PTYPE.h"
 
 // @f4 0x140d80050
 namespace f4m_140d80050 {
@@ -38,8 +43,6 @@ class TESForm;
 class TESObjectREFR;
 class TESBoundObject;
 
-enum PTYPE { PTYPE_USE_WEAPON = 0x10 };
-enum PACK_TARG_TYPE { PACK_TARG_TYPE_REF = 0, PACK_TARG_TYPE_OBJECT = 1 };
 
 class PackageLocation
 {
@@ -662,11 +665,6 @@ public:
     TESForm* pObject;                    // +18 (a union in the source)
 };
 
-enum PACK_TARG_TYPE
-{
-    PACK_TARG_REFERENCE = 0   // name is a guess
-};
-
 class PackageTarget
 {
 public:
@@ -680,11 +678,6 @@ public:
     uint64_t uiUnknown00;   // meaning unknown
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
-};
-
-enum PTYPE
-{
-    PTYPE_GUARD = 14   // name is a guess
 };
 
 enum PACKAGE_PROCEDURE_TYPE
@@ -1112,7 +1105,6 @@ public:
 };
 
 enum PTYPE { PTYPE_GUARD_WARN = 0xe, PTYPE_ALARM = 0x12 };
-enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
 enum PACK_INTERRUPT_TARGET { PACK_INTERRUPT_TARGET_TARGET = 2, PACK_INTERRUPT_TARGET_ACTOR = 3 };
 enum PACK_INTERRUPT_LOCATION { PACK_INTERRUPT_LOCATION_TARGET = 2, PACK_INTERRUPT_LOCATION_ACTOR = 3 };
 
@@ -1613,7 +1605,6 @@ private:
     uint32_t previousContext;
 };
 
-enum PACK_TARG_TYPE { kReferenceTarget = 0 };
 class PackageTarget {
 public:
     PackageTarget();
@@ -1635,7 +1626,6 @@ private:
     char locationData[0x20];
 };
 
-enum PTYPE { kAvoid = 0x1f };
 class TESPackage {
 public:
     enum { kMustReachLocation = 2, kMustComplete = 4 };
@@ -1742,11 +1732,6 @@ class TESTopicInfo;
 class BGSKeyword;
 class TESIdleForm;
 
-enum PTYPE { PTYPE_BUMP_REACTION = 0x20 };
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_BUMP = 0x6c };
-enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
-enum DEFAULT_OBJECT { DEFAULT_OBJECT_BUMP_IDLE = 0x51 };
 
 class PackageTarget
 {

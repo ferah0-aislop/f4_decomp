@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
+#include "ForEachResult.h"
 
 // @f4 0x1405c3020
 namespace f4m_1405c3020 {
@@ -906,11 +907,6 @@ struct SkillLoadState {
     TESNPC* pNPC;               // 0x00
     NPCSkillData* pData;        // 0x08
     uint32_t* pIndex;           // 0x10
-};
-
-enum ForEachResult {
-    FOR_EACH_STOP = 0,
-    FOR_EACH_CONTINUE = 1
 };
 
 // Closure of the per-actor-value lambda in the NPC skill loader.

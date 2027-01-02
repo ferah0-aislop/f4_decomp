@@ -12,6 +12,7 @@
 #include "OBJ_REFR.h"
 #include "TESForm.h"
 #include <string.h>
+#include "WARNING_TYPES.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -223,10 +224,6 @@ public:
 
 void* ResolveExtraOrBaseReferenceData(const void* apRef);
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
-
-enum WARNING_TYPES {
-    WARNING_TYPES_DEFAULT = 0x1a
-};
 
 class IMessageBoxCallback {
 public:

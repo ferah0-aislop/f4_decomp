@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "NiAVObject.h"
+#include "ChunkID.h"
 
 // @f4 0x140398010
 namespace f4m_140398010 {
@@ -655,34 +656,6 @@ void ResetClimateTiming(void *climate) {
 
 // @f4 0x1403989b0
 namespace f4m_1403989b0 {
-enum ChunkID
-{
-    CHUNK_OBND = 0x444E424F,
-    CHUNK_EDID = 0x44494445,
-    CHUNK_VMAD = 0x44414D56,
-    CHUNK_DATA = 0x41544144,
-    CHUNK_OBTE = 0x4554424F,
-    CHUNK_OBLT = 0x544C424F,
-    CHUNK_OBML = 0x4C4D424F,
-    CHUNK_MODL = 0x4C444F4D,
-    CHUNK_MODT = 0x54444F4D,
-    CHUNK_STCP = 0x50435453,
-    CHUNK_PTRN = 0x4E525450,
-    CHUNK_DNAM = 0x4D414E44,
-    CHUNK_FNAM = 0x4D414E46,
-    CHUNK_GNAM = 0x4D414E47,
-    CHUNK_WLST = 0x54534C57,
-    CHUNK_TNAM = 0x4D414E54,
-    CHUNK_PNAM = 0x4D414E50,
-    CHUNK_HNAM = 0x4D414E48,
-    CHUNK_INAM = 0x4D414E49,
-    CHUNK_JNAM = 0x4D414E4A,
-    CHUNK_KNAM = 0x4D414E4B,
-    CHUNK_LNAM = 0x4D414E4C,
-    CHUNK_MNAM = 0x4D414E4D,
-    CHUNK_NNAM = 0x4D414E4E,
-    CHUNK_ONAM = 0x4D414E4F,
-};
 
 class TESFile
 {

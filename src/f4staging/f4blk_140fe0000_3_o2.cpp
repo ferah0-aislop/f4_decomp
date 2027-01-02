@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "NiRefObject.h"
+#include "ATTACK_STATE_ENUM.h"
 
 // @f4 0x140fe3760
 namespace f4m_140fe3760 {
@@ -185,8 +186,6 @@ public:
     uint8_t pad6c[0x88 - 0x6c];
     float fField88;
 };
-
-enum ATTACK_STATE_ENUM { ATTACK_STATE_0 };
 
 class VATSCameraContext {
 public:

@@ -9,6 +9,7 @@
 #include "NiUpdateData.h"
 #include "NiAVObject.h"
 #include "NiNode.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x142841790
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -42,7 +43,7 @@ class NiCamera;
 
 namespace BSVisit
 {
-    enum BSVisitControl { BSVISIT_CONTINUE };
+    using ::BSVisit::BSVisitControl;
 
     template <class T>
     BSVisitControl TraverseScenegraphGeometries(NiAVObject* apObject, T& arVisitor);

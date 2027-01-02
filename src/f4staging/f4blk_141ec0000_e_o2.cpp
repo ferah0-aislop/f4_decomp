@@ -5,6 +5,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include "hkbNodeType.h"
 
 // @f4 0x141ece030
 namespace f4m_141ece030 {
@@ -958,13 +959,6 @@ public:
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
-enum hkbNodeType {
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR,
-    // src: reasoned (the value the constructor passes)
-    HKB_NODE_TYPE_COMPUTE_ROTATION_TO_TARGET_MODIFIER = 0x46
-};
 class hkbNode : public hkbBindable {
 public:
     // src: PC_PDB_2019 (bound name)
@@ -1518,13 +1512,6 @@ public:
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
-enum hkbNodeType {
-    HKB_NODE_TYPE_INVALID = 0,
-    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
-    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR,
-    // src: reasoned (the value the constructor passes)
-    HKB_NODE_TYPE_DAMPING_MODIFIER = 0x47
-};
 class hkbNode : public hkbBindable {
 public:
     // src: PC_PDB_2019 (bound name)

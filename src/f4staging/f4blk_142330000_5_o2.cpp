@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // @f4 0x142335090
 namespace f4m_142335090 {
@@ -1084,25 +1085,13 @@ namespace Scaleform
 {
 namespace Render
 {
-enum BlendMode
-{
-    Blend_None = 0,
-    Blend_Normal = 1,
-    Blend_Layer = 2,
-    Blend_Multiply = 3,
-    Blend_Screen = 4,
-    Blend_Lighten = 5,
-    Blend_Darken = 6,
-    Blend_Difference = 7,
-    Blend_Add = 8,
-    Blend_Subtract = 9,
-    Blend_Invert = 10,
-    Blend_Alpha = 11,
-    Blend_Erase = 12,
-    Blend_Overlay = 13,
-    Blend_HardLight = 14,
-    Blend_Count = 20
-};
+using ::Scaleform::Render::BlendMode;
+using ::Scaleform::Render::Blend_None;
+using ::Scaleform::Render::Blend_Normal;
+using ::Scaleform::Render::Blend_Multiply;
+using ::Scaleform::Render::Blend_Screen;
+using ::Scaleform::Render::Blend_Invert;
+using ::Scaleform::Render::Blend_Count;
 
 // reasoned names: the profiler views can override the blend mode for display
 class ProfileViews

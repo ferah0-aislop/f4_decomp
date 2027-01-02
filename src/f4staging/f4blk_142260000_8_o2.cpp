@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <new>
+#include "Scaleform_Render_ShapePathType.h"
 
 // @f4 0x142268020
 namespace f4m_142268020 {
@@ -206,9 +207,7 @@ namespace Scaleform
             int LastY;
         };
 
-        enum ShapePathType
-        {
-        };
+        using ::Scaleform::Render::ShapePathType;
 
         struct PathDataPackerTypes
         {

@@ -13,6 +13,7 @@
 #include "NiPointer.h"
 #include "BGSLoadGameBuffer.h"
 #include "BGSLoadFormBuffer.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x140c54010
 namespace f4m_140c54010 {
@@ -829,11 +830,6 @@ struct ActorMagicCasterVtbl_140c54510
     Actor_140c54510* (__fastcall *GetCasterAsActor)(void* self); // 0x68
     void* pad1[1];                                     // 0x70
     NiNode_140c54510* (__fastcall *GetMagicNode)(void* self);    // 0x78
-};
-
-enum PROCESS_TYPE // src: PDB 1.10.155
-{
-    PROCESS_TYPE_HIGH = 0
 };
 
 // Fields of ActorMagicCaster this function reads. // src: PDB 1.10.155

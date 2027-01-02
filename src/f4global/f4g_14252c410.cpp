@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include "EDGE_EXTRA_INFO_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -32,16 +33,6 @@ enum ANGLE_DIRECTION
     AD_CCW = 0,
     AD_CW = 1,
     AD_COUNT = 2
-};
-
-// src: PDB 1.10.155 (enumeration)
-enum EDGE_EXTRA_INFO_TYPE
-{
-    EIT_INVALID = -1,
-    EIT_PORTAL = 0,
-    EIT_LEDGE_UP = 1,
-    EIT_LEDGE_DOWN = 2,
-    EIT_ENABLE_DISABLE_PORTAL = 3
 };
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)

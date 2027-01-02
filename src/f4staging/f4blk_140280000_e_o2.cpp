@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESFile.h"
+#include "ChunkID.h"
 
 // @f4 0x14028e030
 namespace f4m_14028e030 {
@@ -397,19 +398,6 @@ TESRegionDataSound* TESRegionDataManager::FUN_14028e360(TESRegionData* data) con
 
 // @f4 0x14028e3a0
 namespace f4m_14028e3a0 {
-enum ChunkID
-{
-    CHUNK_RDAT = 0x54414452,
-    CHUNK_RDWT = 0x54574452,
-    CHUNK_RDMP = 0x504D4452,
-    CHUNK_RDGS = 0x53474452,
-    CHUNK_RDLN = 0x4E4C4452,
-    CHUNK_ICON = 0x4E4F4349,
-    CHUNK_RDSD = 0x44534452,
-    CHUNK_RDMD = 0x444D4452,
-    CHUNK_RDSA = 0x41534452,
-    CHUNK_RDMO = 0x4F4D4452,
-};
 
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;                 // form type being loaded on this thread

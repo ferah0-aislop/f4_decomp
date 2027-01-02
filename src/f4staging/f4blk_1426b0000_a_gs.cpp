@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <vector>
 #include <new>
+#include "bnet_Platform.h"
 
 // @f4 0x1426ba070
 namespace f4m_1426ba070 {
@@ -140,9 +141,7 @@ private:
 
 }  // namespace Legal
 
-enum Platform {
-    PlatformNone
-};
+using ::bnet::Platform;
 
 enum Country {
     CountryNone

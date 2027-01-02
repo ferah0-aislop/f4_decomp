@@ -11,14 +11,12 @@
 #include <DirectXMath.h>
 #include "NiPointer.h"
 #include "CFilter.h"
+#include "BSVisit_BSVisitControl.h"
+#include "COL_LAYER.h"
 
 // @f4 0x1402ff8e0
 namespace f4m_1402ff8e0 {
 extern bool DAT_1436e25b8;
-
-enum COL_LAYER
-{
-};
 
 namespace BSContainer
 {
@@ -31,11 +29,8 @@ namespace BSContainer
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BS_VISIT_CONTINUE,
-        BS_VISIT_STOP
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BS_VISIT_CONTINUE;
 }
 
 // hkString::memCmp; the game has it as a static class member, the shared Havok header as a namespace function.

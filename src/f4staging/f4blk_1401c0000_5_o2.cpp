@@ -5,22 +5,16 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401c5120
 namespace f4m_1401c5120 {
-enum BIPED_OBJECT
-{
-    BO_NONE = -1
-};
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::Continue;
 }
 
 class BSGeometrySegmentData

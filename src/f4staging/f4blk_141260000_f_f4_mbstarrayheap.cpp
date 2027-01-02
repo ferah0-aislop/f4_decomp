@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x14126f6c0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -81,20 +82,6 @@ namespace Workshop
     // src: PC_PDB_2019 0x1401ef270
     bool QEnabled();
 }
-
-// src: PDB 1.10.155 (enumeration ACTOR_LIFE_STATE)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_DEAD = 2,
-    ACTOR_LIFE_STATE_UNCONSCIOUS = 3,
-    ACTOR_LIFE_STATE_REANIMATE = 4,
-    ACTOR_LIFE_STATE_RECYCLE = 5,
-    ACTOR_LIFE_STATE_RESTRAINED = 6,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7,
-    ACTOR_LIFE_STATE_BLEEDOUT = 8
-};
 
 // src: PDB 1.10.155 (class ActorState: the state fields)
 class ActorState

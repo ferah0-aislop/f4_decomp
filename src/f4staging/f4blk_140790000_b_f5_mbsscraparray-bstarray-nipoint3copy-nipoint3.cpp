@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "HandleManager.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14079b500
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -105,12 +106,6 @@ public:
 class ActorState : public IMovementState {
 public:
     unsigned char pad_0008[0x1d0];
-};
-enum PROCESS_TYPE {
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
 };
 class AIProcess;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {

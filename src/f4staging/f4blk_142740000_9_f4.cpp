@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x142749cb0
 namespace f4m_142749cb0 {
@@ -40,9 +41,8 @@ struct MemoryContextScope {
 
 
 namespace BSStorageDefs {
-enum ErrorCode {
-    kSuccess = 0
-};
+using ::BSStorageDefs::ErrorCode;
+using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage {

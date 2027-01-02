@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <string.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x140dde0a0
 namespace f4m_140dde0a0 {
@@ -282,11 +283,9 @@ extern const hkVector4f DAT_143828470;   // the zero vector
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        kContinue = 0,
-        kStop = 1
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::kContinue;
+    using ::BSVisit::kStop;
 
     // The Actor.cpp lambda this traversal was instantiated with: stops every collision object that is in a world.
     struct StopCollisionVelocityFunctor

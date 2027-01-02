@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
 #include "TESForm.h"
+#include "SIT_SLEEP_STATE.h"
 
 // @f4 0x140e0e060
 namespace f4m_140e0e060 {
@@ -540,11 +541,6 @@ class MagicTarget
 public:
     virtual ~MagicTarget();
     uint64_t uiUnknown08, uiUnknown10;
-};
-
-enum SIT_SLEEP_STATE
-{
-    SIT_SLEEP_STATE_NORMAL = 0  // enumerator name guessed
 };
 
 class ActorState

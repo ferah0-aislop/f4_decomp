@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140afb270
 namespace f4m_140afb270 {
@@ -112,11 +113,6 @@ public:
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
     virtual ~IMessageBoxCallback();
-};
-
-// How a message box warns.  src: PC_PDB_2019 (enum name); value src: reasoned
-enum WARNING_TYPES {
-    kWarning_Barter = 0x1a,
 };
 
 // Shows the game's message boxes.  src: PC_PDB_2019 (class name)

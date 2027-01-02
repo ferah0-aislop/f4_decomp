@@ -19,6 +19,9 @@
 #include "BGSInventoryItem.h"
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
 
 // src: PC_PDB_2019 0x140ec0380 (function name, parameter)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -49,14 +52,8 @@ namespace BGSInventoryListEvent
 namespace MagicSystem
 {
 }
-enum BIPED_OBJECT
-{
-};
 enum CHUNK_ID;
 enum MENU_RENDER_CONTEXT
-{
-};
-enum RESET_3D_FLAGS
 {
 };
 class BGSPreviewTransform;
@@ -94,9 +91,6 @@ namespace PerkValueEvents
 {
     struct PerkEntryUpdatedEvent;
 }
-enum ITEM_REMOVE_REASON
-{
-};
 class MagicCaster;
 class TESContainer;
 class BGSBehaviorRootData;

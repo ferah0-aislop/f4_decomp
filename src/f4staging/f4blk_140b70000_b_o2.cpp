@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include "UI_MESSAGE_TYPE.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x140b7b560
 namespace f4m_140b7b560 {
@@ -251,11 +252,6 @@ public:
 };
 }  // namespace GFx
 }  // namespace Scaleform
-
-// What a menu did with a message.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_RESULTS {
-    kMessageResult_Handled = 0,
-};
 
 class IUIMessageData;
 

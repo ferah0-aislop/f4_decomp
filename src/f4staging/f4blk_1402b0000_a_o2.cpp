@@ -8,6 +8,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSGeometry.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1402ba1e0
 namespace f4m_1402ba1e0 {
@@ -965,10 +966,9 @@ public:
 
 namespace BSVisit {
 
-enum BSVisitControl {
-    BS_VISIT_CONTINUE = 0,
-    BS_VISIT_STOP = 1,
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::BS_VISIT_CONTINUE;
+using ::BSVisit::BS_VISIT_STOP;
 
 // <lambda_e74b430e2a980466f22f9ed28213d61e> (BSDismember.cpp): makes the bones of every skinned geometry real.
 struct MakeBonesRealVisitor {

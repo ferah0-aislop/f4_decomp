@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "TESBoundObject.h"
 #include "BGSInventoryItem.h"
+#include "ITEM_REMOVE_REASON.h"
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -101,7 +102,6 @@ public:
 };
 
 class TESContainer;
-enum ITEM_REMOVE_REASON { ITEM_REMOVE_REASON_REMOVE = 0 };
 
 
 class BGSInventoryList {

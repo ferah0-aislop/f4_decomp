@@ -10,6 +10,8 @@
 #include "BSAutoReadLock.h"
 #include "BSReadWriteLock.h"
 #include "BSAutoWriteLock.h"
+#include "UI_MESSAGE_RESULTS.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x142042430
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -90,9 +92,9 @@ public:
 };
 }
 enum UI_MESSAGE_TYPE { UIM_UPDATE = 0, UIM_SHOW = 1, UIM_RESHOW = 2, UIM_HIDE = 3, UIM_FORCE_HIDE = 4, UIM_SCALEFORM_EVENT = 7, UIM_USER_EVENT = 11 };
-enum UI_MESSAGE_RESULTS { UIR_PASS_ON = 2, UIR_HANDLED = 0, UIR_IGNORE = 1 };
 enum UI_DEPTH_PRIORITY {};
-namespace UserEvents { enum INPUT_CONTEXT_ID { CONTEXT_NONE = 0x22 }; }
+namespace UserEvents { using ::UserEvents::INPUT_CONTEXT_ID;
+using ::UserEvents::CONTEXT_NONE; }
 class ControlMap
 {
 public:

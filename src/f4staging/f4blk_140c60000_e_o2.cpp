@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "BSPointerHandle.h"
+#include "ForEachResult.h"
 
 // @f4 0x140c6e050
 namespace f4m_140c6e050 {
@@ -593,13 +594,6 @@ public:
     T* _ptr;   // 0x00
 };
 
-// Result of a for-each visitor
-enum ForEachResult
-{
-    VisitStop = 0,
-    VisitContinue = 1
-};
-
 // An active effect on a target
 class ActiveEffect
 {
@@ -1030,13 +1024,6 @@ public:
     T* get() const { return _ptr; }
 
     T* _ptr;   // 0x00
-};
-
-// Result of a for-each visitor
-enum ForEachResult
-{
-    VisitStop = 0,
-    VisitContinue = 1
 };
 
 // A visitor that dispels effects of one archetype; its first field points to that archetype's value

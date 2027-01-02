@@ -8,6 +8,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbContext.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbNodeType.h"
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
@@ -122,9 +123,6 @@ public:
     hkBool m_areBindablesCached;
     hkBool m_hasEnableChanged;
 };
-
-// src: PDB 1.10.155 (node type)
-enum hkbNodeType { HKB_NODE_TYPE_INVALID = 0 };
 
 // src: PDB 1.10.155 (class and members)
 class hkbNode : public hkbBindable

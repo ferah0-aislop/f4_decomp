@@ -12,6 +12,7 @@
 #include "BGSKeyword.h"
 #include "BGSObjectInstance.h"
 #include "ExtraDataList.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x140ca5050
 namespace f4m_140ca5050 {
@@ -392,7 +393,6 @@ bool SelectionCheck::FUN_140ca5510()
 namespace f4m_140ca55d0 {
 class AIProcess;
 class Actor;
-enum COMMAND_TYPE {};
 class PlayerCharacter;
 class TESObjectREFR;
 namespace ActorUtils { bool PlayerHasHealObjectForTargetActor(Actor const &); }

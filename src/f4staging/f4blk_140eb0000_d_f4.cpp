@@ -6,6 +6,8 @@
 #include <float.h>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
+#include "SIT_SLEEP_STATE.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140ebd5d0
 #pragma push_macro("RESERVED_128")
@@ -70,14 +72,6 @@ class MagicTarget {
 protected:
     virtual ~MagicTarget();
     uint64_t magicTargetData[2];
-};
-
-enum SIT_SLEEP_STATE {
-    kNormal = 0,
-    kWaitingToSit = 2,
-    kSitting = 3,
-    kWaitingToSleep = 6,
-    kSleeping = 7
 };
 
 enum FLY_STATE : unsigned {
@@ -305,8 +299,6 @@ public:
     char mainData[0x25];
     bool returnToMainMenu;
 };
-
-enum WARNING_TYPES { kReloadAfterDeath = 0x1a };
 
 class IMessageBoxCallback {
 public:

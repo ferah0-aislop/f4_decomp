@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <atomic>
 #include "BSFixedString.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x142796040
 namespace f4m_142796040 {
@@ -96,7 +97,7 @@ uint32_t FUN_1427960c0(Source_1427960c0** holder, void* argument)
 namespace f4m_142796100 {
 
 namespace BSStorageDefs {
-enum ErrorCode { kNone = 0 };
+using ::BSStorageDefs::ErrorCode;
 }
 
 class BSStorage {

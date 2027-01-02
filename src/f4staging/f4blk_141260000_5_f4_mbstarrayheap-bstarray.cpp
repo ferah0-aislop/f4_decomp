@@ -20,6 +20,10 @@
 #include "IO_TASK_PRIORITY.h"
 #include "MagicSystem_CastingSource.h"
 #include "ContainerMenuMode.h"
+#include "BIPED_OBJECT.h"
+#include "ITEM_REMOVE_REASON.h"
+#include "RESET_3D_FLAGS.h"
+#include "UI_MESSAGE_RESULTS.h"
 
 // @f4 0x1412652a0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -70,9 +74,7 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-enum BIPED_OBJECT {};
 enum BGSEquipIndex {};
-enum RESET_3D_FLAGS {};
 enum MENU_RENDER_CONTEXT {};
 enum COMMAND_REFUSAL_TYPE {};
 class ActorValueInfo;
@@ -86,17 +88,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class RefCountPolicy>
 class BSTSmartPointer;
 struct ExtraDataList;
-
-// src: PDB 1.10.155 (enumeration, the enumerators)
-enum ITEM_REMOVE_REASON
-{
-    IRR_NONE = 0,
-    IRR_STEALING = 1,
-    IRR_SELLING = 2,
-    IRR_DROPPING = 3,
-    IRR_STORE_IN_CONTAINER = 4,
-    IRR_STORE_IN_TEAMMATE = 5
-};
 
 // src: PDB 1.10.155 (enumeration, the enumerators)
 enum AQUIRE_TYPE
@@ -718,14 +709,6 @@ class NiRect;
 class UIShaderFXInfo;
 struct InvInterfaceStateChangeEvent;
 struct MenuOpenCloseEvent;
-
-// src: PDB 1.10.155 (enumeration, enumerators)
-enum UI_MESSAGE_RESULTS
-{
-    UIMR_HANDLED = 0,
-    UIMR_IGNORE = 1,
-    UIMR_PASS_ON = 2
-};
 
 // src: PDB 1.10.155 (struct template, the nested class Allocator): a private declaration, because the shared header
 // BSTAlignedHeapArrayAllocator_16.h names the nested class differently

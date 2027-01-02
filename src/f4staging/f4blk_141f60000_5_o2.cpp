@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <atomic>
 #include <xmmintrin.h>
+#include "hkbNodeType.h"
 
 // @f4 0x141f65030
 namespace f4m_141f65030 {
@@ -731,11 +732,6 @@ namespace f4m_141f65830 {
 extern const __m128 DAT_143828650;   // (0, 0, 0, 1)
 extern const __m128 DAT_143828480;   // (1, 1, 1, 1)
 
-enum hkbNodeType
-{
-    HKB_NODE_TYPE_DIRECT_AT_MODIFIER = 0x6a
-};
-
 class hkbNode
 {
 public:
@@ -886,7 +882,6 @@ public:
  hkArray<hkbBindable*> m_cachedBindables;
  hkBool m_areBindablesCached,m_hasEnableChanged;
 };
-enum hkbNodeType { NODE_BS_LOOK_AT_MODIFIER=116 };
 class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 public:

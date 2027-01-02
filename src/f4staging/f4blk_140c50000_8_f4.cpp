@@ -13,6 +13,7 @@
 #include "BSPointerHandleManager.h"
 #include "HandleManager.h"
 #include "MagicSystem_CastingSource.h"
+#include "ACTOR_LIFE_STATE.h"
 
 // @f4 0x140c58050
 namespace f4m_140c58050 {
@@ -283,15 +284,6 @@ public:
     ExtraDataList* spExtraList;             // 100
     uint64_t uiReferenceFlags;                        // 108
 
-};
-
-// src: PC_PDB_2019 (ACTOR_LIFE_STATE)
-// src: modding-community layout (the values; only the ones named here are used)
-enum ACTOR_LIFE_STATE
-{
-    ACTOR_LIFE_STATE_ALIVE = 0,
-    ACTOR_LIFE_STATE_DYING = 1,
-    ACTOR_LIFE_STATE_ESSENTIAL_DOWN = 7
 };
 
 // src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)

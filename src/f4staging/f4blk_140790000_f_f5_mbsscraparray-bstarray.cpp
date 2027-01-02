@@ -12,6 +12,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x14079fe60
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -66,7 +67,6 @@ public:
 };
 
 
-enum DEFAULT_OBJECT {};
 enum SEX {};
 
 struct Vec3 {

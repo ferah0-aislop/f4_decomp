@@ -4,6 +4,8 @@
 #include "Scaleform_GFx_StatIME.h"
 #include "Scaleform_GFx_StatMovieView.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_GFx_FocusMovedType.h"
+#include "Scaleform_Render_BlendMode.h"
 
 
 // @f4 0x142109300
@@ -98,12 +100,8 @@ private:
 
 namespace GFx {
 
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 
 class InteractiveObject : public RefCountNTSImpl
 {
@@ -842,40 +840,12 @@ using Render::PointF;
 using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::Matrix4F;
-enum FocusMovedType
-{
-    GFx_FocusMovedByMouse     = 1,
-    GFx_FocusMovedByKeyboard  = 2,
-    GFx_FocusMovedByAS        = 3
-};
+using ::Scaleform::GFx::FocusMovedType;
+using ::Scaleform::GFx::GFx_FocusMovedByKeyboard;
 }}
 namespace Scaleform { namespace Render {
 class FilterSet;
-enum BlendMode
-{
-    Blend_None          = 0,
-    Blend_Normal        = 1,
-    Blend_Layer         = 2,
-    Blend_Multiply      = 3,
-    Blend_Screen        = 4,
-    Blend_Lighten       = 5,
-    Blend_Darken        = 6,
-    Blend_Difference    = 7,
-    Blend_Add           = 8,
-    Blend_Subtract      = 9,
-    Blend_Invert        = 10,
-    Blend_Alpha         = 11,
-    Blend_Erase         = 12,
-    Blend_Overlay       = 13,
-    Blend_HardLight     = 14,
-    Blend_Overwrite,
-    Blend_OverwriteAll,
-    Blend_FullAdditive,
-    Blend_FilterBlend,
-    Blend_Ignore,
-    Blend_Count,
-    Blend_Invalid,
-};
+using ::Scaleform::Render::BlendMode;
 }}
 namespace Scaleform { namespace GFx {
 class ResourceId

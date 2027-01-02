@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "ExtraDataList.h"
+#include "COMMAND_TYPE.h"
 
 // @f4 0x1409ff0a0
 namespace f4m_1409ff0a0 {
@@ -106,7 +107,6 @@ bool FUN_1409ff8a0(void* context, Entry1409ff8a0** item)
 // @f4 0x1409ff8f0
 namespace f4m_1409ff8f0 {
 class Actor;
-enum COMMAND_TYPE {};
 class PlayerCharacter;
 class TBO_InstanceData;
 class TESObjectREFR;

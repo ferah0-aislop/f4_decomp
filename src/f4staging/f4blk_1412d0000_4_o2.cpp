@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "BSStorageDefs_ErrorCode.h"
 
 // @f4 0x1412d4040
 namespace f4m_1412d4040 {
@@ -446,7 +447,8 @@ bool Object_1412d4610::FUN_1412d4610(Buffer_1412d4610* buffer)
 namespace f4m_1412d4710 {
 namespace BSStorageDefs
 {
-    enum ErrorCode { kSuccess };
+    using ::BSStorageDefs::ErrorCode;
+    using ::BSStorageDefs::kSuccess;
 }
 
 class BSStorage

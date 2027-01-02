@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandleManager.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14000f4c0
 namespace f4m_14000f4c0 {
@@ -22,16 +23,6 @@ class BGSPackageDataList;
 class HandleManager;
 class TESObjectREFR;
 class TESQuest;
-
-// The process levels.  src: PDB 1.10.155 (enum PROCESS_TYPE)
-enum PROCESS_TYPE
-{
-    PROCESS_TYPE_NONE = -1,
-    PROCESS_TYPE_HIGH = 0,
-    PROCESS_TYPE_MIDDLE_HIGH = 1,
-    PROCESS_TYPE_MIDDLE_LOW = 2,
-    PROCESS_TYPE_LOW = 3
-};
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 class NiPoint3

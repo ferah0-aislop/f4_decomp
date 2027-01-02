@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <intrin.h>
+#include "VisitAction.h"
 
 // @f4 0x140bfbbe0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -72,8 +73,6 @@ struct LoadTaskIterator {
 struct SameTaskLambda {};
 extern unsigned FUN_140bfc1f0(const LoadTaskList &arArray, const LoadTaskItem &arValue, unsigned aiStartIndex,
                               const SameTaskLambda &arFunctor);
-
-enum VisitAction { Stop, Continue };
 
 // the removal lambda: captures the new list by reference
 struct RemoveStaleTaskLambda {

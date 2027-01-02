@@ -8,6 +8,7 @@
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "DETECTION_PRIORITY.h"
 
 // @f4 0x1406a23e0
 namespace f4m_1406a23e0 {
@@ -255,8 +256,6 @@ public:
     char pad134[0x2d0 - 0x134];
     unsigned int uiFlags2d0;    // +0x2d0
 };
-
-enum DETECTION_PRIORITY { };
 
 extern "C" const float DAT_145ac7a08;
 

@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1402b2270
 namespace f4m_1402b2270 {
@@ -475,11 +476,9 @@ namespace f4m_1402b2c50 {
 namespace BSVisit
 {
 // src: PC_PDB_2019 (BSVisit::BSVisitControl)
-enum BSVisitControl
-{
-    kContinue = 0,
-    kStop = 1
-};
+using ::BSVisit::BSVisitControl;
+using ::BSVisit::kContinue;
+using ::BSVisit::kStop;
 }
 
 // fBS2HkScaleSC: the game-to-Havok length scale (the shared map names it only by address)

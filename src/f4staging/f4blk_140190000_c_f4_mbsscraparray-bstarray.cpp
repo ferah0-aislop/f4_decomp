@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "BSFixedString.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x14019c530
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -136,11 +137,6 @@ struct EVENT_COLLECT_FILTER
 {
     unsigned int AnimationFilter;    // 0x0
     bool bDefaultCheckConditions;    // 0x4
-};
-
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_NONE = 0
 };
 
 extern TESIdleManager* DAT_1458d0aa0;

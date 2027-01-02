@@ -14,6 +14,7 @@
 #include "BGSEquipIndex.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "PROCESS_TYPE.h"
 
 // @f4 0x14113a6e0
 namespace f4m_14113a6e0 {
@@ -32,7 +33,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     TESForm* GetSpace() const;
 };
-enum PROCESS_TYPE { kHigh }; // high process level is zero
 class Actor : public TESObjectREFR
 {
 public:

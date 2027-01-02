@@ -18,6 +18,8 @@
 #include "BackgroundColorTypes.h"
 #include "HUDColorTypes.h"
 #include "UI_MESSAGE_TYPE.h"
+#include "SIT_SLEEP_STATE.h"
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140b17220
 namespace f4m_140b17220 {
@@ -592,11 +594,7 @@ namespace Rumble {
 // The events the player's input sends.  src: PC_PDB_2019 (namespace name)
 namespace UserEvents {
     // The input contexts.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum INPUT_CONTEXT_ID {
-        kContext_Gameplay = 1,
-        kContext_Console = 2,
-        kContext_Menu = 3,
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
 }
 // The map of the game's controls.  src: PC_PDB_2019 (class name)
 class ControlMap {
@@ -1163,11 +1161,6 @@ public:
 extern UI* DAT_1458d0898;
 // The menu system.  src: reasoned
 inline UI* GetUI() { return DAT_1458d0898; }
-
-// How an actor sits or sleeps.  src: PC_PDB_2019 (enum name)
-enum SIT_SLEEP_STATE {
-    kSitSleep_IsSitting = 3,   // src: reasoned
-};
 
 // An actor's movement and stance state.  src: PC_PDB_2019 (class name and the virtual order up to slot 36)
 class ActorState {

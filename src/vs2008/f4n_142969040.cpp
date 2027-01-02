@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "_NvAPI_Status.h"
+#include "_NVAPI_MODULE_ID.h"
 
 struct NVDRS_APPLICATION;
 typedef unsigned short NvAPI_UnicodeString[2048];
@@ -8,7 +9,6 @@ typedef NvDRSProfileHandle__* NvDRSProfileHandle;
 struct NvDRSSessionHandle__;
 typedef NvDRSSessionHandle__* NvDRSSessionHandle;
 typedef unsigned int NvU32;
-enum _NVAPI_MODULE_ID { NVAPI_MODULE_DEFAULT = 0 };
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 extern "C" int DAT_146734df0[];
 extern "C" void* DAT_146735f38;

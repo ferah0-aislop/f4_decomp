@@ -5,6 +5,7 @@
 #include <d3d11_1.h>
 #include "Scaleform_GStatRenderer.h"
 #include "Scaleform_StatBasicValues.h"
+#include "Scaleform_Render_EventType.h"
 
 // @f4 0x1423361c0
 namespace f4m_1423361c0 {
@@ -63,17 +64,8 @@ namespace Scaleform
     namespace Render
     {
         // src: PDB 1.10.155 (enum EventType, the positions of the events)
-        enum EventType
-        {
-            Event_InitHAL,
-            Event_Frame,
-            Event_Scene,
-            Event_BeginScene,
-            Event_Display,
-            Event_Clear,
-            Event_Mask,
-            Event_PopMask
-        };
+        using ::Scaleform::Render::EventType;
+        using ::Scaleform::Render::Event_Display;
 
         // src: PDB 1.10.155 (class RenderEvent, virtual End at +0x18)
         class RenderEvent

@@ -25,6 +25,7 @@
 #include "BSHandleRefObject.h"
 #include "NiNode.h"
 #include "PLAYER_ACTION.h"
+#include "DEFAULT_OBJECT.h"
 
 // @f4 0x140e986d0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -811,7 +812,6 @@ public:
 class PlayerAutoAimActorEvent;
 class PlayerCommandTypeEvent;
 
-enum DEFAULT_OBJECT { };
 enum DialogueQueuedControlsSwitch { };
 
 // src: PDB 1.10.155 (the bases and every member at its offset, the destructor, DestroyMouseSprings, Set3D,

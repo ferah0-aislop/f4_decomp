@@ -26,6 +26,7 @@
 #include <math.h>
 #include <new>
 #include "BSPointerHandleManager.h"
+#include "DEFAULT_OBJECT.h"
 
 class BSNavmeshInfo;
 
@@ -403,11 +404,6 @@ class PathingRequestFlyHover : public PathingRequestFly
 public:
     NiPoint3 HoverLocation;
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> GoalsA;
-};
-
-enum DEFAULT_OBJECT
-{
-    DEFAULT_OBJECT_ACTION_HOVER = 0x4f
 };
 
 namespace PathBuilderFlight

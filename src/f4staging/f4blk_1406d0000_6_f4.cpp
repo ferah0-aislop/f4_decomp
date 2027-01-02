@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
+#include "VisitAction.h"
 
 // @f4 0x1406d6240
 namespace f4m_1406d6240 {
@@ -104,7 +105,6 @@ struct AvoidVisitor {
     AvoidVisitor(BGSProcedureFleeExecState* self, const Actor& actor, BSPathingAvoidNodeArray** out)
         : self(self), field(&actor.field), actor(&actor), out(out) {}
 };
-enum VisitAction { Stop, Continue };
 extern VisitAction FUN_1406d73c0(AvoidVisitor* visitor, unsigned* handle, bool* remove);
 
 // src: PC_PDB_2019 0x1406d6240

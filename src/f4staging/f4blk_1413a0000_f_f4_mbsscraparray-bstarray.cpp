@@ -13,6 +13,7 @@
 #include "BSFixedString.h"
 #include "TESForm.h"
 #include "BGSLocalizedString.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x1413af080
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -180,8 +181,6 @@ public:
 };
 namespace ErrorLogger { enum Severity { unknownSeverity = 2 }; }
 }
-
-enum WARNING_TYPES { unknownWarning = 0x1a };
 
 class MessageMenuManager {
 public:

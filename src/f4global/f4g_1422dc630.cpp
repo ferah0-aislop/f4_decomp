@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "Scaleform_Render_ImageFormat.h"
+#include "Scaleform_Render_BlendMode.h"
 
 // src: PC_PDB_2019 0x1422dc630
 
@@ -83,10 +84,6 @@ class DrawableImageContext;
 class ThreadCommandQueue;
 class HAL;
 class MatrixState;
-
-enum BlendMode
-{
-};
 
 template <class T>
 class Size

@@ -13,6 +13,8 @@
 #include "NiTArray.h"
 #include "BGSObjectInstance.h"
 #include "NiRTTI.h"
+#include "BIPED_OBJECT.h"
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x1401c2e60
 namespace f4m_1401c2e60 {
@@ -135,12 +137,7 @@ public:
 namespace BSVisit
 {
     // src: PDB 1.10.155 (enumeration BSVisit::BSVisitControl)
-    enum BSVisitControl
-    {
-        Continue = 0,
-        Stop = 1,
-        SkipChildren = 2
-    };
+    using ::BSVisit::BSVisitControl;
 }
 
 
@@ -440,13 +437,6 @@ public:
     unsigned char unknown018[0x18];
 };
 }
-
-// src: PDB 1.10.155 (enumerators used here, their values)
-enum BIPED_OBJECT
-{
-    BO_NONE = -1,
-    BIPED_OBJECT_COUNT = 0x2c
-};
 
 
 class TESModel;

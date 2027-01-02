@@ -15,6 +15,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "HandleManager.h"
+#include "ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140835460
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -238,7 +239,6 @@ public:
     virtual NiAVObject *Get3D() const;
     static TESObjectREFR *FindReferenceFor3D(NiAVObject *apAVObjectIn);
 };
-enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_EYE = 1 };
 class Actor : public TESObjectREFR {
 public:
     virtual void unresolved_vfunc_141();

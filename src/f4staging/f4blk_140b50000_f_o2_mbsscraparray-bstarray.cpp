@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "TESFile.h"
 #include "BSPlatform_BNetResult.h"
+#include "WARNING_TYPES.h"
 
 // @f4 0x140b5f510
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -155,7 +156,6 @@ public:
 
 class MessageMenuManager;
 extern MessageMenuManager *DAT_1458d0ae8;
-enum WARNING_TYPES { ChangedModsWarning = 20 };
 class MessageMenuManager {
 public:
   void CreateOKMessage(const char *, const char *, IMessageBoxCallback *, WARNING_TYPES, bool);

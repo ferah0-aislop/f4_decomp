@@ -3,6 +3,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "Scaleform_GFx_AS3_Abc_MultinameKindBits.h"
+#include "Scaleform_Render_BlendMode.h"
 // src: PC_PDB_2019 0x14207b4a0 (function name, parameter names, the locals markedForRemove, ccinfo, resBindData and newPos)
 // src: PDB 1.10.155 (class, struct, union, enumeration, member, method and enumerator names, layouts and template arguments of the stand-in types)
 namespace Scaleform
@@ -263,11 +264,6 @@ private:
 };
 namespace Render
 {
-// src: PDB 1.10.155 (enumeration, the first value)
-enum BlendMode
-{
-    Blend_None = 0
-};
 // src: PDB 1.10.155 (class template, member)
 template <class Coord>
 class Matrix2x4Data

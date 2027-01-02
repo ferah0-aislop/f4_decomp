@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include <string.h>
+#include "BSVisit_BSVisitControl.h"
 
 // @f4 0x14283e650
 namespace f4m_14283e650 {
@@ -100,12 +101,9 @@ class BSTriShape;
 
 namespace BSVisit
 {
-    enum BSVisitControl
-    {
-        BSVisitControl_Continue = 0,
-        BSVisitControl_Stop = 1,
-        BSVisitControl_StopRecurse = 2
-    };
+    using ::BSVisit::BSVisitControl;
+    using ::BSVisit::BSVisitControl_Continue;
+    using ::BSVisit::BSVisitControl_StopRecurse;
 }
 
 class NiAVObject : public NiRefObject

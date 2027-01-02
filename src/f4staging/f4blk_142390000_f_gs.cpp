@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Scaleform_StatBasicValues.h"
 #include "Scaleform_StatGroup.h"
+#include "Scaleform_Render_ShapePathType.h"
 
 
 // @f4 0x14239f720
@@ -126,12 +127,9 @@ struct ShapePosInfo
         LastX(0), LastY(0),         FillBase(0), StrokeBase(0), NumFillBits(0), NumStrokeBits(0),
         Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false) {}
 };
-enum ShapePathType
-{
-    Shape_NewPath  = 1,
-    Shape_NewLayer = 2,
-    Shape_EndShape = 0
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 enum PathEdgeType
 {
     Edge_LineTo  = 1,
@@ -277,12 +275,9 @@ struct ShapePosInfo
 };
 
 // Path types returned by ShapeDataInterface::ReadPathInfo.
-enum ShapePathType
-{
-    Shape_NewPath  = 1, // New path begins
-    Shape_NewLayer = 2, // New layer and new path begins
-    Shape_EndShape = 0  // No more shape data
-};
+using ::Scaleform::Render::ShapePathType;
+using ::Scaleform::Render::Shape_NewLayer;
+using ::Scaleform::Render::Shape_EndShape;
 
 // Segment types returned by ShapeDataInterface::ReadEdge.
 enum PathEdgeType

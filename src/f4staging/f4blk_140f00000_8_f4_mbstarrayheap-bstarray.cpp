@@ -20,6 +20,9 @@
 #include "TESBoundObject.h"
 #include "BSPointerHandleManager.h"
 #include "TESFaction.h"
+#include "DETECTION_PRIORITY.h"
+#include "DIALOGUE_SUBTYPE.h"
+#include "PackageNS_CRIME_TYPE.h"
 
 // @f4 0x140f08340
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -382,23 +385,8 @@ public:
 // src: PDB 1.10.155 (namespace, enumeration, the enumerator used)
 namespace PackageNS
 {
-    enum CRIME_TYPE
-    {
-        CRIME_TYPE_STEAL = 0
-    };
+    using ::PackageNS::CRIME_TYPE;
 }
-
-// src: PDB 1.10.155 (enumeration, the enumerator used)
-enum DIALOGUE_SUBTYPE
-{
-    DST_COMBAT_STEAL_NC = 0x37
-};
-
-// src: PDB 1.10.155 (enumeration)
-enum DETECTION_PRIORITY
-{
-    DETECTION_PRIORITY_NORMAL = 3
-};
 
 // src: PDB 1.10.155 (class template over the kit's allocator and base: the constructor, the destructor, begin, end
 // and Clear with its parameter)

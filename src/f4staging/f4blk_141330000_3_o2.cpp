@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "VisitAction.h"
 
 // @f4 0x141333020
 namespace f4m_141333020 {
@@ -200,7 +201,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.data() + index;
 }
 
-enum VisitAction { Stop, Continue };
 struct LOSVisitor {
   const unsigned __int64 &receiver, &observer, &target;
   const bool &visible;
@@ -297,7 +297,6 @@ inline EventIterator::EventIterator(EventList &list, unsigned index) {
   entry = !list.count.size ? 0 : list.data() + index;
 }
 
-enum VisitAction { Stop, Continue };
 struct LOSVisitor {
   const unsigned __int64 &receiver, &observer, &target;
   const bool &visible;

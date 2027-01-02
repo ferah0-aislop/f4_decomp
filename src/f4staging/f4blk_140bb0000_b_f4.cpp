@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <memory>
+#include "UserEvents_INPUT_CONTEXT_ID.h"
 
 // @f4 0x140bbb180
 namespace f4m_140bbb180 {
@@ -194,8 +195,7 @@ public:
 
 namespace UserEvents {
     // An input context.  src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)
@@ -398,8 +398,7 @@ public:
 
 namespace UserEvents {
     // An input context.  src: PC_PDB_2019 (enum name)
-    enum INPUT_CONTEXT_ID {
-    };
+    using ::UserEvents::INPUT_CONTEXT_ID;
 }
 
 // Maps input to user events.  src: PC_PDB_2019 (class name)
